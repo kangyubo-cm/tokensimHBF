@@ -29,6 +29,11 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         super().__init__(**kwargs)
         if self.model.sparse_attention is None or self.parallel_config.pipeline_parallel_size != 1:
             raise ConfigurationError("sparse analytical path needs its own model and PP=1")
+        if (self.model.sparse_attention.kv_source_layers
+                or self.model.sparse_attention.encoder_layers):
+            raise ConfigurationError(
+                "source-owned CED/CSA2 sparse attention needs its separate M6 runtime"
+            )
         if self.ep_enabled:
             raise ConfigurationError("first sparse research mapping is TP-only, EP=1")
         self.internal_token_tile_limit: int | None = None

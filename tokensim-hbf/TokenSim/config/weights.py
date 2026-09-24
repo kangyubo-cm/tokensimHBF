@@ -17,7 +17,8 @@ from TokenSim.hardware.device import dtype_bytes, normalize_dtype
 PARTITION_RULES = ("sharded", "replicated", "by_units", "row_sharded_ceil", "requires_mapping")
 ACCESS_PATTERNS = (
     "per_layer", "attention_layers", "linear_layers", "routed_expert",
-    "shared_expert", "router", "hash_table", "normalization", "token_embedding", "output", "unclassified",
+    "shared_expert", "router", "hash_table", "engram_table", "engram_projection",
+    "normalization", "token_embedding", "output", "unclassified",
 )
 ACCESS_STAGES = ("", "mixer_pre", "compressor", "indexer", "mixer_core", "mixer_post", "router", "shared_ffn", "dense_ffn")
 

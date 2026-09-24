@@ -73,6 +73,11 @@ class CacheConfig:
         self.size_per_token_unsharded = int(
             tensors * self.num_kv_heads * self.head_dim * kv_bytes * (all_mixers[FULL] + all_mixers[SLIDING])
         )
+        if model.sparse_attention is not None and model.sparse_attention.window_entry_bytes:
+            self.size_per_token_unsharded = (
+                model.sparse_attention.window_entry_bytes
+                * (all_mixers[FULL] + all_mixers[SLIDING])
+            )
         self.size_per_token = int(
             self.local_kv_heads * self.head_dim * tensors * kv_bytes * self.full_layers_per_rank
         )
@@ -80,6 +85,10 @@ class CacheConfig:
         self.sliding_bytes_per_token = (
             self.local_kv_heads * self.head_dim * tensors * kv_bytes * self.sliding_layers_per_rank
         )
+        if model.sparse_attention is not None and model.sparse_attention.window_entry_bytes:
+            self.sliding_bytes_per_token = (
+                model.sparse_attention.window_entry_bytes * self.sliding_layers_per_rank
+            )
         self.linear_state_bytes = 0.0
         if model.linear_attention is not None and self.linear_layers_per_rank:
             spec = model.linear_attention
@@ -101,6 +110,7 @@ class CacheConfig:
             self.full_layers_per_rank + self.sliding_layers_per_rank > 0
             and not (model.has_linear_attention and not model.linear_attention.prefix_caching)
             and model.sparse_attention is None
+            and model.engram is None
         )
         if prefix_cache_enabled is True and model.has_linear_attention:
             raise ConfigurationError(
@@ -111,6 +121,11 @@ class CacheConfig:
             raise ConfigurationError(
                 f"model {model.model_id!r}: explicit prefix-on requires window, compressed KV, "
                 "indexer and compressor-state snapshots, which are not implemented"
+            )
+        if prefix_cache_enabled is True and model.engram is not None:
+            raise ConfigurationError(
+                f"model {model.model_id!r}: explicit prefix-on requires Engram n-gram "
+                "state and row-lookup snapshot semantics, which are not implemented"
             )
         if prefix_cache_enabled is True and self.full_layers_per_rank + self.sliding_layers_per_rank == 0:
             raise ConfigurationError("explicit prefix-on requires attention KV on this pipeline stage")
@@ -127,10 +142,19 @@ class CacheConfig:
                 )
                 for component in model.weight_components
             )
+            self.engram_table_bytes_per_rank = sum(
+                component.rank_stored_bytes(
+                    self.parallel_config.tensor_parallel_size,
+                    self.parallel_config.pipeline_parallel_size,
+                )
+                for component in model.weight_components
+                if component.access_pattern == "engram_table"
+            )
         else:
             weight_bytes = dtype_bytes(model.dtype)
             self.model_param_size_unsharded = model.total_params() * weight_bytes
             self.model_param_size = self._rank_params() * weight_bytes
+            self.engram_table_bytes_per_rank = 0
 
         # Runtime reserves (NCCL buffers, CUDA context, framework workspace)
         # come off the top before the optional usable fraction is applied.
@@ -231,6 +255,7 @@ class CacheConfig:
             "num_gpu_blocks": self.num_gpu_blocks,
             "num_cpu_blocks": self.num_cpu_blocks,
             "model_param_size": self.model_param_size,
+            "engram_table_bytes_per_rank": self.engram_table_bytes_per_rank,
             "reserved_bytes": self.reserved_bytes,
             "usable_memory_bytes": self.usable_memory_bytes,
             "weight_tier": self.weight_tier,

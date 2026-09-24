@@ -20,6 +20,7 @@ from TokenSim.config.layers import (
 )
 from TokenSim.config.weights import WeightComponentSpec
 from TokenSim.config.sparse_attention import SparseAttentionSpec
+from TokenSim.config.engram import EngramSpec
 from TokenSim.errors import ConfigurationError
 from TokenSim.hardware._yaml import load_yaml_mapping, require
 from TokenSim.hardware.device import dtype_bytes, normalize_dtype
@@ -78,6 +79,7 @@ class ModelSpec:
     ffn_types: tuple[str, ...] = ()
     linear_attention: LinearAttentionSpec | None = None
     sparse_attention: SparseAttentionSpec | None = None
+    engram: EngramSpec | None = None
     weight_components: tuple[WeightComponentSpec, ...] = ()
     module_dtypes: Mapping[str, str] = field(default_factory=dict)
     shared_expert_intermediate_size: int = 0
@@ -170,6 +172,8 @@ class ModelSpec:
                     f"{context}: sparse attention requires one ratio per sliding layer, "
                     "matching window, and its own single-latent KV layout"
                 )
+        if self.engram is not None and any(layer >= self.num_layers for layer in self.engram.layer_indices):
+            raise ConfigurationError(f"{context}: Engram layer index exceeds model layers")
         # The fields keep what the config said (possibly empty) so that
         # ``dataclasses.replace`` re-derives the defaults; the resolved
         # per-layer structure lives in these non-field attributes.
@@ -273,6 +277,8 @@ class ModelSpec:
 
     def kv_bytes_per_token_per_layer(self) -> int:
         """Unsharded KV bytes one token adds to one attention layer."""
+        if self.sparse_attention is not None and self.sparse_attention.window_entry_bytes:
+            return self.sparse_attention.window_entry_bytes
         return int(
             self.kv_cache_tensors * self.kv_cache_heads * self.kv_cache_head_dim * dtype_bytes(self.kv_cache_dtype)
         )
@@ -453,6 +459,7 @@ class ModelSpec:
                 SparseAttentionSpec.from_mapping(raw["sparse_attention"])
                 if raw.get("sparse_attention") else None
             ),
+            engram=(EngramSpec.from_mapping(raw["engram"]) if raw.get("engram") else None),
             weight_components=tuple(
                 WeightComponentSpec.from_mapping(item) for item in (raw.get("weight_components") or ())
             ),
@@ -505,6 +512,13 @@ class ModelSpec:
             "layers": self.architecture_summary,
             "linear_attention": self.linear_attention.to_dict() if self.linear_attention else None,
             "sparse_attention": self.sparse_attention.to_dict() if self.sparse_attention else None,
+            "engram": self.engram.to_dict() if self.engram else None,
+            "engram_table_bytes_global": (
+                self.engram.global_stored_bytes() if self.engram else None
+            ),
+            "engram_nominal_lookup_stored_bytes_per_token": (
+                self.engram.nominal_lookup_stored_bytes_per_token() if self.engram else None
+            ),
             "sparse_compressed_history_bytes_per_token_approx": (
                 self.sparse_attention.approximate_history_bytes_per_token(self.kv_cache_dtype)
                 if self.sparse_attention else None

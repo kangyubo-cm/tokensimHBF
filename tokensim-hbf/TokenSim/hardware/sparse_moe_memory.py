@@ -22,6 +22,8 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
     def __init__(self, profile, model, device, *, tensor_parallel_size: int, tp_rank: int) -> None:
         if model.sparse_attention is None:
             raise ConfigurationError("sparse HBF system needs a sparse_attention model")
+        if model.sparse_attention.kv_source_layers or model.sparse_attention.encoder_layers:
+            raise ConfigurationError("source-owned CED/CSA2 needs its separate M6 HBF path")
         super().__init__(profile, model, device, tensor_parallel_size=tensor_parallel_size,
                          tp_rank=tp_rank)
         self.sparse = model.sparse_attention

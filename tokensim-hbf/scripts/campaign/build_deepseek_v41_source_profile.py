@@ -1,0 +1,233 @@
+"""Build an exact M6 text-weight profile that fails closed on execution.
+
+CED/CSA2 and Engram runtime are separate future work. This script only makes
+the pinned source structure and rank capacity queryable by ModelSpec while
+the latency/memory backends explicitly reject source-owned sparse execution.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[2]
+MODEL_ID = "deepseek-v4.1-flash-fp4"
+REVISION = "dba1be0a40aa45a94ad051997016db3960a90277"
+CONFIG = ROOT / "data/models/hf_configs/deepseek-v4.1-flash-config.json"
+LEDGER = ROOT / "data/memory_systems/hbf_arch_v1/m6_source_rank_residency.json"
+CONFIG_SHA256 = "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879"
+
+
+def _component_group(category: str) -> str:
+    if category.startswith("engram_table_layer_"):
+        return "engram_table"
+    return {
+        "routed_experts": "routed_expert",
+        "shared_expert": "shared_expert",
+        "router": "router",
+        "attention_fixed": "attention_layers",
+        "compressor": "attention_layers",
+        "indexer": "attention_layers",
+        "engram_projection_and_gate": "engram_projection",
+        "hyperconnection": "per_layer",
+        "normalization": "normalization",
+        "embed.weight": "token_embedding",
+        "head.weight": "output",
+        "final_norm": "output",
+    }[category]
+
+
+def _components(rows: list[dict], text: dict) -> list[dict]:
+    buckets: dict[tuple[str, str], dict[str, dict]] = defaultdict(dict)
+    for row in rows:
+        category = row["category"]
+        if category.startswith("excluded_"):
+            continue
+        buckets[(category, row["tp_rule"])][row["storage_dtype"]] = row
+    components = []
+    table_rows = dict(zip(text["engram_layer_ids"], text["engram_num_embeddings"]))
+    for (category, tp_rule), by_dtype in sorted(buckets.items()):
+        remaining = dict(by_dtype)
+        if category.startswith("engram_table_layer_"):
+            layer = int(category.rsplit("_", 1)[1])
+            weight = remaining.pop("F8_E4M3")
+            scale = remaining.pop("F8_E8M0")
+            if remaining:
+                raise ValueError(f"unexpected M6 Engram table dtype {remaining}")
+            components.append({
+                "name": category + "_fp8_scale", "parameters": weight["logical_parameters"],
+                "stored_bytes": weight["global_stored_bytes"] + scale["global_stored_bytes"],
+                "scale_bytes": scale["global_stored_bytes"],
+                "dtype": "fp8_block", "tp_partition": "row_sharded_ceil",
+                "tp_units": table_rows[layer], "pp_partition": "requires_mapping",
+                "access_pattern": "engram_table", "layer_indices": [layer],
+                "source_id": "official-engram-row-layout",
+            })
+            continue
+        for weight_dtype, scale_dtype, result_dtype in (
+            ("I8", "F8_E8M0", "nvfp4"),
+            ("F8_E4M3", "F8_E8M0", "fp8_block"),
+        ):
+            if weight_dtype in remaining:
+                weight = remaining.pop(weight_dtype)
+                scale = remaining.pop(scale_dtype)
+                components.append({
+                    "name": re.sub(r"[^a-z0-9]+", "_", category.lower())
+                    + f"_{result_dtype}_{tp_rule}",
+                    "parameters": weight["logical_parameters"],
+                    "stored_bytes": weight["global_stored_bytes"] + scale["global_stored_bytes"],
+                    "scale_bytes": scale["global_stored_bytes"],
+                    "dtype": result_dtype, "tp_partition": tp_rule,
+                    "pp_partition": ("requires_mapping" if category in {"embed.weight", "head.weight"}
+                                     else "sharded"),
+                    "access_pattern": _component_group(category),
+                    "layer_indices": weight["layer_indices"],
+                    "source_id": "official-headers-research-tp",
+                })
+        for source_dtype, row in remaining.items():
+            dtype = {"BF16": "bf16", "F32": "fp32"}.get(source_dtype)
+            if dtype is None:
+                raise ValueError(f"unpaired M6 tensor dtype {category}/{source_dtype}")
+            components.append({
+                "name": re.sub(r"[^a-z0-9]+", "_", category.lower())
+                + f"_{dtype}_{tp_rule}",
+                "parameters": row["logical_parameters"],
+                "stored_bytes": row["global_stored_bytes"],
+                "dtype": dtype, "tp_partition": tp_rule,
+                "pp_partition": ("requires_mapping" if category in {"embed.weight", "head.weight", "final_norm"}
+                                 else "sharded"),
+                "access_pattern": _component_group(category),
+                "layer_indices": row["layer_indices"],
+                "source_id": "official-headers-research-tp",
+            })
+    return components
+
+
+def build() -> tuple[dict, dict, dict]:
+    if hashlib.sha256(CONFIG.read_bytes()).hexdigest() != CONFIG_SHA256:
+        raise ValueError("M6 raw official config snapshot changed")
+    config = json.loads(CONFIG.read_text())["text_config"]
+    source = json.loads(LEDGER.read_text())
+    if source["source_revision"] != REVISION or source["status"] != "source_only_runtime_unsupported":
+        raise ValueError("M6 source ledger identity changed")
+    components = _components(source["rows"], config)
+    loaded = sum(component["stored_bytes"] for component in components)
+    if loaded != source["loaded_text_bytes_global"]:
+        raise ValueError("M6 ModelSpec components do not conserve text checkpoint bytes")
+    rank = 0
+    for component in components:
+        if component["tp_partition"] == "row_sharded_ceil":
+            rows = component["tp_units"]
+            rank += ((rows + 7) // 8) * (component["stored_bytes"] // rows)
+        else:
+            rank += component["stored_bytes"] // (8 if component["tp_partition"] == "sharded" else 1)
+    if rank != source["loaded_text_bytes_max_tp8_rank"]:
+        raise ValueError("M6 ModelSpec components do not conserve TP8 rank bytes")
+    ratios = config["compress_ratios"][:config["num_hidden_layers"]]
+    if len(config["compress_ratios"]) != config["num_hidden_layers"] + config["num_nextn_predict_layers"]:
+        raise ValueError("M6 ratio list needs a separate DSpark tail")
+    source_root = f"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/{REVISION}"
+    profile = {
+        "schema_version": 1, "model_id": MODEL_ID,
+        "display_name": "DeepSeek-V4.1-Flash (source-only FP4/Engram profile)",
+        "sources": {
+            "official-v41-config": {"grade": "A", "reference": source_root + "/config.json",
+                                    "revision": REVISION, "notes": f"Exact local config SHA256 {CONFIG_SHA256}."},
+            "official-engram-row-layout": {"grade": "B", "reference": source_root + "/inference/model.py",
+                                          "notes": "Two TP-row-sharded FP8 tables; 256 weight+8 scale bytes per row, each rank allocates ceil(rows/TP)."},
+            "official-headers-research-tp": {"grade": "D", "reference": source_root + "/model.safetensors.index.json",
+                                             "notes": "Global tensor dtypes/shapes are exact from 48 pinned headers; TP8 per-expert repartition is the approved research map rather than official expert-ID placement."},
+        },
+        "hidden_size": config["hidden_size"], "intermediate_size": config["moe_intermediate_size"],
+        "num_layers": config["num_hidden_layers"],
+        "num_attention_heads": config["num_attention_heads"],
+        "num_key_value_heads": config["num_key_value_heads"],
+        "head_dim": config["head_dim"], "vocab_size": config["vocab_size"],
+        "max_position_embeddings": config["max_position_embeddings"],
+        "tie_word_embeddings": bool(config["tie_word_embeddings"]),
+        "activation": "swiglu", "sliding_window": config["sliding_window"],
+        "layer_types": ["sliding_attention"] * config["num_hidden_layers"],
+        "sparse_attention": {
+            "window_size": config["sliding_window"], "compress_ratios": ratios,
+            "compressed_dim": config["head_dim"], "indexer_dim": config["index_head_dim"],
+            "indexer_topk": config["index_topk"],
+            "indexer_layers": config["index_source_layer_ids"],
+            "kv_source_layers": config["kv_source_layer_ids"],
+            "index_cache_source_layers": config["kv_source_layer_ids"],
+            "overlap_compressor_layers": [], "indexer_compressor_layers": [],
+            "candidate_source_layer": config["candidate_source_layer_id"],
+            "candidate_topk_blocks": config["candidate_topk_blocks"],
+            "candidate_block_size": config["candidate_block_size"],
+            "encoder_layers": 20,
+            "compressed_entry_bytes": 288, "indexer_entry_bytes": 68,
+            "window_entry_bytes": 528,
+            "compressor_state_dtype": "fp32",
+            "hyperconnection_streams": config["hc_mult"],
+            "sinkhorn_iterations": config["hc_sinkhorn_iters"],
+            "q_lora_rank": config["q_lora_rank"], "o_lora_rank": config["o_lora_rank"],
+            "o_groups": config["o_groups"],
+        },
+        "engram": {
+            "layer_indices": config["engram_layer_ids"],
+            "rows_per_layer": config["engram_num_embeddings"],
+            "row_dim": config["engram_head_dim"],
+            "scale_bytes_per_row": config["engram_head_dim"] // 32,
+            "hashes_per_token_per_layer": (config["engram_max_ngram_size"] - 1)
+                                            * config["engram_n_heads"],
+            "ngram_sizes": [2, 3, 4], "hash_heads": config["engram_n_heads"],
+        },
+        "dtype": "fp8_block", "activation_dtype": "bf16", "kv_cache_dtype": "bf16",
+        "module_dtypes": {"attention": "fp8_block", "routed_expert": "nvfp4",
+                          "shared_expert": "fp8_block", "router": "fp32",
+                          "embedding": "bf16", "lm_head": "bf16"},
+        "shared_expert_intermediate_size": config["moe_intermediate_size"],
+        "explicit_shared_expert_runtime": True,
+        "shared_expert_output_gate": False,
+        "shared_expert_tp_partition": "replicated",
+        "moe": {"num_experts": config["n_routed_experts"],
+                "num_experts_per_tok": config["num_experts_per_tok"],
+                "moe_intermediate_size": config["moe_intermediate_size"],
+                "num_shared_experts": config["n_shared_experts"],
+                "num_moe_layers": config["num_hidden_layers"],
+                "routing": {"distribution": "uniform", "synthetic_mode": "token_layer_uniform",
+                            "seed": 0}},
+        "weight_components": components,
+        "notes": [
+            "Source-only ModelSpec: CED/CSA2, candidate index and Engram HBF execution explicitly reject until a dedicated runtime is implemented.",
+            "The 43-entry ratio list includes 3 excluded DSpark layers; only its first 40 backbone entries are represented.",
+            "Global text includes Engram 202,758,032,400B; TP8 maximum rank weight 64,818,563,336B from row-ceil tables and a research per-expert sharding map.",
+            "Main compressed KV 890B/token comes from four owning layers' 288B FP4 latents and 68B FP4 index keys with ratios 2,2,2,1; sliding window, partial state and Engram are extra.",
+            "Anonymous trace does not contain real n-gram hashes, expert routes, candidate index scores or image spans. Prefix-on state snapshots remain mandatory later.",
+        ],
+    }
+    psla = {"name": MODEL_ID, "model": MODEL_ID, "qps": 4,
+            "distribution": "uniform", "prefill_mean_len": 1024,
+            "prefill_range_len": 0, "decode_mean_len": 256,
+            "decode_range_len": 0, "decode_len_distribution": "uniform",
+            "first_token_latency": {"max": 10, "p50": 2, "p99": 3},
+            "decode_token_latency": {"max": 1, "p50": 0.05, "p99": 0.1}}
+    audit = {"model_id": MODEL_ID, "source_revision": REVISION,
+             "global_text_bytes": loaded, "rank_tp8_max_bytes": rank,
+             "component_count": len(components)}
+    return profile, psla, audit
+
+
+def main() -> None:
+    profile, psla, audit = build()
+    (ROOT / "data/models" / f"{MODEL_ID}.yaml").write_text(
+        yaml.safe_dump(profile, sort_keys=False, allow_unicode=True, width=100)
+    )
+    psla_dir = ROOT / "data/psla/hbf_arch_v1"
+    psla_dir.mkdir(parents=True, exist_ok=True)
+    (psla_dir / f"{MODEL_ID}.json").write_text(json.dumps(psla, indent=2) + "\n")
+    print(json.dumps(audit, indent=2))
+
+
+if __name__ == "__main__":
+    main()
