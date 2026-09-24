@@ -24,6 +24,8 @@ class UserRequest:
     decode_expert_histogram: dict[int, int] | list | None = None
     cache_salt: str | None = None
     reuse_group: str | None = None
+    session_root_id: str | None = None
+    source_timestamp: float | None = None
 
     def __post_init__(self):
         self.request_id = int(self.request_id)
@@ -37,6 +39,8 @@ class UserRequest:
             self.arrival_time = float(self.arrival_time)
         if self.inter_arrival_time is not None:
             self.inter_arrival_time = float(self.inter_arrival_time)
+        if self.source_timestamp is not None:
+            self.source_timestamp = float(self.source_timestamp)
         if self.turn is not None:
             self.turn = int(self.turn)
         if self.hash_ids is not None:
@@ -66,6 +70,8 @@ class UserRequest:
             decode_expert_histogram=self.decode_expert_histogram,
             cache_salt=self.cache_salt,
             reuse_group=self.reuse_group,
+            session_root_id=self.session_root_id,
+            source_timestamp=self.source_timestamp,
         )
         request.tqdm_submit_func = tqdm_submit_func
         return request

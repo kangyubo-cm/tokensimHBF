@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import argparse
 import json
+import tempfile
 import unittest
 from dataclasses import replace
+from pathlib import Path
 from types import SimpleNamespace
 
 import simpy
@@ -12,11 +15,13 @@ import simpy
 from TokenSim.config.cache_config import CacheConfig
 from TokenSim.config.config import ClusterConfig, WorkerGroupConfig
 from TokenSim.config.layers import LINEAR, LinearAttentionSpec
+from TokenSim.config.parallel_config import ParallelConfig
 from TokenSim.config.psla_config import MetricData, PSLAConfig
 from TokenSim.errors import ConfigurationError
 from TokenSim.llm.llm_engine import LLMEngine
 from TokenSim.llm.llm_request import Request, reset_g_time
 from TokenSim.placement.policies import DataParallelWorkerPool, RoundRobinWorkerPool
+from TokenSim.workload.loaders import load_workload
 from tests.hardware_fixtures import test_device, test_hardware, test_model
 from util.request import LLMSource
 
@@ -29,8 +34,8 @@ class CampaignCoreHooksTest(unittest.TestCase):
         model = test_model("CampaignModel", hidden_size=64, intermediate_size=128, num_layers=2,
                            num_attention_heads=4)
         cluster = ClusterConfig(
-            num_workers=1, networks={"net1": "ethernet-test"},
-            worker_groups=[WorkerGroupConfig(role="hybrid", hardware="CampaignGPU", num_workers=1,
+            num_workers=2, networks={"net1": "ethernet-test"},
+            worker_groups=[WorkerGroupConfig(role="hybrid", hardware="CampaignGPU", num_workers=2,
                                              network="net1")],
         )
         psla = PSLAConfig(
@@ -44,23 +49,38 @@ class CampaignCoreHooksTest(unittest.TestCase):
             env=env, block_size=16, batching="paged-attn",
             kv_transfer_config=cluster.effective_kv_transfer(),
             psla_config=psla, cluster_config=cluster,
+            parallel_config=ParallelConfig(data_parallel_size=2),
             hardware=test_hardware(device, models=[model]),
             prefill_worker_pool_type="round_robin", decode_worker_pool_type="round_robin",
             max_parallem_sum=4, latency_backend_type="analytical",
             prefix_cache_enabled=False,
+            dp_affinity_policy="stable_hash",
         )
         events: list[dict] = []
         engine.set_campaign_event_sink(events.append)
-        requests = [
-            Request(0, 32, 1, block_size=16, arrival_timestamp=0.0),
-            Request(1, 32, 3, block_size=16, arrival_timestamp=0.001),
-        ]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "two_turns.jsonl"
+            rows = [
+                {"request_id": 0, "timestamp": 0.0, "source_timestamp": 0.0,
+                 "input_length": 32, "output_length": 1, "chat_id": "turn-a",
+                 "parent_chat_id": "-1", "session_root_id": "root-7"},
+                {"request_id": 1, "timestamp": 0.001, "source_timestamp": 0.0005,
+                 "input_length": 32, "output_length": 3, "chat_id": "turn-b",
+                 "parent_chat_id": "turn-a", "session_root_id": "root-7"},
+            ]
+            path.write_text("\n".join(json.dumps(row) for row in rows) + "\n")
+            args = argparse.Namespace(
+                workload_type="qwen_jsonl", dataset_path=str(path), request_count=2,
+                dataset_skip_count=0, random_seed=0,
+                trace_timestamp_scale=None, trace_target_qps=None,
+            )
+            requests = load_workload(args, psla).to_requests(block_size=16)
         env.process(LLMSource(env, engine, requests, qps=1, distribution="uniform"))
         env.run()
         engine.raise_if_failed()
 
         self.assertTrue(all(req.is_done for req in requests))
-        self.assertFalse(engine.workers[0].step_log)
+        self.assertTrue(all(not worker.step_log for worker in engine.workers))
         self.assertEqual([e["sequence"] for e in events], list(range(1, len(events) + 1)))
         self.assertEqual([e["event_type"] for e in events].count("request_arrival"), 2)
         self.assertEqual([e["event_type"] for e in events].count("request_final"), 2)
@@ -69,8 +89,15 @@ class CampaignCoreHooksTest(unittest.TestCase):
         self.assertEqual(finals[0]["produced_output_tokens"], 1)
         self.assertIsNone(finals[0]["tpot_s"])
         self.assertEqual(finals[1]["produced_output_tokens"], 3)
+        self.assertEqual(finals[1]["source_arrival_s"], 0.0005)
         self.assertGreater(finals[1]["completion_s"], finals[1]["first_token_s"])
-        self.assertFalse(engine.workers[0].cache_config.prefix_caching)
+        self.assertEqual(finals[0]["assigned_replica_id"], finals[1]["assigned_replica_id"])
+        self.assertEqual([req.session_root_id for req in requests], ["root-7", "root-7"])
+        arrivals = {e["payload"]["id"]: e["payload"] for e in events if e["event_type"] == "request_arrival"}
+        self.assertEqual(arrivals[1]["arrival_s"], 0.001)
+        self.assertEqual(arrivals[1]["source_arrival_s"], 0.0005)
+        self.assertEqual(arrivals[1]["session_root_id"], "root-7")
+        self.assertTrue(all(not worker.cache_config.prefix_caching for worker in engine.workers))
         json.dumps(events)
 
     def test_stable_dp_affinity_uses_session_root(self):
