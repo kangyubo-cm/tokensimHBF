@@ -51,6 +51,7 @@ class MemorySystemProfile:
     primary_shared_bus_bytes_per_s: float
     share_primary_entry: bool
     cache_policy: str
+    activation_schedule: str
     prefetch_policy: str
     overlap_policy: str
     plane_mapping: str
@@ -85,6 +86,8 @@ class MemorySystemProfile:
     def validate(self) -> None:
         if self.mode not in {"hbf_sram", "h3_hbm_hbf"} or self.cache_policy != "lru":
             raise ConfigurationError("this memory path supports hbf_sram or h3_hbm_hbf with lru")
+        if self.activation_schedule != "token_tile_through_all_layers":
+            raise ConfigurationError("activation schedule would need a different live-workspace ledger")
         if self.mode == "h3_hbm_hbf":
             if (self.hbm_cache_bytes_per_stack is None or self.hbm_cache_bytes_per_stack <= 0
                     or self.hbm_array_read_bytes_per_s is None or self.hbm_array_read_bytes_per_s <= 0
@@ -187,8 +190,15 @@ class HbfSramMemorySystem:
             * dtype_bytes(model.activation_dtype)
         )
         self.state_bytes_per_layer = self.matrix_state_bytes_per_layer + self.conv_state_bytes_per_layer
+        # Two hidden buffers persist while this token tile crosses all layers.
+        # GDN2 projections and SwiGLU FFN temporaries have disjoint lifetimes;
+        # reserve the larger live phase, including the FFN down-output tile.
+        linear_temporaries = model.linear_attention.input_projection_features(1)
+        ffn_temporaries = (
+            model.ffn_projection_count * model.intermediate_size + model.hidden_size
+        )
         self.activation_workspace_bytes_per_token = math.ceil(
-            (model.linear_attention.input_projection_features(1) + 2 * model.hidden_size)
+            (2 * model.hidden_size + max(linear_temporaries, ffn_temporaries))
             * dtype_bytes(model.activation_dtype)
         )
         self.weight_tiles = self._weight_tiles()
@@ -289,13 +299,14 @@ class HbfSramMemorySystem:
         seed = int.from_bytes(hashlib.sha256(block_identity.encode()).digest()[:8], "big")
         return self._splitmix64(seed ^ offset ^ self.profile.embedding_seed) % self.model.vocab_size
 
-    def _embedding_accesses(self, requests: list[Any]) -> tuple[list[tuple[int, int, int]], int]:
+    def _embedding_accesses(
+        self, members: list[tuple[Any, int, int]]
+    ) -> tuple[list[tuple[int, int, int]], int]:
         """(stack, unique-row logical bytes, unique physical page bytes)."""
         rows: set[int] = set()
         requested = 0
-        for req in requests:
-            start = int(req.num_computed_tokens)
-            for position in range(start, start + int(req.step_tokens)):
+        for req, count, start in members:
+            for position in range(start, start + count):
                 rows.add(self._synthetic_embedding_row(req, position))
                 requested += 1
         page = self.profile.page_bytes
@@ -347,17 +358,19 @@ class HbfSramMemorySystem:
         return limit
 
     @staticmethod
-    def _token_bins(requests: Iterable[Any], limit: int) -> list[tuple[list[tuple[Any, int]], int]]:
+    def _token_bins(requests: Iterable[Any], limit: int) -> list[tuple[list[tuple[Any, int, int]], int]]:
         bins = []
-        current: list[tuple[Any, int]] = []
+        current: list[tuple[Any, int, int]] = []
         used = 0
         for req in requests:
             remaining = int(req.step_tokens)
+            position = int(req.num_computed_tokens)
             while remaining:
                 take = min(remaining, limit - used)
-                current.append((req, take))
+                current.append((req, take, position))
                 used += take
                 remaining -= take
+                position += take
                 if used == limit:
                     bins.append((current, used))
                     current, used = [], 0
@@ -371,20 +384,23 @@ class HbfSramMemorySystem:
             return ready_s
         transfer = self.fabric.transfer(stack=stack, direction=direction,
                                         logical_bytes=bytes_, ready_s=ready_s,
-                                        physical_media_bytes=physical_media_bytes)
+                                        physical_media_bytes=physical_media_bytes,
+                                        aggregate=True)
         self._record_reservations(transfer.reservations, tensor_class)
         self.stats[f"physical_page_{'read' if direction == 'read' else 'write'}_bytes"] += transfer.physical_media_bytes
         self.stats[f"h2f_{'read' if direction == 'read' else 'write'}_bytes"] += bytes_
         return transfer.completion_s
 
-    def _transfer_embedding_batch(self, requests: list[Any], ready_s: float) -> tuple[float, int]:
-        accesses, local_logical = self._embedding_accesses(requests)
+    def _transfer_embedding_batch(
+        self, members: list[tuple[Any, int, int]], ready_s: float
+    ) -> tuple[float, int]:
+        accesses, local_logical = self._embedding_accesses(members)
         if not accesses:
             return ready_s, local_logical
         transfers = self.fabric.transfer_many([
             (stack, "read", logical, ready_s, None, physical)
             for stack, logical, physical in accesses
-        ])
+        ], aggregate=True)
         for transfer in transfers:
             self._record_reservations(transfer.reservations, "token_embedding")
             self.stats["physical_page_read_bytes"] += transfer.physical_media_bytes
@@ -438,7 +454,7 @@ class HbfSramMemorySystem:
             reads.append((stack, "read", bytes_, ready_s))
         cursor = ready_s
         if writes:
-            transfers = self.fabric.transfer_many(writes)
+            transfers = self.fabric.transfer_many(writes, aggregate=True)
             for transfer, tensor_class in zip(transfers, write_classes):
                 self._record_reservations(transfer.reservations, tensor_class)
                 self.stats["physical_page_write_bytes"] += transfer.physical_media_bytes
@@ -447,7 +463,7 @@ class HbfSramMemorySystem:
         if reads:
             transfers = self.fabric.transfer_many([
                 (stack, direction, amount, cursor) for stack, direction, amount, _ in reads
-            ])
+            ], aggregate=True)
             for transfer in transfers:
                 self._record_reservations(transfer.reservations, "weights")
                 self.stats["physical_page_read_bytes"] += transfer.physical_media_bytes
@@ -481,14 +497,26 @@ class HbfSramMemorySystem:
         self._record_near_occupancy()
         return cursor
 
-    def process_step(self, requests: list[Any], start_s: float, baseline_latency_s: float) -> dict[str, Any]:
+    def process_step(
+        self, requests: list[Any], start_s: float, baseline_latency_s: float,
+        *, lm_head_latency_s: float = 0.0,
+    ) -> dict[str, Any]:
         if not requests:
             return {"exposed_stall_s": 0.0}
+        if lm_head_latency_s < 0 or lm_head_latency_s > baseline_latency_s + 1e-12:
+            raise ConfigurationError("LM-head compute budget must fit the baseline step")
         total_tokens = sum(int(req.step_tokens) for req in requests)
         kinds = {"prefill" if req.is_prefill else "decode" for req in requests}
         self._step_phase = next(iter(kinds)) if len(kinds) == 1 else "mixed"
         self._step_resources = {}
         bins = self._token_bins(requests, self._max_token_tile())
+        sample_bins = [any(
+            not req.is_prefill or position + count >= req.context_len
+            for req, count, position in members
+        ) for members, _ in bins]
+        head_budget = lm_head_latency_s if any(sample_bins) else 0.0
+        head_per_output_bin = head_budget / sum(sample_bins) if head_budget else 0.0
+        layer_budget = baseline_latency_s - head_budget
         cursor = start_s
         local_read_bytes = 0
         local_write_bytes = 0
@@ -496,18 +524,20 @@ class HbfSramMemorySystem:
         step_remote_write_before = self.stats["physical_page_write_bytes"]
         self.stats["steps"] += 1
         self.stats["internal_token_tiles"] += len(bins)
-        cursor = self._shrink_for_tile(max(n for _, n in bins), cursor)
-        cursor, embedding_bytes = self._transfer_embedding_batch(requests, cursor)
-        local_read_bytes += embedding_bytes
-
-        for layer, weight_tiles in enumerate(self.weight_tiles):
-            for members, token_count in bins:
+        # A token tile traverses the *whole* model before the next tile is
+        # admitted. Thus its input/output hidden buffer can be reused in place
+        # and no other bin's activations are silently parked in host/HBF.
+        for (members, token_count), samples in zip(bins, sample_bins):
+            cursor = self._shrink_for_tile(token_count, cursor)
+            cursor, embedding_bytes = self._transfer_embedding_batch(members, cursor)
+            local_read_bytes += embedding_bytes
+            for layer, weight_tiles in enumerate(self.weight_tiles):
                 cursor = self._shrink_for_tile(token_count, cursor)
                 for offset in range(0, len(weight_tiles), self.profile.stacks):
                     wave = weight_tiles[offset: offset + self.profile.stacks]
                     cursor = self._fetch_weight_wave(wave, cursor)
                     local_read_bytes += sum(bytes_ for _, _, bytes_ in wave)
-                for req, _ in members:
+                for req, _, _ in members:
                     stack = (req.id + layer) % self.profile.stacks
                     for tensor_class, size, counter_prefix in (
                         ("linear_state", self.matrix_state_bytes_per_layer, "state"),
@@ -528,7 +558,7 @@ class HbfSramMemorySystem:
                         local_write_bytes += size
                 # Baseline kernel cost is paid exactly once across all layer
                 # and token tiles; near-memory bus demand may expose more.
-                kernel_s = baseline_latency_s * token_count / total_tokens / self.model.num_layers
+                kernel_s = layer_budget * token_count / total_tokens / self.model.num_layers
                 bus = self.fabric.primary_access(
                     cursor, read_bytes=local_read_bytes, write_bytes=local_write_bytes
                 )
@@ -536,19 +566,18 @@ class HbfSramMemorySystem:
                 cursor = max(cursor + kernel_s, max((r.end_s for r in bus), default=cursor))
                 local_read_bytes = 0
                 local_write_bytes = 0
-        samples = any(
-            not req.is_prefill or req.num_computed_tokens + req.step_tokens >= req.context_len
-            for req in requests
-        )
-        if samples:
-            output_read = 0
-            for offset in range(0, len(self.output_tiles), self.profile.stacks):
-                wave = self.output_tiles[offset: offset + self.profile.stacks]
-                cursor = self._fetch_weight_wave(wave, cursor)
-                output_read += sum(bytes_ for _, _, bytes_ in wave)
-            bus = self.fabric.primary_access(cursor, read_bytes=output_read)
-            self._record_reservations(bus, "weights")
-            cursor = max(cursor, max((r.end_s for r in bus), default=cursor))
+            if samples:
+                output_read = 0
+                for offset in range(0, len(self.output_tiles), self.profile.stacks):
+                    wave = self.output_tiles[offset: offset + self.profile.stacks]
+                    cursor = self._fetch_weight_wave(wave, cursor)
+                    output_read += sum(bytes_ for _, _, bytes_ in wave)
+                bus = self.fabric.primary_access(cursor, read_bytes=output_read)
+                self._record_reservations(bus, "weights")
+                cursor = max(
+                    cursor + head_per_output_bin,
+                    max((r.end_s for r in bus), default=cursor),
+                )
         exposed = max(0.0, cursor - start_s - baseline_latency_s)
         self.stats["exposed_stall_s"] += exposed
         # Full cumulative per-stack counters remain in snapshot(); the regular
@@ -624,6 +653,7 @@ class HbfSramMemorySystem:
         return {
             "source_id": self.profile.source_id,
             "architecture_id": self.profile.architecture_id,
+            "lm_head_compute_budget_s": head_budget,
             "cost_status": "analytical_prediction",
             "embedding_page_status": "deterministic_synthetic_hash_rows",
             "internal_token_tiles": len(bins),
@@ -664,10 +694,14 @@ class HbfSramMemorySystem:
             "media_bus_busy_s_per_stack": [item.shared_read_write_channel.busy_s for item in self.fabric.media],
             "media_plane_busy_s_per_stack": [sum(item.plane_busy_s) for item in self.fabric.media],
             "gpu_shared_entry_busy_s": self.fabric.shared_entry.busy_s,
+            "resource_wave_template_hits": self.fabric.template_hit_count,
+            "resource_wave_template_misses": self.fabric.template_miss_count,
+            "resource_wave_busy_fallbacks": self.fabric.template_busy_fallback_count,
             "gc_status": self.profile.gc_status,
             "energy_status": "not_modeled: HBF/SRAM/H2F dynamic and static energy lack component parameters",
             "prefetch_policy": self.profile.prefetch_policy,
             "overlap_policy": self.profile.overlap_policy,
+            "activation_schedule": self.profile.activation_schedule,
         }
 
     def residency_ledger(self, rank_id: int) -> dict[str, Any]:
@@ -737,7 +771,7 @@ class HbfSramMemorySystem:
             ),
             "cache_object_bytes_max": None,
             "minimum_tile_bytes": self.activation_workspace_bytes_per_token,
-            "live_interval": "current_layer_token_tile",
+            "live_interval": "one_token_tile_across_all_model_layers; hidden_ping_pong_plus_max_layer_temporary",
             "dirty_writeback": "none",
             "source_id": "analytical:gdn2-activation-geometry", "evidence_grade": "D",
         })
@@ -778,6 +812,7 @@ class HbfSramMemorySystem:
                 "plane_mapping": self.profile.plane_mapping,
                 "prefetch": self.profile.prefetch_policy,
                 "overlap": self.profile.overlap_policy,
+                "activation_schedule": self.profile.activation_schedule,
                 "gc": self.profile.gc_status,
             },
             "rows": rows,

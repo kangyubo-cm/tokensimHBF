@@ -39,6 +39,7 @@ class CampaignMemoryPathTest(unittest.TestCase):
                          self.device.memory_capacity_bytes.value)
         self.assertEqual(self.device.tier_for("weights"), "hbf")
         system = HbfSramMemorySystem(self.profile, self.model, self.device)
+        self.assertEqual(system.activation_workspace_bytes_per_token, 38_656)
         ledger = system.residency_ledger(rank_id=0)
         self.assertEqual(ledger["schema_version"], "hbf-residency-v1")
         self.assertEqual(sum(r["rank_stored_bytes"] for r in ledger["rows"]
@@ -106,6 +107,54 @@ class CampaignMemoryPathTest(unittest.TestCase):
         self.assertLess(concurrent_finish, serial_cursor)
         self.assertEqual(wave.stats["physical_page_read_bytes"],
                          serial.stats["physical_page_read_bytes"])
+
+    def test_idle_template_matches_detailed_three_step_path(self):
+        fast = HbfSramMemorySystem(self.profile, self.model, self.device)
+        slow = HbfSramMemorySystem(self.profile, self.model, self.device)
+        slow.fabric.enable_idle_templates = False
+
+        def simulate(system):
+            req = Request(44, 32, 4, block_size=16)
+            now = 0.0
+            rows = []
+            for step in range(3):
+                if step:
+                    req.generation_idx = step
+                    req.num_computed_tokens = 31 + step
+                row = system.process_step([req], now, 0.001)
+                rows.append(row)
+                now += 0.001 + row["exposed_stall_s"]
+            return rows, system.snapshot()
+
+        fast_rows, fast_snapshot = simulate(fast)
+        slow_rows, slow_snapshot = simulate(slow)
+        for a, b in zip(fast_rows, slow_rows):
+            self.assertAlmostEqual(a["exposed_stall_s"], b["exposed_stall_s"], places=11)
+            self.assertEqual(a["physical_page_read_bytes"], b["physical_page_read_bytes"])
+            self.assertEqual(a["physical_page_write_bytes"], b["physical_page_write_bytes"])
+            self.assertEqual(a["cache_occupancy_bytes_per_stack"],
+                             b["cache_occupancy_bytes_per_stack"])
+        for key in ("physical_page_read_bytes", "physical_page_write_bytes",
+                    "logical_state_write_bytes", "logical_conv_state_write_bytes"):
+            self.assertEqual(fast_snapshot[key], slow_snapshot[key])
+        self.assertGreater(fast.fabric.template_hit_count, 0)
+        self.assertEqual(slow.fabric.template_hit_count, 0)
+
+    def test_large_prefill_uses_whole_model_token_tile_pipeline(self):
+        system = HbfSramMemorySystem(self.profile, self.model, self.device)
+        limit = system._max_token_tile()
+        request = Request(55, limit + 1, 1, block_size=16)
+        result = system.process_step([request], 0.0, 0.001)
+        self.assertEqual(result["internal_token_tiles"], 2)
+        self.assertEqual(system.stats["logical_embedding_read_bytes"],
+                         (limit + 1) * system.embedding_row_bytes)
+        self.assertTrue(all(value <= 40 << 20 for value in
+                            system.snapshot()["near_occupancy_peak_bytes_per_stack"]))
+        self.assertFalse(any(
+            row["resource_kind"] == "hbf_planes" and row["tensor_class"] == "activation_workspace"
+            for row in result["resource_events"]
+        ))
+        self.assertGreater(result["physical_page_read_bytes"], 0)
 
     def test_short_step_charges_remote_weights_and_dirty_state(self):
         system = HbfSramMemorySystem(self.profile, self.model, self.device)
