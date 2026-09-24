@@ -124,7 +124,11 @@ def verify_formal(*, manifest_file: Path, case_id: str, approval_file: Path,
         _verify_file(item.get("approved_spec_file"), item.get("approved_spec_sha256"),
                      label + " approved spec")
     for key_file, key_sha, label in (("model_psla_file", "model_psla_sha256", "model PSLA"),
-                                     ("cluster_file", "cluster_sha256", "cluster")):
+                                     ("cluster_file", "cluster_sha256", "cluster"),
+                                     ("memory_system_profile_file", "memory_system_profile_sha256",
+                                      "memory system")):
+        if label == "memory system" and case["architecture"]["id"] not in {"A2", "A3"}:
+            continue
         _verify_file(case["runtime"].get(key_file), case["runtime"].get(key_sha), label)
     _verify_file(case["tensor_residency_ledger"].get("file"),
                  case["tensor_residency_ledger"].get("sha256"), "tensor ledger")
@@ -156,10 +160,13 @@ def case_argv(case: dict[str, Any], result_dir: Path) -> list[str]:
         "--verbose", "none", "--data_root", runtime["data_root"],
         "--latency_backend", runtime["latency_backend"],
         "--latency_fallback", runtime["latency_fallback"],
-        "--operator_backend", runtime["operator_backend"],
         "--decode_attention_grouping", runtime["decode_attention_grouping"],
         "--results_path", str(result_dir),
     ]
+    if runtime.get("operator_backend") is not None:
+        argv += ["--operator_backend", runtime["operator_backend"]]
+    if runtime.get("memory_system_profile_file") is not None:
+        argv += ["--memory_system_profile", runtime["memory_system_profile_file"]]
     return argv
 
 
