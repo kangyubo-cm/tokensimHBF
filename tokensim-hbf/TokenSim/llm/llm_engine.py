@@ -29,6 +29,7 @@ from TokenSim.kv_transfer import (
 from TokenSim.config.serving import ServingOverheads
 from TokenSim.hardware import HardwareContext
 from TokenSim.hardware.campaign_memory import HbfSramMemorySystem, MemorySystemProfile
+from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
 from TokenSim.hardware.placement import build_topology_placement
 from TokenSim.hardware.topology import TopologyPlacement
 from TokenSim.latency import build_latency_backend, effective_fallback
@@ -211,13 +212,22 @@ class LLMWorker(Worker):
             expert_placement=self.expert_placement,
             prefix_cache_enabled=prefix_cache_enabled,
         )
-        self.memory_system = (
-            HbfSramMemorySystem(
+        if memory_system_profile is None:
+            self.memory_system = None
+        elif model_spec.is_moe and model_spec.is_hybrid:
+            if self.parallel_config.enable_expert_parallel:
+                raise ConfigurationError("hybrid HBF path currently requires EP=1")
+            self.memory_system = HybridMoeMemorySystem(
+                memory_system_profile, model_spec, self.device,
+                tensor_parallel_size=self.parallel_config.tensor_parallel_size,
+                tp_rank=self.tp_rank,
+            )
+        else:
+            self.memory_system = HbfSramMemorySystem(
                 memory_system_profile, model_spec, self.device,
                 tensor_parallel_size=self.parallel_config.tensor_parallel_size,
                 pipeline_parallel_size=self.parallel_config.pipeline_parallel_size,
-            ) if memory_system_profile is not None else None
-        )
+            )
         self._pending_resource_events: list[dict[str, Any]] = []
         self._pending_memory_counter: dict[str, Any] | None = None
         # The operator kernel consumes a near-memory tile. HBF backing
@@ -346,8 +356,13 @@ class LLMWorker(Worker):
                 self.engine.record_request_completion("prefill", request)
             if request.is_done:
                 self.engine.record_request_completion("decode", request)
-                if getattr(self, "memory_system", None) is not None:
-                    self.memory_system.release_request(request.id)
+                peers = (
+                    self.engine.memory_peers(self)
+                    if hasattr(self.engine, "memory_peers") else [self]
+                )
+                for worker in peers:
+                    if getattr(worker, "memory_system", None) is not None:
+                        worker.memory_system.release_request(request.id)
 
     def estimate_transfer_latency(self, remote_id: int, num_blocks: int) -> float:
         """Seconds to move ``num_blocks`` KV blocks to another worker."""
@@ -462,9 +477,28 @@ class LLMWorker(Worker):
         if self.memory_system is None:
             return baseline
         head_us = getattr(self.latency_backend, "last_step", {}).get("components_us", {}).get("lm_head", 0.0)
-        memory = self.memory_system.process_step(
-            requests, self.env.now, baseline, lm_head_latency_s=head_us * 1e-6
-        )
+        if isinstance(self.memory_system, HybridMoeMemorySystem):
+            per_rank = []
+            for worker in self.engine.memory_peers(self):
+                memory = worker.memory_system.process_step(
+                    requests, self.env.now, baseline, lm_head_latency_s=head_us * 1e-6,
+                    expert_ids_by_layer=self.latency_backend.moe_expert_ids_by_layer,
+                )
+                worker._pending_resource_events = memory.pop("resource_events")
+                worker._pending_memory_counter = memory.pop("counter")
+                per_rank.append((worker.global_rank, memory))
+            critical_memory = max(per_rank, key=lambda item: item[1]["exposed_stall_s"])[1]
+            self.latency_backend.last_step["campaign_memory"] = {
+                **critical_memory,
+                "tp_rank_exposed_stall_s": {
+                    str(rank): data["exposed_stall_s"] for rank, data in per_rank
+                },
+            }
+            return baseline + critical_memory["exposed_stall_s"]
+        else:
+            memory = self.memory_system.process_step(
+                requests, self.env.now, baseline, lm_head_latency_s=head_us * 1e-6
+            )
         self._pending_resource_events = memory.pop("resource_events")
         self._pending_memory_counter = memory.pop("counter")
         self.latency_backend.last_step["campaign_memory"] = memory
@@ -531,7 +565,10 @@ class LLMWorker(Worker):
             phase = "mixed" if prefill_tokens and decode_tokens else "prefill" if prefill_tokens else "decode"
             self.engine.emit_campaign_event("operator", {
                 "operator": "step_composition",
-                "kind": "gdn2_recurrent_block" if self.memory_system else "step_composition",
+                "kind": (
+                    "hybrid_gdn_moe" if isinstance(self.memory_system, HybridMoeMemorySystem)
+                    else "gdn2_recurrent_block" if self.memory_system else "step_composition"
+                ),
                 "layer": None,
                 "layer_count": self.model_spec.num_layers,
                 "phase": phase,
@@ -564,14 +601,17 @@ class LLMWorker(Worker):
                 "indexer_bytes": None,
                 "tensor_class": "mixed_operator_work",
             }, worker=self, sim_time_s=start)
-            for resource in self._pending_resource_events:
-                self.engine.emit_campaign_event("resource", resource, worker=self, sim_time_s=start)
-            if self._pending_memory_counter is not None:
-                self.engine.emit_campaign_event(
-                    "counter", self._pending_memory_counter, worker=self, sim_time_s=start
-                )
-        self._pending_resource_events = []
-        self._pending_memory_counter = None
+            for worker in self.engine.memory_peers(self):
+                for resource in worker._pending_resource_events:
+                    self.engine.emit_campaign_event("resource", resource, worker=worker, sim_time_s=start)
+                if worker._pending_memory_counter is not None:
+                    self.engine.emit_campaign_event(
+                        "counter", worker._pending_memory_counter, worker=worker,
+                        sim_time_s=start,
+                    )
+        for worker in self.engine.memory_peers(self):
+            worker._pending_resource_events = []
+            worker._pending_memory_counter = None
         if self.engine.campaign_event_sink is None or self.engine.retain_step_log:
             self.step_log.append(row)
 
@@ -746,7 +786,8 @@ class LLMEngine(Worker):
                 if memory is None:
                     continue
                 capabilities = (
-                    ("gdn2_state_spill", "modeled", None),
+                    (("hybrid_gdn_moe_kv" if isinstance(memory, HybridMoeMemorySystem)
+                      else "gdn2_state_spill"), "modeled", None),
                     ("embedding_page_access_model", "modeled",
                      "deterministic synthetic rows from block hashes and token positions; no cross-step embedding cache"),
                     ("embedding_real_token_ids", "not_modeled",
@@ -755,6 +796,15 @@ class LLMEngine(Worker):
                     ("hbf_component_energy", "not_modeled", "dynamic/static component energy parameters unavailable"),
                     ("prefix_state_snapshot", "not_modeled", "first-round prefix cache is disabled"),
                 )
+                if isinstance(memory, HybridMoeMemorySystem):
+                    capabilities += (
+                        ("moe_token_layer_uniform", "modeled",
+                         "deterministic independent uniform top-k; production expert routes are unavailable"),
+                        ("mixed_fp8_weight_components", "modeled",
+                         "per-module FP8/BF16/FP32 ledger includes 128x128 quantization scales"),
+                        ("scale_tile_colocation", "modeled",
+                         "scale bytes are packed into the associated weight cache tile; page locality is an analytical assumption"),
+                    )
                 for name, status, reason in capabilities:
                     self.emit_campaign_event("capability", {
                         "component": name, "status": status, "reason": reason,
@@ -883,6 +933,14 @@ class LLMEngine(Worker):
         if self.parallel_config.data_parallel_size > 1:
             return DataParallelWorkerPool(workers, pool_cls, affinity_policy=self.dp_affinity_policy)
         return pool_cls(workers)
+
+    def memory_peers(self, worker: LLMWorker) -> list[LLMWorker]:
+        if not isinstance(getattr(worker, "memory_system", None), HybridMoeMemorySystem):
+            return [worker]
+        return [
+            peer for peer in self.workers
+            if peer.dp_rank == worker.dp_rank and peer.pp_rank == worker.pp_rank
+        ]
 
     def _is_schedulable_worker(self, worker: LLMWorker) -> bool:
         if self.parallel_config.world_size == 1:
