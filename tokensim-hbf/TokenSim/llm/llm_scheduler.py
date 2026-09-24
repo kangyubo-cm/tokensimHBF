@@ -224,7 +224,12 @@ class LLMPagedAttnScheduler(LLMScheduler):
             prefix_caching=getattr(self.cache_config, "prefix_caching", True),
             watermark=0.0 if kv_allocation_mode == "scheduled" else 0.01,
             cache_policy="vllm" if kv_allocation_mode == "scheduled" else "legacy",
-            zero_token_kv=self.cache_config.size_per_token == 0,
+            # A pure sliding-window stage has no *growing* KV bytes but still
+            # owns windowed KV and must keep its historical block behavior.
+            zero_token_kv=(
+                self.cache_config.full_layers_per_rank == 0
+                and self.cache_config.sliding_layers_per_rank == 0
+            ),
         )
 
         self.max_occupy_ratio = max_occupy_ratio
