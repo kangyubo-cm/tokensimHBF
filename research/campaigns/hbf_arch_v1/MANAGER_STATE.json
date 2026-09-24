@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "session2 migrate current campaign/env to /home/kyb; joint M4 A2/A3 runnable batch; one concentrated manager review then first ready subset",
+  "next_action": "joint M4 candidate: correct cross-bin activation budget, exact storage scheduling acceleration, one batch equivalence check, then ready formal subset",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -31,7 +31,7 @@
     "target_workers": 20,
     "memory_budget_bytes": 192000000000
   },
-  "updated_at": "2026-09-24T17:12:10.900275+00:00",
+  "updated_at": "2026-09-24T17:45:35.190967+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -78,9 +78,9 @@
   "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
   "remote_environment": {
     "python": "3.10.12",
-    "executable": "/mnt/n0n1/kyb/envs/vllm024/bin/python",
-    "formal_environment_regression_pending": true,
-    "status": "old /mnt environment superseded; session2 establishing CPU environment under /home/kyb"
+    "executable": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python",
+    "site_packages": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/lib/python3.10/site-packages",
+    "formal_environment_regression_pending": true
   },
   "model_source_locks": {
     "M4": "sources/GDN2_SOURCE_LOCK.json"
@@ -97,7 +97,7 @@
     "all_task_files_under_home_kyb": true,
     "old_mnt_rule_superseded": true,
     "migration_owner": "session2",
-    "migration_status": "ordered; receipt pending",
+    "migration_status": "home campaign/env independently confirmed; session2 reports old current-task archive/marker removed; no live old-root entry",
     "speed_policy": "runnable batch delivery, single focused review, reuse passed evidence, defer clearly labeled nonessential metrics",
     "first_target_subset": "M4:A2/A3 x four traces, 8 cases; ready subset may run before all eight ready"
   },
@@ -112,5 +112,17 @@
     },
     "evidence": "research_assumption_grade_D; not H3 measurement",
     "independent_constraints_not_additive": true
+  },
+  "concentrated_m4_review": {
+    "source_commits": [
+      "77107b994d3d2d98f127e6748546a7919006d4de",
+      "904f5fdb7b84732c5800dee488350d7a5cf1cbe1"
+    ],
+    "checks": 73,
+    "initial_adapter_errors": 2,
+    "manager_fixed_optional_memory_system_getattr": true,
+    "affected_debug_tests_passed": 3,
+    "remaining_material_issue": "layer-major token tiling needs persistent cross-bin activation buffer accounting",
+    "performance_issue": "A2 old 16-token simulator time10.769s; e801 vectorized path faster but exact repeated-wave caching requested"
   }
 }

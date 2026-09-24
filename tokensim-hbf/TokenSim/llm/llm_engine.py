@@ -346,8 +346,9 @@ class LLMWorker(Worker):
                 self.engine.record_request_completion("prefill", request)
             if request.is_done:
                 self.engine.record_request_completion("decode", request)
-                if self.memory_system is not None:
-                    self.memory_system.release_request(request.id)
+                memory_system = getattr(self, "memory_system", None)
+                if memory_system is not None:
+                    memory_system.release_request(request.id)
 
     def estimate_transfer_latency(self, remote_id: int, num_blocks: int) -> float:
         """Seconds to move ``num_blocks`` KV blocks to another worker."""
