@@ -412,6 +412,49 @@ class HbfSramMemorySystem:
         tensor_class = key[0] if key[0] in {"linear_state", "convolution_state"} else "weights"
         return cursor if zero_fill else self._transfer(stack, "read", bytes_, cursor, tensor_class)
 
+    def _fetch_weight_wave(self, tiles: tuple[tuple[int, tuple, int], ...], ready_s: float) -> float:
+        """Read one tile per stack concurrently through independent HBF media.
+
+        The shared GPU entry remains one resource in transfer_many, so eight
+        media stacks cannot each claim an independent 8 TB/s GPU feed.
+        """
+        writes: list[tuple[int, str, int, float]] = []
+        write_classes: list[str] = []
+        reads: list[tuple[int, str, int, float]] = []
+        for stack, key, bytes_ in tiles:
+            self.stats["logical_weight_read_bytes"] += bytes_
+            cache = self.caches[stack]
+            if cache.touch(key):
+                self.stats["cache_hits"] += 1
+                continue
+            self.stats["cache_misses"] += 1
+            evicted = cache.insert(key, bytes_)
+            self._record_near_occupancy()
+            for entry in evicted:
+                if entry.dirty:
+                    writes.append((stack, "write", entry.bytes, ready_s))
+                    write_classes.append(str(entry.key[0]))
+                    self.stats["dirty_writebacks"] += 1
+            reads.append((stack, "read", bytes_, ready_s))
+        cursor = ready_s
+        if writes:
+            transfers = self.fabric.transfer_many(writes)
+            for transfer, tensor_class in zip(transfers, write_classes):
+                self._record_reservations(transfer.reservations, tensor_class)
+                self.stats["physical_page_write_bytes"] += transfer.physical_media_bytes
+                self.stats["h2f_write_bytes"] += transfer.logical_bytes
+            cursor = max(cursor, *(transfer.completion_s for transfer in transfers))
+        if reads:
+            transfers = self.fabric.transfer_many([
+                (stack, direction, amount, cursor) for stack, direction, amount, _ in reads
+            ])
+            for transfer in transfers:
+                self._record_reservations(transfer.reservations, "weights")
+                self.stats["physical_page_read_bytes"] += transfer.physical_media_bytes
+                self.stats["h2f_read_bytes"] += transfer.logical_bytes
+            cursor = max(cursor, *(transfer.completion_s for transfer in transfers))
+        return cursor
+
     def _shrink_for_tile(self, token_count: int, ready_s: float) -> float:
         p = self.profile
         activation_workspace = math.ceil(
@@ -460,10 +503,10 @@ class HbfSramMemorySystem:
         for layer, weight_tiles in enumerate(self.weight_tiles):
             for members, token_count in bins:
                 cursor = self._shrink_for_tile(token_count, cursor)
-                for stack, key, bytes_ in weight_tiles:
-                    cursor = self._fetch(stack, key, bytes_, cursor)
-                    self.stats["logical_weight_read_bytes"] += bytes_
-                    local_read_bytes += bytes_
+                for offset in range(0, len(weight_tiles), self.profile.stacks):
+                    wave = weight_tiles[offset: offset + self.profile.stacks]
+                    cursor = self._fetch_weight_wave(wave, cursor)
+                    local_read_bytes += sum(bytes_ for _, _, bytes_ in wave)
                 for req, _ in members:
                     stack = (req.id + layer) % self.profile.stacks
                     for tensor_class, size, counter_prefix in (
@@ -499,10 +542,10 @@ class HbfSramMemorySystem:
         )
         if samples:
             output_read = 0
-            for stack, key, bytes_ in self.output_tiles:
-                cursor = self._fetch(stack, key, bytes_, cursor)
-                self.stats["logical_weight_read_bytes"] += bytes_
-                output_read += bytes_
+            for offset in range(0, len(self.output_tiles), self.profile.stacks):
+                wave = self.output_tiles[offset: offset + self.profile.stacks]
+                cursor = self._fetch_weight_wave(wave, cursor)
+                output_read += sum(bytes_ for _, _, bytes_ in wave)
             bus = self.fabric.primary_access(cursor, read_bytes=output_read)
             self._record_reservations(bus, "weights")
             cursor = max(cursor, max((r.end_s for r in bus), default=cursor))
