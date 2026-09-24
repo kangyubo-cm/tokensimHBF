@@ -568,7 +568,9 @@ class LLMWorker(Worker):
             self.engine.emit_campaign_event("operator", {
                 "operator": "step_composition",
                 "kind": (
-                    "hybrid_gdn_moe" if isinstance(self.memory_system, HybridMoeMemorySystem)
+                    ("hybrid_kda_mla_moe" if self.model_spec.linear_attention.kind == "kda"
+                     else "hybrid_gdn_moe")
+                    if isinstance(self.memory_system, HybridMoeMemorySystem)
                     else "gdn2_recurrent_block" if self.memory_system else "step_composition"
                 ),
                 "layer": None,
@@ -788,8 +790,10 @@ class LLMEngine(Worker):
                 if memory is None:
                     continue
                 capabilities = (
-                    (("hybrid_gdn_moe_kv" if isinstance(memory, HybridMoeMemorySystem)
-                      else "gdn2_state_spill"), "modeled", None),
+                    (("hybrid_kda_mla_moe_kv" if worker.model_spec.linear_attention.kind == "kda"
+                      else "hybrid_gdn_moe_kv")
+                     if isinstance(memory, HybridMoeMemorySystem)
+                     else "gdn2_state_spill", "modeled", None),
                     ("embedding_page_access_model", "modeled",
                      "deterministic synthetic rows from block hashes and token positions; no cross-step embedding cache"),
                     ("embedding_real_token_ids", "not_modeled",
@@ -802,11 +806,17 @@ class LLMEngine(Worker):
                     capabilities += (
                         ("moe_token_layer_uniform", "modeled",
                          "deterministic independent uniform top-k; production expert routes are unavailable"),
-                        ("mixed_fp8_weight_components", "modeled",
-                         "per-module FP8/BF16/FP32 ledger includes 128x128 quantization scales"),
-                        ("scale_tile_colocation", "modeled",
-                         "scale bytes are packed into the associated weight cache tile; page locality is an analytical assumption"),
+                        ("module_weight_components", "modeled",
+                         "per-module stored bytes and TP placement are explicit in the rank ledger"),
                     )
+                    if any(component.dtype == "fp8_block"
+                           for component in worker.model_spec.weight_components):
+                        capabilities += (
+                            ("mixed_fp8_weight_components", "modeled",
+                             "per-module FP8/BF16/FP32 ledger includes 128x128 quantization scales"),
+                            ("scale_tile_colocation", "modeled",
+                             "scale bytes are packed into the associated weight cache tile; page locality is an analytical assumption"),
+                        )
                 for name, status, reason in capabilities:
                     self.emit_campaign_event("capability", {
                         "component": name, "status": status, "reason": reason,
