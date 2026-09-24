@@ -79,6 +79,7 @@ def build_manifest(*, plans_dir: Path, code_root: Path, source_dir: Path | None 
                     psla_file, psla_sha = _bound_file(bindings, "model_psla", mid)
                     arch_file, core_arch_sha = _bound_file(bindings, "architecture_profiles", aid)
                     cluster_file, cluster_sha = _bound_file(bindings, "cluster_profiles", f"{mid}:{aid}")
+                    memory_file, memory_sha = _bound_file(bindings, "memory_system_profiles", aid)
                     ledger_file, ledger_sha = _bound_file(bindings, "residency_ledgers", f"{mid}:{aid}")
                     fabric_core_file, fabric_core_sha = _bound_file(bindings, "fabric_profiles", "common_fabric_v1")
                     case_id = f"b200-off-p{priority}-{mid.lower()}-{aid.lower()}-{tid.lower()}-q4"
@@ -138,10 +139,12 @@ def build_manifest(*, plans_dir: Path, code_root: Path, source_dir: Path | None 
                         "runtime": {
                             "model_psla_file": psla_file, "model_psla_sha256": psla_sha,
                             "cluster_file": cluster_file, "cluster_sha256": cluster_sha,
+                            "memory_system_profile_file": memory_file,
+                            "memory_system_profile_sha256": memory_sha,
                             "data_root": str((code_root / "tokensim-hbf" / "data").resolve()),
-                            "latency_backend": "operator_table",
-                            "latency_fallback": "table_first",
-                            "operator_backend": "vllm",
+                            "latency_backend": "analytical" if aid in {"A2", "A3"} else "operator_table",
+                            "latency_fallback": "analytical_only" if aid in {"A2", "A3"} else "table_first",
+                            "operator_backend": None if aid in {"A2", "A3"} else "vllm",
                             "decode_attention_grouping": "ragged",
                         },
                         "recording": {
@@ -235,6 +238,8 @@ def audit_manifest_files(manifest: dict[str, Any], *, compare_source_rows: bool 
                    case["runtime"].get("model_psla_sha256"))
         check_file(case["runtime"].get("cluster_file"),
                    case["runtime"].get("cluster_sha256"))
+        check_file(case["runtime"].get("memory_system_profile_file"),
+                   case["runtime"].get("memory_system_profile_sha256"))
         if model["approved_spec"] != loaded_specs[model["approved_spec_file"]]["models"][model["id"]]:
             raise ValueError(f"{case['case_id']}: model spec differs from approved roster")
         if arch["spec"] != loaded_specs[arch["approved_spec_file"]]["architectures"][arch["id"]]:

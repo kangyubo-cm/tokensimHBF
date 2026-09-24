@@ -10,6 +10,7 @@ from research.hbf_campaign.contracts.schema import (TRACE_EXPECTED, digest,
                                                     validate_case, validate_manifest)
 from research.hbf_campaign.matrix import build_manifest
 from research.hbf_campaign.aggregate import summarize_campaign
+from research.hbf_campaign.run_case import case_argv
 from research.hbf_campaign.trace_plan import audit_plan, prepare_plan
 
 
@@ -77,6 +78,7 @@ class ContractTests(unittest.TestCase):
         case["model"]["revision"] = "source-config-commit"
         case["runtime"]["model_psla_sha256"] = "b" * 64
         case["runtime"]["cluster_sha256"] = "b" * 64
+        case["runtime"]["memory_system_profile_sha256"] = "b" * 64
         case["tensor_residency_ledger"]["sha256"] = "b" * 64
         case["required_observability"] = {
             "schema_version": "hbf-observability-v1", "status": "frozen",
@@ -94,6 +96,18 @@ class ContractTests(unittest.TestCase):
         case["configuration_sha256"] = digest({k: v for k, v in case.items()
                                                 if k != "configuration_sha256"})
         self.assertTrue(any("commit" in e for e in validate_case(case, formal=True)))
+
+    def test_hbf_case_uses_finite_memory_profile_and_analytical_path(self):
+        case = copy.deepcopy(self.manifest["cases"][0])
+        self.assertEqual(case["architecture"]["id"], "A2")
+        case["runtime"].update({"model_psla_file": "/model.json",
+                                 "cluster_file": "/cluster.json",
+                                 "memory_system_profile_file": "/memory.json"})
+        argv = case_argv(case, Path("/tmp/results"))
+        self.assertEqual(argv[argv.index("--latency_backend") + 1], "analytical")
+        self.assertEqual(argv[argv.index("--memory_system_profile") + 1], "/memory.json")
+        self.assertNotIn("--operator_backend", argv)
+        self.assertEqual(argv[argv.index("--prefix_cache") + 1], "off")
 
     def test_full_length_and_parent_root_survive_plan(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -40,6 +40,7 @@ def compare_effective_config(case: dict[str, Any], result: dict[str, Any]) -> li
         "latency_backend": runtime["latency_backend"],
         "latency_fallback": runtime["latency_fallback"],
         "operator_backend": runtime["operator_backend"],
+        "memory_system_profile": runtime["memory_system_profile_file"],
         "trace_timestamp_scale": None,
         "trace_target_qps": None,
     }
