@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+import random
 
 from TokenSim.errors import ConfigurationError
 from TokenSim.hardware.memory_fabric import FiniteLRUCache, MemoryFabric, PagedMedia, SerialResource
@@ -23,6 +24,41 @@ def _fabric(stacks: int = 2) -> MemoryFabric:
 
 
 class MemoryFabricTest(unittest.TestCase):
+    def test_vectorized_plane_queue_matches_scalar_recurrence(self):
+        medium = PagedMedia("compare", 4096, 64, 488e9, 27.2e9, 4e-6, 75e-6)
+        available = [0.0] * 64
+        busy = [0.0] * 64
+        next_plane = 0
+        rng = random.Random(0)
+        ready = 0.0
+        for _ in range(100):
+            ready += rng.random() * 2e-6
+            pages = rng.randrange(1, 130)
+            direction = rng.choice(("read", "write"))
+            explicit = rng.choice((None, rng.randrange(64)))
+            first = next_plane if explicit is None else explicit
+            if explicit is None:
+                next_plane = (next_plane + pages) % 64
+            page_latency = 4e-6 if direction == "read" else 75e-6
+            starts, ends = [], []
+            for offset in range(min(pages, 64)):
+                count = 1 + (pages - offset - 1) // 64
+                plane = (first + offset) % 64
+                start = max(ready, available[plane])
+                end = start + count * page_latency
+                available[plane] = end
+                busy[plane] += count * page_latency
+                starts.append(start)
+                ends.append(end)
+            got = medium.reserve_plane(ready, pages * 4096, direction, plane_start=explicit)
+            self.assertAlmostEqual(got.start_s, min(starts), places=12)
+            self.assertAlmostEqual(got.end_s, max(ends), places=12)
+        self.assertEqual(medium.next_plane, next_plane)
+        for actual, expected in zip(medium.plane_available_s, available):
+            self.assertAlmostEqual(actual, expected, places=12)
+        for actual, expected in zip(medium.plane_busy_s, busy):
+            self.assertAlmostEqual(actual, expected, places=12)
+
     def test_small_read_charges_one_physical_page(self):
         fabric = _fabric(1)
         transfer = fabric.transfer(stack=0, direction="read", logical_bytes=64, ready_s=0)
