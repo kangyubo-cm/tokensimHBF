@@ -1,0 +1,16 @@
+{
+  "reviewer": "manager",
+  "reviewed_utc": "2026-09-24T18:44:34.341541+00:00",
+  "remote_attempt": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/tmp/pilots/m4_a2_prefix23/567b5eeead43f5821e9e698940f02d60d3ba81a3d15e8d1a57c256c183a16b80/attempt-0001",
+  "code_commit": "a4664f2d018cc17c26f5fb647f36d27ee8770427",
+  "terminal_state": "succeeded",
+  "session_check_valid": true,
+  "requests": 23,
+  "input_tokens": 60309,
+  "output_tokens": 6745,
+  "steps": 5841,
+  "wall_time_s": 111.19152428186499,
+  "peak_rss_kib": 257244,
+  "source": "Direct manager read of remote status.json, session_check.json, runtime.json and git HEAD; earlier independent exact failed request replay and code/manifest delta review reused.",
+  "disposition": "production-boundary repair accepted; authorize same eight full cases; pilot is not a scientific full-trace result"
+}

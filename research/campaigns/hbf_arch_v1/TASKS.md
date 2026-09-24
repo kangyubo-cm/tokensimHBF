@@ -1,6 +1,6 @@
 # 当前任务与不可遗忘后续
 
-当前优先：session2将本次服务器campaign/环境/tmp/cache迁到/home/kyb/HBFidea；两session联调M4:A2/A3可运行小批，集中复核后先跑符合条件的HBF case，不等待全部模型。附加指标缺失明确标注，不拖主路径。
+当前优先：M4 A2/A3×四全量trace的8个case已在修复页切分边界错误后重新批准（a4664f2，manifest a9d5a46f）；session2立即启动唯一队列，保留旧失败attempt。session1并行补齐M1/M2。服务器目录迁移已完成，全部本任务运行文件/环境在/home/kyb。集中交付、一次复核，不重复未变检查。
 
 - [x] G1a 128-case草案控制参数与四trace共269681条逐行独立复核；GDN2完整权重口径修正。
 - [ ] G1b 最终模型/硬件runtime profiles、精度账本、共同schema冻结；正式配置复核。
