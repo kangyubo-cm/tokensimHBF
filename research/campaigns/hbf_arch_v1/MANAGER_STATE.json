@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "review_queue_state_identity_fix and M4_finite_buffer_adapter; verify remote pilot rows",
+  "next_action": "review_session1_M4_finite_buffer_adapter and session2 phase/completeness/TPOT commit; formal approval remains false",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -31,7 +31,7 @@
     "target_workers": 20,
     "memory_budget_bytes": 192000000000
   },
-  "updated_at": "2026-09-24T16:32:24.415221+00:00",
+  "updated_at": "2026-09-24T16:41:06.860278+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -42,8 +42,8 @@
     "session1": "e2a50b47-b52d-40e4-8af3-6e5a18f94008:1",
     "session2": "f27f2d14-4909-439a-9dcb-6b45c282a998:1"
   },
-  "last_review": "reviews/MEMORY_FABRIC_CAUSALITY_FIXED.json",
-  "last_review_disposition": "full core 286 pass; memory primitive 11 pass and independent slow-upstream counterexamples fixed; formal queue still not approved",
+  "last_review": "reviews/PIPELINE_QUEUE_REPRO_FIXED.json",
+  "last_review_disposition": "core 286 pass; memory primitive 11 pass with independent causal probes; pipeline 14 pass with independent queue probes; 6 remote pilots/5003 requests independently checked",
   "draft_manifest_file_sha256": "d4756aeb48d1bc926e2ede74b62a4bd00eb411786f78d080e2ea7e60348cf942",
   "integrated_core_commit": "0047acfab28ffb830b7d7aea3d5f2fe10cc2a4f3",
   "accepted_source_commits": [
@@ -55,23 +55,28 @@
     "789b378512cd57b174a4d2777e038778fa8f7b18",
     "ce72032c0f16de24b14ccd3cd2accae922d7b5a5",
     "a4f5712b03c6b8d3db15840c3eefd25253e3dce6",
-    "7744902ae9f9997465d1c0afce8d7d67d2b8151c"
+    "7744902ae9f9997465d1c0afce8d7d67d2b8151c",
+    "47fe9aa126d819900bd6a8561e5e6492bea84338",
+    "c4148a2123a17359e6db8a74c0a8c81b69c48257",
+    "4dd95cf798c94c6b42d011de0292a7116bdebb5b",
+    "ace805a577acf27b2dc4e905fac21aa4b5f2ce26"
   ],
   "draft_manifest_note": "v1.1 delta independently reviewed: M4 corrected; draft code identity changed; trace inputs unchanged; formal false",
   "parser_check": "build_parser import and qps=4/prefix=off/stable_hash parse passed",
   "draft_manifest_file": "/home/kyb/HBFidea/session2/reports/b200_prefix_off_draft_v1_1_manifest.json",
-  "pending_pipeline_source_commits": [
-    "47fe9aa",
-    "c4148a2",
-    "4dd95cf"
-  ],
   "heartbeat_observation": "2026-09-25 00:02 CST: both tasks active, no formal queue, M4/core and pipeline in progress; writer per-ID conservation/output-overwrite requirements sent",
   "pending_issues": [
-    "4dd95cf queue identity reuse across configuration/version",
-    "4dd95cf recovery needs process start/command identity before tracking or signalling",
-    "4dd95cf dead worker can remain running with NULL pid",
+    "memory runtime adapter: deduct actual staging bytes, distinguish chunk granularity from buffer capacity, schedule primary and remote readiness, pipeline propagation latency",
     "GDN2 generation compute precision/peak assumption to document or correct",
-    "finite SRAM/H3/SSD worker path not integrated",
-    "memory primitive accepted but runtime staging budget, primary/remote ready scheduling and link traversal vs bus occupancy need explicit profile integration"
-  ]
+    "operator aggregation must retain phase/source_id and per-tensor byte classes",
+    "formal result checks must require capability-specific resource/operator completeness and TPOT identity",
+    "remaining M1/M2/M3/M5/M6/M7/M8 mixed-precision and special execution paths not complete"
+  ],
+  "integrated_code_commit": "9f4534d98cd693708eae45b6c5bee2f57dd15cb1",
+  "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
+  "remote_environment": {
+    "python": "3.10.12",
+    "executable": "/mnt/n0n1/kyb/envs/vllm024/bin/python",
+    "formal_environment_regression_pending": true
+  }
 }

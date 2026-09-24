@@ -1,7 +1,10 @@
 # 当前任务与不可遗忘后续
 
-- [ ] G1 两session配置自查、共同schema；主会话复核。
-- [ ] G2 核心机制、输出schema、每case检查和小fixture通过。
+- [x] G1a 128-case草案控制参数与四trace共269681条逐行独立复核；GDN2完整权重口径修正。
+- [ ] G1b 最终模型/硬件runtime profiles、精度账本、共同schema冻结；正式配置复核。
+- [x] G2a 核心hook/GDN2与接口完整286项回归通过；资源原语11项及因果反例通过；pipeline14项及queue反例通过。
+- [x] G2b 6个远端非正式pilot/5003请求由session自查及主会话逐ID复核通过。
+- [ ] G2c 完整有限缓冲/状态换出/算子phase记录/正式能力完整性/8模型路径及相应验证。
 - [ ] G3 集成代码冻结、128-case配置逐项复核、主会话approval。
 - [ ] P1 B200 prefix-off 48个HBF实验组。
 - [ ] P2 B200 prefix-off 48个传统存储对照。
