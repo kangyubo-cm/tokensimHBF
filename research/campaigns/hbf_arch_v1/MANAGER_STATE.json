@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "joint M4 candidate: correct cross-bin activation budget, exact storage scheduling acceleration, one batch equivalence check, then ready formal subset",
+  "next_action": "accept consolidated M4 memory-budget and fast-schedule revision; freeze one home-root candidate; approve ready A3/A2 subset without other models",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -97,9 +97,10 @@
     "all_task_files_under_home_kyb": true,
     "old_mnt_rule_superseded": true,
     "migration_owner": "session2",
-    "migration_status": "home campaign/env independently confirmed; session2 reports old current-task archive/marker removed; no live old-root entry",
+    "migration_status": "session2 completed copy verification and removed only redundant old current-campaign copy/marker; home root/env independently verified",
     "speed_policy": "runnable batch delivery, single focused review, reuse passed evidence, defer clearly labeled nonessential metrics",
-    "first_target_subset": "M4:A2/A3 x four traces, 8 cases; ready subset may run before all eight ready"
+    "first_target_subset": "M4:A2/A3 x four traces, 8 cases; ready subset may run before all eight ready",
+    "first_ready_candidate": "8 M4 A2/A3 cases, self-checked home candidate 1c9e7b3...; wait consolidated final code/binding"
   },
   "a3_bandwidth_design": {
     "B200": {
@@ -122,7 +123,7 @@
     "initial_adapter_errors": 2,
     "manager_fixed_optional_memory_system_getattr": true,
     "affected_debug_tests_passed": 3,
-    "remaining_material_issue": "layer-major token tiling needs persistent cross-bin activation buffer accounting",
+    "remaining_material_issue": "A2 cross-bin persistent activation accounting; minor head near-read duplicate cost; complete same batch with exact storage scheduling speedup",
     "performance_issue": "A2 old 16-token simulator time10.769s; e801 vectorized path faster but exact repeated-wave caching requested"
   }
 }
