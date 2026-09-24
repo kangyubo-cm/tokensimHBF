@@ -346,7 +346,7 @@ class LLMWorker(Worker):
                 self.engine.record_request_completion("prefill", request)
             if request.is_done:
                 self.engine.record_request_completion("decode", request)
-                if self.memory_system is not None:
+                if getattr(self, "memory_system", None) is not None:
                     self.memory_system.release_request(request.id)
 
     def estimate_transfer_latency(self, remote_id: int, num_blocks: int) -> float:
@@ -458,7 +458,10 @@ class LLMWorker(Worker):
         baseline = self.latency_backend.estimate_step_latency(requests)
         if self.memory_system is None:
             return baseline
-        memory = self.memory_system.process_step(requests, self.env.now, baseline)
+        head_us = getattr(self.latency_backend, "last_step", {}).get("components_us", {}).get("lm_head", 0.0)
+        memory = self.memory_system.process_step(
+            requests, self.env.now, baseline, lm_head_latency_s=head_us * 1e-6
+        )
         self._pending_resource_events = memory.pop("resource_events")
         self._pending_memory_counter = memory.pop("counter")
         self.latency_backend.last_step["campaign_memory"] = memory

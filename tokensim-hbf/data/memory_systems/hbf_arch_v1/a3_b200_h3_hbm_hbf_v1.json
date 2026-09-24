@@ -28,6 +28,7 @@
   "primary_shared_bus_bytes_per_s": 8000000000000,
   "share_primary_entry": true,
   "cache_policy": "lru",
+  "activation_schedule": "token_tile_through_all_layers",
   "prefetch_policy": "none",
   "overlap_policy": "current_layer_fetch_before_compute",
   "plane_mapping": "synthetic_round_robin",

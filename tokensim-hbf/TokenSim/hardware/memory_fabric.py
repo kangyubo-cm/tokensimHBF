@@ -55,6 +55,34 @@ class Reservation:
         }
 
 
+@dataclass(frozen=True)
+class AggregateReservation:
+    """Resource totals for a completed transfer, without fabricated intervals."""
+
+    resource: str
+    direction: str
+    logical_bytes: int
+    physical_bytes: int
+    queue_wait_s: float
+    busy_s: float
+
+    def as_resource_payload(self, *, tensor_class: str, occupancy_bytes: int | None = None) -> dict:
+        is_read = self.direction == "read"
+        return {
+            "resource": self.resource,
+            "tensor_class": tensor_class,
+            "direction": self.direction,
+            "logical_read_bytes": self.logical_bytes if is_read else 0,
+            "logical_write_bytes": 0 if is_read else self.logical_bytes,
+            "physical_read_bytes": self.physical_bytes if is_read else 0,
+            "physical_write_bytes": 0 if is_read else self.physical_bytes,
+            "queue_wait_s": self.queue_wait_s,
+            "service_busy_s": self.busy_s,
+            "exposed_stall_s": None,
+            "occupancy_bytes": occupancy_bytes,
+        }
+
+
 @dataclass
 class SerialResource:
     name: str
@@ -211,7 +239,7 @@ class Transfer:
     physical_media_bytes: int
     page_count: int
     completion_s: float
-    reservations: tuple[Reservation, ...]
+    reservations: tuple[Reservation | AggregateReservation, ...]
 
     @property
     def read_amplification(self) -> float | None:
@@ -263,17 +291,163 @@ class MemoryFabric:
             else SerialResource("primary-shared-bus", primary_bus_bytes_per_s)
             if primary_bus_bytes_per_s is not None else None
         )
+        self._idle_wave_templates: dict[tuple, dict] = {}
+        self.enable_idle_templates = True
+        self.template_hit_count = 0
+        self.template_miss_count = 0
+        self.template_busy_fallback_count = 0
+
+    def _resources(self) -> dict[str, SerialResource]:
+        items = [self.shared_entry, *self.link_read, *self.link_write,
+                 *(medium.shared_read_write_channel for medium in self.media)]
+        if self.primary_bus is not None:
+            items.append(self.primary_bus)
+        return {resource.name: resource for resource in items}
+
+    def _idle_at(self, ready_s: float) -> bool:
+        tolerance = 1e-15
+        return (
+            all(resource.available_s <= ready_s + tolerance
+                for resource in self._resources().values())
+            and all(float(medium.plane_available_s.max()) <= ready_s + tolerance
+                    for medium in self.media)
+        )
+
+    @staticmethod
+    def _idle_wave_key(requests: list[tuple]) -> tuple[float, tuple] | None:
+        if not requests or len(requests[0]) < 4:
+            return None
+        signature = []
+        base_ready = requests[0][3]
+        for item in requests:
+            if len(item) not in {4, 5, 6} or item[3] != base_ready:
+                return None
+            plane_start = item[4] if len(item) >= 5 else None
+            if plane_start is not None:
+                return None
+            physical = item[5] if len(item) == 6 else None
+            signature.append((item[0], item[1], item[2], physical))
+        return base_ready, tuple(signature)
+
+    def _template_snapshot(self) -> dict:
+        return {
+            "resources": {
+                name: (
+                    resource.available_s, resource.last_ready_s, resource.busy_s,
+                    resource.queue_wait_s, resource.logical_bytes,
+                    resource.physical_bytes, resource.reservations,
+                ) for name, resource in self._resources().items()
+            },
+            "media": [
+                (medium.next_plane, medium.plane_available_s.copy(), medium.plane_busy_s.copy())
+                for medium in self.media
+            ],
+        }
+
+    @staticmethod
+    def _aggregate_transfer(transfer: Transfer) -> Transfer:
+        totals: dict[tuple[str, str], list[float]] = {}
+        for item in transfer.reservations:
+            bucket = totals.setdefault((item.resource, item.direction), [0, 0, 0.0, 0.0])
+            bucket[0] += item.logical_bytes
+            bucket[1] += item.physical_bytes
+            bucket[2] += item.queue_wait_s
+            bucket[3] += item.busy_s
+        return Transfer(
+            direction=transfer.direction,
+            logical_bytes=transfer.logical_bytes,
+            physical_media_bytes=transfer.physical_media_bytes,
+            page_count=transfer.page_count,
+            completion_s=transfer.completion_s,
+            reservations=tuple(
+                AggregateReservation(name, direction, int(values[0]), int(values[1]),
+                                     values[2], values[3])
+                for (name, direction), values in totals.items()
+            ),
+        )
+
+    def _save_idle_template(
+        self, key: tuple, ready_s: float, before: dict,
+        transfers: list[Transfer],
+    ) -> None:
+        after = self._template_snapshot()
+        resource_deltas = {}
+        for name, old in before["resources"].items():
+            new = after["resources"][name]
+            if new[6] == old[6]:
+                continue
+            resource_deltas[name] = (
+                new[0] - ready_s, new[1] - ready_s,
+                *(new[index] - old[index] for index in range(2, 7)),
+            )
+        media_deltas = []
+        for medium, (old_cursor, old_avail, old_busy), (new_cursor, new_avail, new_busy) in zip(
+            self.media, before["media"], after["media"]
+        ):
+            busy_delta = np.roll(new_busy - old_busy, -old_cursor)
+            used = busy_delta > 0
+            availability_offset = np.roll(new_avail - ready_s, -old_cursor)
+            media_deltas.append((
+                (new_cursor - old_cursor) % medium.planes,
+                used, availability_offset, busy_delta, bool(used.all()),
+            ))
+        template = {
+            "resources": resource_deltas,
+            "media": media_deltas,
+            "transfers": tuple((
+                item.direction, item.logical_bytes, item.physical_media_bytes,
+                item.page_count, item.completion_s - ready_s, item.reservations,
+            ) for item in transfers),
+        }
+        if len(self._idle_wave_templates) >= 256:
+            self._idle_wave_templates.pop(next(iter(self._idle_wave_templates)))
+        self._idle_wave_templates[key] = template
+
+    def _replay_idle_template(self, template: dict, ready_s: float) -> list[Transfer]:
+        resources = self._resources()
+        for name, delta in template["resources"].items():
+            resource = resources[name]
+            resource.available_s = ready_s + delta[0]
+            resource.last_ready_s = ready_s + delta[1]
+            resource.busy_s += delta[2]
+            resource.queue_wait_s += delta[3]
+            resource.logical_bytes += delta[4]
+            resource.physical_bytes += delta[5]
+            resource.reservations += delta[6]
+        for medium, (cursor_delta, used, availability, busy, all_used) in zip(
+            self.media, template["media"]
+        ):
+            cursor = medium.next_plane
+            if all_used:
+                split = medium.planes - cursor
+                medium.plane_available_s[cursor:] = ready_s + availability[:split]
+                medium.plane_available_s[:cursor] = ready_s + availability[split:]
+                medium.plane_busy_s[cursor:] += busy[:split]
+                medium.plane_busy_s[:cursor] += busy[split:]
+            else:
+                relative = np.flatnonzero(used)
+                indices = (relative + cursor) % medium.planes
+                medium.plane_available_s[indices] = ready_s + availability[relative]
+                medium.plane_busy_s[indices] += busy[relative]
+            medium.next_plane = (cursor + cursor_delta) % medium.planes
+        self.template_hit_count += 1
+        return [Transfer(
+            direction=direction, logical_bytes=logical, physical_media_bytes=physical,
+            page_count=pages, completion_s=ready_s + completion,
+            reservations=reservations,
+        ) for direction, logical, physical, pages, completion, reservations in template["transfers"]]
 
     def transfer(
         self, *, stack: int, direction: str, logical_bytes: int, ready_s: float,
         plane_start: int | None = None, physical_media_bytes: int | None = None,
+        aggregate: bool = False,
     ) -> Transfer:
         return self.transfer_many([
             (stack, direction, logical_bytes, ready_s, plane_start, physical_media_bytes)
-        ])[0]
+        ], aggregate=aggregate)[0]
 
     def transfer_many(
-        self, requests: list[tuple],
+        self, requests: list[tuple], *, aggregate: bool = False,
     ) -> list[Transfer]:
         """Schedule concurrent requests by actual stage readiness.
 
@@ -282,6 +456,21 @@ class MemoryFabric:
         chunks *per stack* may occupy intermediate buffers. A downstream
         stage cannot claim bytes before its complete upstream chunk arrives.
         """
+        template_key = None
+        template_before = None
+        template_ready = 0.0
+        if aggregate and self.enable_idle_templates:
+            candidate = self._idle_wave_key(requests)
+            if candidate is not None:
+                template_ready, template_key = candidate
+                template = self._idle_wave_templates.get(template_key)
+                if template is not None and self._idle_at(template_ready):
+                    return self._replay_idle_template(template, template_ready)
+                if template is not None:
+                    self.template_busy_fallback_count += 1
+                elif self._idle_at(template_ready):
+                    template_before = self._template_snapshot()
+                    self.template_miss_count += 1
         states: list[dict] = []
         heap: list[tuple[float, int, int, int, int]] = []
         pending_by_stack: list[list[tuple[float, int, int]]] = [[] for _ in self.media]
@@ -415,13 +604,19 @@ class MemoryFabric:
                 inflight_by_stack[stack] -= 1
                 seed_stack(stack, reservation.end_s)
 
-        return [Transfer(
+        transfers = [Transfer(
             direction=state["direction"], logical_bytes=state["logical"],
             physical_media_bytes=state["physical"],
             page_count=state["physical"] // self.media[state["stack"]].page_bytes,
             completion_s=state["completion"],
             reservations=tuple(state["reservations"]),
         ) for state in states]
+        if not aggregate:
+            return transfers
+        summaries = [self._aggregate_transfer(item) for item in transfers]
+        if template_before is not None and template_key is not None:
+            self._save_idle_template(template_key, template_ready, template_before, summaries)
+        return summaries
 
     def primary_access(self, ready_s: float, *, read_bytes: int = 0, write_bytes: int = 0) -> tuple[Reservation, ...]:
         """One read/write bus. No free doubling from separate nominal directions."""

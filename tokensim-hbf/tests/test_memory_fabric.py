@@ -198,6 +198,74 @@ class MemoryFabricTest(unittest.TestCase):
         self.assertLess(transfer.completion_s, 8 * serial_chunk)
         self.assertAlmostEqual(fabric.link_read[0].busy_s, (8 << 20) / 512e9)
 
+    def test_idle_wave_template_matches_detailed_and_busy_falls_back(self):
+        reference = _fabric(2)
+        cached = _fabric(2)
+
+        def compare_state():
+            for name, actual in cached._resources().items():
+                expected = reference._resources()[name]
+                for field in ("available_s", "last_ready_s", "busy_s", "queue_wait_s"):
+                    self.assertAlmostEqual(getattr(actual, field), getattr(expected, field), places=11)
+                for field in ("logical_bytes", "physical_bytes", "reservations"):
+                    self.assertEqual(getattr(actual, field), getattr(expected, field))
+            for actual, expected in zip(cached.media, reference.media):
+                self.assertEqual(actual.next_plane, expected.next_plane)
+                for a, e in zip(actual.plane_available_s, expected.plane_available_s):
+                    self.assertAlmostEqual(a, e, places=11)
+                for a, e in zip(actual.plane_busy_s, expected.plane_busy_s):
+                    self.assertAlmostEqual(a, e, places=11)
+
+        def compare_transfer(ref_transfers, fast_transfers):
+            for ref, fast in zip(ref_transfers, fast_transfers):
+                self.assertAlmostEqual(ref.completion_s, fast.completion_s, places=11)
+                self.assertEqual(ref.physical_media_bytes, fast.physical_media_bytes)
+                self.assertEqual(ref.logical_bytes, fast.logical_bytes)
+                ref_totals = {}
+                for reservation in ref.reservations:
+                    key = reservation.resource, reservation.direction
+                    values = ref_totals.setdefault(key, [0, 0, 0.0, 0.0])
+                    values[0] += reservation.logical_bytes
+                    values[1] += reservation.physical_bytes
+                    values[2] += reservation.queue_wait_s
+                    values[3] += reservation.busy_s
+                for summary in fast.reservations:
+                    values = ref_totals.pop((summary.resource, summary.direction))
+                    self.assertEqual((summary.logical_bytes, summary.physical_bytes), tuple(values[:2]))
+                    self.assertAlmostEqual(summary.queue_wait_s, values[2], places=11)
+                    self.assertAlmostEqual(summary.busy_s, values[3], places=11)
+                self.assertFalse(ref_totals)
+
+        first = [(0, "read", 8 << 20, 0.0), (1, "read", 8 << 20, 0.0)]
+        compare_transfer(reference.transfer_many(first), cached.transfer_many(first, aggregate=True))
+        compare_state()
+        self.assertEqual(cached.template_miss_count, 1)
+
+        # A tiny intervening page advances stack 0's physical-plane cursor;
+        # the cached relative wave must rotate to match the exact slow path.
+        gap = max(resource.available_s for resource in reference._resources().values()) + 0.001
+        compare_transfer(
+            [reference.transfer(stack=0, direction="read", logical_bytes=4096, ready_s=gap)],
+            [cached.transfer(stack=0, direction="read", logical_bytes=4096,
+                             ready_s=gap, aggregate=True)],
+        )
+        compare_state()
+        second_ready = max(resource.available_s for resource in reference._resources().values()) + 0.001
+        second = [(0, "read", 8 << 20, second_ready), (1, "read", 8 << 20, second_ready)]
+        compare_transfer(reference.transfer_many(second), cached.transfer_many(second, aggregate=True))
+        compare_state()
+        self.assertEqual(cached.template_hit_count, 1)
+
+        # A local access occupies the shared GPU entry at the same ready time;
+        # an otherwise matching wave must use the detailed contention path.
+        busy_ready = max(resource.available_s for resource in reference._resources().values()) + 0.001
+        reference.primary_access(busy_ready, read_bytes=8 << 20)
+        cached.primary_access(busy_ready, read_bytes=8 << 20)
+        third = [(0, "read", 8 << 20, busy_ready), (1, "read", 8 << 20, busy_ready)]
+        compare_transfer(reference.transfer_many(third), cached.transfer_many(third, aggregate=True))
+        compare_state()
+        self.assertGreaterEqual(cached.template_busy_fallback_count, 1)
+
     def test_bounded_cache_emits_dirty_eviction(self):
         cache = FiniteLRUCache(8192)
         self.assertEqual(cache.insert("state-0", 4096, dirty=True), ())
