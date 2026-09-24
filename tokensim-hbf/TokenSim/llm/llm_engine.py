@@ -664,6 +664,7 @@ class LLMEngine(Worker):
                     "id": request.id,
                     "status": "succeeded",
                     "arrival_s": request.arrival_at,
+                    "source_arrival_s": request.source_timestamp,
                     "first_scheduled_s": request.first_scheduled_at,
                     "first_token_s": (
                         request.arrival_at + request.prefill_latency
@@ -762,7 +763,7 @@ class LLMEngine(Worker):
             self.emit_campaign_event("request_arrival", {
                 "id": request.id,
                 "arrival_s": request.arrival_at,
-                "source_arrival_s": request.arrival_timestamp,
+                "source_arrival_s": request.source_timestamp,
                 "requested_input_tokens": request.prefill_len,
                 "requested_output_tokens": request.decode_len,
                 "chat_id": request.chat_id,
