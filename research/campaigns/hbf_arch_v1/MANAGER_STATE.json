@@ -73,11 +73,11 @@
   "draft_manifest_file": "/home/kyb/HBFidea/session2/reports/b200_prefix_off_draft_v1_1_manifest.json",
   "heartbeat_observation": "2026-09-25 00:02 CST: both tasks active, no formal queue, M4/core and pipeline in progress; writer per-ID conservation/output-overwrite requirements sent",
   "pending_issues": [
-    "remaining seven model paths and subsequent prefix-on phase",
-    "freeze home-only final M4 profile/ledger/code/observability bindings; remote integrated receipt",
-    "optional arrival-window throughput aggregation must use actual visible tokens or remain null; resource deltas explicit"
+    "remaining seven model execution/precision paths including counter-based MoE routes",
+    "prefix-on state snapshot support and paired follow-up mandatory",
+    "formal result review after each complete attempt; disk/log/CPU monitoring under home"
   ],
-  "integrated_code_commit": "d501304365e1324f93b75e6fe44b6acb771a322a",
+  "integrated_code_commit": "e7511aaa55f96af14f9cc986245f18f6cfc7c302",
   "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
   "remote_environment": {
     "python": "3.10.12",
@@ -88,7 +88,7 @@
   "model_source_locks": {
     "M4": "sources/GDN2_SOURCE_LOCK.json"
   },
-  "pending_aggregate_commit": "6533fcb",
+  "pending_aggregate_commit": null,
   "latest_proposed_draft": {
     "path": "/home/kyb/HBFidea/session2/reports/b200_prefix_off_draft_v1_3_manifest.json",
     "reported_file_sha256": "cbfcc6eca2eab13c981a255ddfe0f6bddbe0f8d18423b8fdae8ef056cff7dfa6",
