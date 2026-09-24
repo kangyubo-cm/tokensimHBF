@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "session2 finalM3 short real trace replay and immutable8case candidate; manager binding/receipt delta check then approval; session1 M5 separate sparse architecture with explicit TP mapping; current approved batches continue",
+  "next_action": "session2 finalM3 8case exact binding and tiny final metadata receipt; manager delta-check then approve; retain passing full pilot with metadata-only provenance;24 current cases continue; session1M5",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -32,7 +32,7 @@
     "memory_budget_bytes": 192000000000,
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space"
   },
-  "updated_at": "2026-09-24T20:20:33.061043+00:00",
+  "updated_at": "2026-09-24T20:28:44.019815+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -78,7 +78,7 @@
     "prefix-on state snapshot support and paired follow-up mandatory",
     "formal result review after each complete attempt; disk/log/CPU monitoring under home"
   ],
-  "integrated_code_commit": "37628e03ff7a56417d3618f8ba3df36dd9f6a0b0",
+  "integrated_code_commit": "6967b58a008647e3f681127c39afd8586eb40f9e",
   "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
   "remote_environment": {
     "python": "3.10.12",
@@ -192,14 +192,16 @@
     "models": [
       "M3"
     ],
-    "source_commit": "74245ad259f5325cb16f8a03ef244a674f3bfe2a",
-    "manager_integrated_commit": "37628e03ff7a56417d3618f8ba3df36dd9f6a0b0",
+    "source_commit": "d0c81ab0531b37324bf4c73fa4313898d89dbbd2",
+    "manager_integrated_commit": "6967b58a008647e3f681127c39afd8586eb40f9e",
     "review": "reviews/M3_CORE_BATCH_REVIEW.json",
-    "review_state": "M3_core_accepted_wait_exact8case_binding_and_short_replay",
+    "review_state": "M3_core_and_metadata_accepted_wait_final8case_binding",
     "follow_up_owner": "session1",
     "next": "one focused test batch + session2 short real replay/final8case binding",
     "final_core_review": "reviews/M3_FINAL_CORE_TESTS.json",
-    "checks": "7/7 M3 and Qwen tests passed; preceding reviewed resource/core evidence reused"
+    "checks": "7/7 M3 and Qwen tests passed; preceding reviewed resource/core evidence reused",
+    "metadata_review": "reviews/M3_METADATA_AND_PILOT_REUSE_REVIEW.json",
+    "full_real_pilot_reused_from_code": "488529240260188157d13d4852e56a0e2fbc0af1"
   },
   "queue_next_batch_work": {
     "owner": "session2",
