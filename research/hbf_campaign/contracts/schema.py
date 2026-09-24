@@ -118,6 +118,14 @@ def validate_case(case: dict[str, Any], *, formal: bool = False) -> list[str]:
             key = "plan_sha256" if label == "trace plan" else "profile_sha256"
             if not _sha(item.get(key)):
                 errors.append(f"formal {label} lacks a valid {key}")
+        if not isinstance(model.get("revision"), str) or not model["revision"]:
+            errors.append("formal model lacks source revision identity")
+        arch_spec = arch.get("spec") or {}
+        if aid == "A1" and arch_spec.get("ssd_small_io_curve") is None:
+            errors.append("formal A1 lacks a reviewed SSD small-I/O service curve")
+        if aid == "A3" and (arch_spec.get("hbm_array_read_Bps_per_gpu") is None
+                             or arch_spec.get("hbm_array_write_Bps_per_gpu") is None):
+            errors.append("formal A3 lacks independent HBM array bandwidth")
         for key in ("model_psla_sha256", "cluster_sha256"):
             if not _sha(runtime.get(key)):
                 errors.append(f"formal runtime lacks {key}")
