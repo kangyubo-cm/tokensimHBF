@@ -63,10 +63,10 @@ class CampaignCoreHooksTest(unittest.TestCase):
             rows = [
                 {"request_id": 0, "timestamp": 0.0, "source_timestamp": 0.0,
                  "input_length": 32, "output_length": 1, "chat_id": "turn-a",
-                 "parent_chat_id": "-1", "session_root_id": "root-7"},
+                 "parent_chat_id": -1, "session_root_id": 0},
                 {"request_id": 1, "timestamp": 0.001, "source_timestamp": 0.0005,
                  "input_length": 32, "output_length": 3, "chat_id": "turn-b",
-                 "parent_chat_id": "turn-a", "session_root_id": "root-7"},
+                 "parent_chat_id": "turn-a", "session_root_id": 0},
             ]
             path.write_text("\n".join(json.dumps(row) for row in rows) + "\n")
             args = argparse.Namespace(
@@ -92,11 +92,11 @@ class CampaignCoreHooksTest(unittest.TestCase):
         self.assertEqual(finals[1]["source_arrival_s"], 0.0005)
         self.assertGreater(finals[1]["completion_s"], finals[1]["first_token_s"])
         self.assertEqual(finals[0]["assigned_replica_id"], finals[1]["assigned_replica_id"])
-        self.assertEqual([req.session_root_id for req in requests], ["root-7", "root-7"])
+        self.assertEqual([req.session_root_id for req in requests], ["0", "0"])
         arrivals = {e["payload"]["id"]: e["payload"] for e in events if e["event_type"] == "request_arrival"}
         self.assertEqual(arrivals[1]["arrival_s"], 0.001)
         self.assertEqual(arrivals[1]["source_arrival_s"], 0.0005)
-        self.assertEqual(arrivals[1]["session_root_id"], "root-7")
+        self.assertEqual(arrivals[1]["session_root_id"], "0")
         self.assertTrue(all(not worker.cache_config.prefix_caching for worker in engine.workers))
         json.dumps(events)
 
@@ -110,6 +110,10 @@ class CampaignCoreHooksTest(unittest.TestCase):
         fresh = DataParallelWorkerPool(workers, RoundRobinWorkerPool, affinity_policy="stable_hash")
         c = Request(3, 16, 1, block_size=16, session_root_id="same-root")
         self.assertEqual(fresh.select_prefill_worker(c).dp_rank, a.dp_rank)
+        zero_root_a = Request(4, 16, 1, block_size=16, chat_id="first", session_root_id=0)
+        zero_root_b = Request(5, 16, 1, block_size=16, chat_id="second", session_root_id=0)
+        self.assertEqual(pool.select_prefill_worker(zero_root_a).dp_rank,
+                         pool.select_prefill_worker(zero_root_b).dp_rank)
 
     def test_explicit_prefix_on_rejects_linear_state_without_snapshots(self):
         base = test_model("GDN", hidden_size=64, intermediate_size=128, num_layers=2,

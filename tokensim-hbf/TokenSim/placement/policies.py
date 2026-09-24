@@ -98,11 +98,11 @@ class DataParallelWorkerPool(WorkerPool[WorkerT]):
             worker = self.group_pools[dp_rank].schedule()
         else:
             if self.affinity_policy == "stable_hash" and request is not None:
-                identity = (
-                    getattr(request, "session_root_id", None)
-                    or getattr(request, "chat_id", None)
-                    or getattr(request, "id", None)
-                )
+                identity = getattr(request, "session_root_id", None)
+                if identity is None or identity == "":
+                    identity = getattr(request, "chat_id", None)
+                if identity is None or identity == "":
+                    identity = getattr(request, "id", None)
                 digest = hashlib.sha256(str(identity).encode("utf-8")).digest()
                 dp_rank = self.dp_ranks[int.from_bytes(digest[:8], "big") % len(self.dp_ranks)]
                 worker = self.group_pools[dp_rank].schedule()
