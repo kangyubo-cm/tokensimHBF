@@ -30,6 +30,7 @@ from TokenSim.config.serving import ServingOverheads
 from TokenSim.hardware import HardwareContext
 from TokenSim.hardware.campaign_memory import HbfSramMemorySystem, MemorySystemProfile
 from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
+from TokenSim.moe.routing import StepRouteHistogramCache
 from TokenSim.hardware.placement import build_topology_placement
 from TokenSim.hardware.topology import TopologyPlacement
 from TokenSim.latency import build_latency_backend, effective_fallback
@@ -473,34 +474,46 @@ class LLMWorker(Worker):
                 raise
 
     def dynamic_batch(self, requests: list[Request]) -> float:
+        if isinstance(self.memory_system, HybridMoeMemorySystem):
+            peers = self.engine.memory_peers(self)
+            routing_instances = [self.latency_backend.expert_routing]
+            routing_instances.extend(worker.memory_system.router for worker in peers)
+            route_cache = StepRouteHistogramCache()
+            for router in routing_instances:
+                router.step_cache = route_cache
+            try:
+                baseline = self.latency_backend.estimate_step_latency(requests)
+                head_us = self.latency_backend.last_step["components_us"].get("lm_head", 0.0)
+                per_rank = []
+                for worker in peers:
+                    memory = worker.memory_system.process_step(
+                        requests, self.env.now, baseline, lm_head_latency_s=head_us * 1e-6,
+                        expert_ids_by_layer=self.latency_backend.moe_expert_ids_by_layer,
+                        layer_phase_budget_us=self.latency_backend.last_step["layer_phase_budget_us"],
+                        step_overhead_budget_us=self.latency_backend.last_step["step_overhead_budget_us"],
+                    )
+                    worker._pending_resource_events = memory.pop("resource_events")
+                    worker._pending_memory_counter = memory.pop("counter")
+                    per_rank.append((worker.global_rank, memory))
+                critical_memory = max(per_rank, key=lambda item: item[1]["exposed_stall_s"])[1]
+                self.latency_backend.last_step["campaign_memory"] = {
+                    **critical_memory,
+                    "tp_rank_exposed_stall_s": {
+                        str(rank): data["exposed_stall_s"] for rank, data in per_rank
+                    },
+                }
+                return baseline + critical_memory["exposed_stall_s"]
+            finally:
+                for router in routing_instances:
+                    router.step_cache = None
+                route_cache.clear()
         baseline = self.latency_backend.estimate_step_latency(requests)
         if self.memory_system is None:
             return baseline
         head_us = getattr(self.latency_backend, "last_step", {}).get("components_us", {}).get("lm_head", 0.0)
-        if isinstance(self.memory_system, HybridMoeMemorySystem):
-            per_rank = []
-            for worker in self.engine.memory_peers(self):
-                memory = worker.memory_system.process_step(
-                    requests, self.env.now, baseline, lm_head_latency_s=head_us * 1e-6,
-                    expert_ids_by_layer=self.latency_backend.moe_expert_ids_by_layer,
-                    layer_phase_budget_us=self.latency_backend.last_step["layer_phase_budget_us"],
-                    step_overhead_budget_us=self.latency_backend.last_step["step_overhead_budget_us"],
-                )
-                worker._pending_resource_events = memory.pop("resource_events")
-                worker._pending_memory_counter = memory.pop("counter")
-                per_rank.append((worker.global_rank, memory))
-            critical_memory = max(per_rank, key=lambda item: item[1]["exposed_stall_s"])[1]
-            self.latency_backend.last_step["campaign_memory"] = {
-                **critical_memory,
-                "tp_rank_exposed_stall_s": {
-                    str(rank): data["exposed_stall_s"] for rank, data in per_rank
-                },
-            }
-            return baseline + critical_memory["exposed_stall_s"]
-        else:
-            memory = self.memory_system.process_step(
-                requests, self.env.now, baseline, lm_head_latency_s=head_us * 1e-6
-            )
+        memory = self.memory_system.process_step(
+            requests, self.env.now, baseline, lm_head_latency_s=head_us * 1e-6
+        )
         self._pending_resource_events = memory.pop("resource_events")
         self._pending_memory_counter = memory.pop("counter")
         self.latency_backend.last_step["campaign_memory"] = memory

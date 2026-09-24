@@ -5,7 +5,8 @@ import math
 import numpy as np
 from collections import Counter
 from dataclasses import replace
-from typing import Any
+from types import MappingProxyType
+from typing import Any, Mapping
 
 from TokenSim.errors import WorkloadValidationError
 from TokenSim.llm.llm_request import Request
@@ -55,6 +56,35 @@ def normalize_expert_histogram(
     return histogram
 
 
+class StepRouteHistogramCache:
+    """Immutable synthetic routes shared only during one scheduler step.
+
+    Backend and all TP memory peers use the exact request/token interval key.
+    Internal prefill bins naturally receive different keys from a whole-step
+    union. The caller clears and unbinds this cache even when a step fails.
+    """
+
+    def __init__(self) -> None:
+        self._items: dict[tuple, Mapping[int, int]] = {}
+        self.hits = 0
+        self.misses = 0
+
+    def get(self, key: tuple) -> Mapping[int, int] | None:
+        value = self._items.get(key)
+        if value is not None:
+            self.hits += 1
+        return value
+
+    def put(self, key: tuple, value: dict[int, int]) -> Mapping[int, int]:
+        frozen = MappingProxyType(dict(value))
+        self._items[key] = frozen
+        self.misses += 1
+        return frozen
+
+    def clear(self) -> None:
+        self._items.clear()
+
+
 class ExpertRouting:
     # Synthetic histograms are deterministic in route_count; cap the memo so
     # pathological prefill length diversity cannot grow it unboundedly.
@@ -72,6 +102,7 @@ class ExpertRouting:
         self.random = random.Random(seed)
         self._synthetic_cache: dict[int, dict[int, int]] = {}
         self._normalized_cache: dict[int, dict[int, int]] = {}
+        self.step_cache: StepRouteHistogramCache | None = None
 
     def histogram_for_step(self, requests: list[Request], layer_index: int | None = None) -> dict[int, int]:
         histogram: dict[int, int] = {}
@@ -109,7 +140,7 @@ class ExpertRouting:
         value = ((value ^ (value >> np.uint64(27))) * np.uint64(0x94D049BB133111EB)) & mask
         return value ^ (value >> np.uint64(31))
 
-    def _uniform_request_histogram(self, request: Request, layer_index: int) -> dict[int, int]:
+    def _uniform_request_histogram(self, request: Request, layer_index: int) -> Mapping[int, int]:
         """Counter-based independent uniform top-k, without replacement per token."""
         return self.synthetic_histogram_range(
             request.id, int(request.num_computed_tokens), self._step_token_count(request), layer_index
@@ -117,12 +148,24 @@ class ExpertRouting:
 
     def synthetic_histogram_range(
         self, request_id: int, start: int, count: int, layer_index: int
-    ) -> dict[int, int]:
+    ) -> Mapping[int, int]:
         """Same route stream for a scheduler step or an internal memory tile."""
         if count <= 0:
             return {}
         experts = self.moe_config.num_experts
         top_k = self.moe_config.num_experts_per_tok
+        cache = self.step_cache
+        key = None
+        if cache is not None:
+            config = self.routing_config
+            key = (
+                config.synthetic_mode, config.distribution, config.seed,
+                tuple(config.hot_experts or ()), config.hot_expert_fraction,
+                experts, top_k, int(request_id), int(start), int(count), int(layer_index),
+            )
+            cached = cache.get(key)
+            if cached is not None:
+                return cached
         mask = (1 << 64) - 1
         positions = np.arange(
             start, start + count,
@@ -155,7 +198,8 @@ class ExpertRouting:
                     collision |= candidate == previous
             picks.append(candidate)
         counts = np.bincount(np.concatenate(picks).astype(np.int64), minlength=experts)
-        return {int(expert): int(value) for expert, value in enumerate(counts) if value}
+        histogram = {int(expert): int(value) for expert, value in enumerate(counts) if value}
+        return cache.put(key, histogram) if cache is not None else histogram
 
     def _affine_route(self, request_id: int, layer_index: int, group: int) -> tuple[int, int]:
         experts = self.moe_config.num_experts
