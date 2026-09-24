@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "session1 completeM5 runtime; session2 quantify one representative localCPU hotspot then A1 evidence, monitor terminal results only as needed.24running+8M3pending unchanged; prefix-on128 mandatory.",
+  "next_action": "session1 deliver isolated exact per-step route reuse with equivalence+CPU evidence, thenM5; session2 continueA1 evidence/queue/results. Do not replace running versions until manager reviews concrete benefit and controlled plan.24running+8M3queued, prefix-on128 mandatory.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-24T20:57:40.825705+00:00",
+  "updated_at": "2026-09-24T21:06:13.349564+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -306,10 +306,22 @@
   },
   "cpu_optimization_investigation": {
     "owner": "session2",
-    "state": "one bounded local warm-decode profile requested",
+    "state": "profile_complete_exact_step_route_reuse_implementation_requested",
     "reason": "M2 virtual progress5-25s after about1h while24workers healthy; actual CPU algorithmic cost, not resource shortage",
     "candidate_hotspot": "same counter-based MoE routes recomputed by backend and each TP peer",
     "constraints": "no live worker mutation, no repeated longpilot, no scientific approximation; quantify then propose exact reuse",
-    "afterwards": "resume boundedA1 source evidence"
+    "afterwards": "resume boundedA1 source evidence",
+    "report": "/home/kyb/HBFidea/session2/reports/M2_A3_DECODE_CPU_PROFILE_7e41ae3.md",
+    "observed": {
+      "profiled_warm_decode_wall_s": 6.533,
+      "routing_s": 4.707,
+      "routing_calls": 17280,
+      "backend_calls": 1920,
+      "peer_duplicate_calls": 15360,
+      "profiled_routing_fraction": 0.72,
+      "caveat": "one local warm32-request M2A3 decode sample; not a full-trace speedup forecast"
+    },
+    "implementation_owner": "session1",
+    "deployment_state": "not_approved; current24 workers remain frozen; require isolated code and exact-equivalence/unprofiled-speed evidence"
   }
 }
