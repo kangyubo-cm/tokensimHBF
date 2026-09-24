@@ -3,8 +3,8 @@
 权威运行状态见 MANAGER_STATE.json。当前逻辑矩阵为128个B200 prefix-off case；已批准32个P1实验组，其中M4/M1/M2共24个运行，M3的8个排队，尚无完整case通过最终验收。唯一dispatcher PID3782894，24个单线程worker上限，192GB RAM预算；服务器本任务全部文件在/home/kyb/HBFidea。此前版本与失败证据保留，不重跑或覆盖冻结输出。
 
 ## 当前分工
-- session1：完成M5独立稀疏注意力/压缩/indexer/精度/TP账本与runtime整批交付；5da9632只是源码基础，不能批准正式运行。保持TP4×DP2、EP1的显式研究映射。M6来源资料已由session2整理供后续复用。
-- session2：CPU热点诊断和精确路由复用验证已完成；准备仅未启动M3 case采用优化版本的配置和受锁接入，不终止或重启任何已启动case。旧运行M1/M2/M4保持原版本和进度。A1 SSD来源资料已整理待后续完整路径。维护唯一队列，完成case后自查、保存配置与原始数据、按需要归档。
+- session1：完成M5集中修正余项。333d8db已修MoE工作量、W4A8、TP dtype、同stack布局，但经理129-token反例仍发现评分/通信形状、新groups读取、query工作区执行及按请求拆预算不一致；按reviews/M5_CORRECTION_BATCH_REVIEW.json整批修正。M6来源/Engram组件留待之后，不提前启用runtime。
+- session2：并行准备M5 A2/A3四trace的8case配置与TP4×DP2账本，等最终核心通过再做一次最小真实trace pilot和commit绑定；维护唯一队列、完成case自查与归档。未启动M3的优化接入已完成，不重复操作；24个原worker继续原版本运行。
 - manager：只审完整新批或明确缺陷修复；复用已过且未变的证据。独立复核每个完成case，之后才纳入正式比较。
 
 ## 已完成的进入实验条件

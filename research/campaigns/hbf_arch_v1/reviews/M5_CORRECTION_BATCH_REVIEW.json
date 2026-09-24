@@ -1,0 +1,50 @@
+{
+  "reviewed_utc": "2026-09-24T22:49:14.890293+00:00",
+  "code_commit": "333d8db75ca13280edb5faa9cbb498b29a47b125",
+  "parent": "39eab7b",
+  "decision": "changes_requested_same_stage_shape_and_capacity_finding",
+  "formal_or_real_trace_pilot_authorized": false,
+  "accepted_delta": [
+    "43-layer routed expert FLOP accounting outer scale",
+    "FP4 stored weights with distinct FP8-activation W4A8 compute ceiling",
+    "BF16 index-score and FP32 hidden collective payload types",
+    "one owning stack for cold compressed group reads",
+    "partial versus completed compressor state update distinction"
+  ],
+  "session_self_checks": "20 M5 tests plus M3 and M4 affected fixtures reported passed; not rerun while concrete counterexample remains",
+  "manager_verification": "read correction diff and pinned official inference_model.py 316-430; executed one-layer prefill129 numerical/traffic/capacity probe",
+  "counterexample": {
+    "candidate": "333d8db75ca13280edb5faa9cbb498b29a47b125",
+    "prefill129_ratio4": {
+      "observed_index_dot_flops": 8388608.0,
+      "reference_rectangular_dot_flops": 16908288,
+      "observed_indexer_logical_read_B": 0,
+      "reference_bf16_indexer_read_B": 1056768,
+      "observed_selected_logical_read_B": 0,
+      "causal_selected_read_B": 2097152
+    },
+    "score_workspace": {
+      "actual_base_token_tile": 1077,
+      "reserved_B": 16777216,
+      "perquery_B_at_context131072": 68608
+    }
+  },
+  "remaining_findings": [
+    {
+      "id": "M5-stage-shape-consistency",
+      "evidence": "Reference line420 computes complete query x completed-group scores; latency computes causal dot subset while communication uses full rectangular payload. Newly appended groups are omitted from both indexer and compressed-history logical reads in cold prefill.",
+      "required": "Use one explicitly declared shape/tiling semantics consistently for compute, TP payload, score/top-k, and new/old history reads; consume finite resident data before reuse/eviction."
+    },
+    {
+      "id": "M5-query-workspace-enforcement",
+      "evidence": "A2 actual token tile1077, max-context score+topk68608B/query, 16MiB score workspace allows244queries. Reported subtile maximum currently does not constrain execution.",
+      "required": "Execute bounded score/query tiles and charge corresponding reads and collectives, not metadata-only capacity."
+    },
+    {
+      "id": "M5-dependent-budget-distribution",
+      "evidence": "process_step lines411-418 divides pool/score/window/selection budgets by token count even for differing context and compressor boundaries.",
+      "required": "Distribute dependency stages by corresponding per-member work/boundaries while conserving total budget."
+    }
+  ],
+  "reuse_policy": "Do not repeat unchanged source/rank ledger checks or M1-M4 long pilots. Session2 prepares configurations concurrently; final pilot only after corrected core review."
+}

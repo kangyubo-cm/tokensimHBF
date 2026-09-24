@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-24T22:37:57.101851+00:00",
+  "updated_at": "2026-09-24T22:49:14.890293+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -42,7 +42,7 @@
   },
   "thread_cursors": {
     "session1": "778fba5b-f0a0-4fb3-90a0-b742c1c7eb4c:9",
-    "session2": "5d6adbca-1c9d-412d-8ce7-bc7dc0443a7a:4"
+    "session2": "5d6adbca-1c9d-412d-8ce7-bc7dc0443a7a:5"
   },
   "last_review": "reviews/M4_RESTART_PREFIX_RECEIPT.json",
   "last_review_disposition": "Repair production-prefix passed; scientific configurations unchanged; restart approved",
@@ -193,18 +193,20 @@
     "models": [
       "M5"
     ],
-    "source_commit": "39eab7b",
-    "worktree": "/home/kyb/HBFidea/session1/code",
+    "source_commit": "333d8db75ca13280edb5faa9cbb498b29a47b125",
+    "worktree": "/home/kyb/HBFidea/session1/m5_fix",
     "checkpoint": "/home/kyb/HBFidea/session1/reports/M5_SOURCE_CHECKPOINT.md",
-    "review_state": "M5_concentrated_changes_requested",
+    "review_state": "partial_corrections_accepted_remaining_stage_shape_capacity_changes_requested",
     "follow_up_owner": "session1",
     "mapping": "TP4 DP2 EP1 explicit research repartition, not official EP-like layout",
     "source_commits": [
       "5da9632",
       "5572e13",
-      "39eab7b"
+      "39eab7b",
+      "333d8db"
     ],
-    "review": "reviews/M5_CONCENTRATED_REVIEW.json"
+    "review": "reviews/M5_CORRECTION_BATCH_REVIEW.json",
+    "next_action": "session1 fixes coherent score/history shape, actual query tiling and dependency budget assignment as one batch; session2 prepares8configs concurrently, no pilot/formal yet"
   },
   "queue_next_batch_work": {
     "owner": "session2",
@@ -325,9 +327,14 @@
       "document": "/home/kyb/HBFidea/session2/reports/M6_OFFICIAL_SOURCE_PRECISION_ENGRAM.md",
       "machine_seed": "/home/kyb/HBFidea/session2/reports/M6_OFFICIAL_SOURCE_SEED.json",
       "reported_official_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
-      "state": "source preparation complete and forwarded to session1; not a runtime profile, not formal approval",
-      "important_scope": "890B/token refers only to global compressed main KV, excluding SWA/indexer/compressor/Engram; anonymous traces cannot supply real n-gram locality",
-      "reference_phase_correction": "Manager read pinned Transformer.forward1261-1267 and Block981-993: all40layers execute in both referenceprefill/decode; do not silently skipdecoder. session2 told to correct source note/seed."
+      "state": "source and Engram components reported; not integrated or approved for runtime",
+      "important_scope": "890B/token includes main latent plus persistent index key; excludes local window, partial state, extra indexer work and Engram",
+      "reference_phase_correction": "Corrected source note/seed confirmed: pinned reference executes all40blocks in both phases.",
+      "latest_session1_source_only_commits": [
+        "ab9d2d5",
+        "c464923",
+        "a77646f"
+      ]
     },
     "A1_SSD": {
       "owner": "session2",
@@ -374,5 +381,17 @@
     "scientific_approval": "approvals/m3_prefix_off_5f6464b_routecache.json",
     "operation_approval": "approvals/m3_pending_only_routecache_operation.json",
     "deployment_review": "reviews/M3_PENDING_ONLY_DEPLOYMENT_REVIEW.json"
+  },
+  "latest_heartbeat_observation": {
+    "utc": "2026-09-24T22:38:54Z",
+    "dispatcher_pid": 3782894,
+    "formal_running": 24,
+    "pending_approved": 8,
+    "new_formal_terminal": 0,
+    "registry_error": null,
+    "memory_available_bytes": 179052793856,
+    "worker_rss_bytes": 64718041088,
+    "home_free_bytes": 117373861888,
+    "note": "Healthy forward progress. Historical successful pilot m4_a2_prefix23 excluded from formal terminal counts. No reruns or worker mutations."
   }
 }
