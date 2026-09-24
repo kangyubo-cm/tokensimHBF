@@ -109,6 +109,11 @@ class DispatchQueue:
         if ram_budget_bytes <= 0 or initial_reservation_bytes <= 0:
             raise ValueError("RAM reservations must be positive")
         self.mode, self.root, self.repo = mode, root.resolve(strict=True), repo.resolve(strict=True)
+        if mode == "formal" and (
+            not self.root.is_relative_to(Path("/home/kyb"))
+            or not self.repo.is_relative_to(Path("/home/kyb"))
+        ):
+            raise ValueError("formal campaign and code must reside under /home/kyb")
         self.max_workers, self.ram_budget_bytes = max_workers, ram_budget_bytes
         self.initial_reservation_bytes = initial_reservation_bytes
         self.host_free_floor_bytes = host_free_floor_bytes
@@ -315,6 +320,12 @@ class DispatchQueue:
         for variable in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
                          "NUMEXPR_NUM_THREADS", "ARROW_NUM_THREADS"):
             env[variable] = "1"
+        for subdir in ("tmp", "cache", "cache/pip", "cache/matplotlib"):
+            (self.root / subdir).mkdir(parents=True, exist_ok=True)
+        env.update({"TMPDIR": str(self.root / "tmp"),
+                    "XDG_CACHE_HOME": str(self.root / "cache"),
+                    "PIP_CACHE_DIR": str(self.root / "cache" / "pip"),
+                    "MPLCONFIGDIR": str(self.root / "cache" / "matplotlib")})
         log_file = self.root / "logs" / f"{cid}-{key[:12]}-attempt-{attempt:04d}.launcher.log"
         log_file.parent.mkdir(parents=True, exist_ok=True)
         with log_file.open("w", encoding="utf-8") as log:
