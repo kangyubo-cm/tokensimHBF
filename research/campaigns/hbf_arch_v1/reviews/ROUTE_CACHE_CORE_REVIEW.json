@@ -72,5 +72,17 @@
     "new_run": "/home/kyb/HBFidea/manager/tmp/route_parity_integrated.json",
     "old_reference_reused": true
   },
-  "disposition": "exact optimization core accepted; final candidate, cutover state fixture and explicit operational decision still required"
+  "disposition": "exact optimization core accepted; final candidate, cutover state fixture and explicit operational decision still required",
+  "preserved_raw_pair_artifacts": [
+    {
+      "file": "reviews/route_cache_parity/baseline.json.gz",
+      "sha256": "996b5fd67da6e6629c1fa31fe8d736bd0e0984630b527ed0cfffb1b892ae1342",
+      "bytes": 15899
+    },
+    {
+      "file": "reviews/route_cache_parity/optimized_integrated.json.gz",
+      "sha256": "8b895a7d19b1eb66dad8b28f8394dba25900a58c0e6066c6e343c43224db0ad7",
+      "bytes": 15902
+    }
+  ]
 }
