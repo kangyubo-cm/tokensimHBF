@@ -281,3 +281,11 @@
 - **压缩KV写读放置**：原`_append_history`把一请求一层的完整组写到`(request_id+layer)%8`单stack，随机选读却均摊到8个stack，凭空获得8路带宽。现缺失页只从原拥有stack分有界DMA波次读取并在消费后重用缓冲。极小冷例1个1KiB组严格从stack2读取1个4KiB物理页，不再变成8页/32KiB；长历史测试保持DMA波次上限。
 
 以上修复只改变M5候选的科学结果，不改已运行M1/M2/M3/M4版本，也不代表M5获得B200/HBF真机校准或正式批量批准。
+
+### M5同源复核的矩形评分与实际有界执行补正
+
+前一批虽把score工作区写成2MiB/stack并拆出score/comm/top-k预算，实际没有把query分片落到执行路径，还把索引器score FLOPs按因果下三角求和，和源码先计算完整`q_len×completed_groups`矩形、TP归约后才mask的顺序不一致。对129-token从0开始的ratio4层，旧索引dot FLOPs为8,388,608，官方矩形应16,908,288；内存路径先append32组，却仍只把old_groups=0交给读取函数，漏了1,056,768 B索引key评分读取和2,097,152 B因果selected KV读取。
+
+现由共享的`SparseRangeWork`按同一个内部token tile计算矩形score cell、causal窗口/selected位置和完成组；新组append后经有限缓存或原拥有stack的HBF再取，评分读所有本块已完成索引key，而注意力只读因果top-k项。后端与内存路径使用同一有界score query subtile计划，并为每片实际预约score计算、BF16 TP归约（含各片启动）、top-k和历史读取。context131072时每query score/top-k需68,608 B，16MiB全rank预留仅容244个query；500-query例实际执行244+244+12三个片，读3遍相应索引历史而非仅输出一个元数据上限。
+
+多请求与内部prefill切片的依赖阶段费用按实际完成组数、矩形score cell、causalwindow/selected工作数分摊。混合decode例一请求未到pool边界、一请求恰到边界时，前者pool费为0、后者承担完整pool费；两个不同context的score费用按31:32而非1:1分配。矩形评分、因果读字节、有界实际分片与混合边界的直接测试通过；M1–M4及A0/A1执行路径仍不变。

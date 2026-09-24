@@ -277,9 +277,9 @@ def build() -> tuple[dict, dict, dict]:
             "MTP payload is excluded; per-expert TP4 sharding is a research deployment map, unlike the source inference example's expert-ID partition.",
             "FP4 expert weights are packed two values per I8 storage byte with F8_E8M0 scales; other FP8, BF16, F32 and I64 modules retain exact header bytes.",
             "Expert storage is packed FP4 with scales, while source fp4_gemm quantizes activations to FP8: W4A8 uses the FP8 throughput ceiling pending a measured B200 kernel, not the W4A4 NVFP4 peak. Indexer FP4 QAT is a separate analytical path.",
-            "Source RowParallelLinear/MoE reductions use FP32 payloads; index_score is BF16 at its TP all-reduce before top-k. The score matrix uses 2 MiB/stack reserved reusable query/top-k tiles, not a whole-context allocation.",
+            "Source RowParallelLinear/MoE reductions use FP32 payloads; index_score is BF16 at its TP all-reduce before top-k. The full q_len×completed-group rectangle is scored before causal mask; actual query subtiles execute within 2 MiB/stack reserved reusable score/top-k space, including per-subtile collective startup.",
             "BF16-stored compressor/router matrices executing in FP32 use an analytical GEMM/cast proxy. FP32 compressor/indexer partial state touches live rows only; pooling and overlap copy occur on completed groups. Reserved state capacity is not actual near-cache live bytes or HBF writeback.",
-            "Source inference buffers use BF16 local/compressed/indexer caches. Within-step compressed groups are consumed on chip; prior-group HBF reads stay on the same owning stack as their writes and pass bounded DMA staging.",
+            "Source inference buffers use BF16 local/compressed/indexer caches. Newly completed groups are appended before scoring/attention, then fetched from finite near cache or owning-stack HBF on eviction; rectangle score reads include new index keys while attention reads only causally selected compressed groups.",
             "Random selected-page reuse uses deterministic uniform occupancy, not actual index scores or measured B200/HBF behavior. Prefix-on snapshots remain mandatory later.",
         ],
     }

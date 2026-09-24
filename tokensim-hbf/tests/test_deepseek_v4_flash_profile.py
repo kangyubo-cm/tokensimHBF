@@ -14,7 +14,9 @@ from TokenSim.config.parallel_config import ParallelConfig
 from TokenSim.config.psla_config import PSLAConfig
 from TokenSim.errors import ConfigurationError
 from TokenSim.hardware import HardwareContext
+from TokenSim.hardware.campaign_memory import MemorySystemProfile
 from TokenSim.hardware.device import dtype_bytes
+from TokenSim.hardware.sparse_moe_memory import SparseMoeMemorySystem
 from TokenSim.latency import build_latency_backend
 from TokenSim.operator_data.workload import activation_bytes_for
 from TokenSim.llm.llm_engine import LLMEngine
@@ -162,6 +164,93 @@ class DeepSeekV4FlashProfileTest(unittest.TestCase):
         self.assertTrue(all(call == (129 * (129 // 4) * 2, "all_reduce", 1)
                             for call in comm.calls[:-1]))
 
+    def test_mixed_boundary_budgets_follow_groups_and_score_shapes(self):
+        model = self.ctx.model("deepseek-v4-flash-fp4")
+        device = self.ctx.device("b200_hbf_sram_v1")
+        parallel = ParallelConfig(tensor_parallel_size=4, data_parallel_size=2)
+        backend = build_latency_backend("analytical", device=device, model=model,
+                                        parallel_config=parallel)
+        requests = [Request(0, 126, 2, block_size=16),
+                    Request(1, 127, 2, block_size=16)]
+        for req in requests:
+            req.generation_idx = 1
+            req.num_computed_tokens = req.prefill_len
+            req.scheduled_tokens = 1
+        baseline = backend.estimate_step_latency(requests)
+        profile = MemorySystemProfile.from_file(
+            ROOT / "data/memory_systems/hbf_arch_v1/a2_b200_hbf_sram_v1.json"
+        )
+        system = SparseMoeMemorySystem(profile, model, device,
+                                       tensor_parallel_size=4, tp_rank=0)
+        captured = {}
+
+        def capture(req_id, layer, start, count, cursor, phase_s, *, is_prefill,
+                    score_comm_schedule=None):
+            if layer in {2, 3}:
+                captured[(layer, req_id)] = phase_s
+            return cursor
+
+        system._sparse_mixer = capture
+        system.process_step(
+            requests, 0.0, baseline,
+            lm_head_latency_s=backend.last_step["lm_head_budget_us"] * 1e-6,
+            layer_phase_budget_us=backend.last_step["layer_phase_budget_us"],
+            step_overhead_budget_us=backend.last_step["step_overhead_budget_us"],
+        )
+        for layer in (2, 3):
+            self.assertEqual(captured[(layer, 0)]["compressor_pool_us"], 0)
+            self.assertAlmostEqual(captured[(layer, 1)]["compressor_pool_us"],
+                                   backend.last_step["layer_phase_budget_us"][layer]["compressor_pool_us"] * 1e-6,
+                                   places=12)
+        self.assertAlmostEqual(
+            captured[(2, 0)]["indexer_score_us"] / captured[(2, 1)]["indexer_score_us"],
+            31 / 32, places=10,
+        )
+        self.assertAlmostEqual(
+            captured[(2, 0)]["mixer_window_us"] / captured[(2, 1)]["mixer_window_us"],
+            127 / 128, places=10,
+        )
+
+    def test_long_context_backend_collectives_match_bounded_score_subtiles(self):
+        class Collectives:
+            def __init__(self):
+                self.calls = []
+
+            def record_tp_shard(self):
+                pass
+
+            def estimate_tp_collective(self, bytes_, operation="all_reduce", count=1):
+                self.calls.append((bytes_, count))
+                return count * (1e-6 + bytes_ / 450e9)
+
+        model = self.ctx.model("deepseek-v4-flash-fp4")
+        comm = Collectives()
+        backend = build_latency_backend(
+            "analytical", device=self.ctx.device("b200_hbf_sram_v1"),
+            model=model,
+            parallel_config=ParallelConfig(tensor_parallel_size=4, data_parallel_size=2),
+            communicator=comm,
+        )
+        backend.internal_token_tile_limit = 1077
+        backend.score_stack_count = 8
+        req = Request(0, 131072, 1, block_size=16)
+        req.num_computed_tokens = 130572
+        req.scheduled_tokens = 500
+        backend.estimate_step_latency([req])
+        self.assertEqual(backend.last_step["indexer_score_query_subtiles"], 21 * 3)
+        self.assertEqual(len(backend.score_comm_schedule), 21 * 3)
+        expected = [(244 * 32768 * 2, 1), (244 * 32768 * 2, 1),
+                    (12 * 32768 * 2, 1)]
+        self.assertEqual(comm.calls[:3], expected)
+        self.assertEqual(comm.calls[-1], (500 * 4096 * 4, 86))
+        self.assertEqual(backend.last_step["layer_phase_budget_us"][2]["indexer_score_cells_total"],
+                         500 * 32768)
+        total_comm_s = sum(backend.score_comm_schedule.values())
+        self.assertAlmostEqual(total_comm_s * 1e6,
+                               sum(row["indexer_comm_us"]
+                                   for row in backend.last_step["layer_phase_budget_us"]),
+                               places=8)
+
     def test_tp4_rank_ledger_and_dynamic_sparse_state(self):
         model = self.ctx.model("deepseek-v4-flash-fp4")
         sparse = model.sparse_attention
@@ -249,8 +338,8 @@ class DeepSeekV4FlashProfileTest(unittest.TestCase):
                 self.assertEqual(flops, 4 * positions * 16 * 512)
                 self.assertEqual(read_bytes, positions * 512 * 2)
                 self.assertEqual(index_flops,
-                                 2 * sum(token // ratio for token in range(1, 130))
-                                 * 16 * 128 if indexer else 0)
+                                 2 * 129 * (129 // ratio) * 16 * 128
+                                 if indexer else 0)
 
     def test_early_hash_route_reuses_block_identity_then_uniform_route(self):
         model = self.ctx.model("deepseek-v4-flash-fp4")
@@ -358,6 +447,9 @@ class DeepSeekV4FlashProfileTest(unittest.TestCase):
         env.run()
         engine.raise_if_failed()
         self.assertTrue(req.is_done)
+        last = engine.workers[0].latency_backend.last_step
+        self.assertEqual(last["indexer_score_query_subtiles"],
+                         last["campaign_memory"]["indexer_score_subtiles_executed"])
         resources = {event["payload"]["tensor_class"] for event in events
                      if event["event_type"] == "resource"}
         self.assertTrue(any(event["payload"].get("scale_bytes", 0) > 0

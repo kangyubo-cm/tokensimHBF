@@ -312,6 +312,9 @@ class LLMWorker(Worker):
             random_seed=random_seed + id,
             missing_report=self.missing_report,
         )
+        if isinstance(self.memory_system, SparseMoeMemorySystem):
+            self.latency_backend.internal_token_tile_limit = self.memory_system._max_token_tile()
+            self.latency_backend.score_stack_count = self.memory_system.profile.stacks
         self.owned_expert_ids = (
             self.expert_placement.experts_for_rank(self.rank_info)
             if self.expert_placement is not None
@@ -494,12 +497,15 @@ class LLMWorker(Worker):
                 baseline = self.latency_backend.estimate_step_latency(requests)
                 head_us = self.latency_backend.last_step["components_us"].get("lm_head", 0.0)
                 per_rank = []
+                extra = ({"score_comm_schedule": self.latency_backend.score_comm_schedule}
+                         if isinstance(self.memory_system, SparseMoeMemorySystem) else {})
                 for worker in peers:
                     memory = worker.memory_system.process_step(
                         requests, self.env.now, baseline, lm_head_latency_s=head_us * 1e-6,
                         expert_ids_by_layer=self.latency_backend.moe_expert_ids_by_layer,
                         layer_phase_budget_us=self.latency_backend.last_step["layer_phase_budget_us"],
                         step_overhead_budget_us=self.latency_backend.last_step["step_overhead_budget_us"],
+                        **extra,
                     )
                     worker._pending_resource_events = memory.pop("resource_events")
                     worker._pending_memory_counter = memory.pop("counter")

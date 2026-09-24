@@ -15,6 +15,7 @@ from typing import Any
 
 from TokenSim.errors import ConfigurationError
 from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
+from TokenSim.operator_data.sparse_work import sparse_range_work
 
 
 class SparseMoeMemorySystem(HybridMoeMemorySystem):
@@ -42,7 +43,24 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             "logical_hash_table_read_bytes": 0,
             "synthetic_selected_unique_pages": 0,
             "indexer_score_workspace_reserved_bytes_per_stack": self._extra_workspace_bytes_per_stack,
+            "indexer_score_query_subtiles": 0,
+            "indexer_score_subtile_max_tokens": 0,
         })
+
+    def _score_subtiles(self, start: int, count: int, ratio: int,
+                        groups: int) -> tuple[tuple[int, int], ...]:
+        if not groups:
+            return ()
+        capacity = self._extra_workspace_bytes_per_stack * self.profile.stacks
+        per_query = groups * 2 + self.sparse.indexer_topk * (2 + 4)
+        if per_query > capacity:
+            raise ConfigurationError(
+                f"one indexer score/top-k query needs {per_query} B, "
+                f"but bounded workspace has {capacity} B"
+            )
+        limit = max(1, capacity // per_query)
+        return tuple((start + offset, min(limit, count - offset))
+                     for offset in range(0, count, limit))
 
     def _remember(self, req_id: int, stack: int, key: tuple) -> None:
         self.sparse_keys_by_request[req_id].add((stack, key))
@@ -227,35 +245,44 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             self.stats["logical_indexer_read_bytes"] += read_bytes
         return cursor
 
-    def _selected_compressed(self, req_id: int, layer: int, old_groups: int,
-                             queries: int, cursor: float, budget_s: float) -> float:
-        if not old_groups:
+    def _selected_compressed(self, req_id: int, layer: int, available_groups: int,
+                             queries: int, cursor: float, budget_s: float,
+                             *, query_start: int | None = None,
+                             ratio: int | None = None) -> float:
+        if not available_groups:
             return self._consume_phase(cursor, budget_s, "compressed_sparse_attention")
         spec = self.sparse
-        selected_per_query = (min(spec.indexer_topk, old_groups)
-                              if layer in spec.indexer_layers else old_groups)
+        selected_per_query = (min(spec.indexer_topk, available_groups)
+                              if layer in spec.indexer_layers else available_groups)
+        selected_total = (
+            sparse_range_work(query_start, queries, ratio=ratio,
+                              window=spec.window_size, topk=spec.indexer_topk,
+                              indexed=layer in spec.indexer_layers).selected_positions
+            if query_start is not None and ratio is not None
+            else selected_per_query * queries
+        )
         entry_bytes = spec.compressed_dim * 2
-        gpu_read = selected_per_query * queries * entry_bytes
+        gpu_read = selected_total * entry_bytes
         entries_per_tile = self._history_tile_entries("compressed_kv", entry_bytes)
         cached_entries = sum(
             max(0, min(entry.bytes // entry_bytes,
-                       old_groups - entry.key[3] * entries_per_tile))
+                       available_groups - entry.key[3] * entries_per_tile))
             for cache in self.caches for entry in cache.entries.values()
             if (len(entry.key) == 4 and entry.key[:3] == ("compressed_kv", req_id, layer))
         )
-        cached_entries = min(old_groups, cached_entries)
+        cached_entries = min(available_groups, cached_entries)
         unique_selected = min(
-            old_groups,
-            math.ceil(old_groups * (1 - (1 - selected_per_query / old_groups) ** queries)),
+            available_groups,
+            math.ceil(available_groups * (1 - (1 - 1 / available_groups) ** selected_total)),
         )
-        remote_entries = math.ceil(unique_selected * (old_groups - cached_entries) / old_groups)
+        remote_entries = math.ceil(unique_selected * (available_groups - cached_entries) / available_groups)
         if remote_entries:
             remote_bytes = remote_entries * entry_bytes
-            total_pages = math.ceil((old_groups - cached_entries) * entry_bytes
+            total_pages = math.ceil((available_groups - cached_entries) * entry_bytes
                                     / self.profile.page_bytes)
             selected_pages = min(total_pages, max(math.ceil(remote_bytes / self.profile.page_bytes),
                 math.ceil(total_pages * (1 - (1 - min(1.0, self.profile.page_bytes /
-                         max(1, (old_groups - cached_entries) * entry_bytes))) ** remote_entries))))
+                         max(1, (available_groups - cached_entries) * entry_bytes))) ** remote_entries))))
             self.stats["synthetic_selected_unique_pages"] += selected_pages
             page_amplification = selected_pages * self.profile.page_bytes / remote_bytes
             # _append_history places every tile for this request/layer on one
@@ -297,7 +324,8 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
 
     def _sparse_mixer(self, req_id: int, layer: int, start: int, count: int,
                       cursor: float, phase_s: dict[str, float],
-                      *, is_prefill: bool) -> float:
+                      *, is_prefill: bool,
+                      score_comm_schedule: dict | None = None) -> float:
         spec = self.sparse
         ratio = spec.compress_ratios[layer]
         old_groups = start // ratio if ratio else 0
@@ -313,16 +341,27 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                 cursor = self._append_history(req_id, layer, "indexer_cache",
                                               old_groups, new_groups, spec.indexer_dim * 2,
                                               cursor)
-                cursor = self._read_indexer(
-                    req_id, layer, old_groups, count, cursor,
-                    score_budget_s=phase_s["indexer_score_us"],
-                )
-                cursor = self._consume_phase(
-                    cursor, phase_s["indexer_comm_us"], "indexer_tp_reduce"
-                )
-                cursor = self._consume_phase(
-                    cursor, phase_s["indexer_topk_us"], "indexer_topk"
-                )
+                for substart, subcount in self._score_subtiles(start, count, ratio, new_groups):
+                    self.stats["indexer_score_query_subtiles"] += 1
+                    self._step_score_subtile_max = max(
+                        getattr(self, "_step_score_subtile_max", 0), subcount
+                    )
+                    self.stats["indexer_score_subtile_max_tokens"] = max(
+                        self.stats["indexer_score_subtile_max_tokens"], subcount
+                    )
+                    share = subcount / count
+                    cursor = self._read_indexer(
+                        req_id, layer, new_groups, subcount, cursor,
+                        score_budget_s=phase_s["indexer_score_us"] * share,
+                    )
+                    schedule_key = (layer, req_id, start, count, substart, subcount)
+                    comm_s = (score_comm_schedule[schedule_key]
+                              if score_comm_schedule is not None
+                              else phase_s["indexer_comm_us"] * share)
+                    cursor = self._consume_phase(cursor, comm_s, "indexer_tp_reduce")
+                    cursor = self._consume_phase(
+                        cursor, phase_s["indexer_topk_us"] * share, "indexer_topk"
+                    )
             cursor = self._update_partial_state(
                 req_id, layer, "compressor_state", ratio=ratio,
                 head_dim=spec.compressed_dim,
@@ -335,13 +374,10 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                                           cursor)
         cursor = self._touch_window(req_id, layer, start, count, cursor,
                                     phase_s["mixer_window_us"])
-        if old_groups:
-            cursor = self._selected_compressed(req_id, layer, old_groups, count,
-                                                cursor, phase_s["mixer_selected_us"])
-        else:
-            cursor = self._consume_phase(
-                cursor, phase_s["mixer_selected_us"], "compressed_sparse_attention"
-            )
+        cursor = self._selected_compressed(
+            req_id, layer, new_groups, count, cursor,
+            phase_s["mixer_selected_us"], query_start=start, ratio=ratio or None,
+        )
         return cursor
 
     def process_step(
@@ -350,6 +386,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         expert_ids_by_layer: dict[int, tuple[int, ...]] | None = None,
         layer_phase_budget_us: list[dict[str, Any]] | None = None,
         step_overhead_budget_us: float | None = None,
+        score_comm_schedule: dict | None = None,
     ) -> dict[str, Any]:
         if not requests:
             return {"exposed_stall_s": 0.0}
@@ -386,6 +423,8 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         before_write = self.stats["physical_page_write_bytes"]
         self.stats["steps"] += 1
         self.stats["internal_token_tiles"] += len(bins)
+        subtiles_before = self.stats["indexer_score_query_subtiles"]
+        self._step_score_subtile_max = 0
         observed_experts: dict[int, set[int]] = defaultdict(set)
         cursor = start_s
         for (members, token_count), samples in zip(bins, samples_by_bin):
@@ -409,17 +448,29 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                 )
                 cursor = self._run_fixed_stage(layer, "mixer_core", cursor, 0.0)
                 for req, count, position in members:
-                    phase_s = {
-                        key: budget[key] * count / total_tokens * 1e-6
-                        for key in (
-                            "compressor_pool_us", "indexer_pool_us", "indexer_score_us",
-                            "indexer_comm_us", "indexer_topk_us", "mixer_window_us",
-                            "mixer_selected_us",
-                        )
+                    work = sparse_range_work(
+                        position, count, ratio=self.sparse.compress_ratios[layer],
+                        window=self.sparse.window_size, topk=self.sparse.indexer_topk,
+                        indexed=layer in self.sparse.indexer_layers,
+                    )
+                    dependent_units = {
+                        "compressor_pool_us": (work.completed_groups, "completed_groups_total"),
+                        "indexer_pool_us": (work.completed_groups, "completed_groups_total"),
+                        "indexer_score_us": (work.score_cells, "indexer_score_cells_total"),
+                        "indexer_comm_us": (work.score_cells, "indexer_score_cells_total"),
+                        "indexer_topk_us": (work.score_cells, "indexer_score_cells_total"),
+                        "mixer_window_us": (work.window_positions, "window_positions_total"),
+                        "mixer_selected_us": (work.selected_positions, "selected_positions_total"),
                     }
+                    phase_s = {}
+                    for key, (units, total_key) in dependent_units.items():
+                        total = budget.get(total_key)
+                        share = (units / total if total else count / total_tokens)
+                        phase_s[key] = budget[key] * share * 1e-6
                     cursor = self._sparse_mixer(
                         req.id, layer, position, count, cursor, phase_s,
                         is_prefill=req.is_prefill,
+                        score_comm_schedule=score_comm_schedule,
                     )
                 cursor = self._run_fixed_stage(
                     layer, "mixer_post", cursor, budget["mixer_post_us"] * fraction * 1e-6
@@ -495,6 +546,10 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         result["indexer_score_query_subtile_tokens_max"] = max(
             1, score_capacity // max(1, score_bytes_per_query)
         )
+        result["indexer_score_subtiles_executed"] = (
+            self.stats["indexer_score_query_subtiles"] - subtiles_before
+        )
+        result["indexer_score_subtile_max_tokens_observed"] = self._step_score_subtile_max
         return result
 
     def release_request(self, request_id: int) -> None:

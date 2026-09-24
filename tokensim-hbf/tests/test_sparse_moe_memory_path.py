@@ -112,9 +112,10 @@ class SparseMoeMemoryPathTest(unittest.TestCase):
             layer_phase_budget_us=budgets, step_overhead_budget_us=0.0,
         )
         self.assertGreater(second["physical_page_read_bytes"], 0)
-        self.assertEqual(system.stats["logical_indexer_read_bytes"], 21 * 32 * 256)
+        self.assertEqual(system.stats["logical_indexer_read_bytes"],
+                         21 * 32 * (129 + 1) * 256)
         self.assertEqual(system.stats["logical_compressed_read_bytes"],
-                         (21 * 32 + 20) * 1024)
+                         (21 * (2048 + 32) + 20 * (2 + 1)) * 1024)
         self.assertGreater(system.stats["synthetic_selected_unique_pages"], 0)
         self.assertTrue(all(cache.occupancy_bytes <= cache.capacity_bytes
                             for cache in system.caches))
@@ -304,6 +305,69 @@ class SparseMoeMemoryPathTest(unittest.TestCase):
                     "window_kv", "compressed_kv")
         self.assertTrue(all(kind in seen for kind in required))
         self.assertEqual(tuple(sorted(required, key=seen.index)), required)
+
+    def test_129_token_prefill_scores_new_index_keys_and_causally_reads_new_kv(self):
+        model = self.ctx.model("deepseek-v4-flash-fp4")
+        profile = MemorySystemProfile.from_file(
+            ROOT / "data/memory_systems/hbf_arch_v1/a2_b200_hbf_sram_v1.json"
+        )
+        system = SparseMoeMemorySystem(
+            profile, model, self.ctx.device(profile.device_id),
+            tensor_parallel_size=4, tp_rank=0,
+        )
+        cursor = system._shrink_for_tile(129, 0.0)
+        phases = {key: 0.0 for key in (
+            "compressor_pool_us", "indexer_pool_us", "indexer_score_us",
+            "indexer_comm_us", "indexer_topk_us", "mixer_window_us",
+            "mixer_selected_us",
+        )}
+        system._sparse_mixer(0, 2, 0, 129, cursor, phases, is_prefill=True)
+        self.assertEqual(system.history_entries[("indexer_cache", 0, 2)], 32)
+        self.assertEqual(system.history_entries[("compressed_kv", 0, 2)], 32)
+        self.assertEqual(system.stats["logical_indexer_read_bytes"], 129 * 32 * 256)
+        self.assertEqual(system.stats["logical_compressed_read_bytes"], 2097152)
+        self.assertEqual(system.stats["indexer_score_query_subtiles"], 1)
+
+    def test_long_context_score_executes_bounded_query_subtiles(self):
+        model = self.ctx.model("deepseek-v4-flash-fp4")
+        profile = MemorySystemProfile.from_file(
+            ROOT / "data/memory_systems/hbf_arch_v1/a2_b200_hbf_sram_v1.json"
+        )
+        system = SparseMoeMemorySystem(
+            profile, model, self.ctx.device(profile.device_id),
+            tensor_parallel_size=4, tp_rank=0,
+        )
+        req_id, layer, start, count, ratio = 0, 2, 130572, 500, 4
+        old_groups, new_groups = start // ratio, (start + count) // ratio
+        system.history_entries[("indexer_cache", req_id, layer)] = old_groups
+        system.history_entries[("compressed_kv", req_id, layer)] = old_groups
+        system.partial_state_live_slots[("indexer_compressor_state", req_id, layer)] = 4
+        system.partial_state_live_slots[("compressor_state", req_id, layer)] = 4
+        system.window_valid[("window_kv", req_id, layer)] = 128
+        cursor = system._shrink_for_tile(count, 0.0)
+        calls = []
+        original_read = system._read_indexer
+
+        def observe(req, layer_id, groups, queries, at, score_budget_s=0.0):
+            calls.append((groups, queries))
+            return original_read(req, layer_id, groups, queries, at, score_budget_s)
+
+        system._read_indexer = observe
+        phase_s = {key: 0.001 for key in (
+            "compressor_pool_us", "indexer_pool_us", "indexer_score_us",
+            "indexer_comm_us", "indexer_topk_us", "mixer_window_us",
+            "mixer_selected_us",
+        )}
+        system._sparse_mixer(req_id, layer, start, count, cursor, phase_s,
+                             is_prefill=True)
+        self.assertEqual(new_groups, 32768)
+        self.assertEqual(calls, [(32768, 244), (32768, 244), (32768, 12)])
+        self.assertEqual(system.stats["indexer_score_query_subtiles"], 3)
+        self.assertEqual(system.stats["indexer_score_subtile_max_tokens"], 244)
+        self.assertEqual(system.stats["logical_indexer_read_bytes"],
+                         500 * 32768 * 256)
+        self.assertTrue(all(cache.occupancy_bytes <= cache.capacity_bytes
+                            for cache in system.caches))
 
 
 if __name__ == "__main__":
