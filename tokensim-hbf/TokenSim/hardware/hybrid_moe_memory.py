@@ -31,6 +31,10 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             return "router_weights"
         if component.access_pattern == "hash_table":
             return "hash_table"
+        if component.access_pattern == "engram_table":
+            return "engram_table"
+        if component.access_pattern == "engram_projection":
+            return "engram_projection_weights"
         if component.access_pattern == "token_embedding":
             return "token_embedding"
         if component.access_stage == "compressor":
@@ -108,7 +112,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         for component in self.model.weight_components:
             if component.access_pattern not in {
                 "attention_layers", "linear_layers", "shared_expert", "router", "normalization",
-                "per_layer",
+                "per_layer", "engram_projection",
             }:
                 continue
             if not component.access_stage:

@@ -20,7 +20,7 @@ ACCESS_PATTERNS = (
     "shared_expert", "router", "hash_table", "engram_table", "engram_projection",
     "normalization", "token_embedding", "output", "unclassified",
 )
-ACCESS_STAGES = ("", "mixer_pre", "compressor", "indexer", "mixer_core", "mixer_post", "router", "shared_ffn", "dense_ffn")
+ACCESS_STAGES = ("", "engram", "mixer_pre", "compressor", "indexer", "mixer_core", "mixer_post", "router", "shared_ffn", "dense_ffn")
 
 
 @dataclass(frozen=True)

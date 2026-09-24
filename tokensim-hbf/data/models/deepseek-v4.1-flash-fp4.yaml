@@ -184,7 +184,108 @@ moe:
     synthetic_mode: token_layer_uniform
     seed: 0
 weight_components:
-- name: attention_fixed_fp8_block_replicated
+- name: attn_core_fp32_sharded
+  parameters: 2560
+  stored_bytes: 10240
+  dtype: fp32
+  tp_partition: sharded
+  pp_partition: sharded
+  access_pattern: attention_layers
+  access_stage: mixer_core
+  layer_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  source_id: official-headers-research-tp
+- name: attn_post_fp8_block_sharded
+  parameters: 3019898880
+  stored_bytes: 3022848000
+  scale_bytes: 2949120
+  dtype: fp8_block
+  tp_partition: sharded
+  pp_partition: sharded
+  access_pattern: attention_layers
+  access_stage: mixer_post
+  layer_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  source_id: official-headers-research-tp
+- name: attn_pre_fp8_block_replicated
   parameters: 367001600
   stored_bytes: 367360000
   scale_bytes: 358400
@@ -192,6 +293,7 @@ weight_components:
   tp_partition: replicated
   pp_partition: sharded
   access_pattern: attention_layers
+  access_stage: mixer_pre
   layer_indices:
   - 0
   - 1
@@ -234,13 +336,14 @@ weight_components:
   - 38
   - 39
   source_id: official-headers-research-tp
-- name: attention_fixed_bf16_replicated
+- name: attn_pre_bf16_replicated
   parameters: 71680
   stored_bytes: 143360
   dtype: bf16
   tp_partition: replicated
   pp_partition: sharded
   access_pattern: attention_layers
+  access_stage: mixer_pre
   layer_indices:
   - 0
   - 1
@@ -283,14 +386,15 @@ weight_components:
   - 38
   - 39
   source_id: official-headers-research-tp
-- name: attention_fixed_fp8_block_sharded
-  parameters: 4697620480
-  stored_bytes: 4702208000
-  scale_bytes: 4587520
+- name: attn_pre_fp8_block_sharded
+  parameters: 1677721600
+  stored_bytes: 1679360000
+  scale_bytes: 1638400
   dtype: fp8_block
   tp_partition: sharded
   pp_partition: sharded
   access_pattern: attention_layers
+  access_stage: mixer_pre
   layer_indices:
   - 0
   - 1
@@ -333,67 +437,29 @@ weight_components:
   - 38
   - 39
   source_id: official-headers-research-tp
-- name: attention_fixed_fp32_sharded
-  parameters: 2560
-  stored_bytes: 10240
-  dtype: fp32
-  tp_partition: sharded
-  pp_partition: sharded
-  access_pattern: attention_layers
-  layer_indices:
-  - 0
-  - 1
-  - 2
-  - 3
-  - 4
-  - 5
-  - 6
-  - 7
-  - 8
-  - 9
-  - 10
-  - 11
-  - 12
-  - 13
-  - 14
-  - 15
-  - 16
-  - 17
-  - 18
-  - 19
-  - 20
-  - 21
-  - 22
-  - 23
-  - 24
-  - 25
-  - 26
-  - 27
-  - 28
-  - 29
-  - 30
-  - 31
-  - 32
-  - 33
-  - 34
-  - 35
-  - 36
-  - 37
-  - 38
-  - 39
-  source_id: official-headers-research-tp
-- name: compressor_bf16_replicated
-  parameters: 18352128
-  stored_bytes: 36704256
+- name: compressor_ratio_1_bf16_replicated
+  parameters: 2621952
+  stored_bytes: 5243904
   dtype: bf16
   tp_partition: replicated
   pp_partition: sharded
   access_pattern: attention_layers
+  access_stage: compressor
+  layer_indices:
+  - 20
+  source_id: official-headers-research-tp
+- name: compressor_ratio_2_bf16_replicated
+  parameters: 15730176
+  stored_bytes: 31460352
+  dtype: bf16
+  tp_partition: replicated
+  pp_partition: sharded
+  access_pattern: attention_layers
+  access_stage: compressor
   layer_indices:
   - 2
   - 8
   - 14
-  - 20
   source_id: official-headers-research-tp
 - name: embed_weight_bf16_sharded
   parameters: 661913600
@@ -412,6 +478,7 @@ weight_components:
   tp_partition: replicated
   pp_partition: sharded
   access_pattern: engram_projection
+  access_stage: engram
   layer_indices:
   - 1
   - 14
@@ -423,6 +490,7 @@ weight_components:
   tp_partition: replicated
   pp_partition: sharded
   access_pattern: engram_projection
+  access_stage: engram
   layer_indices:
   - 1
   - 14
@@ -460,22 +528,14 @@ weight_components:
   access_pattern: output
   layer_indices: []
   source_id: official-headers-research-tp
-- name: head_weight_bf16_sharded
-  parameters: 661913600
-  stored_bytes: 1323827200
-  dtype: bf16
-  tp_partition: sharded
-  pp_partition: requires_mapping
-  access_pattern: output
-  layer_indices: []
-  source_id: official-headers-research-tp
-- name: hyperconnection_fp32_replicated
-  parameters: 39323760
-  stored_bytes: 157295040
+- name: hc_attn_fp32_replicated
+  parameters: 19661880
+  stored_bytes: 78647520
   dtype: fp32
   tp_partition: replicated
   pp_partition: sharded
   access_pattern: per_layer
+  access_stage: mixer_pre
   layer_indices:
   - 0
   - 1
@@ -518,20 +578,80 @@ weight_components:
   - 38
   - 39
   source_id: official-headers-research-tp
-- name: indexer_bf16_replicated
+- name: hc_ffn_fp32_replicated
+  parameters: 19661880
+  stored_bytes: 78647520
+  dtype: fp32
+  tp_partition: replicated
+  pp_partition: sharded
+  access_pattern: per_layer
+  access_stage: router
+  layer_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  source_id: official-headers-research-tp
+- name: head_weight_bf16_sharded
+  parameters: 661913600
+  stored_bytes: 1323827200
+  dtype: bf16
+  tp_partition: sharded
+  pp_partition: requires_mapping
+  access_pattern: output
+  layer_indices: []
+  source_id: official-headers-research-tp
+- name: indexer_owner_bf16_replicated
   parameters: 262656
   stored_bytes: 525312
   dtype: bf16
   tp_partition: replicated
   pp_partition: sharded
   access_pattern: attention_layers
+  access_stage: indexer
   layer_indices:
   - 2
   - 8
   - 14
   - 20
   source_id: official-headers-research-tp
-- name: indexer_fp8_block_sharded
+- name: indexer_query_fp8_block_sharded
   parameters: 41943040
   stored_bytes: 41984000
   scale_bytes: 40960
@@ -539,6 +659,7 @@ weight_components:
   tp_partition: sharded
   pp_partition: sharded
   access_pattern: attention_layers
+  access_stage: indexer
   layer_indices:
   - 2
   - 8
@@ -549,13 +670,14 @@ weight_components:
   - 32
   - 36
   source_id: official-headers-research-tp
-- name: indexer_bf16_sharded
+- name: indexer_query_bf16_sharded
   parameters: 1310720
   stored_bytes: 2621440
   dtype: bf16
   tp_partition: sharded
   pp_partition: sharded
   access_pattern: attention_layers
+  access_stage: indexer
   layer_indices:
   - 2
   - 8
@@ -566,13 +688,64 @@ weight_components:
   - 32
   - 36
   source_id: official-headers-research-tp
-- name: normalization_bf16_replicated
-  parameters: 409600
-  stored_bytes: 819200
+- name: norm_attn_bf16_replicated
+  parameters: 204800
+  stored_bytes: 409600
   dtype: bf16
   tp_partition: replicated
   pp_partition: sharded
   access_pattern: normalization
+  access_stage: mixer_pre
+  layer_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  source_id: official-headers-research-tp
+- name: norm_ffn_bf16_replicated
+  parameters: 204800
+  stored_bytes: 409600
+  dtype: bf16
+  tp_partition: replicated
+  pp_partition: sharded
+  access_pattern: normalization
+  access_stage: router
   layer_indices:
   - 0
   - 1
@@ -665,13 +838,14 @@ weight_components:
   - 38
   - 39
   source_id: official-headers-research-tp
-- name: router_bf16_replicated
-  parameters: 78643200
-  stored_bytes: 157286400
-  dtype: bf16
+- name: router_fp32_replicated
+  parameters: 30720
+  stored_bytes: 122880
+  dtype: fp32
   tp_partition: replicated
   pp_partition: sharded
   access_pattern: router
+  access_stage: router
   layer_indices:
   - 0
   - 1
@@ -714,13 +888,14 @@ weight_components:
   - 38
   - 39
   source_id: official-headers-research-tp
-- name: router_fp32_replicated
-  parameters: 30720
-  stored_bytes: 122880
-  dtype: fp32
+- name: router_bf16_replicated
+  parameters: 78643200
+  stored_bytes: 157286400
+  dtype: bf16
   tp_partition: replicated
   pp_partition: sharded
   access_pattern: router
+  access_stage: router
   layer_indices:
   - 0
   - 1
@@ -771,6 +946,7 @@ weight_components:
   tp_partition: replicated
   pp_partition: sharded
   access_pattern: shared_expert
+  access_stage: shared_ffn
   layer_indices:
   - 0
   - 1

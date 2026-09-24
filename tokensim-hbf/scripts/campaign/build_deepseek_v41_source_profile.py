@@ -7,13 +7,19 @@ the latency/memory backends explicitly reject source-owned sparse execution.
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
+import math
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_deepseek_v41_source_ledger import DTYPE_BYTES, classify
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,26 +27,75 @@ MODEL_ID = "deepseek-v4.1-flash-fp4"
 REVISION = "dba1be0a40aa45a94ad051997016db3960a90277"
 CONFIG = ROOT / "data/models/hf_configs/deepseek-v4.1-flash-config.json"
 LEDGER = ROOT / "data/memory_systems/hbf_arch_v1/m6_source_rank_residency.json"
+SHAPES = ROOT / "data/models/hf_headers/deepseek-v4.1-flash-dba1be0.json.gz"
 CONFIG_SHA256 = "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879"
 
 
-def _component_group(category: str) -> str:
+def _component_group(category: str) -> tuple[str, str]:
     if category.startswith("engram_table_layer_"):
-        return "engram_table"
+        return "engram_table", ""
+    if category.startswith("compressor_ratio_"):
+        return "attention_layers", "compressor"
     return {
-        "routed_experts": "routed_expert",
-        "shared_expert": "shared_expert",
-        "router": "router",
-        "attention_fixed": "attention_layers",
-        "compressor": "attention_layers",
-        "indexer": "attention_layers",
-        "engram_projection_and_gate": "engram_projection",
-        "hyperconnection": "per_layer",
-        "normalization": "normalization",
-        "embed.weight": "token_embedding",
-        "head.weight": "output",
-        "final_norm": "output",
+        "routed_experts": ("routed_expert", ""),
+        "shared_expert": ("shared_expert", "shared_ffn"),
+        "router": ("router", "router"),
+        "attn_pre": ("attention_layers", "mixer_pre"),
+        "attn_post": ("attention_layers", "mixer_post"),
+        "attn_core": ("attention_layers", "mixer_core"),
+        "indexer_owner": ("attention_layers", "indexer"),
+        "indexer_query": ("attention_layers", "indexer"),
+        "engram_projection_and_gate": ("engram_projection", "engram"),
+        "hc_attn": ("per_layer", "mixer_pre"),
+        "hc_ffn": ("per_layer", "router"),
+        "norm_attn": ("normalization", "mixer_pre"),
+        "norm_ffn": ("normalization", "router"),
+        "embed.weight": ("token_embedding", ""),
+        "head.weight": ("output", ""),
+        "final_norm": ("output", ""),
     }[category]
+
+
+def _fine_source_rows(text: dict, source: dict) -> list[dict]:
+    with gzip.open(SHAPES, "rt") as file:
+        snapshot = json.load(file)
+    if snapshot["source_revision"] != REVISION or len(snapshot["tensors"]) != 96085:
+        raise ValueError("M6 fine tensor mapping has the wrong source identity")
+    buckets = defaultdict(lambda: {"tensor_count": 0, "global_stored_bytes": 0,
+                                  "logical_parameters": 0, "layer_indices": set()})
+    total = 0
+    for name, spec in snapshot["tensors"].items():
+        category, tp_rule, layer = classify(name)
+        bytes_ = math.prod(spec["shape"]) * DTYPE_BYTES[spec["dtype"]]
+        total += bytes_
+        if category == "attention_fixed":
+            if ".attn.wo_a." in name or ".attn.wo_b." in name:
+                category = "attn_post"
+            elif ".attn.attn_sink" in name:
+                category = "attn_core"
+            else:
+                category = "attn_pre"
+        elif category == "compressor":
+            category = f"compressor_ratio_{text['compress_ratios'][layer]}"
+        elif category == "indexer":
+            category = ("indexer_owner" if ".attn.indexer.wk." in name
+                        or ".attn.indexer.k_norm." in name else "indexer_query")
+        elif category == "hyperconnection":
+            category = "hc_attn" if ".hc_attn_" in name else "hc_ffn"
+        elif category == "normalization":
+            category = "norm_attn" if ".attn_norm." in name else "norm_ffn"
+        row = buckets[(category, tp_rule, spec["dtype"])]
+        row["tensor_count"] += 1
+        row["global_stored_bytes"] += bytes_
+        row["logical_parameters"] += math.prod(spec["shape"]) * (2 if spec["dtype"] == "I8" else 1)
+        if layer is not None:
+            row["layer_indices"].add(layer)
+    if total != source["checkpoint_bytes"]:
+        raise ValueError("M6 fine mapping does not conserve checkpoint bytes")
+    return [{"category": category, "tp_rule": tp_rule, "storage_dtype": dtype,
+             **{key: sorted(value) if key == "layer_indices" else value
+                for key, value in row.items()}}
+            for (category, tp_rule, dtype), row in buckets.items()]
 
 
 def _components(rows: list[dict], text: dict) -> list[dict]:
@@ -86,7 +141,9 @@ def _components(rows: list[dict], text: dict) -> list[dict]:
                     "dtype": result_dtype, "tp_partition": tp_rule,
                     "pp_partition": ("requires_mapping" if category in {"embed.weight", "head.weight"}
                                      else "sharded"),
-                    "access_pattern": _component_group(category),
+                    "access_pattern": _component_group(category)[0],
+                    **({"access_stage": _component_group(category)[1]}
+                       if _component_group(category)[1] else {}),
                     "layer_indices": weight["layer_indices"],
                     "source_id": "official-headers-research-tp",
                 })
@@ -102,7 +159,9 @@ def _components(rows: list[dict], text: dict) -> list[dict]:
                 "dtype": dtype, "tp_partition": tp_rule,
                 "pp_partition": ("requires_mapping" if category in {"embed.weight", "head.weight", "final_norm"}
                                  else "sharded"),
-                "access_pattern": _component_group(category),
+                "access_pattern": _component_group(category)[0],
+                **({"access_stage": _component_group(category)[1]}
+                   if _component_group(category)[1] else {}),
                 "layer_indices": row["layer_indices"],
                 "source_id": "official-headers-research-tp",
             })
@@ -116,7 +175,7 @@ def build() -> tuple[dict, dict, dict]:
     source = json.loads(LEDGER.read_text())
     if source["source_revision"] != REVISION or source["status"] != "source_only_runtime_unsupported":
         raise ValueError("M6 source ledger identity changed")
-    components = _components(source["rows"], config)
+    components = _components(_fine_source_rows(config, source), config)
     loaded = sum(component["stored_bytes"] for component in components)
     if loaded != source["loaded_text_bytes_global"]:
         raise ValueError("M6 ModelSpec components do not conserve text checkpoint bytes")
@@ -157,6 +216,7 @@ def build() -> tuple[dict, dict, dict]:
             "window_size": config["sliding_window"], "compress_ratios": ratios,
             "compressed_dim": config["head_dim"], "indexer_dim": config["index_head_dim"],
             "indexer_topk": config["index_topk"],
+            "index_n_heads": config["index_n_heads"],
             "indexer_layers": config["index_source_layer_ids"],
             "kv_source_layers": config["kv_source_layer_ids"],
             "index_cache_source_layers": config["kv_source_layer_ids"],
