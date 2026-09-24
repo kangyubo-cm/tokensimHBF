@@ -1,6 +1,6 @@
 # 当前任务与不可遗忘后续
 
-当前优先：M4 A2/A3×四全量trace的8个case已在修复页切分边界错误后重新批准（a4664f2，manifest a9d5a46f）；session2立即启动唯一队列，保留旧失败attempt。session1并行补齐M1/M2。服务器目录迁移已完成，全部本任务运行文件/环境在/home/kyb。集中交付、一次复核，不重复未变检查。
+当前优先：M4 A2/A3×四全量trace的8个case已在修复页切分边界错误后重新批准（a4664f2，manifest a9d5a46f）；8个case已由唯一dispatcher PID3441956运行，保留旧失败attempt。session1并行补齐M1/M2。服务器目录迁移已完成，全部本任务运行文件/环境在/home/kyb。集中交付、一次复核，不重复未变检查。
 
 - [x] G1a 128-case草案控制参数与四trace共269681条逐行独立复核；GDN2完整权重口径修正。
 - [ ] G1b 最终模型/硬件runtime profiles、精度账本、共同schema冻结；正式配置复核。
@@ -18,3 +18,5 @@
 - [ ] 10档QPS及针对现象的缓冲/命中率敏感性，按资源分批安排。
 
 前两阶段完成不能宣布所有研究完成；prefix-on是用户明确要求，不是可选建议。
+
+当前执行进度：P1中8个M4 case运行，尚无完整case验收；其余模型未批准。session1补齐M1/M2可运行HBF路径与独立逐token合成路由。session2扩展单dispatcher接受多批已批准配置，避免旧长case阻塞新case补入；必须保留活worker/PID/attempt。

@@ -1,0 +1,27 @@
+{
+  "source_commit": "a42dc71ee792c262e029d21f5f961b201e5315c2",
+  "reviewer": "manager",
+  "reviewed_utc": "2026-09-24T18:50:31.832537+00:00",
+  "source_identity": "Pinned official config and index JSON semantically equal to cached source for both M1/M2; see source lock",
+  "status": "foundation pending combined finite-HBF delivery and routing correction",
+  "material_finding": {
+    "file": "tokensim-hbf/TokenSim/moe/routing.py",
+    "method": "_stratified_request_histogram",
+    "example": {
+      "experts": 256,
+      "top_k": 8,
+      "tokens": 32,
+      "current_forced_union": 256,
+      "independent_uniform_expected_union": 163.31384595038296
+    },
+    "impact": "Artificial no-reuse intervals affect HBF traffic and cache hits; synthetic route may be declared but uniform baseline should not silently impose perfect cross-token balance",
+    "requested_change": "Counter-based independently sampled per-token distinct top-k, stable across batch/chunk/rank; vectorization allowed; retain synthetic provenance",
+    "state": "sent to session1 for next coherent delivery"
+  },
+  "other_reviewed_parts": [
+    "FP8 block scale accounting and BF16 exception roles",
+    "KV head copies when TP exceeds head count",
+    "Opt-in shared expert execution and expert-union accounting; legacy mode remains default"
+  ],
+  "not_a_formal_approval": true
+}
