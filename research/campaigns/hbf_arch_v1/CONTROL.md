@@ -1,0 +1,31 @@
+# 实验管理约束（用户已授权执行）
+
+优先级：最新用户指令 > 本CONTROL/已批准PLAN > 旧交接记录。prefix-off首轮和prefix-on后续均是必做。两个GPT任务使用gpt-6-sol、thinking=max；不再自行创建子会话。
+
+## 唯一入口与文件所有权
+- 基准发布代码：e0f7390a8fce93c75f25be9cb8bd11b20f480558。main和旧release不改。
+- 主会话：/home/kyb/HBFidea/manager/code，research/hbf-v1-control；负责本目录PLAN、CONTROL、TASKS、MANAGER_STATE、reviews、approvals以及集成。
+- session1：/home/kyb/HBFidea/session1/code，research/hbf-v1-session1；负责tokensim-hbf/TokenSim核心、模型/硬件profile、新机制测试、核心计数生成。自己的tmp/results/reports仅写session1目录。
+- session2：/home/kyb/HBFidea/session2/code，research/hbf-v1-session2；负责research/hbf_campaign执行代码、trace转换、实验manifest、配置验证器、日志写出和结果分析；自己的tmp/results/reports仅写session2目录。引擎最小hook由session1实现，session2提供接口需求，勿争改同一文件。
+- 共同schema由session2先提出、session1检查、主会话冻结；放在research/hbf_campaign/contracts，首版尽快交付。schema未冻结仍可独立完成模型核对/生成器fixture，不空等。
+- 不编辑其他会话工作树，不直接写主会话approvals；交付commit SHA给主会话，以commit集成。小提交按逻辑边界进行，不重写共享历史，不force-push、不reset/clean旧树。保持private。不把原Claude记录、凭据、临时大文件放入Git。
+- /home/kyb/HBFidea/github/tokensimHBF是已交付main与只读大型artifact来源；tokensim-hbf旧开发目录和HBFstudy均不修改。
+- 模拟环境优先/home/kyb/HBFidea/.venv/bin/python。新worktree忽略文件不会自动恢复；只读共享已恢复数据、明确路径，不盲目重复下载。
+
+## 当前批准实验
+B200×8、4 QPS全节点、四全量trace、8模型、128 cases；P1新模型×HBF两组48，P2同模型×HBM/SSD48，P3空白模型32。八模型、TP/DP、common_fabric_v1、prefix-off等遵守PLAN。后续prefix-on配对128必做。H100单档与10 QPS网格保留后续。
+
+## 配置与运行双重检查
+1. session1自查逐层结构、量化、TP复制、驻留/工作区、数据路径、实现限制并保存reports/model_hardware_audit.json与.md。
+2. session2为每个case生成不可变配置、自查报告。包括规范化配置SHA256、源trace身份、代码commit、QPS窗口、容量账本、通信profile、prefix策略、recording policy和能力状态；报告不能只写true。
+3. 主会话独立复核：直接核对源配置/公式及变更实现，独立检查128-case manifest的每行；保存reviews/<version>。通过后签发approvals/<campaign>.json，绑定manifest digest、代码commit、配置版本和允许case集合。
+4. session2执行器正式模式必须验证主会话approval身份、代码commit和manifest digest；任何不符拒绝启动。小fixture/smoke/resource-pilot明确标记非正式，最多4个远端worker，可先执行以推进开发。
+5. 每个case完成后session2自查请求/token守恒、时间因果、容量/字节/资源上限、实际配置与manifest匹配及退出状态；主会话再检查全部case的机器可读证据，并深入检查异常、代表性机制和首个新路径。只有session_check+manager_review都通过才可进入正式汇总；不能把机器程序没崩溃当物理模型已真机校准。
+6. 不支持的模型必须单独列出并继续实现，不能静默换代理/通过名字映射宣称完成。分析参数可用但须来源与范围；第一轮不引入新科研机制，不改研究问题。
+
+## 服务器与队列
+39.104.72.129:13222，用户kyb，密钥/home/kyb/.ssh/hbfidea_server_ed25519；只引用密钥路径，不读取/回显私钥。目录/mnt/n0n1/kyb/work/hbfidea_campaigns/hbf_arch_v1；每个case在results下唯一目录；代码在releases/<commit>不可变快照。只由session2持有dispatch lease。
+现场只读探测：26物理核/52逻辑线程，内存252995837952 B，2026-09-24可用约243.7GB，磁盘约1.33TB可用。不是52物理核。先target20单线程worker，依据RSS/IO可到22–24；总RAM预算初始192000000000 B，按实际可用调整。26核不是盲目独占，检查其他用户负载。所有本任务开发/pilot/正式进程共享总预算，OMP/BLAS线程1；不要双dispatcher，不改系统驱动/频率。
+
+## 汇报与调度
+每个里程碑/阻塞/交付commit在自己的reports/STATUS.md更新，完成初次配置审计后给主会话发送简洁消息。主任务threadId=01a0ce52-38c7-7830-b63d-df63ab4545fb。不要每步工具输出都推送主会话；无关键变化不用通知。主会话负责跨任务指令、复核和低频heartbeat。缺项可继续独立工作；不要以等待所有模型完善为由停止已可推进的开发。

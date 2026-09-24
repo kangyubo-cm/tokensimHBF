@@ -1,0 +1,11 @@
+{
+  "campaign": "hbf_arch_v1",
+  "status": "authorized_setup",
+  "baseline_commit": "e0f7390a8fce93c75f25be9cb8bd11b20f480558",
+  "plan_version": "1.1",
+  "prefix_off_first": true,
+  "prefix_on_followup_required": true,
+  "formal_execution_approved": false,
+  "threads": {},
+  "next_action": "create_two_sol_max_tasks_and_review_initial_audits"
+}
