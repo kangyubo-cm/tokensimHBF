@@ -149,6 +149,44 @@ class CampaignCoreHooksTest(unittest.TestCase):
         with self.assertRaisesRegex(ConfigurationError, "total_tokens=33"):
             engine.validate_request_capacity([Request(0, 16, 17, block_size=16)])
 
+    def test_first_worker_failure_stops_future_arrivals(self):
+        reset_g_time()
+        env = simpy.Environment()
+        device = test_device("FailFastGPU", memory_gib=2)
+        model = test_model("FailFastModel", hidden_size=64, intermediate_size=128,
+                           num_layers=2, num_attention_heads=4)
+        cluster = ClusterConfig(
+            num_workers=1, networks={"net1": "ethernet-test"},
+            worker_groups=[WorkerGroupConfig(role="hybrid", hardware="FailFastGPU",
+                                             num_workers=1, network="net1")],
+        )
+        psla = PSLAConfig(
+            name="fail-fast", model="FailFastModel", distribution="uniform",
+            prefill_mean_len=16, prefill_range_len=0, decode_mean_len=1,
+            decode_range_len=0, decode_len_distribution="uniform",
+            first_token_latency=MetricData(0, 0, 0),
+            decode_token_latency=MetricData(0, 0, 0), qps=1,
+        )
+        engine = LLMEngine(
+            env=env, block_size=16, batching="paged-attn",
+            kv_transfer_config=cluster.effective_kv_transfer(),
+            psla_config=psla, cluster_config=cluster,
+            hardware=test_hardware(device, models=[model]),
+            prefill_worker_pool_type="round_robin", decode_worker_pool_type="round_robin",
+            max_parallem_sum=4, latency_backend_type="analytical",
+        )
+        def fail(_requests):
+            raise ConfigurationError("first physical failure")
+        engine.workers[0].dynamic_batch = fail
+        requests = [Request(0, 16, 1, block_size=16, arrival_timestamp=0.0),
+                    Request(1, 16, 1, block_size=16, arrival_timestamp=1.0)]
+        env.process(LLMSource(env, engine, requests, qps=1, distribution="uniform"))
+        with self.assertRaisesRegex(ConfigurationError, "first physical failure"):
+            env.run()
+        self.assertEqual(engine.failure[0], 0)
+        self.assertIsInstance(engine.failure[1], ConfigurationError)
+        self.assertIsNone(requests[1].arrival_at)
+
 
 if __name__ == "__main__":
     unittest.main()

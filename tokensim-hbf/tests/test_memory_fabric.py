@@ -9,7 +9,7 @@ from TokenSim.errors import ConfigurationError
 from TokenSim.hardware.memory_fabric import FiniteLRUCache, MemoryFabric, PagedMedia, SerialResource
 
 
-def _fabric(stacks: int = 2) -> MemoryFabric:
+def _fabric(stacks: int = 2, slot_bytes: int | None = None) -> MemoryFabric:
     return MemoryFabric(
         media=[PagedMedia(
             f"hbf-{i}", page_bytes=4096, planes=512,
@@ -20,6 +20,7 @@ def _fabric(stacks: int = 2) -> MemoryFabric:
         link_read_bytes_per_s=512e9, link_write_bytes_per_s=512e9,
         link_latency_s=0.1e-6, shared_entry_bytes_per_s=8e12,
         primary_bus_bytes_per_s=8e12,
+        staging_buffer_bytes_per_slot=slot_bytes,
     )
 
 
@@ -87,7 +88,7 @@ class MemoryFabricTest(unittest.TestCase):
         # 4KiB page, leaving the one-byte tail with zero physical pages.
         logical = (1 << 20) + 1
         physical = (1 << 20) + 4096
-        transfer = _fabric(1).transfer(
+        transfer = _fabric(1, slot_bytes=2 << 20).transfer(
             stack=0, direction="read", logical_bytes=logical,
             physical_media_bytes=physical, ready_s=0,
         )
@@ -96,6 +97,19 @@ class MemoryFabricTest(unittest.TestCase):
         plane_chunks = [r.physical_bytes for r in transfer.reservations
                         if r.resource.endswith(":planes")]
         self.assertEqual(plane_chunks, [1 << 20, 4096])
+
+    def test_formal_embedding_tail_page_counterexample(self):
+        # The failed H3 trace used 1MiB+512B of logical embedding rows with
+        # 2MiB of unique NAND pages. Reserve every chunk's minimum first.
+        transfer = _fabric(1, slot_bytes=2 << 20).transfer(
+            stack=0, direction="read", logical_bytes=(1 << 20) + 512,
+            physical_media_bytes=2 << 20, ready_s=11.433,
+        )
+        self.assertEqual(transfer.physical_media_bytes, 2 << 20)
+        self.assertEqual(transfer.logical_bytes, (1 << 20) + 512)
+        chunks = [r.physical_bytes for r in transfer.reservations
+                  if r.resource.endswith(":planes")]
+        self.assertEqual(chunks, [510 * 4096, 2 * 4096])
 
     def test_stack_and_shared_entry_queues_conserve_service(self):
         fabric = _fabric(2)

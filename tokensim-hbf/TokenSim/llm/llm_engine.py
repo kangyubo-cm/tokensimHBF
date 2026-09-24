@@ -452,7 +452,10 @@ class LLMWorker(Worker):
                     msg.metadata,
                 )
                 self.engine.record_worker_failure(self.id, exc)
-                self.send_task(self.engine, Task.STOP)
+                # A broken memory/queue state must not process later arrivals.
+                # Let SimPy abort env.run immediately with this first error;
+                # the engine still retains its worker id and original cause.
+                raise
 
     def dynamic_batch(self, requests: list[Request]) -> float:
         baseline = self.latency_backend.estimate_step_latency(requests)
