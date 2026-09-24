@@ -20,19 +20,19 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "session1 deliver narrow per-KV-tile consume delta; session2 prepare16case manifests and defer unstarted long pilots until final delta, then one short real replay; do not repeat passed24 checks; M4 ongoing",
+  "next_action": "session2 final16case immutable candidate and one short real replay pair; manager delta-check bindings and receipts, then sign and hot-add approved cases; session1 M3 full implementation; M4 eight continue",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
     "logical_threads": 52,
     "memory_total_bytes": 252995837952,
-    "memory_available_bytes": 225106644992,
-    "disk_available_bytes": 126081163264,
+    "memory_available_bytes": 222227861504,
+    "disk_available_bytes": 123598610432,
     "target_workers": 20,
     "memory_budget_bytes": 192000000000,
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space"
   },
-  "updated_at": "2026-09-24T19:49:07.206594+00:00",
+  "updated_at": "2026-09-24T19:56:07.689726+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -40,8 +40,8 @@
     "notify": "milestone_failure_decision_only"
   },
   "thread_cursors": {
-    "session1": "778fba5b-f0a0-4fb3-90a0-b742c1c7eb4c:6",
-    "session2": "5d6adbca-1c9d-412d-8ce7-bc7dc0443a7a:3"
+    "session1": "778fba5b-f0a0-4fb3-90a0-b742c1c7eb4c:9",
+    "session2": "5d6adbca-1c9d-412d-8ce7-bc7dc0443a7a:4"
   },
   "last_review": "reviews/M4_RESTART_PREFIX_RECEIPT.json",
   "last_review_disposition": "Repair production-prefix passed; scientific configurations unchanged; restart approved",
@@ -78,7 +78,7 @@
     "prefix-on state snapshot support and paired follow-up mandatory",
     "formal result review after each complete attempt; disk/log/CPU monitoring under home"
   ],
-  "integrated_code_commit": "42a11c88852e6dd2544f9f910c1470ec77fa42e3",
+  "integrated_code_commit": "27a225a29684dbc2fac04e0050d600b508ab799a",
   "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
   "remote_environment": {
     "python": "3.10.12",
@@ -188,10 +188,10 @@
     "free_home_disk_bytes_reported": 126081163264
   },
   "next_core_batch": {
-    "source_commit": "fb3c8fdff45b58e7b9572d647159bd6df8f3e690",
+    "source_commit": "9c2dec2a44dc38bc341e22aef4936051078e52e1",
     "scope": "M1/M2 mixed precision and MoE foundation; finite HBF path next",
     "source_revision_check": "sources/QWEN_FP8_SOURCE_LOCK.json",
-    "review_state": "weight/expert phase repair accepted; pending directly related historical-KV streaming delta",
+    "review_state": "core_accepted_wait_exact_manifest_and_production_prefix_receipts",
     "routing_issue": "corrected to independently sampled counter-based uniform top-k; source reviewed",
     "follow_up_owner": "session1",
     "source_commits": [
@@ -199,12 +199,14 @@
       "2f28ce976cd6c3c4b3c05733ab064d61cee0828b",
       "fb3c8fdff45b58e7b9572d647159bd6df8f3e690"
     ],
-    "manager_integrated_commit": "42a11c88852e6dd2544f9f910c1470ec77fa42e3",
+    "manager_integrated_commit": "27a225a29684dbc2fac04e0050d600b508ab799a",
     "review": "reviews/QWEN_HYBRID_BATCH_REVIEW.json",
-    "phase_liveness_issue": "weight/expert waves fixed; historical FULL KV still fetches all before consume:32K context has13 of32 tiles already evicted; session1 narrow delta pending",
+    "phase_liveness_issue": null,
     "phase_repair_commit": "1e925f5c849c00310887f62ccbc88a8e2d8f0ecd",
     "phase_repair_checks": "24/24 passed; reviews/HYBRID_PHASE_REPAIR_TESTS.json",
-    "kv_repro": "reviews/HYBRID_A2_KV_LIVENESS_REPRO.json"
+    "kv_repro": "reviews/HYBRID_A2_KV_LIVENESS_REPRO.json",
+    "kv_delta_checks": "3/3 changed-path checks passed; earlier24 retained",
+    "final_core_review": "reviews/HYBRID_KV_STREAMING_FIXED_TESTS.json"
   },
   "queue_next_batch_work": {
     "owner": "session2",
