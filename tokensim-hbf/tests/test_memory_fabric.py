@@ -82,6 +82,21 @@ class MemoryFabricTest(unittest.TestCase):
             _fabric(1).transfer(stack=0, direction="read", logical_bytes=1 << 20,
                                 physical_media_bytes=2 << 20, ready_s=0)
 
+    def test_tail_chunk_keeps_its_required_page(self):
+        # Proportional rounding used to give the first 1MiB chunk the last
+        # 4KiB page, leaving the one-byte tail with zero physical pages.
+        logical = (1 << 20) + 1
+        physical = (1 << 20) + 4096
+        transfer = _fabric(1).transfer(
+            stack=0, direction="read", logical_bytes=logical,
+            physical_media_bytes=physical, ready_s=0,
+        )
+        self.assertEqual(transfer.logical_bytes, logical)
+        self.assertEqual(transfer.physical_media_bytes, physical)
+        plane_chunks = [r.physical_bytes for r in transfer.reservations
+                        if r.resource.endswith(":planes")]
+        self.assertEqual(plane_chunks, [1 << 20, 4096])
+
     def test_stack_and_shared_entry_queues_conserve_service(self):
         fabric = _fabric(2)
         first, second = fabric.transfer_many([
