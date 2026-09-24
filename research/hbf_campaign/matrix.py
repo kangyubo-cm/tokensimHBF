@@ -153,6 +153,16 @@ def build_manifest(*, plans_dir: Path, code_root: Path, source_dir: Path | None 
                             "arrival_phases": ["first_10_percent_of_arrival_window", "remaining_90_percent"],
                             "compression": "zstd_parquet", "logging_schema": "hbf-event-v1",
                         },
+                        "required_observability": (
+                            (bindings.get("observability_requirements") or {}).get(f"{mid}:{aid}")
+                            if bindings and (bindings.get("observability_requirements") or {}).get(f"{mid}:{aid}")
+                            else {"schema_version": "hbf-observability-v1",
+                                  "status": "pending_core_events",
+                                  "event_types": ["operator", "resource", "counter", "capability"],
+                                  "operator_phases": ["prefill", "decode"],
+                                  "resource_kinds": [], "tensor_classes": [],
+                                  "counter_names": [], "required_capabilities": []}
+                        ),
                         "tensor_residency_ledger": {"file": ledger_file, "sha256": ledger_sha},
                         "code": {"commit": commit, "dirty": dirty,
                                  "root": str(code_root.resolve())},

@@ -40,23 +40,35 @@ SCHEMAS = {
         ("payload_json", pa.string()),
     ]),
     "operator": pa.schema(BASE + [
-        ("layer", pa.int32()), ("kind", pa.string()), ("shape", pa.string()),
-        ("precision", pa.string()), ("source_status", pa.string()),
-        ("calls", pa.int64()), ("flops", pa.float64()), ("bytes", pa.int64()),
+        ("layer", pa.int32()), ("kind", pa.string()), ("operator", pa.string()),
+        ("phase", pa.string()), ("status", pa.string()),
+        ("shape", pa.string()), ("precision", pa.string()),
+        ("source_status", pa.string()), ("source_id", pa.string()),
+        ("evidence_grade", pa.string()), ("backend", pa.string()),
+        ("calls", pa.int64()), ("flops", pa.float64()), ("bytes", pa.float64()),
+        ("weight_bytes", pa.float64()), ("kv_bytes", pa.float64()),
+        ("state_read_bytes", pa.float64()), ("state_write_bytes", pa.float64()),
+        ("activation_bytes", pa.float64()), ("scale_bytes", pa.float64()),
+        ("comm_bytes", pa.float64()), ("engram_bytes", pa.float64()),
+        ("compressor_bytes", pa.float64()), ("indexer_bytes", pa.float64()),
         ("latency_s", pa.float64()), ("payload_json", pa.string()),
     ]),
     "resource": pa.schema(BASE + [
-        ("resource", pa.string()), ("tensor_class", pa.string()),
+        ("resource", pa.string()), ("resource_kind", pa.string()),
+        ("tensor_class", pa.string()),
+        ("phase", pa.string()), ("source_id", pa.string()),
         ("status", pa.string()), ("logical_read_bytes", pa.int64()),
         ("logical_write_bytes", pa.int64()), ("physical_read_bytes", pa.int64()),
         ("physical_write_bytes", pa.int64()), ("queue_wait_s", pa.float64()),
         ("service_busy_s", pa.float64()), ("exposed_stall_s", pa.float64()),
         ("occupancy_bytes", pa.int64()), ("payload_json", pa.string()),
     ]),
-    "counter": pa.schema(BASE + [("name", pa.string()), ("value", pa.float64()),
+    "counter": pa.schema(BASE + [("name", pa.string()), ("source_id", pa.string()),
+                                  ("value", pa.float64()),
                                   ("unit", pa.string()), ("status", pa.string()),
                                   ("payload_json", pa.string())]),
     "capability": pa.schema(BASE + [("component", pa.string()), ("status", pa.string()),
+                                     ("source_id", pa.string()),
                                      ("reason", pa.string()), ("payload_json", pa.string())]),
     "detail": pa.schema(BASE + [("window", pa.string()), ("payload_json", pa.string())]),
 }
@@ -70,6 +82,11 @@ FILENAMES = {
     "capability": "capability.parquet",
     "detail": "detailed_events.parquet",
 }
+OPERATOR_ADDITIVE = (
+    "calls", "flops", "bytes", "weight_bytes", "kv_bytes", "state_read_bytes",
+    "state_write_bytes", "activation_bytes", "scale_bytes", "comm_bytes",
+    "engram_bytes", "compressor_bytes", "indexer_bytes", "latency_s",
+)
 
 
 class CampaignWriter:
@@ -156,24 +173,23 @@ class CampaignWriter:
 
     def _aggregate_operator(self, event: dict[str, Any]) -> None:
         payload = event["payload"]
-        key = (event.get("replica_id"), event.get("rank_id"), payload.get("layer"),
-               payload.get("kind"), json.dumps(payload.get("shape"), sort_keys=True),
-               payload.get("precision"), payload.get("source_status"))
+        # Every non-additive field participates in the key. Unknown future
+        # provenance/phase metadata cannot be silently discarded or merged.
+        metadata = {name: value for name, value in payload.items()
+                    if name not in OPERATOR_ADDITIVE}
+        key = (event.get("replica_id"), event.get("rank_id"),
+               json.dumps(metadata, sort_keys=True, separators=(",", ":"), allow_nan=False))
         group = self.operator_groups.get(key)
         if group is None:
             group = {"schema_version": EVENT_VERSION, "event_type": "operator",
                      "sequence": event["sequence"], "sim_time_s": event["sim_time_s"],
                      "replica_id": event.get("replica_id"), "rank_id": event.get("rank_id"),
-                     "payload": {"layer": payload.get("layer"), "kind": payload.get("kind"),
-                                 "shape": payload.get("shape"), "precision": payload.get("precision"),
-                                 "source_status": payload.get("source_status"),
-                                 "calls": 0, "flops": 0.0, "bytes": 0,
-                                 "latency_s": 0.0}}
+                     "payload": {**metadata, **{field: 0 for field in OPERATOR_ADDITIVE}}}
             self.operator_groups[key] = group
         group["sequence"] = event["sequence"]
         group["sim_time_s"] = event["sim_time_s"]
         sums = group["payload"]
-        for field in ("calls", "flops", "bytes", "latency_s"):
+        for field in OPERATOR_ADDITIVE:
             value = payload.get(field)
             if value is None:
                 sums[field] = None
@@ -219,6 +235,9 @@ class CampaignWriter:
             for name in SCHEMAS[kind].names:
                 if name not in row:
                     row[name] = payload.get(name)
+            if kind == "operator":
+                row["kind"] = row["kind"] or row["operator"]
+                row["operator"] = row["operator"] or row["kind"]
             if kind == "operator" and isinstance(row.get("shape"), (list, tuple, dict)):
                 row["shape"] = json.dumps(row["shape"], separators=(",", ":"))
         return row
