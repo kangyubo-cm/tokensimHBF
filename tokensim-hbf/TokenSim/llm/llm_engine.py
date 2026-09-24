@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum, auto
-from typing import Any, Optional
+from typing import Any, Callable, Optional
 import logging
 import math
 import time
@@ -173,6 +173,7 @@ class LLMWorker(Worker):
         random_seed: int = 0,
         max_num_batched_tokens: int | None = DEFAULT_MAX_NUM_BATCHED_TOKENS,
         kv_allocation_mode: str = "eager",
+        prefix_cache_enabled: bool | None = None,
     ):
         super().__init__(env, id)
         self.hardware_context = hardware
@@ -206,6 +207,7 @@ class LLMWorker(Worker):
             parallel_config=self.parallel_config,
             rank_info=self.rank_info,
             expert_placement=self.expert_placement,
+            prefix_cache_enabled=prefix_cache_enabled,
         )
         self.preempted_cnt = 0
         self.step_log: list[dict] = []
@@ -325,9 +327,9 @@ class LLMWorker(Worker):
             was_prefill = request.is_prefill
             request.advance(self.env, latency, len(requests))
             if was_prefill and not request.is_prefill:
-                self.engine.record_request_completion("prefill", request)
+                self.engine.record_request_completion("prefill", request, self)
             if request.is_done:
-                self.engine.record_request_completion("decode", request)
+                self.engine.record_request_completion("decode", request, self)
 
     def estimate_transfer_latency(self, remote_id: int, num_blocks: int) -> float:
         """Seconds to move ``num_blocks`` KV blocks to another worker."""
@@ -455,8 +457,7 @@ class LLMWorker(Worker):
         used = total = None
         if block_manager is not None:
             _, used, total = block_manager.get_gpu_status()
-        self.step_log.append(
-            {
+        row = {
                 "worker": self.id,
                 "t": start,
                 "latency": latency,
@@ -475,7 +476,9 @@ class LLMWorker(Worker):
                 ],
                 **getattr(self.latency_backend, "last_step", {}),
             }
-        )
+        self.engine.emit_campaign_event("step", row, worker=self, sim_time_s=start)
+        if self.engine.campaign_event_sink is None or self.engine.retain_step_log:
+            self.step_log.append(row)
 
 
 class LLMEngine(Worker):
@@ -503,10 +506,15 @@ class LLMEngine(Worker):
         debug_print: bool = False,
         max_num_batched_tokens: int | None = DEFAULT_MAX_NUM_BATCHED_TOKENS,
         kv_allocation_mode: str = "eager",
+        prefix_cache_enabled: bool | None = None,
+        dp_affinity_policy: str = "round_robin",
     ):
         super().__init__(env, -1)
         # Serving-runtime overheads (benchmark.py sets them from the CLI).
         self.serving = ServingOverheads()
+        self.campaign_event_sink: Callable[[dict[str, Any]], None] | None = None
+        self.campaign_event_sequence = 0
+        self.retain_step_log = True
 
         prefill_worker_pool_type = prefill_worker_pool_type.lower()
         decode_worker_pool_type = decode_worker_pool_type.lower()
@@ -531,6 +539,10 @@ class LLMEngine(Worker):
         self.latency_backend_type = latency_backend_type
         self.latency_fallback = latency_fallback
         self.max_num_batched_tokens = max_num_batched_tokens
+        self.prefix_cache_enabled = prefix_cache_enabled
+        if dp_affinity_policy not in {"round_robin", "stable_hash"}:
+            raise ConfigurationError("dp_affinity_policy must be round_robin or stable_hash")
+        self.dp_affinity_policy = dp_affinity_policy
 
         worker_configs = cluster_config.workers(self.parallel_config)
         self.placement = build_topology_placement(cluster_config, worker_configs, hardware)
@@ -562,6 +574,7 @@ class LLMEngine(Worker):
                 random_seed=random_seed,
                 max_num_batched_tokens=max_num_batched_tokens,
                 kv_allocation_mode=kv_allocation_mode,
+                prefix_cache_enabled=prefix_cache_enabled,
             )
             for id, worker_config in enumerate(worker_configs)
         ]
@@ -606,8 +619,76 @@ class LLMEngine(Worker):
     def start_debug_clock(self, wall_start: float | None = None) -> None:
         self.debug_printer.start(wall_start)
 
-    def record_request_completion(self, event: str, request: Request) -> None:
+    def set_campaign_event_sink(
+        self,
+        sink: Callable[[dict[str, Any]], None] | None,
+        *,
+        retain_steps: bool = False,
+    ) -> None:
+        """Stream campaign events without retaining every step in worker memory."""
+        self.campaign_event_sink = sink
+        self.retain_step_log = bool(retain_steps)
+        if sink is not None:
+            self.export_steps = True
+
+    def emit_campaign_event(
+        self,
+        event_type: str,
+        payload: dict[str, Any],
+        *,
+        worker: LLMWorker | None = None,
+        sim_time_s: float | None = None,
+    ) -> None:
+        sink = self.campaign_event_sink
+        if sink is None:
+            return
+        self.campaign_event_sequence += 1
+        sink({
+            "schema_version": "hbf-event-v1",
+            "event_type": event_type,
+            "sequence": self.campaign_event_sequence,
+            "sim_time_s": self.env.now if sim_time_s is None else sim_time_s,
+            "replica_id": getattr(worker, "dp_rank", None),
+            "rank_id": getattr(worker, "global_rank", None),
+            "payload": payload,
+        })
+
+    def record_request_completion(
+        self, event: str, request: Request, worker: LLMWorker | None = None
+    ) -> None:
         self.debug_printer.record(event, request, self.env.now)
+        if event == "decode" and request.is_done:
+            self.emit_campaign_event(
+                "request_final",
+                {
+                    "id": request.id,
+                    "status": "succeeded",
+                    "arrival_s": request.arrival_at,
+                    "first_scheduled_s": request.first_scheduled_at,
+                    "first_token_s": (
+                        request.arrival_at + request.prefill_latency
+                        if request.arrival_at is not None else None
+                    ),
+                    "completion_s": (
+                        request.arrival_at + request.total_time
+                        if request.arrival_at is not None else None
+                    ),
+                    "requested_input_tokens": request.prefill_len,
+                    "requested_output_tokens": request.decode_len,
+                    "produced_output_tokens": request.generation_idx,
+                    "session_root_id": request.session_root_id,
+                    "assigned_replica_id": getattr(request, "dp_rank", None),
+                    "ttft_s": request.prefill_latency,
+                    "tpot_s": (
+                        request.decode_time_sum / (request.generation_idx - 1)
+                        if request.generation_idx > 1 else None
+                    ),
+                    "e2e_s": request.total_time,
+                    "recomputation_count": request.recomputation_count,
+                    "recomputed_tokens": request.recomputed_tokens_total,
+                },
+                worker=worker,
+            )
 
     def validate_request_capacity(self, requests: list[Request]) -> None:
         role_pools = (
@@ -648,7 +729,7 @@ class LLMEngine(Worker):
 
     def _build_worker_pool(self, workers, pool_cls):
         if self.parallel_config.data_parallel_size > 1:
-            return DataParallelWorkerPool(workers, pool_cls)
+            return DataParallelWorkerPool(workers, pool_cls, affinity_policy=self.dp_affinity_policy)
         return pool_cls(workers)
 
     def _is_schedulable_worker(self, worker: LLMWorker) -> bool:
@@ -667,12 +748,26 @@ class LLMEngine(Worker):
                     break
 
     def add_requests(self, requests: list[Request]):
+        self._emit_arrivals(requests)
         self._stamp_output_delay(requests)
         self.send_task(self, Task.ADD, requests)
 
     def add_requests_burst(self, requests: list[Request]):
+        self._emit_arrivals(requests)
         self._stamp_output_delay(requests)
         self._send_to_prefill_worker(requests)
+
+    def _emit_arrivals(self, requests: list[Request]) -> None:
+        for request in requests:
+            self.emit_campaign_event("request_arrival", {
+                "id": request.id,
+                "arrival_s": request.arrival_at,
+                "source_arrival_s": request.arrival_timestamp,
+                "requested_input_tokens": request.prefill_len,
+                "requested_output_tokens": request.decode_len,
+                "chat_id": request.chat_id,
+                "session_root_id": request.session_root_id,
+            })
 
     def _stamp_output_delay(self, requests: list[Request] | None) -> None:
         delay = self.serving.output_delay_s

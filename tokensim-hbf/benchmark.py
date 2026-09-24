@@ -118,7 +118,7 @@ def parse_cuda_graph_sizes(value: str) -> tuple[int, ...]:
     return tuple(int(v) for v in value.split(",") if v.strip())
 
 
-def main(args: argparse.Namespace):
+def main(args: argparse.Namespace, campaign_event_sink=None):
     reset_g_time()
     latency_backend_type = get_latency_backend_type(args.latency_backend)
     hardware = HardwareContext.load(args.data_root)
@@ -169,8 +169,14 @@ def main(args: argparse.Namespace):
         debug_print=getattr(args, "debug_print", False),
         max_num_batched_tokens=max_num_batched_tokens(args),
         kv_allocation_mode=args.kv_allocation_mode,
+        prefix_cache_enabled={"auto": None, "off": False, "on": True}[
+            getattr(args, "prefix_cache", "auto")
+        ],
+        dp_affinity_policy=getattr(args, "dp_affinity_policy", "round_robin"),
     )
     engine.export_steps = bool(getattr(args, "export_steps", False))
+    if campaign_event_sink is not None:
+        engine.set_campaign_event_sink(campaign_event_sink)
     engine.serving = ServingOverheads(
         admission_delay_s=args.admission_delay_ms / 1e3,
         admission_lag_steps=args.admission_lag_steps,
@@ -426,6 +432,14 @@ if __name__ == "__main__":
         "--export_requests",
         action="store_true",
         help="Also write requests_<qps>.jsonl with per-request arrival, TTFT, TPOT and E2E.",
+    )
+    parser.add_argument(
+        "--prefix_cache", choices=["auto", "off", "on"], default="auto",
+        help="Cross-request prefix cache. 'off' is the first HBF campaign setting.",
+    )
+    parser.add_argument(
+        "--dp_affinity_policy", choices=["round_robin", "stable_hash"], default="round_robin",
+        help="DP dispatch; stable_hash uses session_root_id, then chat_id, then request ID.",
     )
     parser.add_argument("--dataset_path", type=str, default=None)
     parser.add_argument("--dataset_skip_count", type=int, default=0)

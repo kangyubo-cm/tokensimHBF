@@ -28,6 +28,7 @@ class CacheConfig:
         rank_info: ParallelRankInfo | None = None,
         expert_placement: ExpertPlacement | None = None,
         usable_memory_fraction: float = 1.0,
+        prefix_cache_enabled: bool | None = None,
     ):
         self.block_size: int = block_size
         self.device = device
@@ -91,9 +92,15 @@ class CacheConfig:
         self.block_token_bytes = max(self.size_per_token, 1)
         # Prefix-cache hits cannot restore a linear-attention state unless the
         # model says its serving stack caches states at block boundaries.
-        self.prefix_caching = not (
+        model_prefix_capable = not (
             model.has_linear_attention and not model.linear_attention.prefix_caching
         )
+        if prefix_cache_enabled is True and model.has_linear_attention:
+            raise ConfigurationError(
+                f"model {model.model_id!r}: explicit prefix-on requires recurrent and convolution "
+                "state snapshots, which are not implemented"
+            )
+        self.prefix_caching = model_prefix_capable if prefix_cache_enabled is None else bool(prefix_cache_enabled)
 
         weight_bytes = dtype_bytes(model.dtype)
         self.model_param_size_unsharded = model.total_params() * weight_bytes

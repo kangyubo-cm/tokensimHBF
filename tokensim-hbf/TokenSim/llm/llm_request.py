@@ -250,6 +250,7 @@ class Request:
     # Client-visible output delay (ServingOverheads.output_delay_s).
     output_delay: float = field(default=0.0, repr=False)
     output_delay_per_running: float = field(default=0.0, repr=False)
+    session_root_id: str | None = None
     tqdm_submit_func = None
 
     def __post_init__(self):
