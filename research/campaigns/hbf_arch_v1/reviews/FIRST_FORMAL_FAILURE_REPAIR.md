@@ -1,0 +1,9 @@
+# 首批完整trace故障与修复
+
+旧a109八格确已启动。6格在真实长prompt的embedding页面拆分处自然失败，2格traceB在确认PID身份后SIGTERM停止，旧结果全部保留、不作研究结论。
+
+首因：按累计ceil分配页可提前消耗尾chunk最低页数。c3c8d23先分配每chunk最低ceil(logical/page)再整数分配额外页，严格保留总物理量。主会话1MiB+512B/2MiB反例通过；原traceA request22全部7061输入和hash通过3个内部tile，near峰值41942656 B不超40MiB。
+
+日志次序显示later-ready只在第一次page异常或SIGTERM被worker吞下后重入出现，不当成独立算法错误扩大范围。7388230在记录第一错误后立即抛出，SimPy终止，不再处理未来请求；TimeoutError不被包装成成功/继续运行。
+
+主会话对这两笔及liveness相关31项检查通过，未重跑无变化的全套/trace审计。旧许可已撤回新派发；新服务器短前缀覆盖失败点通过后，只做版本/配置差异核对即重新签同八格。

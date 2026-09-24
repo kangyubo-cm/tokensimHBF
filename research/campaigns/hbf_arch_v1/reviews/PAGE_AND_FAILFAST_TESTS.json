@@ -1,0 +1,19 @@
+{
+  "source_commits": [
+    "c3c8d23",
+    "7388230"
+  ],
+  "exit_code": 0,
+  "command": [
+    "/home/kyb/HBFidea/.venv/bin/python",
+    "-m",
+    "unittest",
+    "tests.test_memory_fabric",
+    "tests.test_campaign_memory_path",
+    "tests.test_campaign_core_hooks",
+    "tests.test_architecture_boundaries.SimulationLivenessGuardTest",
+    "-q"
+  ],
+  "scope": "page conservation, actual M4 path, fail-fast/cancellation and existing liveness guards",
+  "at": "2026-09-24T18:34:39.351170+00:00"
+}

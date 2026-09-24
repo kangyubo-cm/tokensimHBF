@@ -1,0 +1,15 @@
+/home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+worker 0 failed while handling Task.STEP for requests=[] metadata=None
+Traceback (most recent call last):
+  File "/home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/llm/llm_engine.py", line 409, in run
+    latency = self.dynamic_batch(running)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyb/HBFidea/manager/code/tokensim-hbf/tests/test_campaign_core_hooks.py", line 179, in fail
+    raise ConfigurationError("first physical failure")
+TokenSim.errors.ConfigurationError: first physical failure
+----------------------------------------------------------------------
+Ran 31 tests in 0.828s
+
+OK
+[workload] Read 2 reqs from dataset "/tmp/tmp1d6waqpo/two_turns.jsonl", prefill average 32.0, decode average 2.0
