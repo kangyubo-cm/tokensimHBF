@@ -45,7 +45,7 @@ def _bound_file(bindings: dict[str, Any], category: str, key: str) -> tuple[str 
 def build_manifest(*, plans_dir: Path, code_root: Path, bindings: dict[str, Any] | None = None,
                    code_commit: str | None = None) -> dict[str, Any]:
     bindings = bindings or {}
-    model_roster_path = PROFILES / "model_roster_v1.json"
+    model_roster_path = PROFILES / "model_roster_v1_1.json"
     arch_catalog_path = PROFILES / "b200_architectures_v1.json"
     fabric_path = PROFILES / "common_fabric_v1.json"
     roster, arch_catalog, fabric = _read(model_roster_path), _read(arch_catalog_path), _read(fabric_path)
@@ -154,7 +154,9 @@ def build_manifest(*, plans_dir: Path, code_root: Path, bindings: dict[str, Any]
                             "requirements": ["KV", "recurrent_state", "convolution_state",
                                              "compressor_state", "indexer_state"]},
         "generation": {"method": "full_factorial_8x4x4", "priority_order": "P1_48_then_P2_48_then_P3_32",
-                       "plan_rule": "scale=N/(7200*4)", "manifest_kind": "formal" if bindings else "draft"},
+                       "plan_rule": "scale=N/(7200*4)", "manifest_kind": "formal" if bindings else "draft",
+                       "model_roster_version": roster["schema_version"],
+                       "model_roster_sha256": roster_sha},
         "cases": cases,
     }
     errors = validate_manifest(manifest, formal=bool(bindings))
@@ -219,7 +221,8 @@ def audit_manifest_files(manifest: dict[str, Any], *, compare_source_rows: bool 
             if sha256_file(Path(trace["plan_file"])) != trace["plan_sha256"]:
                 raise ValueError(f"{tid}: plan content hash mismatch")
             traces[tid] = {"trace_id": tid, "plan_sha256": trace["plan_sha256"],
-                           "source_sha256": trace["source_sha256"], "verified": True}
+                           "source_sha256": trace["source_sha256"],
+                           "plan_sha256_verified": True, "source_row_compared_this_run": False}
     errors = validate_manifest(manifest) + [f"{c['case_id']}: {e}" for c in case_checks for e in c["errors"]]
     return {"schema_version": SCHEMA_VERSION, "manifest_canonical_sha256": digest(manifest),
             "case_count": len(case_checks), "priority_counts": {str(p): sum(c["priority"] == p for c in manifest["cases"])

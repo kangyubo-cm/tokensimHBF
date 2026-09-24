@@ -1,11 +1,12 @@
 {
-  "schema_version": "hbf-model-roster-v1",
-  "source": "research/campaigns/hbf_arch_v1/PLAN.md v1.1 section 3.1",
+  "schema_version": "hbf-model-roster-v1.1",
+  "source": "research/campaigns/hbf_arch_v1/PLAN.md v1.1 section 3.1 plus manager G1 model-weight-ledger correction",
+  "correction": "M4 full model includes untied token embeddings, lm_head and final norm; 1,302,638,112 counted only 18 core blocks",
   "models": {
     "M1": {"group": "GDN", "name": "Qwen3.5-35B-A3B-FP8", "repo": "Qwen/Qwen3.5-35B-A3B-FP8", "tp": 2, "dp": 4, "pp": 1, "ep": 1, "precision": "mixed FP8", "file_payload_gib_reference": 34.882},
     "M2": {"group": "GDN", "name": "Qwen3.5-397B-A17B-FP8", "repo": "Qwen/Qwen3.5-397B-A17B-FP8", "tp": 8, "dp": 1, "pp": 1, "ep": 1, "precision": "mixed FP8", "file_payload_gib_reference": 378.234},
     "M3": {"group": "GDN", "name": "Kimi-Linear-48B-A3B-Instruct", "repo": "moonshotai/Kimi-Linear-48B-A3B-Instruct", "tp": 2, "dp": 4, "pp": 1, "ep": 1, "precision": "BF16 weights; recurrent state separately typed", "file_payload_gib_reference": 91.498},
-    "M4": {"group": "GDN2", "name": "NVlabs gdn2_1.3B", "repo": "NVlabs/GatedDeltaNet-2", "tp": 1, "dp": 8, "pp": 1, "ep": 1, "precision": "BF16 weights; FP32 recurrent state", "parameter_count_reference": 1302638112},
+    "M4": {"group": "GDN2", "name": "NVlabs gdn2_1.3B", "repo": "NVlabs/GatedDeltaNet-2", "tp": 1, "dp": 8, "pp": 1, "ep": 1, "precision": "BF16 weights; FP32 recurrent state", "core_block_parameter_count_reference": 1302638112, "full_parameter_count_reference": 1450096416, "full_bf16_weight_bytes_reference": 2900192832},
     "M5": {"group": "ds", "name": "DeepSeek-V4-Flash", "repo": "deepseek-ai/DeepSeek-V4-Flash", "tp": 4, "dp": 2, "pp": 1, "ep": 1, "precision": "module-specific FP4/FP8/BF16", "file_payload_gib_reference": 148.648},
     "M6": {"group": "ds", "name": "DeepSeek-V4.1-Flash", "repo": "deepseek-ai/DeepSeek-V4.1-Flash", "tp": 8, "dp": 1, "pp": 1, "ep": 1, "precision": "module-specific mixed precision; Engram separate", "file_payload_gib_reference": 475.241},
     "M7": {"group": "MoE blank", "name": "Kimi-K2.7-Code", "repo": "moonshotai/Kimi-K2.7-Code", "tp": 8, "dp": 1, "pp": 1, "ep": 1, "precision": "module-specific INT4/BF16", "file_payload_gib_reference": 554.275},
