@@ -102,9 +102,21 @@ class CacheConfig:
             )
         self.prefix_caching = model_prefix_capable if prefix_cache_enabled is None else bool(prefix_cache_enabled)
 
-        weight_bytes = dtype_bytes(model.dtype)
-        self.model_param_size_unsharded = model.total_params() * weight_bytes
-        self.model_param_size = self._rank_params() * weight_bytes
+        if model.weight_components:
+            self.model_param_size_unsharded = sum(
+                component.global_stored_bytes for component in model.weight_components
+            )
+            self.model_param_size = sum(
+                component.rank_stored_bytes(
+                    self.parallel_config.tensor_parallel_size,
+                    self.parallel_config.pipeline_parallel_size,
+                )
+                for component in model.weight_components
+            )
+        else:
+            weight_bytes = dtype_bytes(model.dtype)
+            self.model_param_size_unsharded = model.total_params() * weight_bytes
+            self.model_param_size = self._rank_params() * weight_bytes
 
         # Runtime reserves (NCCL buffers, CUDA context, framework workspace)
         # come off the top before the optional usable fraction is applied.
@@ -115,6 +127,11 @@ class CacheConfig:
         # in (both in device memory unless ``placement`` says otherwise).
         self.weight_tier = device.tier_for("weights")
         self.kv_tier = device.tier_for("kv_cache")
+        self.linear_state_tier = device.tier_for("linear_state")
+        if model.has_linear_attention and self.linear_state_tier != self.kv_tier:
+            raise ConfigurationError(
+                "distinct linear_state and kv_cache tiers require a separate state allocator"
+            )
 
         def tier_usable(tier: str) -> float:
             if tier == PRIMARY_TIER:
@@ -194,6 +211,7 @@ class CacheConfig:
             "usable_memory_bytes": self.usable_memory_bytes,
             "weight_tier": self.weight_tier,
             "kv_tier": self.kv_tier,
+            "linear_state_tier": self.linear_state_tier,
             "kv_capacity_bytes": self.kv_capacity_bytes,
             "local_kv_heads": self.local_kv_heads,
             "full_layers_per_rank": self.full_layers_per_rank,

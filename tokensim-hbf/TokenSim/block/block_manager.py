@@ -103,10 +103,14 @@ class BlockManager:
         request_state_blocks: Callable[[Request], int] | None = None,
         prefix_caching: bool = True,
         cache_policy: str = "legacy",
+        zero_token_kv: bool = False,
     ):
         self.block_size = block_size
         self.num_total_gpu_blocks = num_gpu_blocks
         self.num_total_cpu_blocks = num_cpu_blocks
+        self.zero_token_kv = bool(zero_token_kv)
+        if self.zero_token_kv and prefix_caching:
+            raise SimulationStateError("zero-KV requests cannot use KV-block prefix caching")
 
         self.block_table = BlockTable()
         if cache_policy not in {"legacy", "vllm"}:
@@ -147,6 +151,8 @@ class BlockManager:
     def _initial_block_count(
         self, req: Request, plan: PrefixReusePlan, scheduled_tokens: int | None
     ) -> int:
+        if self.zero_token_kv:
+            return 0
         if scheduled_tokens is None:
             return plan.total_logical_blocks
         # vLLM allocates prompt KV only for the tokens in this scheduler step.
@@ -225,6 +231,8 @@ class BlockManager:
         self._state_blocks_total -= self._state_blocks.pop(req.id, 0)
 
     def _new_blocks_for_tokens(self, req: Request, scheduled_tokens: int) -> int:
+        if self.zero_token_kv:
+            return 0
         target_tokens = min(req.context_len, req.num_computed_tokens + scheduled_tokens)
         target_blocks = (target_tokens + self.block_size - 1) // self.block_size
         return max(0, target_blocks - self.block_table.get_num_blocks(req.id))
@@ -239,6 +247,8 @@ class BlockManager:
             req._append_physical_block(block)
 
     def can_append_slot(self, req: Request, reserved_blocks: int = 0) -> bool:
+        if self.zero_token_kv:
+            return self._free_gpu_blocks() >= reserved_blocks
         required_blocks = int(
             self.block_table.get_num_blocks(req.id) < req.num_logical_token_blocks
         )
@@ -247,6 +257,8 @@ class BlockManager:
 
     def append_slot(self, req: Request):
         """Allocate a physical slot for a new token."""
+        if self.zero_token_kv:
+            return
         if self.block_table.get_num_blocks(req.id) < req.num_logical_token_blocks:
             # The request has a new logical block, which
             # happens in Scheduler.update_output_tokens().

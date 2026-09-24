@@ -22,11 +22,12 @@ class OperatorWork:
     weight_bytes: float = 0.0
     activation_bytes: float = 0.0
     kv_bytes: float = 0.0
+    state_bytes: float = 0.0
     details: Mapping[str, Any] = field(default_factory=dict)
 
     @property
     def total_bytes(self) -> float:
-        return self.weight_bytes + self.activation_bytes + self.kv_bytes
+        return self.weight_bytes + self.activation_bytes + self.kv_bytes + self.state_bytes
 
     @property
     def arithmetic_intensity(self) -> float:
@@ -262,30 +263,34 @@ def linear_attention_work(
     of ``chunk_size``: intra-chunk attention (~2*C*(dk+dv) flops per token and
     value head), the WY/UT transform (~2*C*dk per key head), inter-chunk state
     contributions (~4 flops per state element and token), and one state
-    materialization per chunk. State bytes are reported as ``kv_bytes``: the
-    state lives in the same memory pool as the KV cache.
+    materialization per chunk. Recurrent and convolution state traffic is
+    reported separately from context-growing KV traffic.
     """
     b_s = dtype_bytes(state_dtype)
     b_a = dtype_bytes(act_dtype)
     state_elems = float(num_v_heads) * head_k_dim * head_v_dim
     qkv_elems = 2.0 * num_k_heads * head_k_dim + num_v_heads * head_v_dim
     out_elems = float(num_v_heads) * head_v_dim
-    gate_elems = float(num_v_heads) * (head_k_dim + 1 if kind == "kda" else 2)
+    if kind == "gdn2":
+        gate_elems = float(num_k_heads * head_k_dim + num_v_heads * head_v_dim)
+    else:
+        gate_elems = float(num_v_heads) * (head_k_dim + 1 if kind == "kda" else 2)
     conv_state = float(conv_channels) * max(0, conv_kernel - 1)
     conv_flops = 2.0 * conv_channels * conv_kernel
     if phase == "generation":
         n = float(batch_size)
         return OperatorWork(
-            flops=n * (6.0 * state_elems + conv_flops),
+            flops=n * ((8.0 if kind == "gdn2" else 6.0) * state_elems + conv_flops),
             activation_bytes=n * (qkv_elems + out_elems + gate_elems) * b_a,
-            kv_bytes=n * (2.0 * state_elems * b_s + 2.0 * conv_state * b_a),
-            details={"phase": phase, "batch_size": batch_size},
+            state_bytes=n * (2.0 * state_elems * b_s + 2.0 * conv_state * b_a),
+            details={"phase": phase, "batch_size": batch_size,
+                     "core_flops_per_state_element": 8 if kind == "gdn2" else 6},
         )
     chunk = max(1, min(int(chunk_size), int(tokens)))
     total_tokens = float(batch_size) * tokens
     chunks = float(batch_size) * math.ceil(tokens / chunk)
     flops = total_tokens * (
-        4.0 * state_elems
+        (6.0 if kind == "gdn2" else 4.0) * state_elems
         + 2.0 * chunk * num_v_heads * (head_k_dim + head_v_dim)
         + 2.0 * chunk * num_k_heads * head_k_dim
         + conv_flops
@@ -293,8 +298,9 @@ def linear_attention_work(
     return OperatorWork(
         flops=flops,
         activation_bytes=total_tokens * (qkv_elems + out_elems + gate_elems) * b_a,
-        kv_bytes=chunks * 2.0 * state_elems * b_s + float(batch_size) * 2.0 * conv_state * b_a,
-        details={"phase": phase, "batch_size": batch_size, "tokens": tokens, "chunk": chunk},
+        state_bytes=chunks * 2.0 * state_elems * b_s + float(batch_size) * 2.0 * conv_state * b_a,
+        details={"phase": phase, "batch_size": batch_size, "tokens": tokens, "chunk": chunk,
+                 "core_flops_per_state_element": 6 if kind == "gdn2" else 4},
     )
 
 

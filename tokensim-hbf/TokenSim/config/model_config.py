@@ -18,6 +18,7 @@ from TokenSim.config.layers import (
     parse_ffn_types,
     parse_layer_types,
 )
+from TokenSim.config.weights import WeightComponentSpec
 from TokenSim.errors import ConfigurationError
 from TokenSim.hardware._yaml import load_yaml_mapping, require
 from TokenSim.hardware.device import dtype_bytes, normalize_dtype
@@ -71,6 +72,7 @@ class ModelSpec:
     layer_types: tuple[str, ...] = ()
     ffn_types: tuple[str, ...] = ()
     linear_attention: LinearAttentionSpec | None = None
+    weight_components: tuple[WeightComponentSpec, ...] = ()
     aliases: tuple[str, ...] = ()
     moe: MoEModelConfig = field(default_factory=MoEModelConfig)
     sources: Mapping[str, Mapping[str, Any]] = field(default_factory=dict)
@@ -112,6 +114,8 @@ class ModelSpec:
         if not self.display_name:
             object.__setattr__(self, "display_name", self.model_id)
         self._normalize_layers()
+        if len({component.name for component in self.weight_components}) != len(self.weight_components):
+            raise ConfigurationError(f"model {self.model_id!r}: duplicate weight component names")
 
     def _normalize_layers(self) -> None:
         context = f"model {self.model_id!r}"
@@ -324,6 +328,8 @@ class ModelSpec:
         return self.vocab_size * self.hidden_size * (1 if self.tie_word_embeddings else 2)
 
     def total_params(self) -> int:
+        if self.weight_components:
+            return sum(component.parameters for component in self.weight_components)
         mixers = self.mixer_counts()
         ffns = self.ffn_counts()
         params = sum(count * self.mixer_params(mixer) for mixer, count in mixers.items())
@@ -398,6 +404,9 @@ class ModelSpec:
                 if raw.get("linear_attention")
                 else None
             ),
+            weight_components=tuple(
+                WeightComponentSpec.from_mapping(item) for item in (raw.get("weight_components") or ())
+            ),
             aliases=tuple(str(alias) for alias in raw.get("aliases", [])),
             moe=moe,
             sources={str(k): dict(v) for k, v in (raw.get("sources") or {}).items()},
@@ -446,6 +455,7 @@ class ModelSpec:
             "kv_cache_bytes_per_token": self.kv_cache_bytes_per_token(),
             "is_moe": self.is_moe,
             "total_params": self.total_params(),
+            "weight_components": [component.to_dict() for component in self.weight_components],
         }
 
 

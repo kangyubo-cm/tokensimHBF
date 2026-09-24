@@ -442,7 +442,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
         except ConfigurationError:
             peak = max(v.value for v in device.peak_compute.values())
         work = self._step_work
-        bytes_moved = work["weight_bytes"] + work["kv_bytes"] + work["activation_bytes"]
+        bytes_moved = work["weight_bytes"] + work["kv_bytes"] + work["state_bytes"] + work["activation_bytes"]
         utilization = max(
             work["flops"] / (peak * latency_s),
             bytes_moved / (device.memory_bandwidth_bytes_per_s.value * latency_s),
@@ -479,6 +479,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
         self._step_work["flops"] += work.flops * scale
         self._step_work["weight_bytes"] += work.weight_bytes * scale
         self._step_work["kv_bytes"] += work.kv_bytes * scale
+        self._step_work["state_bytes"] += work.state_bytes * scale
         self._step_work["activation_bytes"] += work.activation_bytes * scale
 
     def _attention_core(

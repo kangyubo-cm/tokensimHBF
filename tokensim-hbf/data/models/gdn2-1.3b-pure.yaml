@@ -1,0 +1,80 @@
+schema_version: 1
+model_id: gdn2-1.3b-pure
+display_name: NVlabs gdn2_1.3B (pure GDN2)
+aliases: [NVlabs/gdn2_1.3B]
+sources:
+  nv-gdn2-config:
+    grade: B
+    reference: https://github.com/NVlabs/GatedDeltaNet-2/blob/main/lit_gpt/config.py
+    notes: gdn2_per_layer=1, n_layer=18, n_head=18, n_embd=2304, intermediate_size=6208.
+  nv-gdn2-op:
+    grade: B
+    reference: https://github.com/NVlabs/GatedDeltaNet-2/blob/main/lit_gpt/gdn2.py
+    notes: GPT Block constructs GatedDeltaNet2(hidden_size=2304); its default state has 16 heads of 128x128.
+hidden_size: 2304
+intermediate_size: 6208
+num_layers: 18
+num_attention_heads: 18
+num_key_value_heads: 18
+head_dim: 128
+vocab_size: 32000
+max_position_embeddings: 4096
+tie_word_embeddings: false
+activation: swiglu
+layer_types: [linear_attention, linear_attention, linear_attention, linear_attention,
+              linear_attention, linear_attention, linear_attention, linear_attention,
+              linear_attention, linear_attention, linear_attention, linear_attention,
+              linear_attention, linear_attention, linear_attention, linear_attention,
+              linear_attention, linear_attention]
+linear_attention:
+  kind: gdn2
+  num_k_heads: 16
+  head_k_dim: 128
+  num_v_heads: 16
+  head_v_dim: 128
+  conv_kernel: 4
+  state_dtype: fp32
+  chunk_size: 64
+dtype: bf16
+activation_dtype: bf16
+kv_cache_dtype: bf16
+# The 1,302,638,112-parameter label counts transformer blocks only.
+# Untied embedding and lm_head each add 73,728,000 parameters; final norm
+# adds 2,304. A_log and dt_bias (37,152 parameters) are declared FP32 by
+# the operator source; a checkpoint loader that casts them requires a new
+# ledger version. TP/PP > 1 requires explicit embedding/head placement.
+weight_components:
+  - name: transformer_blocks_bf16
+    parameters: 1302600960
+    dtype: bf16
+    tp_partition: sharded
+    pp_partition: sharded
+    source_id: nv-gdn2-block-parameter-sum
+  - name: transformer_blocks_fp32_rates
+    parameters: 37152
+    dtype: fp32
+    tp_partition: sharded
+    pp_partition: sharded
+    source_id: nv-gdn2-a-log-dt-bias
+    notes: Source module initializes A_log and dt_bias as float32; checkpoint casting is unverified.
+  - name: token_embedding
+    parameters: 73728000
+    dtype: bf16
+    tp_partition: requires_mapping
+    pp_partition: requires_mapping
+    source_id: nv-gdn2-model-wte
+  - name: lm_head
+    parameters: 73728000
+    dtype: bf16
+    tp_partition: requires_mapping
+    pp_partition: requires_mapping
+    source_id: nv-gdn2-model-lm-head
+  - name: final_norm
+    parameters: 2304
+    dtype: bf16
+    tp_partition: replicated
+    pp_partition: requires_mapping
+    source_id: nv-gdn2-model-ln-f
+notes:
+  - No historical softmax KV is allocated for this pure recurrent variant.
+  - Long trace replay extrapolates beyond its 4096-token training context and does not assess text quality.
