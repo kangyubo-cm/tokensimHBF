@@ -1,0 +1,87 @@
+from __future__ import annotations
+
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from research.hbf_campaign.contracts.schema import (TRACE_EXPECTED, digest,
+                                                    validate_case, validate_manifest)
+from research.hbf_campaign.matrix import build_manifest
+from research.hbf_campaign.trace_plan import audit_plan, prepare_plan
+
+
+class ContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory()
+        folder = Path(cls.temp.name)
+        for tid, (n, pin, pout) in TRACE_EXPECTED.items():
+            metadata = {
+                "trace_id": tid, "request_count": n, "input_tokens": pin,
+                "output_tokens": pout, "max_total_tokens": 100000,
+                "source_path": str(folder / f"{tid}.source.jsonl"),
+                "source_sha256": "a" * 64,
+                "plan_path": str(folder / f"{tid}.plan.jsonl"),
+                "plan_sha256": "b" * 64,
+                "source_t0_s": 0.0, "source_t_last_s": 7199.0,
+                "source_window_s": 7200, "source_active_span_s": 7199.0,
+                "scale": n / (7200 * 4), "arrival_window_s": n / 4,
+                "arrival_last_s": 7199 * n / (7200 * 4),
+                "session_count": n, "open_loop": True, "no_second_scaling": True,
+            }
+            (folder / f"{tid}_q4_root_v1.jsonl.meta.json").write_text(json.dumps(metadata))
+        cls.manifest = build_manifest(plans_dir=folder, code_root=Path.cwd(), code_commit="a" * 40)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp.cleanup()
+
+    def test_approved_128_cells_and_controls(self):
+        self.assertEqual(validate_manifest(self.manifest), [])
+        modified = copy.deepcopy(self.manifest)
+        modified["cases"][0]["fabric"]["spec"] = copy.deepcopy(modified["cases"][0]["fabric"]["spec"])
+        modified["cases"][0]["fabric"]["spec"]["per_endpoint_send_Bps"] += 1
+        modified["cases"][0]["configuration_sha256"] = digest({
+            k: v for k, v in modified["cases"][0].items() if k != "configuration_sha256"})
+        self.assertTrue(any("fabric content" in e for e in validate_manifest(modified)))
+        modified = copy.deepcopy(self.manifest)
+        modified["cases"][0] = copy.deepcopy(modified["cases"][1])
+        self.assertTrue(any("repeated model/architecture/trace" in e for e in validate_manifest(modified)))
+
+    def test_git_sha1_commit_is_distinct_from_sha256_content(self):
+        case = copy.deepcopy(self.manifest["cases"][0])
+        case["code"]["commit"] = "a" * 40
+        case["code"]["dirty"] = False
+        for item in (case["model"], case["architecture"], case["fabric"]):
+            item["profile_sha256"] = "b" * 64
+        case["capability"]["state"] = "supported"
+        case["configuration_sha256"] = digest({k: v for k, v in case.items()
+                                                if k != "configuration_sha256"})
+        self.assertEqual(validate_case(case, formal=True), [])
+        case["code"]["commit"] = "a" * 64
+        case["configuration_sha256"] = digest({k: v for k, v in case.items()
+                                                if k != "configuration_sha256"})
+        self.assertTrue(any("commit" in e for e in validate_case(case, formal=True)))
+
+    def test_full_length_and_parent_root_survive_plan(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "source.jsonl"
+            plan = Path(folder) / "plan.jsonl"
+            source.write_text("\n".join(json.dumps(r) for r in (
+                {"timestamp": 0.0, "chat_id": 10, "parent_chat_id": -1,
+                 "input_length": 90000, "output_length": 20000, "hash_ids": [1, 2]},
+                {"timestamp": 10.0, "chat_id": 11, "parent_chat_id": 10,
+                 "input_length": 100, "output_length": 30000, "hash_ids": [1, 3]},
+            )) + "\n", encoding="utf-8")
+            metadata = prepare_plan(source, plan, trace_id="fixture")
+            self.assertEqual(audit_plan(source, plan, metadata)["matched_requests"], 2)
+            rows = [json.loads(line) for line in plan.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual([r["session_root_id"] for r in rows], [10, 10])
+            self.assertEqual([r["output_length"] for r in rows], [20000, 30000])
+            self.assertAlmostEqual(rows[1]["timestamp"], 10 * 2 / (7200 * 4))
+
+
+if __name__ == "__main__":
+    unittest.main()
