@@ -11,6 +11,26 @@ sources:
     grade: B
     reference: https://github.com/NVlabs/GatedDeltaNet-2/blob/main/lit_gpt/gdn2.py
     notes: GPT Block constructs GatedDeltaNet2(hidden_size=2304); its default state has 16 heads of 128x128.
+  nv-gdn2-block-parameter-sum:
+    grade: C
+    reference: https://github.com/NVlabs/GatedDeltaNet-2/blob/main/lit_gpt/model.py
+    notes: Derived per-module sum of model.py and gdn2.py; 18 blocks count 1302638112 parameters.
+  nv-gdn2-a-log-dt-bias:
+    grade: B
+    reference: https://github.com/NVlabs/GatedDeltaNet-2/blob/main/lit_gpt/gdn2.py
+    notes: A_log and dt_bias explicitly initialized as float32; checkpoint casting remains unverified.
+  nv-gdn2-model-wte:
+    grade: B
+    reference: https://github.com/NVlabs/GatedDeltaNet-2/blob/main/lit_gpt/model.py
+    notes: Untied token embedding, 32000 by 2304.
+  nv-gdn2-model-lm-head:
+    grade: B
+    reference: https://github.com/NVlabs/GatedDeltaNet-2/blob/main/lit_gpt/model.py
+    notes: Separate output head, 2304 by 32000.
+  nv-gdn2-model-ln-f:
+    grade: B
+    reference: https://github.com/NVlabs/GatedDeltaNet-2/blob/main/lit_gpt/model.py
+    notes: Final RMS norm width 2304.
 hidden_size: 2304
 intermediate_size: 6208
 num_layers: 18

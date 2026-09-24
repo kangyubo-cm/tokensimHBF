@@ -92,14 +92,17 @@ class CacheConfig:
         self.block_token_bytes = max(self.size_per_token, 1)
         # Prefix-cache hits cannot restore a linear-attention state unless the
         # model says its serving stack caches states at block boundaries.
-        model_prefix_capable = not (
-            model.has_linear_attention and not model.linear_attention.prefix_caching
+        model_prefix_capable = (
+            self.full_layers_per_rank + self.sliding_layers_per_rank > 0
+            and not (model.has_linear_attention and not model.linear_attention.prefix_caching)
         )
         if prefix_cache_enabled is True and model.has_linear_attention:
             raise ConfigurationError(
                 f"model {model.model_id!r}: explicit prefix-on requires recurrent and convolution "
                 "state snapshots, which are not implemented"
             )
+        if prefix_cache_enabled is True and self.full_layers_per_rank + self.sliding_layers_per_rank == 0:
+            raise ConfigurationError("explicit prefix-on requires attention KV on this pipeline stage")
         self.prefix_caching = model_prefix_capable if prefix_cache_enabled is None else bool(prefix_cache_enabled)
 
         if model.weight_components:

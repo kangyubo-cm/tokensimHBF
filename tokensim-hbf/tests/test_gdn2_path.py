@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 import simpy
@@ -10,13 +11,15 @@ import simpy
 from TokenSim.block.block_manager import BlockManager
 from TokenSim.config.cache_config import CacheConfig
 from TokenSim.config.config import ClusterConfig, WorkerGroupConfig
+from TokenSim.config.layers import SLIDING
 from TokenSim.config.psla_config import PSLAConfig
 from TokenSim.errors import ConfigurationError
 from TokenSim.hardware import HardwareContext
 from TokenSim.llm.llm_engine import LLMEngine
 from TokenSim.llm.llm_request import Request, reset_g_time
+from TokenSim.llm.llm_scheduler import LLMPagedAttnScheduler
 from TokenSim.operator_data.workload import linear_attention_work
-from tests.hardware_fixtures import test_device, test_hardware
+from tests.hardware_fixtures import test_device, test_hardware, test_model
 from util.request import LLMSource
 
 
@@ -86,6 +89,22 @@ class GDN2PathTest(unittest.TestCase):
         self.assertEqual(manager.get_num_blocks(req), 0)
         manager.free(req)
         self.assertEqual(manager.get_gpu_status()[1], 0)
+
+    def test_pure_sliding_window_keeps_kv_block_path(self):
+        base = test_model("PureSWA", hidden_size=64, intermediate_size=128,
+                          num_layers=2, num_attention_heads=4)
+        sliding = replace(base, sliding_window=32, layer_types=(SLIDING, SLIDING))
+        cache = CacheConfig(16, test_device("SWADevice", memory_gib=2), sliding)
+        self.assertEqual(cache.size_per_token, 0)
+        self.assertEqual(cache.sliding_layers_per_rank, 2)
+        scheduler = LLMPagedAttnScheduler(0, cache, max_parallem_sum=4)
+        self.assertFalse(scheduler.block_manager.zero_token_kv)
+        self.assertTrue(scheduler.block_manager.kv_cache_manager.enabled)
+        req = Request(0, 32, 2, block_size=16)
+        self.assertTrue(scheduler.block_manager.can_allocate(req))
+        scheduler.block_manager.allocate(req)
+        self.assertGreater(scheduler.block_manager.get_num_blocks(req), 0)
+        scheduler.block_manager.free(req)
 
     def test_short_end_to_end_step_keeps_kv_zero(self):
         reset_g_time()
