@@ -192,6 +192,7 @@ def build(item: dict) -> tuple[dict, dict, dict]:
         },
         "shared_expert_intermediate_size": text["shared_expert_intermediate_size"],
         "explicit_shared_expert_runtime": True,
+        "kv_cache_tile_tokens": 1024,
         "moe": {
             "num_experts": E, "num_experts_per_tok": text["num_experts_per_tok"],
             "moe_intermediate_size": I, "num_shared_experts": 1,

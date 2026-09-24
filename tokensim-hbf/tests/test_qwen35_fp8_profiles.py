@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+import json
 from pathlib import Path
 
 from TokenSim.config.cache_config import CacheConfig
@@ -79,6 +80,20 @@ class Qwen35FP8ProfilesTest(unittest.TestCase):
                 self.assertGreater(step["components_us"]["shared_expert"], 0)
                 self.assertGreater(step["state_bytes"], 0)
                 self.assertGreater(step["kv_bytes"], 0)
+
+    def test_four_architecture_ledgers_cover_every_rank(self):
+        for label, (_, _, _, _, rank_bytes, kv, _, _, _, _) in zip(("m1", "m2"), CASES):
+            for arch in ("a2", "a3"):
+                with self.subTest(model=label, architecture=arch):
+                    path = ROOT / "data" / "memory_systems" / "hbf_arch_v1" / f"{label}_{arch}_tensor_residency.json"
+                    bundle = json.loads(path.read_text())
+                    self.assertEqual(len(bundle["ranks"]), 8)
+                    for rank in bundle["ranks"]:
+                        rows = rank["rows"]
+                        self.assertEqual(sum(row["rank_stored_bytes"] for row in rows
+                                             if row.get("logical_parameters") is not None), rank_bytes)
+                        self.assertEqual(sum(row["rank_bytes_per_token"] for row in rows
+                                             if row["tensor_class"] == "kv_cache"), kv)
 
 
 if __name__ == "__main__":

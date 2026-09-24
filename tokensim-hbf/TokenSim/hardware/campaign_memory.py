@@ -124,7 +124,8 @@ class HbfSramMemorySystem:
     """One rank's bounded HBF execution state and cumulative resource counters."""
 
     def __init__(self, profile: MemorySystemProfile, model: ModelSpec, device: DeviceSpec,
-                 *, tensor_parallel_size: int = 1, pipeline_parallel_size: int = 1) -> None:
+                 *, tensor_parallel_size: int = 1, pipeline_parallel_size: int = 1,
+                 _hybrid_moe_path: bool = False) -> None:
         profile.validate()
         if device.device_id != profile.device_id:
             raise ConfigurationError("memory profile device_id does not match worker device")
@@ -146,17 +147,23 @@ class HbfSramMemorySystem:
         if (device.tier_for("weights"), device.tier_for("kv_cache"),
                 device.tier_for("linear_state")) != ("hbf", "hbf", "hbf"):
             raise ConfigurationError("this HBF path requires weights/KV/state backed by hbf")
-        if (tensor_parallel_size, pipeline_parallel_size) != (1, 1):
-            raise ConfigurationError("this HBF path currently needs TP=PP=1")
-        if model.is_moe or model.linear_attention is None or model.linear_attention.kind != "gdn2":
-            raise ConfigurationError("this HBF path currently supports pure GDN2 without MoE")
-        if any(mixer != LINEAR for mixer in model.layer_mixers):
-            raise ConfigurationError("this HBF path needs every layer to be recurrent")
+        if _hybrid_moe_path:
+            if (pipeline_parallel_size != 1 or not model.is_moe or not model.is_hybrid
+                    or model.linear_attention is None or model.linear_attention.kind != "gdn"):
+                raise ConfigurationError("hybrid HBF path needs PP=1, GDN/full mixers and MoE")
+        else:
+            if (tensor_parallel_size, pipeline_parallel_size) != (1, 1):
+                raise ConfigurationError("this HBF path currently needs TP=PP=1")
+            if model.is_moe or model.linear_attention is None or model.linear_attention.kind != "gdn2":
+                raise ConfigurationError("this HBF path currently supports pure GDN2 without MoE")
+            if any(mixer != LINEAR for mixer in model.layer_mixers):
+                raise ConfigurationError("this HBF path needs every layer to be recurrent")
         if not model.weight_components or any(c.access_pattern == "unclassified" for c in model.weight_components):
             raise ConfigurationError("all loaded weight components need an access pattern")
         self.profile = profile
         self.model = model
         self.device = device
+        self.tp = tensor_parallel_size
         self.near_bytes_per_stack = near_bytes_per_stack
         self.fabric = MemoryFabric(
             media=[PagedMedia(
@@ -182,18 +189,19 @@ class HbfSramMemorySystem:
         self.caches = [FiniteLRUCache(initial_capacity) for _ in range(profile.stacks)]
         self.initialized_states: set[tuple[str, int, int]] = set()
         spec = model.linear_attention
+        _, local_value_heads = spec.local(tensor_parallel_size)
         self.matrix_state_bytes_per_layer = math.ceil(
-            spec.num_v_heads * spec.head_k_dim * spec.head_v_dim * dtype_bytes(spec.state_dtype)
+            local_value_heads * spec.head_k_dim * spec.head_v_dim * dtype_bytes(spec.state_dtype)
         )
         self.conv_state_bytes_per_layer = math.ceil(
-            spec.conv_channel_count(1) * max(0, spec.conv_kernel - 1)
+            spec.conv_channel_count(tensor_parallel_size) * max(0, spec.conv_kernel - 1)
             * dtype_bytes(model.activation_dtype)
         )
         self.state_bytes_per_layer = self.matrix_state_bytes_per_layer + self.conv_state_bytes_per_layer
         # Two hidden buffers persist while this token tile crosses all layers.
         # GDN2 projections and SwiGLU FFN temporaries have disjoint lifetimes;
         # reserve the larger live phase, including the FFN down-output tile.
-        linear_temporaries = model.linear_attention.input_projection_features(1)
+        linear_temporaries = model.linear_attention.input_projection_features(tensor_parallel_size)
         ffn_temporaries = (
             model.ffn_projection_count * model.intermediate_size + model.hidden_size
         )
@@ -203,9 +211,10 @@ class HbfSramMemorySystem:
         )
         self.weight_tiles = self._weight_tiles()
         self.output_tiles = self._output_tiles()
-        self.embedding_row_bytes = math.ceil(model.hidden_size * dtype_bytes(model.dtype))
+        self.embedding_row_bytes = math.ceil(model.hidden_size * dtype_bytes(model.module_dtype("embedding")))
         self.stats = {
             "logical_weight_read_bytes": 0, "logical_state_read_bytes": 0,
+            "logical_expert_weight_read_bytes": 0,
             "logical_state_write_bytes": 0, "logical_embedding_read_bytes": 0,
             "logical_conv_state_read_bytes": 0, "logical_conv_state_write_bytes": 0,
             "physical_page_read_bytes": 0, "physical_page_write_bytes": 0,
@@ -425,10 +434,16 @@ class HbfSramMemorySystem:
         evicted = cache.insert(key, bytes_)
         self._record_near_occupancy()
         cursor = self._writeback(stack, evicted, ready_s)
-        tensor_class = key[0] if key[0] in {"linear_state", "convolution_state"} else "weights"
+        tensor_class = (
+            key[0] if key[0] in {"linear_state", "convolution_state", "kv_cache", "expert_weights"}
+            else "weights"
+        )
         return cursor if zero_fill else self._transfer(stack, "read", bytes_, cursor, tensor_class)
 
-    def _fetch_weight_wave(self, tiles: tuple[tuple[int, tuple, int], ...], ready_s: float) -> float:
+    def _fetch_weight_wave(
+        self, tiles: tuple[tuple[int, tuple, int], ...], ready_s: float,
+        *, tensor_class: str = "weights",
+    ) -> float:
         """Read one tile per stack concurrently through independent HBF media.
 
         The shared GPU entry remains one resource in transfer_many, so eight
@@ -439,6 +454,8 @@ class HbfSramMemorySystem:
         reads: list[tuple[int, str, int, float]] = []
         for stack, key, bytes_ in tiles:
             self.stats["logical_weight_read_bytes"] += bytes_
+            if tensor_class == "expert_weights":
+                self.stats["logical_expert_weight_read_bytes"] += bytes_
             cache = self.caches[stack]
             if cache.touch(key):
                 self.stats["cache_hits"] += 1
@@ -465,7 +482,7 @@ class HbfSramMemorySystem:
                 (stack, direction, amount, cursor) for stack, direction, amount, _ in reads
             ], aggregate=True)
             for transfer in transfers:
-                self._record_reservations(transfer.reservations, "weights")
+                self._record_reservations(transfer.reservations, tensor_class)
                 self.stats["physical_page_read_bytes"] += transfer.physical_media_bytes
                 self.stats["h2f_read_bytes"] += transfer.logical_bytes
             cursor = max(cursor, *(transfer.completion_s for transfer in transfers))
@@ -578,6 +595,16 @@ class HbfSramMemorySystem:
                     cursor + head_per_output_bin,
                     max((r.end_s for r in bus), default=cursor),
                 )
+        return self._finish_step(
+            cursor, start_s, baseline_latency_s, head_budget, len(bins),
+            step_remote_read_before, step_remote_write_before,
+        )
+
+    def _finish_step(
+        self, cursor: float, start_s: float, baseline_latency_s: float,
+        head_budget: float, tile_count: int,
+        step_remote_read_before: int, step_remote_write_before: int,
+    ) -> dict[str, Any]:
         exposed = max(0.0, cursor - start_s - baseline_latency_s)
         self.stats["exposed_stall_s"] += exposed
         # Full cumulative per-stack counters remain in snapshot(); the regular
@@ -656,7 +683,7 @@ class HbfSramMemorySystem:
             "lm_head_compute_budget_s": head_budget,
             "cost_status": "analytical_prediction",
             "embedding_page_status": "deterministic_synthetic_hash_rows",
-            "internal_token_tiles": len(bins),
+            "internal_token_tiles": tile_count,
             "physical_page_read_bytes": self.stats["physical_page_read_bytes"] - step_remote_read_before,
             "physical_page_write_bytes": self.stats["physical_page_write_bytes"] - step_remote_write_before,
             "exposed_stall_s": exposed,
@@ -671,6 +698,7 @@ class HbfSramMemorySystem:
                             if isinstance(value, (int, float)) and not isinstance(value, bool)
                         }},
         }
+
 
     def release_request(self, request_id: int) -> None:
         # Prefix-off: final recurrent state has no future reader. Dirty near
