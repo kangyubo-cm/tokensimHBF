@@ -1,0 +1,16 @@
+{
+  "source_commit": "b2c2a22e71871c96cd1bd542ca1a23265b95ebbd",
+  "manager_commit": "e2b01b5a0f3c139d20c4a2ce5538401f31751006",
+  "reviewed_utc": "2026-09-24T19:00:44.692409+00:00",
+  "command": "python -m unittest research.hbf_campaign.tests.test_queue -q",
+  "exit_code": 0,
+  "wall_seconds": 0.90682227100001,
+  "direct_source_review": [
+    "Per-entry repo/manifest/approval used in cwd, arguments and PYTHONPATH",
+    "Approved clean code and raw-manifest identity checked per batch",
+    "Existing running run_key and attempt reused with matching live process identity",
+    "Failed registry update rolls back registrations and preserves old active jobs",
+    "Existing terminal attempts cannot be repopulated as pending"
+  ],
+  "operational_decision": "accept one-dispatcher handoff with old worker PIDs unchanged; no scientific case rerun or model approval expansion"
+}
