@@ -10,6 +10,7 @@ bus, so their nominal one-direction bandwidths cannot add to twice the bus.
 from __future__ import annotations
 
 import math
+import heapq
 from collections import OrderedDict
 from dataclasses import dataclass, field
 from typing import Hashable
@@ -63,6 +64,7 @@ class SerialResource:
     logical_bytes: int = 0
     physical_bytes: int = 0
     reservations: int = 0
+    last_ready_s: float = 0.0
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.bandwidth_bytes_per_s) or self.bandwidth_bytes_per_s <= 0:
@@ -74,16 +76,33 @@ class SerialResource:
         self, ready_s: float, *, logical_bytes: int, physical_bytes: int | None = None,
         direction: str = "read", min_duration_s: float = 0.0,
     ) -> Reservation:
-        if direction not in {"read", "write"} or ready_s < 0 or logical_bytes < 0:
-            raise ConfigurationError(f"resource {self.name!r}: invalid reservation")
         physical = logical_bytes if physical_bytes is None else physical_bytes
+        duration = max(physical / self.bandwidth_bytes_per_s, min_duration_s) + self.latency_s
+        return self.reserve_timed(
+            ready_s, duration_s=duration, logical_bytes=logical_bytes,
+            physical_bytes=physical, direction=direction,
+        )
+
+    def reserve_timed(
+        self, ready_s: float, *, duration_s: float, logical_bytes: int,
+        physical_bytes: int, direction: str,
+    ) -> Reservation:
+        if (direction not in {"read", "write"} or ready_s < 0 or logical_bytes < 0
+                or duration_s < 0):
+            raise ConfigurationError(f"resource {self.name!r}: invalid reservation")
+        physical = physical_bytes
         if physical < logical_bytes:
             raise ConfigurationError("physical bytes cannot be fewer than logical bytes")
-        duration = max(physical / self.bandwidth_bytes_per_s, min_duration_s) + self.latency_s
+        if ready_s + 1e-15 < self.last_ready_s:
+            raise ConfigurationError(
+                f"resource {self.name!r} received ready={ready_s} after a later-ready reservation; "
+                "submit concurrent transfers through transfer_many"
+            )
+        self.last_ready_s = ready_s
         start = max(ready_s, self.available_s)
-        end = start + duration
+        end = start + duration_s
         self.available_s = end
-        self.busy_s += duration
+        self.busy_s += duration_s
         self.queue_wait_s += start - ready_s
         self.logical_bytes += logical_bytes
         self.physical_bytes += physical
@@ -101,6 +120,9 @@ class PagedMedia:
     read_page_latency_s: float
     write_page_latency_s: float
     shared_read_write_channel: SerialResource = field(init=False)
+    plane_available_s: list[float] = field(init=False)
+    plane_busy_s: list[float] = field(init=False)
+    next_plane: int = field(init=False, default=0)
 
     def __post_init__(self) -> None:
         if self.page_bytes <= 0 or self.planes <= 0:
@@ -109,33 +131,62 @@ class PagedMedia:
             raise ConfigurationError("media read/write bandwidth must be positive")
         if min(self.read_page_latency_s, self.write_page_latency_s) < 0:
             raise ConfigurationError("media page latency must be non-negative")
-        # One shared channel prevents an unproven simultaneous read+write rate
-        # from exceeding the device's plane service budget.
-        self.shared_read_write_channel = SerialResource(self.name, 1.0)
+        # Page latency is queued independently per plane. Read and write
+        # payloads then share one finite media data channel.
+        self.plane_available_s = [0.0] * self.planes
+        self.plane_busy_s = [0.0] * self.planes
+        self.shared_read_write_channel = SerialResource(
+            f"{self.name}:bus",
+            max(self.read_bandwidth_bytes_per_s, self.write_bandwidth_bytes_per_s),
+        )
 
-    def reserve(self, ready_s: float, logical_bytes: int, direction: str) -> Reservation:
+    def reserve_plane(
+        self, ready_s: float, logical_bytes: int, direction: str,
+        *, plane_start: int | None = None,
+    ) -> Reservation:
+        """Queue page waves on independent planes.
+
+        ``plane_start`` is the caller's physical-bank mapping. When omitted,
+        pages use a deterministic round-robin synthetic mapping; this is a
+        declared research assumption, not a real device address decoder.
+        """
         if direction not in {"read", "write"}:
             raise ConfigurationError("media direction must be read or write")
+        if ready_s < 0 or logical_bytes < 0:
+            raise ConfigurationError("invalid media page reservation")
         pages = math.ceil(logical_bytes / self.page_bytes) if logical_bytes else 0
         physical = pages * self.page_bytes
-        bw = self.read_bandwidth_bytes_per_s if direction == "read" else self.write_bandwidth_bytes_per_s
         page_latency = self.read_page_latency_s if direction == "read" else self.write_page_latency_s
-        plane_waves = math.ceil(pages / self.planes) if pages else 0
-        duration = max(physical / bw, plane_waves * page_latency)
-        channel = self.shared_read_write_channel
-        start = max(ready_s, channel.available_s)
-        end = start + duration
-        channel.available_s = end
-        channel.busy_s += duration
-        channel.queue_wait_s += start - ready_s
-        channel.logical_bytes += logical_bytes
-        channel.physical_bytes += physical
-        channel.reservations += 1
-        return Reservation(self.name, ready_s, start, end, logical_bytes, physical, direction)
+        first_plane = self.next_plane if plane_start is None else plane_start % self.planes
+        if plane_start is None:
+            self.next_plane = (self.next_plane + pages) % self.planes
+        earliest_start = math.inf
+        latest_end = ready_s
+        for offset in range(min(pages, self.planes)):
+            count = 1 + (pages - offset - 1) // self.planes
+            plane = (first_plane + offset) % self.planes
+            start = max(ready_s, self.plane_available_s[plane])
+            end = start + count * page_latency
+            self.plane_available_s[plane] = end
+            self.plane_busy_s[plane] += count * page_latency
+            earliest_start = min(earliest_start, start)
+            latest_end = max(latest_end, end)
+        if pages == 0:
+            earliest_start = ready_s
+        return Reservation(f"{self.name}:planes", ready_s, earliest_start, latest_end,
+                           logical_bytes, physical, direction)
 
-    def first_page_latency_s(self, direction: str) -> float:
-        return self.read_page_latency_s if direction == "read" else self.write_page_latency_s
-
+    def reserve_bus(self, ready_s: float, logical_bytes: int, direction: str) -> Reservation:
+        pages = math.ceil(logical_bytes / self.page_bytes) if logical_bytes else 0
+        physical = pages * self.page_bytes
+        bandwidth = (
+            self.read_bandwidth_bytes_per_s if direction == "read"
+            else self.write_bandwidth_bytes_per_s
+        )
+        return self.shared_read_write_channel.reserve_timed(
+            ready_s, duration_s=physical / bandwidth,
+            logical_bytes=logical_bytes, physical_bytes=physical, direction=direction,
+        )
 
 @dataclass(frozen=True)
 class Transfer:
@@ -161,10 +212,21 @@ class MemoryFabric:
         link_write_bytes_per_s: float, link_latency_s: float,
         shared_entry_bytes_per_s: float, primary_bus_bytes_per_s: float | None = None,
         share_primary_entry: bool = False,
+        pipeline_chunk_bytes: int = 1 << 20,
+        staging_slots_per_stack: int = 2,
     ) -> None:
         if not media:
             raise ConfigurationError("memory fabric needs at least one media device")
+        if pipeline_chunk_bytes <= 0 or staging_slots_per_stack <= 0:
+            raise ConfigurationError("pipeline chunk and staging slots must be positive")
+        if any(pipeline_chunk_bytes > item.planes * item.page_bytes
+               or pipeline_chunk_bytes % item.page_bytes for item in media):
+            raise ConfigurationError(
+                "pipeline chunk must be page-aligned and fit one plane wave per media device"
+            )
         self.media = media
+        self.pipeline_chunk_bytes = pipeline_chunk_bytes
+        self.staging_slots_per_stack = staging_slots_per_stack
         self.link_read = [SerialResource(f"link-read-{i}", link_read_bytes_per_s, link_latency_s)
                           for i in range(len(media))]
         self.link_write = [SerialResource(f"link-write-{i}", link_write_bytes_per_s, link_latency_s)
@@ -180,39 +242,123 @@ class MemoryFabric:
 
     def transfer(
         self, *, stack: int, direction: str, logical_bytes: int, ready_s: float,
+        plane_start: int | None = None,
     ) -> Transfer:
-        if stack < 0 or stack >= len(self.media):
-            raise ConfigurationError(f"invalid media stack {stack}")
-        if direction not in {"read", "write"}:
-            raise ConfigurationError("transfer direction must be read or write")
-        medium = self.media[stack]
-        # Reads: NAND -> link -> GPU entry. Writes take the reverse path.
-        if direction == "read":
-            media_res = medium.reserve(ready_s, logical_bytes, "read")
-            link_ready = media_res.start_s + min(
-                medium.first_page_latency_s("read"), media_res.busy_s
-            )
-            link_res = self.link_read[stack].reserve(link_ready, logical_bytes=logical_bytes,
-                                                     direction="read")
-            entry_res = self.shared_entry.reserve(link_res.start_s + self.link_read[stack].latency_s,
-                                                  logical_bytes=logical_bytes, direction="read")
-            reservations = (media_res, link_res, entry_res)
-        else:
-            entry_res = self.shared_entry.reserve(ready_s, logical_bytes=logical_bytes,
-                                                  direction="write")
-            link_res = self.link_write[stack].reserve(entry_res.start_s,
-                                                     logical_bytes=logical_bytes, direction="write")
-            media_res = medium.reserve(link_res.start_s + self.link_write[stack].latency_s,
-                                       logical_bytes, "write")
-            reservations = (entry_res, link_res, media_res)
-        return Transfer(
-            direction=direction,
-            logical_bytes=logical_bytes,
-            physical_media_bytes=media_res.physical_bytes,
-            page_count=media_res.physical_bytes // medium.page_bytes,
-            completion_s=max(res.end_s for res in reservations),
-            reservations=reservations,
-        )
+        return self.transfer_many([(stack, direction, logical_bytes, ready_s, plane_start)])[0]
+
+    def transfer_many(
+        self, requests: list[tuple],
+    ) -> list[Transfer]:
+        """Schedule concurrent requests by actual stage readiness.
+
+        Each bounded chunk is store-and-forward across four stages. Different
+        chunks overlap on distinct resources; at most ``staging_slots_per_stack``
+        chunks *per stack* may occupy intermediate buffers. A downstream
+        stage cannot claim bytes before its complete upstream chunk arrives.
+        """
+        states: list[dict] = []
+        heap: list[tuple[float, int, int, int, int]] = []
+        pending_by_stack: list[list[tuple[float, int, int]]] = [[] for _ in self.media]
+        inflight_by_stack = [0] * len(self.media)
+        sequence = 0
+
+        def push(ready: float, request_id: int, chunk_id: int, stage: int) -> None:
+            nonlocal sequence
+            sequence += 1
+            heapq.heappush(heap, (ready, sequence, request_id, chunk_id, stage))
+
+        def seed_stack(stack: int, ready: float) -> None:
+            pending = pending_by_stack[stack]
+            while pending and inflight_by_stack[stack] < self.staging_slots_per_stack:
+                request_ready, request_id, chunk_id = heapq.heappop(pending)
+                inflight_by_stack[stack] += 1
+                push(max(ready, request_ready), request_id, chunk_id, 0)
+
+        for item in requests:
+            if len(item) == 4:
+                stack, direction, logical_bytes, ready_s = item
+                plane_start = None
+            elif len(item) == 5:
+                stack, direction, logical_bytes, ready_s, plane_start = item
+            else:
+                raise ConfigurationError("transfer request needs stack, direction, bytes, ready and optional plane")
+            if stack < 0 or stack >= len(self.media):
+                raise ConfigurationError(f"invalid media stack {stack}")
+            if direction not in {"read", "write"} or logical_bytes < 0 or ready_s < 0:
+                raise ConfigurationError("invalid memory transfer request")
+            chunks = []
+            remaining = logical_bytes
+            while remaining:
+                chunk = min(remaining, self.pipeline_chunk_bytes)
+                chunks.append(chunk)
+                remaining -= chunk
+            states.append({
+                "stack": stack, "direction": direction, "logical": logical_bytes,
+                "ready": ready_s, "chunks": chunks, "plane_start": plane_start,
+                "reservations": [], "physical": 0, "completion": ready_s,
+            })
+            for chunk_id in range(len(chunks)):
+                heapq.heappush(pending_by_stack[stack], (ready_s, len(states) - 1, chunk_id))
+        for stack in range(len(self.media)):
+            seed_stack(stack, 0.0)
+
+        while heap:
+            ready, _, request_id, chunk_id, stage = heapq.heappop(heap)
+            state = states[request_id]
+            stack = state["stack"]
+            direction = state["direction"]
+            bytes_ = state["chunks"][chunk_id]
+            medium = self.media[stack]
+            plane_start = state["plane_start"]
+            if plane_start is not None:
+                plane_start += chunk_id * (self.pipeline_chunk_bytes // medium.page_bytes)
+            if direction == "read":
+                if stage == 0:
+                    reservation = medium.reserve_plane(ready, bytes_, "read", plane_start=plane_start)
+                elif stage == 1:
+                    reservation = medium.reserve_bus(ready, bytes_, "read")
+                elif stage == 2:
+                    reservation = self.link_read[stack].reserve(
+                        ready, logical_bytes=bytes_, direction="read"
+                    )
+                else:
+                    reservation = self.shared_entry.reserve(
+                        ready, logical_bytes=bytes_, direction="read"
+                    )
+            else:
+                if stage == 0:
+                    reservation = self.shared_entry.reserve(
+                        ready, logical_bytes=bytes_, direction="write"
+                    )
+                elif stage == 1:
+                    reservation = self.link_write[stack].reserve(
+                        ready, logical_bytes=bytes_, direction="write"
+                    )
+                elif stage == 2:
+                    reservation = medium.reserve_bus(ready, bytes_, "write")
+                else:
+                    reservation = medium.reserve_plane(ready, bytes_, "write", plane_start=plane_start)
+            state["reservations"].append(reservation)
+            if reservation.resource == medium.shared_read_write_channel.name:
+                state["physical"] += reservation.physical_bytes
+            if stage < 3:
+                push(reservation.end_s, request_id, chunk_id, stage + 1)
+            else:
+                state["completion"] = max(state["completion"], reservation.end_s)
+            # Keep a staging slot until a read has entered the GPU or a write
+            # has been programmed. This conservatively bounds DMA/link buffers
+            # as well as the controller SRAM across all transfers to a stack.
+            if stage == 3:
+                inflight_by_stack[stack] -= 1
+                seed_stack(stack, reservation.end_s)
+
+        return [Transfer(
+            direction=state["direction"], logical_bytes=state["logical"],
+            physical_media_bytes=state["physical"],
+            page_count=state["physical"] // self.media[state["stack"]].page_bytes,
+            completion_s=state["completion"],
+            reservations=tuple(state["reservations"]),
+        ) for state in states]
 
     def primary_access(self, ready_s: float, *, read_bytes: int = 0, write_bytes: int = 0) -> tuple[Reservation, ...]:
         """One read/write bus. No free doubling from separate nominal directions."""

@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from TokenSim.hardware.memory_fabric import FiniteLRUCache, MemoryFabric, PagedMedia
+from TokenSim.errors import ConfigurationError
+from TokenSim.hardware.memory_fabric import FiniteLRUCache, MemoryFabric, PagedMedia, SerialResource
 
 
 def _fabric(stacks: int = 2) -> MemoryFabric:
@@ -28,20 +29,25 @@ class MemoryFabricTest(unittest.TestCase):
         self.assertEqual(transfer.physical_media_bytes, 4096)
         self.assertEqual(transfer.page_count, 1)
         self.assertEqual(transfer.read_amplification, 64)
-        self.assertEqual([r.physical_bytes for r in transfer.reservations], [4096, 64, 64])
+        self.assertEqual([r.physical_bytes for r in transfer.reservations], [4096, 4096, 64, 64])
         self.assertAlmostEqual(transfer.reservations[0].busy_s, 4e-6)
+        self.assertGreaterEqual(transfer.reservations[1].start_s, transfer.reservations[0].end_s)
         self.assertGreaterEqual(transfer.completion_s, 4e-6)
 
     def test_stack_and_shared_entry_queues_conserve_service(self):
         fabric = _fabric(2)
-        first = fabric.transfer(stack=0, direction="read", logical_bytes=8 << 20, ready_s=0)
-        second = fabric.transfer(stack=1, direction="read", logical_bytes=8 << 20, ready_s=0)
+        first, second = fabric.transfer_many([
+            (0, "read", 8 << 20, 0), (1, "read", 8 << 20, 0),
+        ])
         self.assertEqual(first.reservations[0].start_s, 0)
         self.assertEqual(second.reservations[0].start_s, 0)
-        self.assertGreaterEqual(second.reservations[-1].start_s, first.reservations[-1].end_s)
-        write = fabric.transfer(stack=0, direction="write", logical_bytes=4096, ready_s=0)
+        # Aggregate entry service is serialized, while media planes on two
+        # stacks operate concurrently.
+        self.assertEqual(fabric.shared_entry.logical_bytes, 16 << 20)
+        write = fabric.transfer(stack=0, direction="write", logical_bytes=4096,
+                                ready_s=max(first.completion_s, second.completion_s))
         self.assertGreaterEqual(write.reservations[-1].start_s, first.reservations[0].end_s)
-        self.assertGreaterEqual(write.reservations[-1].busy_s, 75e-6)
+        self.assertAlmostEqual(write.reservations[-1].busy_s, 75e-6)
         self.assertEqual(fabric.media[0].shared_read_write_channel.physical_bytes,
                          first.physical_media_bytes + write.physical_media_bytes)
 
@@ -63,8 +69,85 @@ class MemoryFabricTest(unittest.TestCase):
         )
         self.assertIs(fabric.primary_bus, fabric.shared_entry)
         remote = fabric.transfer(stack=0, direction="read", logical_bytes=1 << 20, ready_s=0)
-        local = fabric.primary_access(0, read_bytes=1 << 20)[0]
+        local = fabric.primary_access(remote.completion_s, read_bytes=1 << 20)[0]
         self.assertGreaterEqual(local.start_s, remote.reservations[-1].end_s)
+
+    def test_two_small_reads_on_distinct_planes_overlap(self):
+        fabric = _fabric(1)
+        first, second = fabric.transfer_many([
+            (0, "read", 4096, 0, 0), (0, "read", 4096, 0, 1),
+        ])
+        self.assertEqual(first.reservations[0].start_s, 0)
+        self.assertEqual(second.reservations[0].start_s, 0)
+        self.assertAlmostEqual(first.reservations[0].end_s, 4e-6)
+        self.assertAlmostEqual(second.reservations[0].end_s, 4e-6)
+
+    def test_two_small_reads_on_one_plane_queue(self):
+        fabric = _fabric(1)
+        first, second = fabric.transfer_many([
+            (0, "read", 4096, 0, 3), (0, "read", 4096, 0, 3),
+        ])
+        self.assertGreaterEqual(second.reservations[0].start_s,
+                                first.reservations[0].end_s)
+
+    def test_one_staging_slot_is_shared_across_transactions(self):
+        medium = PagedMedia("hbf", 4096, 512, 488e9, 27.2e9, 4e-6, 75e-6)
+        fabric = MemoryFabric(
+            media=[medium], link_read_bytes_per_s=512e9,
+            link_write_bytes_per_s=512e9, link_latency_s=0,
+            shared_entry_bytes_per_s=8e12, pipeline_chunk_bytes=4096,
+            staging_slots_per_stack=1,
+        )
+        first, second = fabric.transfer_many([
+            (0, "read", 4096, 0, 0), (0, "read", 4096, 0, 1),
+        ])
+        self.assertGreaterEqual(second.reservations[0].start_s, first.completion_s)
+
+    def test_slow_upstream_prevents_premature_downstream_service(self):
+        read_fabric = MemoryFabric(
+            media=[PagedMedia("slow-read", 4096, 512, 1 << 20, 1 << 20, 4e-6, 75e-6)],
+            link_read_bytes_per_s=1e12, link_write_bytes_per_s=1e12,
+            link_latency_s=0, shared_entry_bytes_per_s=1e12,
+            pipeline_chunk_bytes=4096,
+        )
+        read = read_fabric.transfer(stack=0, direction="read", logical_bytes=1 << 20, ready_s=0)
+        link_starts = [r.start_s for r in read.reservations if r.resource.startswith("link-read")]
+        self.assertGreaterEqual(min(link_starts), 4e-6 + 4096 / (1 << 20))
+        self.assertGreaterEqual(read.completion_s, 1.0)
+
+        write_fabric = MemoryFabric(
+            media=[PagedMedia("fast-write", 4096, 512, 1e12, 1e12, 4e-6, 75e-6)],
+            link_read_bytes_per_s=1e12, link_write_bytes_per_s=1e12,
+            link_latency_s=0, shared_entry_bytes_per_s=1 << 20,
+            pipeline_chunk_bytes=4096,
+        )
+        write = write_fabric.transfer(stack=0, direction="write", logical_bytes=1 << 20, ready_s=0)
+        plane_starts = [r.start_s for r in write.reservations if r.resource.endswith(":planes")]
+        self.assertGreaterEqual(min(plane_starts), 4096 / (1 << 20))
+        self.assertGreaterEqual(max(plane_starts), 0.75)
+        self.assertGreaterEqual(write.completion_s, 1.0)
+
+    def test_out_of_order_submission_requires_batch(self):
+        channel = SerialResource("test", 1e9)
+        channel.reserve(1.0, logical_bytes=4096)
+        with self.assertRaisesRegex(ConfigurationError, "transfer_many"):
+            channel.reserve(0.0, logical_bytes=4096)
+        fabric = _fabric(1)
+        later, earlier = fabric.transfer_many([
+            (0, "read", 4096, 1.0), (0, "read", 4096, 0.0),
+        ])
+        self.assertEqual(earlier.reservations[0].start_s, 0.0)
+        self.assertGreaterEqual(later.reservations[0].start_s, 1.0)
+
+    def test_chunks_overlap_with_finite_staging(self):
+        fabric = _fabric(1)
+        transfer = fabric.transfer(stack=0, direction="read", logical_bytes=8 << 20, ready_s=0)
+        self.assertEqual(transfer.physical_media_bytes, 8 << 20)
+        self.assertEqual(len([r for r in transfer.reservations if r.resource.endswith(":planes")]), 8)
+        # Eight 1MiB chunks form a pipeline: total time is shorter than
+        # eight complete serial media+link+entry object transfers.
+        serial_chunk = 4e-6 + (1 << 20) / 488e9 + (1 << 20) / 512e9 + 0.1e-6 + (1 << 20) / 8e12
+        self.assertLess(transfer.completion_s, 8 * serial_chunk)
 
     def test_bounded_cache_emits_dirty_eviction(self):
         cache = FiniteLRUCache(8192)
