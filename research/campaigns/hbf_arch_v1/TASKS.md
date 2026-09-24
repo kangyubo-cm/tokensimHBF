@@ -1,6 +1,6 @@
 # 当前任务与不可遗忘后续
 
-权威运行状态见 MANAGER_STATE.json。当前逻辑矩阵为128个B200 prefix-off case；已批准32个P1实验组，其中M4/M1/M2共24个运行，M3的8个排队，尚无完整case通过最终验收。唯一dispatcher PID3577119，24个单线程worker上限，192GB RAM预算；服务器本任务全部文件在/home/kyb/HBFidea。此前版本与失败证据保留，不重跑或覆盖冻结输出。
+权威运行状态见 MANAGER_STATE.json。当前逻辑矩阵为128个B200 prefix-off case；已批准32个P1实验组，其中M4/M1/M2共24个运行，M3的8个排队，尚无完整case通过最终验收。唯一dispatcher PID3782894，24个单线程worker上限，192GB RAM预算；服务器本任务全部文件在/home/kyb/HBFidea。此前版本与失败证据保留，不重跑或覆盖冻结输出。
 
 ## 当前分工
 - session1：完成M5独立稀疏注意力/压缩/indexer/精度/TP账本与runtime整批交付；5da9632只是源码基础，不能批准正式运行。保持TP4×DP2、EP1的显式研究映射。M6来源资料已由session2整理供后续复用。
@@ -29,3 +29,5 @@
 首轮prefix-off，后续prefix-on不是可选项。32个已批准case仅是首批的一部分，不能宣布整个项目完成。原始SQLite blocked计数包含多份manifest的重复未批准格，科学状态始终按逻辑128格及对应批准版本归并。
 
 硬约束澄清：先前探索的“终止未完成M1/M2再换优化版本”方案已撤回，不执行。速度优化只对尚未启动的case和后续新任务生效；dispatcher可在保留所有worker的情况下受控接管，不能把调度器接管扩大成运行case重启。
+
+路由复用优化已只部署给未启动M3：旧7e八格为superseded_unstarted/attempt0，新5f八格pending/attempt0；24个原实验PID、attempt、输出路径与lease ID全部保留，没有worker信号或重跑。科学逻辑case总数仍32个获批，不把两个M3版本重复计数。当前M5须先完成一次集中审阅指出的计数、W4A8、索引通信、压缩状态阶段和堆栈布局修正。

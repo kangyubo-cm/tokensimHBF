@@ -1,0 +1,187 @@
+{
+  "reviewer": "manager",
+  "reviewed_utc": "2026-09-24T22:37:57.101851+00:00",
+  "operation_id": "m3-unstarted-routecache-20260925-01",
+  "status": "accepted",
+  "old_dispatcher_pid": 3577119,
+  "new_dispatcher_pid": 3782894,
+  "all24_running_workers_identity_preserved": true,
+  "worker_checks": [
+    {
+      "case_id": "b200-off-p1-m1-a2-coder-q4",
+      "pid": 3564321,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-thinking-q4",
+      "pid": 3564310,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-tracea-q4",
+      "pid": 3564298,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-traceb-q4",
+      "pid": 3577136,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-coder-q4",
+      "pid": 3564323,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-thinking-q4",
+      "pid": 3564312,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-tracea-q4",
+      "pid": 3564299,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-traceb-q4",
+      "pid": 3577137,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-coder-q4",
+      "pid": 3564327,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-thinking-q4",
+      "pid": 3564314,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-tracea-q4",
+      "pid": 3564300,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-traceb-q4",
+      "pid": 3577138,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-coder-q4",
+      "pid": 3564336,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-thinking-q4",
+      "pid": 3564319,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-tracea-q4",
+      "pid": 3564308,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-traceb-q4",
+      "pid": 3577140,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-coder-q4",
+      "pid": 3441975,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-thinking-q4",
+      "pid": 3441972,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-tracea-q4",
+      "pid": 3441970,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-traceb-q4",
+      "pid": 3441979,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-coder-q4",
+      "pid": 3441977,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-thinking-q4",
+      "pid": 3441973,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-tracea-q4",
+      "pid": 3441971,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-traceb-q4",
+      "pid": 3441981,
+      "attempt": 1,
+      "identity_unchanged": true,
+      "lease_renewed": true
+    }
+  ],
+  "old8M3_superseded_without_attempt": true,
+  "new8M3_pending_without_attempt": true,
+  "logical_approved_cases_unchanged": 32,
+  "no_worker_signal_in_receipts": true,
+  "live_server_status_and_DB_independently_checked": true,
+  "new_M3_commit": "5f6464be8f110681dff4c8c27e5bbc385874616e",
+  "registry_sha256": "8023f062791cb9534d455084f3b1fbea8f7ccc8436251cdfc33898b7f2f402d3",
+  "not_a_case_completion_or_result_acceptance": true
+}
