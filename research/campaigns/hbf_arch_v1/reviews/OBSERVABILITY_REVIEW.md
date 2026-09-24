@@ -1,0 +1,9 @@
+# 记录完整性与输入约束复核
+
+7022475已集成：operator聚合按phase/source/backend/evidence和所有不可加元数据分组，保存各类字节；多输出请求检查TPOT与首末token时间一致；正式结果须具备冻结的operator/resource/counter/capability证据，合法结构零不列入active要求。主会话独立15项pipeline测试通过。
+
+afec7c1已集成：恢复/发信号使用已核实进程身份，支持时用pidfd；正式输入拒绝缺少模型source revision、A1小I/O曲线和A3独立HBM阵列带宽。主会话对变更影响的contract/queue 7项测试通过，其他未变检查复用。
+
+M4源码revision a5552fe3c67e0ebc7ef1220df68ae8896ec62d56已由GitHub官方API取config.py/model.py/gdn2.py，与已有缓存逐字节匹配；锁文件sources/GDN2_SOURCE_LOCK.json。此为来源复现身份，不是真机精度证明。
+
+下一步只冻结实际可运行M4:A2的profile/ledger/标签和代码，其他未完成case保留pending；不把新草案字段存在等同于正式机制已实现。

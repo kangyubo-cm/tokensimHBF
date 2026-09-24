@@ -1,0 +1,20 @@
+test_approval_binds_manifest_commit_and_exact_case_set (test_approval.ApprovalTests.test_approval_binds_manifest_commit_and_exact_case_set) ... ok
+test_approved_128_cells_and_controls (test_contracts.ContractTests.test_approved_128_cells_and_controls) ... ok
+test_full_length_and_parent_root_survive_plan (test_contracts.ContractTests.test_full_length_and_parent_root_survive_plan) ... ok
+test_git_sha1_commit_is_distinct_from_sha256_content (test_contracts.ContractTests.test_git_sha1_commit_is_distinct_from_sha256_content) ... ok
+test_dead_worker_never_remains_running_with_null_pid (test_queue.QueueTests.test_dead_worker_never_remains_running_with_null_pid) ... ok
+test_recovery_rejects_reused_pid_and_dead_running_status (test_queue.QueueTests.test_recovery_rejects_reused_pid_and_dead_running_status) ... ok
+test_same_case_id_new_config_gets_new_task_identity (test_queue.QueueTests.test_same_case_id_new_config_gets_new_task_identity) ... ok
+test_second_dispatcher_cannot_take_same_lease (test_queue.QueueTests.test_second_dispatcher_cannot_take_same_lease) ... ok
+test_equal_total_tokens_cannot_hide_swapped_request_outputs (test_result_validation.ResultValidationTests.test_equal_total_tokens_cannot_hide_swapped_request_outputs) ... ok
+test_cannot_mark_incomplete_run_succeeded (test_writer.WriterTests.test_cannot_mark_incomplete_run_succeeded) ... ok
+test_censored_arrivals_and_unreached_plan_are_distinct (test_writer.WriterTests.test_censored_arrivals_and_unreached_plan_are_distinct) ... ok
+test_existing_parquet_is_never_overwritten (test_writer.WriterTests.test_existing_parquet_is_never_overwritten) ... ok
+test_final_conflict_or_wrong_output_fails_per_request (test_writer.WriterTests.test_final_conflict_or_wrong_output_fails_per_request) ... ok
+test_operator_rows_are_aggregated_by_rank_layer_shape (test_writer.WriterTests.test_operator_rows_are_aggregated_by_rank_layer_shape) ... ok
+test_same_shape_keeps_phase_source_and_tensor_bytes_separate (test_writer.WriterTests.test_same_shape_keeps_phase_source_and_tensor_bytes_separate) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.415s
+
+OK

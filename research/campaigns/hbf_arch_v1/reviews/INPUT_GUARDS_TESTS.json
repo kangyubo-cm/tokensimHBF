@@ -1,0 +1,14 @@
+{
+  "source_commit": "afec7c1c37886f49902f0677ad67851625b5265f",
+  "exit_code": 0,
+  "command": [
+    "/home/kyb/HBFidea/.venv/bin/python",
+    "-m",
+    "unittest",
+    "research.hbf_campaign.tests.test_contracts",
+    "research.hbf_campaign.tests.test_queue",
+    "-v"
+  ],
+  "scope": "changed contract and queue paths only; prior writer/trace checks reused",
+  "at": "2026-09-24T16:52:29.528873+00:00"
+}

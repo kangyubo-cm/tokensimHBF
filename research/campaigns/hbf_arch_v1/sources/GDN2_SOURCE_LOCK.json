@@ -1,0 +1,36 @@
+{
+  "model_id": "M4",
+  "repository": "NVlabs/GatedDeltaNet-2",
+  "source_revision": "a5552fe3c67e0ebc7ef1220df68ae8896ec62d56",
+  "checks": [
+    {
+      "upstream_path": "lit_gpt/config.py",
+      "cached_path": "/mnt/d/HBFidea/tmp/pdfs/research-reading/configs/gdn2-config.txt",
+      "git_blob_sha": "150497a501b0c70a173d9a5601545e2f326a5bb3",
+      "sha256": "16615cfe0862fc9b6fd9da61d0724769537a3d6696ad91d16b046b640a237bee",
+      "bytes": 6184,
+      "cached_bytes_identical": true,
+      "pinned_url": "https://github.com/NVlabs/GatedDeltaNet-2/blob/a5552fe3c67e0ebc7ef1220df68ae8896ec62d56/lit_gpt/config.py"
+    },
+    {
+      "upstream_path": "lit_gpt/model.py",
+      "cached_path": "/mnt/d/HBFidea/tmp/pdfs/research-reading/configs/gdn2-model.txt",
+      "git_blob_sha": "74437f28dcfeb75440fdf2e64a124e9f2c71bd28",
+      "sha256": "26ca6db0b0fb3fa6e69c44dae5e59e86f1c4ef2fd81579de2d8e3113be0369d2",
+      "bytes": 16765,
+      "cached_bytes_identical": true,
+      "pinned_url": "https://github.com/NVlabs/GatedDeltaNet-2/blob/a5552fe3c67e0ebc7ef1220df68ae8896ec62d56/lit_gpt/model.py"
+    },
+    {
+      "upstream_path": "lit_gpt/gdn2.py",
+      "cached_path": "/mnt/d/HBFidea/tmp/pdfs/research-reading/configs/gdn2-operator.txt",
+      "git_blob_sha": "4a0199c69b2097d2637bb8714d707bd53e67e91d",
+      "sha256": "5d93765adcb4e9bf755e7d4160a01d4e2ee8438ec55759d17903223dd18b0324",
+      "bytes": 17622,
+      "cached_bytes_identical": true,
+      "pinned_url": "https://github.com/NVlabs/GatedDeltaNet-2/blob/a5552fe3c67e0ebc7ef1220df68ae8896ec62d56/lit_gpt/gdn2.py"
+    }
+  ],
+  "all_cached_sources_match": true,
+  "scope": "source configuration/module identity only; not inference accuracy calibration"
+}

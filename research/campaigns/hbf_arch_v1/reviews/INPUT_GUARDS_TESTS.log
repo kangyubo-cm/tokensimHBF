@@ -1,0 +1,12 @@
+test_approved_128_cells_and_controls (research.hbf_campaign.tests.test_contracts.ContractTests.test_approved_128_cells_and_controls) ... ok
+test_full_length_and_parent_root_survive_plan (research.hbf_campaign.tests.test_contracts.ContractTests.test_full_length_and_parent_root_survive_plan) ... ok
+test_git_sha1_commit_is_distinct_from_sha256_content (research.hbf_campaign.tests.test_contracts.ContractTests.test_git_sha1_commit_is_distinct_from_sha256_content) ... ok
+test_dead_worker_never_remains_running_with_null_pid (research.hbf_campaign.tests.test_queue.QueueTests.test_dead_worker_never_remains_running_with_null_pid) ... ok
+test_recovery_rejects_reused_pid_and_dead_running_status (research.hbf_campaign.tests.test_queue.QueueTests.test_recovery_rejects_reused_pid_and_dead_running_status) ... ok
+test_same_case_id_new_config_gets_new_task_identity (research.hbf_campaign.tests.test_queue.QueueTests.test_same_case_id_new_config_gets_new_task_identity) ... ok
+test_second_dispatcher_cannot_take_same_lease (research.hbf_campaign.tests.test_queue.QueueTests.test_second_dispatcher_cannot_take_same_lease) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.107s
+
+OK
