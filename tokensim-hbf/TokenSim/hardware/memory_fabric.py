@@ -1,10 +1,10 @@
 """Bounded page media, directional links and shared near-memory resources.
 
-This is a service-level fluid pipeline. A NAND page takes the slower of its
-aggregate bandwidth service and the necessary plane waves; the two are never
-added. Media, link and GPU entry can overlap after their first-page latency,
-while each resource keeps its own queue. A local HBM read and write use one
-bus, so their nominal one-direction bandwidths cannot add to twice the bus.
+Pages queue on independent planes, then use one read/write media bus. The
+producer-consumer dependency is exact at the configured chunk boundary;
+different chunks can pipeline. Chunk size is a numerical/modeling choice and
+the number of shared staging slots is a physical capacity constraint. A local
+HBM read and write use one bus, so their nominal directions cannot double it.
 """
 
 from __future__ import annotations
@@ -142,7 +142,7 @@ class PagedMedia:
 
     def reserve_plane(
         self, ready_s: float, logical_bytes: int, direction: str,
-        *, plane_start: int | None = None,
+        *, plane_start: int | None = None, physical_bytes: int | None = None,
     ) -> Reservation:
         """Queue page waves on independent planes.
 
@@ -154,8 +154,13 @@ class PagedMedia:
             raise ConfigurationError("media direction must be read or write")
         if ready_s < 0 or logical_bytes < 0:
             raise ConfigurationError("invalid media page reservation")
-        pages = math.ceil(logical_bytes / self.page_bytes) if logical_bytes else 0
-        physical = pages * self.page_bytes
+        physical = (
+            math.ceil(logical_bytes / self.page_bytes) * self.page_bytes
+            if physical_bytes is None else physical_bytes
+        )
+        if physical < logical_bytes or physical % self.page_bytes:
+            raise ConfigurationError("media physical bytes must cover logical bytes in whole pages")
+        pages = physical // self.page_bytes
         page_latency = self.read_page_latency_s if direction == "read" else self.write_page_latency_s
         first_plane = self.next_plane if plane_start is None else plane_start % self.planes
         if plane_start is None:
@@ -176,9 +181,14 @@ class PagedMedia:
         return Reservation(f"{self.name}:planes", ready_s, earliest_start, latest_end,
                            logical_bytes, physical, direction)
 
-    def reserve_bus(self, ready_s: float, logical_bytes: int, direction: str) -> Reservation:
-        pages = math.ceil(logical_bytes / self.page_bytes) if logical_bytes else 0
-        physical = pages * self.page_bytes
+    def reserve_bus(self, ready_s: float, logical_bytes: int, direction: str,
+                    *, physical_bytes: int | None = None) -> Reservation:
+        physical = (
+            math.ceil(logical_bytes / self.page_bytes) * self.page_bytes
+            if physical_bytes is None else physical_bytes
+        )
+        if physical < logical_bytes or physical % self.page_bytes:
+            raise ConfigurationError("media physical bytes must cover logical bytes in whole pages")
         bandwidth = (
             self.read_bandwidth_bytes_per_s if direction == "read"
             else self.write_bandwidth_bytes_per_s
@@ -214,11 +224,15 @@ class MemoryFabric:
         share_primary_entry: bool = False,
         pipeline_chunk_bytes: int = 1 << 20,
         staging_slots_per_stack: int = 2,
+        staging_buffer_bytes_per_slot: int | None = None,
     ) -> None:
         if not media:
             raise ConfigurationError("memory fabric needs at least one media device")
         if pipeline_chunk_bytes <= 0 or staging_slots_per_stack <= 0:
             raise ConfigurationError("pipeline chunk and staging slots must be positive")
+        slot_bytes = pipeline_chunk_bytes if staging_buffer_bytes_per_slot is None else staging_buffer_bytes_per_slot
+        if slot_bytes < pipeline_chunk_bytes:
+            raise ConfigurationError("staging slot must hold at least one logical pipeline chunk")
         if any(pipeline_chunk_bytes > item.planes * item.page_bytes
                or pipeline_chunk_bytes % item.page_bytes for item in media):
             raise ConfigurationError(
@@ -227,9 +241,13 @@ class MemoryFabric:
         self.media = media
         self.pipeline_chunk_bytes = pipeline_chunk_bytes
         self.staging_slots_per_stack = staging_slots_per_stack
-        self.link_read = [SerialResource(f"link-read-{i}", link_read_bytes_per_s, link_latency_s)
+        self.staging_buffer_bytes_per_slot = slot_bytes
+        # H2F latency is propagation per traversal, not exclusive bus time
+        # paid once per chunk. Link reservations contain bytes/bandwidth only.
+        self.link_latency_s = link_latency_s
+        self.link_read = [SerialResource(f"link-read-{i}", link_read_bytes_per_s)
                           for i in range(len(media))]
-        self.link_write = [SerialResource(f"link-write-{i}", link_write_bytes_per_s, link_latency_s)
+        self.link_write = [SerialResource(f"link-write-{i}", link_write_bytes_per_s)
                            for i in range(len(media))]
         self.shared_entry = SerialResource("gpu-shared-entry", shared_entry_bytes_per_s)
         if share_primary_entry and primary_bus_bytes_per_s != shared_entry_bytes_per_s:
@@ -242,9 +260,11 @@ class MemoryFabric:
 
     def transfer(
         self, *, stack: int, direction: str, logical_bytes: int, ready_s: float,
-        plane_start: int | None = None,
+        plane_start: int | None = None, physical_media_bytes: int | None = None,
     ) -> Transfer:
-        return self.transfer_many([(stack, direction, logical_bytes, ready_s, plane_start)])[0]
+        return self.transfer_many([
+            (stack, direction, logical_bytes, ready_s, plane_start, physical_media_bytes)
+        ])[0]
 
     def transfer_many(
         self, requests: list[tuple],
@@ -278,19 +298,45 @@ class MemoryFabric:
             if len(item) == 4:
                 stack, direction, logical_bytes, ready_s = item
                 plane_start = None
+                physical_total = None
             elif len(item) == 5:
                 stack, direction, logical_bytes, ready_s, plane_start = item
+                physical_total = None
+            elif len(item) == 6:
+                stack, direction, logical_bytes, ready_s, plane_start, physical_total = item
             else:
-                raise ConfigurationError("transfer request needs stack, direction, bytes, ready and optional plane")
+                raise ConfigurationError("transfer request needs stack, direction, bytes, ready, optional plane/pages")
             if stack < 0 or stack >= len(self.media):
                 raise ConfigurationError(f"invalid media stack {stack}")
             if direction not in {"read", "write"} or logical_bytes < 0 or ready_s < 0:
                 raise ConfigurationError("invalid memory transfer request")
             chunks = []
             remaining = logical_bytes
+            consumed = 0
+            physical_allocated = 0
+            if physical_total is not None and (
+                physical_total < logical_bytes or physical_total % self.media[stack].page_bytes
+            ):
+                raise ConfigurationError("physical_media_bytes must cover logical bytes in whole pages")
             while remaining:
                 chunk = min(remaining, self.pipeline_chunk_bytes)
-                chunks.append(chunk)
+                consumed += chunk
+                if physical_total is None:
+                    chunk_physical = math.ceil(chunk / self.media[stack].page_bytes) * self.media[stack].page_bytes
+                else:
+                    target_pages = math.ceil(
+                        physical_total / self.media[stack].page_bytes * consumed / logical_bytes
+                    )
+                    chunk_physical = target_pages * self.media[stack].page_bytes - physical_allocated
+                if chunk_physical < chunk:
+                    raise ConfigurationError("page distribution cannot cover a pipeline chunk")
+                if chunk_physical > self.staging_buffer_bytes_per_slot:
+                    raise ConfigurationError(
+                        f"physical chunk {chunk_physical} B exceeds finite staging slot "
+                        f"{self.staging_buffer_bytes_per_slot} B"
+                    )
+                chunks.append((chunk, chunk_physical))
+                physical_allocated += chunk_physical
                 remaining -= chunk
             states.append({
                 "stack": stack, "direction": direction, "logical": logical_bytes,
@@ -307,16 +353,21 @@ class MemoryFabric:
             state = states[request_id]
             stack = state["stack"]
             direction = state["direction"]
-            bytes_ = state["chunks"][chunk_id]
+            bytes_, physical_bytes = state["chunks"][chunk_id]
             medium = self.media[stack]
             plane_start = state["plane_start"]
             if plane_start is not None:
                 plane_start += chunk_id * (self.pipeline_chunk_bytes // medium.page_bytes)
             if direction == "read":
                 if stage == 0:
-                    reservation = medium.reserve_plane(ready, bytes_, "read", plane_start=plane_start)
+                    reservation = medium.reserve_plane(
+                        ready, bytes_, "read", plane_start=plane_start,
+                        physical_bytes=physical_bytes,
+                    )
                 elif stage == 1:
-                    reservation = medium.reserve_bus(ready, bytes_, "read")
+                    reservation = medium.reserve_bus(
+                        ready, bytes_, "read", physical_bytes=physical_bytes,
+                    )
                 elif stage == 2:
                     reservation = self.link_read[stack].reserve(
                         ready, logical_bytes=bytes_, direction="read"
@@ -335,14 +386,20 @@ class MemoryFabric:
                         ready, logical_bytes=bytes_, direction="write"
                     )
                 elif stage == 2:
-                    reservation = medium.reserve_bus(ready, bytes_, "write")
+                    reservation = medium.reserve_bus(
+                        ready, bytes_, "write", physical_bytes=physical_bytes,
+                    )
                 else:
-                    reservation = medium.reserve_plane(ready, bytes_, "write", plane_start=plane_start)
+                    reservation = medium.reserve_plane(
+                        ready, bytes_, "write", plane_start=plane_start,
+                        physical_bytes=physical_bytes,
+                    )
             state["reservations"].append(reservation)
             if reservation.resource == medium.shared_read_write_channel.name:
                 state["physical"] += reservation.physical_bytes
             if stage < 3:
-                push(reservation.end_s, request_id, chunk_id, stage + 1)
+                propagation = self.link_latency_s if stage == (2 if direction == "read" else 1) else 0.0
+                push(reservation.end_s + propagation, request_id, chunk_id, stage + 1)
             else:
                 state["completion"] = max(state["completion"], reservation.end_s)
             # Keep a staging slot until a read has entered the GPU or a write

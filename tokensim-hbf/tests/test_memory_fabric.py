@@ -34,6 +34,18 @@ class MemoryFabricTest(unittest.TestCase):
         self.assertGreaterEqual(transfer.reservations[1].start_s, transfer.reservations[0].end_s)
         self.assertGreaterEqual(transfer.completion_s, 4e-6)
 
+    def test_sparse_page_override_preserves_logical_link_bytes(self):
+        fabric = _fabric(1)
+        transfer = fabric.transfer(stack=0, direction="read", logical_bytes=64,
+                                   physical_media_bytes=8192, ready_s=0)
+        self.assertEqual(transfer.physical_media_bytes, 8192)
+        self.assertEqual(transfer.page_count, 2)
+        self.assertEqual([r.physical_bytes for r in transfer.reservations],
+                         [8192, 8192, 64, 64])
+        with self.assertRaisesRegex(ConfigurationError, "finite staging slot"):
+            _fabric(1).transfer(stack=0, direction="read", logical_bytes=1 << 20,
+                                physical_media_bytes=2 << 20, ready_s=0)
+
     def test_stack_and_shared_entry_queues_conserve_service(self):
         fabric = _fabric(2)
         first, second = fabric.transfer_many([
@@ -148,6 +160,7 @@ class MemoryFabricTest(unittest.TestCase):
         # eight complete serial media+link+entry object transfers.
         serial_chunk = 4e-6 + (1 << 20) / 488e9 + (1 << 20) / 512e9 + 0.1e-6 + (1 << 20) / 8e12
         self.assertLess(transfer.completion_s, 8 * serial_chunk)
+        self.assertAlmostEqual(fabric.link_read[0].busy_s, (8 << 20) / 512e9)
 
     def test_bounded_cache_emits_dirty_eviction(self):
         cache = FiniteLRUCache(8192)

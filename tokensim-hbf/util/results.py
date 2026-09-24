@@ -538,6 +538,11 @@ def export_result(
     results_path.mkdir(parents=True, exist_ok=True)
 
     result_dict = asdict(result)
+    if any(getattr(worker, "memory_system", None) is not None for worker in engine.workers):
+        result_dict["campaign_memory_per_rank"] = [
+            {"worker": worker.id, "rank": worker.global_rank, **worker.memory_system.snapshot()}
+            for worker in engine.workers if worker.memory_system is not None
+        ]
     result_dict["cluster"] = asdict(result.cluster)
     result_dict["request_time"] = asdict(result.request_time)
     result_dict["prefill_time"] = asdict(result.prefill_time)
@@ -548,6 +553,7 @@ def export_result(
         "cluster_path": str(getattr(args, "cluster", "")),
         "data_root": str(getattr(args, "data_root", "")),
         "request_count": request_count,
+        "effective_max_context_tokens": getattr(engine, "effective_max_context_tokens", None),
         "block_size": getattr(args, "block_size", None),
         "batching": getattr(args, "batching", None),
         "max_num_batched_tokens": getattr(engine, "max_num_batched_tokens", None),
@@ -559,6 +565,7 @@ def export_result(
         "operator_backend": getattr(args, "operator_backend", None),
         "trace_timestamp_scale": getattr(args, "trace_timestamp_scale", None),
         "trace_target_qps": getattr(args, "trace_target_qps", None),
+        "memory_system_profile": getattr(engine, "memory_system_profile_path", None),
         "serving": asdict(engine.serving),
         "workers": [
             {"worker": worker.id,

@@ -8,6 +8,26 @@ schema_version: 1
 # attains (nccl-tests busbw / peak). Both are grade-D defaults eyeballed from
 # the AIConfigurator nccl tables; re-fit them with `operator_data.cli calibrate`.
 links:
+  common_fabric_v1:
+    display_name: HBF architecture study common 8-GPU switched fabric
+    bandwidth_per_direction_bytes_per_s: 450.0e9
+    latency_us: 1.0
+    duplex: full
+    half_bandwidth_bytes: 0
+    collective_efficiency: 0.90
+    source_id: hbf-arch-v1-research-assumption
+    grade: D
+    notes: Per-endpoint one-direction cap, shared by every architecture; 1 us is per ring stage. Device collective_launch_us must be zero to avoid a second whole-collective fee.
+  hbf_h2f_v1:
+    display_name: HBF architecture study H2F path, one link per stack
+    bandwidth_per_direction_bytes_per_s: 512.0e9
+    latency_us: 0.1
+    duplex: full
+    half_bandwidth_bytes: 0
+    collective_efficiency: 1.0
+    source_id: hbf-arch-v1-research-assumption
+    grade: D
+    notes: Device memory path, not a GPU collective; runtime service model also charges page/media and shared GPU entry.
   nvlink2:
     display_name: NVLink 2 via NVSwitch (V100 DGX-2) or hybrid cube mesh, aggregate per GPU
     bandwidth_per_direction_bytes_per_s: 150.0e9

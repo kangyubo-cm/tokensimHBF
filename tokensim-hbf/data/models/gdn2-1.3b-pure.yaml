@@ -3,6 +3,11 @@ model_id: gdn2-1.3b-pure
 display_name: NVlabs gdn2_1.3B (pure GDN2)
 aliases: [NVlabs/gdn2_1.3B]
 sources:
+  nv-gdn2-source-revision:
+    grade: A
+    reference: https://github.com/NVlabs/GatedDeltaNet-2/tree/a5552fe3c67e0ebc7ef1220df68ae8896ec62d56
+    revision: a5552fe3c67e0ebc7ef1220df68ae8896ec62d56
+    notes: Official source identity; local config.py, model.py and gdn2.py caches match this revision byte for byte.
   nv-gdn2-config:
     grade: B
     reference: https://github.com/NVlabs/GatedDeltaNet-2/blob/main/lit_gpt/config.py
@@ -70,6 +75,7 @@ weight_components:
     tp_partition: sharded
     pp_partition: sharded
     source_id: nv-gdn2-block-parameter-sum
+    access_pattern: per_layer
   - name: transformer_blocks_fp32_rates
     parameters: 37152
     dtype: fp32
@@ -77,24 +83,28 @@ weight_components:
     pp_partition: sharded
     source_id: nv-gdn2-a-log-dt-bias
     notes: Source module initializes A_log and dt_bias as float32; checkpoint casting is unverified.
+    access_pattern: per_layer
   - name: token_embedding
     parameters: 73728000
     dtype: bf16
     tp_partition: requires_mapping
     pp_partition: requires_mapping
     source_id: nv-gdn2-model-wte
+    access_pattern: token_embedding
   - name: lm_head
     parameters: 73728000
     dtype: bf16
     tp_partition: requires_mapping
     pp_partition: requires_mapping
     source_id: nv-gdn2-model-lm-head
+    access_pattern: output
   - name: final_norm
     parameters: 2304
     dtype: bf16
     tp_partition: replicated
     pp_partition: requires_mapping
     source_id: nv-gdn2-model-ln-f
+    access_pattern: output
 notes:
   - No historical softmax KV is allocated for this pure recurrent variant.
   - Long trace replay extrapolates beyond its 4096-token training context and does not assess text quality.
