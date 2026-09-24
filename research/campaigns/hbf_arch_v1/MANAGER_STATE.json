@@ -31,7 +31,7 @@
     "target_workers": 20,
     "memory_budget_bytes": 192000000000
   },
-  "updated_at": "2026-09-24T17:07:06.942993+00:00",
+  "updated_at": "2026-09-24T17:12:10.900275+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -100,5 +100,17 @@
     "migration_status": "ordered; receipt pending",
     "speed_policy": "runnable batch delivery, single focused review, reuse passed evidence, defer clearly labeled nonessential metrics",
     "first_target_subset": "M4:A2/A3 x four traces, 8 cases; ready subset may run before all eight ready"
+  },
+  "a3_bandwidth_design": {
+    "B200": {
+      "hbm_array_shared_read_write_Bps": 8000000000000.0,
+      "shared_gpu_entry_Bps": 8000000000000.0
+    },
+    "H100": {
+      "hbm_array_shared_read_write_Bps": 3350000000000.0,
+      "shared_gpu_entry_Bps": 3350000000000.0
+    },
+    "evidence": "research_assumption_grade_D; not H3 measurement",
+    "independent_constraints_not_additive": true
   }
 }
