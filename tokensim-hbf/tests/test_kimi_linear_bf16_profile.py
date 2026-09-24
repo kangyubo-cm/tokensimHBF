@@ -169,6 +169,15 @@ class KimiLinearBF16ProfileTest(unittest.TestCase):
                 self.assertEqual({event["rank_id"] for event in events
                                   if event["event_type"] == "resource"}, {0, 1})
                 self.assertGreater(engine.workers[0].parallel_communicator.stats.latency_total, 0)
+                capabilities = {event["payload"]["component"] for event in events
+                                if event["event_type"] == "capability"}
+                operator_kinds = {event["payload"]["kind"] for event in events
+                                  if event["event_type"] == "operator"}
+                self.assertIn("hybrid_kda_mla_moe_kv", capabilities)
+                self.assertIn("module_weight_components", capabilities)
+                self.assertNotIn("mixed_fp8_weight_components", capabilities)
+                self.assertNotIn("scale_tile_colocation", capabilities)
+                self.assertIn("hybrid_kda_mla_moe", operator_kinds)
 
     def test_a2_prefill_exceeding_one_activation_tile(self):
         model, backend = self._backend("a2")

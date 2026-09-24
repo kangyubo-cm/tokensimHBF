@@ -298,6 +298,11 @@ class HybridMoeMemoryPathTest(unittest.TestCase):
         self.assertTrue(any(e["payload"]["tensor_class"] == "expert_weights"
                             and e["payload"]["physical_read_bytes"] > 0
                             for e in events if e["event_type"] == "resource"))
+        capabilities = {event["payload"]["component"] for event in events
+                        if event["event_type"] == "capability"}
+        self.assertIn("hybrid_gdn_moe_kv", capabilities)
+        self.assertIn("mixed_fp8_weight_components", capabilities)
+        self.assertIn("scale_tile_colocation", capabilities)
 
     def test_m2_a3_runs_all_eight_tp_ranks(self):
         engine, req, events = self._run_engine(

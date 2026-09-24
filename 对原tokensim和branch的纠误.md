@@ -263,3 +263,4 @@
 - **修复**：独立的 `kimi-linear-48b-a3b-bf16` 研究profile从固定配置与形状元数据生成21组模块权重，区分TP分片/复制与层内访问阶段；混合HBF路径仅为实际MoE层生成专家对象，执行首层Dense FFN权重，并允许KDA固定FP32矩阵态与独立卷积态、复制的MLA潜KV。MLA持久缓存采用vLLM式压缩路径；官方Transformers参考实现会展开K/V，未与本路径混用。
 - **验证与界限**：M3 TP2每rank模型权重49,159,325,440 B；每请求KDA矩阵态20 MiB、卷积态737,280 B；MLA历史KV 8,064 B/token/rank。A2/A3小型端到端与超单片工作区prefill测试通过。KDA/MLA执行时间和路由仍是标源的分析预测及固定seed合成路由，没有B200/HBF真机误差保证；prefix-on需后续状态快照。
 - **共享专家附加门控的跨模型误计**：`operator_table.py` 原共享专家成本路径无条件给每个MoE层加一项`GEMM(T,1,H)`，符合Qwen3.5的共享专家输出门控，却不符合Kimi Linear官方`y + shared_experts(identity)`实现；官方20个权重文件头也没有这项标量门控权重。新增模型配置`shared_expert_output_gate`，默认保持Qwen旧行为，M3显式关闭。前后端对比测试只改变该开关，验证延迟差恰等于shared-expert组件差，原逐层预算仍守恒。
+- **输出标签误导**：M3虽为BF16/FP32权重、KDA+MLA混合器，原通用事件代码仍发Qwen专用`mixed_fp8_weight_components`和`hybrid_gdn_moe_kv`。现由实际模型精度与线性层类型选能力名；M3发`module_weight_components`和`hybrid_kda_mla_moe_kv`，没有量化scale时不发`scale_tile_colocation`。M1/M2的FP8/GDN标签保留。A2/A3 tiny engine事件测试只核对标签；不改物理时序或数值结果。
