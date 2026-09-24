@@ -94,6 +94,19 @@ class CampaignMemoryPathTest(unittest.TestCase):
         self.assertTrue(all(cache.occupancy_bytes + system._current_workspace_bytes_per_stack
                             <= profile.hbm_cache_bytes_per_stack for cache in system.caches))
 
+    def test_eight_hbf_stacks_feed_one_weight_wave_concurrently(self):
+        wave = HbfSramMemorySystem(self.profile, self.model, self.device)
+        serial = HbfSramMemorySystem(self.profile, self.model, self.device)
+        tiles = wave.weight_tiles[0][:8]
+        self.assertEqual({stack for stack, _, _ in tiles}, set(range(8)))
+        concurrent_finish = wave._fetch_weight_wave(tiles, 0.0)
+        serial_cursor = 0.0
+        for stack, key, size in tiles:
+            serial_cursor = serial._fetch(stack, key, size, serial_cursor)
+        self.assertLess(concurrent_finish, serial_cursor)
+        self.assertEqual(wave.stats["physical_page_read_bytes"],
+                         serial.stats["physical_page_read_bytes"])
+
     def test_short_step_charges_remote_weights_and_dirty_state(self):
         system = HbfSramMemorySystem(self.profile, self.model, self.device)
         shared_a = Request(101, 16, 1, block_size=16, hash_ids=["same-prefix-block"])
