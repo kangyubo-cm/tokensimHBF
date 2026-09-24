@@ -127,7 +127,8 @@ def get_latency_stats(engine: LLMEngine) -> dict[str, Any]:
         if device is not None and isinstance(backend_stats, OperatorStats):
             tiers = traffic.setdefault(device.device_id, {})
             work = backend_stats.work_totals
-            for tensor_class, key in (("weights", "weight_bytes"), ("kv_cache", "kv_bytes")):
+            for tensor_class, key in (("weights", "weight_bytes"), ("kv_cache", "kv_bytes"),
+                                      ("linear_state", "state_bytes")):
                 tier = device.tier_for(tensor_class)
                 tiers[tier] = tiers.get(tier, 0.0) + float(work.get(key, 0.0))
             tiers["primary"] = tiers.get("primary", 0.0) + float(work.get("activation_bytes", 0.0))
@@ -542,12 +543,31 @@ def export_result(
     result_dict["prefill_time"] = asdict(result.prefill_time)
     result_dict["decode_time"] = asdict(result.decode_time)
     result_dict["simulation_config"] = {
+        "model_id": engine.model_spec.model_id,
+        "model_config_path": str(getattr(args, "model_config_path", "")),
+        "cluster_path": str(getattr(args, "cluster", "")),
+        "data_root": str(getattr(args, "data_root", "")),
+        "request_count": request_count,
+        "block_size": getattr(args, "block_size", None),
         "batching": getattr(args, "batching", None),
         "max_num_batched_tokens": getattr(engine, "max_num_batched_tokens", None),
+        "prefix_cache_setting": getattr(args, "prefix_cache", "auto"),
+        "dp_affinity_policy": getattr(engine, "dp_affinity_policy", "round_robin"),
+        "parallel_config": engine.parallel_config.to_dict(),
+        "latency_backend": getattr(args, "latency_backend", None),
+        "latency_fallback": getattr(args, "latency_fallback", None),
+        "operator_backend": getattr(args, "operator_backend", None),
+        "trace_timestamp_scale": getattr(args, "trace_timestamp_scale", None),
+        "trace_target_qps": getattr(args, "trace_target_qps", None),
         "serving": asdict(engine.serving),
         "workers": [
             {"worker": worker.id,
              "kv_allocation_mode": getattr(worker.scheduler, "kv_allocation_mode", None),
+             "prefix_cache_effective": worker.cache_config.prefix_caching,
+             "device_id": worker.device.device_id,
+             "dp_rank": worker.dp_rank,
+             "tp_rank": worker.tp_rank,
+             "pp_rank": worker.pp_rank,
              "max_parallem_sum": getattr(worker.scheduler, "max_parallem_sum", None),
              "max_occupy_ratio": getattr(worker.scheduler, "max_occupy_ratio", None)}
             for worker in engine.workers

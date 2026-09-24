@@ -36,7 +36,7 @@ FFN_TYPES = (DENSE_FFN, MOE_FFN, NO_FFN)
 
 # Recurrent token mixers with a fixed-size state. The kind only changes the
 # projection layout and the per-token work constants; see LinearAttentionSpec.
-LINEAR_KINDS = ("gdn", "kda", "mamba2", "lightning", "generic")
+LINEAR_KINDS = ("gdn", "gdn2", "kda", "mamba2", "lightning", "generic")
 
 
 @dataclass(frozen=True)
@@ -111,6 +111,8 @@ class LinearAttentionSpec:
         qk, v = 2 * self.key_dim(nk), self.value_dim(nv)
         if self.kind == "gdn":  # in_proj_qkvz + in_proj_ba
             return qk + 2 * v + 2 * nv
+        if self.kind == "gdn2":  # q,k,v,b,w and the narrow f/g gate inputs
+            return 3 * self.key_dim(nk) + 2 * v + 2 * self.head_v_dim
         if self.kind == "kda":  # q, k, v, beta, plus low-rank gate bottlenecks
             return qk + v + nv + self.head_k_dim + self.head_v_dim
         if self.kind == "mamba2":  # z, x, B, C, dt
@@ -121,6 +123,11 @@ class LinearAttentionSpec:
 
     def low_rank_gate_gemms(self, tp: int = 1) -> list[tuple[int, int]]:
         """(n, k) of the extra up-projections of low-rank gates (KDA only)."""
+        if self.kind == "gdn2":
+            nk, nv = self.local(tp)
+            # f and g each project through one head_v_dim-wide bottleneck.
+            return [(self.key_dim(nk), self.head_v_dim),
+                    (self.value_dim(nv), self.head_v_dim)]
         if self.kind != "kda":
             return []
         nk, nv = self.local(tp)

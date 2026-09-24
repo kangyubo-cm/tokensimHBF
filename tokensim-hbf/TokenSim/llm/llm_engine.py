@@ -695,38 +695,36 @@ class LLMEngine(Worker):
         role_pools = (
             (
                 "prefill",
-                self.prefill_workers.workers,
+                [worker for worker in self.workers if worker.role in {"hybrid", "prefill"}],
                 lambda req: req.num_logical_token_blocks,
             ),
             (
                 "decode",
-                self.decode_workers.workers,
+                [worker for worker in self.workers if worker.role in {"hybrid", "decode"}],
                 lambda req: (req.prefill_len + req.decode_len + req.block_size - 1)
                 // req.block_size,
             ),
         )
         for role, workers, required_blocks in role_pools:
-            capacities = []
             for worker in workers:
                 block_manager = getattr(worker.scheduler, "block_manager", None)
                 if block_manager is None:
                     continue
-                capacities.append(
+                available_blocks = (
                     block_manager.num_total_gpu_blocks - block_manager.watermark_blocks
                     - getattr(block_manager, "permanent_reserved_blocks", 0)
                 )
-            if not capacities:
-                continue
-            available_blocks = min(capacities)
-            for req in requests:
-                needed = required_blocks(req)
-                if needed > available_blocks:
-                    raise ConfigurationError(
-                        f"request {req.id} cannot fit on every eligible {role} worker: "
-                        f"required_blocks={needed}, available_blocks={available_blocks}, "
-                        f"prefill_len={req.prefill_len}, decode_len={req.decode_len}, "
-                        f"block_size={req.block_size}"
-                    )
+                for req in requests:
+                    token_blocks = 0 if worker.cache_config.size_per_token == 0 else required_blocks(req)
+                    state_blocks = worker.cache_config.request_state_blocks(req)
+                    needed = token_blocks + state_blocks
+                    if needed > available_blocks:
+                        raise ConfigurationError(
+                            f"request {req.id} cannot fit on {role} worker {worker.id}: "
+                            f"required_blocks={needed} (token={token_blocks}, state={state_blocks}), "
+                            f"available_blocks={available_blocks}, prefill_len={req.prefill_len}, "
+                            f"decode_len={req.decode_len}, block_size={req.block_size}"
+                        )
 
     def _build_worker_pool(self, workers, pool_cls):
         if self.parallel_config.data_parallel_size > 1:

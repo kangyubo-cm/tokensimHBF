@@ -224,6 +224,7 @@ class LLMPagedAttnScheduler(LLMScheduler):
             prefix_caching=getattr(self.cache_config, "prefix_caching", True),
             watermark=0.0 if kv_allocation_mode == "scheduled" else 0.01,
             cache_policy="vllm" if kv_allocation_mode == "scheduled" else "legacy",
+            zero_token_kv=self.cache_config.size_per_token == 0,
         )
 
         self.max_occupy_ratio = max_occupy_ratio
