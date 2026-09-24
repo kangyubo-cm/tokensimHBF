@@ -1,0 +1,76 @@
+{
+  "reviewer": "manager",
+  "reviewed_utc": "2026-09-24T21:21:10.524033+00:00",
+  "source_commit": "41b786b2fc93da6a90d469644cfa045020c4821f",
+  "manager_commit": "6c6147c",
+  "raw_scientific_pairs_independently_compared": [
+    {
+      "case": "m1_tp2_decode",
+      "scientific_sha256": "ccdb4b1e7bc4690c1f3c796bc554cc453377e51b2c3c912cbfeb233640e67c1c",
+      "objects_byte_equal": true,
+      "old_cpu_s": 0.959932955000113,
+      "new_cpu_s": 0.4227852570002142,
+      "speedup": 2.27049770328114
+    },
+    {
+      "case": "m2_tp8_decode",
+      "scientific_sha256": "ddaae3c86dfdda69dc2de990e4e1737151a8a567ccef6a1d1aaacaf3dda227ce",
+      "objects_byte_equal": true,
+      "old_cpu_s": 6.006464950000009,
+      "new_cpu_s": 1.5861306070000865,
+      "speedup": 3.786866556569563
+    },
+    {
+      "case": "m1_tp2_split_prefill",
+      "scientific_sha256": "16798a1566ea3ff8a4fb91896d96fe2700cac11481211482283d3f4326b0a1ea",
+      "objects_byte_equal": true,
+      "old_cpu_s": 1.3233972640000502,
+      "new_cpu_s": 1.189633421000508,
+      "speedup": 1.1124412282289815
+    }
+  ],
+  "tests": [
+    "tests.test_step_route_cache",
+    "tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_m1_a2_runs_both_tp_ranks",
+    "tests.test_kimi_linear_bf16_profile.KimiLinearBF16ProfileTest.test_a2_a3_engine_fixture_covers_all_tp_ranks"
+  ],
+  "tests_exit_code": 0,
+  "tests_wall_seconds": 3.062226148999798,
+  "source_review": [
+    "Pure deterministic routing function results cached under all functional arguments plus full route configuration",
+    "Cached dictionaries copied into immutable MappingProxyType",
+    "Backend and TP memory peers share only within one synchronous dynamic step",
+    "finally unbinds and clears on success or failure",
+    "All per-rank physical cache and resource simulation retained; no virtual-time computation changed"
+  ],
+  "deployment_state": "accepted optimization; deploy only to never-started tasks after exact approval; no running case restart",
+  "speed_caveat": "one local unprofiled pass; decode2.27/3.79x and splitprefill1.11x are not whole-trace guarantees",
+  "independent_integrated_run": {
+    "reviewed_utc": "2026-09-24T21:23:08.578093+00:00",
+    "manager_code": "6c6147c",
+    "result": "all3 complete scientific objects byte-equal to saved uncached reference on integrated approved-code base",
+    "cases": [
+      {
+        "case": "m1_tp2_decode",
+        "hash": "ccdb4b1e7bc4690c1f3c796bc554cc453377e51b2c3c912cbfeb233640e67c1c",
+        "integrated_cpu_seconds": 0.4260599249992083,
+        "matches_saved_uncached_scientific_object": true
+      },
+      {
+        "case": "m2_tp8_decode",
+        "hash": "ddaae3c86dfdda69dc2de990e4e1737151a8a567ccef6a1d1aaacaf3dda227ce",
+        "integrated_cpu_seconds": 1.6025152550000712,
+        "matches_saved_uncached_scientific_object": true
+      },
+      {
+        "case": "m1_tp2_split_prefill",
+        "hash": "16798a1566ea3ff8a4fb91896d96fe2700cac11481211482283d3f4326b0a1ea",
+        "integrated_cpu_seconds": 1.2058962310002244,
+        "matches_saved_uncached_scientific_object": true
+      }
+    ],
+    "new_run": "/home/kyb/HBFidea/manager/tmp/route_parity_integrated.json",
+    "old_reference_reused": true
+  },
+  "disposition": "exact optimization core accepted; final candidate, cutover state fixture and explicit operational decision still required"
+}

@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "session1 isolated exact route-reuse optimization with parity+unprofiled-speed evidence thenM5; session2 deployment-plan preparation only and terminal-result monitoring. Keep24 running and8M3 pending unchanged until concrete manager deployment decision.",
+  "next_action": "session2 final pending-only M3 optimized candidate and hold/recovery/no-overlap fixture; manager exact approval then pending-only controller handoff preserving every active case. session1 continuesM5. No worker termination or started-case rerun authorized; prefix-on128 mandatory.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-24T21:10:02.233580+00:00",
+  "updated_at": "2026-09-24T21:29:30.743475+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -79,7 +79,7 @@
     "prefix-on state snapshot support and paired follow-up mandatory",
     "formal result review after each complete attempt; disk/log/CPU monitoring under home"
   ],
-  "integrated_code_commit": "6967b58a008647e3f681127c39afd8586eb40f9e",
+  "integrated_code_commit": "6c6147c",
   "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
   "remote_environment": {
     "python": "3.10.12",
@@ -314,7 +314,7 @@
   },
   "cpu_optimization_investigation": {
     "owner": "session2",
-    "state": "profile_complete_exact_step_route_reuse_implementation_requested",
+    "state": "core_accepted_pending_only_deployment_preparation",
     "reason": "M2 virtual progress5-25s after about1h while24workers healthy; actual CPU algorithmic cost, not resource shortage",
     "candidate_hotspot": "same counter-based MoE routes recomputed by backend and each TP peer",
     "constraints": "no live worker mutation, no repeated longpilot, no scientific approximation; quantify then propose exact reuse",
@@ -331,7 +331,10 @@
       "profiled_python_call_s": 6.533
     },
     "implementation_owner": "session1",
-    "deployment_state": "not_approved; current24 workers remain frozen; require isolated code and exact-equivalence/unprofiled-speed evidence",
-    "deployment_planning": "session2 preparing concise rollbackable plan only; no live changes authorized yet; preserve M4 and immutable old attempts, prevent duplicate old/new case admission"
+    "deployment_state": "Only never-started cases may adopt optimized release. Current running cases remain immutable and uninterrupted.",
+    "deployment_planning": "Earlier plan to terminate or restart unfinished M1/M2 is explicitly withdrawn and must not execute. session2 prepares pending-only M3 replacement under sole dispatcher lock, preserving all running worker PIDs/attempts/outputs; halt if any target has begun.",
+    "source_commit": "41b786b2fc93da6a90d469644cfa045020c4821f",
+    "review": "reviews/ROUTE_CACHE_CORE_REVIEW.json",
+    "preserve_running_cases": true
   }
 }
