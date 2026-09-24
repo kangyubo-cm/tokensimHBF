@@ -30,7 +30,7 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         if self.model.sparse_attention is None or self.parallel_config.pipeline_parallel_size != 1:
             raise ConfigurationError("sparse analytical path needs its own model and PP=1")
         if (self.model.sparse_attention.kv_source_layers
-                or self.model.sparse_attention.encoder_layers):
+                or self.model.sparse_attention.encoder_layers) and type(self) is SparseAttentionLatencyBackend:
             raise ConfigurationError(
                 "source-owned CED/CSA2 sparse attention needs its separate M6 runtime"
             )
@@ -95,7 +95,8 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         return (max(compute_s, memory_s) * 1e6
                 + launches * float(params.get("kernel_launch_us", 4.0)))
 
-    def _context_parts(self, requests, ratio: int, *, indexer: bool) -> tuple[float, float, float, float, float]:
+    def _context_parts(self, requests, ratio: int, *, indexer: bool,
+                       selected_indexed: bool | None = None) -> tuple[float, float, float, float, float]:
         """Causal window/selected work and the source's dense index score work."""
         sparse = self.model.sparse_attention
         heads_local = math.ceil(self.model.num_attention_heads / self.tp)
@@ -106,14 +107,21 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         for _, count, start in self._ranges_for(requests):
             work = sparse_range_work(
                 start, count, ratio=ratio, window=sparse.window_size,
-                topk=sparse.indexer_topk, indexed=indexer,
+                topk=sparse.indexer_topk,
+                indexed=indexer if selected_indexed is None else selected_indexed,
             )
             window_flops += 4.0 * work.window_positions * heads_local * self.model.head_dim
             selected_flops += 4.0 * work.selected_positions * heads_local * self.model.head_dim
-            window_reads += work.window_positions * sparse.compressed_dim * 2
-            selected_reads += work.selected_positions * sparse.compressed_dim * 2
+            window_reads += work.window_positions * (
+                sparse.window_entry_bytes or sparse.compressed_dim * 2
+            )
+            selected_reads += work.selected_positions * (
+                sparse.compressed_entry_bytes or sparse.compressed_dim * 2
+            )
             if indexer:
-                index_flops += 2.0 * work.score_cells * math.ceil(64 / self.tp) * sparse.indexer_dim
+                index_flops += (2.0 * work.score_cells
+                                * math.ceil(sparse.index_n_heads / self.tp)
+                                * sparse.indexer_dim)
         return window_flops, window_reads, selected_flops, selected_reads, index_flops
 
     def _context_work(self, requests, ratio: int, *, indexer: bool) -> tuple[float, float, float]:
@@ -122,10 +130,16 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         )
         return window_flops + selected_flops, window_reads + selected_reads, index_flops
 
+    def _engram_budget(self, layer: int, padded: int, tokens: int) -> tuple[float, float]:
+        return 0.0, 0.0
+
     def estimate_step_latency(self, requests) -> float:
         if not requests:
             return 0.0
         sparse = self.model.sparse_attention
+        source_owned = bool(sparse.kv_source_layers)
+        kv_sources = set(sparse.actual_kv_source_layers)
+        index_key_sources = set(sparse.actual_index_cache_source_layers)
         self.stats.step_count += 1
         self._step_work = Counter()
         self._step_moe_union = {}
@@ -133,6 +147,7 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         self._step_moe_cost_us = {}
         self.score_comm_schedule = {}
         indexer_comm_us_total = 0.0
+        engram_comm_us_total = 0.0
         indexer_score_subtiles = 0
         tokens = sum(step_tokens(req) for req in requests)
         padded = self._padded_tokens(tokens)
@@ -141,7 +156,7 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                        (int(req.num_computed_tokens) + step_tokens(req) >= req.context_len))
         h = self.model.hidden_size
         q_local = math.ceil(self.model.num_attention_heads / self.tp) * self.model.head_dim
-        index_q_local = math.ceil(64 / self.tp) * sparse.indexer_dim
+        index_q_local = math.ceil(sparse.index_n_heads / self.tp) * sparse.indexer_dim
         shared_width = (self.model.shared_expert_width
                         if self.model.shared_expert_tp_partition == "replicated"
                         else math.ceil(self.model.shared_expert_width / self.tp))
@@ -153,6 +168,9 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         budgets = []
         category = Counter()
         for layer, ratio in enumerate(sparse.compress_ratios):
+            engram_us, engram_comm_us = self._engram_budget(layer, padded, tokens)
+            category["engram"] += engram_us
+            engram_comm_us_total += engram_comm_us
             # Source: wq_a, wq_b, wkv and q/kv norm precede the sparse kernel.
             pre_gemm = (
                 self._gemm(padded, sparse.q_lora_rank, h, dtype="fp8_block")
@@ -187,18 +205,26 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
             indexer_score_us = indexer_topk_us = 0.0
             indexer_comm_us = 0.0
             if ratio:
+                kv_owner = layer in kv_sources
+                index_source = layer in sparse.indexer_layers
+                index_key_owner = layer in index_key_sources
                 completed_groups = sum(
                     sparse_range_work(start, count, ratio=ratio,
                                       window=sparse.window_size,
                                       topk=sparse.indexer_topk,
-                                      indexed=layer in sparse.indexer_layers).completed_groups
+                                      indexed=index_source).completed_groups
                     for _, count, start in self._ranges_for(requests)
-                )
-                copies = 2 if layer in sparse.indexer_layers else 1
-                compressor_projection_us = 2 * self._gemm(
-                    padded, copies * sparse.compressed_dim, h, dtype="fp32"
-                )
-                if completed_groups:
+                ) if kv_owner else 0
+                copies = 2 if index_source and not source_owned else 1
+                if kv_owner:
+                    compressor_projection_us = (
+                        2 * self._gemm(padded, sparse.compressed_dim, h, dtype="fp32")
+                        if source_owned and ratio > 1 else
+                        self._gemm(padded, sparse.compressed_dim, h, dtype="bf16")
+                        if source_owned else
+                        2 * self._gemm(padded, copies * sparse.compressed_dim, h, dtype="fp32")
+                    )
+                if completed_groups and (ratio > 1 or not source_owned):
                     compressor_pool_us = self._roof_us(
                         flops=completed_groups * ratio * copies * sparse.compressed_dim * 6,
                         bytes_=completed_groups * 2 * (copies * ratio)
@@ -206,11 +232,11 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                         dtype="fp32", family="sparse_compressor_pool", launches=2,
                         traffic="state_bytes",
                     ) + self._elementwise("rmsnorm", completed_groups, sparse.compressed_dim)
-                if layer in sparse.indexer_layers:
+                if index_source:
                     (_, _, selected_flops, _, index_flops) = self._context_parts(
-                        requests, ratio, indexer=True
+                        requests, ratio, indexer=True, selected_indexed=True
                     )
-                    score_cells = round(index_flops / max(1, 2 * math.ceil(64 / self.tp)
+                    score_cells = round(index_flops / max(1, 2 * math.ceil(sparse.index_n_heads / self.tp)
                                                          * sparse.indexer_dim))
                     score_tiles = [
                         (req.id, start, count, substart, subcount, groups)
@@ -218,13 +244,26 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                         for substart, subcount, groups in self._score_subtiles(start, count, ratio)
                     ]
                     indexer_score_subtiles += len(score_tiles)
-                    indexer_projection_us = (
-                        self._gemm(padded, index_q_local, sparse.q_lora_rank,
-                                   dtype="fp8_block")
-                        + self._gemm(padded, math.ceil(64 / self.tp), h, dtype="bf16")
-                        + 2 * self._gemm(padded, 2 * sparse.indexer_dim, h, dtype="fp32")
-                    )
-                    if completed_groups:
+                    if not source_owned or score_cells:
+                        indexer_projection_us = (
+                            self._gemm(padded, index_q_local, sparse.q_lora_rank,
+                                       dtype="fp8_block")
+                            + self._gemm(padded, math.ceil(sparse.index_n_heads / self.tp),
+                                         h, dtype="bf16")
+                        )
+                    if source_owned:
+                        if index_key_owner and completed_groups:
+                            indexer_projection_us += (
+                                self._gemm(completed_groups, sparse.indexer_dim,
+                                           sparse.compressed_dim, dtype="bf16")
+                                + self._elementwise("rmsnorm", completed_groups,
+                                                    sparse.indexer_dim)
+                            )
+                    else:
+                        indexer_projection_us += 2 * self._gemm(
+                            padded, 2 * sparse.indexer_dim, h, dtype="fp32"
+                        )
+                    if completed_groups and not source_owned:
                         indexer_pool_us = self._roof_us(
                             flops=completed_groups * ratio * 2 * sparse.indexer_dim * 6,
                             bytes_=completed_groups * 2 * (2 * ratio)
@@ -235,8 +274,9 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                     if index_flops:
                         indexer_score_us = self._roof_us(
                             flops=index_flops,
-                            bytes_=index_flops / max(1, 2 * math.ceil(64 / self.tp)
-                                                     * sparse.indexer_dim) * sparse.indexer_dim * 2,
+                            bytes_=score_cells * (
+                                sparse.indexer_entry_bytes or sparse.indexer_dim * 2
+                            ),
                             dtype="nvfp4", family="sparse_indexer_score",
                             launches=len(score_tiles),
                             traffic="kv_bytes",
@@ -248,6 +288,24 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                             dtype="fp32", family="sparse_indexer_topk",
                             launches=len(score_tiles),
                         )
+                        if source_owned and layer >= sparse.candidate_source_layer >= 0:
+                            candidate_cells = min(
+                                score_cells,
+                                sum(count * min(
+                                    math.ceil(((start + count) // ratio)
+                                              / sparse.candidate_block_size),
+                                    sparse.candidate_topk_blocks,
+                                ) * sparse.candidate_block_size
+                                    for _, count, start in self._ranges_for(requests)),
+                            )
+                            candidate_us = self._roof_us(
+                                flops=(score_cells + candidate_cells) * 8,
+                                bytes_=(score_cells + candidate_cells) * 2,
+                                dtype="fp32", family="ced_candidate_block_filter",
+                                launches=len(score_tiles),
+                            )
+                            indexer_topk_us += candidate_us
+                            category["sparse_candidate"] += candidate_us
                     for req_id, start, count, substart, subcount, groups in score_tiles:
                         score_payload = subcount * groups * 2
                         tile_comm_us = (
@@ -264,7 +322,8 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                                             + indexer_score_us + indexer_topk_us)
 
             window_flops, window_bytes, selected_flops, selected_bytes, _ = self._context_parts(
-                requests, ratio, indexer=layer in sparse.indexer_layers
+                requests, ratio, indexer=layer in sparse.indexer_layers,
+                selected_indexed=bool(ratio) if source_owned else None,
             )
             window_positions_total = round(window_flops / max(
                 1, 4 * math.ceil(self.model.num_attention_heads / self.tp) * self.model.head_dim
@@ -349,6 +408,8 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                 "ffn_expert_us": self._step_moe_cost_us[layer] + expert_quant_us,
                 "ffn_shared_us": shared,
                 "ffn_comm_us": 0.0,
+                "engram_us": engram_us,
+                "engram_comm_us": engram_comm_us,
             })
         category["moe"] = moe_us
         routed = next(component for component in self.model.weight_components
@@ -359,10 +420,17 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         fixed_scale_rank = sum(
             component.scale_bytes / (self.tp if component.tp_partition == "sharded" else 1)
             for component in self.model.weight_components
-            if component.access_pattern != "routed_expert"
+            if component.access_pattern not in {"routed_expert", "engram_table"}
+        )
+        engram_scale_rank = (
+            tokens * self.model.engram.hashes_per_token_per_layer
+            * self.model.engram.scale_bytes_per_row
+            * len(self.model.engram.layer_indices) / self.tp
+            if self.model.engram is not None else 0
         )
         self._step_work["scale_bytes"] = round(
             fixed_scale_rank
+            + engram_scale_rank
             + sum(active * routed_scale_per_expert_rank
                   for active in self._step_moe_union.values())
         )
@@ -382,7 +450,7 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
             row["mixer_comm_us"] = per_collective
             row["ffn_comm_us"] = per_collective
         category["lm_head"] = lm_head
-        category["comm"] = comm_us + indexer_comm_us_total
+        category["comm"] = comm_us + indexer_comm_us_total + engram_comm_us_total
         overhead_us = self.device.step_overhead_us.value
         category["overhead"] = overhead_us
         phase_keys = (
@@ -390,7 +458,7 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
             "indexer_projection_us", "indexer_pool_us", "indexer_score_us",
             "indexer_comm_us", "indexer_topk_us", "mixer_window_us", "mixer_selected_us",
             "mixer_post_us", "mixer_comm_us", "ffn_router_us", "ffn_expert_us",
-            "ffn_shared_us", "ffn_comm_us",
+            "ffn_shared_us", "ffn_comm_us", "engram_us", "engram_comm_us",
         )
         total_us = sum(sum(row[key] for key in phase_keys) for row in budgets) + lm_head + overhead_us
         latency_s = total_us * 1e-6

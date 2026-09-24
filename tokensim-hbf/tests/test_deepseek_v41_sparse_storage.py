@@ -64,7 +64,7 @@ class DeepSeekV41SparseStorageTest(unittest.TestCase):
         self.assertEqual(spec.nominal_lookup_stored_bytes_per_token(), 2 * 24 * 264)
         self.assertEqual(spec.allreduce_bf16_bytes_per_token_per_layer(), 12288)
 
-    def test_source_only_model_reserves_distinct_state_and_refuses_proxy_cost(self):
+    def test_source_owned_model_reserves_distinct_state_and_uses_ced_backend(self):
         ctx = HardwareContext.load(ROOT / "data")
         model = ctx.model("deepseek-v4.1-flash-fp4")
         self.assertEqual(model.num_layers, 40)
@@ -89,9 +89,9 @@ class DeepSeekV41SparseStorageTest(unittest.TestCase):
         with self.assertRaisesRegex(ConfigurationError, "snapshot"):
             CacheConfig(16, device, model, parallel_config=parallel,
                         prefix_cache_enabled=True)
-        with self.assertRaisesRegex(ConfigurationError, "separate M6 runtime"):
-            build_latency_backend("analytical", device=device, model=model,
-                                  parallel_config=parallel)
+        backend = build_latency_backend("analytical", device=device, model=model,
+                                        parallel_config=parallel)
+        self.assertEqual(type(backend).__name__, "CEDEngramLatencyBackend")
 
 
 if __name__ == "__main__":

@@ -32,6 +32,7 @@ from TokenSim.hardware.campaign_memory import HbfSramMemorySystem, MemorySystemP
 from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
 from TokenSim.moe.routing import StepRouteHistogramCache
 from TokenSim.hardware.sparse_moe_memory import SparseMoeMemorySystem
+from TokenSim.hardware.ced_engram_memory import CEDEngramMemorySystem
 from TokenSim.hardware.placement import build_topology_placement
 from TokenSim.hardware.topology import TopologyPlacement
 from TokenSim.latency import build_latency_backend, effective_fallback
@@ -219,7 +220,10 @@ class LLMWorker(Worker):
         elif model_spec.sparse_attention is not None:
             if self.parallel_config.enable_expert_parallel:
                 raise ConfigurationError("sparse HBF research mapping requires EP=1")
-            self.memory_system = SparseMoeMemorySystem(
+            memory_class = (CEDEngramMemorySystem
+                            if model_spec.sparse_attention.kv_source_layers
+                            else SparseMoeMemorySystem)
+            self.memory_system = memory_class(
                 memory_system_profile, model_spec, self.device,
                 tensor_parallel_size=self.parallel_config.tensor_parallel_size,
                 tp_rank=self.tp_rank,
@@ -596,7 +600,8 @@ class LLMWorker(Worker):
             self.engine.emit_campaign_event("operator", {
                 "operator": "step_composition",
                 "kind": (
-                    "compressed_sparse_moe" if isinstance(self.memory_system, SparseMoeMemorySystem)
+                    "ced_sparse_engram_moe" if isinstance(self.memory_system, CEDEngramMemorySystem)
+                    else "compressed_sparse_moe" if isinstance(self.memory_system, SparseMoeMemorySystem)
                     else ("hybrid_kda_mla_moe" if self.model_spec.linear_attention.kind == "kda"
                      else "hybrid_gdn_moe")
                     if isinstance(self.memory_system, HybridMoeMemorySystem)
@@ -622,7 +627,8 @@ class LLMWorker(Worker):
                 "flops": float(step.get("flops", 0.0)),
                 "bytes": float(step.get("weight_bytes", 0.0) + step.get("kv_bytes", 0.0)
                                + step.get("state_bytes", 0.0) + step.get("activation_bytes", 0.0)
-                               + step.get("scale_bytes", 0.0)),
+                               + step.get("scale_bytes", 0.0)
+                               + step.get("engram_weight_bytes", 0.0)),
                 "weight_bytes": float(step.get("weight_bytes", 0.0)),
                 "kv_bytes": float(step.get("kv_bytes", 0.0)),
                 "state_read_bytes": float(step.get("state_bytes", 0.0)) / 2,
@@ -631,7 +637,9 @@ class LLMWorker(Worker):
                 "scale_bytes": (float(step["scale_bytes"])
                                 if step.get("scale_bytes") is not None else None),
                 "comm_bytes": float(step.get("comm_bytes", 0.0)),
-                "engram_bytes": None,
+                "engram_bytes": (float(step.get("engram_weight_bytes", 0.0))
+                                 if isinstance(self.memory_system, CEDEngramMemorySystem)
+                                 else None),
                 "compressor_bytes": None,
                 "indexer_bytes": None,
                 "tensor_class": "mixed_operator_work",
@@ -826,7 +834,8 @@ class LLMEngine(Worker):
                 if memory is None:
                     continue
                 capabilities = (
-                    ("compressed_sparse_moe_kv" if isinstance(memory, SparseMoeMemorySystem)
+                    ("ced_sparse_engram_moe_kv" if isinstance(memory, CEDEngramMemorySystem)
+                     else "compressed_sparse_moe_kv" if isinstance(memory, SparseMoeMemorySystem)
                      else ("hybrid_kda_mla_moe_kv" if worker.model_spec.linear_attention.kind == "kda"
                       else "hybrid_gdn_moe_kv")
                      if isinstance(memory, HybridMoeMemorySystem)
@@ -839,7 +848,22 @@ class LLMEngine(Worker):
                     ("hbf_component_energy", "not_modeled", "dynamic/static component energy parameters unavailable"),
                     ("prefix_state_snapshot", "not_modeled", "first-round prefix cache is disabled"),
                 )
-                if isinstance(memory, SparseMoeMemorySystem):
+                if isinstance(memory, CEDEngramMemorySystem):
+                    capabilities += (
+                        ("module_weight_components", "modeled",
+                         "pinned mixed-precision text headers and TP8 research placement; vision and DSpark excluded"),
+                        ("ced_source_owned_compression", "modeled",
+                         "four published packed KV/index-key sources with ratio-2 FP32 partial state and ratio-1 BF16 projection"),
+                        ("ced_indexer_candidate", "modeled",
+                         "eight index sources, analytical candidate-block stage, uniform synthetic top-k selection"),
+                        ("engram_row_sharded_hbf", "modeled",
+                         "separate FP8 weight and scale pages, deterministic synthetic n-gram rows and BF16 TP reduction"),
+                        ("engram_real_ngram_locality", "not_modeled",
+                         "anonymous trace lacks token IDs and measured row locality"),
+                        ("fp4_scale_tile_colocation", "modeled",
+                         "packed FP4 expert bytes and scales share a weight tile by research assumption"),
+                    )
+                elif isinstance(memory, SparseMoeMemorySystem):
                     capabilities += (
                         ("module_weight_components", "modeled",
                          "pinned FP4/FP8/BF16/FP32/I64 components and TP4 research placement"),

@@ -18,6 +18,7 @@ class SparseAttentionSpec:
     indexer_dim: int
     indexer_topk: int
     indexer_layers: tuple[int, ...]
+    index_n_heads: int = 64
     compressor_state_dtype: str = "fp32"
     hyperconnection_streams: int = 1
     sinkhorn_iterations: int = 0
@@ -58,7 +59,7 @@ class SparseAttentionSpec:
                            normalize_dtype(self.compressor_state_dtype))
         if not self.compress_ratios or any(r < 0 for r in self.compress_ratios):
             raise ConfigurationError("sparse attention needs nonnegative per-layer compression ratios")
-        for name in ("window_size", "compressed_dim", "indexer_dim", "indexer_topk",
+        for name in ("window_size", "compressed_dim", "indexer_dim", "indexer_topk", "index_n_heads",
                      "hyperconnection_streams", "o_groups"):
             if getattr(self, name) < 1:
                 raise ConfigurationError(f"sparse attention {name} must be positive")

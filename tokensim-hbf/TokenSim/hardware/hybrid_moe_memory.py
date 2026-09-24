@@ -49,8 +49,12 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         self, profile: MemorySystemProfile, model, device, *,
         tensor_parallel_size: int, tp_rank: int,
     ) -> None:
-        expected_route = ("token_hash_then_uniform" if model.sparse_attention is not None
-                          else "token_layer_uniform")
+        expected_route = (
+            "token_hash_then_uniform"
+            if model.sparse_attention is not None
+            and not model.sparse_attention.kv_source_layers
+            else "token_layer_uniform"
+        )
         if model.moe.routing.synthetic_mode != expected_route:
             raise ConfigurationError(f"hybrid HBF path needs {expected_route} routing")
         if tp_rank < 0 or tp_rank >= tensor_parallel_size:

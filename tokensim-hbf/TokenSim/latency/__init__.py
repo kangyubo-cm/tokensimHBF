@@ -11,6 +11,7 @@ from TokenSim.latency.operator_table import (
     OperatorTableLatencyBackend,
 )
 from TokenSim.latency.sparse_attention import SparseAttentionLatencyBackend
+from TokenSim.latency.ced_engram import CEDEngramLatencyBackend
 from TokenSim.moe.placement import ExpertPlacement
 from TokenSim.operator_data.coverage import MissingShapeReport
 from TokenSim.operator_data.package import OperatorDataPackage
@@ -53,8 +54,12 @@ def build_latency_backend(
         )
     if fallback not in FALLBACK_POLICIES:
         raise ConfigurationError(f"unsupported fallback policy {fallback!r}; expected one of {FALLBACK_POLICIES}")
-    backend_class = (SparseAttentionLatencyBackend
-                     if model.sparse_attention is not None else OperatorTableLatencyBackend)
+    backend_class = (
+        CEDEngramLatencyBackend
+        if model.sparse_attention is not None and model.sparse_attention.kv_source_layers
+        else SparseAttentionLatencyBackend
+        if model.sparse_attention is not None else OperatorTableLatencyBackend
+    )
     return backend_class(
         device=device,
         model=model,

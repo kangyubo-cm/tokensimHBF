@@ -1,6 +1,6 @@
 schema_version: 1
 model_id: deepseek-v4.1-flash-fp4
-display_name: DeepSeek-V4.1-Flash (source-only FP4/Engram profile)
+display_name: DeepSeek-V4.1-Flash (analytical FP4/Engram candidate)
 sources:
   official-v41-config:
     grade: A
@@ -114,6 +114,7 @@ sparse_attention:
   compressed_dim: 512
   indexer_dim: 128
   indexer_topk: 512
+  index_n_heads: 32
   indexer_layers:
   - 2
   - 8
@@ -990,8 +991,8 @@ weight_components:
   - 39
   source_id: official-headers-research-tp
 notes:
-- 'Source-only ModelSpec: CED/CSA2, candidate index and Engram HBF execution explicitly reject until a
-  dedicated runtime is implemented.'
+- A2/A3 TP8 first-round runtime uses analytical CED/CSA2 and finite HBF Engram pages; B200/HBF latency
+  is not measured.
 - The 43-entry ratio list includes 3 excluded DSpark layers; only its first 40 backbone entries are represented.
 - Global text includes Engram 202,758,032,400B; TP8 maximum rank weight 64,818,563,336B from row-ceil
   tables and a research per-expert sharding map.

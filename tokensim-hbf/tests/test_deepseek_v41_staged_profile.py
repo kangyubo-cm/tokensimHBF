@@ -1,8 +1,9 @@
-"""M6 source-exact component stages before the CED runtime is enabled."""
+"""M6 source-exact component stages and first-round residency candidates."""
 
 from __future__ import annotations
 
 import unittest
+import json
 from pathlib import Path
 
 from TokenSim.hardware import HardwareContext
@@ -34,6 +35,26 @@ class DeepSeekV41StagedProfileTest(unittest.TestCase):
         self.assertTrue(all(component.access_stage == "engram"
                             for component in components.values()
                             if component.access_pattern == "engram_projection"))
+
+    def test_a2_a3_candidate_residency_is_source_owned_and_conserved(self):
+        for arch in ("a2", "a3"):
+            with self.subTest(arch=arch):
+                bundle = json.loads((ROOT / "data/memory_systems/hbf_arch_v1"
+                                     / f"m6_{arch}_tensor_residency.json").read_text())
+                self.assertEqual(len(bundle["ranks"]), 8)
+                self.assertEqual(bundle["source_revision"],
+                                 "dba1be0a40aa45a94ad051997016db3960a90277")
+                for rank in bundle["ranks"]:
+                    self.assertEqual(rank["weight_bytes_max_allocation"], 64818563336)
+                    self.assertEqual(rank["engram_table_bytes_max_allocation"], 25344754248)
+                    self.assertEqual(rank["compressed_history_bytes_per_token_approx"], 890)
+                    self.assertEqual(rank["compressor_state_bytes_per_request"], 24576)
+                    self.assertEqual([row["layer"] for row in rank["rows"]
+                                      if row["tensor_class"] == "compressed_kv"],
+                                     [2, 8, 14, 20])
+                    self.assertEqual([row["layer"] for row in rank["rows"]
+                                      if row["tensor_class"] == "indexer_cache"],
+                                     [2, 8, 14, 20])
 
 
 if __name__ == "__main__":

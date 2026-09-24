@@ -1,4 +1,4 @@
-"""Pinned M6 header totals stay distinct from unimplemented runtime support."""
+"""Pinned M6 header totals stay distinct from analytical runtime assumptions."""
 
 from __future__ import annotations
 

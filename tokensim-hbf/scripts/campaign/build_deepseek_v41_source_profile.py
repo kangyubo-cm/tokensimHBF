@@ -1,9 +1,4 @@
-"""Build an exact M6 text-weight profile that fails closed on execution.
-
-CED/CSA2 and Engram runtime are separate future work. This script only makes
-the pinned source structure and rank capacity queryable by ModelSpec while
-the latency/memory backends explicitly reject source-owned sparse execution.
-"""
+"""Build exact M6 text weights and a source-graded CED/Engram candidate."""
 
 from __future__ import annotations
 
@@ -194,7 +189,7 @@ def build() -> tuple[dict, dict, dict]:
     source_root = f"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/{REVISION}"
     profile = {
         "schema_version": 1, "model_id": MODEL_ID,
-        "display_name": "DeepSeek-V4.1-Flash (source-only FP4/Engram profile)",
+        "display_name": "DeepSeek-V4.1-Flash (analytical FP4/Engram candidate)",
         "sources": {
             "official-v41-config": {"grade": "A", "reference": source_root + "/config.json",
                                     "revision": REVISION, "notes": f"Exact local config SHA256 {CONFIG_SHA256}."},
@@ -259,7 +254,7 @@ def build() -> tuple[dict, dict, dict]:
                             "seed": 0}},
         "weight_components": components,
         "notes": [
-            "Source-only ModelSpec: CED/CSA2, candidate index and Engram HBF execution explicitly reject until a dedicated runtime is implemented.",
+            "A2/A3 TP8 first-round runtime uses analytical CED/CSA2 and finite HBF Engram pages; B200/HBF latency is not measured.",
             "The 43-entry ratio list includes 3 excluded DSpark layers; only its first 40 backbone entries are represented.",
             "Global text includes Engram 202,758,032,400B; TP8 maximum rank weight 64,818,563,336B from row-ceil tables and a research per-expert sharding map.",
             "Main compressed KV 890B/token comes from four owning layers' 288B FP4 latents and 68B FP4 index keys with ratios 2,2,2,1; sliding window, partial state and Engram are extra.",
@@ -278,6 +273,108 @@ def build() -> tuple[dict, dict, dict]:
     return profile, psla, audit
 
 
+def write_runtime_candidates(profile: dict) -> None:
+    sys.path.insert(0, str(ROOT))
+    from TokenSim.config.model_config import ModelSpec
+    from TokenSim.hardware.campaign_memory import MemorySystemProfile
+
+    model = ModelSpec.from_mapping(profile)
+    sparse = model.sparse_attention
+    cluster_dir = ROOT / "data/clusters/hbf_arch_v1"
+    memory_dir = ROOT / "data/memory_systems/hbf_arch_v1"
+    for arch, memory_file in (("a2", "a2_b200_hbf_sram_v1.json"),
+                              ("a3", "a3_b200_h3_hbm_hbf_v1.json")):
+        memory = MemorySystemProfile.from_file(memory_dir / memory_file)
+        cluster_file = cluster_dir / f"m6_{arch}_b200_tp8.json"
+        cluster = json.loads(cluster_file.read_text())
+        if (cluster["parallel_config"]["tensor_parallel_size"] != 8
+                or cluster["parallel_config"]["data_parallel_size"] != 1
+                or cluster["num_workers"] != 8):
+            raise ValueError("M6 runtime candidate requires TP8 x DP1")
+        ranks = []
+        for rank in range(8):
+            rows = []
+            for component in model.weight_components:
+                rows.append({
+                    "tensor_class": component.access_pattern,
+                    "tensor": component.name,
+                    "global_stored_bytes": component.global_stored_bytes,
+                    "rank_stored_bytes": round(component.rank_stored_bytes(8, 1)),
+                    "scale_bytes_global": component.scale_bytes,
+                    "storage_dtype": component.dtype,
+                    "tp_rule": component.tp_partition,
+                    "access_stage": component.access_stage,
+                    "layer_indices": list(component.layer_indices),
+                    "backing_tier": "hbf",
+                    "cache_tier": "hbm_cache" if arch == "a3" else "controller_sram",
+                    "source_id": component.source_id,
+                    "evidence_grade": ("B" if component.access_pattern == "engram_table"
+                                       else "D"),
+                })
+            weight_bytes = sum(row["rank_stored_bytes"] for row in rows)
+            if weight_bytes != 64818563336:
+                raise ValueError("M6 candidate changed the exact maximum TP8 rank weight bytes")
+            for layer, ratio in enumerate(sparse.compress_ratios):
+                rows.append({"tensor_class": "local_window_kv", "layer": layer,
+                             "rank_bytes_per_request_max": sparse.window_size
+                             * sparse.window_entry_bytes,
+                             "storage_dtype": "fp8_packed_window",
+                             "backing_tier": "hbf", "source_id": "pinned-v41-inference",
+                             "evidence_grade": "B"})
+                if layer in sparse.kv_source_layers:
+                    rows.extend((
+                        {"tensor_class": "compressed_kv", "layer": layer,
+                         "one_entry_per_tokens": ratio,
+                         "rank_bytes_per_completed_entry": sparse.compressed_entry_bytes,
+                         "storage_dtype": "fp4_e4m3_scale", "backing_tier": "hbf",
+                         "source_id": "pinned-v41-inference", "evidence_grade": "B"},
+                        {"tensor_class": "indexer_cache", "layer": layer,
+                         "one_entry_per_tokens": ratio,
+                         "rank_bytes_per_completed_entry": sparse.indexer_entry_bytes,
+                         "storage_dtype": "fp4_ue8m0_scale", "backing_tier": "hbf",
+                         "source_id": "pinned-v41-inference", "evidence_grade": "B"},
+                    ))
+                    if ratio > 1:
+                        rows.append({"tensor_class": "compressor_state", "layer": layer,
+                                     "rank_bytes_per_request": 2 * ratio
+                                     * sparse.compressed_dim * 4,
+                                     "storage_dtype": "fp32", "backing_tier": "hbf",
+                                     "source_id": "pinned-v41-inference", "evidence_grade": "B"})
+            ranks.append({
+                "rank_id": rank, "tp_rank": rank, "dp_rank": 0,
+                "weight_bytes_max_allocation": weight_bytes,
+                "engram_table_bytes_max_allocation": model.engram.max_rank_stored_bytes(8),
+                "window_bytes_per_request_max": sparse.local_window_bytes("bf16"),
+                "compressor_state_bytes_per_request": sparse.compressor_state_bytes(),
+                "compressed_history_bytes_per_token_approx":
+                sparse.approximate_history_bytes_per_token("bf16"),
+                "rows": rows,
+            })
+        bundle = {
+            "schema_version": "hbf-residency-bundle-v1",
+            "status": "local_fixture_passed_manager_review_pending",
+            "source_revision": REVISION, "source_model": f"tokensim-hbf/data/models/{MODEL_ID}.yaml",
+            "source_cluster": f"tokensim-hbf/data/clusters/hbf_arch_v1/{cluster_file.name}",
+            "source_memory_profile": f"tokensim-hbf/data/memory_systems/hbf_arch_v1/{memory_file}",
+            "scope": f"M6 {arch.upper()} B200 TP8 x DP1 EP1 prefix-off text-only analytical candidate",
+            "hbf_capacity_bytes_per_rank": memory.stacks * memory.media_capacity_bytes_per_stack,
+            "near_memory_bytes_per_stack": (memory.hbm_cache_bytes_per_stack
+                                            if arch == "a3" else memory.controller_sram_bytes_per_stack),
+            "indexer_score_workspace_reserved_bytes_per_stack":
+            sparse.score_workspace_bytes_per_stack,
+            "ranks": ranks,
+            "limitations": [
+                "No measured B200/HBF CED, compressor, indexer or Engram kernels.",
+                "Anonymous trace has no real n-gram hashes, expert routes or index scores; synthetic locality is grade D.",
+                "Vision and DSpark/MTP are unloaded; prefix-on snapshots are not implemented.",
+                "No FTL garbage collection or component energy measurement.",
+            ],
+        }
+        (memory_dir / f"m6_{arch}_tensor_residency.json").write_text(
+            json.dumps(bundle, indent=2) + "\n"
+        )
+
+
 def main() -> None:
     profile, psla, audit = build()
     (ROOT / "data/models" / f"{MODEL_ID}.yaml").write_text(
@@ -286,6 +383,7 @@ def main() -> None:
     psla_dir = ROOT / "data/psla/hbf_arch_v1"
     psla_dir.mkdir(parents=True, exist_ok=True)
     (psla_dir / f"{MODEL_ID}.json").write_text(json.dumps(psla, indent=2) + "\n")
+    write_runtime_candidates(profile)
     print(json.dumps(audit, indent=2))
 
 
