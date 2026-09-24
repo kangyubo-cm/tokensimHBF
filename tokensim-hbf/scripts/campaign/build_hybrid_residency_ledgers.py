@@ -1,6 +1,6 @@
-"""Refresh the four M1/M2 rank ledgers after the FP8 model profiles change.
+"""Refresh M1/M2/M3 rank ledgers after their model profiles change.
 
-Run build_qwen35_fp8_profiles.py first. Bundle provenance and scope are kept
+Run the Qwen and Kimi profile builders first. Bundle provenance and scope are kept
 from the reviewed architecture files; rank rows come from the current model.
 """
 
@@ -22,7 +22,7 @@ from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem  # noqa: E
 def main() -> None:
     context = HardwareContext.load(ROOT / "data")
     directory = ROOT / "data" / "memory_systems" / "hbf_arch_v1"
-    for model_label in ("m1", "m2"):
+    for model_label, tp in (("m1", 2), ("m2", 8), ("m3", 2)):
         for architecture in ("a2", "a3"):
             path = directory / f"{model_label}_{architecture}_tensor_residency.json"
             bundle = json.loads(path.read_text())
@@ -31,7 +31,6 @@ def main() -> None:
                 ROOT / Path(bundle["source_memory_profile"]).relative_to("tokensim-hbf")
             )
             device = context.device(profile.device_id)
-            tp = 2 if model_label == "m1" else 8
             ranks = []
             for rank_id in range(8):
                 system = HybridMoeMemorySystem(

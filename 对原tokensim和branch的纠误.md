@@ -255,3 +255,10 @@
 - **修复**：权重组件显式标注 `access_stage`，拆开attention/GDN输入和输出投影、router、shared FFN与final norm；后端输出逐层mixer前/core/后、FFN及TP通信预算，并检查预算总和守恒。有限缓存路径按mixer→router→逐批专家执行→shared FFN→head顺序运行，每批权重在下一批加载前计入计算和近端读取。M1/M2全局loaded-text字节保持35,712,078,336/398,629,212,672不变，四份逐rank驻留台账同步重生成。
 - **验证和边界**：针对性测试覆盖预算守恒、A2专家批次消费前仍驻留、2049-token输入分片后decode、M1/M2的TP执行；M4原路径回归通过。阶段内算子和专家波次成本仍是分析式预算的确定性分摊，不等于B200/HBF真机实测校准。
 - **同源遗漏：FULL-KV历史读取**：第一轮修复后，`hybrid_moe_memory.py::_touch_attention_kv`仍先读取整层旧KV，再由外层统一计入attention core和近端读取。M1/A2单请求一层32768个历史token需32 MiB KV，超过单stack可用20 MiB；原路径读完32个1 MiB块后只剩19块驻留，13块尚未消费就被逐出。现改为每块读取后立即计入该块的近端访问和分摊core预算，再取下一块；新KV写入按有效token字节计，外层不重复收费，并检查连续因果边界。独立大KV用例验证32块消费时均驻留、33,554,432 B读/1,024 B写和core预算守恒；分片prefill→decode用例核对每步近端KV字节。保留在线attention累积工作区假设，不声称逐CUDA-kernel执行模拟。
+
+## 十、Kimi Linear研究配置纠正（2026-09-25）
+
+- **问题与原位置**：旧通用目录 `data/models/kimi-linear-48b-a3b.yaml` 按转换脚本默认值把最大上下文写为4096，未使用官方 `model_max_length=1048576`；没有逐张量BF16/FP32驻留账本。新HBF混合路径最初假定所有层均为MoE、只有GDN线性层，且按GQA公式分片全文KV，因此不能直接承接Kimi的首层Dense FFN、20层KDA与7层MLA。
+- **证据与影响**：官方固定revision `e1df551a447157d4658b573f9a695d57658590e9` 的config与20个Safetensors文件头给出20493个张量、98,245,528,576 B：BF16为98,245,198,336 B，KDA `A_log/dt_bias` FP32为330,240 B。模型实际26层MoE、1层Dense FFN。压缩MLA潜状态每token每层576个BF16值，TP2各rank完整复制；若按普通32头KV或再除TP，容量和流量都会错。
+- **修复**：独立的 `kimi-linear-48b-a3b-bf16` 研究profile从固定配置与形状元数据生成21组模块权重，区分TP分片/复制与层内访问阶段；混合HBF路径仅为实际MoE层生成专家对象，执行首层Dense FFN权重，并允许KDA固定FP32矩阵态与独立卷积态、复制的MLA潜KV。MLA持久缓存采用vLLM式压缩路径；官方Transformers参考实现会展开K/V，未与本路径混用。
+- **验证与界限**：M3 TP2每rank模型权重49,159,325,440 B；每请求KDA矩阵态20 MiB、卷积态737,280 B；MLA历史KV 8,064 B/token/rank。A2/A3小型端到端与超单片工作区prefill测试通过。KDA/MLA执行时间和路由仍是标源的分析预测及固定seed合成路由，没有B200/HBF真机误差保证；prefix-on需后续状态快照。

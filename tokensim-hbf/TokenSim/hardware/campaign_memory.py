@@ -149,8 +149,9 @@ class HbfSramMemorySystem:
             raise ConfigurationError("this HBF path requires weights/KV/state backed by hbf")
         if _hybrid_moe_path:
             if (pipeline_parallel_size != 1 or not model.is_moe or not model.is_hybrid
-                    or model.linear_attention is None or model.linear_attention.kind != "gdn"):
-                raise ConfigurationError("hybrid HBF path needs PP=1, GDN/full mixers and MoE")
+                    or model.linear_attention is None
+                    or model.linear_attention.kind not in {"gdn", "kda"}):
+                raise ConfigurationError("hybrid HBF path needs PP=1, GDN/KDA and full mixers with MoE")
         else:
             if (tensor_parallel_size, pipeline_parallel_size) != (1, 1):
                 raise ConfigurationError("this HBF path currently needs TP=PP=1")
