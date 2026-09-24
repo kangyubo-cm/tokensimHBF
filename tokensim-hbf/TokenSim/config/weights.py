@@ -19,7 +19,7 @@ ACCESS_PATTERNS = (
     "per_layer", "attention_layers", "linear_layers", "routed_expert",
     "shared_expert", "router", "normalization", "token_embedding", "output", "unclassified",
 )
-ACCESS_STAGES = ("", "mixer_pre", "mixer_post", "router", "shared_ffn")
+ACCESS_STAGES = ("", "mixer_pre", "mixer_post", "router", "shared_ffn", "dense_ffn")
 
 
 @dataclass(frozen=True)

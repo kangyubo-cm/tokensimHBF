@@ -1,4 +1,4 @@
-"""Finite HBF path for hybrid GDN + full attention + MoE text inference.
+"""Finite HBF path for hybrid GDN/KDA + full attention + MoE text inference.
 
 The first supported mapping is TP-sharded experts with EP=1. This module
 reuses the page/link/cache resources of the pure GDN2 path, but accesses
@@ -36,6 +36,8 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         )
         self.router = ExpertRouting(model.moe)
         self.kv_bytes_per_token_layer = (
+            model.kv_cache_head_dim * dtype_bytes(model.kv_cache_dtype)
+            if model.is_mla else
             local_kv_heads(model.num_key_value_heads, tensor_parallel_size)
             * model.head_dim * model.kv_cache_tensors * dtype_bytes(model.kv_cache_dtype)
         )
@@ -54,7 +56,11 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         )
         if routed is None:
             raise ConfigurationError("hybrid model lacks routed expert weight component")
-        expert_count = model.num_layers * model.moe.num_experts
+        self.expert_layer_ordinals = {
+            layer: ordinal
+            for ordinal, layer in enumerate(model.moe.moe_layer_indices(model.num_layers))
+        }
+        expert_count = len(self.expert_layer_ordinals) * model.moe.num_experts
         routed_rank_bytes = int(round(routed.rank_stored_bytes(tensor_parallel_size, 1)))
         self.expert_base_bytes, self.expert_extra_bytes = divmod(routed_rank_bytes, expert_count)
         moe_temp = (
@@ -78,6 +84,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         for component in self.model.weight_components:
             if component.access_pattern not in {
                 "attention_layers", "linear_layers", "shared_expert", "router", "normalization",
+                "per_layer",
             }:
                 continue
             if not component.access_stage:
@@ -146,12 +153,14 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         return accesses, local_logical
 
     def _expert_waves(self, layer: int, active_ids: list[int]):
+        if layer not in self.expert_layer_ordinals:
+            raise ConfigurationError(f"layer {layer} has no routed experts")
         stacks = [deque() for _ in range(self.profile.stacks)]
         count = self.model.moe.num_experts
         for expert in active_ids:
             if expert < 0 or expert >= count:
                 raise ConfigurationError("expert route outside model expert range")
-            ordinal = layer * count + expert
+            ordinal = self.expert_layer_ordinals[layer] * count + expert
             bytes_ = self.expert_base_bytes + int(ordinal < self.expert_extra_bytes)
             stack = expert % self.profile.stacks
             stacks[stack].append((stack, ("expert_weights", layer, expert), bytes_))
@@ -195,7 +204,8 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
     def _run_experts(self, layer: int, active: list[int], cursor: float, budget_s: float) -> float:
         total_bytes = sum(
             self.expert_base_bytes
-            + int(layer * self.model.moe.num_experts + expert < self.expert_extra_bytes)
+            + int(self.expert_layer_ordinals[layer] * self.model.moe.num_experts
+                  + expert < self.expert_extra_bytes)
             for expert in active
         )
         if not total_bytes:
@@ -422,8 +432,9 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                         budget["ffn_expert_us"] * token_fraction * 1e-6,
                     )
                 else:
-                    cursor = self._consume_phase(
-                        cursor, budget["ffn_dense_us"] * token_fraction * 1e-6, "dense_ffn"
+                    cursor = self._run_fixed_stage(
+                        layer, "dense_ffn", cursor,
+                        budget["ffn_dense_us"] * token_fraction * 1e-6
                     )
                 cursor = self._run_fixed_stage(
                     layer, "shared_ffn", cursor, budget["ffn_shared_us"] * token_fraction * 1e-6
@@ -498,7 +509,8 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                 "backing_tier": "hbf",
                 "cache_tier": "hbm_cache" if self.profile.mode == "h3_hbm_hbf" else "controller_sram",
                 "cache_object_bytes_max": (
-                    self.expert_base_bytes + 1 if component.access_pattern == "routed_expert"
+                    self.expert_base_bytes + int(self.expert_extra_bytes > 0)
+                    if component.access_pattern == "routed_expert"
                     else self.profile.weight_tile_bytes
                 ),
                 "live_interval": "model_service_lifetime; tiles resident only while cache retains them",
