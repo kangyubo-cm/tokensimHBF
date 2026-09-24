@@ -15,6 +15,8 @@ from collections import OrderedDict
 from dataclasses import dataclass, field
 from typing import Hashable
 
+import numpy as np
+
 from TokenSim.errors import ConfigurationError
 
 
@@ -120,8 +122,8 @@ class PagedMedia:
     read_page_latency_s: float
     write_page_latency_s: float
     shared_read_write_channel: SerialResource = field(init=False)
-    plane_available_s: list[float] = field(init=False)
-    plane_busy_s: list[float] = field(init=False)
+    plane_available_s: np.ndarray = field(init=False)
+    plane_busy_s: np.ndarray = field(init=False)
     next_plane: int = field(init=False, default=0)
 
     def __post_init__(self) -> None:
@@ -133,8 +135,8 @@ class PagedMedia:
             raise ConfigurationError("media page latency must be non-negative")
         # Page latency is queued independently per plane. Read and write
         # payloads then share one finite media data channel.
-        self.plane_available_s = [0.0] * self.planes
-        self.plane_busy_s = [0.0] * self.planes
+        self.plane_available_s = np.zeros(self.planes, dtype=np.float64)
+        self.plane_busy_s = np.zeros(self.planes, dtype=np.float64)
         self.shared_read_write_channel = SerialResource(
             f"{self.name}:bus",
             max(self.read_bandwidth_bytes_per_s, self.write_bandwidth_bytes_per_s),
@@ -165,19 +167,23 @@ class PagedMedia:
         first_plane = self.next_plane if plane_start is None else plane_start % self.planes
         if plane_start is None:
             self.next_plane = (self.next_plane + pages) % self.planes
-        earliest_start = math.inf
-        latest_end = ready_s
-        for offset in range(min(pages, self.planes)):
-            count = 1 + (pages - offset - 1) // self.planes
-            plane = (first_plane + offset) % self.planes
-            start = max(ready_s, self.plane_available_s[plane])
-            end = start + count * page_latency
-            self.plane_available_s[plane] = end
-            self.plane_busy_s[plane] += count * page_latency
-            earliest_start = min(earliest_start, start)
-            latest_end = max(latest_end, end)
-        if pages == 0:
+        if pages:
+            # Exactly the scalar per-plane recurrence, evaluated in NumPy.
+            # Indices are unique because one chunk uses at most one plane wave;
+            # the count expression also handles a direct larger reservation.
+            offsets = np.arange(min(pages, self.planes), dtype=np.int64)
+            indices = (first_plane + offsets) % self.planes
+            counts = 1 + (pages - offsets - 1) // self.planes
+            starts = np.maximum(ready_s, self.plane_available_s[indices])
+            services = counts * page_latency
+            ends = starts + services
+            self.plane_available_s[indices] = ends
+            self.plane_busy_s[indices] += services
+            earliest_start = float(starts.min())
+            latest_end = float(ends.max())
+        else:
             earliest_start = ready_s
+            latest_end = ready_s
         return Reservation(f"{self.name}:planes", ready_s, earliest_start, latest_end,
                            logical_bytes, physical, direction)
 
