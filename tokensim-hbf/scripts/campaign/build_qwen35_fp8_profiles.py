@@ -154,8 +154,8 @@ def build(item: dict) -> tuple[dict, dict, dict]:
         },
         "synthetic-route": {
             "grade": "D",
-            "reference": "TokenSim.moe.routing.ExpertRouting token_layer_stratified",
-            "notes": "Fixed seed, per-request/token/layer deterministic distinct top-k; actual expert routes unavailable in anonymous trace.",
+            "reference": "TokenSim.moe.routing.ExpertRouting token_layer_uniform",
+            "notes": "Counter-based independent uniform top-k per request/token/layer with no replacement inside a token; actual expert routes unavailable in anonymous trace.",
         },
     }
     profile = {
@@ -196,7 +196,7 @@ def build(item: dict) -> tuple[dict, dict, dict]:
             "num_experts": E, "num_experts_per_tok": text["num_experts_per_tok"],
             "moe_intermediate_size": I, "num_shared_experts": 1,
             "num_moe_layers": layers, "first_k_dense_replace": 0, "moe_layer_freq": 1,
-            "routing": {"distribution": "uniform", "synthetic_mode": "token_layer_stratified", "seed": 0},
+            "routing": {"distribution": "uniform", "synthetic_mode": "token_layer_uniform", "seed": 0},
         },
         "weight_components": components,
         "notes": [

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import random
 import math
+import numpy as np
 from collections import Counter
 from dataclasses import replace
 from typing import Any
@@ -81,11 +82,13 @@ class ExpertRouting:
                 "prefill_expert_histogram" if request.is_prefill else "decode_expert_histogram",
                 "expert_histogram",
             ))
-            request_histogram = (
-                self._stratified_request_histogram(request, layer_index or 0)
-                if self.routing_config.synthetic_mode == "token_layer_stratified" and not has_supplied
-                else self._request_histogram(request)
-            )
+            mode = self.routing_config.synthetic_mode
+            if not has_supplied and mode == "token_layer_uniform":
+                request_histogram = self._uniform_request_histogram(request, layer_index or 0)
+            elif not has_supplied and mode == "token_layer_stratified":
+                request_histogram = self._stratified_request_histogram(request, layer_index or 0)
+            else:
+                request_histogram = self._request_histogram(request)
             for expert_id, count in request_histogram.items():
                 histogram[expert_id] = histogram.get(expert_id, 0) + count
         return histogram
@@ -97,6 +100,62 @@ class ExpertRouting:
         value = ((value ^ (value >> 30)) * 0xBF58476D1CE4E5B9) & mask
         value = ((value ^ (value >> 27)) * 0x94D049BB133111EB) & mask
         return value ^ (value >> 31)
+
+    @staticmethod
+    def _mix64_array(value: np.ndarray) -> np.ndarray:
+        mask = np.uint64((1 << 64) - 1)
+        value = (value + np.uint64(0x9E3779B97F4A7C15)) & mask
+        value = ((value ^ (value >> np.uint64(30))) * np.uint64(0xBF58476D1CE4E5B9)) & mask
+        value = ((value ^ (value >> np.uint64(27))) * np.uint64(0x94D049BB133111EB)) & mask
+        return value ^ (value >> np.uint64(31))
+
+    def _uniform_request_histogram(self, request: Request, layer_index: int) -> dict[int, int]:
+        """Counter-based independent uniform top-k, without replacement per token."""
+        return self.synthetic_histogram_range(
+            request.id, int(request.num_computed_tokens), self._step_token_count(request), layer_index
+        )
+
+    def synthetic_histogram_range(
+        self, request_id: int, start: int, count: int, layer_index: int
+    ) -> dict[int, int]:
+        """Same route stream for a scheduler step or an internal memory tile."""
+        if count <= 0:
+            return {}
+        experts = self.moe_config.num_experts
+        top_k = self.moe_config.num_experts_per_tok
+        mask = (1 << 64) - 1
+        positions = np.arange(
+            start, start + count,
+            dtype=np.uint64,
+        )
+        base = (
+            np.uint64(self.routing_config.seed & mask)
+            ^ np.uint64(request_id * 0xD1B54A32D192ED03 & mask)
+            ^ np.uint64(layer_index * 0xABC98388FB8FAC03 & mask)
+            ^ positions * np.uint64(0x8CB92BA72F3D8DD7)
+        )
+        picks: list[np.ndarray] = []
+        for choice in range(top_k):
+            attempt = np.zeros(count, dtype=np.uint64)
+            choice_salt = np.uint64(choice * 0x9E3779B97F4A7C15 & mask)
+            candidate = self._mix64_array(base ^ choice_salt ^ attempt) % experts
+            collision = np.zeros(count, dtype=bool)
+            for previous in picks:
+                collision |= candidate == previous
+            while bool(collision.any()):
+                attempt[collision] += np.uint64(1)
+                candidate[collision] = (
+                    self._mix64_array(
+                        base[collision] ^ choice_salt
+                        ^ attempt[collision] * np.uint64(0xBF58476D1CE4E5B9)
+                    ) % experts
+                )
+                collision[:] = False
+                for previous in picks:
+                    collision |= candidate == previous
+            picks.append(candidate)
+        counts = np.bincount(np.concatenate(picks).astype(np.int64), minlength=experts)
+        return {int(expert): int(value) for expert, value in enumerate(counts) if value}
 
     def _affine_route(self, request_id: int, layer_index: int, group: int) -> tuple[int, int]:
         experts = self.moe_config.num_experts

@@ -252,6 +252,47 @@ class MoEPlacementRoutingTest(unittest.TestCase):
             for expert in set(decode) | set(other_hist)
         })
 
+    def test_uniform_route_has_independent_token_union_and_chunk_invariance(self):
+        moe = MoEModelConfig(
+            is_moe_model=True, num_experts=256, num_experts_per_tok=8,
+            num_moe_layers=1, moe_intermediate_size=128,
+            routing=RoutingConfig(distribution="uniform",
+                                  synthetic_mode="token_layer_uniform", seed=0),
+        )
+        router = ExpertRouting(moe, seed=999)
+        req = Request(17, prefill_len=32, decode_len=2, block_size=16)
+        req.scheduled_tokens = 32
+        whole = router.histogram_for_step([req], layer_index=4)
+        self.assertEqual(whole, router.synthetic_histogram_range(17, 0, 32, 4))
+        self.assertEqual(sum(whole.values()), 256)
+        # Independent top-k draws reuse experts across tokens; the old
+        # stratified mode forced all 256 active after exactly 32 tokens.
+        self.assertGreater(len(whole), 120)
+        self.assertLess(len(whole), 220)
+        req.scheduled_tokens = 13
+        first = router.histogram_for_step([req], layer_index=4)
+        req.num_computed_tokens = 13
+        req.scheduled_tokens = 19
+        second = router.histogram_for_step([req], layer_index=4)
+        self.assertEqual(whole, {expert: first.get(expert, 0) + second.get(expert, 0)
+                                 for expert in whole})
+        req.num_computed_tokens = 32
+        req.generation_idx = 1
+        req.scheduled_tokens = 1
+        decode = router.histogram_for_step([req], layer_index=4)
+        self.assertEqual((sum(decode.values()), len(decode)), (8, 8))
+        self.assertEqual(decode, ExpertRouting(moe, seed=123).histogram_for_step([req], layer_index=4))
+        other = Request(99, prefill_len=32, decode_len=2, block_size=16)
+        other.num_computed_tokens = 32
+        other.generation_idx = 1
+        other.scheduled_tokens = 1
+        other_hist = router.histogram_for_step([other], layer_index=4)
+        combined = router.histogram_for_step([req, other], layer_index=4)
+        self.assertEqual(combined, {
+            expert: decode.get(expert, 0) + other_hist.get(expert, 0)
+            for expert in set(decode) | set(other_hist)
+        })
+
     def test_json_pairs_loader_uses_and_validates_expert_histogram(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             path = Path(tmpdir) / "moe_pairs.json"

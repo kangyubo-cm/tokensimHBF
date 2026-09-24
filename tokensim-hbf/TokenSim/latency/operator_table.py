@@ -344,6 +344,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
         self.stats.step_count += 1
         self._step_work = Counter()
         self._step_moe_union: dict[int, int] = {}
+        self.moe_expert_ids_by_layer: dict[int, tuple[int, ...]] = {}
         self._step_ragged_factor = 1.0
         self._step_ragged_status = "not_used"
         tokens = 0
@@ -907,7 +908,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
         model = self.model
         if self.expert_placement is None:
             return 0.0
-        if model.moe.routing.synthetic_mode == "token_layer_stratified":
+        if model.moe.routing.synthetic_mode in {"token_layer_stratified", "token_layer_uniform"}:
             return self._moe_layers_stratified(requests)
         histogram = self.expert_routing.histogram_for_step(requests)
         per_rank_load = self._per_rank_load(histogram)
@@ -968,6 +969,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
             histogram = self.expert_routing.histogram_for_step(requests, layer_index=layer)
             active = len(histogram)
             self._step_moe_union[layer] = active
+            self.moe_expert_ids_by_layer[layer] = tuple(sorted(histogram))
             key = {
                 "dtype": model.module_dtype("routed_expert"),
                 "distribution": "uniform",
