@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass
 from typing import Generic, Protocol, TypeVar
 
@@ -50,8 +51,12 @@ class DataParallelWorkerPool(WorkerPool[WorkerT]):
         self,
         workers: list[WorkerT],
         pool_cls: type[WorkerPool[WorkerT]],
+        affinity_policy: str = "round_robin",
     ):
         super().__init__(workers)
+        if affinity_policy not in {"round_robin", "stable_hash"}:
+            raise ConfigurationError("DP affinity_policy must be round_robin or stable_hash")
+        self.affinity_policy = affinity_policy
         grouped: dict[int, list[WorkerT]] = {}
         for worker in workers:
             grouped.setdefault(getattr(worker, "dp_rank", 0), []).append(worker)
@@ -92,7 +97,17 @@ class DataParallelWorkerPool(WorkerPool[WorkerT]):
         if dp_rank in self.group_pools:
             worker = self.group_pools[dp_rank].schedule()
         else:
-            worker = self._next_group_pool().schedule()
+            if self.affinity_policy == "stable_hash" and request is not None:
+                identity = (
+                    getattr(request, "session_root_id", None)
+                    or getattr(request, "chat_id", None)
+                    or getattr(request, "id", None)
+                )
+                digest = hashlib.sha256(str(identity).encode("utf-8")).digest()
+                dp_rank = self.dp_ranks[int.from_bytes(digest[:8], "big") % len(self.dp_ranks)]
+                worker = self.group_pools[dp_rank].schedule()
+            else:
+                worker = self._next_group_pool().schedule()
         self._record(worker)
         if request is not None and (assign_new or getattr(request, "dp_rank", None) is None):
             setattr(request, "dp_rank", getattr(worker, "dp_rank", 0))
