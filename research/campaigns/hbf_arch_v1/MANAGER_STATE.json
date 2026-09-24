@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "session1 finish completeM5 sparse runtime/precision/TP ledger batch; session2 prepareM6 source/config material and review completions. Same dispatcher runs24 cases with8 M3 pending. Do not restart or raise above24; prefix-on128 still mandatory.",
+  "next_action": "session1 completeM5 runtime then reuseM6 source handoff; session2 prepare bounded A1 SSD latency/small-IO/link evidence without changing approved scientific spec, while monitoring24running+8pending and validating completions. No new core approval until complete runnable batch. prefix-on128 mandatory.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -32,7 +32,7 @@
     "memory_budget_bytes": 192000000000,
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space"
   },
-  "updated_at": "2026-09-24T20:39:13.581660+00:00",
+  "updated_at": "2026-09-24T20:50:54.848452+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -299,5 +299,15 @@
   ],
   "logical_approved_cases": 32,
   "latest_dispatch_review": "reviews/M1_M2_DISPATCH_START.json",
-  "resource_scaling_reason": "20 existing single-thread workers; other users CPU light, I/O wait0 and ample RAM observed by sole dispatcher owner; manager compared all20 PID/starttick/uid/attempt/output/lease and forward progress after handoff; only4 approved traceB cases added"
+  "resource_scaling_reason": "20 existing single-thread workers; other users CPU light, I/O wait0 and ample RAM observed by sole dispatcher owner; manager compared all20 PID/starttick/uid/attempt/output/lease and forward progress after handoff; only4 approved traceB cases added",
+  "supporting_source_handoffs": {
+    "M6": {
+      "owner": "session2",
+      "document": "/home/kyb/HBFidea/session2/reports/M6_OFFICIAL_SOURCE_PRECISION_ENGRAM.md",
+      "machine_seed": "/home/kyb/HBFidea/session2/reports/M6_OFFICIAL_SOURCE_SEED.json",
+      "reported_official_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "state": "source preparation complete and forwarded to session1; not a runtime profile, not formal approval",
+      "important_scope": "890B/token refers only to global compressed main KV, excluding SWA/indexer/compressor/Engram; anonymous traces cannot supply real n-gram locality"
+    }
+  }
 }
