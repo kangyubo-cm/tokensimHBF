@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-24T22:49:14.890293+00:00",
+  "updated_at": "2026-09-24T22:53:22.034447+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -206,7 +206,19 @@
       "333d8db"
     ],
     "review": "reviews/M5_CORRECTION_BATCH_REVIEW.json",
-    "next_action": "session1 fixes coherent score/history shape, actual query tiling and dependency budget assignment as one batch; session2 prepares8configs concurrently, no pilot/formal yet"
+    "next_action": "session1 fixes coherent score/history shape, actual query tiling and dependency budget assignment as one batch; session2 prepares8configs concurrently, no pilot/formal yet",
+    "preliminary_configuration": {
+      "owner": "session2",
+      "status": "preliminary_unapproved_zero_formal_ready",
+      "report": "/home/kyb/HBFidea/session2/reports/M5_PRELIM_CONFIG_CHECKPOINT.md",
+      "self_audit": "/home/kyb/HBFidea/session2/reports/M5_PRELIM_8CASE_SELF_AUDIT_333d8db.json",
+      "candidate_code_commit": "333d8db75ca13280edb5faa9cbb498b29a47b125",
+      "candidate_manifest_sha256": "3b2393fb906005d22e6bad54bc18a5aaf4ab9adf19df01968378b04ef3d0c9c9",
+      "target_cases": 8,
+      "formal_ready_count": 0,
+      "session_reported_config_errors": 0,
+      "manager_status": "Read preparation report; final review/approval only after core fixes and final binding. No pilot or formal admission."
+    }
   },
   "queue_next_batch_work": {
     "owner": "session2",
@@ -343,6 +355,11 @@
       "state": "source/assumption material complete, forwarded to session1; not an approved runtime curve",
       "fixed_scope": "Retain approved4x3.2TB perGPU PCIeSSD expansion and existingHBM",
       "unresolved": "lowQD latency and small-IO service/queue mapping remain explicit assumptions; small_io_curve null"
+    },
+    "M7": {
+      "owner": "session2",
+      "state": "bounded_preparation_assigned_while_M5_core_pending",
+      "scope": "Reuse pinned local official Kimi-K2.7-Code evidence first; mixed INT4/BF16/scales, text load exclusions and TP8 MLA/expert semantics. Source only, no weights/core/formal changes. Yield immediately to M5 final binding."
     }
   },
   "cpu_optimization_investigation": {

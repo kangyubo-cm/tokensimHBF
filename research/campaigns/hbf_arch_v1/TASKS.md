@@ -31,3 +31,5 @@
 硬约束澄清：先前探索的“终止未完成M1/M2再换优化版本”方案已撤回，不执行。速度优化只对尚未启动的case和后续新任务生效；dispatcher可在保留所有worker的情况下受控接管，不能把调度器接管扩大成运行case重启。
 
 路由复用优化已只部署给未启动M3：旧7e八格为superseded_unstarted/attempt0，新5f八格pending/attempt0；24个原实验PID、attempt、输出路径与lease ID全部保留，没有worker信号或重跑。科学逻辑case总数仍32个获批，不把两个M3版本重复计数。当前M5须先完成一次集中审阅指出的计数、W4A8、索引通信、压缩状态阶段和堆栈布局修正。
+
+等待最终核心期间，session2只读复用M7 Kimi-K2.7-Code现有固定来源，整理量化/模块/TP8与MLA差异；M5最终交付优先于该支持准备。
