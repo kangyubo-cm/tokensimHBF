@@ -218,14 +218,15 @@ weight_components:
   source_id: official-fp8-index
   scale_bytes: 184320
   layer_indices: *id001
-- name: attention_query_output_fp8
-  parameters: 1509949440
+  access_stage: shared_ffn
+- name: attention_query_fp8
+  parameters: 1006632960
   dtype: fp8_block
   tp_partition: sharded
   pp_partition: sharded
   access_pattern: attention_layers
   source_id: official-fp8-index
-  scale_bytes: 368640
+  scale_bytes: 245760
   layer_indices: &id002
   - 3
   - 7
@@ -242,6 +243,17 @@ weight_components:
   - 51
   - 55
   - 59
+  access_stage: mixer_pre
+- name: attention_output_fp8
+  parameters: 503316480
+  dtype: fp8_block
+  tp_partition: sharded
+  pp_partition: sharded
+  access_pattern: attention_layers
+  source_id: official-fp8-index
+  scale_bytes: 122880
+  layer_indices: *id002
+  access_stage: mixer_post
 - name: attention_kv_fp8
   parameters: 62914560
   dtype: fp8_block
@@ -252,14 +264,15 @@ weight_components:
   scale_bytes: 15360
   tp_units: 2
   layer_indices: *id002
-- name: gdn_large_fp8
-  parameters: 5284823040
+  access_stage: mixer_pre
+- name: gdn_input_fp8
+  parameters: 3774873600
   dtype: fp8_block
   tp_partition: sharded
   pp_partition: sharded
   access_pattern: linear_layers
   source_id: official-fp8-index
-  scale_bytes: 1290240
+  scale_bytes: 921600
   layer_indices: &id003
   - 0
   - 1
@@ -306,6 +319,17 @@ weight_components:
   - 56
   - 57
   - 58
+  access_stage: mixer_pre
+- name: gdn_output_fp8
+  parameters: 1509949440
+  dtype: fp8_block
+  tp_partition: sharded
+  pp_partition: sharded
+  access_pattern: linear_layers
+  source_id: official-fp8-index
+  scale_bytes: 368640
+  layer_indices: *id003
+  access_stage: mixer_post
 - name: gdn_gate_conv_bf16
   parameters: 25804800
   dtype: bf16
@@ -314,6 +338,7 @@ weight_components:
   access_pattern: linear_layers
   source_id: official-fp8-index
   layer_indices: *id003
+  access_stage: mixer_pre
 - name: gdn_rates_fp32
   parameters: 5760
   dtype: fp32
@@ -322,6 +347,7 @@ weight_components:
   access_pattern: linear_layers
   source_id: analytic-shape
   layer_indices: *id003
+  access_stage: mixer_pre
 - name: router_bf16
   parameters: 125829120
   dtype: bf16
@@ -330,6 +356,7 @@ weight_components:
   access_pattern: router
   source_id: vllm-layout
   layer_indices: *id001
+  access_stage: router
 - name: shared_gate_bf16
   parameters: 245760
   dtype: bf16
@@ -338,6 +365,7 @@ weight_components:
   access_pattern: router
   source_id: vllm-layout
   layer_indices: *id001
+  access_stage: shared_ffn
 - name: token_embedding_bf16
   parameters: 1017118720
   dtype: bf16
@@ -352,14 +380,31 @@ weight_components:
   pp_partition: requires_mapping
   access_pattern: output
   source_id: vllm-layout
-- name: block_norms_bf16
-  parameters: 495616
+- name: mixer_norms_bf16
+  parameters: 245760
   dtype: bf16
   tp_partition: replicated
   pp_partition: sharded
   access_pattern: normalization
   source_id: analytic-shape
   layer_indices: *id001
+  access_stage: mixer_pre
+- name: ffn_norms_bf16
+  parameters: 245760
+  dtype: bf16
+  tp_partition: replicated
+  pp_partition: sharded
+  access_pattern: normalization
+  source_id: analytic-shape
+  layer_indices: *id001
+  access_stage: router
+- name: final_norm_bf16
+  parameters: 4096
+  dtype: bf16
+  tp_partition: replicated
+  pp_partition: sharded
+  access_pattern: output
+  source_id: analytic-shape
 - name: qk_norms_bf16
   parameters: 7680
   dtype: bf16
@@ -368,6 +413,7 @@ weight_components:
   access_pattern: normalization
   source_id: official-fp8-index
   layer_indices: *id002
+  access_stage: mixer_pre
 notes:
 - 'Text-only first-round execution: visual encoder and MTP payload from the checkpoint are excluded.'
 - FP8 block weights and FP32 scale bytes are component-accounted; actual kernel latency is analytical

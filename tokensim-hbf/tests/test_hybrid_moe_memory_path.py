@@ -52,13 +52,118 @@ class HybridMoeMemoryPathTest(unittest.TestCase):
         base = backend.estimate_step_latency([req])
         system.process_step([req], 0.0, base,
                             lm_head_latency_s=backend.last_step["components_us"]["lm_head"] * 1e-6,
-                            expert_ids_by_layer=backend.moe_expert_ids_by_layer)
+                            expert_ids_by_layer=backend.moe_expert_ids_by_layer,
+                            layer_phase_budget_us=backend.last_step["layer_phase_budget_us"],
+                            step_overhead_budget_us=backend.last_step["step_overhead_budget_us"])
         kv_entries = [entry for cache in system.caches for entry in cache.entries.values()
                       if entry.key[0] == "kv_cache"]
         self.assertEqual(len(kv_entries), 10)
         self.assertEqual(sum(entry.bytes for entry in kv_entries), 10_240)
         self.assertEqual(system.stats["logical_kv_write_bytes"], 10_240)
         self.assertEqual(system.stats["logical_state_write_bytes"], 30 * (1 << 20))
+
+    def test_a2_expert_wave_is_consumed_before_eviction(self):
+        model = self.ctx.model("qwen3.5-35b-a3b-fp8")
+        parallel = ParallelConfig(tensor_parallel_size=2, data_parallel_size=4)
+        backend = build_latency_backend(
+            "analytical", device=self.ctx.device("b200_hbf_sram_v1"), model=model,
+            parallel_config=parallel,
+            expert_placement=build_expert_placement(model.moe, parallel,
+                                                    total_layers=model.num_layers),
+        )
+        profile = MemorySystemProfile.from_file(
+            ROOT / "data" / "memory_systems" / "hbf_arch_v1" / "a2_b200_hbf_sram_v1.json"
+        )
+        system = HybridMoeMemorySystem(profile, model, self.ctx.device(profile.device_id),
+                                       tensor_parallel_size=2, tp_rank=0)
+        original_fetch = system._fetch_weight_wave
+        original_consume = system._consume_phase
+        original_touch = system._touch_linear_state
+        pending: list[tuple[int, tuple, int]] = []
+        expert_waves = 0
+
+        def fetch_wave(tiles, ready_s, *, tensor_class="weights"):
+            nonlocal expert_waves
+            if tensor_class == "expert_weights":
+                self.assertFalse(pending, "previous expert wave was not consumed")
+                pending.extend(tiles)
+                expert_waves += 1
+            return original_fetch(tiles, ready_s, tensor_class=tensor_class)
+
+        def consume_phase(cursor, budget_s, tensor_class, **kwargs):
+            if tensor_class == "expert_weights" and pending:
+                self.assertTrue(all(key in system.caches[stack].entries
+                                    for stack, key, _ in pending),
+                                "expert was evicted before its compute phase")
+                pending.clear()
+            return original_consume(cursor, budget_s, tensor_class, **kwargs)
+
+        def touch_state(req, layer, cursor):
+            if layer == 0:
+                self.assertFalse(any(key[0] == "expert_weights"
+                                     for cache in system.caches for key in cache.entries),
+                                 "first mixer ran after expert prefetch")
+            return original_touch(req, layer, cursor)
+
+        system._fetch_weight_wave = fetch_wave
+        system._consume_phase = consume_phase
+        system._touch_linear_state = touch_state
+        req = Request(0, 32, 1, block_size=16)
+        req.scheduled_tokens = 32
+        baseline = backend.estimate_step_latency([req])
+        result = system.process_step(
+            [req], 0.0, baseline,
+            lm_head_latency_s=backend.last_step["lm_head_budget_us"] * 1e-6,
+            expert_ids_by_layer=backend.moe_expert_ids_by_layer,
+            layer_phase_budget_us=backend.last_step["layer_phase_budget_us"],
+            step_overhead_budget_us=backend.last_step["step_overhead_budget_us"],
+        )
+        self.assertFalse(pending)
+        self.assertGreater(expert_waves, model.num_layers)
+        self.assertGreater(result["moe_expert_union_per_layer"]["0"], profile.stacks)
+        self.assertTrue(all(cache.occupancy_bytes <= cache.capacity_bytes
+                            for cache in system.caches))
+
+    def test_a2_long_prefill_tiles_then_decode(self):
+        model = self.ctx.model("qwen3.5-35b-a3b-fp8")
+        parallel = ParallelConfig(tensor_parallel_size=2, data_parallel_size=4)
+        backend = build_latency_backend(
+            "analytical", device=self.ctx.device("b200_hbf_sram_v1"), model=model,
+            parallel_config=parallel,
+            expert_placement=build_expert_placement(model.moe, parallel,
+                                                    total_layers=model.num_layers),
+        )
+        profile = MemorySystemProfile.from_file(
+            ROOT / "data" / "memory_systems" / "hbf_arch_v1" / "a2_b200_hbf_sram_v1.json"
+        )
+        system = HybridMoeMemorySystem(profile, model, self.ctx.device(profile.device_id),
+                                       tensor_parallel_size=2, tp_rank=0)
+        req = Request(0, 2049, 2, block_size=16)
+        req.scheduled_tokens = 2049
+        baseline = backend.estimate_step_latency([req])
+        prefill = system.process_step(
+            [req], 0.0, baseline,
+            lm_head_latency_s=backend.last_step["lm_head_budget_us"] * 1e-6,
+            expert_ids_by_layer=backend.moe_expert_ids_by_layer,
+            layer_phase_budget_us=backend.last_step["layer_phase_budget_us"],
+            step_overhead_budget_us=backend.last_step["step_overhead_budget_us"],
+        )
+        self.assertEqual(prefill["internal_token_tiles"], 2)
+        self.assertLessEqual(prefill["workspace_peak_bytes_per_stack"],
+                             profile.controller_sram_bytes_per_stack)
+        req.generation_idx = 1
+        req.num_computed_tokens = 2049
+        req.scheduled_tokens = 1
+        baseline = backend.estimate_step_latency([req])
+        decode = system.process_step(
+            [req], baseline + prefill["exposed_stall_s"], baseline,
+            lm_head_latency_s=backend.last_step["lm_head_budget_us"] * 1e-6,
+            expert_ids_by_layer=backend.moe_expert_ids_by_layer,
+            layer_phase_budget_us=backend.last_step["layer_phase_budget_us"],
+            step_overhead_budget_us=backend.last_step["step_overhead_budget_us"],
+        )
+        self.assertEqual(decode["internal_token_tiles"], 1)
+        self.assertGreater(system.stats["logical_kv_read_bytes"], 0)
 
     def _run_engine(self, model_id: str, cluster_name: str, profile_name: str,
                     prompt: int, output: int) -> tuple[LLMEngine, Request, list[dict]]:
