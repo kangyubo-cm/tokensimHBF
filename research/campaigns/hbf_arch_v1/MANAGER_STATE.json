@@ -1,6 +1,6 @@
 {
   "campaign": "hbf_arch_v1",
-  "status": "40_P1_cases_approved_M5_registration_requested",
+  "status": "40_P1_cases_registered_24_running_16_pending",
   "baseline_commit": "e0f7390a8fce93c75f25be9cb8bd11b20f480558",
   "plan_version": "1.3",
   "prefix_off_first": true,
@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-24T23:43:33.756797+00:00",
+  "updated_at": "2026-09-24T23:50:44.100151+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -205,12 +205,14 @@
     "pid": 3782894,
     "controller_commit": "b2c2a22e71871c96cd1bd542ca1a23265b95ebbd",
     "batch_registry": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/queue/batches.json",
-    "batch_count": 4,
+    "batch_count": 5,
     "running_cases": 24,
     "worker_pids_unchanged": true,
     "target_workers": 24,
-    "pending_approved_cases": 8,
-    "last_handoff_review": "reviews/M3_PENDING_ONLY_DEPLOYMENT_REVIEW.json"
+    "pending_approved_cases": 16,
+    "last_handoff_review": "reviews/M3_PENDING_ONLY_DEPLOYMENT_REVIEW.json",
+    "registry_sha256": "518b0ce0d1deb9f2e5d882ff9e431e5d710821886d39ba33e66a7eebee71a4d8",
+    "latest_registration_review": "reviews/m5-3ad54a2-approved-registration-after.json"
   },
   "formal_batches": [
     {
@@ -315,7 +317,7 @@
         "b200-off-p1-m5-a2-traceb-q4",
         "b200-off-p1-m5-a3-traceb-q4"
       ],
-      "state": "approved_registration_requested"
+      "state": "all8_pending_registered"
     }
   ],
   "logical_approved_cases": 40,
@@ -444,10 +446,12 @@
       "M6"
     ],
     "worktree": "/home/kyb/HBFidea/session1/m6_integrated",
-    "review_state": "complete_runtime_self_audit_in_progress_not_delivered",
+    "review_state": "concentrated_source_semantics_changes_requested",
     "follow_up_owner": "session1",
     "base_core_commit": "3ad54a292b27639e9cc0f0b843db0a919cc04d84",
     "checkpoint": "/home/kyb/HBFidea/session1/reports/M6_SOURCE_CHECKPOINT.md",
-    "next_action": "session1 delivers complete CED/Engram finite A2/A3 module; manager reviews only new scientific paths"
+    "next_action": "session1 fixes5 concrete source/phase/storage findings as one batch; session2 prepares8 non-executable M6 bindings",
+    "source_commit": "b5a57aa67c87b273cbce805488bef1a4843a6d7a",
+    "review": "reviews/M6_CONCENTRATED_REVIEW.json"
   }
 }

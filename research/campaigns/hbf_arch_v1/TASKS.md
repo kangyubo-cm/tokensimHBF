@@ -1,10 +1,10 @@
 # 当前任务与不可遗忘后续
 
-权威运行状态见 MANAGER_STATE.json。当前逻辑矩阵为128个B200 prefix-off case；已批准40个P1实验组，其中M4/M1/M2共24个运行，M3的8个排队，M5的8个已批准待登记，尚无完整case通过最终验收。唯一dispatcher PID3782894，24个单线程worker上限，192GB RAM预算；服务器本任务全部文件在/home/kyb/HBFidea。此前版本与失败证据保留，不重跑或覆盖冻结输出。
+权威运行状态见 MANAGER_STATE.json。当前逻辑矩阵为128个B200 prefix-off case；已批准40个P1实验组，其中M4/M1/M2共24个运行，M3和M5各8个排队，尚无完整case通过最终验收。唯一dispatcher PID3782894，24个单线程worker上限，192GB RAM预算；服务器本任务全部文件在/home/kyb/HBFidea。此前版本与失败证据保留，不重跑或覆盖冻结输出。
 
 ## 当前分工
-- session1：M5核心已完成集中修正并在经理3ad54a2整合通过；继续M6 CED/Engram完整runtime，必须继承修正后的稀疏历史/评分/通信/有界workspace与无放回selected覆盖。M6来源和25-stage账本已准备，尚无runtime/正式批准。
-- session2：M5一次完整原traceA首请求短pilot及8case最终绑定已由经理复核，approval m5-prefix-off-3ad54a2-20260925-01；将该批追加唯一队列，按空闲slot运行。维护自然完成case的自查/原始证据和归档，旧case不重启。
+- session1：M6候选b5a57aa集中审阅需修正W4A8、压缩latent→index key依赖、Engram反量化/通信与配对页存活、固定prime bucket布局及有界共享topk/candidates；见M6_CONCENTRATED_REVIEW.json，整批修正后交付。M5当前发布保持3ad54a2。
+- session2：M5批准8案已热加载唯一dispatcher，24running/16pending；下一步并行准备M6八格非执行配置，待最终核心通过才pilot与绑定。维护自然完成case的自查/原始证据/归档，旧case不重启。
 - manager：只审完整新批或明确缺陷修复；复用已过且未变的证据。独立复核每个完成case，之后才纳入正式比较。
 
 ## 已完成的进入实验条件
@@ -31,7 +31,7 @@
 
 硬约束澄清：先前探索的“终止未完成M1/M2再换优化版本”方案已撤回，不执行。速度优化只对尚未启动的case和后续新任务生效；dispatcher可在保留所有worker的情况下受控接管，不能把调度器接管扩大成运行case重启。
 
-路由复用优化已只部署给未启动M3：旧7e八格为superseded_unstarted/attempt0，新5f八格pending/attempt0；24个原实验PID、attempt、输出路径与lease ID全部保留，没有worker信号或重跑。这次历史M3切换没有增加科学逻辑case数。现加上M5共40个获批，登记前在live registry仍32个；不能把两个M3版本重复计数。
+路由复用优化已只部署给未启动M3：旧7e八格为superseded_unstarted/attempt0，新5f八格pending/attempt0；24个原实验PID、attempt、输出路径与lease ID全部保留，没有worker信号或重跑。这次历史M3切换没有增加科学逻辑case数。现加上M5共40个获批，live registry已登记40个；不能把两个M3版本重复计数。
 
 M7只读来源支持已完成并交session1复用；尚不是已实现或获批的runtime。
 
