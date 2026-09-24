@@ -60,6 +60,14 @@ class ContractTests(unittest.TestCase):
         case["runtime"]["model_psla_sha256"] = "b" * 64
         case["runtime"]["cluster_sha256"] = "b" * 64
         case["tensor_residency_ledger"]["sha256"] = "b" * 64
+        case["required_observability"] = {
+            "schema_version": "hbf-observability-v1", "status": "frozen",
+            "event_types": ["operator", "resource", "counter", "capability"],
+            "operator_phases": ["prefill", "decode"],
+            "resource_kinds": ["hbf_planes"], "tensor_classes": ["weights"],
+            "counter_names": ["logical_read_bytes"],
+            "required_capabilities": ["model_execution"],
+        }
         case["capability"]["state"] = "supported"
         case["configuration_sha256"] = digest({k: v for k, v in case.items()
                                                 if k != "configuration_sha256"})

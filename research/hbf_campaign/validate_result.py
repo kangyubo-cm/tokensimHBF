@@ -148,6 +148,12 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
                     issue(f"request {rid} E2E differs from timestamps")
                 if plan["output_length"] == 1 and final["tpot_s"] is not None:
                     issue(f"request {rid} one-token TPOT should be null")
+                if plan["output_length"] > 1:
+                    tpot = final["tpot_s"]
+                    if (tpot is None or not math.isfinite(float(tpot)) or tpot < 0
+                            or not _near(tpot, (end - first) / (plan["output_length"] - 1)
+                                         if end is not None and first is not None else None)):
+                        issue(f"request {rid} TPOT differs from subsequent-token interval")
             elif terminal_status == "succeeded":
                 issue(f"request {rid} non-successful final in successful case")
     if planned != expected_requests:
@@ -156,6 +162,7 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
         issue("arrived plus unreached count differs from plan")
     if terminal_status == "succeeded" and (len(arrivals) != planned or succeeded != planned):
         issue("successful case lacks all planned arrivals/completions")
+    event_counts: dict[str, Any] = {}
     event_count_file = output_dir / "event_counts.json"
     if event_count_file.exists():
         event_counts = json.loads(event_count_file.read_text(encoding="utf-8"))
@@ -192,6 +199,8 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
                 issue(f"invalid latency/KV capacity at step {step_count}")
             if case is not None and step["running"] is not None and step["running"] > case["serving"]["max_active_per_replica"]:
                 issue(f"active requests exceed configured cap at step {step_count}")
+    observed_resource_kinds: set[str] = set()
+    observed_tensor_classes: set[str] = set()
     if (output_dir / "memory_and_links.parquet").exists():
         for row in _rows(output_dir / "memory_and_links.parquet"):
             for key in ("logical_read_bytes", "logical_write_bytes", "physical_read_bytes",
@@ -199,10 +208,80 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
                         "exposed_stall_s", "occupancy_bytes"):
                 if row[key] is not None and row[key] < 0:
                     issue(f"negative resource {key} at sequence {row['sequence']}")
+            if case is not None and terminal_status == "succeeded":
+                if not row["source_id"]:
+                    issue(f"resource sequence {row['sequence']} lacks source_id")
+                active = any((row[key] or 0) > 0 for key in (
+                    "logical_read_bytes", "logical_write_bytes", "physical_read_bytes",
+                    "physical_write_bytes", "service_busy_s", "exposed_stall_s",
+                    "occupancy_bytes"))
+                if active and row["status"] == "modeled":
+                    if row["resource_kind"]:
+                        observed_resource_kinds.add(row["resource_kind"])
+                    if row["tensor_class"]:
+                        observed_tensor_classes.add(row["tensor_class"])
+    observed_phases: set[str] = set()
+    observed_counter_names: set[str] = set()
+    observed_capabilities: set[str] = set()
+    if case is not None and terminal_status == "succeeded":
+        obs = case.get("required_observability") or {}
+        if obs.get("status") != "frozen" or obs.get("schema_version") != "hbf-observability-v1":
+            issue("formal observability contract is not frozen")
+        for kind in obs.get("event_types", []):
+            if not (event_counts.get("event_counts") or {}).get(kind, 0):
+                issue(f"required {kind} event stream is empty")
+        operator_file = output_dir / "operators.parquet"
+        if operator_file.exists():
+            for row in _rows(operator_file):
+                if row["phase"]:
+                    observed_phases.add(row["phase"])
+                if not row["operator"] or not row["source_id"] or not row["backend"] or not row["evidence_grade"]:
+                    issue(f"operator sequence {row['sequence']} lacks operator/source/backend/evidence")
+                if row["status"] != "modeled":
+                    issue(f"operator sequence {row['sequence']} status is not modeled")
+                for key in ("flops", "weight_bytes", "kv_bytes", "state_read_bytes",
+                            "state_write_bytes", "activation_bytes"):
+                    value = row[key]
+                    if value is None or not math.isfinite(value) or value < 0:
+                        issue(f"operator sequence {row['sequence']} lacks modeled {key}")
+        for phase in obs.get("operator_phases", []):
+            if phase not in observed_phases:
+                issue(f"required operator phase {phase} absent")
+        for kind in obs.get("resource_kinds", []):
+            if kind not in observed_resource_kinds:
+                issue(f"required active resource kind {kind} absent")
+        for tensor_class in obs.get("tensor_classes", []):
+            if tensor_class not in observed_tensor_classes:
+                issue(f"required active tensor class {tensor_class} absent")
+        counter_file = output_dir / "counters.parquet"
+        if counter_file.exists():
+            for row in _rows(counter_file):
+                value = row["value"]
+                if (row["status"] == "modeled" and row["source_id"]
+                        and value is not None and math.isfinite(value) and value >= 0):
+                    observed_counter_names.add(row["name"])
+        for name in obs.get("counter_names", []):
+            if name not in observed_counter_names:
+                issue(f"required modeled counter {name} absent")
+        capability_file = output_dir / "capability.parquet"
+        if capability_file.exists():
+            for row in _rows(capability_file):
+                if row["status"] in {"modeled", "supported"} and row["source_id"]:
+                    observed_capabilities.add(row["component"])
+                elif row["status"] == "not_modeled" and not row["reason"]:
+                    issue(f"capability {row['component']} not modeled without reason")
+        for component in obs.get("required_capabilities", []):
+            if component not in observed_capabilities:
+                issue(f"required modeled capability {component} absent")
     return {"valid": error_count == 0, "error_count": error_count, "errors": errors,
             "planned_requests": planned, "arrived_requests": len(arrivals),
             "final_requests": len(finals), "unreached_requests": len(unreached),
             "succeeded_requests": succeeded, "arrived_input_tokens": input_total,
             "arrived_output_tokens": output_total,
             "produced_output_tokens": produced_total, "step_count": step_count,
-            "terminal_status": terminal_status}
+            "terminal_status": terminal_status,
+            "observed_operator_phases": sorted(observed_phases),
+            "observed_resource_kinds": sorted(observed_resource_kinds),
+            "observed_tensor_classes": sorted(observed_tensor_classes),
+            "observed_counter_names": sorted(observed_counter_names),
+            "observed_capabilities": sorted(observed_capabilities)}

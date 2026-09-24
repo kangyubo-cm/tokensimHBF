@@ -104,6 +104,38 @@ class WriterTests(unittest.TestCase):
             self.assertEqual((rows[0]["calls"], rows[0]["flops"], rows[0]["bytes"]),
                              (2, 200.0, 80))
 
+    def test_same_shape_keeps_phase_source_and_tensor_bytes_separate(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder)
+            writer = CampaignWriter(output, expected_requests=1)
+            writer(event(1, "request_arrival", 0, 0.0, arrival_s=0.0,
+                         requested_input_tokens=1, requested_output_tokens=1))
+            for seq, phase, source in ((2, "prefill", "table-A"),
+                                       (3, "prefill", "table-A"),
+                                       (4, "decode", "table-A"),
+                                       (5, "decode", "fallback-B")):
+                writer({"schema_version": "hbf-event-v1", "event_type": "operator",
+                        "sequence": seq, "sim_time_s": 0.1 * seq,
+                        "replica_id": 0, "rank_id": 0,
+                        "payload": {"layer": 1, "kind": "gemm", "phase": phase,
+                                    "shape": [8, 16, 32], "precision": "bf16",
+                                    "source_status": "analytical", "source_id": source,
+                                    "calls": 1, "flops": 100.0, "bytes": 40,
+                                    "weight_bytes": 10.0, "kv_bytes": 2.0,
+                                    "state_read_bytes": 4.0, "state_write_bytes": 3.0,
+                                    "activation_bytes": 5.0, "latency_s": 0.01}})
+            writer(event(6, "request_final", 0, 0.6, status="succeeded",
+                         produced_output_tokens=1))
+            writer.close(terminal_status="succeeded")
+            rows = pq.read_table(output / "operators.parquet").to_pylist()
+            self.assertEqual(len(rows), 3)
+            groups = {(row["phase"], row["source_id"]): row for row in rows}
+            self.assertEqual(groups[("prefill", "table-A")]["calls"], 2)
+            self.assertEqual(groups[("prefill", "table-A")]["weight_bytes"], 20.0)
+            self.assertEqual(groups[("prefill", "table-A")]["state_read_bytes"], 8.0)
+            self.assertEqual(groups[("decode", "table-A")]["calls"], 1)
+            self.assertEqual(groups[("decode", "fallback-B")]["calls"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

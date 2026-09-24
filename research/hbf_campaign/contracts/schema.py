@@ -62,6 +62,7 @@ def validate_case(case: dict[str, Any], *, formal: bool = False) -> list[str]:
     trace = case.get("trace") or {}
     serving = case.get("serving") or {}
     runtime = case.get("runtime") or {}
+    observability = case.get("required_observability") or {}
     code = case.get("code") or {}
     mid, aid, tid = model.get("id"), arch.get("id"), trace.get("id")
     if mid not in MODEL_TP_DP:
@@ -124,6 +125,13 @@ def validate_case(case: dict[str, Any], *, formal: bool = False) -> list[str]:
             errors.append("formal case lacks tensor residency ledger SHA256")
         if case.get("capability", {}).get("state") != "supported":
             errors.append("formal case is not marked supported after core review")
+        if (observability.get("schema_version") != "hbf-observability-v1"
+                or observability.get("status") != "frozen"):
+            errors.append("formal case lacks frozen observability requirements")
+        for required_list in ("event_types", "operator_phases", "resource_kinds",
+                              "tensor_classes", "counter_names", "required_capabilities"):
+            if not observability.get(required_list):
+                errors.append(f"formal case lacks {required_list} requirements")
     return errors
 
 
