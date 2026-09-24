@@ -1,0 +1,10 @@
+{
+  "review_scope": "draft contract git identity; synthetic configuration only, no simulation run",
+  "schema_source_sha256": "66c3328c36196afcd0c671d28c0168b3dc50927c3b041c222387769731c63aa3",
+  "actual_git_commit": "ad3f94d20e6b810741f26d2e2e636cbbec987c5f",
+  "actual_git_commit_chars": 40,
+  "errors": [
+    "formal case requires clean integrated code commit"
+  ],
+  "finding": "Git SHA-1 commit must be distinguished from SHA256 profile/config identity"
+}
