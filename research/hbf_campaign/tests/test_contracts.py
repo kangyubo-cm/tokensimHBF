@@ -9,6 +9,7 @@ from pathlib import Path
 from research.hbf_campaign.contracts.schema import (TRACE_EXPECTED, digest,
                                                     validate_case, validate_manifest)
 from research.hbf_campaign.matrix import build_manifest
+from research.hbf_campaign.aggregate import summarize_campaign
 from research.hbf_campaign.trace_plan import audit_plan, prepare_plan
 
 
@@ -50,6 +51,22 @@ class ContractTests(unittest.TestCase):
         modified = copy.deepcopy(self.manifest)
         modified["cases"][0] = copy.deepcopy(modified["cases"][1])
         self.assertTrue(any("repeated model/architecture/trace" in e for e in validate_manifest(modified)))
+
+    def test_aggregate_keeps_all_128_unrun_cells_visible(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            manifest_file = root / "manifest.json"
+            manifest_file.write_text(json.dumps(self.manifest), encoding="utf-8")
+            (root / "results").mkdir()
+            (root / "reviews").mkdir()
+            summary = summarize_campaign(manifest_file=manifest_file,
+                                         results_root=root / "results",
+                                         review_dir=root / "reviews")
+            self.assertEqual(summary["case_count"], 128)
+            self.assertEqual(summary["status_counts"], {"configuration_pending": 128})
+            self.assertEqual(len(summary["comparisons"]), 128)
+            self.assertTrue(all(pair["state"] == "incomplete_pair"
+                                for pair in summary["comparisons"]))
 
     def test_git_sha1_commit_is_distinct_from_sha256_content(self):
         case = copy.deepcopy(self.manifest["cases"][0])

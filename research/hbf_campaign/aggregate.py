@@ -1,0 +1,240 @@
+"""Rebuild a complete 128-cell inventory and reviewed paired comparisons."""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import statistics
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any, Iterable
+
+import pyarrow.parquet as pq
+
+from .contracts.schema import task_run_key, validate_manifest
+from .trace_plan import sha256_file
+
+
+def _read(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _rows(path: Path) -> Iterable[dict[str, Any]]:
+    parquet = pq.ParquetFile(path)
+    for batch in parquet.iter_batches(batch_size=8192):
+        yield from batch.to_pylist()
+
+
+def _percentile(sorted_values: list[float], p: float) -> float | None:
+    if not sorted_values:
+        return None
+    position = (len(sorted_values) - 1) * p
+    low = math.floor(position)
+    high = math.ceil(position)
+    return sorted_values[low] + (sorted_values[high] - sorted_values[low]) * (position - low)
+
+
+def _distribution(values: list[float]) -> dict[str, float | int | None]:
+    values.sort()
+    return {"n": len(values), "mean": statistics.fmean(values) if values else None,
+            **{label: _percentile(values, p) for label, p in
+               (("p50", 0.5), ("p90", 0.9), ("p95", 0.95), ("p99", 0.99))},
+            "max": values[-1] if values else None}
+
+
+def _summarize_attempt(attempt: Path, case: dict[str, Any]) -> dict[str, Any]:
+    requests = attempt / "requests.parquet"
+    if not requests.is_file():
+        raise ValueError(f"{attempt}: requests.parquet absent")
+    window = float(case["trace"]["arrival_window_s"])
+    series = {"ttft_s": [], "tpot_s": [], "e2e_s": []}
+    input_tokens = output_tokens = within_window_output = completed = 0
+    first_phase_completed = later_phase_completed = 0
+    for row in _rows(requests):
+        if row["status"] != "succeeded":
+            continue
+        completed += 1
+        input_tokens += int(row["requested_input_tokens"])
+        output_tokens += int(row["produced_output_tokens"])
+        if row["completion_s"] <= window:
+            within_window_output += int(row["produced_output_tokens"])
+        if row["arrival_s"] <= 0.1 * window:
+            first_phase_completed += 1
+        else:
+            later_phase_completed += 1
+        for field in series:
+            if row[field] is not None:
+                series[field].append(float(row[field]))
+    engine_file = attempt / "engine" / "result_4.0.json"
+    engine = _read(engine_file)
+    duration = float(engine["duration"])
+    overall_window = max(window, duration)
+    metrics = {
+        "planned_requests": case["trace"]["request_count"],
+        "completed_requests": completed,
+        "completion_rate": completed / case["trace"]["request_count"],
+        "input_tokens": input_tokens, "output_tokens": output_tokens,
+        "arrival_window_s": window, "simulated_duration_s": duration,
+        "drain_s": max(0.0, duration - window),
+        "output_tokens_per_arrival_window_s": within_window_output / window,
+        "output_tokens_per_overall_s": output_tokens / overall_window,
+        "input_tokens_per_overall_s": input_tokens / overall_window,
+        "first_10pct_arrival_completed_requests": first_phase_completed,
+        "later_90pct_arrival_completed_requests": later_phase_completed,
+        **{field: _distribution(values) for field, values in series.items()},
+        "energy": engine.get("energy"),
+        "operator_match_type_counts": engine.get("operator_match_type_counts"),
+    }
+    operators = attempt / "operators.parquet"
+    if operators.exists():
+        sources = Counter()
+        phases = Counter()
+        for row in _rows(operators):
+            sources[row["source_id"] or "unknown"] += int(row["calls"] or 0)
+            phases[row["phase"] or "unknown"] += int(row["calls"] or 0)
+        metrics["operator_calls_by_source"] = dict(sources)
+        metrics["operator_calls_by_phase"] = dict(phases)
+    resources = attempt / "memory_and_links.parquet"
+    if resources.exists():
+        traffic: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+        for row in _rows(resources):
+            key = f"{row['resource_kind']}:{row['tensor_class']}"
+            for field in ("logical_read_bytes", "logical_write_bytes", "physical_read_bytes",
+                          "physical_write_bytes", "queue_wait_s", "service_busy_s",
+                          "exposed_stall_s"):
+                if row[field] is not None:
+                    traffic[key][field] += float(row[field])
+        metrics["resource_totals"] = {key: dict(values) for key, values in traffic.items()}
+    return metrics
+
+
+def _reviewed(attempt: Path, case: dict[str, Any], manifest_sha: str,
+              review_file: Path) -> bool:
+    if not review_file.is_file():
+        return False
+    review = _read(review_file)
+    check_file = attempt / "session_check.json"
+    attempt_manifest_file = attempt / "manifest.json"
+    if not check_file.is_file() or not attempt_manifest_file.is_file():
+        return False
+    check = _read(check_file)
+    attempt_manifest = _read(attempt_manifest_file)
+    identity = attempt_manifest.get("identity") or {}
+    return (review.get("state") == "approved" and review.get("reviewer") == "manager"
+            and review.get("manifest_file_sha256") == manifest_sha
+            and review.get("configuration_sha256") == case["configuration_sha256"]
+            and review.get("code_commit") == case["code"]["commit"]
+            and review.get("selected_attempt") == attempt.name
+            and review.get("session_check_sha256") == sha256_file(check_file)
+            and attempt_manifest.get("mode") == "formal"
+            and identity.get("manifest_file_sha256") == manifest_sha
+            and (identity.get("case") or {}).get("configuration_sha256") == case["configuration_sha256"]
+            and check.get("valid") is True
+            and check.get("planned_requests") == case["trace"]["request_count"]
+            and check.get("arrived_input_tokens") == case["trace"]["input_tokens"]
+            and check.get("produced_output_tokens") == case["trace"]["output_tokens"])
+
+
+def summarize_campaign(*, manifest_file: Path, results_root: Path,
+                       review_dir: Path) -> dict[str, Any]:
+    manifest_sha = sha256_file(manifest_file)
+    manifest = _read(manifest_file)
+    problems = validate_manifest(manifest)
+    if problems:
+        raise ValueError("invalid 128-case manifest: " + "; ".join(problems[:10]))
+    cells = []
+    for case in manifest["cases"]:
+        cid = case["case_id"]
+        key = task_run_key("formal", cid, manifest_sha,
+                           case["configuration_sha256"], case["code"]["commit"])
+        base = results_root / cid / key
+        attempts = sorted(base.glob("attempt-*")) if base.is_dir() else []
+        entry: dict[str, Any] = {
+            "case_id": cid, "run_key": key,
+            "priority": case["priority"], "model": case["model"]["id"],
+            "architecture": case["architecture"]["id"], "trace": case["trace"]["id"],
+            "capability_state": case["capability"]["state"],
+            "attempts": [p.name for p in attempts], "metrics": None,
+        }
+        if not attempts:
+            entry["state"] = ("configuration_pending" if case["capability"]["state"] != "supported"
+                              else "not_run")
+        else:
+            review_file = review_dir / f"{key}.json"
+            if len(attempts) > 1:
+                selected = _read(review_file).get("selected_attempt") if review_file.is_file() else None
+                matches = [path for path in attempts if path.name == selected]
+                if len(matches) != 1:
+                    entry["state"] = "multiple_attempts_requires_review_selection"
+                    cells.append(entry)
+                    continue
+                attempt = matches[0]
+            else:
+                attempt = attempts[0]
+            entry["selected_attempt"] = attempt.name
+            status_file, check_file = attempt / "status.json", attempt / "session_check.json"
+            status = _read(status_file) if status_file.exists() else {}
+            check = _read(check_file) if check_file.exists() else {}
+            entry["attempt_state"] = status.get("state", "missing_status")
+            entry["attempt_reason"] = status.get("reason")
+            if status.get("state") != "succeeded":
+                entry["state"] = status.get("state", "failed")
+            elif check.get("valid") is not True:
+                entry["state"] = "failed_session_check"
+            elif not _reviewed(attempt, case, manifest_sha, review_file):
+                entry["state"] = "awaiting_manager_review"
+            else:
+                entry["state"] = "reviewed_succeeded"
+                entry["metrics"] = _summarize_attempt(attempt, case)
+        cells.append(entry)
+    by_cell = {(item["model"], item["architecture"], item["trace"]): item for item in cells}
+    comparisons = []
+    for model in {case["model"]["id"] for case in manifest["cases"]}:
+        for trace in {case["trace"]["id"] for case in manifest["cases"]}:
+            for baseline, candidate in (("A0", "A1"), ("A0", "A2"),
+                                        ("A0", "A3"), ("A2", "A3")):
+                first, second = by_cell[(model, baseline, trace)], by_cell[(model, candidate, trace)]
+                record: dict[str, Any] = {"model": model, "trace": trace,
+                                          "baseline": baseline, "candidate": candidate}
+                if first["state"] == second["state"] == "reviewed_succeeded":
+                    metrics = {}
+                    for metric, field in (("ttft_mean", "ttft_s"), ("tpot_mean", "tpot_s"),
+                                          ("e2e_mean", "e2e_s")):
+                        a = first["metrics"][field]["mean"]
+                        b = second["metrics"][field]["mean"]
+                        metrics[metric + "_ratio"] = b / a if a and b is not None else None
+                    a = first["metrics"]["output_tokens_per_overall_s"]
+                    b = second["metrics"]["output_tokens_per_overall_s"]
+                    metrics["output_throughput_ratio"] = b / a if a else None
+                    record.update({"state": "comparable", "ratios": metrics})
+                else:
+                    record.update({"state": "incomplete_pair", "baseline_state": first["state"],
+                                   "candidate_state": second["state"], "ratios": None})
+                comparisons.append(record)
+    return {"schema_version": "hbf-campaign-aggregate-v1",
+            "manifest_file_sha256": manifest_sha, "case_count": len(cells),
+            "status_counts": dict(Counter(item["state"] for item in cells)),
+            "cells": cells, "comparisons": comparisons,
+            "evidence_scope": "reviewed simulation predictions; no transfer of A6000 real-hardware accuracy"}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--results-root", type=Path, required=True)
+    parser.add_argument("--review-dir", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    summary = summarize_campaign(manifest_file=args.manifest,
+                                 results_root=args.results_root,
+                                 review_dir=args.review_dir)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+                        encoding="utf-8")
+    print(json.dumps({"manifest_file_sha256": summary["manifest_file_sha256"],
+                      "case_count": summary["case_count"],
+                      "status_counts": summary["status_counts"]}))
+
+
+if __name__ == "__main__":
+    main()
