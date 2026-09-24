@@ -271,3 +271,13 @@
 - **证据与影响**：固定官方revision `60d8d70770c6776ff598c94bb586a859a38244f1` 的config/inference代码及46个Safetensors头覆盖69,187张量、159,609,485,896 B；MTP 1,575张量/3,593,787,756 B。主干43层为2个ratio0、21个ratio4、20个ratio128。FP4专家有打包I8物理字节及F8_E8M0 scale；前3层存在I64 token-ID hash表。把固定KV或expert dtype一刀切会显著错算每rank容量和HBF流量。
 - **修复**：新增`deepseek-v4-flash-fp4`固定来源profile及30组模块账本；TP4×DP2/EP1每rank权重40,662,817,564 B，并明确这是不同于官方按expert-ID划分的研究分片。稀疏规格把window128、按ratio增长的压缩KV/indexer缓存、FP32累积态单列；A2/A3有限HBF路径区分顺序索引器读取、最多512个压缩项的选页访问、ratio128全压缩历史、脏状态回写与bounded DMA。成本后端单列压缩、索引、HC、稀疏注意力及转换预算；早期路由使用block hash派生的合成token identity，绝不宣称真实表命中。
 - **验证与限制**：来源张量、dtype、scale、MTP排除和每rank容量按官方头逐项核对；本地小引擎、129-token压缩边界、超tile长prefill及约88k-token稀疏历史DMA波次测试通过。A0/A1缺独立稀疏存储路径时明确拒绝；prefix-on缺全状态快照时明确拒绝。选页均匀占用、FP32 cast/FP8 pack、FP4 B200计算效率仍为grade-D分析假设；尚无HBF实体或此模型真机误差保证，不能在主会话批准前称正式supported。
+
+### M5原型的集中复核修正
+
+- **MoE工作量倍率**：原`SparseAttentionLatencyBackend.estimate_step_latency`直接调用`_moe_layers_stratified`，而helper内部用`_scaled(1/L)`抵消普通调用方的层倍率；M5没有外层`_scaled(L)`导致43层的FLOPs、weight/activation bytes只记成1层，尽管延迟按43层计。现恢复外层倍率；独立矩阵几何算术检查总FLOPs恰为43层。
+- **FP4存储与执行精度**：原模型把FP4专家权重的`nvfp4`存储dtype直接用于计算峰值，实际官方`fp4_gemm`先将BF16输入量化到FP8，是W4A8而非W4A4。新增`nvfp4_a8`计算口径：权重0.5 B/参数、激活1 B/元素、FP8吞吐上限，并单列动态量化/打包分析成本；权重账本仍保持原FP4+scale存储。Indexer的FP4 QAT另保留独立路径，不拿专家W4A8替代。
+- **TP通信缺项与dtype**：原只收费每层attention/MoE两次集合通信；官方Indexer在top-k前还对ratio4层的稠密score做TP all-reduce，共21层。现按每请求`query_tokens×floor(end_pos/4)×2 B`计BF16 score payload，归约在score完成后、top-k前。官方RowParallelLinear/MoE显式把归约张量转FP32，普通86次集合通信按FP32隐藏维度字节计；通信仍使用同一common_fabric_v1。固定形状测试检查两类dtype、次数、字节与顺序。
+- **压缩器部分状态与因果预算**：原ratio128每个decode token都读写整块512KiB FP32状态、每token都做完整pool；现非完成group只写新KV/score行4KiB，边界才读取完整512KiB池化并清空非重叠活态；ratio4重叠层按实际前后半状态更新/复制，prefill按完成组及最后partial状态计。近端缓存只占实际live slots，最大保留容量另列；脏页真实驱逐才产生HBF写回。Projection在依赖读取前，pool和score预算分别与状态/索引器primary访问重叠，score归约再top-k；window与selected核心水平按工作量分预算，保留总和。Indexer score/top-k采用明确的2MiB/stack可配置复用工作区，不把整段稠密score矩阵视为常驻。
+- **压缩KV写读放置**：原`_append_history`把一请求一层的完整组写到`(request_id+layer)%8`单stack，随机选读却均摊到8个stack，凭空获得8路带宽。现缺失页只从原拥有stack分有界DMA波次读取并在消费后重用缓冲。极小冷例1个1KiB组严格从stack2读取1个4KiB物理页，不再变成8页/32KiB；长历史测试保持DMA波次上限。
+
+以上修复只改变M5候选的科学结果，不改已运行M1/M2/M3/M4版本，也不代表M5获得B200/HBF真机校准或正式批量批准。

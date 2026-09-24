@@ -24,9 +24,14 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         super().__init__(profile, model, device, tensor_parallel_size=tensor_parallel_size,
                          tp_rank=tp_rank)
         self.sparse = model.sparse_attention
+        # A fixed score/top-k tile is reused over query subtiles. Dense
+        # prefill score matrices are never parked whole in controller SRAM.
+        self._extra_workspace_bytes_per_stack = self.sparse.score_workspace_bytes_per_stack
+        self._current_workspace_bytes_per_stack += self._extra_workspace_bytes_per_stack
         self.window_valid: dict[tuple, int] = {}
         self.history_entries: dict[tuple, int] = {}
         self.sparse_initialized: set[tuple] = set()
+        self.partial_state_live_slots: dict[tuple, int] = {}
         self.sparse_keys_by_request: dict[int, set[tuple[int, tuple]]] = defaultdict(set)
         self.stats.update({
             "logical_window_read_bytes": 0, "logical_window_write_bytes": 0,
@@ -36,6 +41,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             "logical_compressor_state_write_bytes": 0,
             "logical_hash_table_read_bytes": 0,
             "synthetic_selected_unique_pages": 0,
+            "indexer_score_workspace_reserved_bytes_per_stack": self._extra_workspace_bytes_per_stack,
         })
 
     def _remember(self, req_id: int, stack: int, key: tuple) -> None:
@@ -64,22 +70,58 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             self.stats["logical_hash_table_read_bytes"] += logical_bytes
         return cursor
 
-    def _touch_state(self, req_id: int, layer: int, kind: str,
-                     size: int, cursor: float) -> float:
-        if not size:
-            return cursor
+    def _update_partial_state(
+        self, req_id: int, layer: int, kind: str, *, ratio: int,
+        head_dim: int, overlap: bool, start: int, count: int,
+        is_prefill: bool, cursor: float, pool_budget_s: float,
+    ) -> float:
+        """Persist only the live partial slots; pool only completed groups.
+
+        HBF capacity reservation is the maximum state, but this near-cache
+        object holds only currently live rows. Media writes arise separately
+        when the finite cache evicts a dirty live object.
+        """
+        copies = 2 if overlap else 1
+        slot_bytes = 2 * copies * head_dim * 4  # KV plus score, FP32
+        completed_before = start // ratio
+        completed_after = (start + count) // ratio
+        completed = completed_after - completed_before
+        before_live = (ratio if overlap and completed_before else 0) + start % ratio
+        after_live = (ratio if overlap and completed_after else 0) + (start + count) % ratio
         stack = (req_id + layer) % self.profile.stacks
         key = (kind, req_id, layer)
-        initialized = key in self.sparse_initialized
-        cursor = self._fetch(stack, key, size, cursor, zero_fill=not initialized)
-        self.sparse_initialized.add(key)
-        self._remember(req_id, stack, key)
-        self.caches[stack].touch(key, dirty=True)
-        if initialized:
-            self.stats["logical_compressor_state_read_bytes"] += size
-        self.stats["logical_compressor_state_write_bytes"] += size
+        if self.partial_state_live_slots.get(key, 0) != before_live:
+            raise ConfigurationError(f"non-causal {kind} partial state for request {req_id} layer {layer}")
+        if before_live:
+            cursor = self._fetch(stack, key, before_live * slot_bytes, cursor)
+        if after_live:
+            target_bytes = after_live * slot_bytes
+            if not before_live:
+                cursor = self._fetch(stack, key, target_bytes, cursor, zero_fill=True)
+            elif self.caches[stack].entries[key].bytes != target_bytes:
+                evicted = self.caches[stack].insert(key, target_bytes, dirty=True)
+                self._record_near_occupancy()
+                cursor = self._writeback(stack, evicted, cursor)
+            self.caches[stack].touch(key, dirty=True)
+            self.partial_state_live_slots[key] = after_live
+            self.sparse_initialized.add(key)
+            self._remember(req_id, stack, key)
+        else:
+            self.caches[stack].remove(key)  # completed nonoverlap group has no live tail
+            self.partial_state_live_slots.pop(key, None)
+            self.sparse_initialized.discard(key)
+        pool_read = completed * copies * ratio * slot_bytes
+        if is_prefill:
+            # Vectorized prompt projections materialize every new KV/score
+            # slot on chip; only the final tail/overlap copy remains live for
+            # a future step. This is logical bus work, not an HBF writeback.
+            written = count * slot_bytes + (ratio * slot_bytes if overlap and completed else 0)
+        else:
+            written = count * slot_bytes + (completed * ratio * slot_bytes if overlap else 0)
+        self.stats["logical_compressor_state_read_bytes"] += pool_read
+        self.stats["logical_compressor_state_write_bytes"] += written
         return self._consume_phase(
-            cursor, 0.0, kind, read_bytes=size if initialized else 0, write_bytes=size
+            cursor, pool_budget_s, kind, read_bytes=pool_read, write_bytes=written
         )
 
     def _touch_window(self, req_id: int, layer: int, start: int, count: int,
@@ -155,12 +197,15 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         return cursor
 
     def _read_indexer(self, req_id: int, layer: int, groups: int,
-                      queries: int, cursor: float) -> float:
+                      queries: int, cursor: float, score_budget_s: float = 0.0) -> float:
         if not groups:
-            return cursor
+            return self._consume_phase(cursor, score_budget_s, "indexer_score")
         entry_bytes = self.sparse.indexer_dim * 2
         per_tile = self._history_tile_entries("indexer_cache", entry_bytes)
         stack = (req_id + layer) % self.profile.stacks
+        total_bytes = groups * entry_bytes
+        charged_bytes = 0
+        charged_budget_s = 0.0
         for tile in range(math.ceil(groups / per_tile)):
             valid = min(per_tile, groups - tile * per_tile) * entry_bytes
             key = ("indexer_cache", req_id, layer, tile)
@@ -171,8 +216,14 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             # The score matrix is streamed. Repeated query reads use the
             # primary bus but need not refetch the same tile from HBF.
             read_bytes = valid * queries
-            cursor = self._consume_phase(cursor, 0.0, "indexer_cache",
+            charged_bytes += valid
+            tile_budget_s = (
+                score_budget_s - charged_budget_s if charged_bytes == total_bytes
+                else score_budget_s * valid / total_bytes
+            )
+            cursor = self._consume_phase(cursor, tile_budget_s, "indexer_cache",
                                          read_bytes=read_bytes)
+            charged_budget_s += tile_budget_s
             self.stats["logical_indexer_read_bytes"] += read_bytes
         return cursor
 
@@ -207,34 +258,30 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                          max(1, (old_groups - cached_entries) * entry_bytes))) ** remote_entries))))
             self.stats["synthetic_selected_unique_pages"] += selected_pages
             page_amplification = selected_pages * self.profile.page_bytes / remote_bytes
-            remaining = [remote_bytes // self.profile.stacks
-                         + int(i < remote_bytes % self.profile.stacks)
-                         for i in range(self.profile.stacks)]
+            # _append_history places every tile for this request/layer on one
+            # owning stack. Random selected reads must use that same stack;
+            # spreading them over all eight would invent bandwidth and turn
+            # one cold 1 KiB group into eight separate NAND pages.
+            stack = (req_id + layer) % self.profile.stacks
+            remaining = remote_bytes
             charged_read = 0
             charged_budget_s = 0.0
-            # A transfer wave consumes one bounded DMA chunk per stack before
-            # the following wave can reuse staging/near-cache capacity.
-            while any(remaining):
-                requests = []
-                logical_wave = 0
-                for stack, amount in enumerate(remaining):
-                    take = min(amount, self.profile.pipeline_chunk_bytes)
-                    if not take:
-                        continue
-                    physical = math.ceil(take * page_amplification /
-                                         self.profile.page_bytes) * self.profile.page_bytes
-                    requests.append((stack, "read", take, cursor, None,
-                                     max(physical, math.ceil(take / self.profile.page_bytes)
-                                         * self.profile.page_bytes)))
-                    remaining[stack] -= take
-                    logical_wave += take
-                transfers = self.fabric.transfer_many(requests, aggregate=True)
-                for transfer in transfers:
-                    self._record_reservations(transfer.reservations, "compressed_kv")
-                    self.stats["physical_page_read_bytes"] += transfer.physical_media_bytes
-                    self.stats["h2f_read_bytes"] += transfer.logical_bytes
-                cursor = max(transfer.completion_s for transfer in transfers)
-                final_wave = not any(remaining)
+            # Consume each bounded chunk before another can reuse staging.
+            while remaining:
+                logical_wave = min(remaining, self.profile.pipeline_chunk_bytes)
+                physical = math.ceil(logical_wave * page_amplification /
+                                     self.profile.page_bytes) * self.profile.page_bytes
+                physical = max(physical, math.ceil(logical_wave / self.profile.page_bytes)
+                               * self.profile.page_bytes)
+                transfer = self.fabric.transfer_many(
+                    [(stack, "read", logical_wave, cursor, None, physical)], aggregate=True
+                )[0]
+                self._record_reservations(transfer.reservations, "compressed_kv")
+                self.stats["physical_page_read_bytes"] += transfer.physical_media_bytes
+                self.stats["h2f_read_bytes"] += transfer.logical_bytes
+                cursor = transfer.completion_s
+                remaining -= logical_wave
+                final_wave = remaining == 0
                 bus_share = (gpu_read - charged_read if final_wave
                              else round(gpu_read * logical_wave / remote_bytes))
                 budget_share_s = (budget_s - charged_budget_s if final_wave
@@ -249,32 +296,52 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         return cursor
 
     def _sparse_mixer(self, req_id: int, layer: int, start: int, count: int,
-                      cursor: float, core_s: float) -> float:
+                      cursor: float, phase_s: dict[str, float],
+                      *, is_prefill: bool) -> float:
         spec = self.sparse
         ratio = spec.compress_ratios[layer]
         old_groups = start // ratio if ratio else 0
         new_groups = (start + count) // ratio if ratio else 0
         if ratio:
-            copies = 2 if layer in spec.indexer_layers else 1
-            main_state = 2 * (copies * ratio) * (copies * spec.compressed_dim) * 4
             if layer in spec.indexer_layers:
-                index_state = 2 * (2 * ratio) * (2 * spec.indexer_dim) * 4
-                cursor = self._touch_state(req_id, layer, "indexer_compressor_state",
-                                           index_state, cursor)
-                cursor = self._read_indexer(req_id, layer, old_groups, count, cursor)
+                cursor = self._update_partial_state(
+                    req_id, layer, "indexer_compressor_state", ratio=ratio,
+                    head_dim=spec.indexer_dim, overlap=True,
+                    start=start, count=count, is_prefill=is_prefill,
+                    cursor=cursor, pool_budget_s=phase_s["indexer_pool_us"],
+                )
                 cursor = self._append_history(req_id, layer, "indexer_cache",
                                               old_groups, new_groups, spec.indexer_dim * 2,
                                               cursor)
-            cursor = self._touch_state(req_id, layer, "compressor_state",
-                                       main_state, cursor)
+                cursor = self._read_indexer(
+                    req_id, layer, old_groups, count, cursor,
+                    score_budget_s=phase_s["indexer_score_us"],
+                )
+                cursor = self._consume_phase(
+                    cursor, phase_s["indexer_comm_us"], "indexer_tp_reduce"
+                )
+                cursor = self._consume_phase(
+                    cursor, phase_s["indexer_topk_us"], "indexer_topk"
+                )
+            cursor = self._update_partial_state(
+                req_id, layer, "compressor_state", ratio=ratio,
+                head_dim=spec.compressed_dim,
+                overlap=layer in spec.indexer_layers,
+                start=start, count=count, is_prefill=is_prefill,
+                cursor=cursor, pool_budget_s=phase_s["compressor_pool_us"],
+            )
             cursor = self._append_history(req_id, layer, "compressed_kv",
                                           old_groups, new_groups, spec.compressed_dim * 2,
                                           cursor)
         cursor = self._touch_window(req_id, layer, start, count, cursor,
-                                    core_s * (1 if old_groups == 0 else 0.5))
+                                    phase_s["mixer_window_us"])
         if old_groups:
             cursor = self._selected_compressed(req_id, layer, old_groups, count,
-                                                cursor, core_s * 0.5)
+                                                cursor, phase_s["mixer_selected_us"])
+        else:
+            cursor = self._consume_phase(
+                cursor, phase_s["mixer_selected_us"], "compressed_sparse_attention"
+            )
         return cursor
 
     def process_step(
@@ -287,7 +354,9 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         if not requests:
             return {"exposed_stall_s": 0.0}
         keys = (
-            "mixer_pre_us", "compressor_us", "indexer_us", "mixer_core_us",
+            "mixer_pre_us", "compressor_projection_us", "compressor_pool_us",
+            "indexer_projection_us", "indexer_pool_us", "indexer_score_us",
+            "indexer_comm_us", "indexer_topk_us", "mixer_window_us", "mixer_selected_us",
             "mixer_post_us", "mixer_comm_us", "ffn_router_us", "ffn_expert_us",
             "ffn_shared_us", "ffn_comm_us",
         )
@@ -332,17 +401,25 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                     layer, "mixer_pre", cursor, budget["mixer_pre_us"] * fraction * 1e-6
                 )
                 cursor = self._run_fixed_stage(
-                    layer, "indexer", cursor, budget["indexer_us"] * fraction * 1e-6
+                    layer, "indexer", cursor, budget["indexer_projection_us"] * fraction * 1e-6
                 )
                 cursor = self._run_fixed_stage(
-                    layer, "compressor", cursor, budget["compressor_us"] * fraction * 1e-6
+                    layer, "compressor", cursor,
+                    budget["compressor_projection_us"] * fraction * 1e-6
                 )
                 cursor = self._run_fixed_stage(layer, "mixer_core", cursor, 0.0)
-                core_s = budget["mixer_core_us"] * fraction * 1e-6
                 for req, count, position in members:
+                    phase_s = {
+                        key: budget[key] * count / total_tokens * 1e-6
+                        for key in (
+                            "compressor_pool_us", "indexer_pool_us", "indexer_score_us",
+                            "indexer_comm_us", "indexer_topk_us", "mixer_window_us",
+                            "mixer_selected_us",
+                        )
+                    }
                     cursor = self._sparse_mixer(
-                        req.id, layer, position, count, cursor,
-                        core_s * count / token_count,
+                        req.id, layer, position, count, cursor, phase_s,
+                        is_prefill=req.is_prefill,
                     )
                 cursor = self._run_fixed_stage(
                     layer, "mixer_post", cursor, budget["mixer_post_us"] * fraction * 1e-6
@@ -403,6 +480,21 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         result["sparse_access_status"] = (
             f"analytical_{self.sparse.selection_policy}_no_cross_step_selection_cache"
         )
+        max_context = max(int(req.num_computed_tokens) + int(req.step_tokens)
+                          for req in requests)
+        score_columns = max_context // min(
+            self.sparse.compress_ratios[layer]
+            for layer in self.sparse.indexer_layers
+        ) if self.sparse.indexer_layers else 0
+        score_bytes_per_query = (score_columns * 2
+                                 + self.sparse.indexer_topk * (2 + 4))
+        score_capacity = self._extra_workspace_bytes_per_stack * self.profile.stacks
+        result["indexer_score_workspace_reserved_bytes_per_stack"] = (
+            self._extra_workspace_bytes_per_stack
+        )
+        result["indexer_score_query_subtile_tokens_max"] = max(
+            1, score_capacity // max(1, score_bytes_per_query)
+        )
         return result
 
     def release_request(self, request_id: int) -> None:
@@ -411,6 +503,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             self.caches[stack].remove(key)
             self.window_valid.pop(key, None)
             self.sparse_initialized.discard(key)
+            self.partial_state_live_slots.pop(key, None)
         for identity in list(self.history_entries):
             if identity[1] == request_id:
                 del self.history_entries[identity]

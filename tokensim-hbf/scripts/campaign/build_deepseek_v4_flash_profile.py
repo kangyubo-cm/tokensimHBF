@@ -251,9 +251,10 @@ def build() -> tuple[dict, dict, dict]:
             "q_lora_rank": config["q_lora_rank"], "o_lora_rank": config["o_lora_rank"],
             "o_groups": config["o_groups"],
             "selection_policy": "uniform_page_occupancy",
+            "score_workspace_bytes_per_stack": 2097152,
         },
         "dtype": "fp8_block", "activation_dtype": "bf16", "kv_cache_dtype": "bf16",
-        "module_dtypes": {"attention": "fp8_block", "routed_expert": "nvfp4",
+        "module_dtypes": {"attention": "fp8_block", "routed_expert": "nvfp4_a8",
                           "shared_expert": "fp8_block", "router": "fp32",
                           "embedding": "bf16", "lm_head": "bf16"},
         "shared_expert_intermediate_size": config["moe_intermediate_size"],
@@ -275,9 +276,11 @@ def build() -> tuple[dict, dict, dict]:
             "First three layers use a deterministic block-hash-derived synthetic token identity in place of unavailable real token IDs and tid2eid table values; later layers use independent uniform top-k.",
             "MTP payload is excluded; per-expert TP4 sharding is a research deployment map, unlike the source inference example's expert-ID partition.",
             "FP4 expert weights are packed two values per I8 storage byte with F8_E8M0 scales; other FP8, BF16, F32 and I64 modules retain exact header bytes.",
-            "B200 FP4 expert compute uses the native NVFP4 pipe with separate scale-byte accounting; dynamic FP8 activation quantization/FP4 input packing has a grade-D conversion component. BF16-stored compressor/router matrices executing in FP32 use an analytical GEMM/cast proxy, not measured kernels.",
-            "Source inference buffers use BF16 local/compressed/indexer caches; compressor accumulators are FP32. Within-step compressed groups are treated as on-chip while HBF reads only prior completed groups.",
-            "Random selected-page reuse uses deterministic uniform occupancy and bounded staging, not actual index scores or measured B200/HBF behavior. Prefix-on snapshots remain mandatory later.",
+            "Expert storage is packed FP4 with scales, while source fp4_gemm quantizes activations to FP8: W4A8 uses the FP8 throughput ceiling pending a measured B200 kernel, not the W4A4 NVFP4 peak. Indexer FP4 QAT is a separate analytical path.",
+            "Source RowParallelLinear/MoE reductions use FP32 payloads; index_score is BF16 at its TP all-reduce before top-k. The score matrix uses 2 MiB/stack reserved reusable query/top-k tiles, not a whole-context allocation.",
+            "BF16-stored compressor/router matrices executing in FP32 use an analytical GEMM/cast proxy. FP32 compressor/indexer partial state touches live rows only; pooling and overlap copy occur on completed groups. Reserved state capacity is not actual near-cache live bytes or HBF writeback.",
+            "Source inference buffers use BF16 local/compressed/indexer caches. Within-step compressed groups are consumed on chip; prior-group HBF reads stay on the same owning stack as their writes and pass bounded DMA staging.",
+            "Random selected-page reuse uses deterministic uniform occupancy, not actual index scores or measured B200/HBF behavior. Prefix-on snapshots remain mandatory later.",
         ],
     }
     psla = {"name": MODEL_ID, "model": MODEL_ID, "qps": 4,
@@ -399,6 +402,15 @@ def main() -> None:
                                      "storage_dtype": "fp32", "tp_rule": "replicated",
                                      "backing_tier": "hbf", "live_interval": "request_arrival_to_completion",
                                      "source_id": "official-v4-inference", "evidence_grade": "B"})
+            for stack in range(memory_profile["stacks"]):
+                rows.append({"rank_id": rank_id, "tp_rank": tp_rank,
+                             "tensor_class": "indexer_score_workspace",
+                             "tensor": f"stack_{stack}_bounded_score_topk_tile",
+                             "rank_reserved_bytes_per_stack": sparse.score_workspace_bytes_per_stack,
+                             "cache_tier": "hbm_workspace" if arch == "a3" else "controller_sram",
+                             "live_interval": "reused_query_subtile_only",
+                             "status": "reserved_peak_temporary_not_persistent_cache",
+                             "source_id": "tp4-research-layout", "evidence_grade": "D"})
             ranks.append({"rank_id": rank_id, "tp_rank": tp_rank,
                           "dp_rank": rank_id // 4,
                           "weight_bytes": sum(row["rank_stored_bytes"] for row in rows
@@ -407,6 +419,7 @@ def main() -> None:
                           "local_window_bytes_per_request_max": sparse.local_window_bytes("bf16"),
                           "compressed_history_bytes_per_token_approx": sparse.approximate_history_bytes_per_token("bf16"),
                           "activation_workspace_minimum_bytes_per_token": sparse.hyperconnection_streams * model.hidden_size * 2,
+                          "indexer_score_workspace_reserved_bytes_per_stack": sparse.score_workspace_bytes_per_stack,
                           "rows": rows})
         bundle = {"schema_version": "hbf-residency-bundle-v1",
                   "status": "local_fixture_passed_manager_review_pending",

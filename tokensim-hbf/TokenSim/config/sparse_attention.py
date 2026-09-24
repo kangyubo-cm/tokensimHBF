@@ -26,6 +26,7 @@ class SparseAttentionSpec:
     o_lora_rank: int = 0
     o_groups: int = 1
     selection_policy: str = "uniform_page_occupancy"
+    score_workspace_bytes_per_stack: int = 2097152
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "compress_ratios", tuple(int(v) for v in self.compress_ratios))
@@ -50,6 +51,8 @@ class SparseAttentionSpec:
             raise ConfigurationError("hash router layer count exceeds model layers")
         if self.selection_policy != "uniform_page_occupancy":
             raise ConfigurationError("unsupported sparse selection policy")
+        if self.score_workspace_bytes_per_stack < 1:
+            raise ConfigurationError("sparse score workspace per stack must be positive")
 
     @classmethod
     def from_mapping(cls, raw: Mapping[str, Any]) -> "SparseAttentionSpec":

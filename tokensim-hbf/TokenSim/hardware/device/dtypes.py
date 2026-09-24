@@ -32,6 +32,9 @@ _DTYPE_ALIASES = {
     "int4_wo": "int4_wo",
     "nvfp4": "nvfp4",
     "fp4": "nvfp4",
+    # E2M1 packed FP4 weights with FP8 activations: use the FP8 throughput
+    # ceiling unless a measured W4A8 kernel is supplied.
+    "nvfp4_a8": "nvfp4_a8",
     # 4-bit weights with fp8 activations (TRT-LLM w4a8 AWQ / FP8 kernels).
     "int4_a8": "int4_a8",
     "w4a8": "int4_a8",
@@ -61,6 +64,7 @@ _DTYPE_BYTES = {
     "int4": 0.5,
     "int4_wo": 0.5,
     "nvfp4": 0.5,
+    "nvfp4_a8": 0.5,
     "int4_a8": 0.5,
     "mxfp4": 0.5,
     "mxfp4_wo": 0.5,
@@ -81,6 +85,7 @@ _COMPUTE_DTYPE = {
     "int4": "int4",
     "int4_wo": "fp16",
     "nvfp4": "nvfp4",
+    "nvfp4_a8": "fp8",
     "int4_a8": "fp8",
     "mxfp4": "nvfp4",
     "mxfp4_wo": "fp16",

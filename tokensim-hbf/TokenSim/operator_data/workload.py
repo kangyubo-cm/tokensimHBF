@@ -39,7 +39,7 @@ def activation_bytes_for(dtype: str) -> float:
     canonical = normalize_dtype(dtype)
     if canonical.endswith("_wo"):
         return dtype_bytes(ACTIVATION_DTYPE_FOR_WEIGHT_ONLY)
-    if canonical in {"int4", "nvfp4", "mxfp4", "int4_a8"}:
+    if canonical in {"int4", "nvfp4", "nvfp4_a8", "mxfp4", "int4_a8"}:
         # 4-bit activations are not used for LLM inference; these formats pair
         # 4-bit weights with fp8 activations.
         return 1.0

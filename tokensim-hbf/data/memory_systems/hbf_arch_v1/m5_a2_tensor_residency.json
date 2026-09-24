@@ -19,6 +19,7 @@
       "local_window_bytes_per_request_max": 5636096,
       "compressed_history_bytes_per_token_approx": 6880,
       "activation_workspace_minimum_bytes_per_token": 32768,
+      "indexer_score_workspace_reserved_bytes_per_stack": 2097152,
       "rows": [
         {
           "rank_id": 0,
@@ -3751,6 +3752,102 @@
           "live_interval": "request_arrival_to_completion",
           "source_id": "official-v4-inference",
           "evidence_grade": "B"
+        },
+        {
+          "rank_id": 0,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_0_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 0,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_1_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 0,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_2_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 0,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_3_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 0,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_4_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 0,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_5_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 0,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_6_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 0,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_7_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
         }
       ]
     },
@@ -3763,6 +3860,7 @@
       "local_window_bytes_per_request_max": 5636096,
       "compressed_history_bytes_per_token_approx": 6880,
       "activation_workspace_minimum_bytes_per_token": 32768,
+      "indexer_score_workspace_reserved_bytes_per_stack": 2097152,
       "rows": [
         {
           "rank_id": 1,
@@ -7495,6 +7593,102 @@
           "live_interval": "request_arrival_to_completion",
           "source_id": "official-v4-inference",
           "evidence_grade": "B"
+        },
+        {
+          "rank_id": 1,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_0_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 1,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_1_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 1,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_2_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 1,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_3_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 1,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_4_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 1,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_5_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 1,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_6_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 1,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_7_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
         }
       ]
     },
@@ -7507,6 +7701,7 @@
       "local_window_bytes_per_request_max": 5636096,
       "compressed_history_bytes_per_token_approx": 6880,
       "activation_workspace_minimum_bytes_per_token": 32768,
+      "indexer_score_workspace_reserved_bytes_per_stack": 2097152,
       "rows": [
         {
           "rank_id": 2,
@@ -11239,6 +11434,102 @@
           "live_interval": "request_arrival_to_completion",
           "source_id": "official-v4-inference",
           "evidence_grade": "B"
+        },
+        {
+          "rank_id": 2,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_0_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 2,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_1_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 2,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_2_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 2,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_3_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 2,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_4_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 2,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_5_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 2,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_6_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 2,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_7_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
         }
       ]
     },
@@ -11251,6 +11542,7 @@
       "local_window_bytes_per_request_max": 5636096,
       "compressed_history_bytes_per_token_approx": 6880,
       "activation_workspace_minimum_bytes_per_token": 32768,
+      "indexer_score_workspace_reserved_bytes_per_stack": 2097152,
       "rows": [
         {
           "rank_id": 3,
@@ -14983,6 +15275,102 @@
           "live_interval": "request_arrival_to_completion",
           "source_id": "official-v4-inference",
           "evidence_grade": "B"
+        },
+        {
+          "rank_id": 3,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_0_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 3,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_1_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 3,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_2_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 3,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_3_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 3,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_4_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 3,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_5_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 3,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_6_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 3,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_7_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
         }
       ]
     },
@@ -14995,6 +15383,7 @@
       "local_window_bytes_per_request_max": 5636096,
       "compressed_history_bytes_per_token_approx": 6880,
       "activation_workspace_minimum_bytes_per_token": 32768,
+      "indexer_score_workspace_reserved_bytes_per_stack": 2097152,
       "rows": [
         {
           "rank_id": 4,
@@ -18727,6 +19116,102 @@
           "live_interval": "request_arrival_to_completion",
           "source_id": "official-v4-inference",
           "evidence_grade": "B"
+        },
+        {
+          "rank_id": 4,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_0_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 4,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_1_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 4,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_2_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 4,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_3_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 4,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_4_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 4,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_5_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 4,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_6_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 4,
+          "tp_rank": 0,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_7_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
         }
       ]
     },
@@ -18739,6 +19224,7 @@
       "local_window_bytes_per_request_max": 5636096,
       "compressed_history_bytes_per_token_approx": 6880,
       "activation_workspace_minimum_bytes_per_token": 32768,
+      "indexer_score_workspace_reserved_bytes_per_stack": 2097152,
       "rows": [
         {
           "rank_id": 5,
@@ -22471,6 +22957,102 @@
           "live_interval": "request_arrival_to_completion",
           "source_id": "official-v4-inference",
           "evidence_grade": "B"
+        },
+        {
+          "rank_id": 5,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_0_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 5,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_1_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 5,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_2_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 5,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_3_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 5,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_4_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 5,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_5_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 5,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_6_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 5,
+          "tp_rank": 1,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_7_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
         }
       ]
     },
@@ -22483,6 +23065,7 @@
       "local_window_bytes_per_request_max": 5636096,
       "compressed_history_bytes_per_token_approx": 6880,
       "activation_workspace_minimum_bytes_per_token": 32768,
+      "indexer_score_workspace_reserved_bytes_per_stack": 2097152,
       "rows": [
         {
           "rank_id": 6,
@@ -26215,6 +26798,102 @@
           "live_interval": "request_arrival_to_completion",
           "source_id": "official-v4-inference",
           "evidence_grade": "B"
+        },
+        {
+          "rank_id": 6,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_0_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 6,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_1_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 6,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_2_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 6,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_3_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 6,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_4_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 6,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_5_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 6,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_6_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 6,
+          "tp_rank": 2,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_7_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
         }
       ]
     },
@@ -26227,6 +26906,7 @@
       "local_window_bytes_per_request_max": 5636096,
       "compressed_history_bytes_per_token_approx": 6880,
       "activation_workspace_minimum_bytes_per_token": 32768,
+      "indexer_score_workspace_reserved_bytes_per_stack": 2097152,
       "rows": [
         {
           "rank_id": 7,
@@ -29959,6 +30639,102 @@
           "live_interval": "request_arrival_to_completion",
           "source_id": "official-v4-inference",
           "evidence_grade": "B"
+        },
+        {
+          "rank_id": 7,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_0_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 7,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_1_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 7,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_2_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 7,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_3_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 7,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_4_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 7,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_5_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 7,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_6_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
+        },
+        {
+          "rank_id": 7,
+          "tp_rank": 3,
+          "tensor_class": "indexer_score_workspace",
+          "tensor": "stack_7_bounded_score_topk_tile",
+          "rank_reserved_bytes_per_stack": 2097152,
+          "cache_tier": "controller_sram",
+          "live_interval": "reused_query_subtile_only",
+          "status": "reserved_peak_temporary_not_persistent_cache",
+          "source_id": "tp4-research-layout",
+          "evidence_grade": "D"
         }
       ]
     }

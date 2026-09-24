@@ -26,9 +26,15 @@ class SparseMoeMemoryPathTest(unittest.TestCase):
             rows.append({
                 "layer": layer,
                 "mixer_pre_us": 3.0,
-                "compressor_us": 2.0 if ratio else 0.0,
-                "indexer_us": 2.0 if ratio == 4 else 0.0,
-                "mixer_core_us": 4.0,
+                "compressor_projection_us": 2.0 if ratio else 0.0,
+                "compressor_pool_us": 0.0,
+                "indexer_projection_us": 2.0 if ratio == 4 else 0.0,
+                "indexer_pool_us": 0.0,
+                "indexer_score_us": 0.5 if ratio == 4 else 0.0,
+                "indexer_comm_us": 0.0,
+                "indexer_topk_us": 0.5 if ratio == 4 else 0.0,
+                "mixer_window_us": 4.0 if not ratio else 2.0,
+                "mixer_selected_us": 2.0 if ratio else 0.0,
                 "mixer_post_us": 3.0,
                 "mixer_comm_us": 1.0,
                 "ffn_router_us": 1.0,
@@ -141,6 +147,12 @@ class SparseMoeMemoryPathTest(unittest.TestCase):
                          21 * (prompt // 4) * 256)
         self.assertLessEqual(result["workspace_peak_bytes_per_stack"],
                              profile.controller_sram_bytes_per_stack)
+        self.assertEqual(result["indexer_score_workspace_reserved_bytes_per_stack"],
+                         2 << 20)
+        score_columns = prompt // 4
+        score_per_query = score_columns * 2 + 512 * (2 + 4)
+        self.assertLessEqual(result["indexer_score_query_subtile_tokens_max"]
+                             * score_per_query, (2 << 20) * profile.stacks)
 
     def test_long_context_sparse_selection_uses_bounded_dma_waves(self):
         model = self.ctx.model("deepseek-v4-flash-fp4")
@@ -171,6 +183,127 @@ class SparseMoeMemoryPathTest(unittest.TestCase):
                          512 * queries * 1024)
         self.assertGreaterEqual(system.stats["physical_page_read_bytes"],
                                 old_groups * 1024)
+
+    def test_one_cold_compressed_group_reads_one_page_from_owner_stack(self):
+        model = self.ctx.model("deepseek-v4-flash-fp4")
+        profile = MemorySystemProfile.from_file(
+            ROOT / "data/memory_systems/hbf_arch_v1/a2_b200_hbf_sram_v1.json"
+        )
+        system = SparseMoeMemorySystem(
+            profile, model, self.ctx.device(profile.device_id),
+            tensor_parallel_size=4, tp_rank=0,
+        )
+        captured = []
+        original = system.fabric.transfer_many
+
+        def observe(requests, **kwargs):
+            captured.extend(requests)
+            return original(requests, **kwargs)
+
+        system.fabric.transfer_many = observe
+        # One previously completed group was written to (req0+layer2)%8=2
+        # and has since been evicted from the near cache.
+        system._selected_compressed(0, 2, 1, 1, 0.0, 0.0001)
+        self.assertEqual(len(captured), 1)
+        self.assertEqual((captured[0][0], captured[0][2], captured[0][5]),
+                         (2, 1024, 4096))
+        self.assertEqual(system.stats["physical_page_read_bytes"], 4096)
+        self.assertEqual(system.stats["logical_compressed_read_bytes"], 1024)
+
+    def test_partial_compressor_updates_only_live_rows_and_pools_on_boundary(self):
+        model = self.ctx.model("deepseek-v4-flash-fp4")
+        profile = MemorySystemProfile.from_file(
+            ROOT / "data/memory_systems/hbf_arch_v1/a2_b200_hbf_sram_v1.json"
+        )
+        system = SparseMoeMemorySystem(
+            profile, model, self.ctx.device(profile.device_id),
+            tensor_parallel_size=4, tp_rank=0,
+        )
+        cursor = system._update_partial_state(
+            0, 3, "compressor_state", ratio=128, head_dim=512,
+            overlap=False, start=0, count=1, is_prefill=False,
+            cursor=0.0, pool_budget_s=0.0,
+        )
+        key = ("compressor_state", 0, 3)
+        stack = (0 + 3) % profile.stacks
+        self.assertEqual(system.caches[stack].entries[key].bytes, 4096)
+        self.assertEqual(system.stats["logical_compressor_state_read_bytes"], 0)
+        self.assertEqual(system.stats["logical_compressor_state_write_bytes"], 4096)
+        cursor = system._update_partial_state(
+            0, 3, "compressor_state", ratio=128, head_dim=512,
+            overlap=False, start=1, count=1, is_prefill=False,
+            cursor=cursor, pool_budget_s=0.0,
+        )
+        self.assertEqual(system.caches[stack].entries[key].bytes, 8192)
+        self.assertEqual(system.stats["logical_compressor_state_read_bytes"], 0)
+        cursor = system._update_partial_state(
+            0, 3, "compressor_state", ratio=128, head_dim=512,
+            overlap=False, start=2, count=125, is_prefill=True,
+            cursor=cursor, pool_budget_s=0.0,
+        )
+        self.assertEqual(system.caches[stack].entries[key].bytes, 127 * 4096)
+        cursor = system._update_partial_state(
+            0, 3, "compressor_state", ratio=128, head_dim=512,
+            overlap=False, start=127, count=1, is_prefill=False,
+            cursor=cursor, pool_budget_s=0.001,
+        )
+        self.assertEqual(system.stats["logical_compressor_state_read_bytes"], 128 * 4096)
+        self.assertNotIn(key, system.caches[stack].entries)
+        self.assertEqual(system.stats["physical_page_write_bytes"], 0)
+
+        cursor = system._update_partial_state(
+            0, 2, "compressor_state", ratio=4, head_dim=512,
+            overlap=True, start=0, count=3, is_prefill=False,
+            cursor=cursor, pool_budget_s=0.0,
+        )
+        cursor = system._update_partial_state(
+            0, 2, "compressor_state", ratio=4, head_dim=512,
+            overlap=True, start=3, count=1, is_prefill=False,
+            cursor=cursor, pool_budget_s=0.001,
+        )
+        overlap_key = ("compressor_state", 0, 2)
+        overlap_stack = (0 + 2) % profile.stacks
+        self.assertEqual(system.caches[overlap_stack].entries[overlap_key].bytes, 4 * 8192)
+        self.assertEqual(system.stats["logical_compressor_state_read_bytes"],
+                         128 * 4096 + 2 * 4 * 8192)
+
+    def test_indexer_score_waits_for_history_then_reduces_before_topk(self):
+        model = self.ctx.model("deepseek-v4-flash-fp4")
+        profile = MemorySystemProfile.from_file(
+            ROOT / "data/memory_systems/hbf_arch_v1/a2_b200_hbf_sram_v1.json"
+        )
+        system = SparseMoeMemorySystem(
+            profile, model, self.ctx.device(profile.device_id),
+            tensor_parallel_size=4, tp_rank=0,
+        )
+        budgets = self.budgets(model)
+        baseline = sum(sum(value for key, value in row.items() if key.endswith("_us"))
+                       for row in budgets) * 1e-6
+        req = Request(0, 4, 2, block_size=16)
+        req.scheduled_tokens = 4
+        first = system.process_step([req], 0.0, baseline,
+                                    layer_phase_budget_us=budgets,
+                                    step_overhead_budget_us=0.0)
+        start = baseline + first["exposed_stall_s"]
+        seen = []
+        original = system._consume_phase
+
+        def observe(cursor, budget_s, tensor_class, **kwargs):
+            seen.append(tensor_class)
+            return original(cursor, budget_s, tensor_class, **kwargs)
+
+        system._consume_phase = observe
+        phase_s = {key: budgets[2][key] * 1e-6 for key in (
+            "compressor_pool_us", "indexer_pool_us", "indexer_score_us",
+            "indexer_comm_us", "indexer_topk_us", "mixer_window_us",
+            "mixer_selected_us",
+        )}
+        system._sparse_mixer(0, 2, 4, 1, start, phase_s, is_prefill=False)
+        required = ("indexer_compressor_state", "indexer_cache",
+                    "indexer_tp_reduce", "indexer_topk", "compressor_state",
+                    "window_kv", "compressed_kv")
+        self.assertTrue(all(kind in seen for kind in required))
+        self.assertEqual(tuple(sorted(required, key=seen.index)), required)
 
 
 if __name__ == "__main__":

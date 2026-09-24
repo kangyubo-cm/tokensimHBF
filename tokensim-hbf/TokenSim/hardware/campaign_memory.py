@@ -246,6 +246,7 @@ class HbfSramMemorySystem:
         self._step_resources: dict[tuple[str, str], dict[str, Any]] = {}
         self._step_phase = "unknown"
         self._current_workspace_bytes_per_stack = profile.staging_reserved_bytes_per_stack
+        self._extra_workspace_bytes_per_stack = 0
         self.near_occupancy_peak_bytes_per_stack = [0] * profile.stacks
 
     def _record_near_occupancy(self) -> None:
@@ -375,6 +376,7 @@ class HbfSramMemorySystem:
             p.controller_sram_bytes_per_stack - p.staging_reserved_bytes_per_stack - p.weight_tile_bytes
             if p.mode == "hbf_sram" else p.hbm_cache_bytes_per_stack - p.weight_tile_bytes
         )
+        remaining_per_stack -= self._extra_workspace_bytes_per_stack
         limit = remaining_per_stack * p.stacks // self.activation_workspace_bytes_per_token
         if limit < 1:
             raise WorkspaceInfeasibleError(
@@ -521,6 +523,7 @@ class HbfSramMemorySystem:
             p.staging_reserved_bytes_per_stack + activation_workspace
             if p.mode == "hbf_sram" else activation_workspace
         )
+        workspace += self._extra_workspace_bytes_per_stack
         cache_capacity = self.near_bytes_per_stack - workspace
         if cache_capacity < p.weight_tile_bytes:
             raise WorkspaceInfeasibleError(

@@ -14,7 +14,9 @@ from TokenSim.config.parallel_config import ParallelConfig
 from TokenSim.config.psla_config import PSLAConfig
 from TokenSim.errors import ConfigurationError
 from TokenSim.hardware import HardwareContext
+from TokenSim.hardware.device import dtype_bytes
 from TokenSim.latency import build_latency_backend
+from TokenSim.operator_data.workload import activation_bytes_for
 from TokenSim.llm.llm_engine import LLMEngine
 from TokenSim.llm.llm_request import Request, reset_g_time
 from TokenSim.moe.routing import ExpertRouting
@@ -46,6 +48,13 @@ class DeepSeekV4FlashProfileTest(unittest.TestCase):
         self.assertEqual(components["routed_experts_fp4"].parameters, 277025390592)
         self.assertEqual(components["routed_experts_fp4"].scale_bytes, 8657043456)
         self.assertEqual(components["hash_route_table_i64"].global_stored_bytes, 18616320)
+        self.assertEqual(components["routed_experts_fp4"].dtype, "nvfp4")
+        self.assertEqual(model.module_dtype("routed_expert"), "nvfp4_a8")
+        self.assertEqual(dtype_bytes("nvfp4_a8"), 0.5)
+        self.assertEqual(activation_bytes_for("nvfp4_a8"), 1.0)
+        device = self.ctx.device("b200_hbf_sram_v1")
+        self.assertEqual(device.peak_compute_for("nvfp4_a8").value,
+                         device.peak_compute_for("fp8").value)
         self.assertGreater(
             components["compressor_r4_weights_bf16"].global_stored_bytes / 21,
             components["compressor_r128_weights_bf16"].global_stored_bytes / 20,
@@ -56,6 +65,102 @@ class DeepSeekV4FlashProfileTest(unittest.TestCase):
         summary = model.to_dict()
         self.assertEqual(summary["sparse_compressed_history_bytes_per_token_approx"], 6880)
         self.assertEqual(summary["sparse_compressor_state_bytes_per_request"], 12206080)
+
+    def test_moe_work_accounting_has_all_43_layers(self):
+        model = self.ctx.model("deepseek-v4-flash-fp4")
+        parallel = ParallelConfig(tensor_parallel_size=4, data_parallel_size=2)
+        backend = build_latency_backend(
+            "analytical", device=self.ctx.device("b200_hbf_sram_v1"),
+            model=model, parallel_config=parallel,
+        )
+        actual_moe_flops = []
+        original = backend._moe_layers_stratified
+
+        def observe(requests):
+            before = backend._step_work["flops"]
+            result = original(requests)
+            actual_moe_flops.append(backend._step_work["flops"] - before)
+            return result
+
+        backend._moe_layers_stratified = observe
+        req = Request(0, 16, 1, block_size=16)
+        req.scheduled_tokens = 16
+        backend.estimate_step_latency([req])
+        expected = (43 * 16 * model.moe.num_experts_per_tok * 2
+                    * model.hidden_size * (model.moe_intermediate_size // 4) * 3)
+        self.assertEqual(actual_moe_flops, [expected])
+
+    def test_partial_decode_pools_only_on_group_boundary(self):
+        model = self.ctx.model("deepseek-v4-flash-fp4")
+        parallel = ParallelConfig(tensor_parallel_size=4, data_parallel_size=2)
+        backend = build_latency_backend(
+            "analytical", device=self.ctx.device("b200_hbf_sram_v1"),
+            model=model, parallel_config=parallel,
+        )
+
+        def phase(start):
+            req = Request(0, start, 2, block_size=16)
+            req.generation_idx = 1
+            req.num_computed_tokens = start
+            req.scheduled_tokens = 1
+            backend.estimate_step_latency([req])
+            return backend.last_step["layer_phase_budget_us"]
+
+        partial128 = phase(126)
+        boundary128 = phase(127)
+        self.assertGreater(partial128[3]["compressor_projection_us"], 0)
+        self.assertEqual(partial128[3]["compressor_pool_us"], 0)
+        self.assertGreater(boundary128[3]["compressor_pool_us"], 0)
+        partial4 = phase(2)
+        boundary4 = phase(3)
+        self.assertEqual(partial4[2]["compressor_pool_us"], 0)
+        self.assertEqual(partial4[2]["indexer_pool_us"], 0)
+        self.assertGreater(boundary4[2]["compressor_pool_us"], 0)
+        self.assertGreater(boundary4[2]["indexer_pool_us"], 0)
+
+    def test_tp_communication_uses_fp32_rows_and_bf16_index_scores(self):
+        class Collectives:
+            def __init__(self):
+                self.calls = []
+                self.shards = 0
+
+            def record_tp_shard(self):
+                self.shards += 1
+
+            def estimate_tp_collective(self, bytes_, operation="all_reduce", count=1):
+                self.calls.append((bytes_, operation, count))
+                return count * (1e-6 + bytes_ / 450e9)
+
+        model = self.ctx.model("deepseek-v4-flash-fp4")
+        comm = Collectives()
+        backend = build_latency_backend(
+            "analytical", device=self.ctx.device("b200_hbf_sram_v1"),
+            model=model,
+            parallel_config=ParallelConfig(tensor_parallel_size=4, data_parallel_size=2),
+            communicator=comm,
+        )
+        req = Request(0, 1024, 2, block_size=16)
+        req.generation_idx = 1
+        req.num_computed_tokens = 1024
+        req.scheduled_tokens = 1
+        backend.estimate_step_latency([req])
+        self.assertEqual(comm.shards, 1)
+        self.assertEqual(len(comm.calls), 22)
+        self.assertEqual(comm.calls[-1], (4096 * 4, "all_reduce", 86))
+        self.assertTrue(all(call == (256 * 2, "all_reduce", 1)
+                            for call in comm.calls[:-1]))
+        self.assertEqual(backend.last_step["comm_bytes"],
+                         4096 * 4 * 86 + 256 * 2 * 21)
+        self.assertEqual(backend.last_step["indexer_score_collective_dtype"], "bf16")
+        self.assertEqual(backend.last_step["row_parallel_collective_dtype"], "fp32")
+        self.assertTrue(all(backend.last_step["layer_phase_budget_us"][layer]["indexer_comm_us"] > 0
+                            for layer in model.sparse_attention.indexer_layers))
+        comm.calls.clear()
+        prefill = Request(1, 129, 1, block_size=16)
+        prefill.scheduled_tokens = 129
+        backend.estimate_step_latency([prefill])
+        self.assertTrue(all(call == (129 * (129 // 4) * 2, "all_reduce", 1)
+                            for call in comm.calls[:-1]))
 
     def test_tp4_rank_ledger_and_dynamic_sparse_state(self):
         model = self.ctx.model("deepseek-v4-flash-fp4")
@@ -72,6 +177,12 @@ class DeepSeekV4FlashProfileTest(unittest.TestCase):
                 self.assertTrue(all(rank["weight_bytes"] == 40662817564
                                     and rank["compressor_state_bytes_per_request"] == 12206080
                                     for rank in bundle["ranks"]))
+                self.assertTrue(all(rank["indexer_score_workspace_reserved_bytes_per_stack"]
+                                    == 2 << 20 for rank in bundle["ranks"]))
+                self.assertTrue(all(sum(row.get("rank_reserved_bytes_per_stack", 0)
+                                        for row in rank["rows"]
+                                        if row["tensor_class"] == "indexer_score_workspace")
+                                    == 8 * (2 << 20) for rank in bundle["ranks"]))
         device = self.ctx.device("b200_hbf_sram_v1")
         parallel = ParallelConfig(tensor_parallel_size=4, data_parallel_size=2)
         cache = CacheConfig(16, device, model, parallel_config=parallel)
@@ -101,12 +212,12 @@ class DeepSeekV4FlashProfileTest(unittest.TestCase):
         self.assertGreater(backend.last_step["scale_bytes"], 0)
         rows = backend.last_step["layer_phase_budget_us"]
         self.assertEqual(len(rows), 43)
-        self.assertEqual(rows[0]["compressor_us"], 0)
-        self.assertEqual(rows[0]["indexer_us"], 0)
-        self.assertGreater(rows[2]["compressor_us"], 0)
-        self.assertGreater(rows[2]["indexer_us"], 0)
-        self.assertGreater(rows[3]["compressor_us"], 0)
-        self.assertEqual(rows[3]["indexer_us"], 0)
+        self.assertEqual(rows[0]["compressor_projection_us"], 0)
+        self.assertEqual(rows[0]["indexer_projection_us"], 0)
+        self.assertGreater(rows[2]["compressor_projection_us"], 0)
+        self.assertGreater(rows[2]["indexer_projection_us"], 0)
+        self.assertGreater(rows[3]["compressor_projection_us"], 0)
+        self.assertEqual(rows[3]["indexer_projection_us"], 0)
         phase_sum = sum(sum(value for key, value in row.items() if key.endswith("_us"))
                         for row in rows)
         phase_sum += (backend.last_step["lm_head_budget_us"]
