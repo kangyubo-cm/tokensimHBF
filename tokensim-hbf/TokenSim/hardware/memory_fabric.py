@@ -505,34 +505,39 @@ class MemoryFabric:
                 raise ConfigurationError(f"invalid media stack {stack}")
             if direction not in {"read", "write"} or logical_bytes < 0 or ready_s < 0:
                 raise ConfigurationError("invalid memory transfer request")
+            if logical_bytes == 0 and physical_total not in (None, 0):
+                raise ConfigurationError("zero logical bytes cannot consume physical pages")
             chunks = []
             remaining = logical_bytes
-            consumed = 0
-            physical_allocated = 0
             if physical_total is not None and (
                 physical_total < logical_bytes or physical_total % self.media[stack].page_bytes
             ):
                 raise ConfigurationError("physical_media_bytes must cover logical bytes in whole pages")
             while remaining:
                 chunk = min(remaining, self.pipeline_chunk_bytes)
-                consumed += chunk
-                if physical_total is None:
-                    chunk_physical = math.ceil(chunk / self.media[stack].page_bytes) * self.media[stack].page_bytes
-                else:
-                    target_pages = math.ceil(
-                        physical_total / self.media[stack].page_bytes * consumed / logical_bytes
-                    )
-                    chunk_physical = target_pages * self.media[stack].page_bytes - physical_allocated
-                if chunk_physical < chunk:
-                    raise ConfigurationError("page distribution cannot cover a pipeline chunk")
+                chunks.append((chunk, math.ceil(chunk / self.media[stack].page_bytes)))
+                remaining -= chunk
+            if physical_total is not None:
+                page = self.media[stack].page_bytes
+                extra_pages = physical_total // page - sum(base_pages for _, base_pages in chunks)
+                if extra_pages < 0:
+                    raise ConfigurationError("physical pages cannot cover independently aligned chunks")
+                consumed = 0
+                expanded = []
+                for chunk, base_pages in chunks:
+                    before = extra_pages * consumed // logical_bytes
+                    consumed += chunk
+                    after = extra_pages * consumed // logical_bytes
+                    expanded.append((chunk, base_pages + after - before))
+                chunks = expanded
+            for chunk, pages in chunks:
+                chunk_physical = pages * self.media[stack].page_bytes
                 if chunk_physical > self.staging_buffer_bytes_per_slot:
                     raise ConfigurationError(
                         f"physical chunk {chunk_physical} B exceeds finite staging slot "
                         f"{self.staging_buffer_bytes_per_slot} B"
                     )
-                chunks.append((chunk, chunk_physical))
-                physical_allocated += chunk_physical
-                remaining -= chunk
+            chunks = [(chunk, pages * self.media[stack].page_bytes) for chunk, pages in chunks]
             states.append({
                 "stack": stack, "direction": direction, "logical": logical_bytes,
                 "ready": ready_s, "chunks": chunks, "plane_start": plane_start,
