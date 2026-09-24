@@ -144,6 +144,7 @@ def case_argv(case: dict[str, Any], result_dir: Path) -> list[str]:
         "--request_count", str(trace["request_count"]),
         "--max_parallem_sum", str(serving["max_active_per_replica"]),
         "--max_num_batched_tokens", str(serving["max_step_tokens"]),
+        "--effective_max_context_tokens", str(serving["max_context_tokens"]),
         "--kv_allocation_mode", serving["kv_allocation_mode"],
         "--tensor_parallel_size", str(model["tp"]),
         "--pipeline_parallel_size", str(model["pp"]),

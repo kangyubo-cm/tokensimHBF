@@ -10,9 +10,56 @@ import pyarrow.parquet as pq
 
 from research.hbf_campaign.validate_result import validate_result
 from research.hbf_campaign.writer import CampaignWriter
+from research.hbf_campaign.aggregate import _summarize_attempt
 
 
 class ResultValidationTests(unittest.TestCase):
+    def test_window_throughput_counts_tokens_before_completion_and_rejects_cumulative_resources(self):
+        with tempfile.TemporaryDirectory() as folder:
+            attempt = Path(folder)
+            (attempt / "engine").mkdir()
+            pq.write_table(pa.Table.from_pylist([
+                {"status": "succeeded", "requested_input_tokens": 10,
+                 "produced_output_tokens": 2, "arrival_s": 0.0,
+                 "completion_s": 0.2, "ttft_s": 0.1, "tpot_s": 0.1, "e2e_s": 0.2},
+                {"status": "succeeded", "requested_input_tokens": 20,
+                 "produced_output_tokens": 3, "arrival_s": 0.9,
+                 "completion_s": 1.2, "ttft_s": 0.1, "tpot_s": 0.1, "e2e_s": 0.3},
+            ]), attempt / "requests.parquet")
+            (attempt / "engine" / "result_4.0.json").write_text(json.dumps({"duration": 1.2}))
+            check_file = attempt / "session_check.json"
+            check_file.write_text(json.dumps({
+                "visible_output_tokens_total": 5,
+                "visible_output_tokens_within_arrival_window": 3,
+                "last_visible_output_s": 1.2,
+            }))
+            case = {"trace": {"arrival_window_s": 1.0, "request_count": 2}}
+            result = _summarize_attempt(attempt, case)
+            self.assertEqual(result["output_tokens_per_arrival_window_s"], 3.0)
+            self.assertEqual(result["completed_request_output_tokens_per_arrival_window_s"], 2.0)
+            check_file.write_text("{}")
+            missing = _summarize_attempt(attempt, case)
+            self.assertIsNone(missing["output_tokens_per_arrival_window_s"])
+            self.assertEqual(missing["arrival_window_throughput_status"],
+                             "not_modeled_missing_visible_output_time_counts")
+            resource_file = attempt / "memory_and_links.parquet"
+            row = {"rank_id": 0, "resource": "hbf-stack-0:planes",
+                   "resource_kind": "hbf_planes", "tensor_class": "weights",
+                   "phase": "decode", "busy_time_semantics": "sum_across_resources",
+                   "measurement_semantics": "cumulative_snapshot",
+                   "payload_json": "{\"resource_ids\":[\"stack-0\"]}",
+                   "logical_read_bytes": 4096, "logical_write_bytes": 0,
+                   "physical_read_bytes": 4096, "physical_write_bytes": 0,
+                   "queue_wait_s": 0.0, "service_busy_s": 0.1,
+                   "exposed_stall_s": None}
+            pq.write_table(pa.Table.from_pylist([row]), resource_file)
+            with self.assertRaisesRegex(ValueError, "delta_per_step"):
+                _summarize_attempt(attempt, case)
+            row["measurement_semantics"] = "delta_per_step"
+            pq.write_table(pa.Table.from_pylist([row]), resource_file)
+            delta = _summarize_attempt(attempt, case)
+            self.assertEqual(delta["resource_totals"][0]["delta_sums"]["physical_read_bytes"], 4096.0)
+
     def test_equal_total_tokens_cannot_hide_swapped_request_outputs(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

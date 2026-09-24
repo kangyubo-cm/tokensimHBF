@@ -48,7 +48,7 @@ def _summarize_attempt(attempt: Path, case: dict[str, Any]) -> dict[str, Any]:
         raise ValueError(f"{attempt}: requests.parquet absent")
     window = float(case["trace"]["arrival_window_s"])
     series = {"ttft_s": [], "tpot_s": [], "e2e_s": []}
-    input_tokens = output_tokens = within_window_output = completed = 0
+    input_tokens = output_tokens = completed_request_output_within_window = completed = 0
     first_phase_completed = later_phase_completed = 0
     for row in _rows(requests):
         if row["status"] != "succeeded":
@@ -57,7 +57,7 @@ def _summarize_attempt(attempt: Path, case: dict[str, Any]) -> dict[str, Any]:
         input_tokens += int(row["requested_input_tokens"])
         output_tokens += int(row["produced_output_tokens"])
         if row["completion_s"] <= window:
-            within_window_output += int(row["produced_output_tokens"])
+            completed_request_output_within_window += int(row["produced_output_tokens"])
         if row["arrival_s"] <= 0.1 * window:
             first_phase_completed += 1
         else:
@@ -67,8 +67,14 @@ def _summarize_attempt(attempt: Path, case: dict[str, Any]) -> dict[str, Any]:
                 series[field].append(float(row[field]))
     engine_file = attempt / "engine" / "result_4.0.json"
     engine = _read(engine_file)
+    check = _read(attempt / "session_check.json")
     duration = float(engine["duration"])
-    overall_window = max(window, duration)
+    visible_before_window = check.get("visible_output_tokens_within_arrival_window")
+    last_visible = check.get("last_visible_output_s")
+    exact_window_rate = (visible_before_window / window
+                         if isinstance(visible_before_window, int)
+                         and check.get("visible_output_tokens_total") == output_tokens else None)
+    overall_window = max(window, duration, float(last_visible or 0))
     metrics = {
         "planned_requests": case["trace"]["request_count"],
         "completed_requests": completed,
@@ -76,7 +82,14 @@ def _summarize_attempt(attempt: Path, case: dict[str, Any]) -> dict[str, Any]:
         "input_tokens": input_tokens, "output_tokens": output_tokens,
         "arrival_window_s": window, "simulated_duration_s": duration,
         "drain_s": max(0.0, duration - window),
-        "output_tokens_per_arrival_window_s": within_window_output / window,
+        "output_tokens_per_arrival_window_s": exact_window_rate,
+        "arrival_window_throughput_status": (
+            "authoritative_step_visible_tokens" if exact_window_rate is not None
+            else "not_modeled_missing_visible_output_time_counts"
+        ),
+        "completed_request_output_tokens_per_arrival_window_s": (
+            completed_request_output_within_window / window
+        ),
         "output_tokens_per_overall_s": output_tokens / overall_window,
         "input_tokens_per_overall_s": input_tokens / overall_window,
         "first_10pct_arrival_completed_requests": first_phase_completed,
@@ -96,15 +109,39 @@ def _summarize_attempt(attempt: Path, case: dict[str, Any]) -> dict[str, Any]:
         metrics["operator_calls_by_phase"] = dict(phases)
     resources = attempt / "memory_and_links.parquet"
     if resources.exists():
-        traffic: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+        traffic: dict[tuple[Any, ...], dict[str, float]] = defaultdict(lambda: defaultdict(float))
         for row in _rows(resources):
-            key = f"{row['resource_kind']}:{row['tensor_class']}"
+            if row["measurement_semantics"] != "delta_per_step":
+                raise ValueError("resource totals require explicit delta_per_step rows")
+            detail = json.loads(row["payload_json"])
+            resource_ids = tuple(detail.get("resource_ids") or ())
+            key = (row["rank_id"], row["resource"], row["resource_kind"],
+                   row["tensor_class"], row["phase"], row["busy_time_semantics"], resource_ids)
             for field in ("logical_read_bytes", "logical_write_bytes", "physical_read_bytes",
                           "physical_write_bytes", "queue_wait_s", "service_busy_s",
                           "exposed_stall_s"):
                 if row[field] is not None:
                     traffic[key][field] += float(row[field])
-        metrics["resource_totals"] = {key: dict(values) for key, values in traffic.items()}
+        metrics["resource_totals"] = [
+            {"rank_id": key[0], "resource": key[1], "resource_kind": key[2],
+             "tensor_class": key[3], "phase": key[4], "busy_time_semantics": key[5],
+             "resource_ids": list(key[6]), "delta_sums": dict(values)}
+            for key, values in sorted(traffic.items(), key=lambda item: str(item[0]))
+        ]
+    counters = attempt / "counters.parquet"
+    if counters.exists():
+        final_snapshots: dict[tuple[int | None, str], dict[str, Any]] = {}
+        for row in _rows(counters):
+            if row["measurement_semantics"] != "cumulative_snapshot":
+                raise ValueError("counter snapshots must be labeled cumulative_snapshot")
+            key = (row["rank_id"], row["name"])
+            if key not in final_snapshots or row["sequence"] > final_snapshots[key]["sequence"]:
+                final_snapshots[key] = row
+        metrics["counter_final_by_rank"] = [
+            {"rank_id": key[0], "name": key[1], "value": row["value"],
+             "unit": row["unit"], "source_id": row["source_id"]}
+            for key, row in sorted(final_snapshots.items(), key=lambda item: str(item[0]))
+        ]
     return metrics
 
 

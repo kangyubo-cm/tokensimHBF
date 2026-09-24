@@ -37,6 +37,8 @@ SCHEMAS = {
         ("worker", pa.int32()), ("latency_s", pa.float64()),
         ("running", pa.int32()), ("waiting", pa.int32()), ("preempted", pa.int32()),
         ("kv_blocks_used", pa.int64()), ("kv_blocks_total", pa.int64()),
+        ("produced_output_tokens", pa.int64()),
+        ("output_count_authoritative", pa.bool_()),
         ("payload_json", pa.string()),
     ]),
     "operator": pa.schema(BASE + [
@@ -57,6 +59,8 @@ SCHEMAS = {
         ("resource", pa.string()), ("resource_kind", pa.string()),
         ("tensor_class", pa.string()),
         ("phase", pa.string()), ("source_id", pa.string()),
+        ("measurement_semantics", pa.string()),
+        ("busy_time_semantics", pa.string()),
         ("status", pa.string()), ("logical_read_bytes", pa.int64()),
         ("logical_write_bytes", pa.int64()), ("physical_read_bytes", pa.int64()),
         ("physical_write_bytes", pa.int64()), ("queue_wait_s", pa.float64()),
@@ -64,6 +68,7 @@ SCHEMAS = {
         ("occupancy_bytes", pa.int64()), ("payload_json", pa.string()),
     ]),
     "counter": pa.schema(BASE + [("name", pa.string()), ("source_id", pa.string()),
+                                  ("measurement_semantics", pa.string()),
                                   ("value", pa.float64()),
                                   ("unit", pa.string()), ("status", pa.string()),
                                   ("payload_json", pa.string())]),
@@ -165,6 +170,21 @@ class CampaignWriter:
             self._aggregate_operator(event)
             self.counts[kind] += 1
             return
+        if kind == "counter" and isinstance(payload.get("counters"), dict):
+            for name, value in payload["counters"].items():
+                unit = ("bytes" if "bytes" in name else "seconds" if name.endswith("_s")
+                        else "count")
+                expanded = {**event, "payload": {**payload, "name": name,
+                                                   "value": value, "unit": unit}}
+                row = self._row(kind, expanded)
+                # Keep the original cumulative snapshot visible on every row.
+                row["payload_json"] = json.dumps(payload, ensure_ascii=False,
+                                                  separators=(",", ":"), allow_nan=False)
+                self.buffers[kind].append(row)
+                if len(self.buffers[kind]) >= self.batch_rows:
+                    self._flush(kind)
+            self.counts[kind] += 1
+            return
         row = self._row(kind, event)
         self.buffers[kind].append(row)
         self.counts[kind] += 1
@@ -230,7 +250,9 @@ class CampaignWriter:
                         "running": payload.get("running"), "waiting": payload.get("waiting"),
                         "preempted": payload.get("preempted"),
                         "kv_blocks_used": payload.get("kv_blocks_used"),
-                        "kv_blocks_total": payload.get("kv_blocks_total")})
+                        "kv_blocks_total": payload.get("kv_blocks_total"),
+                        "produced_output_tokens": payload.get("produced_output_tokens"),
+                        "output_count_authoritative": payload.get("output_count_authoritative")})
         else:
             for name in SCHEMAS[kind].names:
                 if name not in row:
