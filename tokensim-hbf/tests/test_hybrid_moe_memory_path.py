@@ -138,6 +138,16 @@ class HybridMoeMemoryPathTest(unittest.TestCase):
         )
         system = HybridMoeMemorySystem(profile, model, self.ctx.device(profile.device_id),
                                        tensor_parallel_size=2, tp_rank=0)
+        original_consume = system._consume_phase
+        kv_primary_io = {"read": 0, "write": 0}
+
+        def consume_phase(cursor, budget_s, tensor_class, **kwargs):
+            if tensor_class == "kv_cache":
+                kv_primary_io["read"] += kwargs.get("read_bytes", 0)
+                kv_primary_io["write"] += kwargs.get("write_bytes", 0)
+            return original_consume(cursor, budget_s, tensor_class, **kwargs)
+
+        system._consume_phase = consume_phase
         req = Request(0, 2049, 2, block_size=16)
         req.scheduled_tokens = 2049
         baseline = backend.estimate_step_latency([req])
@@ -151,6 +161,11 @@ class HybridMoeMemoryPathTest(unittest.TestCase):
         self.assertEqual(prefill["internal_token_tiles"], 2)
         self.assertLessEqual(prefill["workspace_peak_bytes_per_stack"],
                              profile.controller_sram_bytes_per_stack)
+        full_layers = sum(mixer == "full_attention" for mixer in model.layer_mixers)
+        self.assertEqual((kv_primary_io["read"], kv_primary_io["write"]),
+                         (2048 * full_layers * system.kv_bytes_per_token_layer,
+                          2049 * full_layers * system.kv_bytes_per_token_layer))
+        kv_primary_io = {"read": 0, "write": 0}
         req.generation_idx = 1
         req.num_computed_tokens = 2049
         req.scheduled_tokens = 1
@@ -164,6 +179,73 @@ class HybridMoeMemoryPathTest(unittest.TestCase):
         )
         self.assertEqual(decode["internal_token_tiles"], 1)
         self.assertGreater(system.stats["logical_kv_read_bytes"], 0)
+        self.assertEqual((kv_primary_io["read"], kv_primary_io["write"]),
+                         (2049 * full_layers * system.kv_bytes_per_token_layer,
+                          full_layers * system.kv_bytes_per_token_layer))
+
+    def test_a2_full_kv_streams_beyond_one_stack_capacity(self):
+        model = self.ctx.model("qwen3.5-35b-a3b-fp8")
+        profile = MemorySystemProfile.from_file(
+            ROOT / "data" / "memory_systems" / "hbf_arch_v1" / "a2_b200_hbf_sram_v1.json"
+        )
+        system = HybridMoeMemorySystem(profile, model, self.ctx.device(profile.device_id),
+                                       tensor_parallel_size=2, tp_rank=0)
+        layer = 3
+        self.assertEqual(model.layer_mixers[layer], "full_attention")
+        req = Request(0, 32768, 2, block_size=16)
+        history_tokens = 32768
+        old_tiles = history_tokens // system.kv_tile_tokens
+        stack = (req.id + layer) % profile.stacks
+        expected_read = history_tokens * system.kv_bytes_per_token_layer
+        expected_write = system.kv_bytes_per_token_layer
+        self.assertGreater(expected_read, system.caches[stack].capacity_bytes)
+        for tile in range(old_tiles):
+            system.kv_valid_tokens[("kv_cache", req.id, layer, tile)] = system.kv_tile_tokens
+
+        original_fetch = system._fetch
+        original_consume = system._consume_phase
+        pending: list[tuple] = []
+        charged = {"read": 0, "write": 0, "budget_s": 0.0, "old_tiles": 0}
+
+        def fetch_tile(stack_id, key, bytes_, ready_s, *, zero_fill=False):
+            if key[0] == "kv_cache" and not zero_fill:
+                self.assertFalse(pending, "earlier KV tile was not consumed before next fetch")
+                pending.append((stack_id, key))
+            return original_fetch(stack_id, key, bytes_, ready_s, zero_fill=zero_fill)
+
+        def consume_tile(cursor, budget_s, tensor_class, **kwargs):
+            if tensor_class == "kv_cache":
+                read = kwargs.get("read_bytes", 0)
+                write = kwargs.get("write_bytes", 0)
+                if read:
+                    self.assertEqual(len(pending), 1)
+                    stack_id, key = pending.pop()
+                    self.assertIn(key, system.caches[stack_id].entries)
+                    charged["old_tiles"] += 1
+                else:
+                    self.assertEqual(write, expected_write)
+                    self.assertIn(("kv_cache", req.id, layer, old_tiles),
+                                  system.caches[stack].entries)
+                charged["read"] += read
+                charged["write"] += write
+                charged["budget_s"] += budget_s
+            return original_consume(cursor, budget_s, tensor_class, **kwargs)
+
+        system._fetch = fetch_tile
+        system._consume_phase = consume_tile
+        core_budget_s = 0.002
+        _, logical_read, logical_write = system._touch_attention_kv(
+            req, layer, history_tokens, 1, 0.0, core_budget_s
+        )
+        self.assertFalse(pending)
+        self.assertEqual(charged["old_tiles"], old_tiles)
+        self.assertEqual((logical_read, charged["read"], system.stats["logical_kv_read_bytes"]),
+                         (expected_read,) * 3)
+        self.assertEqual((logical_write, charged["write"], system.stats["logical_kv_write_bytes"]),
+                         (expected_write,) * 3)
+        self.assertAlmostEqual(charged["budget_s"], core_budget_s, places=12)
+        self.assertTrue(all(cache.occupancy_bytes <= cache.capacity_bytes
+                            for cache in system.caches))
 
     def _run_engine(self, model_id: str, cluster_name: str, profile_name: str,
                     prompt: int, output: int) -> tuple[LLMEngine, Request, list[dict]]:
