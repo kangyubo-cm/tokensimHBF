@@ -1,0 +1,15 @@
+{
+  "source_commit": "1e925f5c849c00310887f62ccbc88a8e2d8f0ecd",
+  "model": "qwen3.5-35b-a3b-fp8",
+  "architecture": "A2",
+  "context_tokens": 32768,
+  "historical_tiles_fetched": 32,
+  "historical_tiles_resident_at_deferred_consume": 19,
+  "historical_tiles_already_evicted_before_consume": 13,
+  "logical_kv_read_bytes": 33554432.0,
+  "logical_kv_write_bytes": 1024.0,
+  "physical_read_bytes": 33554432,
+  "cache_budget_bytes": 20965376,
+  "state": "reproduced: _touch_attention_kv returns only after full old-KV fetch; caller consumes total afterwards",
+  "scope": "Controlled correctness diagnostic, not a formal trace result"
+}
