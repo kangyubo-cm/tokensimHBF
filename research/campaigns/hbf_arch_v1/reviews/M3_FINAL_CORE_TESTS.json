@@ -1,0 +1,17 @@
+{
+  "reviewer": "manager",
+  "source_commits": [
+    "6e573b7da476b93dffb43fa71b42dc8400a0ef95",
+    "74245ad"
+  ],
+  "manager_commit": "37628e03ff7a56417d3618f8ba3df36dd9f6a0b0",
+  "reviewed_utc": "2026-09-24T20:17:55.379557+00:00",
+  "tests": [
+    "tests.test_kimi_linear_bf16_profile",
+    "tests.test_qwen35_fp8_profiles"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 3.1361540770000147,
+  "source_review": "Gate flag defaults true for prior Qwen behavior, false in Kimi; routed expert layer count,dense FFN stage,compressed MLA per-TP latent and KDA state path inspected",
+  "disposition": "Core accepted if exit0; exact8case binding and final short replay required before approval"
+}

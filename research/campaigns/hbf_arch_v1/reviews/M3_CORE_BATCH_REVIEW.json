@@ -17,12 +17,14 @@
     "problem": "Kimi shared expert is added without scalar output gate, but generic explicit_shared_expert_runtime unconditionally adds H-to-1 router-dtype GEMM",
     "evidence": "Official cached modeling lines727-743: shared_experts is KimiMLP and forward is y+self.shared_experts(identity); no scalar gate tensor in all shard header names",
     "requested_change": "Configurable shared-expert output gate, preserving existing Qwen behavior, false for M3",
-    "state": "session1 implementing; final focused tests once after delta"
+    "state": "fixed by74245ad, manager inspected and7 related tests passed"
   },
   "limits": [
     "Compressed MLA serving cache is explicit research mapping, not official Transformers expanded DynamicCache",
     "Operator timings/TP layout remain analytical; no measured target-B200/HBF error claim",
     "Actual token IDs/expert routes unavailable; synthetic routes declared",
     "A0/A1 and mandatory prefix-on remain open"
-  ]
+  ],
+  "disposition": "core accepted; formal8case binding and final pilot pending",
+  "final_core_review": "reviews/M3_FINAL_CORE_TESTS.json"
 }
