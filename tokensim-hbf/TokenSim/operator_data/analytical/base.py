@@ -154,8 +154,10 @@ def register_model(model: AnalyticalModel) -> None:
 
 
 def analytical_model_for(family: str) -> AnalyticalModel:
-    # Import lazily so that the family modules can import this one.
-    if not _MODELS:
+    # One family module may have registered itself before this lookup. Load
+    # the remaining modules whenever the requested family is absent; an
+    # already populated registry alone does not prove every family is ready.
+    if family not in _MODELS:
         from TokenSim.operator_data.analytical import gpu, groq  # noqa: F401
 
     try:
