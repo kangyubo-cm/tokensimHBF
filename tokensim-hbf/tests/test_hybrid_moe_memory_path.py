@@ -292,6 +292,9 @@ class HybridMoeMemoryPathTest(unittest.TestCase):
         self.assertTrue(all(not worker.memory_system.initialized_states
                             and not worker.memory_system.kv_keys_by_request
                             for worker in active))
+        self.assertIsNone(engine.workers[0].latency_backend.expert_routing.step_cache)
+        self.assertTrue(all(worker.memory_system.router.step_cache is None
+                            for worker in active))
         self.assertTrue(any(e["payload"]["tensor_class"] == "kv_cache"
                             and e["payload"]["logical_write_bytes"] > 0
                             for e in events if e["event_type"] == "resource"))
