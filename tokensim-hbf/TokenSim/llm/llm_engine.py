@@ -325,11 +325,12 @@ class LLMWorker(Worker):
     def step(self, requests: list[Request], latency: float):
         for request in requests:
             was_prefill = request.is_prefill
+            request.last_worker_id = getattr(self, "id", None)
             request.advance(self.env, latency, len(requests))
             if was_prefill and not request.is_prefill:
-                self.engine.record_request_completion("prefill", request, self)
+                self.engine.record_request_completion("prefill", request)
             if request.is_done:
-                self.engine.record_request_completion("decode", request, self)
+                self.engine.record_request_completion("decode", request)
 
     def estimate_transfer_latency(self, remote_id: int, num_blocks: int) -> float:
         """Seconds to move ``num_blocks`` KV blocks to another worker."""
@@ -653,11 +654,11 @@ class LLMEngine(Worker):
             "payload": payload,
         })
 
-    def record_request_completion(
-        self, event: str, request: Request, worker: LLMWorker | None = None
-    ) -> None:
+    def record_request_completion(self, event: str, request: Request) -> None:
         self.debug_printer.record(event, request, self.env.now)
         if event == "decode" and request.is_done:
+            worker_id = request.last_worker_id
+            worker = self.workers[worker_id] if worker_id is not None and 0 <= worker_id < len(self.workers) else None
             self.emit_campaign_event(
                 "request_final",
                 {
@@ -692,15 +693,26 @@ class LLMEngine(Worker):
             )
 
     def validate_request_capacity(self, requests: list[Request]) -> None:
+        # Real engines validate every rank; minimal scheduler adapters from
+        # older callers expose only the two schedulable worker pools.
+        all_workers = getattr(self, "workers", None)
+        prefill_workers = (
+            [worker for worker in all_workers if worker.role in {"hybrid", "prefill"}]
+            if all_workers is not None else self.prefill_workers.workers
+        )
+        decode_workers = (
+            [worker for worker in all_workers if worker.role in {"hybrid", "decode"}]
+            if all_workers is not None else self.decode_workers.workers
+        )
         role_pools = (
             (
                 "prefill",
-                [worker for worker in self.workers if worker.role in {"hybrid", "prefill"}],
+                prefill_workers,
                 lambda req: req.num_logical_token_blocks,
             ),
             (
                 "decode",
-                [worker for worker in self.workers if worker.role in {"hybrid", "decode"}],
+                decode_workers,
                 lambda req: (req.prefill_len + req.decode_len + req.block_size - 1)
                 // req.block_size,
             ),
@@ -715,12 +727,14 @@ class LLMEngine(Worker):
                     - getattr(block_manager, "permanent_reserved_blocks", 0)
                 )
                 for req in requests:
-                    token_blocks = 0 if worker.cache_config.size_per_token == 0 else required_blocks(req)
-                    state_blocks = worker.cache_config.request_state_blocks(req)
+                    cache_config = getattr(worker, "cache_config", getattr(worker.scheduler, "cache_config", None))
+                    token_blocks = 0 if getattr(cache_config, "zero_token_kv", False) else required_blocks(req)
+                    state_blocks_fn = getattr(cache_config, "request_state_blocks", None)
+                    state_blocks = state_blocks_fn(req) if state_blocks_fn is not None else 0
                     needed = token_blocks + state_blocks
                     if needed > available_blocks:
                         raise ConfigurationError(
-                            f"request {req.id} cannot fit on {role} worker {worker.id}: "
+                            f"request {req.id} cannot fit on {role} worker {getattr(worker, 'id', '?')}: "
                             f"required_blocks={needed} (token={token_blocks}, state={state_blocks}), "
                             f"available_blocks={available_blocks}, prefill_len={req.prefill_len}, "
                             f"decode_len={req.decode_len}, block_size={req.block_size}"
