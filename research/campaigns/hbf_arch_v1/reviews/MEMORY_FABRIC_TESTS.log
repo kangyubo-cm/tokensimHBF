@@ -1,0 +1,16 @@
+test_bounded_cache_emits_dirty_eviction (tests.test_memory_fabric.MemoryFabricTest.test_bounded_cache_emits_dirty_eviction) ... ok
+test_chunks_overlap_with_finite_staging (tests.test_memory_fabric.MemoryFabricTest.test_chunks_overlap_with_finite_staging) ... ok
+test_hbm_reads_and_writes_share_one_bus (tests.test_memory_fabric.MemoryFabricTest.test_hbm_reads_and_writes_share_one_bus) ... ok
+test_one_staging_slot_is_shared_across_transactions (tests.test_memory_fabric.MemoryFabricTest.test_one_staging_slot_is_shared_across_transactions) ... ok
+test_out_of_order_submission_requires_batch (tests.test_memory_fabric.MemoryFabricTest.test_out_of_order_submission_requires_batch) ... ok
+test_remote_fill_and_hbm_read_share_gpu_entry (tests.test_memory_fabric.MemoryFabricTest.test_remote_fill_and_hbm_read_share_gpu_entry) ... ok
+test_slow_upstream_prevents_premature_downstream_service (tests.test_memory_fabric.MemoryFabricTest.test_slow_upstream_prevents_premature_downstream_service) ... ok
+test_small_read_charges_one_physical_page (tests.test_memory_fabric.MemoryFabricTest.test_small_read_charges_one_physical_page) ... ok
+test_stack_and_shared_entry_queues_conserve_service (tests.test_memory_fabric.MemoryFabricTest.test_stack_and_shared_entry_queues_conserve_service) ... ok
+test_two_small_reads_on_distinct_planes_overlap (tests.test_memory_fabric.MemoryFabricTest.test_two_small_reads_on_distinct_planes_overlap) ... ok
+test_two_small_reads_on_one_plane_queue (tests.test_memory_fabric.MemoryFabricTest.test_two_small_reads_on_one_plane_queue) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.015s
+
+OK
