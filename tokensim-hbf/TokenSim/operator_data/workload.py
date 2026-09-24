@@ -168,6 +168,7 @@ def moe_work(
     dtype: str,
     gated: bool = True,
     imbalance: float = 1.0,
+    active_experts: int | None = None,
 ) -> OperatorWork:
     """Expert FFN work on one rank for ``num_tokens`` tokens entering the layer.
 
@@ -181,7 +182,12 @@ def moe_work(
     local_inter = max(1, -(-inter_size // tp_size))
     routed_pairs = float(num_tokens) * top_k
     local_pairs = routed_pairs / ep_size * imbalance
-    active_local_experts = min(float(local_experts), max(1.0, local_pairs))
+    active_local_experts = (
+        float(active_experts) if active_experts is not None
+        else min(float(local_experts), max(1.0, local_pairs))
+    )
+    if active_local_experts < 0 or active_local_experts > local_experts:
+        raise ValueError("active expert union exceeds local expert placement")
     flops = local_pairs * 2.0 * hidden_size * local_inter * (g + 1)
     weight_bytes = active_local_experts * (g + 1) * hidden_size * local_inter * b_w
     activation_bytes = local_pairs * (2 * hidden_size + (g + 1) * local_inter) * b_a
@@ -311,6 +317,7 @@ def work_for_table(
     gated: bool = True,
     imbalance: float = 1.0,
     kv_shared: bool = False,
+    active_experts: int | None = None,
 ) -> OperatorWork:
     """Dispatch a table query key to the matching work formula."""
     if table == "gemm":
@@ -368,6 +375,7 @@ def work_for_table(
             str(key["dtype"]),
             gated=gated,
             imbalance=imbalance,
+            active_experts=active_experts,
         )
     if table == "elementwise":
         return elementwise_work(str(key["op_name"]), int(key["num_tokens"]), int(key["hidden_size"]), str(key["dtype"]))

@@ -14,8 +14,11 @@ from TokenSim.errors import ConfigurationError
 from TokenSim.hardware.device import dtype_bytes, normalize_dtype
 
 
-PARTITION_RULES = ("sharded", "replicated", "requires_mapping")
-ACCESS_PATTERNS = ("per_layer", "token_embedding", "output", "unclassified")
+PARTITION_RULES = ("sharded", "replicated", "by_units", "requires_mapping")
+ACCESS_PATTERNS = (
+    "per_layer", "attention_layers", "linear_layers", "routed_expert",
+    "shared_expert", "router", "normalization", "token_embedding", "output", "unclassified",
+)
 
 
 @dataclass(frozen=True)
@@ -27,8 +30,11 @@ class WeightComponentSpec:
     pp_partition: str
     source_id: str
     stored_bytes: int | None = None
+    scale_bytes: int = 0
     notes: str = ""
     access_pattern: str = "unclassified"
+    layer_indices: tuple[int, ...] = ()
+    tp_units: int | None = None
 
     def __post_init__(self) -> None:
         if not self.name or not self.source_id:
@@ -37,11 +43,20 @@ class WeightComponentSpec:
             raise ConfigurationError(f"weight component {self.name!r}: parameters must be non-negative")
         if self.tp_partition not in PARTITION_RULES or self.pp_partition not in PARTITION_RULES:
             raise ConfigurationError(f"weight component {self.name!r}: invalid partition rule")
+        if self.pp_partition == "by_units":
+            raise ConfigurationError(f"weight component {self.name!r}: by_units applies only to TP")
         if self.access_pattern not in ACCESS_PATTERNS:
             raise ConfigurationError(f"weight component {self.name!r}: invalid access_pattern")
+        object.__setattr__(self, "layer_indices", tuple(int(i) for i in self.layer_indices))
+        if len(set(self.layer_indices)) != len(self.layer_indices) or any(i < 0 for i in self.layer_indices):
+            raise ConfigurationError(f"weight component {self.name!r}: invalid layer indices")
+        if self.tp_partition == "by_units" and (self.tp_units is None or self.tp_units < 1):
+            raise ConfigurationError(f"weight component {self.name!r}: by_units needs positive tp_units")
         object.__setattr__(self, "dtype", normalize_dtype(self.dtype))
         if self.stored_bytes is not None and self.stored_bytes < 0:
             raise ConfigurationError(f"weight component {self.name!r}: stored_bytes must be non-negative")
+        if self.scale_bytes < 0:
+            raise ConfigurationError(f"weight component {self.name!r}: scale_bytes must be non-negative")
 
     @classmethod
     def from_mapping(cls, raw: Mapping[str, Any]) -> "WeightComponentSpec":
@@ -60,7 +75,7 @@ class WeightComponentSpec:
     def global_stored_bytes(self) -> int:
         if self.stored_bytes is not None:
             return self.stored_bytes
-        return int(self.parameters * dtype_bytes(self.dtype))
+        return int(self.parameters * dtype_bytes(self.dtype)) + self.scale_bytes
 
     def rank_stored_bytes(self, tp: int, pp: int) -> float:
         result = float(self.global_stored_bytes)
@@ -73,7 +88,17 @@ class WeightComponentSpec:
                 raise ConfigurationError(
                     f"weight component {self.name!r} needs an explicit {axis} partition mapping"
                 )
-            if rule == "sharded":
+            if rule == "by_units":
+                units = int(self.tp_units)
+                if units >= size and units % size == 0:
+                    result /= size
+                elif size % units == 0:
+                    result /= units
+                else:
+                    raise ConfigurationError(
+                        f"weight component {self.name!r}: {units} units cannot map across {size} {axis} ranks"
+                    )
+            elif rule == "sharded":
                 result /= size
         return result
 

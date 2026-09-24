@@ -100,7 +100,10 @@ class GPURooflineModel:
                          "compute_pipe_evidence": "D:phase-specific analytical assumption"},
             )
         if table == "moe":
-            work = work_for_table(table, key, gated=gated, imbalance=imbalance)
+            work = work_for_table(
+                table, key, gated=gated, imbalance=imbalance,
+                active_experts=context.get("active_experts"),
+            )
             dtype = str(key["dtype"])
             return roofline_estimate(
                 work=work,

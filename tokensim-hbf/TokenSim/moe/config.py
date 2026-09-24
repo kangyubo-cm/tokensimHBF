@@ -13,6 +13,8 @@ class RoutingConfig:
     distribution: str = "uniform"
     hot_experts: list[int] | None = None
     hot_expert_fraction: float = 0.5
+    synthetic_mode: str = "legacy_histogram"
+    seed: int = 0
 
     def __post_init__(self) -> None:
         if self.distribution not in {"uniform", "skew", "hot", "burst"}:
@@ -24,6 +26,9 @@ class RoutingConfig:
             raise ConfigurationError("moe_hot_expert_fraction must be in [0, 1]")
         if self.hot_experts is not None:
             self.hot_experts = [int(expert_id) for expert_id in self.hot_experts]
+        if self.synthetic_mode not in {"legacy_histogram", "token_layer_stratified"}:
+            raise ConfigurationError("moe synthetic_mode must be legacy_histogram or token_layer_stratified")
+        self.seed = int(self.seed)
 
     @classmethod
     def from_value(cls, value: Any | None) -> "RoutingConfig":
