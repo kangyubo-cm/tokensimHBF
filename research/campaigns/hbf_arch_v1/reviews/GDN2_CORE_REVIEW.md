@@ -9,3 +9,7 @@
 完整核心286项测试：266通过，20个接口兼容失败。17个旧cache stub缺新字段，3个debug回调adapter不接受worker参数。错误已分组反馈session1，不将失败忽略或宣布全套通过。日志GDN2_CORE_REGRESSION.log，机器收据GDN2_CORE_REGRESSION.json。
 
 下一步：小接口补丁、复核测试；session1继续有限缓冲/资源路径，session2继续pipeline。generation递推核的实际执行精度与prefill chunk成本要显式区分/声明，不能仅凭激活dtype就认定全部BF16 Tensor Core峰值。A2/A3仍未支持，M4不因此被放行到正式HBF矩阵。
+
+## 最终接口修复验收
+
+ce72032补丁恢复旧cache/debug adapter兼容。主会话集成到b1341d1后完整286项回归全部通过，72.435秒，日志GDN2_CORE_REGRESSION_FIXED.log及JSON收据。此前失败日志保留，不能误读为当前失败。a4f5712资源流水线未集成，其数据因果问题另见MEMORY_FABRIC_CAUSALITY.json，正式HBF矩阵仍未放行。

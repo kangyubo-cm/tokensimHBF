@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "review_interface_fix; await causal_memory_fabric_revision and pipeline_frozen_batch",
+  "next_action": "review_fixed_memory_resource_and_queue_commits; stage server pilot after queue correction",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -31,7 +31,7 @@
     "target_workers": 20,
     "memory_budget_bytes": 192000000000
   },
-  "updated_at": "2026-09-24T16:18:59.447285+00:00",
+  "updated_at": "2026-09-24T16:25:11.659909+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -42,34 +42,35 @@
     "session1": "e2a50b47-b52d-40e4-8af3-6e5a18f94008:1",
     "session2": "f27f2d14-4909-439a-9dcb-6b45c282a998:1"
   },
-  "last_review": "reviews/GDN2_CORE_REGRESSION.json",
-  "last_review_disposition": "286 tests executed: 266 passed, 20 interface compatibility errors; formal not approved",
+  "last_review": "reviews/GDN2_CORE_REGRESSION_FIXED.json",
+  "last_review_disposition": "286/286 full core pass after interface fixes; memory_fabric and queue revisions not yet accepted",
   "draft_manifest_file_sha256": "d4756aeb48d1bc926e2ede74b62a4bd00eb411786f78d080e2ea7e60348cf942",
-  "integrated_core_commit": "2de333bda753727f2faf75846d8c4d9068b1a949",
+  "integrated_core_commit": "b1341d18b606360700b4dc36e39e43285e193d1f",
   "accepted_source_commits": [
     "4b9e202f4fca107122c8cdb595801841f8b7ac6f",
     "282ab13189b5c38f3191d6fd49a5f597fca1def7",
     "2936adbf245d58d98561ca7f0b5416400f2afe26",
-    "13b4b66e9718615c60b27ee66f7dda68c7bc8d03"
+    "13b4b66e9718615c60b27ee66f7dda68c7bc8d03",
+    "7fa79d235d1ce91ddf68bc8984cee0b2e18e94c8",
+    "789b378512cd57b174a4d2777e038778fa8f7b18",
+    "ce72032c0f16de24b14ccd3cd2accae922d7b5a5"
   ],
   "draft_manifest_note": "v1.1 delta independently reviewed: M4 corrected; draft code identity changed; trace inputs unchanged; formal false",
   "parser_check": "build_parser import and qps=4/prefix=off/stable_hash parse passed",
   "draft_manifest_file": "/home/kyb/HBFidea/session2/reports/b200_prefix_off_draft_v1_1_manifest.json",
   "pending_pipeline_source_commits": [
     "47fe9aa",
-    "c4148a2"
+    "c4148a2",
+    "4dd95cf"
   ],
   "heartbeat_observation": "2026-09-25 00:02 CST: both tasks active, no formal queue, M4/core and pipeline in progress; writer per-ID conservation/output-overwrite requirements sent",
-  "integrated_pending_acceptance_commits": [
-    "7fa79d235d1ce91ddf68bc8984cee0b2e18e94c8",
-    "789b378512cd57b174a4d2777e038778fa8f7b18"
-  ],
   "pending_issues": [
-    "legacy scheduler cache interface missing full/sliding layer fields (17 tests)",
-    "debug callback adapter signature (3 tests)",
+    "a4f5712 noncausal downstream reservations and missing across-transaction plane concurrency",
+    "4dd95cf queue identity reuse across configuration/version",
+    "4dd95cf recovery needs process start/command identity before tracking or signalling",
+    "4dd95cf dead worker can remain running with NULL pid",
     "GDN2 generation compute precision/peak assumption to document or correct",
-    "finite SRAM/H3/SSD resource paths not implemented yet",
-    "a4f5712 memory flow is noncausal: downstream reserves/frees bytes before upstream supply; hold integration for causal bounded pipeline and plane concurrency"
+    "finite SRAM/H3/SSD worker path not integrated"
   ],
   "pending_memory_fabric_commit": "a4f5712b03c6b8d3db15840c3eefd25253e3dce6"
 }
