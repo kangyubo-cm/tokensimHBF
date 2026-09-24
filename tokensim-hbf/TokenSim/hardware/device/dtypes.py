@@ -24,6 +24,7 @@ _DTYPE_ALIASES = {
     "float8": "fp8",
     "fp8_block": "fp8_block",
     "int8": "int8",
+    "int64": "int64",  # storage-only lookup tables, not a GEMM compute dtype
     "int8_wo": "int8_wo",
     "int8_sq": "int8_sq",
     "sq": "int8_sq",
@@ -54,6 +55,7 @@ _DTYPE_BYTES = {
     "fp8": 1.0,
     "fp8_block": 1.0,
     "int8": 1.0,
+    "int64": 8.0,
     "int8_wo": 1.0,
     "int8_sq": 1.0,
     "int4": 0.5,
@@ -110,4 +112,8 @@ def dtype_bytes(dtype: str) -> float:
 
 
 def compute_dtype(dtype: str) -> str:
-    return _COMPUTE_DTYPE[normalize_dtype(dtype)]
+    canonical = normalize_dtype(dtype)
+    try:
+        return _COMPUTE_DTYPE[canonical]
+    except KeyError as exc:
+        raise ConfigurationError(f"storage dtype {canonical!r} has no compute pipeline") from exc
