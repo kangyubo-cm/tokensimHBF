@@ -1,0 +1,208 @@
+{
+  "reviewer": "manager",
+  "reviewed_utc": "2026-09-24T20:34:35.351484+00:00",
+  "status": "passed",
+  "manifest_file_sha256": "6bdd2604af1918581f6ef2647c3899163673333e89168ce7422d2c5ff4130762",
+  "code_commit": "7e41ae31cb04e3de5f3a069848047e1f06e4035e",
+  "cases": [
+    {
+      "case_id": "b200-off-p1-m3-a2-tracea-q4",
+      "configuration_sha256": "8af4f01926e5a834d7e1694324d2a5b9dc2276f751b53912ff609c5f0a5f6914",
+      "trace": "traceA",
+      "tp": 2,
+      "dp": 4
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-tracea-q4",
+      "configuration_sha256": "7d8e4195777ece17f7a1226537e4d0865024547835213df7c0850d5d509da5c6",
+      "trace": "traceA",
+      "tp": 2,
+      "dp": 4
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-thinking-q4",
+      "configuration_sha256": "6221fe0b37d86052639fdda56f9c7d9665e8dded36ac5d312f7a7ceb77676f22",
+      "trace": "thinking",
+      "tp": 2,
+      "dp": 4
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-thinking-q4",
+      "configuration_sha256": "365c1bc9df7dfd7468533e34a8b7f4697d15275884768b3f2d66e31fb4e304c7",
+      "trace": "thinking",
+      "tp": 2,
+      "dp": 4
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-coder-q4",
+      "configuration_sha256": "9697de2aec4bed5fef89496e504cb186632a2c105183940a28d6b61e0e2e6a0d",
+      "trace": "coder",
+      "tp": 2,
+      "dp": 4
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-coder-q4",
+      "configuration_sha256": "252a35182878027e48a74e7bb3410fdc26d037a26e5b8a4270ddafbb7b482be9",
+      "trace": "coder",
+      "tp": 2,
+      "dp": 4
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-traceb-q4",
+      "configuration_sha256": "a76d8fe5fa356fe7e8f20bb1bafc3a8c654eb8840e75253a70b2327ca5166520",
+      "trace": "traceB",
+      "tp": 2,
+      "dp": 4
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-traceb-q4",
+      "configuration_sha256": "c57fbe2c1083bfc6d1db1a3c3782457909d4c1087836b86e1334d184101a5c06",
+      "trace": "traceB",
+      "tp": 2,
+      "dp": 4
+    }
+  ],
+  "case_count": 8,
+  "all_128_control_and_trace_parameters_unchanged": true,
+  "unique_asset_hashes": {
+    "research/hbf_campaign/profiles/model_roster_v1_1.json": "0ee52f2ba487dc20d1376f84b91187f3db29fee2928e40e9d1bb61ecc4326509",
+    "tokensim-hbf/data/models/kimi-linear-48b-a3b-bf16.yaml": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+    "research/hbf_campaign/profiles/b200_architectures_v1.json": "14f661d7db58ff75446a59f293896c542023113e59eb51c7c2d5c0a1c797f7a2",
+    "tokensim-hbf/data/devices/b200_hbf_sram_v1.yaml": "879f9ab532893f93f5c939dc27e23d1d5f6f7d96b38e6f5d7df5f6d3ea84bc8e",
+    "research/hbf_campaign/profiles/common_fabric_v1.json": "c3f7f6a70aa0ba1ece86dd06914e4ff6c66cdf4bebbef6c7855fcd58322918aa",
+    "tokensim-hbf/data/topologies/common_fabric_v1.yaml": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+    "tokensim-hbf/data/psla/hbf_arch_v1/kimi-linear-48b-a3b-bf16.json": "742a44be376c4e8778b07a4155b5bd461fbd375089a07ad1c48258904dad52b8",
+    "tokensim-hbf/data/clusters/hbf_arch_v1/m3_a2_b200_tp2_dp4.json": "d10756dc880235c7866b47c15c41871da5ae6130247db0249626c0635edc46d7",
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/a2_b200_hbf_sram_v1.json": "a0aa111d76020b5422a69ce0998c5c8483c09b7a577b71709073fe72fbdec7da",
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/m3_a2_tensor_residency.json": "2226e589cf6f7c1f2d465615318d0422e934a66b899e40db54d1e8c4f002c1cc",
+    "tokensim-hbf/data/devices/b200_h3_hbm_hbf_v1.yaml": "03ab8b11215a4b8115ca66a067c87e1a3f0a63a9fe535659fa8693f94b3a1601",
+    "tokensim-hbf/data/clusters/hbf_arch_v1/m3_a3_b200_tp2_dp4.json": "0a01483d825c99db6a377d350251d9f2ea8938d56e904d355f3c32bca0534383",
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/a3_b200_h3_hbm_hbf_v1.json": "2f64e688022f35514064382f325b362c216d77309ba6a0fa91eecee9db3f4333",
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/m3_a3_tensor_residency.json": "5cf1d61db970d407fa5f12399cefc45e7820bb78d2374f6d3e0c7be0a9b9d8f7"
+  },
+  "reused_asset_hashes_count": 8,
+  "rank_ledgers": {
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/m3_a2_tensor_residency.json": [
+      {
+        "rank_id": 0,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      },
+      {
+        "rank_id": 1,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      },
+      {
+        "rank_id": 2,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      },
+      {
+        "rank_id": 3,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      },
+      {
+        "rank_id": 4,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      },
+      {
+        "rank_id": 5,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      },
+      {
+        "rank_id": 6,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      },
+      {
+        "rank_id": 7,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      }
+    ],
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/m3_a3_tensor_residency.json": [
+      {
+        "rank_id": 0,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      },
+      {
+        "rank_id": 1,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      },
+      {
+        "rank_id": 2,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      },
+      {
+        "rank_id": 3,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      },
+      {
+        "rank_id": 4,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      },
+      {
+        "rank_id": 5,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      },
+      {
+        "rank_id": 6,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      },
+      {
+        "rank_id": 7,
+        "weights": 49159325440,
+        "kv_bytes_per_token": 8064,
+        "kda_state": 20971520,
+        "conv_state": 737280
+      }
+    ]
+  },
+  "reviewed_tree_identical_to_release": true,
+  "remote_exact_head_clean": true,
+  "pilot_reuse": "reviews/M3_METADATA_AND_PILOT_REUSE_REVIEW.json; full791/532 original request at488 code retained, delta only emitted metadata. Final7e tiny fixture confirms accurate tags, session2 self-audit saved.",
+  "numeric_core_checks": "reviews/M3_FINAL_CORE_TESTS.json",
+  "source_lock": "sources/M3_KIMI_SOURCE_LOCK.json",
+  "not_full_trace_result": true
+}
