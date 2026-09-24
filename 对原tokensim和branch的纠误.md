@@ -289,3 +289,8 @@
 现由共享的`SparseRangeWork`按同一个内部token tile计算矩形score cell、causal窗口/selected位置和完成组；新组append后经有限缓存或原拥有stack的HBF再取，评分读所有本块已完成索引key，而注意力只读因果top-k项。后端与内存路径使用同一有界score query subtile计划，并为每片实际预约score计算、BF16 TP归约（含各片启动）、top-k和历史读取。context131072时每query score/top-k需68,608 B，16MiB全rank预留仅容244个query；500-query例实际执行244+244+12三个片，读3遍相应索引历史而非仅输出一个元数据上限。
 
 多请求与内部prefill切片的依赖阶段费用按实际完成组数、矩形score cell、causalwindow/selected工作数分摊。混合decode例一请求未到pool边界、一请求恰到边界时，前者pool费为0、后者承担完整pool费；两个不同context的score费用按31:32而非1:1分配。矩形评分、因果读字节、有界实际分片与混合边界的直接测试通过；M1–M4及A0/A1执行路径仍不变。
+
+
+## M5 冷压缩组读取覆盖修正（2026-09-25）
+
+b032c4e的有限存储路径把top-k选中的位置总数当作有放回抽样，单query完整读取100个压缩组只估约63.4个不同组，低估HBF冷数据读取。这不是trace特异性。现在非indexer全量注意力读取全部可用组；indexer每query选择不同组，并按各压缩边界出现的组群累计未被选择的概率，得到因果query范围内的期望并集。固定population单query top-k严格等于k；小范围逐组合枚举和冷100组实际传输均验证。随机选择仍是无真实indexer分数时的明确研究假设，不代表真机测量。

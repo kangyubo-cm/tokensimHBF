@@ -1,0 +1,54 @@
+{
+  "reviewed_utc": "2026-09-24T23:16:55.389211+00:00",
+  "source_commits": [
+    "5da9632",
+    "5572e13",
+    "39eab7b",
+    "333d8db",
+    "b032c4e"
+  ],
+  "integrated_source_head": "8efe3c5",
+  "manager_followup": "expected_selected_unique_groups; per-query distinct causal subsets and exact full-attention coverage",
+  "decision": "core_accepted_for_one_short_nonformal_real_trace_pilot_pending_final_binding",
+  "formal_cases_authorized": false,
+  "closed_findings": [
+    "43-layer MoE accounting",
+    "W4A8 expert compute versus packed FP4 storage",
+    "FP32 row and BF16 rectangular indexer TP payloads",
+    "partial compressor state and boundary costs",
+    "same-stack compressed reads",
+    "129-token rectangular score and newly generated group reads",
+    "executed bounded query subtiles and matching peer collective schedule",
+    "dependent work distributed by actual groups/cells/causal positions",
+    "cold selected-group coverage preserves no-replacement and full-attention semantics"
+  ],
+  "direct_values": {
+    "129token_ratio4_dot_FLOPs": 16908288,
+    "129token_index_key_reads_B": 1056768,
+    "129token_selected_KV_reads_B": 2097152,
+    "131072context_500query_subtiles": [
+      244,
+      244,
+      12
+    ],
+    "cold100fullgroups_logical_and_H2F_B": 102400,
+    "cold100fullgroups_physical_B": 102400
+  },
+  "focused_tests": {
+    "count": 27,
+    "result": "PASS",
+    "log": "reviews/M5_INTEGRATED_FOCUSED_TESTS.log"
+  },
+  "integration_notes": "Retained step route cache try/finally and passed score schedule inside cached hybrid path; resolved only import/loop overlap in llm_engine. No M6 source-only prototypes included.",
+  "limitations": [
+    "B200/HBF analytical predictions, not new hardware validation",
+    "synthetic expert/hash/index choices; uniform page occupancy",
+    "W4A8 effective throughput and hardware curves remain stated research assumptions",
+    "A0/A1 and prefix-on not yet supported"
+  ],
+  "integration_checks": {
+    "count": 3,
+    "result": "PASS",
+    "log": "reviews/M5_ROUTE_CACHE_INTEGRATION_TESTS.log"
+  }
+}

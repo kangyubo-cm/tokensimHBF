@@ -47,3 +47,37 @@ def sparse_range_work(start: int, count: int, *, ratio: int,
         score_cells = 0
         selected = _floor_prefix(end, ratio) - _floor_prefix(start, ratio)
     return SparseRangeWork(window_positions, selected, score_cells, completed)
+
+
+def expected_selected_unique_groups(
+    available_groups: int, queries: int, *, topk: int, indexed: bool,
+    query_start: int | None = None, ratio: int | None = None,
+) -> float:
+    """Expected union of per-query uniform subsets, sampled without replacement.
+
+    Full attention visits every available group. For causal indexed ranges,
+    groups become eligible at their compression boundary. Reverse cohorts
+    accumulate each group's survival probability in O(new groups), rather
+    than treating the selected positions as independent draws with replacement.
+    """
+    if available_groups <= 0 or queries <= 0:
+        return 0.0
+    if not indexed:
+        return float(available_groups)
+    if query_start is None or ratio is None:
+        selected = min(topk, available_groups)
+        return available_groups * (1.0 - (1.0 - selected / available_groups) ** queries)
+    end = query_start + queries
+    if ratio <= 0 or query_start < 0 or end // ratio != available_groups:
+        raise ValueError("inconsistent causal selection range")
+    first_group = max(1, (query_start + 1) // ratio)
+    survival = 1.0
+    expected = 0.0
+    for groups in range(available_groups, first_group - 1, -1):
+        first_position = max(query_start + 1, groups * ratio)
+        last_position = min(end, (groups + 1) * ratio - 1)
+        cohort_queries = max(0, last_position - first_position + 1)
+        survival *= (1.0 - min(topk, groups) / groups) ** cohort_queries
+        expected += 1.0 - survival
+    expected += (first_group - 1) * (1.0 - survival)
+    return min(float(available_groups), max(0.0, expected))

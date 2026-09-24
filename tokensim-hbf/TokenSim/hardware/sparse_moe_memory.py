@@ -15,7 +15,7 @@ from typing import Any
 
 from TokenSim.errors import ConfigurationError
 from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
-from TokenSim.operator_data.sparse_work import sparse_range_work
+from TokenSim.operator_data.sparse_work import sparse_range_work, expected_selected_unique_groups
 
 
 class SparseMoeMemorySystem(HybridMoeMemorySystem):
@@ -273,7 +273,11 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         cached_entries = min(available_groups, cached_entries)
         unique_selected = min(
             available_groups,
-            math.ceil(available_groups * (1 - (1 - 1 / available_groups) ** selected_total)),
+            math.ceil(expected_selected_unique_groups(
+                available_groups, queries, topk=spec.indexer_topk,
+                indexed=layer in spec.indexer_layers,
+                query_start=query_start, ratio=ratio,
+            ) - 1e-9),
         )
         remote_entries = math.ceil(unique_selected * (available_groups - cached_entries) / available_groups)
         if remote_entries:
