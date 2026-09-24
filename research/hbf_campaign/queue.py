@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from .contracts.schema import SCHEMA_VERSION, validate_case, validate_manifest
+from .contracts.schema import TERMINAL_STATUSES, task_run_key, validate_case, validate_manifest
 from .run_case import _atomic_json, _git, _read, approval_errors
 from .trace_plan import sha256_file
 
@@ -50,16 +50,33 @@ def _alive(pid: int) -> bool:
         return False
 
 
+def _process_identity(pid: int) -> tuple[int, int, str] | None:
+    """Linux start tick + uid + argv identify one process beyond a reused PID."""
+    try:
+        proc = Path(f"/proc/{pid}")
+        stat_tail = (proc / "stat").read_text().rsplit(")", 1)[1].strip().split()
+        start_ticks = int(stat_tail[19])  # field 22, counting state as field 3
+        uid = proc.stat().st_uid
+        cmdline = (proc / "cmdline").read_bytes().replace(b"\x00", b" ").decode("utf-8", "replace")
+        return start_ticks, uid, cmdline
+    except (FileNotFoundError, PermissionError, ValueError, IndexError):
+        return None
+
+
 @dataclass
 class Active:
+    run_key: str
     case_id: str
     pid: int
+    pid_start_ticks: int
+    uid: int
     process: subprocess.Popen | None
     output: Path
     lease: Path
     reservation_bytes: int
     started_epoch_s: float
     termination_sent_epoch_s: float | None = None
+    max_observed_rss_bytes: int = 0
 
 
 class DispatchQueue:
@@ -87,6 +104,7 @@ class DispatchQueue:
         self.approval: dict[str, Any] | None = None
         self.case_by_id: dict[str, dict[str, Any]] = {}
         self.pilot_configs: dict[str, Path] = {}
+        self.entries: dict[str, dict[str, Any]] = {}
         if mode == "formal":
             self._preflight_formal()
         else:
@@ -100,17 +118,27 @@ class DispatchQueue:
             self.lock_handle.close()
             raise RuntimeError("another HBF campaign dispatcher holds the queue lease") from exc
         self.db = sqlite3.connect(queue_dir / "tasks.sqlite3")
+        self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode=WAL")
-        self.db.execute("""CREATE TABLE IF NOT EXISTS tasks (
-            case_id TEXT PRIMARY KEY, mode TEXT NOT NULL, priority INTEGER NOT NULL,
-            ordinal INTEGER NOT NULL, state TEXT NOT NULL, attempt INTEGER NOT NULL DEFAULT 0,
-            pid INTEGER, output_dir TEXT, reason TEXT, peak_rss_bytes INTEGER,
+        self.db.execute("""CREATE TABLE IF NOT EXISTS tasks_v2 (
+            run_key TEXT PRIMARY KEY, case_id TEXT NOT NULL, mode TEXT NOT NULL,
+            manifest_file_sha256 TEXT, configuration_sha256 TEXT NOT NULL,
+            code_commit TEXT NOT NULL, model_id TEXT,
+            priority INTEGER NOT NULL, ordinal INTEGER NOT NULL,
+            state TEXT NOT NULL, attempt INTEGER NOT NULL DEFAULT 0,
+            pid INTEGER, pid_start_ticks INTEGER, uid INTEGER,
+            output_dir TEXT, reason TEXT, peak_rss_bytes INTEGER,
             started_epoch_s REAL, finished_epoch_s REAL
         )""")
         self.db.commit()
         self.active: dict[str, Active] = {}
-        self._populate()
-        self._recover()
+        try:
+            self._build_entries()
+            self._populate()
+            self._recover()
+        except Exception:
+            self.close()
+            raise
 
     def _preflight_formal(self) -> None:
         if self.manifest_file is None or self.approval_file is None:
@@ -153,59 +181,81 @@ class DispatchQueue:
         if not self.pilot_configs:
             raise ValueError("pilot config directory is empty")
 
-    def _populate(self) -> None:
+    def _build_entries(self) -> None:
+        commit = _git(self.repo, "rev-parse", "HEAD")
         if self.mode == "formal":
             allowed = set(self.approval["allowed_case_ids"])
-            specs = [(case["case_id"], case["priority"], ordinal,
-                      "pending" if case["case_id"] in allowed else "blocked")
-                     for ordinal, case in enumerate(self.manifest["cases"])]
+            for ordinal, case in enumerate(self.manifest["cases"]):
+                cid, config_sha = case["case_id"], case["configuration_sha256"]
+                key = task_run_key("formal", cid, self.manifest_file_sha256,
+                               config_sha, case["code"]["commit"])
+                self.entries[key] = {"case_id": cid, "priority": case["priority"],
+                                     "ordinal": ordinal, "state": "pending" if cid in allowed else "blocked",
+                                     "model_id": case["model"]["id"],
+                                     "manifest_sha": self.manifest_file_sha256,
+                                     "config_sha": config_sha, "commit": case["code"]["commit"]}
         else:
-            specs = [(cid, 0, ordinal, "pending")
-                     for ordinal, cid in enumerate(self.pilot_configs)]
+            for ordinal, (cid, path) in enumerate(self.pilot_configs.items()):
+                config_sha = sha256_file(path)
+                key = task_run_key("pilot", cid, config_sha, commit)
+                self.entries[key] = {"case_id": cid, "priority": 0, "ordinal": ordinal,
+                                     "state": "pending", "model_id": cid,
+                                     "manifest_sha": None, "config_sha": config_sha,
+                                     "commit": commit}
+
+    def _populate(self) -> None:
         with self.db:
-            for cid, priority, ordinal, state in specs:
-                self.db.execute("""INSERT OR IGNORE INTO tasks
-                    (case_id,mode,priority,ordinal,state) VALUES (?,?,?,?,?)""",
-                                (cid, self.mode, priority, ordinal, state))
-                # A later manager approval may admit a previously blocked case;
-                # no successful/failed attempt is silently reset.
-                if state == "pending":
-                    self.db.execute("""UPDATE tasks SET state='pending' WHERE
-                        case_id=? AND mode=? AND state='blocked'""", (cid, self.mode))
+            for key, spec in self.entries.items():
+                self.db.execute("""INSERT OR IGNORE INTO tasks_v2
+                    (run_key,case_id,mode,manifest_file_sha256,configuration_sha256,
+                     code_commit,model_id,priority,ordinal,state)
+                    VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                    (key, spec["case_id"], self.mode, spec["manifest_sha"],
+                     spec["config_sha"], spec["commit"], spec["model_id"],
+                     spec["priority"], spec["ordinal"], spec["state"]))
+                if spec["state"] == "pending":
+                    self.db.execute("UPDATE tasks_v2 SET state='pending' WHERE run_key=? AND state='blocked'",
+                                    (key,))
+
+    @staticmethod
+    def _matches_task(row: sqlite3.Row) -> bool:
+        identity = _process_identity(row["pid"]) if row["pid"] else None
+        if identity is None or row["pid_start_ticks"] is None or row["uid"] is None:
+            return False
+        ticks, uid, command = identity
+        return (ticks == row["pid_start_ticks"] and uid == row["uid"]
+                and uid == os.getuid() and "research.hbf_campaign.run_case" in command
+                and str(row["output_dir"]) in command
+                and f"--mode {row['mode']}" in command)
 
     def _recover(self) -> None:
-        for cid, pid, output, started in self.db.execute(
-            "SELECT case_id,pid,output_dir,started_epoch_s FROM tasks WHERE state='running' AND mode=?",
-            (self.mode,)
-        ):
-            if pid and _alive(pid):
-                self.active[cid] = Active(cid, pid, None, Path(output),
-                                          self.root / "leases" / f"{cid}.json",
-                                          self.initial_reservation_bytes, started or time.time())
+        rows = list(self.db.execute("SELECT * FROM tasks_v2 WHERE state='running'"))
+        for row in rows:
+            key = row["run_key"]
+            if self._matches_task(row):
+                if key not in self.entries:
+                    raise RuntimeError("older manifest has a live worker; finish it before starting a new queue")
+                self.active[key] = Active(key, row["case_id"], row["pid"],
+                                          row["pid_start_ticks"], row["uid"], None,
+                                          Path(row["output_dir"]),
+                                          self.root / "leases" / f"{key}.json",
+                                          self.initial_reservation_bytes,
+                                          row["started_epoch_s"] or time.time())
             else:
-                self._finish(cid, None, Path(output) if output else None,
-                             default_reason="dispatcher recovered after worker exit")
+                self._finish(key, None, default_reason="dead worker or process identity mismatch")
 
-    def _reservation(self, cid: str) -> int:
-        model_id = self.case_by_id[cid]["model"]["id"] if self.mode == "formal" else cid
-        samples = []
-        for prior_cid, rss in self.db.execute(
-            "SELECT case_id,peak_rss_bytes FROM tasks WHERE peak_rss_bytes IS NOT NULL AND mode=?",
-            (self.mode,)
-        ):
-            prior_model = (self.case_by_id.get(prior_cid) or {}).get("model", {}).get("id")
-            if prior_cid == cid or prior_model == model_id:
-                samples.append(int(rss))
+    def _reservation(self, key: str) -> int:
+        model_id = self.entries[key]["model_id"]
+        samples = sorted(int(row[0]) for row in self.db.execute(
+            "SELECT peak_rss_bytes FROM tasks_v2 WHERE peak_rss_bytes IS NOT NULL AND model_id=?",
+            (model_id,)))
         if not samples:
             return self.initial_reservation_bytes
-        samples.sort()
         p95 = samples[min(len(samples)-1, math.ceil(0.95 * len(samples))-1)]
         return max(self.initial_reservation_bytes, math.ceil(1.25 * p95))
 
-    def _can_start(self, cid: str) -> tuple[bool, int]:
-        reservation = self._reservation(cid)
-        if reservation > self.ram_budget_bytes:
-            raise ValueError(f"case {cid} reservation exceeds queue RAM budget")
+    def _can_start(self, key: str) -> tuple[bool, int]:
+        reservation = self._reservation(key)
         if len(self.active) >= self.max_workers:
             return False, reservation
         committed = sum(max(active.reservation_bytes, math.ceil(_rss_bytes(active.pid) * 1.25))
@@ -216,23 +266,24 @@ class DispatchQueue:
             return False, reservation
         return True, reservation
 
-    def _start(self, cid: str, reservation: int) -> None:
-        row = self.db.execute("SELECT attempt FROM tasks WHERE case_id=?", (cid,)).fetchone()
+    def _start(self, key: str, reservation: int) -> None:
+        spec = self.entries[key]
+        cid = spec["case_id"]
+        row = self.db.execute("SELECT attempt FROM tasks_v2 WHERE run_key=?", (key,)).fetchone()
         attempt = int(row[0]) + 1
         base = (self.root / "results" / cid if self.mode == "formal"
-                else self.root / "tmp" / "pilots" / cid)
+                else self.root / "tmp" / "pilots" / cid) / key
         base.mkdir(parents=True, exist_ok=True)
         output = base / f"attempt-{attempt:04d}"
         if output.exists():
             raise FileExistsError(f"attempt path already exists: {output}")
-        lease_id = str(uuid.uuid4())
-        lease = self.root / "leases" / f"{cid}.json"
+        lease = self.root / "leases" / f"{key}.json"
         lease.parent.mkdir(parents=True, exist_ok=True)
-        commit = (_git(self.repo, "rev-parse", "HEAD") if self.mode == "pilot"
-                  else self.case_by_id[cid]["code"]["commit"])
         _atomic_json(lease, {"schema_version": "hbf-lease-v1", "status": "active",
-                             "lease_id": lease_id, "case_id": cid, "code_commit": commit,
-                             "manifest_file_sha256": self.manifest_file_sha256,
+                             "lease_id": str(uuid.uuid4()), "run_key": key,
+                             "case_id": cid, "code_commit": spec["commit"],
+                             "manifest_file_sha256": spec["manifest_sha"],
+                             "configuration_sha256": spec["config_sha"],
                              "expires_epoch_s": time.time() + max(600, self.poll_s * 10),
                              "dispatcher_pid": os.getpid()})
         command = [sys.executable, "-m", "research.hbf_campaign.run_case",
@@ -248,56 +299,83 @@ class DispatchQueue:
         for variable in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
                          "NUMEXPR_NUM_THREADS", "ARROW_NUM_THREADS"):
             env[variable] = "1"
-        log_file = self.root / "logs" / f"{cid}-attempt-{attempt:04d}.launcher.log"
+        log_file = self.root / "logs" / f"{cid}-{key[:12]}-attempt-{attempt:04d}.launcher.log"
         log_file.parent.mkdir(parents=True, exist_ok=True)
         with log_file.open("w", encoding="utf-8") as log:
             process = subprocess.Popen(command, cwd=self.repo, env=env,
                                        stdout=log, stderr=subprocess.STDOUT,
                                        start_new_session=True)
+        identity = _process_identity(process.pid)
+        ticks, uid = (identity[0], identity[1]) if identity else (-1, os.getuid())
         now = time.time()
         with self.db:
-            self.db.execute("""UPDATE tasks SET state='running',attempt=?,pid=?,output_dir=?,
-                reason=NULL,started_epoch_s=?,finished_epoch_s=NULL WHERE case_id=? AND state='pending'""",
-                            (attempt, process.pid, str(output), now, cid))
-        self.active[cid] = Active(cid, process.pid, process, output, lease, reservation, now)
+            updated = self.db.execute("""UPDATE tasks_v2 SET state='running',attempt=?,pid=?,
+                pid_start_ticks=?,uid=?,output_dir=?,reason=NULL,started_epoch_s=?,
+                finished_epoch_s=NULL WHERE run_key=? AND state='pending'""",
+                (attempt, process.pid, ticks, uid, str(output), now, key))
+            if updated.rowcount != 1:
+                raise RuntimeError("task was no longer pending at dispatch")
+        self.active[key] = Active(key, cid, process.pid, ticks, uid, process,
+                                  output, lease, reservation, now)
 
-    def _finish(self, cid: str, returncode: int | None, output: Path | None,
-                default_reason: str | None = None) -> None:
+    def _finish(self, key: str, returncode: int | None,
+                default_reason: str | None = None,
+                forced_state: str | None = None) -> None:
+        row = self.db.execute("SELECT * FROM tasks_v2 WHERE run_key=?", (key,)).fetchone()
+        output = Path(row["output_dir"]) if row["output_dir"] else None
         status_path = output / "status.json" if output else None
-        if status_path and status_path.exists():
-            status = _read(status_path)
-            state = status.get("state", "failed")
-            reason = status.get("reason")
-            if state == "succeeded" and not status.get("session_check_valid"):
-                state, reason = "failed", "session result check was not valid"
-        else:
-            state = "failed"
-            reason = default_reason or f"worker exited without status, code={returncode}"
+        status = _read(status_path) if status_path and status_path.exists() else {}
+        state = status.get("state")
+        reason = status.get("reason")
+        if state not in TERMINAL_STATUSES:
+            state = forced_state or "failed"
+            reason = default_reason or f"worker exited before a terminal status, code={returncode}"
+            if status_path:
+                status.update({"state": state, "reason": reason,
+                               "queue_recovery": True, "finished_epoch_s": time.time()})
+                output.mkdir(parents=True, exist_ok=True)
+                _atomic_json(status_path, status)
+        elif state == "succeeded" and (not status.get("session_check_valid") or returncode not in (None, 0)):
+            state, reason = "failed", "success status conflicts with checker or process exit"
+            status.update({"state": state, "reason": reason, "queue_recovery": True})
+            _atomic_json(status_path, status)
         runtime_path = output / "runtime.json" if output else None
         peak_rss = None
         if runtime_path and runtime_path.exists():
-            peak_rss = _read(runtime_path).get("peak_rss_kib")
-            peak_rss = int(peak_rss) * 1024 if peak_rss is not None else None
+            peak_kib = _read(runtime_path).get("peak_rss_kib")
+            peak_rss = int(peak_kib) * 1024 if peak_kib is not None else None
+        active = self.active.get(key)
+        if peak_rss is None and active:
+            peak_rss = active.max_observed_rss_bytes or None
         with self.db:
-            self.db.execute("""UPDATE tasks SET state=?,pid=NULL,reason=?,
-                peak_rss_bytes=?,finished_epoch_s=? WHERE case_id=?""",
-                            (state, reason, peak_rss, time.time(), cid))
-        lease = self.root / "leases" / f"{cid}.json"
+            self.db.execute("""UPDATE tasks_v2 SET state=?,pid=NULL,pid_start_ticks=NULL,
+                uid=NULL,reason=?,peak_rss_bytes=?,finished_epoch_s=? WHERE run_key=?""",
+                (state, reason, peak_rss, time.time(), key))
+        lease = self.root / "leases" / f"{key}.json"
         if lease.exists():
             data = _read(lease)
             data.update({"status": "closed", "closed_epoch_s": time.time(),
-                         "case_status": state})
+                         "case_status": state, "case_reason": reason})
             _atomic_json(lease, data)
 
     def _monitor(self) -> None:
-        for cid, active in list(self.active.items()):
+        for key, active in list(self.active.items()):
             process = active.process
             exited = (process.poll() is not None if process is not None else not _alive(active.pid))
             if exited:
-                self._finish(cid, process.returncode if process is not None else None,
-                             active.output)
-                del self.active[cid]
+                forced = "incomplete_timeout" if active.termination_sent_epoch_s else None
+                self._finish(key, process.returncode if process is not None else None,
+                             default_reason="worker ended after timeout signal" if forced else None,
+                             forced_state=forced)
+                del self.active[key]
                 continue
+            row = self.db.execute("SELECT * FROM tasks_v2 WHERE run_key=?", (key,)).fetchone()
+            if not self._matches_task(row):
+                self._finish(key, None, default_reason="process identity changed; no signal sent",
+                             forced_state="failed")
+                del self.active[key]
+                continue
+            active.max_observed_rss_bytes = max(active.max_observed_rss_bytes, _rss_bytes(active.pid))
             if active.lease.exists():
                 lease = _read(active.lease)
                 lease["expires_epoch_s"] = time.time() + max(600, self.poll_s * 10)
@@ -314,38 +392,47 @@ class DispatchQueue:
                 os.kill(active.pid, signal.SIGKILL)
 
     def _pending(self) -> list[str]:
-        return [row[0] for row in self.db.execute(
-            "SELECT case_id FROM tasks WHERE state='pending' AND mode=? ORDER BY priority,ordinal",
-            (self.mode,)
-        )]
+        return [row["run_key"] for row in self.db.execute(
+            "SELECT run_key FROM tasks_v2 WHERE state='pending' AND mode=? ORDER BY priority,ordinal",
+            (self.mode,)) if row["run_key"] in self.entries]
+
+    def _counts(self) -> dict[str, int]:
+        counts: dict[str, int] = {}
+        for row in self.db.execute("SELECT run_key,state FROM tasks_v2"):
+            if row["run_key"] in self.entries:
+                counts[row["state"]] = counts.get(row["state"], 0) + 1
+        return counts
 
     def _heartbeat(self) -> None:
-        counts = {state: count for state, count in self.db.execute(
-            "SELECT state,COUNT(*) FROM tasks WHERE mode=? GROUP BY state", (self.mode,)
-        )}
         _atomic_json(self.root / "queue" / "dispatcher_status.json", {
             "mode": self.mode, "pid": os.getpid(), "updated_epoch_s": time.time(),
-            "active_case_ids": list(self.active), "counts": counts,
+            "manifest_file_sha256": self.manifest_file_sha256,
+            "active_run_keys": list(self.active), "counts": self._counts(),
             "max_workers": self.max_workers, "ram_budget_bytes": self.ram_budget_bytes,
             "host_free_floor_bytes": self.host_free_floor_bytes,
             "mem_available_bytes": _mem_available_bytes(),
-            "rss_bytes_by_case": {cid: _rss_bytes(active.pid) for cid, active in self.active.items()},
+            "rss_bytes_by_run_key": {key: _rss_bytes(active.pid) for key, active in self.active.items()},
         })
 
     def run(self) -> dict[str, int]:
         while True:
             self._monitor()
             pending = self._pending()
-            for cid in pending:
-                can_start, reservation = self._can_start(cid)
-                if not can_start:
-                    break
-                self._start(cid, reservation)
+            for key in pending:
+                reservation = self._reservation(key)
+                if reservation > self.ram_budget_bytes:
+                    with self.db:
+                        self.db.execute("UPDATE tasks_v2 SET state='blocked_resource',reason=? WHERE run_key=?",
+                                        ("reservation exceeds queue RAM budget", key))
+                    continue
+                can_start, reservation = self._can_start(key)
+                if can_start:
+                    self._start(key, reservation)
+                # A high-RSS case waiting for space does not block a later
+                # eligible case; priority still governs selection among fits.
             self._heartbeat()
-            if not pending and not self.active:
-                return {state: count for state, count in self.db.execute(
-                    "SELECT state,COUNT(*) FROM tasks WHERE mode=? GROUP BY state", (self.mode,)
-                )}
+            if not self._pending() and not self.active:
+                return self._counts()
             time.sleep(self.poll_s)
 
     def close(self) -> None:

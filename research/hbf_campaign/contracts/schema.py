@@ -43,6 +43,11 @@ def digest(value: Any) -> str:
     return hashlib.sha256(canonical_bytes(value)).hexdigest()
 
 
+def task_run_key(*parts: str) -> str:
+    """A queue identity that changes with manifest, config, or code."""
+    return hashlib.sha256("\x00".join(parts).encode("utf-8")).hexdigest()
+
+
 def expected_priority(model_id: str, arch_id: str) -> int:
     if model_id in {"M7", "M8"}:
         return 3

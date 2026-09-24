@@ -19,7 +19,8 @@ for _var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
              "NUMEXPR_NUM_THREADS", "ARROW_NUM_THREADS"):
     os.environ[_var] = "1"
 
-from .contracts.schema import SCHEMA_VERSION, TERMINAL_STATUSES, validate_case, validate_manifest
+from .contracts.schema import (SCHEMA_VERSION, TERMINAL_STATUSES, task_run_key,
+                               validate_case, validate_manifest)
 from .trace_plan import sha256_file
 from .validate_result import validate_result
 from .writer import CampaignWriter
@@ -100,12 +101,16 @@ def verify_formal(*, manifest_file: Path, case_id: str, approval_file: Path,
         raise ValueError("running checkout commit differs from case/approval")
     if _git(repo, "status", "--porcelain"):
         raise ValueError("formal release checkout is dirty")
-    expected_lease = (campaign_root / "leases" / f"{case_id}.json").resolve()
+    run_key = task_run_key("formal", case_id, manifest_file_sha256,
+                           case["configuration_sha256"], case["code"]["commit"])
+    expected_lease = (campaign_root / "leases" / f"{run_key}.json").resolve()
     if lease_file.resolve(strict=True) != expected_lease:
         raise ValueError("lease file is outside the unique dispatch queue")
     lease = _read(lease_file)
     if (lease.get("status") != "active" or lease.get("case_id") != case_id
+            or lease.get("run_key") != run_key
             or lease.get("manifest_file_sha256") != manifest_file_sha256
+            or lease.get("configuration_sha256") != case["configuration_sha256"]
             or lease.get("code_commit") != case["code"]["commit"]
             or lease.get("expires_epoch_s", 0) <= time.time()):
         raise ValueError("lease is absent, stale, or bound to another case")
