@@ -34,6 +34,7 @@ def compare_effective_config(case: dict[str, Any], result: dict[str, Any]) -> li
         "block_size": serving["block_tokens"],
         "batching": "paged-attn",
         "max_num_batched_tokens": serving["max_step_tokens"],
+        "effective_max_context_tokens": serving["max_context_tokens"],
         "prefix_cache_setting": "off",
         "dp_affinity_policy": "stable_hash",
         "latency_backend": runtime["latency_backend"],
@@ -44,6 +45,9 @@ def compare_effective_config(case: dict[str, Any], result: dict[str, Any]) -> li
     }
     errors = [f"effective {field}={config.get(field)!r}, expected {value!r}"
               for field, value in expected.items() if config.get(field, object()) != value]
+    effective_context = config.get("effective_max_context_tokens")
+    if not isinstance(effective_context, int) or effective_context < trace["max_total_tokens"]:
+        errors.append("effective context capacity below the longest plan request")
     parallel = config.get("parallel_config") or {}
     for key, value in {"tensor_parallel_size": model["tp"],
                        "pipeline_parallel_size": model["pp"],
@@ -190,6 +194,9 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
         elif terminal_status == "succeeded":
             issue("successful case has no engine result")
     step_count = 0
+    visible_output_tokens_total = 0
+    visible_output_tokens_within_arrival_window = 0
+    last_visible_output_s: float | None = None
     if (output_dir / "steps.parquet").exists():
         for step in _rows(output_dir / "steps.parquet"):
             step_count += 1
@@ -199,6 +206,31 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
                 issue(f"invalid latency/KV capacity at step {step_count}")
             if case is not None and step["running"] is not None and step["running"] > case["serving"]["max_active_per_replica"]:
                 issue(f"active requests exceed configured cap at step {step_count}")
+            if case is not None and step["output_count_authoritative"] is None:
+                issue(f"step {step_count} lacks output-count authority flag")
+            if step["output_count_authoritative"] is True:
+                detail = json.loads(step["payload_json"])
+                visible = detail.get("visible_output_time_counts")
+                if not isinstance(visible, list):
+                    issue(f"authoritative step {step_count} lacks visible output times")
+                    continue
+                step_visible = 0
+                for event in visible:
+                    stamp, count = event.get("time_s"), event.get("count")
+                    if (not isinstance(stamp, (int, float)) or not math.isfinite(stamp)
+                            or stamp < 0 or not isinstance(count, int) or count < 0):
+                        issue(f"invalid visible token counter at step {step_count}")
+                        continue
+                    step_visible += count
+                    last_visible_output_s = max(last_visible_output_s or 0.0, stamp)
+                    if case is not None and stamp <= case["trace"]["arrival_window_s"]:
+                        visible_output_tokens_within_arrival_window += count
+                if step["produced_output_tokens"] != step_visible:
+                    issue(f"step {step_count} visible/produced output token mismatch")
+                visible_output_tokens_total += step_visible
+    if case is not None and terminal_status == "succeeded":
+        if visible_output_tokens_total != case["trace"]["output_tokens"]:
+            issue("authoritative step-visible output total differs from trace")
     observed_resource_kinds: set[str] = set()
     observed_tensor_classes: set[str] = set()
     if (output_dir / "memory_and_links.parquet").exists():
@@ -209,6 +241,12 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
                 if row[key] is not None and row[key] < 0:
                     issue(f"negative resource {key} at sequence {row['sequence']}")
             if case is not None and terminal_status == "succeeded":
+                if row["measurement_semantics"] != "delta_per_step":
+                    issue(f"resource sequence {row['sequence']} is not a per-step delta")
+                if (row["service_busy_s"] or 0) > 0 and row["busy_time_semantics"] not in {
+                    "sum_across_resources", "per_resource"
+                }:
+                    issue(f"resource sequence {row['sequence']} lacks busy-time semantics")
                 if not row["source_id"]:
                     issue(f"resource sequence {row['sequence']} lacks source_id")
                 active = any((row[key] or 0) > 0 for key in (
@@ -258,6 +296,7 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
             for row in _rows(counter_file):
                 value = row["value"]
                 if (row["status"] == "modeled" and row["source_id"]
+                        and row["measurement_semantics"] == "cumulative_snapshot"
                         and value is not None and math.isfinite(value) and value >= 0):
                     observed_counter_names.add(row["name"])
         for name in obs.get("counter_names", []):
@@ -279,6 +318,9 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
             "succeeded_requests": succeeded, "arrived_input_tokens": input_total,
             "arrived_output_tokens": output_total,
             "produced_output_tokens": produced_total, "step_count": step_count,
+            "visible_output_tokens_total": visible_output_tokens_total,
+            "visible_output_tokens_within_arrival_window": visible_output_tokens_within_arrival_window,
+            "last_visible_output_s": last_visible_output_s,
             "terminal_status": terminal_status,
             "observed_operator_phases": sorted(observed_phases),
             "observed_resource_kinds": sorted(observed_resource_kinds),

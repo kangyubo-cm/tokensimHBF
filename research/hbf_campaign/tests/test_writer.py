@@ -136,6 +136,31 @@ class WriterTests(unittest.TestCase):
             self.assertEqual(groups[("decode", "table-A")]["calls"], 1)
             self.assertEqual(groups[("decode", "fallback-B")]["calls"], 1)
 
+    def test_cumulative_snapshot_expands_to_named_counter_rows(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder)
+            writer = CampaignWriter(output, expected_requests=1)
+            writer(event(1, "request_arrival", 0, 0.0, arrival_s=0.0,
+                         requested_input_tokens=1, requested_output_tokens=1))
+            writer({"schema_version": "hbf-event-v1", "event_type": "counter",
+                    "sequence": 2, "sim_time_s": 0.5, "replica_id": 0, "rank_id": 0,
+                    "payload": {"phase": "decode", "status": "modeled",
+                                "source_id": "hbf-analytical-v1",
+                                "measurement_semantics": "cumulative_snapshot",
+                                "counters": {"hbf_read_bytes": 4096,
+                                             "media_queue_wait_s": 0.25,
+                                             "hbf_page_reads": 1}}})
+            writer(event(3, "request_final", 0, 0.6, status="succeeded",
+                         produced_output_tokens=1))
+            writer.close(terminal_status="succeeded")
+            rows = pq.read_table(output / "counters.parquet").to_pylist()
+            values = {row["name"]: (row["value"], row["unit"]) for row in rows}
+            self.assertEqual(values, {"hbf_read_bytes": (4096.0, "bytes"),
+                                      "media_queue_wait_s": (0.25, "seconds"),
+                                      "hbf_page_reads": (1.0, "count")})
+            self.assertTrue(all(row["measurement_semantics"] == "cumulative_snapshot"
+                                for row in rows))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -124,7 +124,10 @@ def validate_case(case: dict[str, Any], *, formal: bool = False) -> list[str]:
         if aid == "A1" and arch_spec.get("ssd_small_io_curve") is None:
             errors.append("formal A1 lacks a reviewed SSD small-I/O service curve")
         if aid == "A3" and (arch_spec.get("hbm_array_read_Bps_per_gpu") is None
-                             or arch_spec.get("hbm_array_write_Bps_per_gpu") is None):
+                             or arch_spec.get("hbm_array_write_Bps_per_gpu") is None
+                             or arch_spec.get("hbm_array_shared_read_write_Bps_per_gpu") != 8000000000000
+                             or arch_spec.get("shared_gpu_entry_shared_read_write_Bps") != 8000000000000
+                             or arch_spec.get("hbm_array_bus_semantics") != "shared_read_write_total_cap"):
             errors.append("formal A3 lacks independent HBM array bandwidth")
         for key in ("model_psla_sha256", "cluster_sha256"):
             if not _sha(runtime.get(key)):
