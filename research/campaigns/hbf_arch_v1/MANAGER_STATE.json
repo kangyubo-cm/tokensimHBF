@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-24T23:40:04.250950+00:00",
+  "updated_at": "2026-09-24T23:43:33.756797+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -41,8 +41,8 @@
     "notify": "milestone_failure_decision_only"
   },
   "thread_cursors": {
-    "session1": "778fba5b-f0a0-4fb3-90a0-b742c1c7eb4c:9",
-    "session2": "5d6adbca-1c9d-412d-8ce7-bc7dc0443a7a:5"
+    "session1": "778fba5b-f0a0-4fb3-90a0-b742c1c7eb4c:10",
+    "session2": "5d6adbca-1c9d-412d-8ce7-bc7dc0443a7a:6"
   },
   "last_review": "reviews/M4_RESTART_PREFIX_RECEIPT.json",
   "last_review_disposition": "Repair production-prefix passed; scientific configurations unchanged; restart approved",
@@ -394,16 +394,17 @@
     "deployment_review": "reviews/M3_PENDING_ONLY_DEPLOYMENT_REVIEW.json"
   },
   "latest_heartbeat_observation": {
-    "utc": "2026-09-24T22:38:54Z",
+    "utc": "2026-09-24T23:41:24.659Z",
     "dispatcher_pid": 3782894,
     "formal_running": 24,
-    "pending_approved": 8,
+    "pending_in_live_registry": 8,
+    "approved_M5_registration_in_progress": 8,
     "new_formal_terminal": 0,
+    "registry_sha256": "8023f062791cb9534d455084f3b1fbea8f7ccc8436251cdfc33898b7f2f402d3",
     "registry_error": null,
-    "memory_available_bytes": 179052793856,
-    "worker_rss_bytes": 64718041088,
-    "home_free_bytes": 117373861888,
-    "note": "Healthy forward progress. Historical successful pilot m4_a2_prefix23 excluded from formal terminal counts. No reruns or worker mutations."
+    "memory_available_bytes": 177039523840,
+    "home_free_bytes": 115072712704,
+    "note": "Both work tasks active. No new delivered M6 batch. Only eight historical a109 failures among formal terminal rows; no new failure or completion. No case rerun."
   },
   "completed_M5_core_batch": {
     "models": [

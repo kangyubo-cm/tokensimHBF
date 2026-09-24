@@ -15,7 +15,8 @@
 - [x] 同一dispatcher支持独立不可变批次，20→24扩展保留所有旧PID/attempt；Git和审批按准确commit/manifest隔离。
 
 ## 必须完成的剩余范围
-- [ ] M5/M6/M7/M8完整模型/精度/硬件runtime及审查。
+- [x] M5 A2/A3核心、一次完整原请求pilot和8case配置复核通过；正式完成情况另计。
+- [ ] M6/M7/M8完整模型/精度/硬件runtime及审查。
 - [ ] A0原生HBM与A1 HBM+PCIe SSD路径、配置和相应验证。
 - [ ] P1：48个新模型HBF实验组全部完成并双重复核（40已批准不等于已完成）。
 - [ ] P2：48个传统存储对照。
@@ -30,8 +31,8 @@
 
 硬约束澄清：先前探索的“终止未完成M1/M2再换优化版本”方案已撤回，不执行。速度优化只对尚未启动的case和后续新任务生效；dispatcher可在保留所有worker的情况下受控接管，不能把调度器接管扩大成运行case重启。
 
-路由复用优化已只部署给未启动M3：旧7e八格为superseded_unstarted/attempt0，新5f八格pending/attempt0；24个原实验PID、attempt、输出路径与lease ID全部保留，没有worker信号或重跑。科学逻辑case总数仍32个获批，不把两个M3版本重复计数。M5上述核心修正已在3ad54a2通过；当前进入一次真实trace短pilot和最终绑定。
+路由复用优化已只部署给未启动M3：旧7e八格为superseded_unstarted/attempt0，新5f八格pending/attempt0；24个原实验PID、attempt、输出路径与lease ID全部保留，没有worker信号或重跑。这次历史M3切换没有增加科学逻辑case数。现加上M5共40个获批，登记前在live registry仍32个；不能把两个M3版本重复计数。
 
-等待最终核心期间，session2只读复用M7 Kimi-K2.7-Code现有固定来源，整理量化/模块/TP8与MLA差异；M5最终交付优先于该支持准备。
+M7只读来源支持已完成并交session1复用；尚不是已实现或获批的runtime。
 
 M5新增8case已绑定3ad54a2与manifest24a860e4获批；首个791/532完整原请求532步通过经理二次回放结果复核。尚无完整正式case被视为完成。
