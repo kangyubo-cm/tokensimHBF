@@ -1,0 +1,11 @@
+{
+  "current_root": "/home/kyb/HBFidea/campaigns/hbf_arch_v1",
+  "current_root_exists": true,
+  "owner_matches": true,
+  "old_entry_exists": false,
+  "old_archive_exists": false,
+  "cpu_environment_exists": true,
+  "migration_note_exists": true,
+  "reviewer": "manager",
+  "scope": "current campaign migration and CPU environment; unrelated historical projects untouched"
+}

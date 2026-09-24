@@ -97,7 +97,7 @@
     "all_task_files_under_home_kyb": true,
     "old_mnt_rule_superseded": true,
     "migration_owner": "session2",
-    "migration_status": "session2 completed copy verification and removed only redundant old current-campaign copy/marker; home root/env independently verified",
+    "migration_status": "manager independently verified current home root/env, correct owner, and absence of both old current-task entry and archived duplicate",
     "speed_policy": "runnable batch delivery, single focused review, reuse passed evidence, defer clearly labeled nonessential metrics",
     "first_target_subset": "M4:A2/A3 x four traces, 8 cases; ready subset may run before all eight ready",
     "first_ready_candidate": "8 M4 A2/A3 cases, self-checked home candidate 1c9e7b3...; wait consolidated final code/binding"
