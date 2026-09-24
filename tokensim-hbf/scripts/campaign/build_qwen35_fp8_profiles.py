@@ -43,7 +43,7 @@ def _scale_bytes(rows: int, columns: int) -> int:
 def _component(
     name: str, params: int, dtype: str, tp_partition: str,
     access_pattern: str, layers: list[int] | None = None,
-    *, scale_bytes: int = 0, tp_units: int | None = None,
+    *, scale_bytes: int = 0, tp_units: int | None = None, access_stage: str = "",
     pp_partition: str = "sharded", source_id: str = "analytic-shape",
 ) -> dict:
     result = {
@@ -57,6 +57,8 @@ def _component(
         result["tp_units"] = tp_units
     if layers is not None:
         result["layer_indices"] = layers
+    if access_stage:
+        result["access_stage"] = access_stage
     return result
 
 
@@ -87,48 +89,59 @@ def build(item: dict) -> tuple[dict, dict, dict]:
     conv = text["linear_conv_kernel_dim"]
     all_layers = list(range(layers))
     scale_expert = _scale_bytes(H, I)
-    scale_attention_qo = _scale_bytes(2 * Q, H) + _scale_bytes(H, Q)
     scale_attention_kv = 2 * _scale_bytes(KV, H)
-    scale_gdn = (
-        _scale_bytes(2 * K + Val, H)
-        + _scale_bytes(Val, H) + _scale_bytes(H, Val)
-    )
+    scale_gdn_pre = _scale_bytes(2 * K + Val, H) + _scale_bytes(Val, H)
     components = [
         _component("routed_experts_fp8", layers * E * 3 * H * I, "fp8_block", "sharded",
                    "routed_expert", all_layers,
                    scale_bytes=layers * E * 3 * scale_expert, source_id="official-fp8-index"),
         _component("shared_expert_fp8", layers * 3 * H * I, "fp8_block", "sharded",
                    "shared_expert", all_layers,
-                   scale_bytes=layers * 3 * scale_expert, source_id="official-fp8-index"),
-        _component("attention_query_output_fp8", len(full) * 3 * H * Q,
+                   scale_bytes=layers * 3 * scale_expert, source_id="official-fp8-index",
+                   access_stage="shared_ffn"),
+        _component("attention_query_fp8", len(full) * 2 * H * Q,
                    "fp8_block", "sharded", "attention_layers", full,
-                   scale_bytes=len(full) * scale_attention_qo, source_id="official-fp8-index"),
+                   scale_bytes=len(full) * _scale_bytes(2 * Q, H),
+                   source_id="official-fp8-index", access_stage="mixer_pre"),
+        _component("attention_output_fp8", len(full) * H * Q,
+                   "fp8_block", "sharded", "attention_layers", full,
+                   scale_bytes=len(full) * _scale_bytes(H, Q),
+                   source_id="official-fp8-index", access_stage="mixer_post"),
         _component("attention_kv_fp8", len(full) * 2 * H * KV,
                    "fp8_block", "by_units", "attention_layers", full,
                    scale_bytes=len(full) * scale_attention_kv,
-                   tp_units=kv_heads, source_id="official-fp8-index"),
-        _component("gdn_large_fp8", len(linear) * H * (2 * K + 3 * Val),
+                   tp_units=kv_heads, source_id="official-fp8-index", access_stage="mixer_pre"),
+        _component("gdn_input_fp8", len(linear) * H * (2 * K + 2 * Val),
                    "fp8_block", "sharded", "linear_layers", linear,
-                   scale_bytes=len(linear) * scale_gdn, source_id="official-fp8-index"),
+                   scale_bytes=len(linear) * scale_gdn_pre,
+                   source_id="official-fp8-index", access_stage="mixer_pre"),
+        _component("gdn_output_fp8", len(linear) * H * Val,
+                   "fp8_block", "sharded", "linear_layers", linear,
+                   scale_bytes=len(linear) * _scale_bytes(H, Val),
+                   source_id="official-fp8-index", access_stage="mixer_post"),
         _component("gdn_gate_conv_bf16",
                    len(linear) * (H * 2 * v_heads + (2 * K + Val) * conv),
                    "bf16", "sharded", "linear_layers", linear,
-                   source_id="official-fp8-index"),
+                   source_id="official-fp8-index", access_stage="mixer_pre"),
         _component("gdn_rates_fp32", len(linear) * 2 * v_heads,
                    "fp32", "sharded", "linear_layers", linear,
-                   source_id="analytic-shape"),
+                   source_id="analytic-shape", access_stage="mixer_pre"),
         _component("router_bf16", layers * H * E, "bf16", "replicated",
-                   "router", all_layers, source_id="vllm-layout"),
+                   "router", all_layers, source_id="vllm-layout", access_stage="router"),
         _component("shared_gate_bf16", layers * H, "bf16", "replicated",
-                   "router", all_layers, source_id="vllm-layout"),
+                   "router", all_layers, source_id="vllm-layout", access_stage="shared_ffn"),
         _component("token_embedding_bf16", Vocab * H, "bf16", "sharded",
                    "token_embedding", pp_partition="requires_mapping", source_id="vllm-layout"),
         _component("lm_head_bf16", Vocab * H, "bf16", "sharded",
                    "output", pp_partition="requires_mapping", source_id="vllm-layout"),
-        _component("block_norms_bf16", (2 * layers + 1) * H, "bf16", "replicated",
-                   "normalization", all_layers, source_id="analytic-shape"),
+        _component("mixer_norms_bf16", layers * H, "bf16", "replicated",
+                   "normalization", all_layers, source_id="analytic-shape", access_stage="mixer_pre"),
+        _component("ffn_norms_bf16", layers * H, "bf16", "replicated",
+                   "normalization", all_layers, source_id="analytic-shape", access_stage="router"),
+        _component("final_norm_bf16", H, "bf16", "replicated", "output",
+                   source_id="analytic-shape"),
         _component("qk_norms_bf16", len(full) * 2 * head_dim, "bf16", "replicated",
-                   "normalization", full, source_id="official-fp8-index"),
+                   "normalization", full, source_id="official-fp8-index", access_stage="mixer_pre"),
     ]
     sources = {
         "official-fp8-config": {

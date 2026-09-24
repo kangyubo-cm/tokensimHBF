@@ -72,14 +72,18 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         })
 
     def _weight_tiles(self):
-        groups: list[list[tuple[str, tuple[tuple[int, tuple, int], ...]]]] = [
-            [] for _ in range(self.model.num_layers)
+        groups: list[dict[str, list[tuple[str, tuple[tuple[int, tuple, int], ...]]]]] = [
+            defaultdict(list) for _ in range(self.model.num_layers)
         ]
         for component in self.model.weight_components:
             if component.access_pattern not in {
                 "attention_layers", "linear_layers", "shared_expert", "router", "normalization",
             }:
                 continue
+            if not component.access_stage:
+                raise ConfigurationError(
+                    f"hybrid component {component.name} needs an explicit access_stage"
+                )
             layers = component.layer_indices
             if not layers:
                 raise ConfigurationError(f"component {component.name} needs layer indices")
@@ -91,12 +95,16 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                     "shared_expert": "shared_expert_weights",
                     "router": "router_weights",
                 }.get(component.access_pattern, "weights")
-                groups[layer].append((
+                groups[layer][component.access_stage].append((
                     tensor_class, self._split_tiles((component.name, layer), amount)
                 ))
-        self.fixed_weight_groups = tuple(tuple(group) for group in groups)
+        self.fixed_weight_groups = tuple(
+            {stage: tuple(entries) for stage, entries in layer_groups.items()}
+            for layer_groups in groups
+        )
         return tuple(
-            tuple(tile for _, group in groups[layer] for tile in group)
+            tuple(tile for stage_groups in groups[layer].values()
+                  for _, group in stage_groups for tile in group)
             for layer in range(self.model.num_layers)
         )
 
@@ -149,6 +157,64 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             stacks[stack].append((stack, ("expert_weights", layer, expert), bytes_))
         while any(stacks):
             yield tuple(queue.popleft() for queue in stacks if queue)
+
+    def _consume_phase(
+        self, cursor: float, budget_s: float, tensor_class: str,
+        *, read_bytes: int = 0, write_bytes: int = 0,
+    ) -> float:
+        """Consume a resident wave before the next wave may evict its tiles."""
+        bus = self.fabric.primary_access(
+            cursor, read_bytes=int(read_bytes), write_bytes=int(write_bytes)
+        ) if read_bytes or write_bytes else ()
+        self._record_reservations(bus, tensor_class)
+        return max(cursor + budget_s, max((reservation.end_s for reservation in bus), default=cursor))
+
+    def _run_fixed_stage(self, layer: int, stage: str, cursor: float, budget_s: float) -> float:
+        groups = self.fixed_weight_groups[layer].get(stage, ())
+        total_bytes = sum(size for _, tiles in groups for _, _, size in tiles)
+        if not total_bytes:
+            return self._consume_phase(cursor, budget_s, stage)
+        charged_s = 0.0
+        consumed_bytes = 0
+        for tensor_class, tiles in groups:
+            for offset in range(0, len(tiles), self.profile.stacks):
+                wave = tiles[offset: offset + self.profile.stacks]
+                wave_bytes = sum(size for _, _, size in wave)
+                cursor = self._fetch_weight_wave(wave, cursor, tensor_class=tensor_class)
+                consumed_bytes += wave_bytes
+                wave_budget_s = (
+                    budget_s - charged_s if consumed_bytes == total_bytes
+                    else budget_s * wave_bytes / total_bytes
+                )
+                cursor = self._consume_phase(
+                    cursor, wave_budget_s, tensor_class, read_bytes=wave_bytes
+                )
+                charged_s += wave_budget_s
+        return cursor
+
+    def _run_experts(self, layer: int, active: list[int], cursor: float, budget_s: float) -> float:
+        total_bytes = sum(
+            self.expert_base_bytes
+            + int(layer * self.model.moe.num_experts + expert < self.expert_extra_bytes)
+            for expert in active
+        )
+        if not total_bytes:
+            return self._consume_phase(cursor, budget_s, "expert_weights")
+        charged_s = 0.0
+        consumed_bytes = 0
+        for wave in self._expert_waves(layer, active):
+            wave_bytes = sum(size for _, _, size in wave)
+            cursor = self._fetch_weight_wave(wave, cursor, tensor_class="expert_weights")
+            consumed_bytes += wave_bytes
+            wave_budget_s = (
+                budget_s - charged_s if consumed_bytes == total_bytes
+                else budget_s * wave_bytes / total_bytes
+            )
+            cursor = self._consume_phase(
+                cursor, wave_budget_s, "expert_weights", read_bytes=wave_bytes
+            )
+            charged_s += wave_budget_s
+        return cursor
 
     def _touch_linear_state(self, req: Any, layer: int, cursor: float):
         stack = (req.id + layer) % self.profile.stacks
@@ -217,11 +283,30 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         self, requests: list[Any], start_s: float, baseline_latency_s: float,
         *, lm_head_latency_s: float = 0.0,
         expert_ids_by_layer: dict[int, tuple[int, ...]] | None = None,
+        layer_phase_budget_us: list[dict[str, Any]] | None = None,
+        step_overhead_budget_us: float | None = None,
     ) -> dict[str, Any]:
         if not requests:
             return {"exposed_stall_s": 0.0}
         if lm_head_latency_s < 0 or lm_head_latency_s > baseline_latency_s + 1e-12:
             raise ConfigurationError("LM-head compute budget must fit the baseline step")
+        if layer_phase_budget_us is None or len(layer_phase_budget_us) != self.model.num_layers:
+            raise ConfigurationError("hybrid HBF path needs a budget for every model layer")
+        if step_overhead_budget_us is None or step_overhead_budget_us < 0:
+            raise ConfigurationError("hybrid HBF path needs a nonnegative step overhead budget")
+        phase_keys = (
+            "mixer_pre_us", "mixer_core_us", "mixer_post_us", "mixer_comm_us",
+            "ffn_router_us", "ffn_expert_us", "ffn_shared_us", "ffn_dense_us", "ffn_comm_us",
+        )
+        for layer, budget in enumerate(layer_phase_budget_us):
+            if budget.get("layer") != layer or any(budget.get(key, -1) < 0 for key in phase_keys):
+                raise ConfigurationError(f"invalid hybrid layer phase budget at layer {layer}")
+        allocated_s = (
+            sum(sum(budget[key] for key in phase_keys) for budget in layer_phase_budget_us)
+            + step_overhead_budget_us
+        ) * 1e-6 + lm_head_latency_s
+        if not math.isclose(allocated_s, baseline_latency_s, rel_tol=1e-8, abs_tol=1e-9):
+            raise ConfigurationError("hybrid layer phase budgets do not conserve baseline latency")
         total_tokens = sum(int(req.step_tokens) for req in requests)
         kinds = {"prefill" if req.is_prefill else "decode" for req in requests}
         self._step_phase = next(iter(kinds)) if len(kinds) == 1 else "mixed"
@@ -233,7 +318,6 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         ) for members, _ in bins]
         head_budget = lm_head_latency_s if any(sample_bins) else 0.0
         head_per_bin = head_budget / sum(sample_bins) if head_budget else 0.0
-        layer_budget = baseline_latency_s - head_budget
         cursor = start_s
         before_read = self.stats["physical_page_read_bytes"]
         before_write = self.stats["physical_page_write_bytes"]
@@ -241,33 +325,19 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         self.stats["internal_token_tiles"] += len(bins)
         observed_experts: dict[int, set[int]] = defaultdict(set)
         for (members, token_count), samples in zip(bins, sample_bins):
+            token_fraction = token_count / total_tokens
             cursor = self._shrink_for_tile(token_count, cursor)
             cursor, embedding_bytes = self._transfer_embedding_batch(members, cursor)
-            local_read: dict[str, int] = {"token_embedding": embedding_bytes}
-            local_write: dict[str, int] = {}
+            cursor = self._consume_phase(
+                cursor, 0.0, "token_embedding", read_bytes=embedding_bytes
+            )
             for layer, mixer in enumerate(self.model.layer_mixers):
+                budget = layer_phase_budget_us[layer]
                 cursor = self._shrink_for_tile(token_count, cursor)
-                for tensor_class, group in self.fixed_weight_groups[layer]:
-                    for offset in range(0, len(group), self.profile.stacks):
-                        wave = group[offset: offset + self.profile.stacks]
-                        cursor = self._fetch_weight_wave(wave, cursor, tensor_class=tensor_class)
-                        local_read[tensor_class] = local_read.get(tensor_class, 0) + sum(
-                            size for _, _, size in wave
-                        )
-                if self.model.layer_ffns[layer] == "moe":
-                    histogram: dict[int, int] = {}
-                    for req, count, position in members:
-                        routed = self.router.synthetic_histogram_range(req.id, position, count, layer)
-                        for expert, routes in routed.items():
-                            histogram[expert] = histogram.get(expert, 0) + routes
-                    active = sorted(histogram)
-                    observed_experts[layer].update(active)
-                    self.stats["active_expert_union_sum"] += len(active)
-                    for wave in self._expert_waves(layer, active):
-                        cursor = self._fetch_weight_wave(wave, cursor, tensor_class="expert_weights")
-                        local_read["expert_weights"] = local_read.get("expert_weights", 0) + sum(
-                            size for _, _, size in wave
-                        )
+                cursor = self._run_fixed_stage(
+                    layer, "mixer_pre", cursor, budget["mixer_pre_us"] * token_fraction * 1e-6
+                )
+                core_budget_s = budget["mixer_core_us"] * token_fraction * 1e-6
                 for req, count, position in members:
                     if mixer == LINEAR:
                         cursor, reads, writes = self._touch_linear_state(req, layer, cursor)
@@ -278,33 +348,78 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                         reads, writes = {"kv_cache": read}, {"kv_cache": written}
                     else:
                         raise ConfigurationError(f"unsupported hybrid mixer {mixer!r}")
-                    for kind, amount in reads.items():
-                        local_read[kind] = local_read.get(kind, 0) + amount
-                    for kind, amount in writes.items():
-                        local_write[kind] = local_write.get(kind, 0) + amount
-                kernel_s = layer_budget * token_count / total_tokens / self.model.num_layers
-                compute_end = cursor + kernel_s
-                for tensor_class in sorted(set(local_read) | set(local_write)):
-                    bus = self.fabric.primary_access(
-                        cursor,
-                        read_bytes=int(local_read.get(tensor_class, 0)),
-                        write_bytes=int(local_write.get(tensor_class, 0)),
+                    req_budget_s = core_budget_s * count / token_count
+                    tensor_classes = sorted(set(reads) | set(writes))
+                    total_io = sum(reads.get(kind, 0) + writes.get(kind, 0)
+                                   for kind in tensor_classes)
+                    if not total_io:
+                        cursor = self._consume_phase(cursor, req_budget_s, "mixer_core")
+                    else:
+                        charged_s = 0.0
+                        for index, kind in enumerate(tensor_classes):
+                            io = reads.get(kind, 0) + writes.get(kind, 0)
+                            kind_budget_s = (
+                                req_budget_s - charged_s if index == len(tensor_classes) - 1
+                                else req_budget_s * io / total_io
+                            )
+                            cursor = self._consume_phase(
+                                cursor, kind_budget_s, kind,
+                                read_bytes=reads.get(kind, 0), write_bytes=writes.get(kind, 0),
+                            )
+                            charged_s += kind_budget_s
+                cursor = self._run_fixed_stage(
+                    layer, "mixer_post", cursor, budget["mixer_post_us"] * token_fraction * 1e-6
+                )
+                cursor = self._consume_phase(
+                    cursor, budget["mixer_comm_us"] * token_fraction * 1e-6, "tp_communication"
+                )
+                cursor = self._run_fixed_stage(
+                    layer, "router", cursor, budget["ffn_router_us"] * token_fraction * 1e-6
+                )
+                if self.model.layer_ffns[layer] == "moe":
+                    histogram: dict[int, int] = {}
+                    for req, count, position in members:
+                        routed = self.router.synthetic_histogram_range(req.id, position, count, layer)
+                        for expert, routes in routed.items():
+                            histogram[expert] = histogram.get(expert, 0) + routes
+                    active = sorted(histogram)
+                    observed_experts[layer].update(active)
+                    self.stats["active_expert_union_sum"] += len(active)
+                    cursor = self._run_experts(
+                        layer, active, cursor,
+                        budget["ffn_expert_us"] * token_fraction * 1e-6,
                     )
-                    self._record_reservations(bus, tensor_class)
-                    compute_end = max(compute_end, max((r.end_s for r in bus), default=cursor))
-                cursor = compute_end
-                local_read = {}
-                local_write = {}
+                else:
+                    cursor = self._consume_phase(
+                        cursor, budget["ffn_dense_us"] * token_fraction * 1e-6, "dense_ffn"
+                    )
+                cursor = self._run_fixed_stage(
+                    layer, "shared_ffn", cursor, budget["ffn_shared_us"] * token_fraction * 1e-6
+                )
+                cursor = self._consume_phase(
+                    cursor, budget["ffn_comm_us"] * token_fraction * 1e-6, "tp_communication"
+                )
             if samples:
-                output_read = 0
+                total_output_bytes = sum(size for _, _, size in self.output_tiles)
+                consumed_output_bytes = 0
+                charged_head_s = 0.0
                 for offset in range(0, len(self.output_tiles), self.profile.stacks):
                     wave = self.output_tiles[offset: offset + self.profile.stacks]
                     cursor = self._fetch_weight_wave(wave, cursor)
-                    output_read += sum(size for _, _, size in wave)
-                bus = self.fabric.primary_access(cursor, read_bytes=output_read)
-                self._record_reservations(bus, "weights")
-                cursor = max(cursor + head_per_bin,
-                             max((r.end_s for r in bus), default=cursor))
+                    wave_bytes = sum(size for _, _, size in wave)
+                    consumed_output_bytes += wave_bytes
+                    wave_budget_s = (
+                        head_per_bin - charged_head_s
+                        if consumed_output_bytes == total_output_bytes
+                        else head_per_bin * wave_bytes / total_output_bytes
+                    )
+                    cursor = self._consume_phase(
+                        cursor, wave_budget_s, "weights", read_bytes=wave_bytes
+                    )
+                    charged_head_s += wave_budget_s
+                if not total_output_bytes:
+                    cursor = self._consume_phase(cursor, head_per_bin, "lm_head")
+        cursor = self._consume_phase(cursor, step_overhead_budget_us * 1e-6, "step_overhead")
         if expert_ids_by_layer is not None:
             for layer, ids in expert_ids_by_layer.items():
                 if observed_experts[layer] != set(ids):
@@ -357,6 +472,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                 "live_interval": "model_service_lifetime; tiles resident only while cache retains them",
                 "dirty_writeback": "never_read_only",
                 "access_pattern": component.access_pattern,
+                "access_stage": component.access_stage,
                 "source_id": component.source_id,
                 "evidence_grade": (self.model.sources.get(component.source_id) or {}).get("grade", "D"),
             })

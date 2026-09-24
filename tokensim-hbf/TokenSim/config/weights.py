@@ -19,6 +19,7 @@ ACCESS_PATTERNS = (
     "per_layer", "attention_layers", "linear_layers", "routed_expert",
     "shared_expert", "router", "normalization", "token_embedding", "output", "unclassified",
 )
+ACCESS_STAGES = ("", "mixer_pre", "mixer_post", "router", "shared_ffn")
 
 
 @dataclass(frozen=True)
@@ -33,6 +34,7 @@ class WeightComponentSpec:
     scale_bytes: int = 0
     notes: str = ""
     access_pattern: str = "unclassified"
+    access_stage: str = ""
     layer_indices: tuple[int, ...] = ()
     tp_units: int | None = None
 
@@ -47,6 +49,8 @@ class WeightComponentSpec:
             raise ConfigurationError(f"weight component {self.name!r}: by_units applies only to TP")
         if self.access_pattern not in ACCESS_PATTERNS:
             raise ConfigurationError(f"weight component {self.name!r}: invalid access_pattern")
+        if self.access_stage not in ACCESS_STAGES:
+            raise ConfigurationError(f"weight component {self.name!r}: invalid access_stage")
         object.__setattr__(self, "layer_indices", tuple(int(i) for i in self.layer_indices))
         if len(set(self.layer_indices)) != len(self.layer_indices) or any(i < 0 for i in self.layer_indices):
             raise ConfigurationError(f"weight component {self.name!r}: invalid layer indices")

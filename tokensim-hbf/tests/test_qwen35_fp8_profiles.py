@@ -72,7 +72,8 @@ class Qwen35FP8ProfilesTest(unittest.TestCase):
                 req.generation_idx = 1
                 req.num_computed_tokens = 32
                 req.scheduled_tokens = 1
-                self.assertGreater(backend.estimate_step_latency([req]), 0)
+                decode_s = backend.estimate_step_latency([req])
+                self.assertGreater(decode_s, 0)
                 step = backend.last_step
                 self.assertEqual(len(step["moe_expert_union_per_layer"]), model.num_layers)
                 self.assertTrue(all(count == top_k for count in
@@ -80,6 +81,22 @@ class Qwen35FP8ProfilesTest(unittest.TestCase):
                 self.assertGreater(step["components_us"]["shared_expert"], 0)
                 self.assertGreater(step["state_bytes"], 0)
                 self.assertGreater(step["kv_bytes"], 0)
+                budgets = step["layer_phase_budget_us"]
+                self.assertEqual(len(budgets), model.num_layers)
+                phase_sum_us = sum(sum(value for key, value in item.items()
+                                       if key.endswith("_us") and key != "mixer_compute_us")
+                                   for item in budgets)
+                phase_sum_us += step["lm_head_budget_us"] + step["step_overhead_budget_us"]
+                self.assertAlmostEqual(phase_sum_us * 1e-6, decode_s, places=12)
+                for item in budgets:
+                    self.assertAlmostEqual(
+                        item["mixer_pre_us"] + item["mixer_core_us"] + item["mixer_post_us"],
+                        item["mixer_compute_us"], places=9,
+                    )
+                self.assertNotEqual(
+                    next(item["mixer_compute_us"] for item in budgets if item["mixer_kind"] == "linear_attention"),
+                    next(item["mixer_compute_us"] for item in budgets if item["mixer_kind"] == "full_attention"),
+                )
 
     def test_four_architecture_ledgers_cover_every_rank(self):
         for label, (_, _, _, _, rank_bytes, kv, _, _, _, _) in zip(("m1", "m2"), CASES):

@@ -483,6 +483,8 @@ class LLMWorker(Worker):
                 memory = worker.memory_system.process_step(
                     requests, self.env.now, baseline, lm_head_latency_s=head_us * 1e-6,
                     expert_ids_by_layer=self.latency_backend.moe_expert_ids_by_layer,
+                    layer_phase_budget_us=self.latency_backend.last_step["layer_phase_budget_us"],
+                    step_overhead_budget_us=self.latency_backend.last_step["step_overhead_budget_us"],
                 )
                 worker._pending_resource_events = memory.pop("resource_events")
                 worker._pending_memory_counter = memory.pop("counter")
