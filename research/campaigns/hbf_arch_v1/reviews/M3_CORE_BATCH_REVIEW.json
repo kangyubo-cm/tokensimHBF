@@ -1,0 +1,28 @@
+{
+  "model_id": "M3",
+  "source_commit": "6e573b7da476b93dffb43fa71b42dc8400a0ef95",
+  "manager_commit": "2535236d824728da6f00c8f0443059475b2659a5",
+  "reviewer": "manager",
+  "reviewed_utc": "2026-09-24T20:16:10.107004+00:00",
+  "source_identity": "sources/M3_KIMI_SOURCE_LOCK.json",
+  "accepted_parts": [
+    "All official index tensor names and stored bytes covered by cached shape headers",
+    "26 actual routed expert layers used for per-expert byte division",
+    "Dense FFN first-layer weights executed through finite fixed stage",
+    "MLA latent 512+64 BF16 values retained per TP rank,7 full layers=8064 B/token/rank",
+    "KDA matrix and short-convolution state TP-sharded, correctly separate from growing KV",
+    "Prior streaming expert/KV liveness repairs reused"
+  ],
+  "remaining_specific_delta": {
+    "problem": "Kimi shared expert is added without scalar output gate, but generic explicit_shared_expert_runtime unconditionally adds H-to-1 router-dtype GEMM",
+    "evidence": "Official cached modeling lines727-743: shared_experts is KimiMLP and forward is y+self.shared_experts(identity); no scalar gate tensor in all shard header names",
+    "requested_change": "Configurable shared-expert output gate, preserving existing Qwen behavior, false for M3",
+    "state": "session1 implementing; final focused tests once after delta"
+  },
+  "limits": [
+    "Compressed MLA serving cache is explicit research mapping, not official Transformers expanded DynamicCache",
+    "Operator timings/TP layout remain analytical; no measured target-B200/HBF error claim",
+    "Actual token IDs/expert routes unavailable; synthetic routes declared",
+    "A0/A1 and mandatory prefix-on remain open"
+  ]
+}

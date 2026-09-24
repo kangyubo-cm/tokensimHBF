@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Keep20 workers progressing; session2 review completed results and prepareM3 bindings, session1 completeM3. Manager review next complete core/config batch; later prefix-on128 mandatory.",
+  "next_action": "session1 M3 scalar output-gate correction then M5 source-specific modeling; session2 prepareM3 exact8case candidate, maintain existing20(+conditional24) workers; manager final M3 tests and binding before approval",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -32,7 +32,7 @@
     "memory_budget_bytes": 192000000000,
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space"
   },
-  "updated_at": "2026-09-24T20:09:50.331710+00:00",
+  "updated_at": "2026-09-24T20:16:10.107004+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -78,7 +78,7 @@
     "prefix-on state snapshot support and paired follow-up mandatory",
     "formal result review after each complete attempt; disk/log/CPU monitoring under home"
   ],
-  "integrated_code_commit": "27a225a29684dbc2fac04e0050d600b508ab799a",
+  "integrated_code_commit": "2535236d824728da6f00c8f0443059475b2659a5",
   "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
   "remote_environment": {
     "python": "3.10.12",
@@ -90,7 +90,8 @@
   "model_source_locks": {
     "M4": "sources/GDN2_SOURCE_LOCK.json",
     "M1": "sources/QWEN_FP8_SOURCE_LOCK.json",
-    "M2": "sources/QWEN_FP8_SOURCE_LOCK.json"
+    "M2": "sources/QWEN_FP8_SOURCE_LOCK.json",
+    "M3": "sources/M3_KIMI_SOURCE_LOCK.json"
   },
   "pending_aggregate_commit": null,
   "latest_proposed_draft": {
@@ -188,28 +189,15 @@
     "free_home_disk_bytes_reported": 126081163264
   },
   "next_core_batch": {
-    "source_commit": "9c2dec2a44dc38bc341e22aef4936051078e52e1",
-    "scope": "M1/M2 mixed precision and MoE foundation; finite HBF path next",
-    "source_revision_check": "sources/QWEN_FP8_SOURCE_LOCK.json",
-    "review_state": "formal_batch_running_12_pending4",
-    "routing_issue": "corrected to independently sampled counter-based uniform top-k; source reviewed",
-    "follow_up_owner": "session1",
-    "source_commits": [
-      "a42dc71ee792c262e029d21f5f961b201e5315c2",
-      "2f28ce976cd6c3c4b3c05733ab064d61cee0828b",
-      "fb3c8fdff45b58e7b9572d647159bd6df8f3e690"
+    "models": [
+      "M3"
     ],
-    "manager_integrated_commit": "27a225a29684dbc2fac04e0050d600b508ab799a",
-    "review": "reviews/QWEN_HYBRID_BATCH_REVIEW.json",
-    "phase_liveness_issue": null,
-    "phase_repair_commit": "1e925f5c849c00310887f62ccbc88a8e2d8f0ecd",
-    "phase_repair_checks": "24/24 passed; reviews/HYBRID_PHASE_REPAIR_TESTS.json",
-    "kv_repro": "reviews/HYBRID_A2_KV_LIVENESS_REPRO.json",
-    "kv_delta_checks": "3/3 changed-path checks passed; earlier24 retained",
-    "final_core_review": "reviews/HYBRID_KV_STREAMING_FIXED_TESTS.json",
-    "formal_approval": "approvals/m1m2_prefix_off_b5f74c7.json",
-    "formal_code_commit": "b5f74c718f784fe68b795dbc0d19d5a28a9e239f",
-    "formal_manifest_file_sha256": "bf634082470776e192ac183d8f74c1b5916aeaae54d0a42a1b9a4cd3d3056784"
+    "source_commit": "6e573b7da476b93dffb43fa71b42dc8400a0ef95",
+    "manager_integrated_commit": "2535236d824728da6f00c8f0443059475b2659a5",
+    "review": "reviews/M3_CORE_BATCH_REVIEW.json",
+    "review_state": "source and primary path accepted; single shared-expert output-gate correction pending",
+    "follow_up_owner": "session1",
+    "next": "one focused test batch + session2 short real replay/final8case binding"
   },
   "queue_next_batch_work": {
     "owner": "session2",

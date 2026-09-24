@@ -1,0 +1,17 @@
+{
+  "model_id": "M3",
+  "repository": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "official_config_sha256": "a6ac3c2c4b5aa72370f9727f49ffa4432715d20061889acdb37c688be853096e",
+  "cached_config_semantically_equal": true,
+  "official_index_sha256": "e63dba2b42cfe38ad7f2fd7cf561706c584f8fe7b42016baba16b27fe0d06bab",
+  "snapshot_sha256": "cc04303d506a6ae1a8811128c121a8d19a4b394a3c777d6b11c73794a0d87359",
+  "tensor_count": 20493,
+  "all_snapshot_names_equal_official_index": true,
+  "dtype_bytes": {
+    "BF16": 98245198336,
+    "F32": 330240
+  },
+  "total_bytes": 98245528576,
+  "verification_scope": "Manager fetched pinned official config/index; independently summed all cached shape headers and matched full tensor-name coverage. Header bodies were acquired by session1; not re-downloaded."
+}
