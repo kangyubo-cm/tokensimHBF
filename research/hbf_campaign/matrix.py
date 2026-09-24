@@ -42,7 +42,8 @@ def _bound_file(bindings: dict[str, Any], category: str, key: str) -> tuple[str 
     return str(path), sha256_file(path)
 
 
-def build_manifest(*, plans_dir: Path, code_root: Path, bindings: dict[str, Any] | None = None,
+def build_manifest(*, plans_dir: Path, code_root: Path, source_dir: Path | None = None,
+                   bindings: dict[str, Any] | None = None,
                    code_commit: str | None = None) -> dict[str, Any]:
     bindings = bindings or {}
     model_roster_path = PROFILES / "model_roster_v1_1.json"
@@ -61,6 +62,9 @@ def build_manifest(*, plans_dir: Path, code_root: Path, bindings: dict[str, Any]
             raise ValueError(f"{tid}: trace plan differs from audited full source")
         if meta["trace_id"] != tid or not meta.get("open_loop") or not meta.get("no_second_scaling"):
             raise ValueError(f"{tid}: invalid plan identity")
+        meta["plan_path"] = str((plans_dir / f"{tid}_q4_root_v1.jsonl").resolve(strict=True))
+        if source_dir is not None:
+            meta["source_path"] = str((source_dir / f"qwen_{tid}_blksz_16.jsonl").resolve(strict=True))
         trace_meta[tid] = meta
     commit = code_commit or _git_commit(code_root)
     dirty = _git_dirty(code_root) if code_commit is None else bool(bindings.get("code_dirty", True))
@@ -72,7 +76,9 @@ def build_manifest(*, plans_dir: Path, code_root: Path, bindings: dict[str, Any]
                 model = roster["models"][mid]
                 for aid in PRIORITY_ARCHS[priority]:
                     model_file, model_sha = _bound_file(bindings, "model_profiles", mid)
+                    psla_file, psla_sha = _bound_file(bindings, "model_psla", mid)
                     arch_file, core_arch_sha = _bound_file(bindings, "architecture_profiles", aid)
+                    cluster_file, cluster_sha = _bound_file(bindings, "cluster_profiles", f"{mid}:{aid}")
                     ledger_file, ledger_sha = _bound_file(bindings, "residency_ledgers", f"{mid}:{aid}")
                     fabric_core_file, fabric_core_sha = _bound_file(bindings, "fabric_profiles", "common_fabric_v1")
                     case_id = f"b200-off-p{priority}-{mid.lower()}-{aid.lower()}-{tid.lower()}-q4"
@@ -129,6 +135,15 @@ def build_manifest(*, plans_dir: Path, code_root: Path, bindings: dict[str, Any]
                             "drain_after_arrival_window": True,
                             "trace_timestamp_scale": None, "trace_target_qps": None,
                         },
+                        "runtime": {
+                            "model_psla_file": psla_file, "model_psla_sha256": psla_sha,
+                            "cluster_file": cluster_file, "cluster_sha256": cluster_sha,
+                            "data_root": str((code_root / "tokensim-hbf" / "data").resolve()),
+                            "latency_backend": "operator_table",
+                            "latency_fallback": "table_first",
+                            "operator_backend": "vllm",
+                            "decode_attention_grouping": "ragged",
+                        },
                         "recording": {
                             "id": "stream_complete_v1", "requests": "all_including_rejected_and_censored",
                             "steps": "all_compact", "operators": "all_aggregated_by_layer_shape_rank",
@@ -154,12 +169,21 @@ def build_manifest(*, plans_dir: Path, code_root: Path, bindings: dict[str, Any]
                             "requirements": ["KV", "recurrent_state", "convolution_state",
                                              "compressor_state", "indexer_state"]},
         "generation": {"method": "full_factorial_8x4x4", "priority_order": "P1_48_then_P2_48_then_P3_32",
-                       "plan_rule": "scale=N/(7200*4)", "manifest_kind": "formal" if bindings else "draft",
+                       "plan_rule": "scale=N/(7200*4)",
+                       "manifest_kind": "formal_candidate" if bindings else "draft",
                        "model_roster_version": roster["schema_version"],
                        "model_roster_sha256": roster_sha},
         "cases": cases,
     }
-    errors = validate_manifest(manifest, formal=bool(bindings))
+    # A formal candidate always contains all 128 cells. Missing core support is
+    # represented explicitly so the manager may approve a reviewed subset.
+    errors = validate_manifest(manifest)
+    if bindings:
+        allowed = set(bindings.get("formal_candidates") or ())
+        for case in cases:
+            if case["case_id"] in allowed:
+                errors.extend(f"{case['case_id']}: {error}" for error in
+                              validate_case(case, formal=True))
     if errors:
         raise ValueError("manifest invalid:\n" + "\n".join(errors[:30]))
     return manifest
@@ -197,6 +221,10 @@ def audit_manifest_files(manifest: dict[str, Any], *, compare_source_rows: bool 
                 loaded_specs[spec_file] = _read(Path(spec_file))
         check_file(case["tensor_residency_ledger"].get("file"),
                    case["tensor_residency_ledger"].get("sha256"))
+        check_file(case["runtime"].get("model_psla_file"),
+                   case["runtime"].get("model_psla_sha256"))
+        check_file(case["runtime"].get("cluster_file"),
+                   case["runtime"].get("cluster_sha256"))
         if model["approved_spec"] != loaded_specs[model["approved_spec_file"]]["models"][model["id"]]:
             raise ValueError(f"{case['case_id']}: model spec differs from approved roster")
         if arch["spec"] != loaded_specs[arch["approved_spec_file"]]["architectures"][arch["id"]]:
@@ -224,17 +252,22 @@ def audit_manifest_files(manifest: dict[str, Any], *, compare_source_rows: bool 
                            "source_sha256": trace["source_sha256"],
                            "plan_sha256_verified": True, "source_row_compared_this_run": False}
     errors = validate_manifest(manifest) + [f"{c['case_id']}: {e}" for c in case_checks for e in c["errors"]]
+    formal_ready_case_ids = [case["case_id"] for case in manifest["cases"]
+                             if not validate_case(case, formal=True)]
     return {"schema_version": SCHEMA_VERSION, "manifest_canonical_sha256": digest(manifest),
             "case_count": len(case_checks), "priority_counts": {str(p): sum(c["priority"] == p for c in manifest["cases"])
                                                            for p in (1, 2, 3)},
             "traces": traces, "profiles": profile_checks, "case_checks": case_checks, "errors": errors,
-            "valid_draft": not errors, "formal_ready": not validate_manifest(manifest, formal=True)}
+            "valid_draft": not errors, "formal_ready_count": len(formal_ready_case_ids),
+            "formal_ready_case_ids": formal_ready_case_ids,
+            "formal_ready": len(formal_ready_case_ids) == 128 and not errors}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plans-dir", type=Path, required=True)
     parser.add_argument("--code-root", type=Path, required=True)
+    parser.add_argument("--source-dir", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--audit-out", type=Path, required=True)
     parser.add_argument("--bindings", type=Path)
@@ -243,6 +276,7 @@ def main() -> None:
     args = parser.parse_args()
     bindings = _read(args.bindings) if args.bindings else None
     manifest = build_manifest(plans_dir=args.plans_dir, code_root=args.code_root,
+                              source_dir=args.source_dir,
                               bindings=bindings, code_commit=args.code_commit)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

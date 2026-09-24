@@ -79,13 +79,21 @@ class CampaignWriter:
             raise ValueError("batch_rows must be positive")
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
+        for name in (*FILENAMES.values(), "event_counts.json", "unreached_plan.parquet"):
+            if (self.output_dir / name).exists() or (self.output_dir / (name + ".partial")).exists():
+                raise FileExistsError(f"campaign output already exists: {self.output_dir / name}")
         self.expected_requests = expected_requests
         self.batch_rows = batch_rows
         self.buffers: dict[str, list[dict[str, Any]]] = {kind: [] for kind in SCHEMAS}
+        self.operator_groups: dict[tuple[Any, ...], dict[str, Any]] = {}
         self.writers: dict[str, pq.ParquetWriter] = {}
         self.counts: Counter[str] = Counter()
+        self.final_status_counts: Counter[str] = Counter()
         self.arrivals: dict[int, dict[str, Any]] = {}
         self.final_ids: set[int] = set()
+        self.arrived_input_tokens = 0
+        self.arrived_output_tokens = 0
+        self.completed_output_tokens = 0
         self.last_sequence = -1
         self.closed = False
 
@@ -112,22 +120,74 @@ class CampaignWriter:
                 "requested_output_tokens": payload.get("requested_output_tokens"),
                 "session_root_id": payload.get("session_root_id"),
             }
+            self.arrived_input_tokens += int(payload["requested_input_tokens"])
+            self.arrived_output_tokens += int(payload["requested_output_tokens"])
         elif kind == "request_final":
             rid = int(payload["id"])
             if rid not in self.arrivals:
                 raise ValueError(f"request_final {rid} has no observed arrival")
             if rid in self.final_ids:
                 raise ValueError(f"duplicate request_final {rid}")
-            self.final_ids.add(rid)
             # The core's final payload can omit immutable arrival details; the
             # arrival event is authoritative for them.
             for key, value in self.arrivals[rid].items():
-                payload.setdefault(key, value)
+                if key in payload and payload[key] is not None and payload[key] != value:
+                    raise ValueError(f"request_final {rid} conflicts with arrival field {key}")
+                payload[key] = value
+            produced = payload.get("produced_output_tokens")
+            if payload.get("status") == "succeeded" and produced != self.arrivals[rid]["requested_output_tokens"]:
+                raise ValueError(f"request_final {rid} produced {produced} of "
+                                 f"{self.arrivals[rid]['requested_output_tokens']} requested tokens")
+            if produced is not None and (int(produced) < 0 or int(produced) > self.arrivals[rid]["requested_output_tokens"]):
+                raise ValueError(f"request_final {rid} has impossible produced token count")
+            self.final_ids.add(rid)
+            self.final_status_counts[str(payload.get("status"))] += 1
+            if payload.get("status") == "succeeded":
+                self.completed_output_tokens += int(produced)
+        if kind == "operator":
+            self._aggregate_operator(event)
+            self.counts[kind] += 1
+            return
         row = self._row(kind, event)
         self.buffers[kind].append(row)
         self.counts[kind] += 1
         if len(self.buffers[kind]) >= self.batch_rows:
             self._flush(kind)
+
+    def _aggregate_operator(self, event: dict[str, Any]) -> None:
+        payload = event["payload"]
+        key = (event.get("replica_id"), event.get("rank_id"), payload.get("layer"),
+               payload.get("kind"), json.dumps(payload.get("shape"), sort_keys=True),
+               payload.get("precision"), payload.get("source_status"))
+        group = self.operator_groups.get(key)
+        if group is None:
+            group = {"schema_version": EVENT_VERSION, "event_type": "operator",
+                     "sequence": event["sequence"], "sim_time_s": event["sim_time_s"],
+                     "replica_id": event.get("replica_id"), "rank_id": event.get("rank_id"),
+                     "payload": {"layer": payload.get("layer"), "kind": payload.get("kind"),
+                                 "shape": payload.get("shape"), "precision": payload.get("precision"),
+                                 "source_status": payload.get("source_status"),
+                                 "calls": 0, "flops": 0.0, "bytes": 0,
+                                 "latency_s": 0.0}}
+            self.operator_groups[key] = group
+        group["sequence"] = event["sequence"]
+        group["sim_time_s"] = event["sim_time_s"]
+        sums = group["payload"]
+        for field in ("calls", "flops", "bytes", "latency_s"):
+            value = payload.get(field)
+            if value is None:
+                sums[field] = None
+            elif sums[field] is not None:
+                sums[field] += value
+        if len(self.operator_groups) >= 4096:
+            self._flush_operator_groups()
+
+    def _flush_operator_groups(self) -> None:
+        for event in self.operator_groups.values():
+            self.buffers["operator"].append(self._row("operator", event))
+            if len(self.buffers["operator"]) >= self.batch_rows:
+                self._flush("operator")
+        self.operator_groups.clear()
 
     @staticmethod
     def _row(kind: str, event: dict[str, Any]) -> dict[str, Any]:
@@ -182,6 +242,7 @@ class CampaignWriter:
             raise RuntimeError("writer already closed")
         if terminal_status == "succeeded" and (
             len(self.arrivals) != self.expected_requests or len(self.final_ids) != len(self.arrivals)
+            or self.final_status_counts != {"succeeded": self.expected_requests}
         ):
             raise ValueError("cannot mark a case succeeded with missing arrivals or final records")
         # Only observed arrivals are censored. Future plan rows are counted as
@@ -198,6 +259,7 @@ class CampaignWriter:
                               "first_scheduled_s": None, "first_token_s": None,
                               "completion_s": None, "ttft_s": None, "tpot_s": None,
                               "e2e_s": None}})
+        self._flush_operator_groups()
         for kind in SCHEMAS:
             self._flush(kind)
         for kind, writer in self.writers.items():
@@ -210,6 +272,10 @@ class CampaignWriter:
                    "final_records": len(self.final_ids),
                    "not_arrived": self.expected_requests - len(self.arrivals),
                    "event_counts": dict(self.counts), "terminal_status": terminal_status,
+                   "final_status_counts": dict(self.final_status_counts),
+                   "arrived_input_tokens": self.arrived_input_tokens,
+                   "arrived_output_tokens": self.arrived_output_tokens,
+                   "completed_output_tokens": self.completed_output_tokens,
                    "reason": reason, "last_sequence": self.last_sequence}
         if summary["not_arrived"] < 0:
             raise ValueError("observed more arrivals than planned")

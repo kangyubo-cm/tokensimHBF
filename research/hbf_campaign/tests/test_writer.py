@@ -57,6 +57,53 @@ class WriterTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "missing arrivals"):
                 writer.close(terminal_status="succeeded")
 
+    def test_final_conflict_or_wrong_output_fails_per_request(self):
+        with tempfile.TemporaryDirectory() as folder:
+            writer = CampaignWriter(Path(folder), expected_requests=1)
+            writer(event(1, "request_arrival", 0, 0.0, arrival_s=0.0,
+                         source_arrival_s=4.0, requested_input_tokens=3,
+                         requested_output_tokens=2))
+            with self.assertRaisesRegex(ValueError, "conflicts with arrival"):
+                writer(event(2, "request_final", 0, 1.0, status="succeeded",
+                             arrival_s=0.1, produced_output_tokens=2))
+        with tempfile.TemporaryDirectory() as folder:
+            writer = CampaignWriter(Path(folder), expected_requests=1)
+            writer(event(1, "request_arrival", 0, 0.0, arrival_s=0.0,
+                         requested_input_tokens=3, requested_output_tokens=2))
+            with self.assertRaisesRegex(ValueError, "produced 1 of 2"):
+                writer(event(2, "request_final", 0, 1.0, status="succeeded",
+                             produced_output_tokens=1))
+
+    def test_existing_parquet_is_never_overwritten(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder)
+            (output / "requests.parquet").write_bytes(b"prior attempt")
+            with self.assertRaises(FileExistsError):
+                CampaignWriter(output, expected_requests=1)
+            self.assertEqual((output / "requests.parquet").read_bytes(), b"prior attempt")
+
+    def test_operator_rows_are_aggregated_by_rank_layer_shape(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder)
+            writer = CampaignWriter(output, expected_requests=1)
+            writer(event(1, "request_arrival", 0, 0.0, arrival_s=0.0,
+                         requested_input_tokens=1, requested_output_tokens=1))
+            for seq in (2, 3):
+                writer({"schema_version": "hbf-event-v1", "event_type": "operator",
+                        "sequence": seq, "sim_time_s": 0.1 * seq,
+                        "replica_id": 0, "rank_id": 0,
+                        "payload": {"layer": 1, "kind": "gemm", "shape": [8, 16, 32],
+                                    "precision": "bf16", "source_status": "analytical",
+                                    "calls": 1, "flops": 100.0, "bytes": 40,
+                                    "latency_s": 0.01}})
+            writer(event(4, "request_final", 0, 0.5, status="succeeded",
+                         produced_output_tokens=1))
+            writer.close(terminal_status="succeeded")
+            rows = pq.read_table(output / "operators.parquet").to_pylist()
+            self.assertEqual(len(rows), 1)
+            self.assertEqual((rows[0]["calls"], rows[0]["flops"], rows[0]["bytes"]),
+                             (2, 200.0, 80))
+
 
 if __name__ == "__main__":
     unittest.main()
