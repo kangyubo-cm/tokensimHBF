@@ -79,6 +79,7 @@ class Qwen35FP8ProfilesTest(unittest.TestCase):
                 self.assertTrue(all(count == top_k for count in
                                     step["moe_expert_union_per_layer"].values()))
                 self.assertGreater(step["components_us"]["shared_expert"], 0)
+                self.assertTrue(model.shared_expert_output_gate)
                 self.assertGreater(step["state_bytes"], 0)
                 self.assertGreater(step["kv_bytes"], 0)
                 budgets = step["layer_phase_budget_us"]

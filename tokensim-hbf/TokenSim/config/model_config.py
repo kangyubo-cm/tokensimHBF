@@ -80,6 +80,7 @@ class ModelSpec:
     module_dtypes: Mapping[str, str] = field(default_factory=dict)
     shared_expert_intermediate_size: int = 0
     explicit_shared_expert_runtime: bool = False
+    shared_expert_output_gate: bool = True
     kv_cache_tile_tokens: int = 1024
     aliases: tuple[str, ...] = ()
     moe: MoEModelConfig = field(default_factory=MoEModelConfig)
@@ -436,6 +437,7 @@ class ModelSpec:
             module_dtypes=dict(raw.get("module_dtypes") or {}),
             shared_expert_intermediate_size=int(raw.get("shared_expert_intermediate_size", 0) or 0),
             explicit_shared_expert_runtime=bool(raw.get("explicit_shared_expert_runtime", False)),
+            shared_expert_output_gate=bool(raw.get("shared_expert_output_gate", True)),
             kv_cache_tile_tokens=int(raw.get("kv_cache_tile_tokens", 1024)),
             aliases=tuple(str(alias) for alias in raw.get("aliases", [])),
             moe=moe,
@@ -489,6 +491,7 @@ class ModelSpec:
             "module_dtypes": dict(self.module_dtypes),
             "shared_expert_intermediate_size": self.shared_expert_width,
             "explicit_shared_expert_runtime": self.explicit_shared_expert_runtime,
+            "shared_expert_output_gate": self.shared_expert_output_gate,
             "kv_cache_tile_tokens": self.kv_cache_tile_tokens,
         }
 
