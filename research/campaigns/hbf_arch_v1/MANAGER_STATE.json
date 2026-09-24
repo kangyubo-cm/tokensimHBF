@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "review_session1_interface_compatibility_fix_and_session2_pipeline_commit",
+  "next_action": "review_interface_fix; await causal_memory_fabric_revision and pipeline_frozen_batch",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -31,7 +31,7 @@
     "target_workers": 20,
     "memory_budget_bytes": 192000000000
   },
-  "updated_at": "2026-09-24T16:14:48.258411+00:00",
+  "updated_at": "2026-09-24T16:18:59.447285+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -68,6 +68,8 @@
     "legacy scheduler cache interface missing full/sliding layer fields (17 tests)",
     "debug callback adapter signature (3 tests)",
     "GDN2 generation compute precision/peak assumption to document or correct",
-    "finite SRAM/H3/SSD resource paths not implemented yet"
-  ]
+    "finite SRAM/H3/SSD resource paths not implemented yet",
+    "a4f5712 memory flow is noncausal: downstream reserves/frees bytes before upstream supply; hold integration for causal bounded pipeline and plane concurrency"
+  ],
+  "pending_memory_fabric_commit": "a4f5712b03c6b8d3db15840c3eefd25253e3dce6"
 }
