@@ -1,0 +1,8 @@
+[ok] synthetic_a100_llama7b 1.5s
+[ok] jsonpairs_a100_llama7b 1.2s
+[ok] moe_toy_tp2_dp4 0.9s
+[ok] mooncake_ssd_reuse 0.9s
+[ok] qwen_jsonl_prefix_a100 -0.4s
+[ok] traceA_llama3_70b_h100_tp8 10.3s
+[ok] traceA_llama3_70b_b200_tp8_analytical 7.3s
+[ok] traceA_mixtral_h100_ep8 32.8s

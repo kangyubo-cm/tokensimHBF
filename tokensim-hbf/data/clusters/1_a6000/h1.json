@@ -1,0 +1,14 @@
+{
+    "num_workers": 1,
+    "networks": {
+        "netw1": "ethernet100Gb"
+    },
+    "worker_groups": [
+        {
+            "role": "hybrid",
+            "hardware": "rtx_a6000",
+            "num_workers": 1,
+            "network": "netw1"
+        }
+    ]
+}

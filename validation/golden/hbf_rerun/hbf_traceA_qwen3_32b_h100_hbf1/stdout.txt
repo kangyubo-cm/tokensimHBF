@@ -1,0 +1,26 @@
+[workload] Read 300 reqs from dataset "/home/kyb/HBFidea/tokensim-hbf/qwen-bailian-usagetraces-anon/qwen_traceA_blksz_16.jsonl", prefill average 1662.9433333333334, decode average 363.7633333333333
+request_time=MetricData(p50=2.6056171565439996, p99=18.154029836218125, max=23.07694165546767)
+prefill_time=MetricData(p50=0.02125570943211752, p99=0.19736406236726098, max=0.3496606191279774)
+decode_time=MetricData(p50=0.009059121149539977, p99=0.011599386404307141, max=0.01373968793555391)
+decode_max_time=MetricData(p50=0.08546901004275753, p99=0.44880328767686883, max=0.44880328767686883)
+prefill_idle_time=MetricData(p50=0.1855205015496953, p99=0.8091260665810867, max=0.8936196936319919)
+decode_idle_time=MetricData(p50=0.08213934214364238, p99=0.2896157477160439, max=0.4027884921082453)
+Average prefill latency: 0.0356343893829434
+Max prefill latency: 0.3496606191279774
+Min prefill latency: 0.015132142591951947
+Average decode latency: 0.009104162457482827
+Max decode latency: 0.01373968793555391
+Min decode latency: 0.007966874599881128
+total time: 119.51190688916242
+Thoughput: 2.510210135616241 r/s, 4174.337210288791 token/s
+Total preemptions: 0
+Prefix cache: hit_blocks=8946, miss_blocks=22103, hit_tokens=143136, effective_prefill_tokens=355747, hit_rate=0.28812522142420044
+KV connector: transfers=294, blocks=22103, bytes=7242711040, latency=2.7969596663343, load_wait=0.0, save_wait=2.7969596663343
+Mooncake: gets=0, puts=294, hits=284, misses=16, mem_hits=0, disk_hits=284, ssd_read_blocks=0, ssd_write_blocks=0, bytes=7242711040, latency=2.7969596663343
+Parallel: config={'tensor_parallel_size': 8, 'pipeline_parallel_size': 1, 'data_parallel_size': 1, 'data_parallel_rank': 0, 'data_parallel_size_local': 1, 'tensor_parallel_collective_latency_scale': 1.0, 'pipeline_parallel_activation_latency_scale': 1.0, 'enable_expert_parallel': False, 'expert_placement_strategy': 'linear', 'all2all_backend': 'allgather_reducescatter'}, ranks=8/8, dp_placements={}, sync_events=26950, sync_latency=0.28919129774302127
+MoE: disabled
+Prefill SLO Good Throughput: 300 r, 2.510210135616241 r/s
+Max-Decode SLO Good Throughput: 208 r, 1.7404123606939272 r/s
+Prefill and Max-Decode SLO Good Throughput: 208 r, 1.7404123606939272 r/s
+Decode SLO Good Throughput: 300 r, 2.510210135616241 r/s
+Prefill and Decode SLO Good Throughput: 300 r, 2.510210135616241 r/s

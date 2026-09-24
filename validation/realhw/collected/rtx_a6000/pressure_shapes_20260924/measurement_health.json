@@ -1,0 +1,58 @@
+{
+  "run": "/mnt/n0n1/kyb/collect/rtx_a6000/pressure_shapes_20260924",
+  "mode": "full_telemetry",
+  "samples": 19,
+  "busy_samples_util_ge_90": 6,
+  "busy_sm_mhz": {
+    "min": 1545.0,
+    "p05": 1560.0,
+    "median": 1875.0,
+    "p95": 1920.0,
+    "max": 1920.0,
+    "mean": 1790.0
+  },
+  "busy_memory_mhz": {
+    "min": 7601.0,
+    "p05": 7601.0,
+    "median": 7601.0,
+    "p95": 7601.0,
+    "max": 7601.0,
+    "mean": 7601.0
+  },
+  "busy_power_w": {
+    "min": 135.54,
+    "p05": 163.94,
+    "median": 286.935,
+    "p95": 304.4375,
+    "max": 305.4,
+    "mean": 260.9166666666667
+  },
+  "temperature_c": {
+    "min": 35.0,
+    "p05": 35.0,
+    "median": 49.0,
+    "p95": 53.0,
+    "max": 53.0,
+    "mean": 45.21052631578947
+  },
+  "before": [],
+  "after": [],
+  "thermal_limiting": {
+    "status": "not_observed_in_samples",
+    "active_observations": 0,
+    "known_observations": 38,
+    "unknown_observations": 0
+  },
+  "power_limiting": {
+    "status": "observed",
+    "active_observations": 7,
+    "known_observations": 38,
+    "unknown_observations": 0
+  },
+  "warnings": [
+    "power_limiting_observed"
+  ],
+  "collection_errors": [],
+  "qualification": "Measured on this recorded environment, not an error-free or cross-machine ground truth.",
+  "note": "Clock variation alone is not proof of thermal slowdown. Absence in sampled flags is not proof of absence between samples. No samples are filtered from latency comparisons."
+}

@@ -1,0 +1,22 @@
+{
+  "quickstart": {
+    "returncode": 0,
+    "requests": 20,
+    "passed": true
+  },
+  "model-swap": {
+    "returncode": 0,
+    "requests": 20,
+    "passed": true
+  },
+  "hbf": {
+    "returncode": 0,
+    "requests": 20,
+    "passed": true
+  },
+  "ssd": {
+    "returncode": 0,
+    "requests": 20,
+    "passed": true
+  }
+}

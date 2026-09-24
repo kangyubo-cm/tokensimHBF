@@ -1,0 +1,2 @@
+exit 0: outputs/tests/simulator.log
+exit 0: outputs/tests/experiment-tools.log

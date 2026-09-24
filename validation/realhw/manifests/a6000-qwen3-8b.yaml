@@ -1,0 +1,3059 @@
+schema_version: 1
+experiment_id: qwen3-8b
+models:
+- qwen3-8b
+grid:
+  batch_sizes:
+  - 1
+  - 2
+  - 4
+  - 8
+  - 16
+  - 32
+  - 64
+  - 128
+  - 256
+  prefill_tokens:
+  - 16
+  - 32
+  - 64
+  - 128
+  - 256
+  - 512
+  - 1024
+  - 2048
+  - 4096
+  - 8192
+  context_lens:
+  - 128
+  - 256
+  - 512
+  - 1024
+  - 2048
+  - 4096
+  - 8192
+  - 16384
+  - 32768
+  tp_sizes:
+  - 1
+  ep_sizes:
+  - 1
+  message_bytes:
+  - 1024
+  - 2048
+  - 4096
+  - 8192
+  - 16384
+  - 32768
+  - 65536
+  - 131072
+  - 262144
+  - 524288
+  - 1048576
+  - 2097152
+  - 4194304
+  - 8388608
+  - 16777216
+  - 33554432
+  - 67108864
+  - 134217728
+  - 268435456
+  - 536870912
+  - 1073741824
+  group_sizes:
+  - 2
+  - 4
+  - 8
+  collective_operations:
+  - all_reduce
+  - all_to_all
+  include_collectives: true
+notes: ''
+counts:
+  gemm: 65
+  elementwise: 84
+  context_attention: 39
+  generation_attention: 81
+  collective: 126
+tables:
+  gemm:
+  - dtype: bf16
+    m: 1
+    n: 6144
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:qkv_proj
+  - dtype: bf16
+    m: 1
+    n: 4096
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:o_proj
+  - dtype: bf16
+    m: 1
+    n: 24576
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:ffn_gate_up
+  - dtype: bf16
+    m: 1
+    n: 4096
+    k: 12288
+    roles:
+    - qwen3-8b:tp1:ffn_down
+  - dtype: bf16
+    m: 2
+    n: 6144
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:qkv_proj
+  - dtype: bf16
+    m: 2
+    n: 4096
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:o_proj
+  - dtype: bf16
+    m: 2
+    n: 24576
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:ffn_gate_up
+  - dtype: bf16
+    m: 2
+    n: 4096
+    k: 12288
+    roles:
+    - qwen3-8b:tp1:ffn_down
+  - dtype: bf16
+    m: 4
+    n: 6144
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:qkv_proj
+  - dtype: bf16
+    m: 4
+    n: 4096
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:o_proj
+  - dtype: bf16
+    m: 4
+    n: 24576
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:ffn_gate_up
+  - dtype: bf16
+    m: 4
+    n: 4096
+    k: 12288
+    roles:
+    - qwen3-8b:tp1:ffn_down
+  - dtype: bf16
+    m: 8
+    n: 6144
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:qkv_proj
+  - dtype: bf16
+    m: 8
+    n: 4096
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:o_proj
+  - dtype: bf16
+    m: 8
+    n: 24576
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:ffn_gate_up
+  - dtype: bf16
+    m: 8
+    n: 4096
+    k: 12288
+    roles:
+    - qwen3-8b:tp1:ffn_down
+  - dtype: bf16
+    m: 16
+    n: 6144
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:qkv_proj
+  - dtype: bf16
+    m: 16
+    n: 4096
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:o_proj
+  - dtype: bf16
+    m: 16
+    n: 24576
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:ffn_gate_up
+  - dtype: bf16
+    m: 16
+    n: 4096
+    k: 12288
+    roles:
+    - qwen3-8b:tp1:ffn_down
+  - dtype: bf16
+    m: 32
+    n: 6144
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:qkv_proj
+  - dtype: bf16
+    m: 32
+    n: 4096
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:o_proj
+  - dtype: bf16
+    m: 32
+    n: 24576
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:ffn_gate_up
+  - dtype: bf16
+    m: 32
+    n: 4096
+    k: 12288
+    roles:
+    - qwen3-8b:tp1:ffn_down
+  - dtype: bf16
+    m: 64
+    n: 6144
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:qkv_proj
+  - dtype: bf16
+    m: 64
+    n: 4096
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:o_proj
+  - dtype: bf16
+    m: 64
+    n: 24576
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:ffn_gate_up
+  - dtype: bf16
+    m: 64
+    n: 4096
+    k: 12288
+    roles:
+    - qwen3-8b:tp1:ffn_down
+  - dtype: bf16
+    m: 128
+    n: 6144
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:qkv_proj
+  - dtype: bf16
+    m: 128
+    n: 4096
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:o_proj
+  - dtype: bf16
+    m: 128
+    n: 24576
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:ffn_gate_up
+  - dtype: bf16
+    m: 128
+    n: 4096
+    k: 12288
+    roles:
+    - qwen3-8b:tp1:ffn_down
+  - dtype: bf16
+    m: 256
+    n: 6144
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:qkv_proj
+  - dtype: bf16
+    m: 256
+    n: 4096
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:o_proj
+  - dtype: bf16
+    m: 256
+    n: 24576
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:ffn_gate_up
+  - dtype: bf16
+    m: 256
+    n: 4096
+    k: 12288
+    roles:
+    - qwen3-8b:tp1:ffn_down
+  - dtype: bf16
+    m: 512
+    n: 6144
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:qkv_proj
+  - dtype: bf16
+    m: 512
+    n: 4096
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:o_proj
+  - dtype: bf16
+    m: 512
+    n: 24576
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:ffn_gate_up
+  - dtype: bf16
+    m: 512
+    n: 4096
+    k: 12288
+    roles:
+    - qwen3-8b:tp1:ffn_down
+  - dtype: bf16
+    m: 1024
+    n: 6144
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:qkv_proj
+  - dtype: bf16
+    m: 1024
+    n: 4096
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:o_proj
+  - dtype: bf16
+    m: 1024
+    n: 24576
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:ffn_gate_up
+  - dtype: bf16
+    m: 1024
+    n: 4096
+    k: 12288
+    roles:
+    - qwen3-8b:tp1:ffn_down
+  - dtype: bf16
+    m: 2048
+    n: 6144
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:qkv_proj
+  - dtype: bf16
+    m: 2048
+    n: 4096
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:o_proj
+  - dtype: bf16
+    m: 2048
+    n: 24576
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:ffn_gate_up
+  - dtype: bf16
+    m: 2048
+    n: 4096
+    k: 12288
+    roles:
+    - qwen3-8b:tp1:ffn_down
+  - dtype: bf16
+    m: 4096
+    n: 6144
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:qkv_proj
+  - dtype: bf16
+    m: 4096
+    n: 4096
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:o_proj
+  - dtype: bf16
+    m: 4096
+    n: 24576
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:ffn_gate_up
+  - dtype: bf16
+    m: 4096
+    n: 4096
+    k: 12288
+    roles:
+    - qwen3-8b:tp1:ffn_down
+  - dtype: bf16
+    m: 8192
+    n: 6144
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:qkv_proj
+  - dtype: bf16
+    m: 8192
+    n: 4096
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:o_proj
+  - dtype: bf16
+    m: 8192
+    n: 24576
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:ffn_gate_up
+  - dtype: bf16
+    m: 8192
+    n: 4096
+    k: 12288
+    roles:
+    - qwen3-8b:tp1:ffn_down
+  - dtype: bf16
+    m: 1
+    n: 151936
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:lm_head
+  - dtype: bf16
+    m: 2
+    n: 151936
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:lm_head
+  - dtype: bf16
+    m: 4
+    n: 151936
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:lm_head
+  - dtype: bf16
+    m: 8
+    n: 151936
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:lm_head
+  - dtype: bf16
+    m: 16
+    n: 151936
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:lm_head
+  - dtype: bf16
+    m: 32
+    n: 151936
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:lm_head
+  - dtype: bf16
+    m: 64
+    n: 151936
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:lm_head
+  - dtype: bf16
+    m: 128
+    n: 151936
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:lm_head
+  - dtype: bf16
+    m: 256
+    n: 151936
+    k: 4096
+    roles:
+    - qwen3-8b:tp1:lm_head
+  elementwise:
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 1
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: add_rmsnorm
+    dtype: bf16
+    num_tokens: 1
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:add_rmsnorm
+  - op_name: rope
+    dtype: bf16
+    num_tokens: 1
+    hidden_size: 5120
+    roles:
+    - qwen3-8b:tp1:rope
+  - op_name: residual_add
+    dtype: bf16
+    num_tokens: 1
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:residual_add
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 1
+    hidden_size: 1024
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: swiglu
+    dtype: bf16
+    num_tokens: 1
+    hidden_size: 12288
+    roles:
+    - qwen3-8b:tp1:swiglu
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 2
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: add_rmsnorm
+    dtype: bf16
+    num_tokens: 2
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:add_rmsnorm
+  - op_name: rope
+    dtype: bf16
+    num_tokens: 2
+    hidden_size: 5120
+    roles:
+    - qwen3-8b:tp1:rope
+  - op_name: residual_add
+    dtype: bf16
+    num_tokens: 2
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:residual_add
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 2
+    hidden_size: 1024
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: swiglu
+    dtype: bf16
+    num_tokens: 2
+    hidden_size: 12288
+    roles:
+    - qwen3-8b:tp1:swiglu
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 4
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: add_rmsnorm
+    dtype: bf16
+    num_tokens: 4
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:add_rmsnorm
+  - op_name: rope
+    dtype: bf16
+    num_tokens: 4
+    hidden_size: 5120
+    roles:
+    - qwen3-8b:tp1:rope
+  - op_name: residual_add
+    dtype: bf16
+    num_tokens: 4
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:residual_add
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 4
+    hidden_size: 1024
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: swiglu
+    dtype: bf16
+    num_tokens: 4
+    hidden_size: 12288
+    roles:
+    - qwen3-8b:tp1:swiglu
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 8
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: add_rmsnorm
+    dtype: bf16
+    num_tokens: 8
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:add_rmsnorm
+  - op_name: rope
+    dtype: bf16
+    num_tokens: 8
+    hidden_size: 5120
+    roles:
+    - qwen3-8b:tp1:rope
+  - op_name: residual_add
+    dtype: bf16
+    num_tokens: 8
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:residual_add
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 8
+    hidden_size: 1024
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: swiglu
+    dtype: bf16
+    num_tokens: 8
+    hidden_size: 12288
+    roles:
+    - qwen3-8b:tp1:swiglu
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 16
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: add_rmsnorm
+    dtype: bf16
+    num_tokens: 16
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:add_rmsnorm
+  - op_name: rope
+    dtype: bf16
+    num_tokens: 16
+    hidden_size: 5120
+    roles:
+    - qwen3-8b:tp1:rope
+  - op_name: residual_add
+    dtype: bf16
+    num_tokens: 16
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:residual_add
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 16
+    hidden_size: 1024
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: swiglu
+    dtype: bf16
+    num_tokens: 16
+    hidden_size: 12288
+    roles:
+    - qwen3-8b:tp1:swiglu
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 32
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: add_rmsnorm
+    dtype: bf16
+    num_tokens: 32
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:add_rmsnorm
+  - op_name: rope
+    dtype: bf16
+    num_tokens: 32
+    hidden_size: 5120
+    roles:
+    - qwen3-8b:tp1:rope
+  - op_name: residual_add
+    dtype: bf16
+    num_tokens: 32
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:residual_add
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 32
+    hidden_size: 1024
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: swiglu
+    dtype: bf16
+    num_tokens: 32
+    hidden_size: 12288
+    roles:
+    - qwen3-8b:tp1:swiglu
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 64
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: add_rmsnorm
+    dtype: bf16
+    num_tokens: 64
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:add_rmsnorm
+  - op_name: rope
+    dtype: bf16
+    num_tokens: 64
+    hidden_size: 5120
+    roles:
+    - qwen3-8b:tp1:rope
+  - op_name: residual_add
+    dtype: bf16
+    num_tokens: 64
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:residual_add
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 64
+    hidden_size: 1024
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: swiglu
+    dtype: bf16
+    num_tokens: 64
+    hidden_size: 12288
+    roles:
+    - qwen3-8b:tp1:swiglu
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 128
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: add_rmsnorm
+    dtype: bf16
+    num_tokens: 128
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:add_rmsnorm
+  - op_name: rope
+    dtype: bf16
+    num_tokens: 128
+    hidden_size: 5120
+    roles:
+    - qwen3-8b:tp1:rope
+  - op_name: residual_add
+    dtype: bf16
+    num_tokens: 128
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:residual_add
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 128
+    hidden_size: 1024
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: swiglu
+    dtype: bf16
+    num_tokens: 128
+    hidden_size: 12288
+    roles:
+    - qwen3-8b:tp1:swiglu
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 256
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: add_rmsnorm
+    dtype: bf16
+    num_tokens: 256
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:add_rmsnorm
+  - op_name: rope
+    dtype: bf16
+    num_tokens: 256
+    hidden_size: 5120
+    roles:
+    - qwen3-8b:tp1:rope
+  - op_name: residual_add
+    dtype: bf16
+    num_tokens: 256
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:residual_add
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 256
+    hidden_size: 1024
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: swiglu
+    dtype: bf16
+    num_tokens: 256
+    hidden_size: 12288
+    roles:
+    - qwen3-8b:tp1:swiglu
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 512
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: add_rmsnorm
+    dtype: bf16
+    num_tokens: 512
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:add_rmsnorm
+  - op_name: rope
+    dtype: bf16
+    num_tokens: 512
+    hidden_size: 5120
+    roles:
+    - qwen3-8b:tp1:rope
+  - op_name: residual_add
+    dtype: bf16
+    num_tokens: 512
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:residual_add
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 512
+    hidden_size: 1024
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: swiglu
+    dtype: bf16
+    num_tokens: 512
+    hidden_size: 12288
+    roles:
+    - qwen3-8b:tp1:swiglu
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 1024
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: add_rmsnorm
+    dtype: bf16
+    num_tokens: 1024
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:add_rmsnorm
+  - op_name: rope
+    dtype: bf16
+    num_tokens: 1024
+    hidden_size: 5120
+    roles:
+    - qwen3-8b:tp1:rope
+  - op_name: residual_add
+    dtype: bf16
+    num_tokens: 1024
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:residual_add
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 1024
+    hidden_size: 1024
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: swiglu
+    dtype: bf16
+    num_tokens: 1024
+    hidden_size: 12288
+    roles:
+    - qwen3-8b:tp1:swiglu
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 2048
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: add_rmsnorm
+    dtype: bf16
+    num_tokens: 2048
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:add_rmsnorm
+  - op_name: rope
+    dtype: bf16
+    num_tokens: 2048
+    hidden_size: 5120
+    roles:
+    - qwen3-8b:tp1:rope
+  - op_name: residual_add
+    dtype: bf16
+    num_tokens: 2048
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:residual_add
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 2048
+    hidden_size: 1024
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: swiglu
+    dtype: bf16
+    num_tokens: 2048
+    hidden_size: 12288
+    roles:
+    - qwen3-8b:tp1:swiglu
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 4096
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: add_rmsnorm
+    dtype: bf16
+    num_tokens: 4096
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:add_rmsnorm
+  - op_name: rope
+    dtype: bf16
+    num_tokens: 4096
+    hidden_size: 5120
+    roles:
+    - qwen3-8b:tp1:rope
+  - op_name: residual_add
+    dtype: bf16
+    num_tokens: 4096
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:residual_add
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 4096
+    hidden_size: 1024
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: swiglu
+    dtype: bf16
+    num_tokens: 4096
+    hidden_size: 12288
+    roles:
+    - qwen3-8b:tp1:swiglu
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 8192
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: add_rmsnorm
+    dtype: bf16
+    num_tokens: 8192
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:add_rmsnorm
+  - op_name: rope
+    dtype: bf16
+    num_tokens: 8192
+    hidden_size: 5120
+    roles:
+    - qwen3-8b:tp1:rope
+  - op_name: residual_add
+    dtype: bf16
+    num_tokens: 8192
+    hidden_size: 4096
+    roles:
+    - qwen3-8b:tp1:residual_add
+  - op_name: rmsnorm
+    dtype: bf16
+    num_tokens: 8192
+    hidden_size: 1024
+    roles:
+    - qwen3-8b:tp1:rmsnorm
+  - op_name: swiglu
+    dtype: bf16
+    num_tokens: 8192
+    hidden_size: 12288
+    roles:
+    - qwen3-8b:tp1:swiglu
+  context_attention:
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    input_seq_len: 16
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    input_seq_len: 16
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    input_seq_len: 16
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    input_seq_len: 16
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    input_seq_len: 32
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    input_seq_len: 32
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    input_seq_len: 32
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    input_seq_len: 32
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    input_seq_len: 64
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    input_seq_len: 64
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    input_seq_len: 64
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    input_seq_len: 64
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    input_seq_len: 128
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    input_seq_len: 128
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    input_seq_len: 128
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    input_seq_len: 128
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    input_seq_len: 256
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    input_seq_len: 256
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    input_seq_len: 256
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    input_seq_len: 256
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    input_seq_len: 512
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    input_seq_len: 512
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    input_seq_len: 512
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    input_seq_len: 512
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    input_seq_len: 1024
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    input_seq_len: 1024
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    input_seq_len: 1024
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    input_seq_len: 1024
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    input_seq_len: 2048
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    input_seq_len: 2048
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    input_seq_len: 2048
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    input_seq_len: 2048
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    input_seq_len: 4096
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    input_seq_len: 4096
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    input_seq_len: 4096
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    input_seq_len: 4096
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    input_seq_len: 8192
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    input_seq_len: 8192
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    input_seq_len: 8192
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:prefill_attention
+  generation_attention:
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    context_len: 128
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    context_len: 128
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    context_len: 128
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    context_len: 128
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 16
+    context_len: 128
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 32
+    context_len: 128
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 64
+    context_len: 128
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 128
+    context_len: 128
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 256
+    context_len: 128
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    context_len: 256
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    context_len: 256
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    context_len: 256
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    context_len: 256
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 16
+    context_len: 256
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 32
+    context_len: 256
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 64
+    context_len: 256
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 128
+    context_len: 256
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 256
+    context_len: 256
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    context_len: 512
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    context_len: 512
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    context_len: 512
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    context_len: 512
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 16
+    context_len: 512
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 32
+    context_len: 512
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 64
+    context_len: 512
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 128
+    context_len: 512
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 256
+    context_len: 512
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    context_len: 1024
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    context_len: 1024
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    context_len: 1024
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    context_len: 1024
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 16
+    context_len: 1024
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 32
+    context_len: 1024
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 64
+    context_len: 1024
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 128
+    context_len: 1024
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 256
+    context_len: 1024
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    context_len: 2048
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    context_len: 2048
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    context_len: 2048
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    context_len: 2048
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 16
+    context_len: 2048
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 32
+    context_len: 2048
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 64
+    context_len: 2048
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 128
+    context_len: 2048
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 256
+    context_len: 2048
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    context_len: 4096
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    context_len: 4096
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    context_len: 4096
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    context_len: 4096
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 16
+    context_len: 4096
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 32
+    context_len: 4096
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 64
+    context_len: 4096
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 128
+    context_len: 4096
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 256
+    context_len: 4096
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    context_len: 8192
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    context_len: 8192
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    context_len: 8192
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    context_len: 8192
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 16
+    context_len: 8192
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 32
+    context_len: 8192
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 64
+    context_len: 8192
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 128
+    context_len: 8192
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 256
+    context_len: 8192
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    context_len: 16384
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    context_len: 16384
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    context_len: 16384
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    context_len: 16384
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 16
+    context_len: 16384
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 32
+    context_len: 16384
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 64
+    context_len: 16384
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 128
+    context_len: 16384
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 256
+    context_len: 16384
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 1
+    context_len: 32768
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 2
+    context_len: 32768
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 4
+    context_len: 32768
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 8
+    context_len: 32768
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 16
+    context_len: 32768
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 32
+    context_len: 32768
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 64
+    context_len: 32768
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 128
+    context_len: 32768
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  - attn_dtype: bf16
+    kv_cache_dtype: bf16
+    batch_size: 256
+    context_len: 32768
+    num_heads: 32
+    num_kv_heads: 8
+    head_dim: 128
+    window_size: 0
+    roles:
+    - qwen3-8b:tp1:decode_attention
+  collective:
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 1024
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 2048
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 4096
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 8192
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 16384
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 32768
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 65536
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 131072
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 262144
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 524288
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 1048576
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 2097152
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 4194304
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 8388608
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 16777216
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 33554432
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 67108864
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 134217728
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 268435456
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 536870912
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 2
+    nodes: 1
+    message_bytes: 1073741824
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 1024
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 2048
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 4096
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 8192
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 16384
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 32768
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 65536
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 131072
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 262144
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 524288
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 1048576
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 2097152
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 4194304
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 8388608
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 16777216
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 33554432
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 67108864
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 134217728
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 268435456
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 536870912
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 4
+    nodes: 1
+    message_bytes: 1073741824
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 1024
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 2048
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 4096
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 8192
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 16384
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 32768
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 65536
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 131072
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 262144
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 524288
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 1048576
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 2097152
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 4194304
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 8388608
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 16777216
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 33554432
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 67108864
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 134217728
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 268435456
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 536870912
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_reduce
+    group_size: 8
+    nodes: 1
+    message_bytes: 1073741824
+    roles:
+    - tp_collective
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 1024
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 2048
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 4096
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 8192
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 16384
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 32768
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 65536
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 131072
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 262144
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 524288
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 1048576
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 2097152
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 4194304
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 8388608
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 16777216
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 33554432
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 67108864
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 134217728
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 268435456
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 536870912
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 2
+    nodes: 1
+    message_bytes: 1073741824
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 1024
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 2048
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 4096
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 8192
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 16384
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 32768
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 65536
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 131072
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 262144
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 524288
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 1048576
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 2097152
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 4194304
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 8388608
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 16777216
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 33554432
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 67108864
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 134217728
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 268435456
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 536870912
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 4
+    nodes: 1
+    message_bytes: 1073741824
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 1024
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 2048
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 4096
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 8192
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 16384
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 32768
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 65536
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 131072
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 262144
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 524288
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 1048576
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 2097152
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 4194304
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 8388608
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 16777216
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 33554432
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 67108864
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 134217728
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 268435456
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 536870912
+    roles:
+    - ep_dispatch_combine
+  - dtype: bf16
+    operation: all_to_all
+    group_size: 8
+    nodes: 1
+    message_bytes: 1073741824
+    roles:
+    - ep_dispatch_combine

@@ -1,0 +1,63 @@
+class RaggedDecodeProfile:
+    """Measured FA2 ragged/uniform kernel ratio, interpolated over shape summaries.
+
+    The grid is independent of replay traces. Four nearest measured shapes are
+    weighted by distance in batch, mean context, tail length and CV. This is
+    intentionally specific to the package's GPU, backend and head geometry.
+    """
+
+    def __init__(self, rows: list[dict]):
+        self.points = []
+        for row in rows:
+            batch = int(row["batch"])
+            mean = float(row["mean_context"])
+            maximum = float(row["max_context"])
+            cv = float(row["cv"])
+            ratio = float(row["ratio"])
+            if batch < 1 or mean <= 0 or maximum < mean or ratio <= 0:
+                raise ConfigurationError("invalid ragged attention profile row")
+            feature = (2 * math.log2(batch), 0.25 * math.log2(mean),
+                       2 * math.log2(maximum / mean), cv)
+            self.points.append((feature, ratio))
+        if not self.points:
+            raise ConfigurationError("ragged attention profile has no measurements")
+
+    @classmethod
+    def from_json(cls, path):
+        return cls(json.loads(path.read_text()))
+
+    def factor(self, contexts: list[int]) -> float:
+        batch = len(contexts)
+        if batch < 8:
+            return 1.0
+        mean = sum(contexts) / batch
+        maximum = max(contexts)
+        if mean < 512 or maximum <= mean * 1.05:
+            return 1.0
+        cv = math.sqrt(sum((x - mean) ** 2 for x in contexts) / batch) / mean
+        ratio = self._estimate(
+            min(batch, 64),
+            max(1, round(mean / 128) * 128),
+            max(1, round(maximum / 256) * 256),
+            round(cv * 20) / 20,
+        )
+        # The measured grid ends at B=64. The older B=128 probes showed a
+        # smaller tail penalty, so do not extrapolate its full magnitude.
+        if batch > 64:
+            ratio = 1.0 + (ratio - 1.0) * 64 / batch
+        return max(1.0, min(2.0, ratio))
+
+    @lru_cache(maxsize=16384)
+    def _estimate(self, batch: int, mean: int, maximum: int, cv: float) -> float:
+        query = (2 * math.log2(batch), 0.25 * math.log2(mean),
+                 2 * math.log2(maximum / mean), cv)
+        nearest = heapq.nsmallest(
+            4,
+            ((sum((a - b) ** 2 for a, b in zip(feature, query)), ratio)
+             for feature, ratio in self.points),
+            key=lambda row: row[0],
+        )
+        weights = [1.0 / (math.sqrt(distance) + 0.05) ** 2 for distance, _ in nearest]
+        return sum(weight * ratio for weight, (_, ratio) in zip(weights, nearest)) / sum(weights)
+
+

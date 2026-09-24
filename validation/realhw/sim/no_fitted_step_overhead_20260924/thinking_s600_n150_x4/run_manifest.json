@@ -1,0 +1,120 @@
+{
+  "created_utc": "2026-09-23T19:09:40.455163+00:00",
+  "command": [
+    "/home/kyb/HBFidea/.venv/bin/python",
+    "benchmark.py",
+    "--batching",
+    "paged-attn",
+    "--block_size",
+    "16",
+    "--random_seed",
+    "0",
+    "--verbose",
+    "none",
+    "--workload_type",
+    "qwen_jsonl",
+    "--dataset_path",
+    "/home/kyb/HBFidea/validation/realhw/sim/no_fitted_step_overhead_20260924/thinking_s600_n150_x4/observed_plan.jsonl",
+    "--request_count",
+    "150",
+    "--qps",
+    "1",
+    "--cluster",
+    "data/clusters/1_a6000/vllm024_qwen3_8b.json",
+    "--model",
+    "data/psla/qwen3-8b.json",
+    "--max_num_batched_tokens",
+    "8192",
+    "--max_parallem_sum",
+    "256",
+    "--export_requests",
+    "--results_path",
+    "/home/kyb/HBFidea/validation/realhw/sim/no_fitted_step_overhead_20260924/thinking_s600_n150_x4",
+    "--admission_lag_steps",
+    "1",
+    "--cuda_graph_sizes",
+    "vllm",
+    "--decode_attention_grouping",
+    "ragged",
+    "--operator_backend",
+    "vllm_runtime_v3",
+    "--kv_allocation_mode",
+    "scheduled",
+    "--output_delay_ms",
+    "11.863",
+    "--output_delay_per_running_us",
+    "164.852"
+  ],
+  "working_directory": "/home/kyb/HBFidea/tokensim-hbf",
+  "plan": "/home/kyb/HBFidea/validation/realhw/plans/thinking_s600_n150_x4.jsonl",
+  "plan_sha256": "7765e3e71beb2080856b70a901baa6c475b88e0a08d0eca116b666ea91fd9ab2",
+  "effective_plan": "/home/kyb/HBFidea/validation/realhw/sim/no_fitted_step_overhead_20260924/thinking_s600_n150_x4/observed_plan.jsonl",
+  "effective_plan_sha256": "bfec967c9ceb900d432a380d2f8c1ab580cb1ea1d6e5db696148281c65fa4cc2",
+  "arrival_mode": "observed",
+  "arrival_source": "/home/kyb/HBFidea/validation/realhw/runs/qwen3-8b/thinking_s600_n150_x4/real.jsonl",
+  "request_count": 150,
+  "returncode": 0,
+  "source_note": "Executed working-tree sources; an uncommitted checkout is not identified by HEAD alone.",
+  "cluster": {
+    "num_workers": 1,
+    "networks": {
+      "netw1": "ethernet100Gb"
+    },
+    "worker_groups": [
+      {
+        "role": "hybrid",
+        "hardware": "rtx_a6000",
+        "num_workers": 1,
+        "network": "netw1",
+        "hardware_overrides": {
+          "sources": {
+            "calibrated-vllm-0.24-qwen3-8b": {
+              "grade": "C",
+              "reference": "validation/realhw/runtime_capacities_20260924.json; all ten original vLLM server startup logs: GPU KV cache size 193,376 tokens",
+              "notes": "Runtime reserve matches 12,086 blocks of 16 tokens, observed in the original benchmark runs; corrects prior use of an unrelated 11,846-block startup."
+            },
+            "measured-a6000-power-traceA-x8": {
+              "grade": "C",
+              "reference": "validation/realhw runs/qwen3-8b/traceA_s600_n400_x8/power.csv (nvidia-smi 200 ms samples)",
+              "notes": "Mean board power 288.6 W over samples with GPU utilization >= 50 %, 116.4 W with utilization 0 (engine up, no step); the A6000 sits at its 300 W cap whenever it runs a step."
+            }
+          },
+          "memory": {
+            "reserved_bytes": {
+              "value": 6000803840,
+              "source_id": "calibrated-vllm-0.24-qwen3-8b",
+              "grade": "C"
+            }
+          },
+          "power": {
+            "tdp_w": 300,
+            "idle_w": 116.4,
+            "active_w": 288.6,
+            "saturation_utilization": 0
+          }
+        }
+      }
+    ]
+  },
+  "model_config": {
+    "name": "qwen3-8b",
+    "model": "qwen3-8b",
+    "qps": 5,
+    "distribution": "uniform",
+    "prefill_mean_len": 1024,
+    "prefill_range_len": 512,
+    "decode_mean_len": 256,
+    "decode_range_len": 128,
+    "decode_len_distribution": "uniform",
+    "first_token_latency": {
+      "max": 10,
+      "p50": 2,
+      "p99": 3
+    },
+    "decode_token_latency": {
+      "p50": 0.05,
+      "p99": 0.1,
+      "max": 1
+    }
+  }
+}

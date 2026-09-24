@@ -1,0 +1,75 @@
+{
+  "run": "/mnt/n0n1/kyb/runs/rechecks_delivery_20260924/traceB_s600_n800_x8",
+  "mode": "full_telemetry",
+  "samples": 312,
+  "busy_samples_util_ge_90": 308,
+  "busy_sm_mhz": {
+    "min": 1335.0,
+    "p05": 1470.0,
+    "median": 1740.0,
+    "p95": 1869.7499999999995,
+    "max": 1920.0,
+    "mean": 1681.3636363636363
+  },
+  "busy_memory_mhz": {
+    "min": 7601.0,
+    "p05": 7601.0,
+    "median": 7601.0,
+    "p95": 7601.0,
+    "max": 7601.0,
+    "mean": 7601.0
+  },
+  "busy_power_w": {
+    "min": 240.84,
+    "p05": 267.769,
+    "median": 295.125,
+    "p95": 316.15749999999997,
+    "max": 331.86,
+    "mean": 294.30704545454546
+  },
+  "temperature_c": {
+    "min": 45.0,
+    "p05": 62.55,
+    "median": 86.0,
+    "p95": 87.0,
+    "max": 87.0,
+    "mean": 82.71153846153847
+  },
+  "before": [
+    {
+      "name": "NVIDIA RTX A6000",
+      "temperature_c": 36.0,
+      "sm_mhz": 210.0,
+      "memory_mhz": 405.0,
+      "power_w": 15.33
+    }
+  ],
+  "after": [
+    {
+      "name": "NVIDIA RTX A6000",
+      "temperature_c": 86.0,
+      "sm_mhz": 1800.0,
+      "memory_mhz": 7601.0,
+      "power_w": 294.16
+    }
+  ],
+  "thermal_limiting": {
+    "status": "observed",
+    "active_observations": 111,
+    "known_observations": 624,
+    "unknown_observations": 0
+  },
+  "power_limiting": {
+    "status": "observed",
+    "active_observations": 212,
+    "known_observations": 624,
+    "unknown_observations": 0
+  },
+  "warnings": [
+    "thermal_limiting_observed",
+    "power_limiting_observed"
+  ],
+  "collection_errors": [],
+  "qualification": "Measured on this recorded environment, not an error-free or cross-machine ground truth.",
+  "note": "Clock variation alone is not proof of thermal slowdown. Absence in sampled flags is not proof of absence between samples. No samples are filtered from latency comparisons."
+}

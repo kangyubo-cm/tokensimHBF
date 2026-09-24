@@ -1,0 +1,56 @@
+[
+  {
+    "label": "traceA4_t80_B25",
+    "batch": 25,
+    "mean_context": 3993,
+    "max_context": 22139,
+    "ragged_us": 899.4656085968018,
+    "uniform_us": 619.9136018753052,
+    "ratio": 1.4509531745646842
+  },
+  {
+    "label": "traceA4_t150_B36",
+    "batch": 36,
+    "mean_context": 3563,
+    "max_context": 23325,
+    "ragged_us": 1085.638427734375,
+    "uniform_us": 770.5152034759521,
+    "ratio": 1.4089772957585227
+  },
+  {
+    "label": "traceA4_t220_B40",
+    "batch": 40,
+    "mean_context": 2579,
+    "max_context": 15854,
+    "ragged_us": 816.0031795501709,
+    "uniform_us": 624.947190284729,
+    "ratio": 1.3057154144150898
+  },
+  {
+    "label": "traceA4_t290_B25",
+    "batch": 25,
+    "mean_context": 2876,
+    "max_context": 17318,
+    "ragged_us": 635.9039783477783,
+    "uniform_us": 443.1839942932129,
+    "ratio": 1.4348532134196634
+  },
+  {
+    "label": "traceA4_t150_B33",
+    "batch": 33,
+    "mean_context": 2490,
+    "max_context": 13697,
+    "ragged_us": 676.0447978973389,
+    "uniform_us": 535.5519771575928,
+    "ratio": 1.2623327458996652
+  },
+  {
+    "label": "traceA4_t220_B48",
+    "batch": 48,
+    "mean_context": 3143,
+    "max_context": 17991,
+    "ragged_us": 1140.4287815093994,
+    "uniform_us": 896.8192100524902,
+    "ratio": 1.2716373252560578
+  }
+]

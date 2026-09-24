@@ -1,0 +1,6 @@
+{
+  "remote_output": "/mnt/n0n1/kyb/runs/qwen3-8b/recheck_thinking_20260924_trace",
+  "plan": "thinking_s600_n150_x4",
+  "diagnostic_hook": "diagnostic_hooks/sitecustomize.py",
+  "input_prepared_before_clock": true
+}

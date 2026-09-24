@@ -1,0 +1,148 @@
+schema_version: 1
+model_id: nemotron-nano-9b-v2
+display_name: nemotron-nano-9b-v2
+aliases:
+- Nemotron-Nano-9B-v2
+sources:
+  hf-config:
+    grade: B
+    reference: data/models/hf_configs/nemotron-nano-9b-v2-config.json
+    notes: Transcribed by scripts/hf_config_to_model_yaml.py; re-check against the model card before publishing.
+hidden_size: 4480
+intermediate_size: 15680
+num_layers: 56
+num_attention_heads: 40
+num_key_value_heads: 8
+head_dim: 128
+vocab_size: 131072
+max_position_embeddings: 131072
+tie_word_embeddings: false
+activation: relu
+layer_types:
+- linear_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- linear_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- full_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- full_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- full_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- full_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- linear_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- none
+- linear_attention
+- none
+ffn_types:
+- none
+- dense
+- none
+- dense
+- none
+- dense
+- none
+- none
+- dense
+- none
+- dense
+- none
+- dense
+- none
+- none
+- dense
+- none
+- dense
+- none
+- dense
+- none
+- none
+- dense
+- none
+- dense
+- none
+- dense
+- none
+- dense
+- none
+- none
+- dense
+- none
+- dense
+- none
+- dense
+- none
+- dense
+- none
+- none
+- dense
+- none
+- dense
+- none
+- none
+- dense
+- none
+- dense
+- none
+- dense
+- none
+- dense
+- none
+- dense
+- none
+- dense
+linear_attention:
+  kind: mamba2
+  num_k_heads: 8
+  head_k_dim: 128
+  num_v_heads: 128
+  head_v_dim: 80
+  conv_kernel: 4
+  state_dtype: fp32
+  chunk_size: 128
+dtype: bf16
+kv_cache_dtype: bf16
+notes:
+- 'mamba2 linear attention: fixed state per request; prefix caching of its state is off (set linear_attention.prefix_caching:
+  true if the serving stack caches states)'

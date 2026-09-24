@@ -1,0 +1,13 @@
+{
+  "fresh_simulations": 10,
+  "numerical_metrics_identical_to_frozen": 160,
+  "software_tests": 277,
+  "experiment_tool_tests": 26,
+  "main_parity_cases": 8,
+  "smoke_examples": 4,
+  "requests_per_smoke": 20,
+  "runtime_environment": "existing frozen Python 3.12 CPU environment; launched from /tmp against independent bundle tree",
+  "new_gpu_repeat_requests": 800,
+  "new_gpu_repeat_success": 800,
+  "scope": "Functional and reproducibility checks pass; strict all-metric accuracy remains false."
+}

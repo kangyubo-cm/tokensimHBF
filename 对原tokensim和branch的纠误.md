@@ -1,0 +1,248 @@
+# 对原 TokenSim 和 hbf 分支的纠误
+
+- 对象：原 TokenSim `main`（`pku-lemonade/TokenSim` @ `a94554a`，2026-09-20）；`hbf` 分支（`0b8d751`，2026-09-01 快照，基于 main@`967692f`）。
+- 修改位置：`HBFidea/tokensim-hbf`，本地分支 `hbf-generic`（不提交）。文中"原"指上面两个提交里的代码。
+- 状态标记：**【已修正】** 默认行为已改；**【开关】** 加了选项，默认保持原行为；**【记录】** 只记录并给出规避方法。
+- 每条都按：位置 → 问题 → 证据 → 影响 → 修改 → 如何验证。
+
+---
+
+## 一、hbf 分支
+
+### H1 每 token KV 字节数算错（5/6 个论文模型）【已修正】
+
+- **位置**：`TokenSim/config/cache_config.py:44-51`（hbf）：`head_dim = Dmodel / Nhead`；KV 头数由 TransformerRoofline 模型表的 `Grouped_Num` 推出；模型表本身在 `TransformerRoofline/hardware_models.json`（第 821–882 行等）。
+- **问题**：TransformerRoofline 的模型表没有 `head_dim` 字段，也不认识 MLA，于是 head_dim 被当成 `hidden/heads`，MLA 模型被当成多头注意力（MHA）或 GQA。
+- **证据**（与仓库自带的 HF config 对比，bf16）：
+
+  | 模型 | hbf | HF config | 比值 |
+  | --- | --- | --- | --- |
+  | Qwen3-32B | 160 KiB | 256 KiB | 0.62 |
+  | Qwen3-4B | 90 KiB | 144 KiB | 0.62 |
+  | MiniMax-M2.7 | 124 KiB | 248 KiB | 0.50 |
+  | GLM-5.2（MLA） | 384 KiB | 87.8 KiB | 4.38 |
+  | DeepSeek-V3.2（MLA） | 1708 KiB | 68.6 KiB | 24.9 |
+  | Llama-3.1-405B | 504 KiB | 504 KiB | 1.00 |
+
+- **影响**：KV 字节数决定 GPU 能放多少块、卸载到 HBF/SSD 的读写字节数和传输时间，是 HBF 研究的核心量。
+- **修改**：模型结构改由 `data/models/*.yaml`（从 HF config 转写）提供；`TokenSim/config/model_config.py` 新增 `head_dim` 与 MLA 字段（`kv_lora_rank`、`q_lora_rank`、`qk_rope_head_dim`、`qk_nope_head_dim`、`v_head_dim`），以及 `kv_cache_heads / kv_cache_head_dim / kv_cache_tensors / kv_cache_bytes_per_token()`；`TokenSim/config/cache_config.py` 按这些属性计算（MLA 每 token 每层存一个 `kv_lora_rank+qk_rope_head_dim` 的潜向量，TP 各 rank 各存一份完整副本）。
+- **验证**：`tests/test_mla_models.py::test_kv_bytes_match_the_hugging_face_configs`（7 个模型与 HF 公式逐字节相等）、`test_latent_cache_is_replicated_across_tensor_parallel_ranks`；端到端对齐（`validation/hbf_alignment.py`）中 Qwen3-32B 的所有字节指标恰好 ×1.6000 = 256/160。
+
+### H2 模型结构参数与自带 HF config 不一致，且 psla 会覆盖目录【已修正】
+
+- **位置**：`TransformerRoofline/hardware_models.json`（GLM-5.2 第 846 行、Qwen3-32B 第 871 行、DeepSeek-V3.2 第 821 行、MiniMax-M2.7 第 882 行）；`data/psla/glm-5.2-753b.json:33-39`、`deepseek-v3.2-685b.json`、`minimax-m2.7-229b.json` 中的结构字段。
+- **问题 / 证据**：
+  - GLM-5.2：表里 72 头、hidden 9216、96 层；psla 里 hidden 9216、`moe_intermediate_size` 1632、`num_moe_layers` 93。自带 HF config 是 64 头、hidden 6144、78 层、`moe_intermediate_size` 2048、75 个 MoE 层。
+  - Qwen3-32B：FFN 写 27648，HF 为 25600（27648 是 Qwen2.5-32B 的值）。
+  - DeepSeek-V3.2：FFN_Hidden / `moe_intermediate_size` 写 3136，HF 为 2048。
+  - MiniMax-M2.7：`Nhead` 48、`Dmodel` 3072，隐含 head_dim 64，HF 为 128。
+- **影响**：参数量、计算量、KV 字节数全部偏离；psla 通过 `with_moe_override` 会覆盖模型目录，所以修正目录也不够。
+- **修改**：模型 YAML 由 `scripts/hf_config_to_model_yaml.py` 从 HF config 生成（原 JSON 移到 `data/models/hf_configs/` 作出处）；论文模型的 psla 只保留负载与 SLO，架构以模型 YAML 为唯一来源。
+- **验证**：`tests/test_mla_models.py::test_parameter_counts_match_published_sizes`：Qwen3-4B 4.0B、Qwen3-32B 32.8B、Llama-3.1-405B 405.8B、DeepSeek-V3.2 671.0B、Kimi-K2.7 1026B、MiniMax-M2.7 228.7B，均在公布值 3% 以内。
+
+### H3 权重大小估算公式错误【已修正】
+
+- **位置**：`TokenSim/config/cache_config.py:76-110`（hbf；来自 main 旧版，main 新版已替换）。
+- **问题**：稠密模型按 `(12·L·D² + 50000·D)·2` 字节估算，默认 MHA 且 FFN = 4D；MoE 路径中专家只算 2 个矩阵（SwiGLU 实际是 3 个），而且权重一律按 bf16（2 字节）计。
+- **证据**：
+
+  | 模型 | hbf 估算 | 实际 | 比值 |
+  | --- | --- | --- | --- |
+  | Qwen3-4B | 3.0B | 4.0B | 0.74 |
+  | Qwen3-32B | 20.4B | 32.8B | 0.62 |
+  | MiniMax-M2.7 | 152.3B | 228.7B | 0.67 |
+  | DeepSeek-V3.2 权重字节 | 1367.7 GB | 671.0 GB（fp8） | 2.04 |
+
+- **影响**：GPU 上可用的 KV 块数、"模型放不放得下"的判断都错了，进而影响抢占、卸载频率。
+- **修改**：采用 main 的 `ModelSpec.total_params()` / `attention_params_per_layer()`（按 q/k/v/o、SwiGLU 三矩阵、专家、路由、词表计算），补上 MLA 投影参数（q_a / q_b、kv_a、kv_b、o_proj）；按模型 `dtype` 计字节（fp8_block、int4_wo 等）。
+- **验证**：同 H2 的参数量测试；`test_attention_parameters_follow_the_mla_projections`。
+
+### H4 硬件表算力口径混用、容量写错【已修正】
+
+- **位置**：`TransformerRoofline/hardware_models.json` 第 359（H100）、372（H200）、385（B200）行。
+- **问题 / 证据**：只有一个 `TFLOPS` 数。H100 = 1000（≈BF16 稠密 989），H200 = 1979、B200 = 4500 是 **FP8** 稠密值；H100 `Capacity` 写成 96（SXM 为 80 GB）。
+- **影响**：H100 与 H200/B200 之间的算力对比被放大约 2 倍，跨代比较失真。
+- **修改**：改用 main 的设备目录 `data/devices/*.yaml`：按 dtype 分别给出峰值，每个数带 `source_id` 和证据等级（A/B/C/D）。
+- **验证**：`tests/test_hardware_catalog.py`（main 原有）。
+
+### H5 HBF 显存方案写死在代码里【已修正】
+
+- **位置**：`TokenSim/config/accelerator_memory.py:39-48`（hbf），`_PRESETS` 只支持 (H100/H200/B200) × (HBF1/HBF1-48GiB/HBF2) 共 8 组；`TokenSim/mooncake/config.py` 的 `accelerator_memory_preset / hbf_preset / target_hardware`。
+- **问题**：加速器显存是由连接器配置里的预设名"反向改写"硬件表实现的；任何新的显存点、新卡都要改代码；显存属性挂在 KV 连接器上，语义错位。
+- **修改**：删除 `accelerator_memory.py` 和上述字段（旧配置会报 `ConfigurationError` 并指向新写法）；新增**派生设备**：设备 YAML 写 `base_device`，或在集群 worker group 写 `hardware_overrides`（`TokenSim/hardware/device/derive.py`、`catalog.py`、`context.py`）。派生设备借用基准设备的实测算子表，并乘以 `分析式(派生)/分析式(基准)`（`TokenSim/latency/operator_table.py::_for_device`）。论文的 6 组方案改为 `scripts/hbf/make_configs.py` 中的预设数据。
+- **验证**：`tests/test_derived_devices.py`（继承、内联覆盖、只改容量时与基准逐位相同、带宽减半时小批解码慢 1.6–2×、长 prefill 慢不到 15%、生成脚本输出）。
+
+### H6 HBF 层"整个 prompt 命中不重算最后一块"，与 SSD 不对称【已修正】
+
+- **位置**：`TokenSim/kv_transfer/connectors/mooncake_store.py:70-78`（hbf），条件里加了 `offload_tier != "hbf"`。
+- **问题**：vLLM `MooncakeStoreConnector` 的参考行为是：整个 prompt 命中时，最后一个块仍要计算（需要算出 logits）。hbf 分支只对 HBF 层跳过这一步，于是 HBF 命中可以让 prefill 计算量为 0，SSD 却不能。
+- **证据**：原测试 `tests/test_mooncake_simulator.py:659` 名为 `test_store_connector_hbf_hits_use_same_schedule`，却在第 683 行断言 HBF 命中 32 token，而同样场景下 SSD 为 16 token。
+- **影响**：HBF 与 SSD 的对比偏向 HBF。
+- **修改**：去掉 tier 条件，所有卸载层统一按参考行为处理。测试改为断言 HBF 命中 16 token、1 个块。
+- **验证**：`test_store_connector_hbf_hits_use_same_schedule`（已改）。
+
+### H7 HBF 命中的 token 被记成 DRAM 命中【已修正】
+
+- **位置**：`mooncake_store.py:83-86`（hbf）：`if hit.tier == "ssd": disk_hit_tokens += … else: memory_hit_tokens += …`。
+- **影响**：结果里 `mooncake_memory_hit_tokens` 包含 HBF 命中，`mooncake_disk_hit_tokens` 漏掉 HBF 命中；而同一文件里的 `disk_tier_hit_count` 又把 HBF 计入了卸载层，两个统计自相矛盾。
+- **修改**：按 `MooncakeStore.is_offload_tier()`（ssd 与 hbf）统计。
+- **验证**：同 H6 的测试中断言 `mooncake_disk_hit_tokens == 16`、`mooncake_memory_hit_tokens == 0`。
+
+### H8 HBF 层悄悄忽略 `load_async / transfer_overlap`【已修正】
+
+- **位置**：`mooncake_store.py:215-228`（hbf），保存路径里 `offload_tier != "hbf"` 使 HBF 的异步与重叠设置无效。
+- **影响**：配置写了异步，结果却按阻塞计算，而且没有任何提示。仓库自带的 HBF 配置两项都是 `false`，所以不影响已有数值。
+- **修改**：删除 tier 条件，是否异步只由配置决定。
+- **验证**：全部 Mooncake 测试（30 个）通过；V3 对齐中调度指标与 hbf 原版完全一致。
+
+### H9 HBF 读取被传输引擎的网络带宽封顶（建模选择）【开关】
+
+- **位置**：`mooncake_store.py::_build_load_plan`（hbf 第 299–315 行附近）：从卸载层读回时，SSD 走 `nvmeof`，其它层（含 HBF）走存储 `protocol`（示例配置为 `rdma`，默认 50 GB/s），再串行叠加介质时间。
+- **影响**：1200 GB/s 的 HBF 实际上被 50 GB/s 的网卡带宽封顶。论文的结论依赖这一假设，但配置里看不出来。
+- **修改**：新增 `offload_protocol`（默认 `None` 即原行为），可设为 `nvlink` 等，并配合 `protocol_bandwidth_gbps` 使用；在 `docs/hbf.md` 里写明。
+- **验证**：`test_offload_protocol_selects_load_path`。
+
+### H10 A100 上标定的全局系数被用于所有硬件【已修正（随 main 替换）】
+
+- **位置**：`TokenSim/latency/base.py:10-12`（hbf）：`PREFILL_SCALE = 1.41`、`PREFILL_OFFSET_SECONDS = 0.009`、`DECODE_SCALE = 1/0.55`，对 H100、B200 和所有 HBF 变体一视同仁。
+- **影响**：换卡、换显存方案时，延迟里始终带着同一组与硬件无关的修正系数。
+- **修改**：延迟模型换成 main 的算子表后端（实测表 + 分析式回退，出处可追溯）。
+- **验证**：V2（与 main 逐字段一致）。
+
+### H11 main 的示例集群被改成虚构硬件【已修正】
+
+- **位置**：`data/clusters/8_a100/moe_tp2_dp4.json:19,25`（hbf）：`"hardware": "A100-40G-DIY-7"`（roofline 表里一台 1024 GB 容量的实验用 A100）。
+- **影响**：按 main 文档运行 MoE 示例时，实际跑在 1 TB 显存的虚构卡上，而且没有任何提示。
+- **修改**：恢复 main 的 `A100-40G`；删除 `h8_diy7.json` 等 DIY 集群。
+- **验证**：V2 用例 `moe_toy_tp2_dp4` 与 main 逐字段一致。
+
+### H12 文档与示例数据被 .gitignore 排除【已修正】
+
+- **位置**：`.gitignore:15-16`（hbf）：`/dataset/`、`/docs/`。
+- **影响**：main 的 `docs/*.md` 与 `dataset/` 示例（`scripts/use_dataset.sh`、多处测试依赖）在 hbf 分支里缺失。
+- **修改**：`.gitignore` 以 main 的为准，恢复 `docs/`、`dataset/`。
+
+### H13 实验专用内容混在模拟器里【已删除】
+
+不算"错误"，但它们把通用模拟器绑在一篇论文上：`scripts/hpc/`（MiniMax 的 Slurm 扫描）、`scripts/run_qwen_traceA_models.sh`、`scripts/generate_qwen_block_variants.py` 及其测试（用"前 75% 子块"启发式把 16 token 块的哈希粗化成大块，不是精确的前缀语义）、`paper-finding` / `paper-solution`（指向私有仓库的 gitlink）、`tasks.md`、12 个 `mooncake_store_{h100,b200}_…` 预设、TransformerRoofline 的 notebook 和成本/PIM 搜索脚本。
+
+---
+
+## 二、原 TokenSim main（hbf 合并后继承）
+
+### M1 解码注意力按上下文分桶逐桶求和，异构批次被高估 5–11 倍【开关】
+
+- **位置**：`TokenSim/latency/operator_table.py:234, 246`（main）：解码请求按 128 token 上下文分桶，每桶查一次 `generation_attention` 表，再求和。
+- **问题**：实测表里每次查询都包含一个 kernel 的固定开销（H100 上约 13 µs）；真实 vLLM 对整个 ragged batch 只发一个 kernel。上下文长短不一时桶数多，固定开销被重复计入。
+- **证据**（Qwen3-32B、TP8、H100、traceA 前 300 个请求中抽样的上下文，每层）：
+
+  | 批大小 | 桶数 | 逐桶求和 | 单 kernel（按平均上下文） | 比值 |
+  | --- | --- | --- | --- | --- |
+  | 8 | 6 | 79.8 µs | 14.9 µs | 5.35 |
+  | 20 | 14 | 192.6 µs | 16.9 µs | 11.38 |
+  | 64 | 28 | 400.0 µs | 37.8 µs | 10.59 |
+
+  端到端（HBF 场景）：TPOT p50 在逐桶模式下为 32.4 ms，单 kernel 模式下为 11.96 ms（hbf 原版为 9.06 ms）。
+- **影响**：高估的正好是 HBF 研究最关心的、对 KV 带宽敏感的解码注意力。
+- **修改**：新增 `--decode_attention_grouping {bucketed,ragged}`，`ragged` 按整批一次查表、上下文取平均（总 KV 流量不变，固定开销只付一次）；默认 `bucketed`，保持与 main 一致。
+- **验证**：`tests/test_decode_attention_grouping.py`；是否改默认，由真机校准（V5）决定。
+
+### M2 vLLM 的 `fp8_block` GEMM 实测表异常【记录】
+
+- **位置**：`data/operator_data/b200_sxm/vllm/gemm_perf.parquet`、`data/operator_data/h100_sxm/vllm/gemm_perf.parquet` 中 `dtype = fp8_block` 的行。
+- **证据**（同一形状、同一设备，不同后端的查表值）：
+
+  | 设备 / 后端 | 16×1536×7168 | 16×3072×1536 | 256×1536×7168 | 4096×1536×7168 |
+  | --- | --- | --- | --- | --- |
+  | B200 vllm | 180.0 µs | 176.8 µs | 189.1 µs | 176.0 µs |
+  | B200 trtllm | 11.0 | 7.1 | 12.9 | 50.0 |
+  | B200 sglang | 11.1 | 14.1 | 14.1 | 49.1 |
+  | H100 vllm | 60.2 | 58.1 | 93.6 | 140.3 |
+  | H100 trtllm | 13.3 | 6.6 | 18.3 | 124.2 |
+
+  B200 的vLLM值存在明显计时地板。后续读到采集器对fp8_block关闭CUDA graph，说明计时路径差异是候选原因；单凭跨框架差异不能断定数据错误或造假。
+- **影响**：main 在 2026-09-18 起把 vLLM 设为默认后端，所以 fp8-block 模型默认会慢好几倍。MiniMax-M2.7 的 TPOT：vllm 表下 32.0 ms（H100）、49.6 ms（B200，反而比 H100 慢）；trtllm 表下 7.8 / 5.7 ms。DeepSeek-V3.2 在 8×B200 上：vllm 表 101 ms，trtllm 表 31 ms。
+- **处理边界**：选择与目标框架一致的算子包，记录计时路径差异。trtllm/sglang只能作为不同运行栈的对照，不能因更快就代替vLLM真值；本次不擅自上报或改写这些上游数据。
+
+### M3 缺少 MLA、缺少"改一台已有设备"的机制【已补齐】
+
+- 原 `ModelSpec` 只有 GQA / MHA，DeepSeek / Kimi / GLM 类模型无法正确表达；设备只能整份新写 YAML，做显存方案扫描不方便，也没有复用实测表的办法。
+- 补齐方式见 H1（MLA）与 H5（派生设备）。另新增 `scripts/hf_config_to_model_yaml.py`，任意 HF 模型一条命令入库。
+
+### M4 Mooncake 配置里的未知键报原始 `TypeError`【已修正】
+
+- **位置**：`TokenSim/mooncake/config.py::parse_mooncake_config`（main）直接 `MooncakeConfig(**raw)`。
+- **修改**：未知键报 `ConfigurationError` 并列出键名；已移除的预设键给出迁移提示。
+- **验证**：`test_removed_accelerator_preset_keys_are_rejected`。
+
+### M5 初始逐元素表缺失，后续已补充一组设备【部分修复】
+
+初始main没有逐元素实测表。之后A6000已补采84行CUDA graph逐元素数据；其他缺表设备仍明确走分析式。不能再写“所有设备都缺失”，也不能把一台卡的补采推广到所有GPU。
+
+---
+
+## 三、对齐性证明（修改没有引入新偏差）
+
+| 检查 | 结果 |
+| --- | --- |
+| 单元测试 | 2026-09-24修复后：271项全量测试、另2项导入专项通过；13项验证工具测试通过 |
+| 与 main 对齐：8 个固定种子用例 | 已有字段逐字段相同（只多出新字段） |
+| 与 hbf 原版对齐：HBF / SSD 各一个 traceA 300 请求场景 | 卸载调度完全一致（命中 284、put 294、写块 44205、前缀命中率 0.2881）；字节指标恰好 ×1.6000（= H1 的 KV 修正） |
+
+脚本：`validation/run_cases.py`、`compare.py --ignore-added`、`hbf_alignment.py`。
+
+
+## 四、接续实现与验证纠正（2026-09-24）
+
+- **融合算子重复计价与缺项**：残差加对应fused_add_rms_norm时按add_rmsnorm计价；增加q/k norm；graph模式计时与单次launch计时分开保留。
+- **混合批次路径**：FA2的混合prefill/decode与纯decode路径不同，允许具名数据包包含mixed_decode_attention表；没有该表的设备保留可追溯回退。
+- **上下文分布**：ragged均值法修复重复kernel固定开销，但不保证捕捉长尾分布代价。新增step导出的均值/CV/最大值/各请求长度；A6000专用拟合没有升为通用核心。
+- **按步KV分配**：新增可选scheduled模式，完整输入准入检查、本步分配、增量前缀提交、抢占步不重新准入、保持运行队列准入顺序；eager保留原行为。当前scheduled只支持本地KV，未宣称改善所有压力场景。
+- **实验失败被掩盖**：旧evaluate.py即使子模拟全部失败仍返回0。已修为执行失败返回1，准确性要求未过返回2（--require-pass）；空匹配/重复ID/不同长度/失败样本不再静默通过。
+- **吞吐口径**：有send_offset时按实际发送时间而非计划时间计算；输出数量使用实际completion_tokens，范围注明为成功匹配请求。
+- **来源记录**：新run_manifest保存命令、计划身份、模型/集群快照；结果simulation_config保存调度与服务参数。完整数值见 `validation/realhw/VALIDATION_REPORT.md`。
+- **论文误读纠正**：原TokenSim论文III.C的低于1%结果也含请求延迟P50/P99/max，Claude此前“可能只是吞吐”的推测不成立；其验证范围是A100/LLaMA2-7B/vLLM0.6.2/ShareGPT多QPS。跨架构不能直接继承该精度结论。
+- **验收边界**：8项main已有字段仍完全一致。HBF历史对照的读取字节为0，不能用来证明HBF读路径准确。当前真机10组不是全部5%达标，残余项如实保留。
+
+
+## 五、逐项误差修复（2026-09-24本轮；不覆盖历史证据）
+
+- **错误资源对齐**：真机全部旧日志KV池12086块，旧验证cluster却是11846块。具名cluster reserve已修正；`validation/realhw/runtime_evidence.py`与evaluate增加实际容量门禁。仅改容量使thinking平均TTFT误差88.4%→59.8%，是明确的部分因果证据。
+- **回放前处理进入计时**：`replay_vllm.py`原计时后生成输入，coder首send晚1.184秒。改为先生成payload；`replay_alignment.py/run_sim.py`按逐请求实际send_offset重放且保持ID/失败负载。
+- **测量协议混用**：`collect_mixed_attention.py`支持真实capture最大长度/空行padding，显式capture失败不静默换launch计时。`collect_serving_attention.py`与importer提供280 uniform/624 ragged测量、内核区间和几何验证，并清除新覆盖区内旧协议夹杂点。`LookupPolicy`轴配置按表生效，未给GEMM误套linear轴。
+- **in-engine GEMM差异**：`import_profiled_gemm.py`检查ModelSpec几何和GPU调用序，合并split-K，192个step导入131点；原默认包保留，当前具名包vllm_runtime_v3。
+- **抢占恢复/块回收错误**：`kv_cache_manager.py`、`block_manager.py`、`free_queue.py`、`llm_scheduler.py`在scheduled下保留计算context、请求私有生成key、tail-first释放、unhashed队首、重复物理副本和null块。真实调度trace的抢占恢复有384 token命中，旧实现遗漏。测试 `test_preemption_cache` 覆盖恢复与不误共享。
+- **单query逻辑phase误判**：`operator_table.py::_attention_core`按数据包声明将q1 context合并到single-query内核路径；MLA不继承。曾把q1/KV3910虚增为2.9秒attention。`test_attention_dispatch`覆盖。
+- **矩形attention放大固定开销**：`_attention_prefill`原按FLOPs比例放大整个square表延迟；q10/KV2458等会误计约0.2秒。新增可选prefix_attention表、108个独立实测点与真实矩形工作量。`test_prefix_attention`覆盖读写/窗口/固定成本；没有测量表的旧模式仍是近似，不冒称已全部实测。
+- **逐项解释而非只报均值**：新增 `validation/realhw/ERROR_ANALYSIS.md`，列出原来每一项失败的旧/新值、当前新增失败，以及原因的证实程度。当前整体仍未过5%，特别是thinking TTFT P90仍+20.7%；不以TPOT/E2E均值全部小于5%代替完整验收。
+- **未推给真机噪声**：thinking完整真机复测150成功，TTFT均值仅变化0.349%；未修改系统驱动/安装的vLLM，诊断hook仅进程级启用。271项全量+2专项+13工具测试通过；8项main既有字段一致；源码不提交、不推送。
+
+
+## 六、残余误差再归因与校准纠正（2026-09-24）
+
+- 新要求允许保留特异性小偏差；不再以全部16指标低于5%作为无条件停机门槛，仍保留原始failed_checks。
+- thinking真机P90复测仅+0.723%，不能解释模拟+20.66%。±1%统一步时诊断使该P90误差分别+6.24%/+30.25%，说明内存压力队列可放大微小成本残差；没有把0.99写入正式预测。
+- `calibrate.py`此前默认把整机TPOT残差拟合成固定step overhead=187.5us，受控23个decode形状真实−模拟中位数却为-162.99us。改为默认保留配置，独立模式用受控step报告和模型/后端来源；legacy端到端拟合需显式选择。附加开销按非负约束取0，输出延迟仍只用ShareGPT校准。
+- 修复后的统一10组：thinking平均TTFT+5.85%、P90+15.88%，coder平均+3.50%。近阈值的个别组退化也记录，没有按通过率择优。工具16项测试通过，本轮未改运行时核心。
+- 不能把所有剩余尾部都称为随机噪声，也不能把尚未验证的异步管线近似称为已证实主因；逐项分类/绝对差/证据在 `validation/realhw/RESIDUAL_CAUSES.md`。
+- HBF v4论文§4.1仅将真机验证归于原TokenSim，HBF扩展公开的是守恒、顺序、确定性和计数器回归；未找到扩展后的逐请求真机误差矩阵。另一个远端分支为agentx-support，属于闭环AgentX实验扩展，作者研究计划仍记录显著差距，未整支合并。
+
+
+## 七、真机参考的可信度边界（2026-09-24）
+
+旧日志中原10组的9个结束快照均86–87°C（traceB缺收尾）；6组有连续频率/功率，4组只有快照，但均缺连续限频原因和功率上限。之前由两次thinking回放接近直接排除测量系统偏差，说得过强：两次可以同时处在类似功率/散热条件下。高温/变频不能单独证明确切热限频，也不能给15.88%残差扣除一个臆测的硬件份额。
+
+已增加只读measurement_health采集/解释，保留unknown和失败，不把空闲低频判成热限制，结果单列环境资格；run_real监控清理覆盖本次启动的进程。22项工具测试、替代CLI成功/失败路径、shell语法检查通过；新路径尚未真机运行（SSH两次拒绝握手）。本轮未修改运行时核心或设备驱动/频率/功率。
+
+用户最新接受剩余约15%的P90作为已知限制；按该范围完成本轮精度收尾，不继续无依据特化，不把严格未过5%写成通过。完整证据见validation/realhw/MEASUREMENT_REVIEW.md。
+
+
+## 八、P90进一步归因与通用profile修复（2026-09-24）
+
+真实batch和导出的scheduled_requests对齐后，请求82在旧模拟晚结束约3.29秒，阻塞后续KV准入。旧ragged修正跨FA2 active-grid波次混合比例，加上lognormal采样对长短混合覆盖不足，是已证实的成本模型偏差。B22独立短测中旧attention高估13.35%，最终v6约+0.07%。
+
+新增refined_batch_regimes分层细域：在覆盖内隔离不连续边界，细域缺测时回原粗测量并显式统计，不能丢失整个ragged代价。首个v4细域方案造成traceA×4退化到-14%，已拒绝保留为实验；最终v6通过全10组统一评估，没有挑各组最佳参数。
+
+独立双峰测量648点补充原624点，原真实case仅验证不训练；留出另一种排列324点的比例MAPE5.50%→1.03%。最终thinking TTFT P90+15.88%→+0.28%，对另一轮真机-0.43%；均值-1.72%、P99+0.75%。服务常数保持原独立校准，未按真实P90反向调系数。277测试通过，8/8 main已有字段一致。
+
+新监控已上机：短case温度最高53°C、未见热限制；合成采样最高85°C、观测到热/功率限制。该设备实际运行状态是测量范围的一部分，不能宣称无环境误差，也不能把修复前15%全归于硬件。详见validation/SIMULATOR_REVIEW.md。

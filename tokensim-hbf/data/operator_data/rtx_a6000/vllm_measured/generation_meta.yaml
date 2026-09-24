@@ -1,0 +1,118 @@
+schema_version: 1
+latency_unit: us
+dataset_version: aiconfigurator-vllm-0.24.0+rtx_a6000-gemm-min3-m256+elementwise-cudagraph+mixed-attention-2026-09-23+in-engine-fa2-decode-v1+ragged-knn-v1+scoped-ragged-linear-20260924+attention-only-interpolation
+device_id: rtx_a6000
+backend: vllm_measured
+framework_version: 0.24.0
+notes: 'Collected on this device with the AIConfigurator collector. Resolved versions:
+  {''gemm'': [''0.24.0''], ''context_attention'': [''0.24.0''], ''generation_attention'':
+  [''0.24.0'']}. Rows dropped (unsupported dtype/kernel): {}.
+
+  Elementwise kernels measured with scripts/collect/collect_elementwise.py.
+
+  Elementwise kernels measured with scripts/collect/collect_elementwise.py.
+
+  Mixed-step decode attention measured with scripts/collect/collect_mixed_attention.py.
+
+  Mixed-step decode attention measured with scripts/collect/collect_mixed_attention.py.
+
+  GEMM rows re-measured in repeated passes.
+
+  Linear-coordinate interpolation and scope-bounded ragged profile evaluated against
+  independent in-engine uniform/ragged controlled batches. See validation/realhw/sim/ragged_factorial_diagnosis_20260924.json.'
+sources:
+- source_id: aiconfigurator-collector:rtx_a6000:gemm:vllm:0.24.0
+  grade: A
+  method: measured
+  reference: /home/kyb/HBFidea/validation/realhw/collected/rtx_a6000/vllm
+  notes: Measured on this device with the AIConfigurator collector (commit f254959eb89e2f206b8f9a77051644d7c1cbdb89);
+    converted ms -> us.
+  device: rtx_a6000
+  backend: vllm:0.24.0
+- source_id: aiconfigurator-collector:rtx_a6000:attention:vllm:0.24.0
+  grade: A
+  method: measured
+  reference: /home/kyb/HBFidea/validation/realhw/collected/rtx_a6000/vllm
+  notes: Measured on this device with the AIConfigurator collector (commit f254959eb89e2f206b8f9a77051644d7c1cbdb89);
+    converted ms -> us.
+  device: rtx_a6000
+  backend: vllm:0.24.0
+- source_id: measured:rtx_a6000:elementwise:vllm-custom-ops
+  grade: A
+  method: measured
+  reference: scripts/collect/collect_elementwise.py --kernel vllm --timing graph
+  notes: NVIDIA RTX A6000; driver/clocks 580.173.02, 210 MHz, 405 MHz; torch 2.11.0+cu130
+    cuda 13.0; CUDA-graph replay of 20 calls, median of 20 replays after 5 warm-ups;
+    collected 2026-09-23 by claude-hbfidea
+  device: rtx_a6000
+  backend: vllm:vllm-custom-ops
+- source_id: measured:rtx_a6000:mixed_decode_attention:vllm
+  grade: A
+  method: measured
+  reference: scripts/collect/collect_mixed_attention.py
+  notes: NVIDIA RTX A6000; torch 2.11.0+cu130 cuda 13.0; vLLM FLASH_ATTN backend;
+    block size 16, randomized blocks; CUDA-graph replay of 5 calls, median of 10;
+    latency = mixed call - prefill-only call; collected 2026-09-23 by claude-hbfidea
+  device: rtx_a6000
+  backend: vllm
+- source_id: aiconfigurator-collector:rtx_a6000:gemm:vllm:min-of-3
+  grade: A
+  method: measured
+  reference: AIConfigurator collector/vllm/collect_gemm.run_gemm; scripts/collect/merge_repeated_gemm.py
+  notes: min of 3 passes in shuffled order (vLLM 0.24.0), rows with m <= 256; replaces
+    the single-pass rows of these shapes; merged 2026-09-23 by claude-hbfidea
+  device: rtx_a6000
+  backend: vllm
+- source_id: calibrated:rtx_a6000:fa2_decode_in_engine:2026-09-23
+  grade: C
+  method: measured
+  reference: /home/kyb/HBFidea/validation/realhw/sim/kernel_breakdown_original_20260923.json;
+    /home/kyb/HBFidea/validation/realhw/sim/kernel_breakdown_ctx4096_20260923.json
+  notes: 'median per-batch in-engine attention-kernel / standalone-table ratio; log-batch
+    interpolation; scope: bf16 FA2, heads=32, kv_heads=8, dim=128, window=0, batch
+    8..128, context 1024..16384'
+  device: rtx_a6000
+  backend: vllm:0.24.0
+- source_id: measured:rtx_a6000:fa2_ragged_grid:2026-09-23
+  grade: C
+  method: measured
+  reference: validation/realhw/measure_ragged_grid.py; validation/realhw/collected/rtx_a6000/ragged_grid_20260923.json
+  notes: 144 independent synthetic FA2 ragged/uniform GPU measurements, B=8..64; four-nearest
+    interpolation validated against six traceA shapes; pure decode only.
+  device: rtx_a6000
+  backend: vllm:0.24.0
+calibration:
+  generation_attention_in_engine:
+    source_id: calibrated:rtx_a6000:fa2_decode_in_engine:2026-09-23
+    summary: /home/kyb/HBFidea/validation/realhw/sim/decode_attention_calibration_20260923.json
+    adjusted_rows: 22
+tables:
+  gemm:
+    rows: 12421
+  context_attention:
+    rows: 697
+  generation_attention:
+    rows: 1037
+  mixed_decode_attention:
+    rows: 318
+  elementwise:
+    rows: 84
+aiconfigurator_system: vllm
+aiconfigurator_layout: collector_run
+aiconfigurator_commit: f254959eb89e2f206b8f9a77051644d7c1cbdb89
+resolved_versions:
+  gemm:
+  - 0.24.0
+  context_attention:
+  - 0.24.0
+  generation_attention:
+  - 0.24.0
+dropped_rows: {}
+dropped_dtypes: {}
+license: Apache-2.0 (NVIDIA AIConfigurator); see data/operator_data/LICENSES.md
+ragged_attention_profile:
+  file: ragged_attention_profile.json
+  source_id: measured:rtx_a6000:fa2_ragged_grid:2026-09-23
+lookup_policy:
+  axis_scale_override:
+    generation_attention: linear

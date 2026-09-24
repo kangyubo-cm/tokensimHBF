@@ -1,0 +1,8 @@
+{
+  "plan": "sharegpt_n300_r10",
+  "kv_tokens": 193376,
+  "block_size": 16,
+  "kv_blocks": 12086,
+  "source": "vllm_server.log",
+  "source_line": "(EngineCore pid=431049) INFO 09-23 15:31:49 [kv_cache_utils.py:2146] GPU KV cache size: 193,376 tokens"
+}

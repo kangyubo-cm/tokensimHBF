@@ -1,0 +1,12 @@
+[ok] qwen3-32b on h100x8: KV/token/rank=32.0KiB  TTFT p50/p99=38.2/430.8ms  TPOT p50/p99=7.67/10.88ms  preempt=0
+[ok] qwen3-32b on b200x8: KV/token/rank=32.0KiB  TTFT p50/p99=26.6/266.7ms  TPOT p50/p99=5.25/7.41ms  preempt=0
+[ok] qwen3-32b on h100x8-gddr7-32g+hbf: KV/token/rank=32.0KiB  TTFT p50/p99=48.4/657.8ms  TPOT p50/p99=12.32/16.80ms  preempt=0
+[ok] minimax-m2.7-229b on h100x8: KV/token/rank=31.0KiB  TTFT p50/p99=36.4/255.7ms  TPOT p50/p99=7.76/10.25ms  preempt=0
+[ok] minimax-m2.7-229b on b200x8: KV/token/rank=31.0KiB  TTFT p50/p99=27.0/162.6ms  TPOT p50/p99=5.65/7.44ms  preempt=0
+[ok] minimax-m2.7-229b on h100x8-gddr7-32g+hbf: KV/token/rank=31.0KiB  TTFT p50/p99=61.7/1011.5ms  TPOT p50/p99=17.85/22.35ms  preempt=1
+[x] deepseek-v3.2-685b on h100x8: TokenSim.errors.ConfigurationError: model 'deepseek-v3.2' does not fit on device 'h100_sxm': model_param_size=
+[ok] deepseek-v3.2-685b on b200x8: KV/token/rank=68.6KiB  TTFT p50/p99=62.5/442.4ms  TPOT p50/p99=31.36/37.64ms  preempt=0
+[x] deepseek-v3.2-685b on h100x8-gddr7-32g+hbf: TokenSim.errors.ConfigurationError: model 'deepseek-v3.2' does not fit on device 'h100_sxm+b1ee5bc1': model_pa
+[x] llama-3.1-405b on h100x8: TokenSim.errors.ConfigurationError: model 'llama-3.1-405b' does not fit on device 'h100_sxm': model_param_size
+[ok] llama-3.1-405b on b200x8: KV/token/rank=63.0KiB  TTFT p50/p99=450.4/5473.6ms  TPOT p50/p99=55.43/118.49ms  preempt=0
+[x] llama-3.1-405b on h100x8-gddr7-32g+hbf: TokenSim.errors.ConfigurationError: model 'llama-3.1-405b' does not fit on device 'h100_sxm+b1ee5bc1': model_p

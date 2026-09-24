@@ -1,0 +1,17 @@
+{
+  "scenarios": 10,
+  "matched": 3749,
+  "planned": 3750,
+  "numerical_checks": 160,
+  "numerical_passed": 136,
+  "mean_checks": 40,
+  "mean_passed": 36,
+  "strict_scenarios_passed": 2,
+  "incomplete_scenarios": [
+    "traceB_s600_n800_x8"
+  ],
+  "raw_matches_saved_summary": true,
+  "accuracy_passed": false
+}
+
+Exit code: 2 (expected: not all metrics pass)

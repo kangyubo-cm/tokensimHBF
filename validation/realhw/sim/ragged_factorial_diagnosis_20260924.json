@@ -1,0 +1,66 @@
+{
+  "original-schema-raggedFalse": {
+    "ragged:traceA4_t80_B25 B=25": -8.46224815446498,
+    "uniform:traceA4_t80_B25 B=25": 9.134759700510763,
+    "ragged:traceA4_t150_B36 B=36": -7.309831998888317,
+    "uniform:traceA4_t150_B36 B=36": 12.469263267564212,
+    "ragged:traceA4_t220_B40 B=40": -2.346132805760026,
+    "uniform:traceA4_t220_B40 B=40": 13.681891784524858
+  },
+  "original-schema-raggedTrue": {
+    "ragged:traceA4_t80_B25 B=25": 11.890576378532124,
+    "uniform:traceA4_t80_B25 B=25": 9.134759700510763,
+    "ragged:traceA4_t150_B36 B=36": 5.40911607439456,
+    "uniform:traceA4_t150_B36 B=36": 12.469263267564212,
+    "ragged:traceA4_t220_B40 B=40": 11.25310657597456,
+    "uniform:traceA4_t220_B40 B=40": 13.681891784524858
+  },
+  "original-linear-raggedFalse": {
+    "ragged:traceA4_t80_B25 B=25": -11.162495859656474,
+    "uniform:traceA4_t80_B25 B=25": 5.918624861100286,
+    "ragged:traceA4_t150_B36 B=36": -10.623988225716252,
+    "uniform:traceA4_t150_B36 B=36": 8.450823002014962,
+    "ragged:traceA4_t220_B40 B=40": -7.475500523963785,
+    "uniform:traceA4_t220_B40 B=40": 7.71063593344814
+  },
+  "original-linear-raggedTrue": {
+    "ragged:traceA4_t80_B25 B=25": 8.039953968927072,
+    "uniform:traceA4_t80_B25 B=25": 5.918624861100286,
+    "ragged:traceA4_t150_B36 B=36": 1.2903340436676736,
+    "uniform:traceA4_t150_B36 B=36": 8.450823002014962,
+    "ragged:traceA4_t220_B40 B=40": 4.76303290958624,
+    "uniform:traceA4_t220_B40 B=40": 7.71063593344814
+  },
+  "inengine-schema-raggedFalse": {
+    "ragged:traceA4_t80_B25 B=25": -13.943860125582862,
+    "uniform:traceA4_t80_B25 B=25": 2.598823356410307,
+    "ragged:traceA4_t150_B36 B=36": -12.938567880743113,
+    "uniform:traceA4_t150_B36 B=36": 5.638771643902407,
+    "ragged:traceA4_t220_B40 B=40": -7.342110783670385,
+    "uniform:traceA4_t220_B40 B=40": 7.865919062082849
+  },
+  "inengine-schema-raggedTrue": {
+    "ragged:traceA4_t80_B25 B=25": 4.073487482402061,
+    "uniform:traceA4_t80_B25 B=25": 2.598823356410307,
+    "ragged:traceA4_t150_B36 B=36": -1.5886161375277652,
+    "uniform:traceA4_t150_B36 B=36": 5.638771643902407,
+    "ragged:traceA4_t220_B40 B=40": 4.919920329035543,
+    "uniform:traceA4_t220_B40 B=40": 7.865919062082849
+  },
+  "inengine-linear-raggedFalse": {
+    "ragged:traceA4_t80_B25 B=25": -16.250656239616003,
+    "uniform:traceA4_t80_B25 B=25": -0.1485773441590954,
+    "ragged:traceA4_t150_B36 B=36": -16.05284469023278,
+    "uniform:traceA4_t150_B36 B=36": 1.8625201663755586,
+    "ragged:traceA4_t220_B40 B=40": -12.15828870497926,
+    "uniform:traceA4_t220_B40 B=40": 2.2592571551230733
+  },
+  "inengine-linear-raggedTrue": {
+    "ragged:traceA4_t80_B25 B=25": 0.7839493087141047,
+    "uniform:traceA4_t80_B25 B=25": -0.1485773441590954,
+    "ragged:traceA4_t150_B36 B=36": -5.458904958194022,
+    "uniform:traceA4_t150_B36 B=36": 1.8625201663755586,
+    "ragged:traceA4_t220_B40 B=40": -1.1742002586183187,
+    "uniform:traceA4_t220_B40 B=40": 2.2592571551230733
+  }
+}

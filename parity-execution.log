@@ -1,0 +1,2 @@
+exit 0: outputs/parity/run.log
+exit 0: outputs/parity/compare.log

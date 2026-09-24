@@ -1,0 +1,179 @@
+{
+  "group_count": 3,
+  "shape_count": 8,
+  "query_count": 128,
+  "per_table": {
+    "collective": {
+      "groups": 1,
+      "shapes": 2,
+      "queries": 32
+    },
+    "ep_all2all": {
+      "groups": 1,
+      "shapes": 2,
+      "queries": 32
+    },
+    "moe": {
+      "groups": 1,
+      "shapes": 4,
+      "queries": 64
+    }
+  },
+  "groups": [
+    {
+      "table": "moe",
+      "key": {
+        "dtype": "fp16",
+        "hidden_size": 128,
+        "inter_size": 64,
+        "top_k": 2,
+        "num_experts": 4,
+        "tp_size": 1,
+        "ep_size": 8,
+        "distribution": "uniform"
+      },
+      "axes": {
+        "num_tokens": [
+          4,
+          256
+        ]
+      },
+      "query_count": 64,
+      "shape_count": 4,
+      "kinds": {
+        "table_absent": 64
+      },
+      "reason": "no moe table",
+      "examples": [
+        {
+          "dtype": "fp16",
+          "hidden_size": 128,
+          "inter_size": 64,
+          "top_k": 2,
+          "num_experts": 4,
+          "tp_size": 1,
+          "ep_size": 8,
+          "num_tokens": 128,
+          "distribution": "uniform"
+        },
+        {
+          "dtype": "fp16",
+          "hidden_size": 128,
+          "inter_size": 64,
+          "top_k": 2,
+          "num_experts": 4,
+          "tp_size": 1,
+          "ep_size": 8,
+          "num_tokens": 256,
+          "distribution": "uniform"
+        },
+        {
+          "dtype": "fp16",
+          "hidden_size": 128,
+          "inter_size": 64,
+          "top_k": 2,
+          "num_experts": 4,
+          "tp_size": 1,
+          "ep_size": 8,
+          "num_tokens": 4,
+          "distribution": "uniform"
+        }
+      ]
+    },
+    {
+      "table": "collective",
+      "key": {
+        "dtype": "fp16",
+        "operation": "all_reduce",
+        "group_size": 2,
+        "nodes": 1
+      },
+      "axes": {
+        "message_bytes": [
+          256,
+          8192
+        ]
+      },
+      "query_count": 32,
+      "shape_count": 2,
+      "kinds": {
+        "table_absent": 32
+      },
+      "reason": "table has no rows in this package",
+      "examples": [
+        {
+          "dtype": "fp16",
+          "operation": "all_reduce",
+          "group_size": 2,
+          "nodes": 1,
+          "message_bytes": 8192
+        },
+        {
+          "dtype": "fp16",
+          "operation": "all_reduce",
+          "group_size": 2,
+          "nodes": 1,
+          "message_bytes": 256
+        }
+      ]
+    },
+    {
+      "table": "ep_all2all",
+      "key": {
+        "dtype": "fp16",
+        "phase": "dispatch",
+        "mode": "allgather_reducescatter",
+        "ep_size": 8,
+        "nodes": 2
+      },
+      "axes": {
+        "hidden_size": [
+          128,
+          128
+        ],
+        "num_experts": [
+          4,
+          4
+        ],
+        "num_tokens": [
+          1,
+          32
+        ],
+        "top_k": [
+          2,
+          2
+        ]
+      },
+      "query_count": 32,
+      "shape_count": 2,
+      "kinds": {
+        "no_measured_mode": 32
+      },
+      "reason": "all2all_backend 'allgather_reducescatter' has no measured ep_all2all table; use a deepep_* mode for measured dispatch/combine",
+      "examples": [
+        {
+          "dtype": "fp16",
+          "phase": "dispatch",
+          "mode": "allgather_reducescatter",
+          "ep_size": 8,
+          "nodes": 2,
+          "hidden_size": 128,
+          "top_k": 2,
+          "num_experts": 4,
+          "num_tokens": 32
+        },
+        {
+          "dtype": "fp16",
+          "phase": "dispatch",
+          "mode": "allgather_reducescatter",
+          "ep_size": 8,
+          "nodes": 2,
+          "hidden_size": 128,
+          "top_k": 2,
+          "num_experts": 4,
+          "num_tokens": 1
+        }
+      ]
+    }
+  ]
+}

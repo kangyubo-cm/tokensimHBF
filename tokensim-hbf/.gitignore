@@ -1,0 +1,23 @@
+.DS_Store
+.vscode
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+results
+img
+log
+tmp
+
+.codex
+.claude
+
+# generated experiment artifacts
+*.egg-info
+ref
+
+# Local AI assistant configuration
+/.agents/
+/AGENTS.md
+/CLAUDE.md

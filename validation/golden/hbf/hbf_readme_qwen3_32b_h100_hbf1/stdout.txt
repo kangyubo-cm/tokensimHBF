@@ -1,0 +1,24 @@
+request_time=MetricData(p50=0.29581462809561926, p99=0.30021351025414583, max=0.30030584297418517)
+prefill_time=MetricData(p50=0.019756864725483325, p99=0.023669804098183308, max=0.02376213681822259)
+decode_time=MetricData(p50=0.008920765019524449, p99=0.00892076593397241, max=0.00892076593397241)
+decode_max_time=MetricData(p50=0.023952065367517344, p99=0.023952065367517372, max=0.023952065367517372)
+prefill_idle_time=MetricData(p50=0.18661583028929768, p99=0.32113733907535447, max=0.3238196342569001)
+decode_idle_time=MetricData(p50=0.11620216919703241, p99=0.11631792246840683, max=0.11633496399629739)
+Average prefill latency: 0.019808417150865367
+Max prefill latency: 0.02376213681822259
+Min prefill latency: 0.016067490364583333
+Average decode latency: 0.008841721916673376
+Max decode latency: 0.00892076593397241
+Min decode latency: 0.007874552964518125
+total time: 2.1655688725210065
+Thoughput: 9.235448594492114 r/s, 4728.549680379962 token/s
+Total preemptions: 0
+Prefix cache: hit_blocks=0, miss_blocks=0, hit_tokens=0, effective_prefill_tokens=10240, hit_rate=0
+KV connector: transfers=0, blocks=0, bytes=0, latency=0.0, load_wait=0.0, save_wait=0.0
+Parallel: config={'tensor_parallel_size': 8, 'pipeline_parallel_size': 1, 'data_parallel_size': 1, 'data_parallel_rank': 0, 'data_parallel_size_local': 1, 'tensor_parallel_collective_latency_scale': 1.0, 'pipeline_parallel_activation_latency_scale': 1.0, 'enable_expert_parallel': False, 'expert_placement_strategy': 'linear', 'all2all_backend': 'allgather_reducescatter'}, ranks=8/8, dp_placements={}, sync_events=508, sync_latency=0.005540306803385447
+MoE: disabled
+Prefill SLO Good Throughput: 20 r, 9.235448594492114 r/s
+Max-Decode SLO Good Throughput: 20 r, 9.235448594492114 r/s
+Prefill and Max-Decode SLO Good Throughput: 20 r, 9.235448594492114 r/s
+Decode SLO Good Throughput: 20 r, 9.235448594492114 r/s
+Prefill and Decode SLO Good Throughput: 20 r, 9.235448594492114 r/s

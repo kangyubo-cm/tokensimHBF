@@ -1,0 +1,77 @@
+[
+ {
+  "case": "decode_B1_L1024",
+  "kind": "decode",
+  "B": 1,
+  "L": 1024,
+  "steps": 8
+ },
+ {
+  "case": "decode_B2_L1024",
+  "kind": "decode",
+  "B": 2,
+  "L": 1024,
+  "steps": 8
+ },
+ {
+  "case": "decode_B16_L1024",
+  "kind": "decode",
+  "B": 16,
+  "L": 1024,
+  "steps": 8
+ },
+ {
+  "case": "decode_B64_L1024",
+  "kind": "decode",
+  "B": 64,
+  "L": 1024,
+  "steps": 8
+ },
+ {
+  "case": "decode_B128_L1024",
+  "kind": "decode",
+  "B": 128,
+  "L": 1024,
+  "steps": 8
+ },
+ {
+  "case": "mixed_B16_L1024_S256",
+  "kind": "mixed",
+  "B": 16,
+  "L": 1024,
+  "S": 256
+ },
+ {
+  "case": "mixed_B64_L1024_S256",
+  "kind": "mixed",
+  "B": 64,
+  "L": 1024,
+  "S": 256
+ },
+ {
+  "case": "mixed_B64_L1024_S1024",
+  "kind": "mixed",
+  "B": 64,
+  "L": 1024,
+  "S": 1024
+ },
+ {
+  "case": "mixed_B64_L1024_S4096",
+  "kind": "mixed",
+  "B": 64,
+  "L": 1024,
+  "S": 4096
+ },
+ {
+  "case": "mixed_B1_L1024_S1024",
+  "kind": "mixed",
+  "B": 1,
+  "L": 1024,
+  "S": 1024
+ },
+ {
+  "case": "packed_S8192",
+  "kind": "packed",
+  "S": 8192
+ }
+]

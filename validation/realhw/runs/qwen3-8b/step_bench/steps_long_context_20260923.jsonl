@@ -1,0 +1,737 @@
+{"phase": "warmup", "t": 982611.063124675, "tokens": 4096, "n_dec": 0, "dec_ctx": 0, "prefill": [[512, 0], [512, 0], [512, 0], [512, 0], [512, 0], [512, 0], [512, 0], [512, 0]]}
+{"phase": "warmup", "t": 982611.079887685, "tokens": 8, "n_dec": 8, "dec_ctx": 4104, "prefill": []}
+{"phase": "warmup", "t": 982611.583378224, "tokens": 8, "n_dec": 8, "dec_ctx": 4112, "prefill": []}
+{"phase": "warmup", "t": 982611.608352891, "tokens": 8, "n_dec": 8, "dec_ctx": 4120, "prefill": []}
+{"phase": "warmup", "t": 982611.633267839, "tokens": 8, "n_dec": 8, "dec_ctx": 4128, "prefill": []}
+{"phase": "warmup", "t": 982611.658010012, "tokens": 8, "n_dec": 8, "dec_ctx": 4136, "prefill": []}
+{"phase": "warmup", "t": 982611.682704663, "tokens": 8, "n_dec": 8, "dec_ctx": 4144, "prefill": []}
+{"phase": "warmup", "t": 982611.707369954, "tokens": 8, "n_dec": 8, "dec_ctx": 4152, "prefill": []}
+{"phase": "warmup", "t": 982611.732014386, "tokens": 8, "n_dec": 8, "dec_ctx": 4160, "prefill": []}
+{"phase": "warmup", "t": 982611.756657896, "tokens": 8, "n_dec": 8, "dec_ctx": 4168, "prefill": []}
+{"phase": "warmup", "t": 982611.781309538, "tokens": 8, "n_dec": 8, "dec_ctx": 4176, "prefill": []}
+{"phase": "warmup", "t": 982611.805946297, "tokens": 8, "n_dec": 8, "dec_ctx": 4184, "prefill": []}
+{"phase": "warmup", "t": 982611.830611728, "tokens": 8, "n_dec": 8, "dec_ctx": 4192, "prefill": []}
+{"phase": "warmup", "t": 982611.855264633, "tokens": 8, "n_dec": 8, "dec_ctx": 4200, "prefill": []}
+{"phase": "warmup", "t": 982611.879932456, "tokens": 8, "n_dec": 8, "dec_ctx": 4208, "prefill": []}
+{"phase": "warmup", "t": 982611.904620229, "tokens": 8, "n_dec": 8, "dec_ctx": 4216, "prefill": []}
+{"phase": "warmup", "t": 982611.929239522, "tokens": 8, "n_dec": 8, "dec_ctx": 4224, "prefill": []}
+{"phase": "warmup", "t": 982611.954062598, "tokens": 8, "n_dec": 8, "dec_ctx": 4232, "prefill": []}
+{"phase": "warmup", "t": 982611.978599643, "tokens": 8, "n_dec": 8, "dec_ctx": 4240, "prefill": []}
+{"phase": "warmup", "t": 982612.003258465, "tokens": 8, "n_dec": 8, "dec_ctx": 4248, "prefill": []}
+{"phase": "warmup", "t": 982612.027943588, "tokens": 8, "n_dec": 8, "dec_ctx": 4256, "prefill": []}
+{"phase": "warmup", "t": 982612.05260295, "tokens": 8, "n_dec": 8, "dec_ctx": 4264, "prefill": []}
+{"phase": "warmup", "t": 982612.077278146, "tokens": 8, "n_dec": 8, "dec_ctx": 4272, "prefill": []}
+{"phase": "warmup", "t": 982612.101975517, "tokens": 8, "n_dec": 8, "dec_ctx": 4280, "prefill": []}
+{"phase": "warmup", "t": 982612.126647169, "tokens": 8, "n_dec": 8, "dec_ctx": 4288, "prefill": []}
+{"phase": "warmup", "t": 982612.151322739, "tokens": 8, "n_dec": 8, "dec_ctx": 4296, "prefill": []}
+{"phase": "warmup", "t": 982612.175996995, "tokens": 8, "n_dec": 8, "dec_ctx": 4304, "prefill": []}
+{"phase": "warmup", "t": 982612.200689704, "tokens": 8, "n_dec": 8, "dec_ctx": 4312, "prefill": []}
+{"phase": "warmup", "t": 982612.225366987, "tokens": 8, "n_dec": 8, "dec_ctx": 4320, "prefill": []}
+{"phase": "warmup", "t": 982612.250056135, "tokens": 8, "n_dec": 8, "dec_ctx": 4328, "prefill": []}
+{"phase": "warmup", "t": 982612.274729931, "tokens": 8, "n_dec": 8, "dec_ctx": 4336, "prefill": []}
+{"phase": "warmup", "t": 982612.29941111, "tokens": 8, "n_dec": 8, "dec_ctx": 4344, "prefill": []}
+{"phase": "warmup", "t": 982612.353681712, "tokens": 4096, "n_dec": 0, "dec_ctx": 0, "prefill": [[512, 0], [512, 0], [512, 0], [512, 0], [512, 0], [512, 0], [512, 0], [512, 0]]}
+{"phase": "warmup", "t": 982612.368371829, "tokens": 8, "n_dec": 8, "dec_ctx": 4104, "prefill": []}
+{"phase": "warmup", "t": 982612.87258076, "tokens": 8, "n_dec": 8, "dec_ctx": 4112, "prefill": []}
+{"phase": "warmup", "t": 982612.897629032, "tokens": 8, "n_dec": 8, "dec_ctx": 4120, "prefill": []}
+{"phase": "warmup", "t": 982612.922522287, "tokens": 8, "n_dec": 8, "dec_ctx": 4128, "prefill": []}
+{"phase": "warmup", "t": 982612.947310245, "tokens": 8, "n_dec": 8, "dec_ctx": 4136, "prefill": []}
+{"phase": "warmup", "t": 982612.972023199, "tokens": 8, "n_dec": 8, "dec_ctx": 4144, "prefill": []}
+{"phase": "warmup", "t": 982612.996706811, "tokens": 8, "n_dec": 8, "dec_ctx": 4152, "prefill": []}
+{"phase": "warmup", "t": 982613.021355557, "tokens": 8, "n_dec": 8, "dec_ctx": 4160, "prefill": []}
+{"phase": "warmup", "t": 982613.045999982, "tokens": 8, "n_dec": 8, "dec_ctx": 4168, "prefill": []}
+{"phase": "warmup", "t": 982613.070677733, "tokens": 8, "n_dec": 8, "dec_ctx": 4176, "prefill": []}
+{"phase": "warmup", "t": 982613.095333399, "tokens": 8, "n_dec": 8, "dec_ctx": 4184, "prefill": []}
+{"phase": "warmup", "t": 982613.119989576, "tokens": 8, "n_dec": 8, "dec_ctx": 4192, "prefill": []}
+{"phase": "warmup", "t": 982613.144651055, "tokens": 8, "n_dec": 8, "dec_ctx": 4200, "prefill": []}
+{"phase": "warmup", "t": 982613.169306491, "tokens": 8, "n_dec": 8, "dec_ctx": 4208, "prefill": []}
+{"phase": "warmup", "t": 982613.193989316, "tokens": 8, "n_dec": 8, "dec_ctx": 4216, "prefill": []}
+{"phase": "warmup", "t": 982613.218644639, "tokens": 8, "n_dec": 8, "dec_ctx": 4224, "prefill": []}
+{"phase": "warmup", "t": 982613.243463061, "tokens": 8, "n_dec": 8, "dec_ctx": 4232, "prefill": []}
+{"phase": "warmup", "t": 982613.267981249, "tokens": 8, "n_dec": 8, "dec_ctx": 4240, "prefill": []}
+{"phase": "warmup", "t": 982613.292683699, "tokens": 8, "n_dec": 8, "dec_ctx": 4248, "prefill": []}
+{"phase": "warmup", "t": 982613.317344727, "tokens": 8, "n_dec": 8, "dec_ctx": 4256, "prefill": []}
+{"phase": "warmup", "t": 982613.342014198, "tokens": 8, "n_dec": 8, "dec_ctx": 4264, "prefill": []}
+{"phase": "warmup", "t": 982613.366699298, "tokens": 8, "n_dec": 8, "dec_ctx": 4272, "prefill": []}
+{"phase": "warmup", "t": 982613.391374834, "tokens": 8, "n_dec": 8, "dec_ctx": 4280, "prefill": []}
+{"phase": "warmup", "t": 982613.416053802, "tokens": 8, "n_dec": 8, "dec_ctx": 4288, "prefill": []}
+{"phase": "warmup", "t": 982613.44072719, "tokens": 8, "n_dec": 8, "dec_ctx": 4296, "prefill": []}
+{"phase": "warmup", "t": 982613.46541748, "tokens": 8, "n_dec": 8, "dec_ctx": 4304, "prefill": []}
+{"phase": "warmup", "t": 982613.490098419, "tokens": 8, "n_dec": 8, "dec_ctx": 4312, "prefill": []}
+{"phase": "warmup", "t": 982613.514782823, "tokens": 8, "n_dec": 8, "dec_ctx": 4320, "prefill": []}
+{"phase": "warmup", "t": 982613.53948846, "tokens": 8, "n_dec": 8, "dec_ctx": 4328, "prefill": []}
+{"phase": "warmup", "t": 982613.56417179, "tokens": 8, "n_dec": 8, "dec_ctx": 4336, "prefill": []}
+{"phase": "warmup", "t": 982613.588854934, "tokens": 8, "n_dec": 8, "dec_ctx": 4344, "prefill": []}
+{"phase": "warmup", "t": 982613.64300802, "tokens": 4096, "n_dec": 0, "dec_ctx": 0, "prefill": [[512, 0], [512, 0], [512, 0], [512, 0], [512, 0], [512, 0], [512, 0], [512, 0]]}
+{"phase": "warmup", "t": 982613.657441429, "tokens": 8, "n_dec": 8, "dec_ctx": 4104, "prefill": []}
+{"phase": "warmup", "t": 982614.165487625, "tokens": 8, "n_dec": 8, "dec_ctx": 4112, "prefill": []}
+{"phase": "warmup", "t": 982614.190556325, "tokens": 8, "n_dec": 8, "dec_ctx": 4120, "prefill": []}
+{"phase": "warmup", "t": 982614.215448659, "tokens": 8, "n_dec": 8, "dec_ctx": 4128, "prefill": []}
+{"phase": "warmup", "t": 982614.240260774, "tokens": 8, "n_dec": 8, "dec_ctx": 4136, "prefill": []}
+{"phase": "warmup", "t": 982614.264978427, "tokens": 8, "n_dec": 8, "dec_ctx": 4144, "prefill": []}
+{"phase": "warmup", "t": 982614.289668934, "tokens": 8, "n_dec": 8, "dec_ctx": 4152, "prefill": []}
+{"phase": "warmup", "t": 982614.314322695, "tokens": 8, "n_dec": 8, "dec_ctx": 4160, "prefill": []}
+{"phase": "warmup", "t": 982614.338979662, "tokens": 8, "n_dec": 8, "dec_ctx": 4168, "prefill": []}
+{"phase": "warmup", "t": 982614.363638499, "tokens": 8, "n_dec": 8, "dec_ctx": 4176, "prefill": []}
+{"phase": "warmup", "t": 982614.388299008, "tokens": 8, "n_dec": 8, "dec_ctx": 4184, "prefill": []}
+{"phase": "warmup", "t": 982614.41295803, "tokens": 8, "n_dec": 8, "dec_ctx": 4192, "prefill": []}
+{"phase": "warmup", "t": 982614.437621972, "tokens": 8, "n_dec": 8, "dec_ctx": 4200, "prefill": []}
+{"phase": "warmup", "t": 982614.462293623, "tokens": 8, "n_dec": 8, "dec_ctx": 4208, "prefill": []}
+{"phase": "warmup", "t": 982614.486945798, "tokens": 8, "n_dec": 8, "dec_ctx": 4216, "prefill": []}
+{"phase": "warmup", "t": 982614.511627723, "tokens": 8, "n_dec": 8, "dec_ctx": 4224, "prefill": []}
+{"phase": "warmup", "t": 982614.536425362, "tokens": 8, "n_dec": 8, "dec_ctx": 4232, "prefill": []}
+{"phase": "warmup", "t": 982614.560980363, "tokens": 8, "n_dec": 8, "dec_ctx": 4240, "prefill": []}
+{"phase": "warmup", "t": 982614.585665254, "tokens": 8, "n_dec": 8, "dec_ctx": 4248, "prefill": []}
+{"phase": "warmup", "t": 982614.610341082, "tokens": 8, "n_dec": 8, "dec_ctx": 4256, "prefill": []}
+{"phase": "warmup", "t": 982614.635008157, "tokens": 8, "n_dec": 8, "dec_ctx": 4264, "prefill": []}
+{"phase": "warmup", "t": 982614.659710667, "tokens": 8, "n_dec": 8, "dec_ctx": 4272, "prefill": []}
+{"phase": "warmup", "t": 982614.68438501, "tokens": 8, "n_dec": 8, "dec_ctx": 4280, "prefill": []}
+{"phase": "warmup", "t": 982614.709073705, "tokens": 8, "n_dec": 8, "dec_ctx": 4288, "prefill": []}
+{"phase": "warmup", "t": 982614.733751153, "tokens": 8, "n_dec": 8, "dec_ctx": 4296, "prefill": []}
+{"phase": "warmup", "t": 982614.758438174, "tokens": 8, "n_dec": 8, "dec_ctx": 4304, "prefill": []}
+{"phase": "warmup", "t": 982614.783126432, "tokens": 8, "n_dec": 8, "dec_ctx": 4312, "prefill": []}
+{"phase": "warmup", "t": 982614.807814171, "tokens": 8, "n_dec": 8, "dec_ctx": 4320, "prefill": []}
+{"phase": "warmup", "t": 982614.832513924, "tokens": 8, "n_dec": 8, "dec_ctx": 4328, "prefill": []}
+{"phase": "warmup", "t": 982614.857190789, "tokens": 8, "n_dec": 8, "dec_ctx": 4336, "prefill": []}
+{"phase": "warmup", "t": 982614.881884897, "tokens": 8, "n_dec": 8, "dec_ctx": 4344, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982614.954746983, "tokens": 8192, "n_dec": 0, "dec_ctx": 0, "prefill": [[4096, 0], [4096, 0]]}
+{"phase": "decode B=8 L=4096", "t": 982614.971074698, "tokens": 8192, "n_dec": 2, "dec_ctx": 8194, "prefill": [[4096, 0], [4094, 0]]}
+{"phase": "decode B=8 L=4096", "t": 982616.071215412, "tokens": 8192, "n_dec": 3, "dec_ctx": 12293, "prefill": [[2, 4094], [4096, 0], [4091, 0]]}
+{"phase": "decode B=8 L=4096", "t": 982617.194807865, "tokens": 8192, "n_dec": 5, "dec_ctx": 20490, "prefill": [[5, 4091], [4096, 0], [4086, 0]]}
+{"phase": "decode B=8 L=4096", "t": 982618.323718801, "tokens": 17, "n_dec": 7, "dec_ctx": 28689, "prefill": [[10, 4086]]}
+{"phase": "decode B=8 L=4096", "t": 982619.460032082, "tokens": 8, "n_dec": 8, "dec_ctx": 32793, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.504346746, "tokens": 8, "n_dec": 8, "dec_ctx": 32801, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.535256413, "tokens": 8, "n_dec": 8, "dec_ctx": 32809, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.566017816, "tokens": 8, "n_dec": 8, "dec_ctx": 32817, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.596727648, "tokens": 8, "n_dec": 8, "dec_ctx": 32825, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.627426295, "tokens": 8, "n_dec": 8, "dec_ctx": 32833, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.658121343, "tokens": 8, "n_dec": 8, "dec_ctx": 32841, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.68878612, "tokens": 8, "n_dec": 8, "dec_ctx": 32849, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.719467257, "tokens": 8, "n_dec": 8, "dec_ctx": 32857, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.750127412, "tokens": 8, "n_dec": 8, "dec_ctx": 32865, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.780800619, "tokens": 8, "n_dec": 8, "dec_ctx": 32873, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.811461406, "tokens": 8, "n_dec": 8, "dec_ctx": 32881, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.842212718, "tokens": 8, "n_dec": 8, "dec_ctx": 32889, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.872846999, "tokens": 8, "n_dec": 8, "dec_ctx": 32897, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.903552875, "tokens": 8, "n_dec": 8, "dec_ctx": 32905, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.934239333, "tokens": 8, "n_dec": 8, "dec_ctx": 32913, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.964910446, "tokens": 8, "n_dec": 8, "dec_ctx": 32921, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982619.995575888, "tokens": 8, "n_dec": 8, "dec_ctx": 32929, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.026270502, "tokens": 8, "n_dec": 8, "dec_ctx": 32937, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.056961076, "tokens": 8, "n_dec": 8, "dec_ctx": 32945, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.08763437, "tokens": 8, "n_dec": 8, "dec_ctx": 32953, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.118334685, "tokens": 8, "n_dec": 8, "dec_ctx": 32961, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.149014589, "tokens": 8, "n_dec": 8, "dec_ctx": 32969, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.179715674, "tokens": 8, "n_dec": 8, "dec_ctx": 32977, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.210410258, "tokens": 8, "n_dec": 8, "dec_ctx": 32985, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.241094972, "tokens": 8, "n_dec": 8, "dec_ctx": 32993, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.271818322, "tokens": 8, "n_dec": 8, "dec_ctx": 33001, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.302512785, "tokens": 8, "n_dec": 8, "dec_ctx": 33009, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.333287444, "tokens": 8, "n_dec": 8, "dec_ctx": 33017, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.363971302, "tokens": 8, "n_dec": 8, "dec_ctx": 33025, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.394714338, "tokens": 8, "n_dec": 8, "dec_ctx": 33033, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.425413264, "tokens": 8, "n_dec": 8, "dec_ctx": 33041, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.456108302, "tokens": 8, "n_dec": 8, "dec_ctx": 33049, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.486810319, "tokens": 8, "n_dec": 8, "dec_ctx": 33057, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.517514192, "tokens": 8, "n_dec": 8, "dec_ctx": 33065, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.54824089, "tokens": 8, "n_dec": 8, "dec_ctx": 33073, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.578965225, "tokens": 8, "n_dec": 8, "dec_ctx": 33081, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.609688446, "tokens": 8, "n_dec": 8, "dec_ctx": 33089, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.640416643, "tokens": 8, "n_dec": 8, "dec_ctx": 33097, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.671143046, "tokens": 8, "n_dec": 8, "dec_ctx": 33105, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.70186634, "tokens": 8, "n_dec": 8, "dec_ctx": 33113, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.732599335, "tokens": 8, "n_dec": 8, "dec_ctx": 33121, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.763330969, "tokens": 8, "n_dec": 8, "dec_ctx": 33129, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.794067895, "tokens": 8, "n_dec": 8, "dec_ctx": 33137, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.824841437, "tokens": 8, "n_dec": 8, "dec_ctx": 33145, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.855579584, "tokens": 8, "n_dec": 8, "dec_ctx": 33153, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.886341271, "tokens": 8, "n_dec": 8, "dec_ctx": 33161, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.917058506, "tokens": 8, "n_dec": 8, "dec_ctx": 33169, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.947788723, "tokens": 8, "n_dec": 8, "dec_ctx": 33177, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982620.978491934, "tokens": 8, "n_dec": 8, "dec_ctx": 33185, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.009237273, "tokens": 8, "n_dec": 8, "dec_ctx": 33193, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.039980839, "tokens": 8, "n_dec": 8, "dec_ctx": 33201, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.070731696, "tokens": 8, "n_dec": 8, "dec_ctx": 33209, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.101476078, "tokens": 8, "n_dec": 8, "dec_ctx": 33217, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.132230843, "tokens": 8, "n_dec": 8, "dec_ctx": 33225, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.163045007, "tokens": 8, "n_dec": 8, "dec_ctx": 33233, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.193726481, "tokens": 8, "n_dec": 8, "dec_ctx": 33241, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.224540896, "tokens": 8, "n_dec": 8, "dec_ctx": 33249, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.255245264, "tokens": 8, "n_dec": 8, "dec_ctx": 33257, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.285998659, "tokens": 8, "n_dec": 8, "dec_ctx": 33265, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.316811963, "tokens": 8, "n_dec": 8, "dec_ctx": 33273, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.347578297, "tokens": 8, "n_dec": 8, "dec_ctx": 33281, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.378336291, "tokens": 8, "n_dec": 8, "dec_ctx": 33289, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.409108261, "tokens": 8, "n_dec": 8, "dec_ctx": 33297, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.439901499, "tokens": 8, "n_dec": 8, "dec_ctx": 33305, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.470655072, "tokens": 8, "n_dec": 8, "dec_ctx": 33313, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.501421492, "tokens": 8, "n_dec": 8, "dec_ctx": 33321, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.532207906, "tokens": 8, "n_dec": 8, "dec_ctx": 33329, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.562984958, "tokens": 8, "n_dec": 8, "dec_ctx": 33337, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.593719544, "tokens": 8, "n_dec": 8, "dec_ctx": 33345, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.624506842, "tokens": 8, "n_dec": 8, "dec_ctx": 33353, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.655307055, "tokens": 8, "n_dec": 8, "dec_ctx": 33361, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.686093574, "tokens": 8, "n_dec": 8, "dec_ctx": 33369, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.716889875, "tokens": 8, "n_dec": 8, "dec_ctx": 33377, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.747692356, "tokens": 8, "n_dec": 8, "dec_ctx": 33385, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.778460977, "tokens": 6, "n_dec": 6, "dec_ctx": 25041, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.809568305, "tokens": 5, "n_dec": 5, "dec_ctx": 20871, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.838401983, "tokens": 3, "n_dec": 3, "dec_ctx": 12524, "prefill": []}
+{"phase": "decode B=8 L=4096", "t": 982621.866750361, "tokens": 1, "n_dec": 1, "dec_ctx": 4175, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982621.971280593, "tokens": 8192, "n_dec": 0, "dec_ctx": 0, "prefill": [[4096, 0], [4096, 0]]}
+{"phase": "decode B=16 L=4096", "t": 982621.989355336, "tokens": 8192, "n_dec": 2, "dec_ctx": 8194, "prefill": [[4096, 0], [4094, 0]]}
+{"phase": "decode B=16 L=4096", "t": 982623.089411385, "tokens": 8192, "n_dec": 3, "dec_ctx": 12293, "prefill": [[2, 4094], [4096, 0], [4091, 0]]}
+{"phase": "decode B=16 L=4096", "t": 982624.2151785, "tokens": 8192, "n_dec": 5, "dec_ctx": 20490, "prefill": [[5, 4091], [4096, 0], [4086, 0]]}
+{"phase": "decode B=16 L=4096", "t": 982625.346921685, "tokens": 8192, "n_dec": 7, "dec_ctx": 28689, "prefill": [[10, 4086], [4096, 0], [4079, 0]]}
+{"phase": "decode B=16 L=4096", "t": 982626.484448409, "tokens": 8192, "n_dec": 9, "dec_ctx": 36890, "prefill": [[17, 4079], [4096, 0], [4070, 0]]}
+{"phase": "decode B=16 L=4096", "t": 982627.627332478, "tokens": 8192, "n_dec": 11, "dec_ctx": 45093, "prefill": [[26, 4070], [4096, 0], [4059, 0]]}
+{"phase": "decode B=16 L=4096", "t": 982628.778597005, "tokens": 8192, "n_dec": 13, "dec_ctx": 53298, "prefill": [[37, 4059], [4096, 0], [4046, 0]]}
+{"phase": "decode B=16 L=4096", "t": 982629.93455778, "tokens": 65, "n_dec": 15, "dec_ctx": 61505, "prefill": [[50, 4046]]}
+{"phase": "decode B=16 L=4096", "t": 982631.098809171, "tokens": 16, "n_dec": 16, "dec_ctx": 65617, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.161607765, "tokens": 16, "n_dec": 16, "dec_ctx": 65633, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.200210427, "tokens": 16, "n_dec": 16, "dec_ctx": 65649, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.238627696, "tokens": 16, "n_dec": 16, "dec_ctx": 65665, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.276992977, "tokens": 16, "n_dec": 16, "dec_ctx": 65681, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.315290833, "tokens": 16, "n_dec": 16, "dec_ctx": 65697, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.353589732, "tokens": 16, "n_dec": 16, "dec_ctx": 65713, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.391874784, "tokens": 16, "n_dec": 16, "dec_ctx": 65729, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.430224107, "tokens": 16, "n_dec": 16, "dec_ctx": 65745, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.468497841, "tokens": 16, "n_dec": 16, "dec_ctx": 65761, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.506787842, "tokens": 16, "n_dec": 16, "dec_ctx": 65777, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.545092791, "tokens": 16, "n_dec": 16, "dec_ctx": 65793, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.583396231, "tokens": 16, "n_dec": 16, "dec_ctx": 65809, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.621683446, "tokens": 16, "n_dec": 16, "dec_ctx": 65825, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.659969865, "tokens": 16, "n_dec": 16, "dec_ctx": 65841, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.698308542, "tokens": 16, "n_dec": 16, "dec_ctx": 65857, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.73657463, "tokens": 16, "n_dec": 16, "dec_ctx": 65873, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.774884211, "tokens": 16, "n_dec": 16, "dec_ctx": 65889, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.813196201, "tokens": 16, "n_dec": 16, "dec_ctx": 65905, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.851529283, "tokens": 16, "n_dec": 16, "dec_ctx": 65921, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.88986083, "tokens": 16, "n_dec": 16, "dec_ctx": 65937, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.928183144, "tokens": 16, "n_dec": 16, "dec_ctx": 65953, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982631.966494039, "tokens": 16, "n_dec": 16, "dec_ctx": 65969, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.004834338, "tokens": 16, "n_dec": 16, "dec_ctx": 65985, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.043223691, "tokens": 16, "n_dec": 16, "dec_ctx": 66001, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.081518178, "tokens": 16, "n_dec": 16, "dec_ctx": 66017, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.11992341, "tokens": 16, "n_dec": 16, "dec_ctx": 66033, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.158309884, "tokens": 16, "n_dec": 16, "dec_ctx": 66049, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.196711282, "tokens": 16, "n_dec": 16, "dec_ctx": 66065, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.235136854, "tokens": 16, "n_dec": 16, "dec_ctx": 66081, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.273543531, "tokens": 16, "n_dec": 16, "dec_ctx": 66097, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.311946354, "tokens": 16, "n_dec": 16, "dec_ctx": 66113, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.35033429, "tokens": 16, "n_dec": 16, "dec_ctx": 66129, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.388682946, "tokens": 16, "n_dec": 16, "dec_ctx": 66145, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.427066123, "tokens": 16, "n_dec": 16, "dec_ctx": 66161, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.465456489, "tokens": 16, "n_dec": 16, "dec_ctx": 66177, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.503855723, "tokens": 16, "n_dec": 16, "dec_ctx": 66193, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.542232436, "tokens": 16, "n_dec": 16, "dec_ctx": 66209, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.580626263, "tokens": 16, "n_dec": 16, "dec_ctx": 66225, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.61898588, "tokens": 16, "n_dec": 16, "dec_ctx": 66241, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.65743584, "tokens": 16, "n_dec": 16, "dec_ctx": 66257, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.695818295, "tokens": 16, "n_dec": 16, "dec_ctx": 66273, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.734222622, "tokens": 16, "n_dec": 16, "dec_ctx": 66289, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.772628054, "tokens": 16, "n_dec": 16, "dec_ctx": 66305, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.811052119, "tokens": 16, "n_dec": 16, "dec_ctx": 66321, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.849448562, "tokens": 16, "n_dec": 16, "dec_ctx": 66337, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.887868511, "tokens": 16, "n_dec": 16, "dec_ctx": 66353, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.926295168, "tokens": 16, "n_dec": 16, "dec_ctx": 66369, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982632.964684943, "tokens": 16, "n_dec": 16, "dec_ctx": 66385, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.003084199, "tokens": 16, "n_dec": 16, "dec_ctx": 66401, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.041502519, "tokens": 16, "n_dec": 16, "dec_ctx": 66417, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.079925867, "tokens": 16, "n_dec": 16, "dec_ctx": 66433, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.118376449, "tokens": 16, "n_dec": 16, "dec_ctx": 66449, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.156834407, "tokens": 16, "n_dec": 16, "dec_ctx": 66465, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.195295666, "tokens": 16, "n_dec": 16, "dec_ctx": 66481, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.233743436, "tokens": 16, "n_dec": 16, "dec_ctx": 66497, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.272266394, "tokens": 16, "n_dec": 16, "dec_ctx": 66513, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.31070918, "tokens": 16, "n_dec": 16, "dec_ctx": 66529, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.349210363, "tokens": 16, "n_dec": 16, "dec_ctx": 66545, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.387687809, "tokens": 16, "n_dec": 16, "dec_ctx": 66561, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.426189, "tokens": 16, "n_dec": 16, "dec_ctx": 66577, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.464671359, "tokens": 16, "n_dec": 16, "dec_ctx": 66593, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.503162163, "tokens": 16, "n_dec": 16, "dec_ctx": 66609, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.541645224, "tokens": 16, "n_dec": 16, "dec_ctx": 66625, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.580122765, "tokens": 16, "n_dec": 16, "dec_ctx": 66641, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.618600368, "tokens": 16, "n_dec": 16, "dec_ctx": 66657, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.657086811, "tokens": 16, "n_dec": 16, "dec_ctx": 66673, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.695580147, "tokens": 16, "n_dec": 16, "dec_ctx": 66689, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.734052069, "tokens": 16, "n_dec": 16, "dec_ctx": 66705, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.772526483, "tokens": 16, "n_dec": 16, "dec_ctx": 66721, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.810997566, "tokens": 16, "n_dec": 16, "dec_ctx": 66737, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.849521567, "tokens": 14, "n_dec": 14, "dec_ctx": 58401, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.888283007, "tokens": 13, "n_dec": 13, "dec_ctx": 54239, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.924809124, "tokens": 11, "n_dec": 11, "dec_ctx": 45900, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.960735407, "tokens": 9, "n_dec": 9, "dec_ctx": 37559, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982633.994908559, "tokens": 7, "n_dec": 7, "dec_ctx": 29216, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982634.02726959, "tokens": 5, "n_dec": 5, "dec_ctx": 20871, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982634.057324698, "tokens": 3, "n_dec": 3, "dec_ctx": 12524, "prefill": []}
+{"phase": "decode B=16 L=4096", "t": 982634.085535621, "tokens": 1, "n_dec": 1, "dec_ctx": 4175, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982634.202455829, "tokens": 8192, "n_dec": 0, "dec_ctx": 0, "prefill": [[4096, 0], [4096, 0]]}
+{"phase": "decode B=24 L=4096", "t": 982634.219090821, "tokens": 8192, "n_dec": 2, "dec_ctx": 8194, "prefill": [[4096, 0], [4094, 0]]}
+{"phase": "decode B=24 L=4096", "t": 982635.335225827, "tokens": 8192, "n_dec": 3, "dec_ctx": 12293, "prefill": [[2, 4094], [4096, 0], [4091, 0]]}
+{"phase": "decode B=24 L=4096", "t": 982636.473471858, "tokens": 8192, "n_dec": 5, "dec_ctx": 20490, "prefill": [[5, 4091], [4096, 0], [4086, 0]]}
+{"phase": "decode B=24 L=4096", "t": 982637.620347062, "tokens": 8192, "n_dec": 7, "dec_ctx": 28689, "prefill": [[10, 4086], [4096, 0], [4079, 0]]}
+{"phase": "decode B=24 L=4096", "t": 982638.772282645, "tokens": 8192, "n_dec": 9, "dec_ctx": 36890, "prefill": [[17, 4079], [4096, 0], [4070, 0]]}
+{"phase": "decode B=24 L=4096", "t": 982639.92990903, "tokens": 8192, "n_dec": 11, "dec_ctx": 45093, "prefill": [[26, 4070], [4096, 0], [4059, 0]]}
+{"phase": "decode B=24 L=4096", "t": 982641.095843385, "tokens": 8192, "n_dec": 13, "dec_ctx": 53298, "prefill": [[37, 4059], [4096, 0], [4046, 0]]}
+{"phase": "decode B=24 L=4096", "t": 982642.267880042, "tokens": 8192, "n_dec": 15, "dec_ctx": 61505, "prefill": [[50, 4046], [4096, 0], [4031, 0]]}
+{"phase": "decode B=24 L=4096", "t": 982643.444045471, "tokens": 8192, "n_dec": 17, "dec_ctx": 69714, "prefill": [[65, 4031], [4096, 0], [4014, 0]]}
+{"phase": "decode B=24 L=4096", "t": 982644.626052587, "tokens": 8192, "n_dec": 19, "dec_ctx": 77925, "prefill": [[82, 4014], [4096, 0], [3995, 0]]}
+{"phase": "decode B=24 L=4096", "t": 982645.816085901, "tokens": 8192, "n_dec": 21, "dec_ctx": 86138, "prefill": [[101, 3995], [4096, 0], [3974, 0]]}
+{"phase": "decode B=24 L=4096", "t": 982647.010779943, "tokens": 145, "n_dec": 23, "dec_ctx": 94353, "prefill": [[122, 3974]]}
+{"phase": "decode B=24 L=4096", "t": 982648.213457967, "tokens": 24, "n_dec": 24, "dec_ctx": 98473, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982648.304467147, "tokens": 24, "n_dec": 24, "dec_ctx": 98497, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982648.352723185, "tokens": 24, "n_dec": 24, "dec_ctx": 98521, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982648.400550157, "tokens": 24, "n_dec": 24, "dec_ctx": 98545, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982648.448266235, "tokens": 24, "n_dec": 24, "dec_ctx": 98569, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982648.49579673, "tokens": 24, "n_dec": 24, "dec_ctx": 98593, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982648.543377952, "tokens": 24, "n_dec": 24, "dec_ctx": 98617, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982648.590937953, "tokens": 24, "n_dec": 24, "dec_ctx": 98641, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982648.638495626, "tokens": 24, "n_dec": 24, "dec_ctx": 98665, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982648.686089229, "tokens": 24, "n_dec": 24, "dec_ctx": 98689, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982648.733584724, "tokens": 24, "n_dec": 24, "dec_ctx": 98713, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982648.781094246, "tokens": 24, "n_dec": 24, "dec_ctx": 98737, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982648.828576644, "tokens": 24, "n_dec": 24, "dec_ctx": 98761, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982648.876102783, "tokens": 24, "n_dec": 24, "dec_ctx": 98785, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982648.923650825, "tokens": 24, "n_dec": 24, "dec_ctx": 98809, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982648.971172877, "tokens": 24, "n_dec": 24, "dec_ctx": 98833, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.018747848, "tokens": 24, "n_dec": 24, "dec_ctx": 98857, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.066220634, "tokens": 24, "n_dec": 24, "dec_ctx": 98881, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.113699512, "tokens": 24, "n_dec": 24, "dec_ctx": 98905, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.16123673, "tokens": 24, "n_dec": 24, "dec_ctx": 98929, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.208785627, "tokens": 24, "n_dec": 24, "dec_ctx": 98953, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.25635652, "tokens": 24, "n_dec": 24, "dec_ctx": 98977, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.303963748, "tokens": 24, "n_dec": 24, "dec_ctx": 99001, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.351603151, "tokens": 24, "n_dec": 24, "dec_ctx": 99025, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.399253701, "tokens": 24, "n_dec": 24, "dec_ctx": 99049, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.446883644, "tokens": 24, "n_dec": 24, "dec_ctx": 99073, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.494555783, "tokens": 24, "n_dec": 24, "dec_ctx": 99097, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.542140677, "tokens": 24, "n_dec": 24, "dec_ctx": 99121, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.590787636, "tokens": 24, "n_dec": 24, "dec_ctx": 99145, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.637511563, "tokens": 24, "n_dec": 24, "dec_ctx": 99169, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.685062456, "tokens": 24, "n_dec": 24, "dec_ctx": 99193, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.732679453, "tokens": 24, "n_dec": 24, "dec_ctx": 99217, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.780243799, "tokens": 24, "n_dec": 24, "dec_ctx": 99241, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.827828248, "tokens": 24, "n_dec": 24, "dec_ctx": 99265, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.875431897, "tokens": 24, "n_dec": 24, "dec_ctx": 99289, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.922985938, "tokens": 24, "n_dec": 24, "dec_ctx": 99313, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982649.970668846, "tokens": 24, "n_dec": 24, "dec_ctx": 99337, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.018298064, "tokens": 24, "n_dec": 24, "dec_ctx": 99361, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.065858277, "tokens": 24, "n_dec": 24, "dec_ctx": 99385, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.113548456, "tokens": 24, "n_dec": 24, "dec_ctx": 99409, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.161162366, "tokens": 24, "n_dec": 24, "dec_ctx": 99433, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.20873653, "tokens": 24, "n_dec": 24, "dec_ctx": 99457, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.256211089, "tokens": 24, "n_dec": 24, "dec_ctx": 99481, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.30405785, "tokens": 24, "n_dec": 24, "dec_ctx": 99505, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.35174194, "tokens": 24, "n_dec": 24, "dec_ctx": 99529, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.399455942, "tokens": 24, "n_dec": 24, "dec_ctx": 99553, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.447101268, "tokens": 24, "n_dec": 24, "dec_ctx": 99577, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.494838574, "tokens": 24, "n_dec": 24, "dec_ctx": 99601, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.542454201, "tokens": 24, "n_dec": 24, "dec_ctx": 99625, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.590134268, "tokens": 24, "n_dec": 24, "dec_ctx": 99649, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.637807373, "tokens": 24, "n_dec": 24, "dec_ctx": 99673, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.685519662, "tokens": 24, "n_dec": 24, "dec_ctx": 99697, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.733255038, "tokens": 24, "n_dec": 24, "dec_ctx": 99721, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.780943331, "tokens": 24, "n_dec": 24, "dec_ctx": 99745, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.82869907, "tokens": 24, "n_dec": 24, "dec_ctx": 99769, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.876443654, "tokens": 24, "n_dec": 24, "dec_ctx": 99793, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.924130157, "tokens": 24, "n_dec": 24, "dec_ctx": 99817, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982650.971814278, "tokens": 24, "n_dec": 24, "dec_ctx": 99841, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.019598904, "tokens": 24, "n_dec": 24, "dec_ctx": 99865, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.067211968, "tokens": 24, "n_dec": 24, "dec_ctx": 99889, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.114825201, "tokens": 24, "n_dec": 24, "dec_ctx": 99913, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.162495692, "tokens": 24, "n_dec": 24, "dec_ctx": 99937, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.210166152, "tokens": 24, "n_dec": 24, "dec_ctx": 99961, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.257855371, "tokens": 24, "n_dec": 24, "dec_ctx": 99985, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.305599581, "tokens": 24, "n_dec": 24, "dec_ctx": 100009, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.353334956, "tokens": 24, "n_dec": 24, "dec_ctx": 100033, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.401154767, "tokens": 24, "n_dec": 24, "dec_ctx": 100057, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.448948046, "tokens": 22, "n_dec": 22, "dec_ctx": 91729, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.497057812, "tokens": 21, "n_dec": 21, "dec_ctx": 87575, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.544421573, "tokens": 19, "n_dec": 19, "dec_ctx": 79244, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.588254171, "tokens": 17, "n_dec": 17, "dec_ctx": 70911, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.630229766, "tokens": 15, "n_dec": 15, "dec_ctx": 62576, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.67047282, "tokens": 13, "n_dec": 13, "dec_ctx": 54239, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.708123382, "tokens": 11, "n_dec": 11, "dec_ctx": 45900, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.744027207, "tokens": 9, "n_dec": 9, "dec_ctx": 37559, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.778239902, "tokens": 7, "n_dec": 7, "dec_ctx": 29216, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.810693861, "tokens": 5, "n_dec": 5, "dec_ctx": 20871, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.840789089, "tokens": 3, "n_dec": 3, "dec_ctx": 12524, "prefill": []}
+{"phase": "decode B=24 L=4096", "t": 982651.869122534, "tokens": 1, "n_dec": 1, "dec_ctx": 4175, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982651.963807623, "tokens": 8192, "n_dec": 0, "dec_ctx": 0, "prefill": [[8192, 0]]}
+{"phase": "decode B=8 L=8192", "t": 982651.980090836, "tokens": 8192, "n_dec": 1, "dec_ctx": 8193, "prefill": [[8191, 0]]}
+{"phase": "decode B=8 L=8192", "t": 982653.222005868, "tokens": 8192, "n_dec": 1, "dec_ctx": 8194, "prefill": [[1, 8191], [8190, 0]]}
+{"phase": "decode B=8 L=8192", "t": 982654.484568647, "tokens": 8192, "n_dec": 2, "dec_ctx": 16388, "prefill": [[2, 8190], [8188, 0]]}
+{"phase": "decode B=8 L=8192", "t": 982655.755297543, "tokens": 8192, "n_dec": 3, "dec_ctx": 24583, "prefill": [[4, 8188], [8185, 0]]}
+{"phase": "decode B=8 L=8192", "t": 982657.030036636, "tokens": 8192, "n_dec": 4, "dec_ctx": 32779, "prefill": [[7, 8185], [8181, 0]]}
+{"phase": "decode B=8 L=8192", "t": 982658.312363425, "tokens": 8192, "n_dec": 5, "dec_ctx": 40976, "prefill": [[11, 8181], [8176, 0]]}
+{"phase": "decode B=8 L=8192", "t": 982659.600231739, "tokens": 8192, "n_dec": 6, "dec_ctx": 49174, "prefill": [[16, 8176], [8170, 0]]}
+{"phase": "decode B=8 L=8192", "t": 982660.892551432, "tokens": 29, "n_dec": 7, "dec_ctx": 57373, "prefill": [[22, 8170]]}
+{"phase": "decode B=8 L=8192", "t": 982662.195097033, "tokens": 8, "n_dec": 8, "dec_ctx": 65573, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.25802936, "tokens": 8, "n_dec": 8, "dec_ctx": 65581, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.295681767, "tokens": 8, "n_dec": 8, "dec_ctx": 65589, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.333224656, "tokens": 8, "n_dec": 8, "dec_ctx": 65597, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.370767045, "tokens": 8, "n_dec": 8, "dec_ctx": 65605, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.408274748, "tokens": 8, "n_dec": 8, "dec_ctx": 65613, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.445782937, "tokens": 8, "n_dec": 8, "dec_ctx": 65621, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.483268449, "tokens": 8, "n_dec": 8, "dec_ctx": 65629, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.52084596, "tokens": 8, "n_dec": 8, "dec_ctx": 65637, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.55827625, "tokens": 8, "n_dec": 8, "dec_ctx": 65645, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.595849334, "tokens": 8, "n_dec": 8, "dec_ctx": 65653, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.633365916, "tokens": 8, "n_dec": 8, "dec_ctx": 65661, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.670867515, "tokens": 8, "n_dec": 8, "dec_ctx": 65669, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.70836774, "tokens": 8, "n_dec": 8, "dec_ctx": 65677, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.745852715, "tokens": 8, "n_dec": 8, "dec_ctx": 65685, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.783362144, "tokens": 8, "n_dec": 8, "dec_ctx": 65693, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.820856306, "tokens": 8, "n_dec": 8, "dec_ctx": 65701, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.858332695, "tokens": 8, "n_dec": 8, "dec_ctx": 65709, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.895833701, "tokens": 8, "n_dec": 8, "dec_ctx": 65717, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.933346455, "tokens": 8, "n_dec": 8, "dec_ctx": 65725, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982662.970841702, "tokens": 8, "n_dec": 8, "dec_ctx": 65733, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.008404262, "tokens": 8, "n_dec": 8, "dec_ctx": 65741, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.045871247, "tokens": 8, "n_dec": 8, "dec_ctx": 65749, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.083374023, "tokens": 8, "n_dec": 8, "dec_ctx": 65757, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.12092573, "tokens": 8, "n_dec": 8, "dec_ctx": 65765, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.158418518, "tokens": 8, "n_dec": 8, "dec_ctx": 65773, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.195997465, "tokens": 8, "n_dec": 8, "dec_ctx": 65781, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.233585903, "tokens": 8, "n_dec": 8, "dec_ctx": 65789, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.271174461, "tokens": 8, "n_dec": 8, "dec_ctx": 65797, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.308757659, "tokens": 8, "n_dec": 8, "dec_ctx": 65805, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.34632073, "tokens": 8, "n_dec": 8, "dec_ctx": 65813, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.383893276, "tokens": 8, "n_dec": 8, "dec_ctx": 65821, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.421446907, "tokens": 8, "n_dec": 8, "dec_ctx": 65829, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.458975063, "tokens": 8, "n_dec": 8, "dec_ctx": 65837, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.496513987, "tokens": 8, "n_dec": 8, "dec_ctx": 65845, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.534074555, "tokens": 8, "n_dec": 8, "dec_ctx": 65853, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.571623633, "tokens": 8, "n_dec": 8, "dec_ctx": 65861, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.609167633, "tokens": 8, "n_dec": 8, "dec_ctx": 65869, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.646706467, "tokens": 8, "n_dec": 8, "dec_ctx": 65877, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.684255981, "tokens": 8, "n_dec": 8, "dec_ctx": 65885, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.721847345, "tokens": 8, "n_dec": 8, "dec_ctx": 65893, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.759333246, "tokens": 8, "n_dec": 8, "dec_ctx": 65901, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.796928618, "tokens": 8, "n_dec": 8, "dec_ctx": 65909, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.834491177, "tokens": 8, "n_dec": 8, "dec_ctx": 65917, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.872059217, "tokens": 8, "n_dec": 8, "dec_ctx": 65925, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.909601065, "tokens": 8, "n_dec": 8, "dec_ctx": 65933, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.947152636, "tokens": 8, "n_dec": 8, "dec_ctx": 65941, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982663.984730077, "tokens": 8, "n_dec": 8, "dec_ctx": 65949, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.022283248, "tokens": 8, "n_dec": 8, "dec_ctx": 65957, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.059816103, "tokens": 8, "n_dec": 8, "dec_ctx": 65965, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.09739491, "tokens": 8, "n_dec": 8, "dec_ctx": 65973, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.134979392, "tokens": 8, "n_dec": 8, "dec_ctx": 65981, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.172580673, "tokens": 8, "n_dec": 8, "dec_ctx": 65989, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.210172522, "tokens": 8, "n_dec": 8, "dec_ctx": 65997, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.247796698, "tokens": 8, "n_dec": 8, "dec_ctx": 66005, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.285422635, "tokens": 8, "n_dec": 8, "dec_ctx": 66013, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.323092152, "tokens": 8, "n_dec": 8, "dec_ctx": 66021, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.360703408, "tokens": 8, "n_dec": 8, "dec_ctx": 66029, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.398278294, "tokens": 8, "n_dec": 8, "dec_ctx": 66037, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.435888621, "tokens": 8, "n_dec": 8, "dec_ctx": 66045, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.473486333, "tokens": 8, "n_dec": 8, "dec_ctx": 66053, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.511076448, "tokens": 8, "n_dec": 8, "dec_ctx": 66061, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.548645711, "tokens": 8, "n_dec": 8, "dec_ctx": 66069, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.586236745, "tokens": 8, "n_dec": 8, "dec_ctx": 66077, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.623836812, "tokens": 8, "n_dec": 8, "dec_ctx": 66085, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.66140566, "tokens": 8, "n_dec": 8, "dec_ctx": 66093, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.698992295, "tokens": 8, "n_dec": 8, "dec_ctx": 66101, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.736593584, "tokens": 8, "n_dec": 8, "dec_ctx": 66109, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.774188748, "tokens": 8, "n_dec": 8, "dec_ctx": 66117, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.81178853, "tokens": 8, "n_dec": 8, "dec_ctx": 66125, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.849364771, "tokens": 8, "n_dec": 8, "dec_ctx": 66133, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.886953628, "tokens": 7, "n_dec": 7, "dec_ctx": 57869, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.924825664, "tokens": 7, "n_dec": 7, "dec_ctx": 57876, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.96075433, "tokens": 6, "n_dec": 6, "dec_ctx": 49611, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982664.997337853, "tokens": 5, "n_dec": 5, "dec_ctx": 41345, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982665.03142112, "tokens": 4, "n_dec": 4, "dec_ctx": 33078, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982665.06408691, "tokens": 3, "n_dec": 3, "dec_ctx": 24810, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982665.094656048, "tokens": 2, "n_dec": 2, "dec_ctx": 16541, "prefill": []}
+{"phase": "decode B=8 L=8192", "t": 982665.123648777, "tokens": 1, "n_dec": 1, "dec_ctx": 8271, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982665.262545416, "tokens": 8192, "n_dec": 0, "dec_ctx": 0, "prefill": [[8192, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982665.279821925, "tokens": 8192, "n_dec": 1, "dec_ctx": 8193, "prefill": [[8191, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982666.532759359, "tokens": 8192, "n_dec": 1, "dec_ctx": 8194, "prefill": [[1, 8191], [8190, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982667.808403134, "tokens": 8192, "n_dec": 2, "dec_ctx": 16388, "prefill": [[2, 8190], [8188, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982669.090671728, "tokens": 8192, "n_dec": 3, "dec_ctx": 24583, "prefill": [[4, 8188], [8185, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982670.378810273, "tokens": 8192, "n_dec": 4, "dec_ctx": 32779, "prefill": [[7, 8185], [8181, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982671.671778952, "tokens": 8192, "n_dec": 5, "dec_ctx": 40976, "prefill": [[11, 8181], [8176, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982672.972424542, "tokens": 8192, "n_dec": 6, "dec_ctx": 49174, "prefill": [[16, 8176], [8170, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982674.27918599, "tokens": 8192, "n_dec": 7, "dec_ctx": 57373, "prefill": [[22, 8170], [8163, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982675.591859223, "tokens": 8192, "n_dec": 8, "dec_ctx": 65573, "prefill": [[29, 8163], [8155, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982676.90968669, "tokens": 8192, "n_dec": 9, "dec_ctx": 73774, "prefill": [[37, 8155], [8146, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982678.234719769, "tokens": 8192, "n_dec": 10, "dec_ctx": 81976, "prefill": [[46, 8146], [8136, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982679.563996178, "tokens": 8192, "n_dec": 11, "dec_ctx": 90179, "prefill": [[56, 8136], [8125, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982680.900982887, "tokens": 8192, "n_dec": 12, "dec_ctx": 98383, "prefill": [[67, 8125], [8113, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982682.237927917, "tokens": 8192, "n_dec": 13, "dec_ctx": 106588, "prefill": [[79, 8113], [8100, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982683.58335858, "tokens": 8192, "n_dec": 14, "dec_ctx": 114794, "prefill": [[92, 8100], [8086, 0]]}
+{"phase": "decode B=16 L=8192", "t": 982684.935374063, "tokens": 121, "n_dec": 15, "dec_ctx": 123001, "prefill": [[106, 8086]]}
+{"phase": "decode B=16 L=8192", "t": 982686.293214246, "tokens": 16, "n_dec": 16, "dec_ctx": 131209, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982686.393644084, "tokens": 16, "n_dec": 16, "dec_ctx": 131225, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982686.445871782, "tokens": 16, "n_dec": 16, "dec_ctx": 131241, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982686.497809652, "tokens": 16, "n_dec": 16, "dec_ctx": 131257, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982686.54968003, "tokens": 16, "n_dec": 16, "dec_ctx": 131273, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982686.6015481, "tokens": 16, "n_dec": 16, "dec_ctx": 131289, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982686.653408855, "tokens": 16, "n_dec": 16, "dec_ctx": 131305, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982686.705294586, "tokens": 16, "n_dec": 16, "dec_ctx": 131321, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982686.757185521, "tokens": 16, "n_dec": 16, "dec_ctx": 131337, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982686.80904803, "tokens": 16, "n_dec": 16, "dec_ctx": 131353, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982686.860920712, "tokens": 16, "n_dec": 16, "dec_ctx": 131369, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982686.912786583, "tokens": 16, "n_dec": 16, "dec_ctx": 131385, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982686.964664941, "tokens": 16, "n_dec": 16, "dec_ctx": 131401, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.016551259, "tokens": 16, "n_dec": 16, "dec_ctx": 131417, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.068404938, "tokens": 16, "n_dec": 16, "dec_ctx": 131433, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.120267199, "tokens": 16, "n_dec": 16, "dec_ctx": 131449, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.172148928, "tokens": 16, "n_dec": 16, "dec_ctx": 131465, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.223939819, "tokens": 16, "n_dec": 16, "dec_ctx": 131481, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.275885995, "tokens": 16, "n_dec": 16, "dec_ctx": 131497, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.327783705, "tokens": 16, "n_dec": 16, "dec_ctx": 131513, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.379672293, "tokens": 16, "n_dec": 16, "dec_ctx": 131529, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.431576114, "tokens": 16, "n_dec": 16, "dec_ctx": 131545, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.483500516, "tokens": 16, "n_dec": 16, "dec_ctx": 131561, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.535429565, "tokens": 16, "n_dec": 16, "dec_ctx": 131577, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.587378544, "tokens": 16, "n_dec": 16, "dec_ctx": 131593, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.639319671, "tokens": 16, "n_dec": 16, "dec_ctx": 131609, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.691234502, "tokens": 16, "n_dec": 16, "dec_ctx": 131625, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.743188252, "tokens": 16, "n_dec": 16, "dec_ctx": 131641, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.795124819, "tokens": 16, "n_dec": 16, "dec_ctx": 131657, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.847057775, "tokens": 16, "n_dec": 16, "dec_ctx": 131673, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.899239032, "tokens": 16, "n_dec": 16, "dec_ctx": 131689, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982687.951172457, "tokens": 16, "n_dec": 16, "dec_ctx": 131705, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.003218126, "tokens": 16, "n_dec": 16, "dec_ctx": 131721, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.055047844, "tokens": 16, "n_dec": 16, "dec_ctx": 131737, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.106996804, "tokens": 16, "n_dec": 16, "dec_ctx": 131753, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.158939331, "tokens": 16, "n_dec": 16, "dec_ctx": 131769, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.210855287, "tokens": 16, "n_dec": 16, "dec_ctx": 131785, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.262830085, "tokens": 16, "n_dec": 16, "dec_ctx": 131801, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.31475562, "tokens": 16, "n_dec": 16, "dec_ctx": 131817, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.366727175, "tokens": 16, "n_dec": 16, "dec_ctx": 131833, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.418676833, "tokens": 16, "n_dec": 16, "dec_ctx": 131849, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.470647017, "tokens": 16, "n_dec": 16, "dec_ctx": 131865, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.5226069, "tokens": 16, "n_dec": 16, "dec_ctx": 131881, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.574570442, "tokens": 16, "n_dec": 16, "dec_ctx": 131897, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.626594377, "tokens": 16, "n_dec": 16, "dec_ctx": 131913, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.678586347, "tokens": 16, "n_dec": 16, "dec_ctx": 131929, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.730599734, "tokens": 16, "n_dec": 16, "dec_ctx": 131945, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.782592984, "tokens": 16, "n_dec": 16, "dec_ctx": 131961, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.834628134, "tokens": 16, "n_dec": 16, "dec_ctx": 131977, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.886569421, "tokens": 16, "n_dec": 16, "dec_ctx": 131993, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.938632142, "tokens": 16, "n_dec": 16, "dec_ctx": 132009, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982688.990720367, "tokens": 16, "n_dec": 16, "dec_ctx": 132025, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.042678305, "tokens": 16, "n_dec": 16, "dec_ctx": 132041, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.09468069, "tokens": 16, "n_dec": 16, "dec_ctx": 132057, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.146700707, "tokens": 16, "n_dec": 16, "dec_ctx": 132073, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.198696029, "tokens": 16, "n_dec": 16, "dec_ctx": 132089, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.250731752, "tokens": 16, "n_dec": 16, "dec_ctx": 132105, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.30272522, "tokens": 16, "n_dec": 16, "dec_ctx": 132121, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.354764425, "tokens": 16, "n_dec": 16, "dec_ctx": 132137, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.406771076, "tokens": 16, "n_dec": 16, "dec_ctx": 132153, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.458790722, "tokens": 16, "n_dec": 16, "dec_ctx": 132169, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.51081528, "tokens": 16, "n_dec": 16, "dec_ctx": 132185, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.562829878, "tokens": 16, "n_dec": 16, "dec_ctx": 132201, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.614878089, "tokens": 15, "n_dec": 15, "dec_ctx": 123945, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.667202725, "tokens": 15, "n_dec": 15, "dec_ctx": 123960, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.718203984, "tokens": 14, "n_dec": 14, "dec_ctx": 115703, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.769808729, "tokens": 13, "n_dec": 13, "dec_ctx": 107445, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.818400887, "tokens": 12, "n_dec": 12, "dec_ctx": 99186, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.866072554, "tokens": 11, "n_dec": 11, "dec_ctx": 90926, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.911213429, "tokens": 10, "n_dec": 10, "dec_ctx": 82665, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.955267901, "tokens": 9, "n_dec": 9, "dec_ctx": 74403, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982689.997053765, "tokens": 8, "n_dec": 8, "dec_ctx": 66140, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982690.0375006, "tokens": 7, "n_dec": 7, "dec_ctx": 57876, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982690.075099788, "tokens": 6, "n_dec": 6, "dec_ctx": 49611, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982690.111411127, "tokens": 5, "n_dec": 5, "dec_ctx": 41345, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982690.145578982, "tokens": 4, "n_dec": 4, "dec_ctx": 33078, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982690.178301321, "tokens": 3, "n_dec": 3, "dec_ctx": 24810, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982690.208907099, "tokens": 2, "n_dec": 2, "dec_ctx": 16541, "prefill": []}
+{"phase": "decode B=16 L=8192", "t": 982690.237962367, "tokens": 1, "n_dec": 1, "dec_ctx": 8271, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982690.353736685, "tokens": 8192, "n_dec": 0, "dec_ctx": 0, "prefill": [[8192, 0]]}
+{"phase": "decode B=8 L=12000", "t": 982690.370109214, "tokens": 8192, "n_dec": 0, "dec_ctx": 0, "prefill": [[3808, 8192], [4384, 0]]}
+{"phase": "decode B=8 L=12000", "t": 982691.63380573, "tokens": 8192, "n_dec": 1, "dec_ctx": 12001, "prefill": [[7616, 4384], [575, 0]]}
+{"phase": "decode B=8 L=12000", "t": 982693.025333557, "tokens": 8192, "n_dec": 2, "dec_ctx": 24003, "prefill": [[8190, 575]]}
+{"phase": "decode B=8 L=12000", "t": 982694.514323444, "tokens": 8192, "n_dec": 2, "dec_ctx": 24005, "prefill": [[3235, 8765], [4955, 0]]}
+{"phase": "decode B=8 L=12000", "t": 982695.843634304, "tokens": 8192, "n_dec": 3, "dec_ctx": 36008, "prefill": [[7045, 4955], [1144, 0]]}
+{"phase": "decode B=8 L=12000", "t": 982697.234799899, "tokens": 8192, "n_dec": 4, "dec_ctx": 48012, "prefill": [[8188, 1144]]}
+{"phase": "decode B=8 L=12000", "t": 982698.732743067, "tokens": 8192, "n_dec": 4, "dec_ctx": 48016, "prefill": [[2668, 9332], [5520, 0]]}
+{"phase": "decode B=8 L=12000", "t": 982700.11437907, "tokens": 8192, "n_dec": 5, "dec_ctx": 60021, "prefill": [[6480, 5520], [1707, 0]]}
+{"phase": "decode B=8 L=12000", "t": 982701.508175811, "tokens": 8192, "n_dec": 6, "dec_ctx": 72027, "prefill": [[8186, 1707]]}
+{"phase": "decode B=8 L=12000", "t": 982703.009918906, "tokens": 8192, "n_dec": 6, "dec_ctx": 72033, "prefill": [[2107, 9893], [6079, 0]]}
+{"phase": "decode B=8 L=12000", "t": 982704.439436851, "tokens": 5928, "n_dec": 7, "dec_ctx": 84040, "prefill": [[5921, 6079]]}
+{"phase": "decode B=8 L=12000", "t": 982705.831940325, "tokens": 8, "n_dec": 8, "dec_ctx": 96048, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.021555354, "tokens": 8, "n_dec": 8, "dec_ctx": 96056, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.065810407, "tokens": 8, "n_dec": 8, "dec_ctx": 96064, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.109847911, "tokens": 8, "n_dec": 8, "dec_ctx": 96072, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.153793155, "tokens": 8, "n_dec": 8, "dec_ctx": 96080, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.197697527, "tokens": 8, "n_dec": 8, "dec_ctx": 96088, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.241653201, "tokens": 8, "n_dec": 8, "dec_ctx": 96096, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.285524949, "tokens": 8, "n_dec": 8, "dec_ctx": 96104, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.329400469, "tokens": 8, "n_dec": 8, "dec_ctx": 96112, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.373353868, "tokens": 8, "n_dec": 8, "dec_ctx": 96120, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.417299381, "tokens": 8, "n_dec": 8, "dec_ctx": 96128, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.461200176, "tokens": 8, "n_dec": 8, "dec_ctx": 96136, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.505179837, "tokens": 8, "n_dec": 8, "dec_ctx": 96144, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.549107678, "tokens": 8, "n_dec": 8, "dec_ctx": 96152, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.592995987, "tokens": 8, "n_dec": 8, "dec_ctx": 96160, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.636970862, "tokens": 8, "n_dec": 8, "dec_ctx": 96168, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.680905873, "tokens": 8, "n_dec": 8, "dec_ctx": 96176, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.724810288, "tokens": 8, "n_dec": 8, "dec_ctx": 96184, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.76876607, "tokens": 8, "n_dec": 8, "dec_ctx": 96192, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.812691652, "tokens": 8, "n_dec": 8, "dec_ctx": 96200, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.856640566, "tokens": 8, "n_dec": 8, "dec_ctx": 96208, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.90057804, "tokens": 8, "n_dec": 8, "dec_ctx": 96216, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.944554285, "tokens": 8, "n_dec": 8, "dec_ctx": 96224, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982707.988511687, "tokens": 8, "n_dec": 8, "dec_ctx": 96232, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.032375208, "tokens": 8, "n_dec": 8, "dec_ctx": 96240, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.076355274, "tokens": 8, "n_dec": 8, "dec_ctx": 96248, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.120279829, "tokens": 8, "n_dec": 8, "dec_ctx": 96256, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.164175439, "tokens": 8, "n_dec": 8, "dec_ctx": 96264, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.208164432, "tokens": 8, "n_dec": 8, "dec_ctx": 96272, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.252102205, "tokens": 8, "n_dec": 8, "dec_ctx": 96280, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.296007979, "tokens": 8, "n_dec": 8, "dec_ctx": 96288, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.339986662, "tokens": 8, "n_dec": 8, "dec_ctx": 96296, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.383925843, "tokens": 8, "n_dec": 8, "dec_ctx": 96304, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.427827758, "tokens": 8, "n_dec": 8, "dec_ctx": 96312, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.471763403, "tokens": 8, "n_dec": 8, "dec_ctx": 96320, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.515691115, "tokens": 8, "n_dec": 8, "dec_ctx": 96328, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.559617263, "tokens": 8, "n_dec": 8, "dec_ctx": 96336, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.603573921, "tokens": 8, "n_dec": 8, "dec_ctx": 96344, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.647538274, "tokens": 8, "n_dec": 8, "dec_ctx": 96352, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.69150415, "tokens": 8, "n_dec": 8, "dec_ctx": 96360, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.735395602, "tokens": 8, "n_dec": 8, "dec_ctx": 96368, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.779403615, "tokens": 8, "n_dec": 8, "dec_ctx": 96376, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.823341083, "tokens": 8, "n_dec": 8, "dec_ctx": 96384, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.867273522, "tokens": 8, "n_dec": 8, "dec_ctx": 96392, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.911273368, "tokens": 8, "n_dec": 8, "dec_ctx": 96400, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.95522764, "tokens": 8, "n_dec": 8, "dec_ctx": 96408, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982708.999139714, "tokens": 8, "n_dec": 8, "dec_ctx": 96416, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.043143893, "tokens": 8, "n_dec": 8, "dec_ctx": 96424, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.087048354, "tokens": 8, "n_dec": 8, "dec_ctx": 96432, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.130967346, "tokens": 8, "n_dec": 8, "dec_ctx": 96440, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.17493056, "tokens": 8, "n_dec": 8, "dec_ctx": 96448, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.218888821, "tokens": 8, "n_dec": 8, "dec_ctx": 96456, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.262856664, "tokens": 8, "n_dec": 8, "dec_ctx": 96464, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.306834644, "tokens": 8, "n_dec": 8, "dec_ctx": 96472, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.350839697, "tokens": 8, "n_dec": 8, "dec_ctx": 96480, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.395102027, "tokens": 8, "n_dec": 8, "dec_ctx": 96488, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.439017526, "tokens": 8, "n_dec": 8, "dec_ctx": 96496, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.483031281, "tokens": 8, "n_dec": 8, "dec_ctx": 96504, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.527021477, "tokens": 8, "n_dec": 8, "dec_ctx": 96512, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.570944621, "tokens": 8, "n_dec": 8, "dec_ctx": 96520, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.614965885, "tokens": 8, "n_dec": 8, "dec_ctx": 96528, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.658964669, "tokens": 8, "n_dec": 8, "dec_ctx": 96536, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.70289688, "tokens": 8, "n_dec": 8, "dec_ctx": 96544, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.746937787, "tokens": 8, "n_dec": 8, "dec_ctx": 96552, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.790908132, "tokens": 8, "n_dec": 8, "dec_ctx": 96560, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.834879508, "tokens": 8, "n_dec": 8, "dec_ctx": 96568, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.87885298, "tokens": 8, "n_dec": 8, "dec_ctx": 96576, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.922835935, "tokens": 8, "n_dec": 8, "dec_ctx": 96584, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982709.966827433, "tokens": 8, "n_dec": 8, "dec_ctx": 96592, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982710.010810249, "tokens": 7, "n_dec": 7, "dec_ctx": 84520, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982710.055194571, "tokens": 6, "n_dec": 6, "dec_ctx": 72447, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982710.097286311, "tokens": 6, "n_dec": 6, "dec_ctx": 72453, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982710.135878516, "tokens": 5, "n_dec": 5, "dec_ctx": 60379, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982710.175227343, "tokens": 4, "n_dec": 4, "dec_ctx": 48304, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982710.212150128, "tokens": 4, "n_dec": 4, "dec_ctx": 48308, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982710.245618063, "tokens": 3, "n_dec": 3, "dec_ctx": 36232, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982710.27980697, "tokens": 2, "n_dec": 2, "dec_ctx": 24155, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982710.311415764, "tokens": 2, "n_dec": 2, "dec_ctx": 24157, "prefill": []}
+{"phase": "decode B=8 L=12000", "t": 982710.339879357, "tokens": 1, "n_dec": 1, "dec_ctx": 12079, "prefill": []}
+{"phase": "packed S=8192", "t": 982710.428909729, "tokens": 8192, "n_dec": 0, "dec_ctx": 0, "prefill": [[8192, 0]]}
+{"phase": "packed S=8192", "t": 982710.445067117, "tokens": 8192, "n_dec": 0, "dec_ctx": 0, "prefill": [[8192, 0]]}
+{"phase": "packed S=8192", "t": 982711.717968454, "tokens": 8192, "n_dec": 0, "dec_ctx": 0, "prefill": [[8192, 0]]}
+{"phase": "packed S=8192", "t": 982713.006251143, "tokens": 8192, "n_dec": 0, "dec_ctx": 0, "prefill": [[8192, 0]]}
+{"phase": "packed S=8192", "t": 982714.293881537, "tokens": 8192, "n_dec": 0, "dec_ctx": 0, "prefill": [[8192, 0]]}
+{"phase": "packed S=8192", "t": 982715.584782306, "tokens": 8192, "n_dec": 0, "dec_ctx": 0, "prefill": [[8192, 0]]}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.162473578, "tokens": 1024, "n_dec": 0, "dec_ctx": 0, "prefill": [[1024, 0]]}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.176765186, "tokens": 1, "n_dec": 1, "dec_ctx": 1025, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.316283348, "tokens": 1, "n_dec": 1, "dec_ctx": 1026, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.340647427, "tokens": 1, "n_dec": 1, "dec_ctx": 1027, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.36487095, "tokens": 1, "n_dec": 1, "dec_ctx": 1028, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.388970011, "tokens": 1, "n_dec": 1, "dec_ctx": 1029, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.4130405, "tokens": 1, "n_dec": 1, "dec_ctx": 1030, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.437114584, "tokens": 1, "n_dec": 1, "dec_ctx": 1031, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.461168762, "tokens": 1, "n_dec": 1, "dec_ctx": 1032, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.485229757, "tokens": 1, "n_dec": 1, "dec_ctx": 1033, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.509300515, "tokens": 1, "n_dec": 1, "dec_ctx": 1034, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.533346493, "tokens": 1, "n_dec": 1, "dec_ctx": 1035, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.557937829, "tokens": 257, "n_dec": 1, "dec_ctx": 1036, "prefill": [[256, 0]]}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.581467641, "tokens": 1, "n_dec": 1, "dec_ctx": 1037, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.640930036, "tokens": 1, "n_dec": 1, "dec_ctx": 1038, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.665165862, "tokens": 1, "n_dec": 1, "dec_ctx": 1039, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.689351279, "tokens": 1, "n_dec": 1, "dec_ctx": 1040, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.713536697, "tokens": 1, "n_dec": 1, "dec_ctx": 1041, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.737578639, "tokens": 1, "n_dec": 1, "dec_ctx": 1042, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.761671425, "tokens": 1, "n_dec": 1, "dec_ctx": 1043, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.785764831, "tokens": 1, "n_dec": 1, "dec_ctx": 1044, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.809845719, "tokens": 1, "n_dec": 1, "dec_ctx": 1045, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.83391584, "tokens": 1, "n_dec": 1, "dec_ctx": 1046, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.857993986, "tokens": 1, "n_dec": 1, "dec_ctx": 1047, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.882691291, "tokens": 257, "n_dec": 1, "dec_ctx": 1048, "prefill": [[256, 0]]}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.906117132, "tokens": 1, "n_dec": 1, "dec_ctx": 1049, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.965644896, "tokens": 1, "n_dec": 1, "dec_ctx": 1050, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982718.989888103, "tokens": 1, "n_dec": 1, "dec_ctx": 1051, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.014108573, "tokens": 1, "n_dec": 1, "dec_ctx": 1052, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.038251543, "tokens": 1, "n_dec": 1, "dec_ctx": 1053, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.062400986, "tokens": 1, "n_dec": 1, "dec_ctx": 1054, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.086497438, "tokens": 1, "n_dec": 1, "dec_ctx": 1055, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.110605795, "tokens": 1, "n_dec": 1, "dec_ctx": 1056, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.134729262, "tokens": 1, "n_dec": 1, "dec_ctx": 1057, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.15876154, "tokens": 1, "n_dec": 1, "dec_ctx": 1058, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.182849777, "tokens": 1, "n_dec": 1, "dec_ctx": 1059, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.207455431, "tokens": 257, "n_dec": 1, "dec_ctx": 1060, "prefill": [[256, 0]]}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.230976832, "tokens": 1, "n_dec": 1, "dec_ctx": 1061, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.291071802, "tokens": 1, "n_dec": 1, "dec_ctx": 1062, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.315351532, "tokens": 1, "n_dec": 1, "dec_ctx": 1063, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.339565918, "tokens": 1, "n_dec": 1, "dec_ctx": 1064, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.363678935, "tokens": 1, "n_dec": 1, "dec_ctx": 1065, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.387764979, "tokens": 1, "n_dec": 1, "dec_ctx": 1066, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.411837932, "tokens": 1, "n_dec": 1, "dec_ctx": 1067, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.435892109, "tokens": 1, "n_dec": 1, "dec_ctx": 1068, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.459941792, "tokens": 1, "n_dec": 1, "dec_ctx": 1069, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.483979334, "tokens": 1, "n_dec": 1, "dec_ctx": 1070, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.508038973, "tokens": 1, "n_dec": 1, "dec_ctx": 1071, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.532592753, "tokens": 257, "n_dec": 1, "dec_ctx": 1072, "prefill": [[256, 0]]}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.556148144, "tokens": 1, "n_dec": 1, "dec_ctx": 1073, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.616031137, "tokens": 1, "n_dec": 1, "dec_ctx": 1074, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.640284507, "tokens": 1, "n_dec": 1, "dec_ctx": 1075, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.664485143, "tokens": 1, "n_dec": 1, "dec_ctx": 1076, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.688611747, "tokens": 1, "n_dec": 1, "dec_ctx": 1077, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.712685861, "tokens": 1, "n_dec": 1, "dec_ctx": 1078, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.73673356, "tokens": 1, "n_dec": 1, "dec_ctx": 1079, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.760755846, "tokens": 1, "n_dec": 1, "dec_ctx": 1080, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.784781286, "tokens": 1, "n_dec": 1, "dec_ctx": 1081, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.80881128, "tokens": 1, "n_dec": 1, "dec_ctx": 1082, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.832852089, "tokens": 1, "n_dec": 1, "dec_ctx": 1083, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.857399131, "tokens": 257, "n_dec": 1, "dec_ctx": 1084, "prefill": [[256, 0]]}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.880982041, "tokens": 1, "n_dec": 1, "dec_ctx": 1085, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.940430426, "tokens": 1, "n_dec": 1, "dec_ctx": 1086, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.964684745, "tokens": 1, "n_dec": 1, "dec_ctx": 1087, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982719.988895283, "tokens": 1, "n_dec": 1, "dec_ctx": 1088, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.013062713, "tokens": 1, "n_dec": 1, "dec_ctx": 1089, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.037110578, "tokens": 1, "n_dec": 1, "dec_ctx": 1090, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.06115707, "tokens": 1, "n_dec": 1, "dec_ctx": 1091, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.085191831, "tokens": 1, "n_dec": 1, "dec_ctx": 1092, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.10923303, "tokens": 1, "n_dec": 1, "dec_ctx": 1093, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.133288249, "tokens": 1, "n_dec": 1, "dec_ctx": 1094, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.157346874, "tokens": 1, "n_dec": 1, "dec_ctx": 1095, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.181874324, "tokens": 257, "n_dec": 1, "dec_ctx": 1096, "prefill": [[256, 0]]}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.205449882, "tokens": 1, "n_dec": 1, "dec_ctx": 1097, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.264723066, "tokens": 1, "n_dec": 1, "dec_ctx": 1098, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.288964995, "tokens": 1, "n_dec": 1, "dec_ctx": 1099, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.313157886, "tokens": 1, "n_dec": 1, "dec_ctx": 1100, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.337274505, "tokens": 1, "n_dec": 1, "dec_ctx": 1101, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.361335809, "tokens": 1, "n_dec": 1, "dec_ctx": 1102, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.385367653, "tokens": 1, "n_dec": 1, "dec_ctx": 1103, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.409383889, "tokens": 1, "n_dec": 1, "dec_ctx": 1104, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.433445828, "tokens": 1, "n_dec": 1, "dec_ctx": 1105, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.457476914, "tokens": 1, "n_dec": 1, "dec_ctx": 1106, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.481534648, "tokens": 1, "n_dec": 1, "dec_ctx": 1107, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.505612901, "tokens": 1, "n_dec": 1, "dec_ctx": 1108, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.529683701, "tokens": 1, "n_dec": 1, "dec_ctx": 1109, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.553746935, "tokens": 1, "n_dec": 1, "dec_ctx": 1110, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.577809184, "tokens": 1, "n_dec": 1, "dec_ctx": 1111, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.601890542, "tokens": 1, "n_dec": 1, "dec_ctx": 1112, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.625964766, "tokens": 1, "n_dec": 1, "dec_ctx": 1113, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.650041523, "tokens": 1, "n_dec": 1, "dec_ctx": 1114, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.674100264, "tokens": 1, "n_dec": 1, "dec_ctx": 1115, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.698161768, "tokens": 1, "n_dec": 1, "dec_ctx": 1116, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.722233343, "tokens": 1, "n_dec": 1, "dec_ctx": 1117, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.746298361, "tokens": 1, "n_dec": 1, "dec_ctx": 1118, "prefill": []}
+{"phase": "mixed B=1 L=1024 S=256", "t": 982720.770378416, "tokens": 1, "n_dec": 1, "dec_ctx": 1119, "prefill": []}

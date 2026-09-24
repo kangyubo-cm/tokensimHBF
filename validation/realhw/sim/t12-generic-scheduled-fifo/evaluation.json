@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-09-23T16:25:49.444489+00:00",
+  "mode": "fresh_simulations",
+  "real_root": "/home/kyb/HBFidea/validation/realhw/runs/qwen3-8b",
+  "variant": "t12-generic-scheduled-fifo",
+  "cluster": "data/clusters/1_a6000/vllm024_qwen3_8b_serving_calibrated.json",
+  "model": "data/psla/qwen3-8b.json",
+  "sim_args": [
+    "--admission_lag_steps",
+    "1",
+    "--cuda_graph_sizes",
+    "vllm",
+    "--decode_attention_grouping",
+    "ragged",
+    "--kv_allocation_mode",
+    "scheduled",
+    "--output_delay_ms",
+    "10.446",
+    "--output_delay_per_running_us",
+    "171.690"
+  ],
+  "requested_plans": [
+    "coder_s600_n300_x12",
+    "thinking_s600_n150_x4"
+  ],
+  "errors": {},
+  "threshold_percent": 5.0,
+  "passed": false,
+  "note": "Reusing artifacts does not establish that they were produced by the current source/configuration."
+}

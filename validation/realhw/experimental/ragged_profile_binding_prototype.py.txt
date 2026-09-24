@@ -1,0 +1,23 @@
+        self.ragged_profile: RaggedDecodeProfile | None = None
+        if decode_attention_grouping == "ragged_profiled":
+            profile = self.package.meta.extra.get("ragged_decode_profile") if self.package else None
+            if not isinstance(profile, dict) or not profile.get("file") or self.package.root is None:
+                raise ConfigurationError("ragged_profiled requires a package with ragged_decode_profile data")
+            reference_device = self.table_device or device
+            same_kernel_hardware = (
+                device.memory_bandwidth_bytes_per_s.value == reference_device.memory_bandwidth_bytes_per_s.value
+                and device.peak_compute_for("bf16").value == reference_device.peak_compute_for("bf16").value
+                and device.tier_for("kv_cache") == reference_device.tier_for("kv_cache")
+            )
+            if (
+                same_kernel_hardware
+                and not model.is_mla
+                and model.activation_dtype == "bf16"
+                and model.kv_cache_dtype == "bf16"
+                and self.heads_local == 32
+                and self.kv_heads_local == 8
+                and model.head_dim == 128
+            ):
+                self.ragged_profile = RaggedDecodeProfile.from_json(self.package.root / profile["file"])
+            else:
+                logger.warning("ragged decode profile does not match %s on %s; using mean context", model.model_id, device.device_id)

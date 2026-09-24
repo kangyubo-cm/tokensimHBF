@@ -1,0 +1,7 @@
+{
+  "kv_tokens": 193376,
+  "kv_blocks": 12086,
+  "block_size": 16,
+  "source": "/mnt/n0n1/kyb/runs/rechecks_delivery_20260924/traceB_s600_n800_x8/vllm_server.log",
+  "source_line": "(EngineCore pid=2392998) INFO 09-24 14:30:14 [kv_cache_utils.py:2146] GPU KV cache size: 193,376 tokens"
+}

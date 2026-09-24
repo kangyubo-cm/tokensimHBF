@@ -1,0 +1,74 @@
+[
+ [
+  "qwen3-32b",
+  "h100x8",
+  "yes",
+  "KV/token/rank=32.0KiB  TTFT p50/p99=31.2/412.1ms  TPOT p50/p99=7.54/10.69ms  preempt=0"
+ ],
+ [
+  "qwen3-32b",
+  "b200x8",
+  "yes",
+  "KV/token/rank=32.0KiB  TTFT p50/p99=21.1/253.6ms  TPOT p50/p99=5.72/7.74ms  preempt=0"
+ ],
+ [
+  "qwen3-32b",
+  "h100x8-gddr7-32g+hbf",
+  "yes",
+  "KV/token/rank=32.0KiB  TTFT p50/p99=46.2/636.3ms  TPOT p50/p99=11.77/16.10ms  preempt=0"
+ ],
+ [
+  "minimax-m2.7-229b",
+  "h100x8",
+  "yes",
+  "KV/token/rank=31.0KiB  TTFT p50/p99=65.7/270.9ms  TPOT p50/p99=32.01/36.78ms  preempt=0"
+ ],
+ [
+  "minimax-m2.7-229b",
+  "b200x8",
+  "yes",
+  "KV/token/rank=31.0KiB  TTFT p50/p99=90.6/215.3ms  TPOT p50/p99=49.63/53.34ms  preempt=0"
+ ],
+ [
+  "minimax-m2.7-229b",
+  "h100x8-gddr7-32g+hbf",
+  "yes",
+  "KV/token/rank=31.0KiB  TTFT p50/p99=10205.6/33446.7ms  TPOT p50/p99=41.11/52.07ms  preempt=4"
+ ],
+ [
+  "deepseek-v3.2-685b",
+  "h100x8",
+  "no",
+  "TokenSim.errors.ConfigurationError: model 'deepseek-v3.2' does not fit on device 'h100_sxm': model_param_size="
+ ],
+ [
+  "deepseek-v3.2-685b",
+  "b200x8",
+  "yes",
+  "KV/token/rank=68.6KiB  TTFT p50/p99=173.2/541.0ms  TPOT p50/p99=101.03/108.42ms  preempt=0"
+ ],
+ [
+  "deepseek-v3.2-685b",
+  "h100x8-gddr7-32g+hbf",
+  "no",
+  "TokenSim.errors.ConfigurationError: model 'deepseek-v3.2' does not fit on device 'h100_sxm+b1ee5bc1': model_pa"
+ ],
+ [
+  "llama-3.1-405b",
+  "h100x8",
+  "no",
+  "TokenSim.errors.ConfigurationError: model 'llama-3.1-405b' does not fit on device 'h100_sxm': model_param_size"
+ ],
+ [
+  "llama-3.1-405b",
+  "b200x8",
+  "yes",
+  "KV/token/rank=63.0KiB  TTFT p50/p99=326.8/2908.7ms  TPOT p50/p99=43.53/74.22ms  preempt=0"
+ ],
+ [
+  "llama-3.1-405b",
+  "h100x8-gddr7-32g+hbf",
+  "no",
+  "TokenSim.errors.ConfigurationError: model 'llama-3.1-405b' does not fit on device 'h100_sxm+b1ee5bc1': model_p"
+ ]
+]

@@ -1,0 +1,7 @@
+{
+  "kv_tokens": 193376,
+  "kv_blocks": 12086,
+  "block_size": 16,
+  "source": "/home/kyb/HBFidea/validation/realhw/runs/rechecks_20260924/thinking_s600_n150_x4/vllm_server.log",
+  "source_line": "(EngineCore pid=1239795) INFO 09-24 01:13:47 [kv_cache_utils.py:2146] GPU KV cache size: 193,376 tokens"
+}

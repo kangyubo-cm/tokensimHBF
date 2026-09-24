@@ -1,0 +1,1358 @@
+INFO 09-23 19:36:16 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:16 [model.py:1725] Using max model len 64
+INFO 09-23 19:36:16 [scheduler.py:252] Chunked prefill is enabled with max_num_batched_tokens=8192.
+WARNING 09-23 19:36:16 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (64). This may lead to unexpected behavior.
+INFO 09-23 19:36:16 [vllm.py:1006] Asynchronous scheduling is enabled.
+INFO 09-23 19:36:16 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 09-23 19:36:16 [compilation.py:310] Enabled custom fusions: norm_quant, act_quant
+INFO 09-23 19:36:17 [cuda.py:480] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+INFO 09-23 19:36:17 [flash_attn.py:670] Using FlashAttention version 2
+INFO 09-23 19:36:17 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:17 [model.py:1725] Using max model len 256
+WARNING 09-23 19:36:17 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (256). This may lead to unexpected behavior.
+INFO 09-23 19:36:17 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 09-23 19:36:17 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:17 [model.py:1725] Using max model len 1024
+WARNING 09-23 19:36:17 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (1024). This may lead to unexpected behavior.
+INFO 09-23 19:36:17 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 09-23 19:36:17 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:17 [model.py:1725] Using max model len 2048
+WARNING 09-23 19:36:17 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (2048). This may lead to unexpected behavior.
+INFO 09-23 19:36:17 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 09-23 19:36:17 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:17 [model.py:1725] Using max model len 4096
+WARNING 09-23 19:36:17 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (4096). This may lead to unexpected behavior.
+INFO 09-23 19:36:17 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 09-23 19:36:17 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:17 [model.py:1725] Using max model len 8192
+INFO 09-23 19:36:17 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 09-23 19:36:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:18 [model.py:1725] Using max model len 129
+WARNING 09-23 19:36:18 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (258). This may lead to unexpected behavior.
+INFO 09-23 19:36:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C=  128 S=   64 mixed      12.7 us prefill      9.8 us
+INFO 09-23 19:36:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:18 [model.py:1725] Using max model len 129
+WARNING 09-23 19:36:18 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (387). This may lead to unexpected behavior.
+INFO 09-23 19:36:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C=  128 S=   64 mixed      17.2 us prefill      9.8 us
+INFO 09-23 19:36:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:18 [model.py:1725] Using max model len 129
+WARNING 09-23 19:36:18 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (645). This may lead to unexpected behavior.
+INFO 09-23 19:36:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C=  128 S=   64 mixed      20.3 us prefill      9.8 us
+INFO 09-23 19:36:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:18 [model.py:1725] Using max model len 129
+WARNING 09-23 19:36:18 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (1161). This may lead to unexpected behavior.
+INFO 09-23 19:36:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C=  128 S=   64 mixed      35.5 us prefill      9.8 us
+INFO 09-23 19:36:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:18 [model.py:1725] Using max model len 129
+WARNING 09-23 19:36:18 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (2193). This may lead to unexpected behavior.
+INFO 09-23 19:36:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C=  128 S=   64 mixed      60.3 us prefill      9.8 us
+INFO 09-23 19:36:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:18 [model.py:1725] Using max model len 129
+WARNING 09-23 19:36:18 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (4257). This may lead to unexpected behavior.
+INFO 09-23 19:36:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C=  128 S=   64 mixed     108.5 us prefill      9.8 us
+INFO 09-23 19:36:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:18 [model.py:1725] Using max model len 129
+INFO 09-23 19:36:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C=  128 S=   64 mixed     210.5 us prefill      9.8 us
+INFO 09-23 19:36:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:18 [model.py:1725] Using max model len 129
+INFO 09-23 19:36:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C=  128 S=   64 mixed     458.5 us prefill      9.8 us
+INFO 09-23 19:36:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:18 [model.py:1725] Using max model len 129
+INFO 09-23 19:36:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C=  128 S=   64 mixed     963.9 us prefill      9.8 us
+INFO 09-23 19:36:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:18 [model.py:1725] Using max model len 513
+WARNING 09-23 19:36:18 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (1026). This may lead to unexpected behavior.
+INFO 09-23 19:36:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C=  512 S=   64 mixed      22.9 us prefill      9.8 us
+INFO 09-23 19:36:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:18 [model.py:1725] Using max model len 513
+WARNING 09-23 19:36:18 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (1539). This may lead to unexpected behavior.
+INFO 09-23 19:36:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C=  512 S=   64 mixed      27.4 us prefill      9.8 us
+INFO 09-23 19:36:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:18 [model.py:1725] Using max model len 513
+WARNING 09-23 19:36:18 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (2565). This may lead to unexpected behavior.
+INFO 09-23 19:36:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C=  512 S=   64 mixed      40.8 us prefill      9.8 us
+INFO 09-23 19:36:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:18 [model.py:1725] Using max model len 513
+WARNING 09-23 19:36:18 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (4617). This may lead to unexpected behavior.
+INFO 09-23 19:36:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C=  512 S=   64 mixed      74.1 us prefill      9.8 us
+INFO 09-23 19:36:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:18 [model.py:1725] Using max model len 513
+INFO 09-23 19:36:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C=  512 S=   64 mixed     128.3 us prefill      9.8 us
+INFO 09-23 19:36:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:18 [model.py:1725] Using max model len 513
+INFO 09-23 19:36:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C=  512 S=   64 mixed     269.0 us prefill      9.8 us
+INFO 09-23 19:36:19 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:19 [model.py:1725] Using max model len 513
+INFO 09-23 19:36:19 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C=  512 S=   64 mixed     752.6 us prefill      9.8 us
+INFO 09-23 19:36:19 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:19 [model.py:1725] Using max model len 513
+INFO 09-23 19:36:19 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C=  512 S=   64 mixed    1555.4 us prefill      9.8 us
+INFO 09-23 19:36:19 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:19 [model.py:1725] Using max model len 513
+INFO 09-23 19:36:19 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C=  512 S=   64 mixed    3084.9 us prefill      9.8 us
+INFO 09-23 19:36:19 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:19 [model.py:1725] Using max model len 1025
+WARNING 09-23 19:36:19 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (2050). This may lead to unexpected behavior.
+INFO 09-23 19:36:19 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 1024 S=   64 mixed      35.2 us prefill      9.8 us
+INFO 09-23 19:36:19 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:19 [model.py:1725] Using max model len 1025
+WARNING 09-23 19:36:19 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (3075). This may lead to unexpected behavior.
+INFO 09-23 19:36:19 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 1024 S=   64 mixed      41.6 us prefill      9.8 us
+INFO 09-23 19:36:19 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:19 [model.py:1725] Using max model len 1025
+WARNING 09-23 19:36:19 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (5125). This may lead to unexpected behavior.
+INFO 09-23 19:36:19 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 1024 S=   64 mixed      66.5 us prefill      9.8 us
+INFO 09-23 19:36:19 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:19 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:19 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 1024 S=   64 mixed     126.0 us prefill      9.8 us
+INFO 09-23 19:36:19 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:19 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:19 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 1024 S=   64 mixed     224.3 us prefill      9.8 us
+INFO 09-23 19:36:19 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:19 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:19 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 1024 S=   64 mixed     503.2 us prefill      9.8 us
+INFO 09-23 19:36:19 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:19 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:19 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 1024 S=   64 mixed    1448.1 us prefill      9.8 us
+INFO 09-23 19:36:20 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:20 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:20 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 1024 S=   64 mixed    3062.9 us prefill      9.8 us
+INFO 09-23 19:36:20 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:20 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:20 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 1024 S=   64 mixed    6129.2 us prefill      9.8 us
+INFO 09-23 19:36:20 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:20 [model.py:1725] Using max model len 2049
+WARNING 09-23 19:36:20 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (4098). This may lead to unexpected behavior.
+INFO 09-23 19:36:20 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 2048 S=   64 mixed      63.0 us prefill      9.8 us
+INFO 09-23 19:36:20 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:20 [model.py:1725] Using max model len 2049
+WARNING 09-23 19:36:20 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (6147). This may lead to unexpected behavior.
+INFO 09-23 19:36:20 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 2048 S=   64 mixed      66.6 us prefill      9.8 us
+INFO 09-23 19:36:21 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:21 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:21 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 2048 S=   64 mixed     121.5 us prefill      9.8 us
+INFO 09-23 19:36:21 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:21 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:21 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 2048 S=   64 mixed     233.2 us prefill      9.8 us
+INFO 09-23 19:36:21 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:21 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:21 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 2048 S=   64 mixed     437.6 us prefill      9.8 us
+INFO 09-23 19:36:21 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:21 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:21 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 2048 S=   64 mixed    1051.6 us prefill      9.8 us
+INFO 09-23 19:36:21 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:21 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:21 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 2048 S=   64 mixed    2954.1 us prefill      9.8 us
+INFO 09-23 19:36:21 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:21 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:21 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 2048 S=   64 mixed    6104.5 us prefill      9.8 us
+INFO 09-23 19:36:22 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:22 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:22 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 2048 S=   64 mixed   12136.7 us prefill      9.8 us
+INFO 09-23 19:36:23 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:23 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:23 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 4096 S=   64 mixed     116.9 us prefill      9.8 us
+INFO 09-23 19:36:23 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:23 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:23 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 4096 S=   64 mixed     120.0 us prefill      9.8 us
+INFO 09-23 19:36:23 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:23 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:23 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 4096 S=   64 mixed     229.8 us prefill      9.8 us
+INFO 09-23 19:36:23 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:23 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:23 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 4096 S=   64 mixed     452.6 us prefill      9.8 us
+INFO 09-23 19:36:23 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:23 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:23 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 4096 S=   64 mixed     910.0 us prefill      9.8 us
+INFO 09-23 19:36:23 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:23 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:23 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 4096 S=   64 mixed    2320.1 us prefill      9.8 us
+INFO 09-23 19:36:23 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:23 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:23 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 4096 S=   64 mixed    5977.8 us prefill      9.8 us
+INFO 09-23 19:36:24 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:24 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:24 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 4096 S=   64 mixed   12127.4 us prefill      9.8 us
+INFO 09-23 19:36:25 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:25 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:25 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 4096 S=   64 mixed   24247.2 us prefill      9.8 us
+INFO 09-23 19:36:27 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:27 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:27 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 8192 S=   64 mixed     223.1 us prefill      9.8 us
+INFO 09-23 19:36:27 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:27 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:27 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 8192 S=   64 mixed     227.5 us prefill      9.8 us
+INFO 09-23 19:36:27 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:27 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:27 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 8192 S=   64 mixed     458.0 us prefill      9.8 us
+INFO 09-23 19:36:27 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:27 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:27 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 8192 S=   64 mixed     964.8 us prefill      9.8 us
+INFO 09-23 19:36:27 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:27 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:27 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 8192 S=   64 mixed    1858.9 us prefill      9.8 us
+INFO 09-23 19:36:28 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:28 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:28 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 8192 S=   64 mixed    5106.4 us prefill      9.8 us
+INFO 09-23 19:36:28 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:28 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:28 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 8192 S=   64 mixed   12068.2 us prefill      9.8 us
+INFO 09-23 19:36:29 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:29 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:29 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 8192 S=   64 mixed   24296.5 us prefill      9.8 us
+INFO 09-23 19:36:31 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:31 [model.py:1725] Using max model len 256
+WARNING 09-23 19:36:31 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (512). This may lead to unexpected behavior.
+INFO 09-23 19:36:31 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C=  128 S=  256 mixed      25.8 us prefill     25.4 us
+INFO 09-23 19:36:31 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:31 [model.py:1725] Using max model len 256
+WARNING 09-23 19:36:31 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (768). This may lead to unexpected behavior.
+INFO 09-23 19:36:31 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C=  128 S=  256 mixed      31.3 us prefill     25.4 us
+INFO 09-23 19:36:31 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:31 [model.py:1725] Using max model len 256
+WARNING 09-23 19:36:31 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (1280). This may lead to unexpected behavior.
+INFO 09-23 19:36:31 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C=  128 S=  256 mixed      37.7 us prefill     25.4 us
+INFO 09-23 19:36:31 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:31 [model.py:1725] Using max model len 256
+WARNING 09-23 19:36:31 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (2304). This may lead to unexpected behavior.
+INFO 09-23 19:36:31 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C=  128 S=  256 mixed      52.6 us prefill     25.4 us
+INFO 09-23 19:36:31 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:31 [model.py:1725] Using max model len 256
+WARNING 09-23 19:36:31 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (4352). This may lead to unexpected behavior.
+INFO 09-23 19:36:31 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C=  128 S=  256 mixed      80.3 us prefill     25.4 us
+INFO 09-23 19:36:31 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:31 [model.py:1725] Using max model len 256
+INFO 09-23 19:36:31 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C=  128 S=  256 mixed     136.4 us prefill     25.4 us
+INFO 09-23 19:36:31 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:31 [model.py:1725] Using max model len 256
+INFO 09-23 19:36:31 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C=  128 S=  256 mixed     251.5 us prefill     25.4 us
+INFO 09-23 19:36:31 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:31 [model.py:1725] Using max model len 256
+INFO 09-23 19:36:31 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C=  128 S=  256 mixed     513.4 us prefill     25.4 us
+INFO 09-23 19:36:32 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:32 [model.py:1725] Using max model len 256
+INFO 09-23 19:36:32 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C=  128 S=  256 mixed    1070.6 us prefill     25.4 us
+INFO 09-23 19:36:32 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:32 [model.py:1725] Using max model len 513
+WARNING 09-23 19:36:32 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (1026). This may lead to unexpected behavior.
+INFO 09-23 19:36:32 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C=  512 S=  256 mixed      40.0 us prefill     25.4 us
+INFO 09-23 19:36:32 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:32 [model.py:1725] Using max model len 513
+WARNING 09-23 19:36:32 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (1539). This may lead to unexpected behavior.
+INFO 09-23 19:36:32 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C=  512 S=  256 mixed      44.1 us prefill     25.4 us
+INFO 09-23 19:36:32 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:32 [model.py:1725] Using max model len 513
+WARNING 09-23 19:36:32 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (2565). This may lead to unexpected behavior.
+INFO 09-23 19:36:32 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C=  512 S=  256 mixed      58.6 us prefill     25.4 us
+INFO 09-23 19:36:32 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:32 [model.py:1725] Using max model len 513
+WARNING 09-23 19:36:32 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (4617). This may lead to unexpected behavior.
+INFO 09-23 19:36:32 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C=  512 S=  256 mixed      85.9 us prefill     25.4 us
+INFO 09-23 19:36:32 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:32 [model.py:1725] Using max model len 513
+INFO 09-23 19:36:32 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C=  512 S=  256 mixed     143.4 us prefill     25.4 us
+INFO 09-23 19:36:32 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:32 [model.py:1725] Using max model len 513
+INFO 09-23 19:36:32 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C=  512 S=  256 mixed     341.5 us prefill     25.4 us
+INFO 09-23 19:36:32 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:32 [model.py:1725] Using max model len 513
+INFO 09-23 19:36:32 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C=  512 S=  256 mixed     795.2 us prefill     25.4 us
+INFO 09-23 19:36:32 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:32 [model.py:1725] Using max model len 513
+INFO 09-23 19:36:32 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C=  512 S=  256 mixed    1562.1 us prefill     25.4 us
+INFO 09-23 19:36:32 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:32 [model.py:1725] Using max model len 513
+INFO 09-23 19:36:32 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C=  512 S=  256 mixed    3088.5 us prefill     25.4 us
+INFO 09-23 19:36:33 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:33 [model.py:1725] Using max model len 1025
+WARNING 09-23 19:36:33 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (2050). This may lead to unexpected behavior.
+INFO 09-23 19:36:33 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 1024 S=  256 mixed      51.6 us prefill     25.4 us
+INFO 09-23 19:36:33 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:33 [model.py:1725] Using max model len 1025
+WARNING 09-23 19:36:33 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (3075). This may lead to unexpected behavior.
+INFO 09-23 19:36:33 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 1024 S=  256 mixed      62.1 us prefill     25.4 us
+INFO 09-23 19:36:33 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:33 [model.py:1725] Using max model len 1025
+WARNING 09-23 19:36:33 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (5125). This may lead to unexpected behavior.
+INFO 09-23 19:36:33 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 1024 S=  256 mixed      83.6 us prefill     25.4 us
+INFO 09-23 19:36:33 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:33 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:33 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 1024 S=  256 mixed     133.1 us prefill     25.4 us
+INFO 09-23 19:36:33 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:33 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:33 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 1024 S=  256 mixed     259.6 us prefill     25.4 us
+INFO 09-23 19:36:33 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:33 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:33 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 1024 S=  256 mixed     623.4 us prefill     25.4 us
+INFO 09-23 19:36:33 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:33 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:33 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 1024 S=  256 mixed    1538.5 us prefill     25.4 us
+INFO 09-23 19:36:33 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:33 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:33 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 1024 S=  256 mixed    3077.7 us prefill     25.4 us
+INFO 09-23 19:36:33 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:33 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:33 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 1024 S=  256 mixed    6109.2 us prefill     25.4 us
+INFO 09-23 19:36:34 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:34 [model.py:1725] Using max model len 2049
+WARNING 09-23 19:36:34 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (4098). This may lead to unexpected behavior.
+INFO 09-23 19:36:34 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 2048 S=  256 mixed      77.2 us prefill     25.4 us
+INFO 09-23 19:36:34 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:34 [model.py:1725] Using max model len 2049
+WARNING 09-23 19:36:34 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (6147). This may lead to unexpected behavior.
+INFO 09-23 19:36:34 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 2048 S=  256 mixed      87.4 us prefill     25.4 us
+INFO 09-23 19:36:34 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:34 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:34 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 2048 S=  256 mixed     134.7 us prefill     25.4 us
+INFO 09-23 19:36:34 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:34 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:34 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 2048 S=  256 mixed     244.1 us prefill     25.4 us
+INFO 09-23 19:36:34 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:34 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:34 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 2048 S=  256 mixed     506.0 us prefill     25.4 us
+INFO 09-23 19:36:34 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:34 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:34 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 2048 S=  256 mixed    1204.1 us prefill     25.4 us
+INFO 09-23 19:36:34 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:34 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:34 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 2048 S=  256 mixed    3036.6 us prefill     25.4 us
+INFO 09-23 19:36:34 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:34 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:34 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 2048 S=  256 mixed    6121.2 us prefill     25.4 us
+INFO 09-23 19:36:35 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:35 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:35 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 2048 S=  256 mixed   12149.3 us prefill     25.4 us
+INFO 09-23 19:36:36 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:36 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:36 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 4096 S=  256 mixed     126.9 us prefill     25.4 us
+INFO 09-23 19:36:36 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:36 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:36 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 4096 S=  256 mixed     138.7 us prefill     25.4 us
+INFO 09-23 19:36:36 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:36 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:36 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 4096 S=  256 mixed     241.6 us prefill     25.4 us
+INFO 09-23 19:36:36 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:36 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:36 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 4096 S=  256 mixed     472.1 us prefill     25.4 us
+INFO 09-23 19:36:36 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:36 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:36 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 4096 S=  256 mixed    1023.6 us prefill     25.4 us
+INFO 09-23 19:36:36 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:36 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:36 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 4096 S=  256 mixed    2520.6 us prefill     25.4 us
+INFO 09-23 19:36:37 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:37 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:37 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 4096 S=  256 mixed    6016.5 us prefill     25.4 us
+INFO 09-23 19:36:37 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:37 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:37 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 4096 S=  256 mixed   12170.4 us prefill     25.4 us
+INFO 09-23 19:36:38 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:38 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:38 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 4096 S=  256 mixed   24337.4 us prefill     25.4 us
+INFO 09-23 19:36:41 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:41 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:41 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 8192 S=  256 mixed     230.7 us prefill     25.4 us
+INFO 09-23 19:36:41 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:41 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:41 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 8192 S=  256 mixed     244.2 us prefill     25.4 us
+INFO 09-23 19:36:41 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:41 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:41 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 8192 S=  256 mixed     462.8 us prefill     25.4 us
+INFO 09-23 19:36:41 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:41 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:41 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 8192 S=  256 mixed    1007.5 us prefill     25.4 us
+INFO 09-23 19:36:41 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:41 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:41 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 8192 S=  256 mixed    2158.4 us prefill     25.4 us
+INFO 09-23 19:36:41 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:41 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:41 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 8192 S=  256 mixed    5236.4 us prefill     25.4 us
+INFO 09-23 19:36:42 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:42 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:42 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 8192 S=  256 mixed   12090.7 us prefill     25.4 us
+INFO 09-23 19:36:43 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:43 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:43 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 8192 S=  256 mixed   24297.4 us prefill     25.4 us
+INFO 09-23 19:36:45 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:45 [model.py:1725] Using max model len 1024
+WARNING 09-23 19:36:45 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (2048). This may lead to unexpected behavior.
+INFO 09-23 19:36:45 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C=  128 S= 1024 mixed     148.6 us prefill    149.9 us
+INFO 09-23 19:36:45 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:45 [model.py:1725] Using max model len 1024
+WARNING 09-23 19:36:45 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (3072). This may lead to unexpected behavior.
+INFO 09-23 19:36:45 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C=  128 S= 1024 mixed     152.9 us prefill    149.9 us
+INFO 09-23 19:36:45 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:45 [model.py:1725] Using max model len 1024
+WARNING 09-23 19:36:45 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (5120). This may lead to unexpected behavior.
+INFO 09-23 19:36:45 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C=  128 S= 1024 mixed     162.8 us prefill    149.9 us
+INFO 09-23 19:36:45 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:45 [model.py:1725] Using max model len 1024
+INFO 09-23 19:36:45 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C=  128 S= 1024 mixed     184.9 us prefill    149.9 us
+INFO 09-23 19:36:45 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:45 [model.py:1725] Using max model len 1024
+INFO 09-23 19:36:45 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C=  128 S= 1024 mixed     227.0 us prefill    149.9 us
+INFO 09-23 19:36:45 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:45 [model.py:1725] Using max model len 1024
+INFO 09-23 19:36:45 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C=  128 S= 1024 mixed     312.1 us prefill    149.9 us
+INFO 09-23 19:36:45 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:45 [model.py:1725] Using max model len 1024
+INFO 09-23 19:36:45 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C=  128 S= 1024 mixed     481.7 us prefill    149.9 us
+INFO 09-23 19:36:45 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:45 [model.py:1725] Using max model len 1024
+INFO 09-23 19:36:45 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C=  128 S= 1024 mixed     879.5 us prefill    149.9 us
+INFO 09-23 19:36:45 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:45 [model.py:1725] Using max model len 1024
+INFO 09-23 19:36:45 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C=  128 S= 1024 mixed    1611.0 us prefill    149.9 us
+INFO 09-23 19:36:45 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:45 [model.py:1725] Using max model len 1024
+WARNING 09-23 19:36:45 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (2048). This may lead to unexpected behavior.
+INFO 09-23 19:36:45 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C=  512 S= 1024 mixed     152.6 us prefill    149.9 us
+INFO 09-23 19:36:45 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:45 [model.py:1725] Using max model len 1024
+WARNING 09-23 19:36:45 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (3072). This may lead to unexpected behavior.
+INFO 09-23 19:36:45 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C=  512 S= 1024 mixed     159.9 us prefill    149.9 us
+INFO 09-23 19:36:45 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:45 [model.py:1725] Using max model len 1024
+WARNING 09-23 19:36:45 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (5120). This may lead to unexpected behavior.
+INFO 09-23 19:36:45 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C=  512 S= 1024 mixed     177.4 us prefill    149.9 us
+INFO 09-23 19:36:46 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:46 [model.py:1725] Using max model len 1024
+INFO 09-23 19:36:46 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C=  512 S= 1024 mixed     217.5 us prefill    149.9 us
+INFO 09-23 19:36:46 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:46 [model.py:1725] Using max model len 1024
+INFO 09-23 19:36:46 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C=  512 S= 1024 mixed     286.3 us prefill    149.9 us
+INFO 09-23 19:36:46 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:46 [model.py:1725] Using max model len 1024
+INFO 09-23 19:36:46 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C=  512 S= 1024 mixed     480.2 us prefill    149.9 us
+INFO 09-23 19:36:46 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:46 [model.py:1725] Using max model len 1024
+INFO 09-23 19:36:46 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C=  512 S= 1024 mixed     893.1 us prefill    149.9 us
+INFO 09-23 19:36:46 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:46 [model.py:1725] Using max model len 1024
+INFO 09-23 19:36:46 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C=  512 S= 1024 mixed    1666.4 us prefill    149.9 us
+INFO 09-23 19:36:46 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:46 [model.py:1725] Using max model len 1024
+INFO 09-23 19:36:46 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C=  512 S= 1024 mixed    3242.7 us prefill    149.9 us
+INFO 09-23 19:36:46 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:46 [model.py:1725] Using max model len 1025
+WARNING 09-23 19:36:46 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (2050). This may lead to unexpected behavior.
+INFO 09-23 19:36:46 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 1024 S= 1024 mixed     159.7 us prefill    149.9 us
+INFO 09-23 19:36:46 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:46 [model.py:1725] Using max model len 1025
+WARNING 09-23 19:36:46 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (3075). This may lead to unexpected behavior.
+INFO 09-23 19:36:46 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 1024 S= 1024 mixed     167.5 us prefill    149.9 us
+INFO 09-23 19:36:46 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:46 [model.py:1725] Using max model len 1025
+WARNING 09-23 19:36:46 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (5125). This may lead to unexpected behavior.
+INFO 09-23 19:36:46 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 1024 S= 1024 mixed     200.1 us prefill    149.9 us
+INFO 09-23 19:36:46 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:46 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:46 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 1024 S= 1024 mixed     250.8 us prefill    149.9 us
+INFO 09-23 19:36:46 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:46 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:46 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 1024 S= 1024 mixed     422.8 us prefill    149.9 us
+INFO 09-23 19:36:47 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:47 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:47 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 1024 S= 1024 mixed     829.1 us prefill    149.9 us
+INFO 09-23 19:36:47 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:47 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:47 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 1024 S= 1024 mixed    1618.7 us prefill    149.9 us
+INFO 09-23 19:36:47 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:47 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:47 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 1024 S= 1024 mixed    3136.0 us prefill    149.9 us
+INFO 09-23 19:36:47 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:47 [model.py:1725] Using max model len 1025
+INFO 09-23 19:36:47 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 1024 S= 1024 mixed    6216.3 us prefill    149.9 us
+INFO 09-23 19:36:48 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:48 [model.py:1725] Using max model len 2049
+WARNING 09-23 19:36:48 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (4098). This may lead to unexpected behavior.
+INFO 09-23 19:36:48 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 2048 S= 1024 mixed     187.1 us prefill    149.9 us
+INFO 09-23 19:36:48 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:48 [model.py:1725] Using max model len 2049
+WARNING 09-23 19:36:48 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (6147). This may lead to unexpected behavior.
+INFO 09-23 19:36:48 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 2048 S= 1024 mixed     208.1 us prefill    149.9 us
+INFO 09-23 19:36:48 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:48 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:48 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 2048 S= 1024 mixed     255.2 us prefill    149.9 us
+INFO 09-23 19:36:48 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:48 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:48 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 2048 S= 1024 mixed     400.6 us prefill    149.9 us
+INFO 09-23 19:36:48 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:48 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:48 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 2048 S= 1024 mixed     796.1 us prefill    149.9 us
+INFO 09-23 19:36:48 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:48 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:48 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 2048 S= 1024 mixed    1586.7 us prefill    149.9 us
+INFO 09-23 19:36:48 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:48 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:48 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 2048 S= 1024 mixed    3169.6 us prefill    149.9 us
+INFO 09-23 19:36:48 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:48 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:48 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 2048 S= 1024 mixed    6170.5 us prefill    149.9 us
+INFO 09-23 19:36:49 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:49 [model.py:1725] Using max model len 2049
+INFO 09-23 19:36:49 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 2048 S= 1024 mixed   12250.2 us prefill    149.9 us
+INFO 09-23 19:36:50 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:50 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:50 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 4096 S= 1024 mixed     250.0 us prefill    149.9 us
+INFO 09-23 19:36:50 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:50 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:50 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 4096 S= 1024 mixed     286.8 us prefill    149.9 us
+INFO 09-23 19:36:50 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:50 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:50 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 4096 S= 1024 mixed     414.4 us prefill    149.9 us
+INFO 09-23 19:36:50 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:50 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:50 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 4096 S= 1024 mixed     764.0 us prefill    149.9 us
+INFO 09-23 19:36:50 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:50 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:50 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 4096 S= 1024 mixed    1511.9 us prefill    149.9 us
+INFO 09-23 19:36:51 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:51 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:51 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 4096 S= 1024 mixed    3078.5 us prefill    149.9 us
+INFO 09-23 19:36:51 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:51 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:51 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 4096 S= 1024 mixed    6196.9 us prefill    149.9 us
+INFO 09-23 19:36:51 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:51 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:51 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 4096 S= 1024 mixed   12246.5 us prefill    149.9 us
+INFO 09-23 19:36:53 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:53 [model.py:1725] Using max model len 4097
+INFO 09-23 19:36:53 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 4096 S= 1024 mixed   24485.8 us prefill    149.9 us
+INFO 09-23 19:36:55 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:55 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:55 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 8192 S= 1024 mixed     355.4 us prefill    149.9 us
+INFO 09-23 19:36:55 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:55 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:55 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 8192 S= 1024 mixed     443.5 us prefill    149.9 us
+INFO 09-23 19:36:55 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:55 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:55 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 8192 S= 1024 mixed     720.9 us prefill    149.9 us
+INFO 09-23 19:36:55 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:55 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:55 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 8192 S= 1024 mixed    1451.3 us prefill    149.9 us
+INFO 09-23 19:36:55 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:55 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:55 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 8192 S= 1024 mixed    2942.8 us prefill    149.9 us
+INFO 09-23 19:36:55 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:55 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:55 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 8192 S= 1024 mixed    6015.0 us prefill    149.9 us
+INFO 09-23 19:36:56 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:56 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:56 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 8192 S= 1024 mixed   12316.6 us prefill    149.9 us
+INFO 09-23 19:36:57 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:57 [model.py:1725] Using max model len 8193
+INFO 09-23 19:36:57 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 8192 S= 1024 mixed   24439.5 us prefill    149.9 us
+INFO 09-23 19:36:59 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:59 [model.py:1725] Using max model len 2048
+WARNING 09-23 19:36:59 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (4096). This may lead to unexpected behavior.
+INFO 09-23 19:36:59 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C=  128 S= 2048 mixed     451.1 us prefill    463.3 us
+INFO 09-23 19:36:59 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:59 [model.py:1725] Using max model len 2048
+WARNING 09-23 19:36:59 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (6144). This may lead to unexpected behavior.
+INFO 09-23 19:36:59 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C=  128 S= 2048 mixed     468.6 us prefill    463.3 us
+INFO 09-23 19:36:59 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:59 [model.py:1725] Using max model len 2048
+INFO 09-23 19:36:59 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C=  128 S= 2048 mixed     500.8 us prefill    463.3 us
+INFO 09-23 19:36:59 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:59 [model.py:1725] Using max model len 2048
+INFO 09-23 19:36:59 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C=  128 S= 2048 mixed     541.2 us prefill    463.3 us
+INFO 09-23 19:36:59 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:59 [model.py:1725] Using max model len 2048
+INFO 09-23 19:36:59 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C=  128 S= 2048 mixed     574.9 us prefill    463.3 us
+INFO 09-23 19:36:59 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:36:59 [model.py:1725] Using max model len 2048
+INFO 09-23 19:36:59 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C=  128 S= 2048 mixed     716.6 us prefill    463.3 us
+INFO 09-23 19:37:00 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:00 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:00 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C=  128 S= 2048 mixed     978.3 us prefill    463.3 us
+INFO 09-23 19:37:00 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:00 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:00 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C=  128 S= 2048 mixed    1491.4 us prefill    463.3 us
+INFO 09-23 19:37:00 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:00 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:00 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C=  128 S= 2048 mixed    2492.6 us prefill    463.3 us
+INFO 09-23 19:37:00 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:00 [model.py:1725] Using max model len 2048
+WARNING 09-23 19:37:00 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (4096). This may lead to unexpected behavior.
+INFO 09-23 19:37:00 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C=  512 S= 2048 mixed     460.4 us prefill    463.3 us
+INFO 09-23 19:37:00 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:00 [model.py:1725] Using max model len 2048
+WARNING 09-23 19:37:00 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (6144). This may lead to unexpected behavior.
+INFO 09-23 19:37:00 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C=  512 S= 2048 mixed     495.0 us prefill    463.3 us
+INFO 09-23 19:37:00 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:00 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:00 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C=  512 S= 2048 mixed     521.5 us prefill    463.3 us
+INFO 09-23 19:37:00 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:00 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:00 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C=  512 S= 2048 mixed     556.6 us prefill    463.3 us
+INFO 09-23 19:37:00 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:00 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:00 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C=  512 S= 2048 mixed     695.6 us prefill    463.3 us
+INFO 09-23 19:37:00 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:00 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:00 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C=  512 S= 2048 mixed     921.0 us prefill    463.3 us
+INFO 09-23 19:37:01 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:01 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:01 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C=  512 S= 2048 mixed    1352.3 us prefill    463.3 us
+INFO 09-23 19:37:01 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:01 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:01 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C=  512 S= 2048 mixed    2203.6 us prefill    463.3 us
+INFO 09-23 19:37:01 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:01 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:01 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C=  512 S= 2048 mixed    3863.8 us prefill    463.3 us
+INFO 09-23 19:37:01 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:01 [model.py:1725] Using max model len 2048
+WARNING 09-23 19:37:01 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (4096). This may lead to unexpected behavior.
+INFO 09-23 19:37:01 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 1024 S= 2048 mixed     483.1 us prefill    463.3 us
+INFO 09-23 19:37:01 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:01 [model.py:1725] Using max model len 2048
+WARNING 09-23 19:37:01 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (6144). This may lead to unexpected behavior.
+INFO 09-23 19:37:01 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 1024 S= 2048 mixed     518.9 us prefill    463.3 us
+INFO 09-23 19:37:01 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:01 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:01 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 1024 S= 2048 mixed     549.9 us prefill    463.3 us
+INFO 09-23 19:37:02 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:02 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:02 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 1024 S= 2048 mixed     626.3 us prefill    463.3 us
+INFO 09-23 19:37:02 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:02 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:02 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 1024 S= 2048 mixed     812.6 us prefill    463.3 us
+INFO 09-23 19:37:02 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:02 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:02 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 1024 S= 2048 mixed    1146.5 us prefill    463.3 us
+INFO 09-23 19:37:02 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:02 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:02 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 1024 S= 2048 mixed    1886.8 us prefill    463.3 us
+INFO 09-23 19:37:02 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:02 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:02 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 1024 S= 2048 mixed    3440.8 us prefill    463.3 us
+INFO 09-23 19:37:02 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:02 [model.py:1725] Using max model len 2048
+INFO 09-23 19:37:02 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 1024 S= 2048 mixed    6440.0 us prefill    463.3 us
+INFO 09-23 19:37:03 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:03 [model.py:1725] Using max model len 2049
+WARNING 09-23 19:37:03 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (4098). This may lead to unexpected behavior.
+INFO 09-23 19:37:03 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 2048 S= 2048 mixed     507.3 us prefill    463.3 us
+INFO 09-23 19:37:03 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:03 [model.py:1725] Using max model len 2049
+WARNING 09-23 19:37:03 [scheduler.py:294] max_num_batched_tokens (8192) exceeds max_num_seqs * max_model_len (6147). This may lead to unexpected behavior.
+INFO 09-23 19:37:03 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 2048 S= 2048 mixed     548.3 us prefill    463.3 us
+INFO 09-23 19:37:03 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:03 [model.py:1725] Using max model len 2049
+INFO 09-23 19:37:03 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 2048 S= 2048 mixed     610.9 us prefill    463.3 us
+INFO 09-23 19:37:03 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:03 [model.py:1725] Using max model len 2049
+INFO 09-23 19:37:03 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 2048 S= 2048 mixed     774.0 us prefill    463.3 us
+INFO 09-23 19:37:03 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:03 [model.py:1725] Using max model len 2049
+INFO 09-23 19:37:03 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 2048 S= 2048 mixed    1042.5 us prefill    463.3 us
+INFO 09-23 19:37:03 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:03 [model.py:1725] Using max model len 2049
+INFO 09-23 19:37:03 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 2048 S= 2048 mixed    1712.0 us prefill    463.3 us
+INFO 09-23 19:37:04 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:04 [model.py:1725] Using max model len 2049
+INFO 09-23 19:37:04 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 2048 S= 2048 mixed    3351.8 us prefill    463.3 us
+INFO 09-23 19:37:04 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:04 [model.py:1725] Using max model len 2049
+INFO 09-23 19:37:04 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 2048 S= 2048 mixed    6317.2 us prefill    463.3 us
+INFO 09-23 19:37:04 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:04 [model.py:1725] Using max model len 2049
+INFO 09-23 19:37:04 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 2048 S= 2048 mixed   12354.4 us prefill    463.3 us
+INFO 09-23 19:37:06 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:06 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:06 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 4096 S= 2048 mixed     585.0 us prefill    463.3 us
+INFO 09-23 19:37:06 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:06 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:06 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 4096 S= 2048 mixed     601.4 us prefill    463.3 us
+INFO 09-23 19:37:06 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:06 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:06 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 4096 S= 2048 mixed     740.9 us prefill    463.3 us
+INFO 09-23 19:37:06 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:06 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:06 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 4096 S= 2048 mixed    1021.9 us prefill    463.3 us
+INFO 09-23 19:37:06 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:06 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:06 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 4096 S= 2048 mixed    1723.8 us prefill    463.3 us
+INFO 09-23 19:37:06 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:06 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:06 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 4096 S= 2048 mixed    3326.0 us prefill    463.3 us
+INFO 09-23 19:37:06 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:06 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:06 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 4096 S= 2048 mixed    6416.1 us prefill    463.3 us
+INFO 09-23 19:37:07 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:07 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:07 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 4096 S= 2048 mixed   12478.6 us prefill    463.3 us
+INFO 09-23 19:37:08 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:08 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:08 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 4096 S= 2048 mixed   24615.6 us prefill    463.3 us
+INFO 09-23 19:37:10 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:10 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:10 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 8192 S= 2048 mixed     714.4 us prefill    463.3 us
+INFO 09-23 19:37:10 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:10 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:10 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 8192 S= 2048 mixed     837.3 us prefill    463.3 us
+INFO 09-23 19:37:10 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:10 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:10 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 8192 S= 2048 mixed    1059.0 us prefill    463.3 us
+INFO 09-23 19:37:11 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:11 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:11 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 8192 S= 2048 mixed    1750.5 us prefill    463.3 us
+INFO 09-23 19:37:11 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:11 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:11 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 8192 S= 2048 mixed    3300.6 us prefill    463.3 us
+INFO 09-23 19:37:11 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:11 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:11 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 8192 S= 2048 mixed    6389.5 us prefill    463.3 us
+INFO 09-23 19:37:12 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:12 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:12 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 8192 S= 2048 mixed   12520.2 us prefill    463.3 us
+INFO 09-23 19:37:13 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:13 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:13 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 8192 S= 2048 mixed   24625.4 us prefill    463.3 us
+INFO 09-23 19:37:15 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:15 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:15 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C=  128 S= 4096 mixed    1757.5 us prefill   1665.0 us
+INFO 09-23 19:37:15 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:15 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:15 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C=  128 S= 4096 mixed    1755.7 us prefill   1665.0 us
+INFO 09-23 19:37:15 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:15 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:15 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C=  128 S= 4096 mixed    1787.8 us prefill   1665.0 us
+INFO 09-23 19:37:15 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:15 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:15 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C=  128 S= 4096 mixed    1818.3 us prefill   1665.0 us
+INFO 09-23 19:37:16 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:16 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:16 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C=  128 S= 4096 mixed    1915.7 us prefill   1665.0 us
+INFO 09-23 19:37:16 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:16 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:16 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C=  128 S= 4096 mixed    2090.0 us prefill   1665.0 us
+INFO 09-23 19:37:16 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:16 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:16 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C=  128 S= 4096 mixed    2490.7 us prefill   1665.0 us
+INFO 09-23 19:37:16 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:16 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:16 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C=  128 S= 4096 mixed    3273.2 us prefill   1665.0 us
+INFO 09-23 19:37:17 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:17 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:17 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C=  128 S= 4096 mixed    4856.0 us prefill   1665.0 us
+INFO 09-23 19:37:17 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:17 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:17 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C=  512 S= 4096 mixed    1762.1 us prefill   1665.0 us
+INFO 09-23 19:37:17 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:17 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:17 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C=  512 S= 4096 mixed    1756.0 us prefill   1665.0 us
+INFO 09-23 19:37:17 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:17 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:17 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C=  512 S= 4096 mixed    1780.2 us prefill   1665.0 us
+INFO 09-23 19:37:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:18 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C=  512 S= 4096 mixed    1867.0 us prefill   1665.0 us
+INFO 09-23 19:37:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:18 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C=  512 S= 4096 mixed    2002.3 us prefill   1665.0 us
+INFO 09-23 19:37:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:18 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C=  512 S= 4096 mixed    2292.7 us prefill   1665.0 us
+INFO 09-23 19:37:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:18 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C=  512 S= 4096 mixed    2865.4 us prefill   1665.0 us
+INFO 09-23 19:37:18 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:18 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:18 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C=  512 S= 4096 mixed    3983.5 us prefill   1665.0 us
+INFO 09-23 19:37:19 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:19 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:19 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C=  512 S= 4096 mixed    6189.4 us prefill   1665.0 us
+INFO 09-23 19:37:19 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:19 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:19 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 1024 S= 4096 mixed    1766.8 us prefill   1665.0 us
+INFO 09-23 19:37:20 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:20 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:20 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 1024 S= 4096 mixed    1788.8 us prefill   1665.0 us
+INFO 09-23 19:37:20 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:20 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:20 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 1024 S= 4096 mixed    1833.2 us prefill   1665.0 us
+INFO 09-23 19:37:20 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:20 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:20 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 1024 S= 4096 mixed    1930.6 us prefill   1665.0 us
+INFO 09-23 19:37:20 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:20 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:20 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 1024 S= 4096 mixed    2137.4 us prefill   1665.0 us
+INFO 09-23 19:37:20 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:20 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:20 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 1024 S= 4096 mixed    2557.6 us prefill   1665.0 us
+INFO 09-23 19:37:20 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:20 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:20 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 1024 S= 4096 mixed    3335.2 us prefill   1665.0 us
+INFO 09-23 19:37:21 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:21 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:21 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 1024 S= 4096 mixed    4930.6 us prefill   1665.0 us
+INFO 09-23 19:37:21 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:21 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:21 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 1024 S= 4096 mixed    8105.9 us prefill   1665.0 us
+INFO 09-23 19:37:22 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:22 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:22 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 2048 S= 4096 mixed    1794.9 us prefill   1665.0 us
+INFO 09-23 19:37:22 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:22 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:22 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 2048 S= 4096 mixed    1816.4 us prefill   1665.0 us
+INFO 09-23 19:37:22 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:22 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:22 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 2048 S= 4096 mixed    1898.9 us prefill   1665.0 us
+INFO 09-23 19:37:23 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:23 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:23 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 2048 S= 4096 mixed    2071.6 us prefill   1665.0 us
+INFO 09-23 19:37:23 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:23 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:23 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 2048 S= 4096 mixed    2388.5 us prefill   1665.0 us
+INFO 09-23 19:37:23 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:23 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:23 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 2048 S= 4096 mixed    3028.4 us prefill   1665.0 us
+INFO 09-23 19:37:23 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:23 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:23 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 2048 S= 4096 mixed    4329.8 us prefill   1665.0 us
+INFO 09-23 19:37:24 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:24 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:24 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 2048 S= 4096 mixed    7368.7 us prefill   1665.0 us
+INFO 09-23 19:37:24 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:24 [model.py:1725] Using max model len 4096
+INFO 09-23 19:37:24 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 2048 S= 4096 mixed   13365.9 us prefill   1665.0 us
+INFO 09-23 19:37:26 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:26 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:26 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 4096 S= 4096 mixed    1812.5 us prefill   1665.0 us
+INFO 09-23 19:37:26 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:26 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:26 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 4096 S= 4096 mixed    1882.4 us prefill   1665.0 us
+INFO 09-23 19:37:26 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:26 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:26 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 4096 S= 4096 mixed    2019.2 us prefill   1665.0 us
+INFO 09-23 19:37:26 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:26 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:26 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 4096 S= 4096 mixed    2302.6 us prefill   1665.0 us
+INFO 09-23 19:37:26 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:26 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:26 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 4096 S= 4096 mixed    2856.5 us prefill   1665.0 us
+INFO 09-23 19:37:27 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:27 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:27 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 4096 S= 4096 mixed    3934.7 us prefill   1665.0 us
+INFO 09-23 19:37:27 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:27 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:27 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 4096 S= 4096 mixed    7160.5 us prefill   1665.0 us
+INFO 09-23 19:37:28 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:28 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:28 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 4096 S= 4096 mixed   13084.2 us prefill   1665.0 us
+INFO 09-23 19:37:29 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:29 [model.py:1725] Using max model len 4097
+INFO 09-23 19:37:29 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 4096 S= 4096 mixed   25390.5 us prefill   1665.0 us
+INFO 09-23 19:37:31 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:31 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:31 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 8192 S= 4096 mixed    1942.6 us prefill   1665.0 us
+INFO 09-23 19:37:31 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:31 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:31 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 8192 S= 4096 mixed    2056.8 us prefill   1665.0 us
+INFO 09-23 19:37:31 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:31 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:31 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 8192 S= 4096 mixed    2308.6 us prefill   1665.0 us
+INFO 09-23 19:37:32 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:32 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:32 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 8192 S= 4096 mixed    2819.4 us prefill   1665.0 us
+INFO 09-23 19:37:32 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:32 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:32 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 8192 S= 4096 mixed    3872.5 us prefill   1665.0 us
+INFO 09-23 19:37:32 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:32 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:32 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 8192 S= 4096 mixed    7052.7 us prefill   1665.0 us
+INFO 09-23 19:37:33 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:33 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:33 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 8192 S= 4096 mixed   13340.9 us prefill   1665.0 us
+INFO 09-23 19:37:34 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:34 [model.py:1725] Using max model len 8193
+INFO 09-23 19:37:34 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 8192 S= 4096 mixed   25286.2 us prefill   1665.0 us
+INFO 09-23 19:37:36 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:36 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:36 [scheduler.py:252] Chunked prefill is enabled with max_num_batched_tokens=8193.
+INFO 09-23 19:37:36 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C=  128 S= 8192 mixed    6495.9 us prefill   6131.5 us
+INFO 09-23 19:37:37 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:37 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:37 [scheduler.py:252] Chunked prefill is enabled with max_num_batched_tokens=8194.
+INFO 09-23 19:37:37 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C=  128 S= 8192 mixed    6528.1 us prefill   6131.5 us
+INFO 09-23 19:37:37 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:37 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:37 [scheduler.py:252] Chunked prefill is enabled with max_num_batched_tokens=8196.
+INFO 09-23 19:37:37 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C=  128 S= 8192 mixed    6577.7 us prefill   6131.5 us
+INFO 09-23 19:37:38 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:38 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:38 [scheduler.py:252] Chunked prefill is enabled with max_num_batched_tokens=8200.
+INFO 09-23 19:37:38 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C=  128 S= 8192 mixed    6671.3 us prefill   6131.5 us
+INFO 09-23 19:37:38 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:38 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:38 [scheduler.py:252] Chunked prefill is enabled with max_num_batched_tokens=8208.
+INFO 09-23 19:37:38 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C=  128 S= 8192 mixed    6775.9 us prefill   6131.5 us
+INFO 09-23 19:37:39 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:39 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:39 [scheduler.py:252] Chunked prefill is enabled with max_num_batched_tokens=8224.
+INFO 09-23 19:37:39 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C=  128 S= 8192 mixed    7133.5 us prefill   6131.5 us
+INFO 09-23 19:37:40 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:40 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:40 [scheduler.py:252] Chunked prefill is enabled with max_num_batched_tokens=8256.
+INFO 09-23 19:37:40 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C=  128 S= 8192 mixed    7738.7 us prefill   6131.5 us
+INFO 09-23 19:37:40 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:40 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:40 [scheduler.py:252] Chunked prefill is enabled with max_num_batched_tokens=8320.
+INFO 09-23 19:37:40 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C=  128 S= 8192 mixed    9111.9 us prefill   6131.5 us
+INFO 09-23 19:37:41 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:41 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:41 [scheduler.py:252] Chunked prefill is enabled with max_num_batched_tokens=8448.
+INFO 09-23 19:37:41 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C=  128 S= 8192 mixed   11993.4 us prefill   6131.5 us
+INFO 09-23 19:37:42 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:42 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:42 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C=  512 S= 8192 mixed    6498.8 us prefill   6131.5 us
+INFO 09-23 19:37:43 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:43 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:43 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C=  512 S= 8192 mixed    6620.8 us prefill   6131.5 us
+INFO 09-23 19:37:43 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:43 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:43 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C=  512 S= 8192 mixed    6576.4 us prefill   6131.5 us
+INFO 09-23 19:37:44 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:44 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:44 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C=  512 S= 8192 mixed    6726.3 us prefill   6131.5 us
+INFO 09-23 19:37:44 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:44 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:44 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C=  512 S= 8192 mixed    6930.6 us prefill   6131.5 us
+INFO 09-23 19:37:45 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:45 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:45 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C=  512 S= 8192 mixed    7354.2 us prefill   6131.5 us
+INFO 09-23 19:37:46 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:46 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:46 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C=  512 S= 8192 mixed    8149.7 us prefill   6131.5 us
+INFO 09-23 19:37:46 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:46 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:46 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C=  512 S= 8192 mixed    9865.5 us prefill   6131.5 us
+INFO 09-23 19:37:47 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:47 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:47 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C=  512 S= 8192 mixed   13322.5 us prefill   6131.5 us
+INFO 09-23 19:37:48 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:48 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:48 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 1024 S= 8192 mixed    6527.3 us prefill   6131.5 us
+INFO 09-23 19:37:49 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:49 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:49 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 1024 S= 8192 mixed    6666.3 us prefill   6131.5 us
+INFO 09-23 19:37:50 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:50 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:50 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 1024 S= 8192 mixed    6617.3 us prefill   6131.5 us
+INFO 09-23 19:37:50 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:50 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:50 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 1024 S= 8192 mixed    6845.7 us prefill   6131.5 us
+INFO 09-23 19:37:51 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:51 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:51 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 1024 S= 8192 mixed    6986.1 us prefill   6131.5 us
+INFO 09-23 19:37:51 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:51 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:51 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 1024 S= 8192 mixed    7617.7 us prefill   6131.5 us
+INFO 09-23 19:37:52 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:52 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:52 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 1024 S= 8192 mixed    8637.8 us prefill   6131.5 us
+INFO 09-23 19:37:53 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:53 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:53 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 1024 S= 8192 mixed   10841.8 us prefill   6131.5 us
+INFO 09-23 19:37:54 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:54 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:54 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 1024 S= 8192 mixed   15079.0 us prefill   6131.5 us
+INFO 09-23 19:37:55 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:55 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:55 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 2048 S= 8192 mixed    6578.1 us prefill   6131.5 us
+INFO 09-23 19:37:56 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:56 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:56 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 2048 S= 8192 mixed    6648.4 us prefill   6131.5 us
+INFO 09-23 19:37:56 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:56 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:56 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 2048 S= 8192 mixed    6715.9 us prefill   6131.5 us
+INFO 09-23 19:37:57 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:57 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:57 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 2048 S= 8192 mixed    6915.4 us prefill   6131.5 us
+INFO 09-23 19:37:57 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:57 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:57 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 2048 S= 8192 mixed    7276.3 us prefill   6131.5 us
+INFO 09-23 19:37:58 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:58 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:58 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 2048 S= 8192 mixed    8147.8 us prefill   6131.5 us
+INFO 09-23 19:37:59 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:37:59 [model.py:1725] Using max model len 8192
+INFO 09-23 19:37:59 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 2048 S= 8192 mixed    9619.8 us prefill   6131.5 us
+INFO 09-23 19:38:00 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:00 [model.py:1725] Using max model len 8192
+INFO 09-23 19:38:00 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 2048 S= 8192 mixed   12724.4 us prefill   6131.5 us
+INFO 09-23 19:38:01 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:01 [model.py:1725] Using max model len 8192
+INFO 09-23 19:38:01 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 2048 S= 8192 mixed   19018.8 us prefill   6131.5 us
+INFO 09-23 19:38:02 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:02 [model.py:1725] Using max model len 8192
+INFO 09-23 19:38:02 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 4096 S= 8192 mixed    6643.0 us prefill   6131.5 us
+INFO 09-23 19:38:03 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:03 [model.py:1725] Using max model len 8192
+INFO 09-23 19:38:03 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 4096 S= 8192 mixed    6764.6 us prefill   6131.5 us
+INFO 09-23 19:38:04 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:04 [model.py:1725] Using max model len 8192
+INFO 09-23 19:38:04 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 4096 S= 8192 mixed    6883.1 us prefill   6131.5 us
+INFO 09-23 19:38:04 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:04 [model.py:1725] Using max model len 8192
+INFO 09-23 19:38:04 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 4096 S= 8192 mixed    7202.7 us prefill   6131.5 us
+INFO 09-23 19:38:05 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:05 [model.py:1725] Using max model len 8192
+INFO 09-23 19:38:05 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 4096 S= 8192 mixed    7832.1 us prefill   6131.5 us
+INFO 09-23 19:38:05 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:05 [model.py:1725] Using max model len 8192
+INFO 09-23 19:38:05 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 4096 S= 8192 mixed    9076.6 us prefill   6131.5 us
+INFO 09-23 19:38:06 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:06 [model.py:1725] Using max model len 8192
+INFO 09-23 19:38:06 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 4096 S= 8192 mixed   11629.3 us prefill   6131.5 us
+INFO 09-23 19:38:07 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:07 [model.py:1725] Using max model len 8192
+INFO 09-23 19:38:07 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 4096 S= 8192 mixed   17654.7 us prefill   6131.5 us
+INFO 09-23 19:38:09 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:09 [model.py:1725] Using max model len 8192
+INFO 09-23 19:38:09 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 256 C= 4096 S= 8192 mixed   29756.1 us prefill   6131.5 us
+INFO 09-23 19:38:11 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:11 [model.py:1725] Using max model len 8193
+INFO 09-23 19:38:11 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   1 C= 8192 S= 8192 mixed    6730.4 us prefill   6131.5 us
+INFO 09-23 19:38:12 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:12 [model.py:1725] Using max model len 8193
+INFO 09-23 19:38:12 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   2 C= 8192 S= 8192 mixed    6872.2 us prefill   6131.5 us
+INFO 09-23 19:38:13 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:13 [model.py:1725] Using max model len 8193
+INFO 09-23 19:38:13 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   4 C= 8192 S= 8192 mixed    7136.1 us prefill   6131.5 us
+INFO 09-23 19:38:13 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:13 [model.py:1725] Using max model len 8193
+INFO 09-23 19:38:13 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=   8 C= 8192 S= 8192 mixed    7735.2 us prefill   6131.5 us
+INFO 09-23 19:38:14 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:14 [model.py:1725] Using max model len 8193
+INFO 09-23 19:38:14 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  16 C= 8192 S= 8192 mixed    8916.6 us prefill   6131.5 us
+INFO 09-23 19:38:15 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:15 [model.py:1725] Using max model len 8193
+INFO 09-23 19:38:15 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  32 C= 8192 S= 8192 mixed   11219.2 us prefill   6131.5 us
+INFO 09-23 19:38:16 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:16 [model.py:1725] Using max model len 8193
+INFO 09-23 19:38:16 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B=  64 C= 8192 S= 8192 mixed   17140.9 us prefill   6131.5 us
+INFO 09-23 19:38:17 [model.py:598] Resolved architecture: Qwen3ForCausalLM
+INFO 09-23 19:38:17 [model.py:1725] Using max model len 8193
+INFO 09-23 19:38:17 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+B= 128 C= 8192 S= 8192 mixed   29053.5 us prefill   6131.5 us
+wrote 318 mixed_decode_attention rows into /mnt/n0n1/kyb/collect/rtx_a6000/mixed/pkg

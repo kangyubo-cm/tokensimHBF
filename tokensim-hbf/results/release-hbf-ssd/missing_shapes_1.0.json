@@ -1,0 +1,186 @@
+{
+  "group_count": 4,
+  "shape_count": 37,
+  "query_count": 37,
+  "per_table": {
+    "elementwise": {
+      "groups": 4,
+      "shapes": 37,
+      "queries": 37
+    }
+  },
+  "groups": [
+    {
+      "table": "elementwise",
+      "key": {
+        "op_name": "rmsnorm",
+        "dtype": "bf16"
+      },
+      "axes": {
+        "hidden_size": [
+          128,
+          5120
+        ],
+        "num_tokens": [
+          7,
+          448
+        ]
+      },
+      "query_count": 19,
+      "shape_count": 19,
+      "kinds": {
+        "table_absent": 19
+      },
+      "reason": "table has no rows in this package",
+      "examples": [
+        {
+          "op_name": "rmsnorm",
+          "dtype": "bf16",
+          "num_tokens": 448,
+          "hidden_size": 5120
+        },
+        {
+          "op_name": "rmsnorm",
+          "dtype": "bf16",
+          "num_tokens": 448,
+          "hidden_size": 1024
+        },
+        {
+          "op_name": "rmsnorm",
+          "dtype": "bf16",
+          "num_tokens": 448,
+          "hidden_size": 128
+        }
+      ]
+    },
+    {
+      "table": "elementwise",
+      "key": {
+        "op_name": "residual_add",
+        "dtype": "bf16"
+      },
+      "axes": {
+        "hidden_size": [
+          5120,
+          5120
+        ],
+        "num_tokens": [
+          13,
+          448
+        ]
+      },
+      "query_count": 6,
+      "shape_count": 6,
+      "kinds": {
+        "table_absent": 6
+      },
+      "reason": "table has no rows in this package",
+      "examples": [
+        {
+          "op_name": "residual_add",
+          "dtype": "bf16",
+          "num_tokens": 448,
+          "hidden_size": 5120
+        },
+        {
+          "op_name": "residual_add",
+          "dtype": "bf16",
+          "num_tokens": 343,
+          "hidden_size": 5120
+        },
+        {
+          "op_name": "residual_add",
+          "dtype": "bf16",
+          "num_tokens": 14,
+          "hidden_size": 5120
+        }
+      ]
+    },
+    {
+      "table": "elementwise",
+      "key": {
+        "op_name": "rope",
+        "dtype": "bf16"
+      },
+      "axes": {
+        "hidden_size": [
+          1152,
+          1152
+        ],
+        "num_tokens": [
+          13,
+          448
+        ]
+      },
+      "query_count": 6,
+      "shape_count": 6,
+      "kinds": {
+        "table_absent": 6
+      },
+      "reason": "table has no rows in this package",
+      "examples": [
+        {
+          "op_name": "rope",
+          "dtype": "bf16",
+          "num_tokens": 448,
+          "hidden_size": 1152
+        },
+        {
+          "op_name": "rope",
+          "dtype": "bf16",
+          "num_tokens": 343,
+          "hidden_size": 1152
+        },
+        {
+          "op_name": "rope",
+          "dtype": "bf16",
+          "num_tokens": 14,
+          "hidden_size": 1152
+        }
+      ]
+    },
+    {
+      "table": "elementwise",
+      "key": {
+        "op_name": "swiglu",
+        "dtype": "bf16"
+      },
+      "axes": {
+        "hidden_size": [
+          3200,
+          3200
+        ],
+        "num_tokens": [
+          13,
+          448
+        ]
+      },
+      "query_count": 6,
+      "shape_count": 6,
+      "kinds": {
+        "table_absent": 6
+      },
+      "reason": "table has no rows in this package",
+      "examples": [
+        {
+          "op_name": "swiglu",
+          "dtype": "bf16",
+          "num_tokens": 448,
+          "hidden_size": 3200
+        },
+        {
+          "op_name": "swiglu",
+          "dtype": "bf16",
+          "num_tokens": 343,
+          "hidden_size": 3200
+        },
+        {
+          "op_name": "swiglu",
+          "dtype": "bf16",
+          "num_tokens": 14,
+          "hidden_size": 3200
+        }
+      ]
+    }
+  ]
+}
