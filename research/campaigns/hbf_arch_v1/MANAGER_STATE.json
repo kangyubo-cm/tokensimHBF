@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "session1 correct M5 source precision/accounting/indexer communication/compressor dataflow/placement as one batch; session2 final pending-only M3 optimized binding/guard. Existing24case workers stay untouched; no M5 pilot/formal until corrected.",
+  "next_action": "session2 execute exact pending-only M3 controller handoff preserving24running workers; verify receipt; session1M5 concentrated corrections. No worker stop/restart allowed; prefix-on128mandatory.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-24T22:12:34.477678+00:00",
+  "updated_at": "2026-09-24T22:26:03.434913+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -337,7 +337,7 @@
       "profiled_python_call_s": 6.533
     },
     "implementation_owner": "session1",
-    "deployment_state": "Only never-started cases may adopt optimized release. Current running cases remain immutable and uninterrupted.",
+    "deployment_state": "pending-only M3 cutover approved, await execution receipt; no worker signals or started-case changes",
     "deployment_planning": "Earlier plan to terminate or restart unfinished M1/M2 is explicitly withdrawn and must not execute. session2 prepares pending-only M3 replacement under sole dispatcher lock, preserving all running worker PIDs/attempts/outputs; halt if any target has begun.",
     "source_commit": "41b786b2fc93da6a90d469644cfa045020c4821f",
     "review": "reviews/ROUTE_CACHE_CORE_REVIEW.json",
@@ -350,6 +350,8 @@
       "only_never_started": true,
       "running_M1_M2_ledgers_remain_unchanged": true,
       "unrelated_1B_M1_M2_max_object_bound_change": "historical metadata note, outside this pending-only deployment; no M1/M2 rebinding"
-    }
+    },
+    "scientific_approval": "approvals/m3_prefix_off_5f6464b_routecache.json",
+    "operation_approval": "approvals/m3_pending_only_routecache_operation.json"
   }
 }
