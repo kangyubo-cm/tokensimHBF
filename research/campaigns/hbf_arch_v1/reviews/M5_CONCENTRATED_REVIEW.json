@@ -1,0 +1,59 @@
+{
+  "reviewer": "manager",
+  "reviewed_utc": "2026-09-24T22:12:34.477678+00:00",
+  "source_commits": [
+    "5da9632",
+    "5572e13",
+    "39eab7b"
+  ],
+  "state": "changes_required_before_M5_pilot_or_formal",
+  "scope": "Single concentrated review of M5 source geometry, counter/precision/communication and finite-memory execution",
+  "primary_source": "/home/kyb/HBFidea/session1/tmp/m5_official/inference_model.py at60d8d70770c6776ff598c94bb586a859a38244f1",
+  "findings": [
+    {
+      "id": "M5-R1",
+      "location": "latency/sparse_attention.py calling _moe_layers_stratified",
+      "issue": "Caller does not establishL work scale while helper divides byL; MoE work counters undercount43-fold",
+      "fix": "Make accounting scale unambiguous and verify independent matrix work totals"
+    },
+    {
+      "id": "M5-R2",
+      "source_lines": [
+        108,
+        118
+      ],
+      "issue": "Expert weightsFP4 use FP8 activations in source; candidate labels/costs FP4 activation pack and double-FP4 pipe",
+      "fix": "Separate stored FP4 from W4A8 compute and activation/conversion bytes"
+    },
+    {
+      "id": "M5-R3",
+      "source_lines": [
+        420,
+        430
+      ],
+      "issue": "Missing index_score TP all-reduce before top-k; generic output collectives are insufficient",
+      "fix": "Correct per-phase payload/dtype/time, bounded score workspace, ordering; check source F32 row-parallel collectives too"
+    },
+    {
+      "id": "M5-R4",
+      "source_lines": [
+        343,
+        376
+      ],
+      "issue": "Whole compressor-state read/write and full ratio pooling charged every token; dependent compute priced before data fetch and separately charged primary reads; fixed50/50 window/history budget",
+      "fix": "Exact partial/boundary/overlap update work, data-ready phase budgets, bounded current-group reuse, work-proportional split"
+    },
+    {
+      "id": "M5-R5",
+      "location": "sparse_moe_memory.py _append_history and _selected_compressed",
+      "issue": "History written to one request/layer stack but read by balancing over8stacks; single1024B cold group can read8pages on wrong stacks",
+      "fix": "Consistent declared placement and page-bounded DMA on correct resources"
+    }
+  ],
+  "nonblocking_policy_notes": [
+    "Conservative full-history reservation must be labeled reserved rather thanlive footprint",
+    "History cache granularity tied to8MiB weight tile is a policy assumption, not intrinsic model I/O",
+    "A0/A1 remain unsupported; no current approved worker affected"
+  ],
+  "next": "session1 one correction batch with targeted source-formula/boundary/TP/placement checks, then manager delta review; reuse unchanged source/header and earlier model evidence"
+}

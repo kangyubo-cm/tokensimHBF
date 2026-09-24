@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "session2 final pending-only M3 optimized candidate and hold/recovery/no-overlap fixture; manager exact approval then pending-only controller handoff preserving every active case. session1 continuesM5. No worker termination or started-case rerun authorized; prefix-on128 mandatory.",
+  "next_action": "session1 correct M5 source precision/accounting/indexer communication/compressor dataflow/placement as one batch; session2 final pending-only M3 optimized binding/guard. Existing24case workers stay untouched; no M5 pilot/formal until corrected.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-24T21:31:36.507052+00:00",
+  "updated_at": "2026-09-24T22:12:34.477678+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -193,12 +193,18 @@
     "models": [
       "M5"
     ],
-    "source_commit": "5da9632",
+    "source_commit": "39eab7b",
     "worktree": "/home/kyb/HBFidea/session1/code",
     "checkpoint": "/home/kyb/HBFidea/session1/reports/M5_SOURCE_CHECKPOINT.md",
-    "review_state": "groundwork_only_not_runnable; wait complete batch, do not independently approve tiny groundwork",
+    "review_state": "M5_concentrated_changes_requested",
     "follow_up_owner": "session1",
-    "mapping": "TP4 DP2 EP1 explicit research repartition, not official EP-like layout"
+    "mapping": "TP4 DP2 EP1 explicit research repartition, not official EP-like layout",
+    "source_commits": [
+      "5da9632",
+      "5572e13",
+      "39eab7b"
+    ],
+    "review": "reviews/M5_CONCENTRATED_REVIEW.json"
   },
   "queue_next_batch_work": {
     "owner": "session2",
