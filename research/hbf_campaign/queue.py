@@ -63,6 +63,20 @@ def _process_identity(pid: int) -> tuple[int, int, str] | None:
         return None
 
 
+def _pidfd_for_identity(pid: int, start_ticks: int, uid: int) -> int | None:
+    if not hasattr(os, "pidfd_open") or not hasattr(signal, "pidfd_send_signal"):
+        return None
+    try:
+        fd = os.pidfd_open(pid)
+    except OSError:
+        return None
+    current = _process_identity(pid)
+    if current is None or current[:2] != (start_ticks, uid):
+        os.close(fd)
+        return None
+    return fd
+
+
 @dataclass
 class Active:
     run_key: str
@@ -75,6 +89,7 @@ class Active:
     lease: Path
     reservation_bytes: int
     started_epoch_s: float
+    pidfd: int | None = None
     termination_sent_epoch_s: float | None = None
     max_observed_rss_bytes: int = 0
 
@@ -240,7 +255,8 @@ class DispatchQueue:
                                           Path(row["output_dir"]),
                                           self.root / "leases" / f"{key}.json",
                                           self.initial_reservation_bytes,
-                                          row["started_epoch_s"] or time.time())
+                                          row["started_epoch_s"] or time.time(),
+                                          pidfd=_pidfd_for_identity(row["pid"], row["pid_start_ticks"], row["uid"]))
             else:
                 self._finish(key, None, default_reason="dead worker or process identity mismatch")
 
@@ -316,7 +332,24 @@ class DispatchQueue:
             if updated.rowcount != 1:
                 raise RuntimeError("task was no longer pending at dispatch")
         self.active[key] = Active(key, cid, process.pid, ticks, uid, process,
-                                  output, lease, reservation, now)
+                                  output, lease, reservation, now,
+                                  pidfd=_pidfd_for_identity(process.pid, ticks, uid))
+
+    def _signal_verified(self, active: Active, sig: signal.Signals,
+                         row: sqlite3.Row) -> bool:
+        if not self._matches_task(row):
+            return False
+        try:
+            if active.pidfd is not None:
+                signal.pidfd_send_signal(active.pidfd, sig)
+            else:
+                # Fallback on kernels without pidfd: recheck just before use.
+                if not self._matches_task(row):
+                    return False
+                os.kill(active.pid, sig)
+            return True
+        except ProcessLookupError:
+            return False
 
     def _finish(self, key: str, returncode: int | None,
                 default_reason: str | None = None,
@@ -367,12 +400,16 @@ class DispatchQueue:
                 self._finish(key, process.returncode if process is not None else None,
                              default_reason="worker ended after timeout signal" if forced else None,
                              forced_state=forced)
+                if active.pidfd is not None:
+                    os.close(active.pidfd)
                 del self.active[key]
                 continue
             row = self.db.execute("SELECT * FROM tasks_v2 WHERE run_key=?", (key,)).fetchone()
             if not self._matches_task(row):
                 self._finish(key, None, default_reason="process identity changed; no signal sent",
                              forced_state="failed")
+                if active.pidfd is not None:
+                    os.close(active.pidfd)
                 del self.active[key]
                 continue
             active.max_observed_rss_bytes = max(active.max_observed_rss_bytes, _rss_bytes(active.pid))
@@ -385,11 +422,11 @@ class DispatchQueue:
             progress = active.output / "progress.json"
             progress_age = time.time() - progress.stat().st_mtime if progress.exists() else time.time() - active.started_epoch_s
             if progress_age > self.stale_progress_s and active.termination_sent_epoch_s is None:
-                os.kill(active.pid, signal.SIGTERM)
-                active.termination_sent_epoch_s = time.time()
+                if self._signal_verified(active, signal.SIGTERM, row):
+                    active.termination_sent_epoch_s = time.time()
             elif (active.termination_sent_epoch_s is not None
                   and time.time() - active.termination_sent_epoch_s > 120):
-                os.kill(active.pid, signal.SIGKILL)
+                self._signal_verified(active, signal.SIGKILL, row)
 
     def _pending(self) -> list[str]:
         return [row["run_key"] for row in self.db.execute(
@@ -436,6 +473,10 @@ class DispatchQueue:
             time.sleep(self.poll_s)
 
     def close(self) -> None:
+        for active in self.active.values():
+            if active.pidfd is not None:
+                os.close(active.pidfd)
+                active.pidfd = None
         self.db.close()
         fcntl.flock(self.lock_handle, fcntl.LOCK_UN)
         self.lock_handle.close()

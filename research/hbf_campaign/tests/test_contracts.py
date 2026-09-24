@@ -57,6 +57,7 @@ class ContractTests(unittest.TestCase):
         case["code"]["dirty"] = False
         for item in (case["model"], case["architecture"], case["fabric"]):
             item["profile_sha256"] = "b" * 64
+        case["model"]["revision"] = "source-config-commit"
         case["runtime"]["model_psla_sha256"] = "b" * 64
         case["runtime"]["cluster_sha256"] = "b" * 64
         case["tensor_residency_ledger"]["sha256"] = "b" * 64
