@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import random
+import math
 from collections import Counter
 from dataclasses import replace
 from typing import Any
@@ -71,14 +72,79 @@ class ExpertRouting:
         self._synthetic_cache: dict[int, dict[int, int]] = {}
         self._normalized_cache: dict[int, dict[int, int]] = {}
 
-    def histogram_for_step(self, requests: list[Request]) -> dict[int, int]:
+    def histogram_for_step(self, requests: list[Request], layer_index: int | None = None) -> dict[int, int]:
         histogram: dict[int, int] = {}
         if not self.moe_config.enabled or not requests:
             return histogram
         for request in requests:
-            request_histogram = self._request_histogram(request)
+            has_supplied = any(getattr(request, key, None) is not None for key in (
+                "prefill_expert_histogram" if request.is_prefill else "decode_expert_histogram",
+                "expert_histogram",
+            ))
+            request_histogram = (
+                self._stratified_request_histogram(request, layer_index or 0)
+                if self.routing_config.synthetic_mode == "token_layer_stratified" and not has_supplied
+                else self._request_histogram(request)
+            )
             for expert_id, count in request_histogram.items():
                 histogram[expert_id] = histogram.get(expert_id, 0) + count
+        return histogram
+
+    @staticmethod
+    def _mix64(value: int) -> int:
+        mask = (1 << 64) - 1
+        value = (value + 0x9E3779B97F4A7C15) & mask
+        value = ((value ^ (value >> 30)) * 0xBF58476D1CE4E5B9) & mask
+        value = ((value ^ (value >> 27)) * 0x94D049BB133111EB) & mask
+        return value ^ (value >> 31)
+
+    def _affine_route(self, request_id: int, layer_index: int, group: int) -> tuple[int, int]:
+        experts = self.moe_config.num_experts
+        seed = self.routing_config.seed
+        value = self._mix64(
+            seed ^ (request_id * 0xD1B54A32D192ED03)
+            ^ (layer_index * 0xABC98388FB8FAC03)
+            ^ (group * 0x8CB92BA72F3D8DD7)
+        )
+        offset = value % experts
+        step = (value >> 32) % experts or 1
+        while math.gcd(step, experts) != 1:
+            step = (step + 1) % experts or 1
+        return step, offset
+
+    def _stratified_request_histogram(self, request: Request, layer_index: int) -> dict[int, int]:
+        """Stable top-k stream, cheap to aggregate over long prefill chunks.
+
+        An affine permutation of expert IDs changes by request/layer and by
+        groups of ceil(E/k) token positions. Every token gets k distinct
+        experts. Full groups cover all E once, plus at most k-1 repeated
+        slots when E is not divisible by k. Chunk boundaries do not affect it.
+        """
+        experts = self.moe_config.num_experts
+        top_k = self.moe_config.num_experts_per_tok
+        group_tokens = math.ceil(experts / top_k)
+        start = int(request.num_computed_tokens)
+        end = start + self._step_token_count(request)
+        histogram: dict[int, int] = {}
+        complete_groups = 0
+        for group in range(start // group_tokens, (end - 1) // group_tokens + 1):
+            lo = max(start - group * group_tokens, 0)
+            hi = min(end - group * group_tokens, group_tokens)
+            stride, offset = self._affine_route(request.id, layer_index, group)
+            if lo == 0 and hi == group_tokens:
+                complete_groups += 1
+                for slot in range(group_tokens * top_k - experts):
+                    expert = (stride * slot + offset) % experts
+                    histogram[expert] = histogram.get(expert, 0) + 1
+                continue
+            for token in range(lo, hi):
+                for choice in range(top_k):
+                    slot = (token * top_k + choice) % experts
+                    expert = (stride * slot + offset) % experts
+                    histogram[expert] = histogram.get(expert, 0) + 1
+        if complete_groups:
+            for expert in range(experts):
+                histogram[expert] = histogram.get(expert, 0) + complete_groups
         return histogram
 
     def _request_histogram(self, request: Request) -> dict[int, int]:

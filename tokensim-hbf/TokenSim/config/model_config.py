@@ -26,6 +26,10 @@ from TokenSim.moe.config import MoEModelConfig
 
 GATED_ACTIVATIONS = {"swiglu", "geglu", "reglu"}
 ACTIVATIONS = GATED_ACTIVATIONS | {"gelu", "relu", "silu"}
+MODULE_DTYPE_ROLES = {
+    "attention", "gdn_large", "gdn_gate", "routed_expert",
+    "shared_expert", "router", "embedding", "lm_head",
+}
 
 
 @dataclass(frozen=True)
@@ -73,6 +77,9 @@ class ModelSpec:
     ffn_types: tuple[str, ...] = ()
     linear_attention: LinearAttentionSpec | None = None
     weight_components: tuple[WeightComponentSpec, ...] = ()
+    module_dtypes: Mapping[str, str] = field(default_factory=dict)
+    shared_expert_intermediate_size: int = 0
+    explicit_shared_expert_runtime: bool = False
     aliases: tuple[str, ...] = ()
     moe: MoEModelConfig = field(default_factory=MoEModelConfig)
     sources: Mapping[str, Mapping[str, Any]] = field(default_factory=dict)
@@ -104,6 +111,8 @@ class ModelSpec:
             raise ConfigurationError(
                 f"model {self.model_id!r}: activation must be one of {sorted(ACTIVATIONS)}"
             )
+        if self.shared_expert_intermediate_size < 0:
+            raise ConfigurationError("shared_expert_intermediate_size must be non-negative")
         object.__setattr__(self, "dtype", normalize_dtype(self.dtype))
         object.__setattr__(
             self,
@@ -111,6 +120,12 @@ class ModelSpec:
             normalize_dtype(self.activation_dtype or self.dtype),
         )
         object.__setattr__(self, "kv_cache_dtype", normalize_dtype(self.kv_cache_dtype))
+        unknown_roles = sorted(set(self.module_dtypes) - MODULE_DTYPE_ROLES)
+        if unknown_roles:
+            raise ConfigurationError(f"model {self.model_id!r}: unknown module dtype roles {unknown_roles}")
+        object.__setattr__(self, "module_dtypes", {
+            role: normalize_dtype(dtype) for role, dtype in self.module_dtypes.items()
+        })
         if not self.display_name:
             object.__setattr__(self, "display_name", self.model_id)
         self._normalize_layers()
@@ -277,6 +292,10 @@ class ModelSpec:
     def moe_intermediate_size(self) -> int:
         return int(self.moe.moe_intermediate_size or self.intermediate_size)
 
+    @property
+    def shared_expert_width(self) -> int:
+        return self.shared_expert_intermediate_size or self.moe_intermediate_size
+
     def moe_layer_indices(self) -> list[int]:
         return self.moe.moe_layer_indices(self.num_layers) if self.is_moe else []
 
@@ -286,6 +305,10 @@ class ModelSpec:
     @property
     def names(self) -> tuple[str, ...]:
         return (self.model_id, self.display_name, *self.aliases)
+
+    def module_dtype(self, role: str) -> str:
+        """Effective storage/compute format of a named projection family."""
+        return self.module_dtypes.get(role, self.dtype)
 
     # -- parameter accounting --------------------------------------------
 
@@ -407,6 +430,9 @@ class ModelSpec:
             weight_components=tuple(
                 WeightComponentSpec.from_mapping(item) for item in (raw.get("weight_components") or ())
             ),
+            module_dtypes=dict(raw.get("module_dtypes") or {}),
+            shared_expert_intermediate_size=int(raw.get("shared_expert_intermediate_size", 0) or 0),
+            explicit_shared_expert_runtime=bool(raw.get("explicit_shared_expert_runtime", False)),
             aliases=tuple(str(alias) for alias in raw.get("aliases", [])),
             moe=moe,
             sources={str(k): dict(v) for k, v in (raw.get("sources") or {}).items()},
@@ -456,6 +482,9 @@ class ModelSpec:
             "is_moe": self.is_moe,
             "total_params": self.total_params(),
             "weight_components": [component.to_dict() for component in self.weight_components],
+            "module_dtypes": dict(self.module_dtypes),
+            "shared_expert_intermediate_size": self.shared_expert_width,
+            "explicit_shared_expert_runtime": self.explicit_shared_expert_runtime,
         }
 
 
