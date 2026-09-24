@@ -240,22 +240,51 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
 
     def _touch_attention_kv(
         self, req: Any, layer: int, first_token: int, token_count: int, cursor: float,
+        core_budget_s: float,
     ) -> tuple[float, int, int]:
         stack = (req.id + layer) % self.profile.stacks
         read_bytes = first_token * self.kv_bytes_per_token_layer
         write_bytes = token_count * self.kv_bytes_per_token_layer
+        total_io_bytes = read_bytes + write_bytes
+        consumed_io_bytes = 0
+        charged_budget_s = 0.0
+
+        def consume_tile(*, read: int = 0, write: int = 0) -> None:
+            nonlocal cursor, consumed_io_bytes, charged_budget_s
+            amount = read + write
+            consumed_io_bytes += amount
+            tile_budget_s = (
+                core_budget_s - charged_budget_s if consumed_io_bytes == total_io_bytes
+                else core_budget_s * amount / total_io_bytes
+            )
+            # One KV tile is consumed while resident, then the next may evict
+            # it. Online attention keeps only its accumulator in the already
+            # reserved activation workspace, not a full score matrix.
+            cursor = self._consume_phase(
+                cursor, tile_budget_s, "kv_cache", read_bytes=read, write_bytes=write
+            )
+            charged_budget_s += tile_budget_s
+
         for tile in range(math.ceil(first_token / self.kv_tile_tokens)):
             key = ("kv_cache", req.id, layer, tile)
             valid = self.kv_valid_tokens.get(key, 0)
-            if valid <= 0:
+            expected_valid = min(self.kv_tile_tokens, first_token - tile * self.kv_tile_tokens)
+            if valid != expected_valid:
                 raise ConfigurationError(f"missing prior KV for request {req.id} layer {layer} tile {tile}")
-            cursor = self._fetch(stack, key, int(valid * self.kv_bytes_per_token_layer), cursor)
+            tile_bytes = int(valid * self.kv_bytes_per_token_layer)
+            cursor = self._fetch(stack, key, tile_bytes, cursor)
             self.kv_keys_by_request[req.id].add((stack, key))
+            consume_tile(read=tile_bytes)
         first_new = first_token // self.kv_tile_tokens
         last_new = (first_token + token_count - 1) // self.kv_tile_tokens
         for tile in range(first_new, last_new + 1):
             key = ("kv_cache", req.id, layer, tile)
             before_tokens = self.kv_valid_tokens.get(key, 0)
+            expected_before = max(0, first_token - tile * self.kv_tile_tokens)
+            if before_tokens != expected_before:
+                raise ConfigurationError(
+                    f"non-causal KV append for request {req.id} layer {layer} tile {tile}"
+                )
             after_tokens = min(
                 self.kv_tile_tokens,
                 first_token + token_count - tile * self.kv_tile_tokens,
@@ -275,6 +304,9 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             self.initialized_kv.add(key)
             self.kv_keys_by_request[req.id].add((stack, key))
             self.caches[stack].touch(key, dirty=True)
+            consume_tile(write=(after_tokens - before_tokens) * self.kv_bytes_per_token_layer)
+        if consumed_io_bytes != total_io_bytes:
+            raise ConfigurationError("KV streaming did not conserve logical read/write bytes")
         self.stats["logical_kv_read_bytes"] += read_bytes
         self.stats["logical_kv_write_bytes"] += write_bytes
         return cursor, read_bytes, write_bytes
@@ -339,16 +371,16 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                 )
                 core_budget_s = budget["mixer_core_us"] * token_fraction * 1e-6
                 for req, count, position in members:
+                    req_budget_s = core_budget_s * count / token_count
                     if mixer == LINEAR:
                         cursor, reads, writes = self._touch_linear_state(req, layer, cursor)
                     elif mixer == FULL:
-                        cursor, read, written = self._touch_attention_kv(
-                            req, layer, position, count, cursor
+                        cursor, _, _ = self._touch_attention_kv(
+                            req, layer, position, count, cursor, req_budget_s
                         )
-                        reads, writes = {"kv_cache": read}, {"kv_cache": written}
+                        continue  # KV tiles already consumed and charged above.
                     else:
                         raise ConfigurationError(f"unsupported hybrid mixer {mixer!r}")
-                    req_budget_s = core_budget_s * count / token_count
                     tensor_classes = sorted(set(reads) | set(writes))
                     total_io = sum(reads.get(kind, 0) + writes.get(kind, 0)
                                    for kind in tensor_classes)
