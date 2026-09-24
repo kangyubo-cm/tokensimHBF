@@ -56,6 +56,7 @@ def validate_case(case: dict[str, Any], *, formal: bool = False) -> list[str]:
     arch = case.get("architecture") or {}
     trace = case.get("trace") or {}
     serving = case.get("serving") or {}
+    runtime = case.get("runtime") or {}
     code = case.get("code") or {}
     mid, aid, tid = model.get("id"), arch.get("id"), trace.get("id")
     if mid not in MODEL_TP_DP:
@@ -111,6 +112,11 @@ def validate_case(case: dict[str, Any], *, formal: bool = False) -> list[str]:
             key = "plan_sha256" if label == "trace plan" else "profile_sha256"
             if not _sha(item.get(key)):
                 errors.append(f"formal {label} lacks a valid {key}")
+        for key in ("model_psla_sha256", "cluster_sha256"):
+            if not _sha(runtime.get(key)):
+                errors.append(f"formal runtime lacks {key}")
+        if not _sha((case.get("tensor_residency_ledger") or {}).get("sha256")):
+            errors.append("formal case lacks tensor residency ledger SHA256")
         if case.get("capability", {}).get("state") != "supported":
             errors.append("formal case is not marked supported after core review")
     return errors

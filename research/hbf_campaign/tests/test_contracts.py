@@ -32,6 +32,7 @@ class ContractTests(unittest.TestCase):
                 "session_count": n, "open_loop": True, "no_second_scaling": True,
             }
             (folder / f"{tid}_q4_root_v1.jsonl.meta.json").write_text(json.dumps(metadata))
+            (folder / f"{tid}_q4_root_v1.jsonl").write_text("")
         cls.manifest = build_manifest(plans_dir=folder, code_root=Path.cwd(), code_commit="a" * 40)
 
     @classmethod
@@ -56,6 +57,9 @@ class ContractTests(unittest.TestCase):
         case["code"]["dirty"] = False
         for item in (case["model"], case["architecture"], case["fabric"]):
             item["profile_sha256"] = "b" * 64
+        case["runtime"]["model_psla_sha256"] = "b" * 64
+        case["runtime"]["cluster_sha256"] = "b" * 64
+        case["tensor_residency_ledger"]["sha256"] = "b" * 64
         case["capability"]["state"] = "supported"
         case["configuration_sha256"] = digest({k: v for k, v in case.items()
                                                 if k != "configuration_sha256"})
