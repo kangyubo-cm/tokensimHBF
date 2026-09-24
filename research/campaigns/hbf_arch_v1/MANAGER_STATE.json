@@ -31,7 +31,7 @@
     "target_workers": 20,
     "memory_budget_bytes": 192000000000
   },
-  "updated_at": "2026-09-24T15:55:43.816967+00:00",
+  "updated_at": "2026-09-24T15:58:24.907515+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -42,9 +42,9 @@
     "session1": "cd1d1732-f80a-4daf-be78-27bddc391959:2",
     "session2": "0dce0e89-031f-4bc1-9657-d7f30a3a0177:2"
   },
-  "last_review": "reviews/CORE_HOOKS_TESTS.json",
+  "last_review": "reviews/G1_MANIFEST_V1_1_DELTA.json",
   "last_review_disposition": "core hooks integrated; 28 tests passed; draft matrix/source plans passed; GDN2 full weight count corrected",
-  "draft_manifest_file_sha256": "e106de6cde1045f30b2326462b19bd4e3d2af20c7d1962475938727b4caa7737",
+  "draft_manifest_file_sha256": "d4756aeb48d1bc926e2ede74b62a4bd00eb411786f78d080e2ea7e60348cf942",
   "integrated_core_commit": "ba8179423341226322a4211f3fe5664541b88ae0",
   "accepted_source_commits": [
     "4b9e202f4fca107122c8cdb595801841f8b7ac6f",
@@ -52,6 +52,7 @@
     "2936adbf245d58d98561ca7f0b5416400f2afe26",
     "13b4b66e9718615c60b27ee66f7dda68c7bc8d03"
   ],
-  "draft_manifest_note": "e106de draft passed; pending new draft with GDN2 full-weight reference; trace inputs unchanged",
-  "parser_check": "build_parser import and qps=4/prefix=off/stable_hash parse passed"
+  "draft_manifest_note": "v1.1 delta independently reviewed: M4 corrected; draft code identity changed; trace inputs unchanged; formal false",
+  "parser_check": "build_parser import and qps=4/prefix=off/stable_hash parse passed",
+  "draft_manifest_file": "/home/kyb/HBFidea/session2/reports/b200_prefix_off_draft_v1_1_manifest.json"
 }
