@@ -270,7 +270,7 @@ def validate_moe_parallel_config(
         raise ConfigurationError("enable_expert_parallel requires a MoE model config")
 
 
-if __name__ == "__main__":
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser()
 
     parser.add_argument("--sim_time", type=float, default=None)
@@ -507,7 +507,11 @@ if __name__ == "__main__":
         help="Directory holding devices/, topologies/, models/ and operator_data/.",
     )
 
-    args = parser.parse_args()
+    return parser
+
+
+if __name__ == "__main__":
+    args = build_parser().parse_args()
 
     if args.distribution == "burst":
         args.qps = float("inf")
