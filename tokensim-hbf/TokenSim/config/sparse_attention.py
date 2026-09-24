@@ -25,6 +25,7 @@ class SparseAttentionSpec:
     q_lora_rank: int = 0
     o_lora_rank: int = 0
     o_groups: int = 1
+    selection_policy: str = "uniform_page_occupancy"
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "compress_ratios", tuple(int(v) for v in self.compress_ratios))
@@ -47,6 +48,8 @@ class SparseAttentionSpec:
             raise ConfigurationError("sparse indexer layers need a matching compressed cache")
         if self.hash_router_layers > len(self.compress_ratios):
             raise ConfigurationError("hash router layer count exceeds model layers")
+        if self.selection_policy != "uniform_page_occupancy":
+            raise ConfigurationError("unsupported sparse selection policy")
 
     @classmethod
     def from_mapping(cls, raw: Mapping[str, Any]) -> "SparseAttentionSpec":

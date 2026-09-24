@@ -50,7 +50,10 @@ from TokenSim.parallel import ParallelCommunicator
 
 logger = logging.getLogger(__name__)
 
-COMPONENTS = ("gemm", "attention", "moe", "shared_expert", "elementwise", "lm_head", "comm", "overhead")
+COMPONENTS = (
+    "gemm", "attention", "sparse_compressor", "sparse_indexer", "hyperconnection", "conversion",
+    "moe", "shared_expert", "elementwise", "lm_head", "comm", "overhead",
+)
 
 # vLLM V1's default CUDA-graph capture sizes (max_num_seqs=256, compile range
 # up to 512 tokens): a step's token count is padded up to the next size.
@@ -179,7 +182,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
             raise ConfigurationError(
                 f"latency backend 'table_only' requires operator data for device {device.device_id!r}"
             )
-        if model.sparse_attention is not None:
+        if model.sparse_attention is not None and type(self) is OperatorTableLatencyBackend:
             raise ConfigurationError(
                 f"model {model.model_id!r}: compressed sparse attention execution is not yet modeled; "
                 "a sliding-window or generic MLA proxy would omit compressor and indexer work"
@@ -461,7 +464,8 @@ class OperatorTableLatencyBackend(LatencyBackend):
         except ConfigurationError:
             peak = max(v.value for v in device.peak_compute.values())
         work = self._step_work
-        bytes_moved = work["weight_bytes"] + work["kv_bytes"] + work["state_bytes"] + work["activation_bytes"]
+        bytes_moved = (work["weight_bytes"] + work["scale_bytes"] + work["kv_bytes"]
+                       + work["state_bytes"] + work["activation_bytes"])
         utilization = max(
             work["flops"] / (peak * latency_s),
             bytes_moved / (device.memory_bandwidth_bytes_per_s.value * latency_s),
@@ -625,7 +629,9 @@ class OperatorTableLatencyBackend(LatencyBackend):
                 moe_elem_us = norm_us + residual_us
                 moe_us = self._moe_layers(T, requests_list)
                 if model.explicit_shared_expert_runtime and model.moe.num_shared_experts:
-                    shared_width = math.ceil(model.shared_expert_width / self.tp)
+                    shared_width = (model.shared_expert_width
+                                    if model.shared_expert_tp_partition == "replicated"
+                                    else math.ceil(model.shared_expert_width / self.tp))
                     with self._scaled(model.moe.num_shared_experts):
                         shared_layer_us = (
                             self._gemm(T, model.ffn_projection_count * shared_width, h,
@@ -991,7 +997,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
         model = self.model
         if self.expert_placement is None:
             return 0.0
-        if model.moe.routing.synthetic_mode in {"token_layer_stratified", "token_layer_uniform"}:
+        if model.moe.routing.synthetic_mode in {"token_layer_stratified", "token_layer_uniform", "token_hash_then_uniform"}:
             return self._moe_layers_stratified(requests)
         histogram = self.expert_routing.histogram_for_step(requests)
         per_rank_load = self._per_rank_load(histogram)

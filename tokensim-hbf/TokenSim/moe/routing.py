@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import random
 import math
+import hashlib
 import numpy as np
 from collections import Counter
 from dataclasses import replace
@@ -114,7 +115,12 @@ class ExpertRouting:
                 "expert_histogram",
             ))
             mode = self.routing_config.synthetic_mode
-            if not has_supplied and mode == "token_layer_uniform":
+            if not has_supplied and mode == "token_hash_then_uniform":
+                request_histogram = self.synthetic_histogram_for_range(
+                    request, int(request.num_computed_tokens), self._step_token_count(request),
+                    layer_index or 0,
+                )
+            elif not has_supplied and mode == "token_layer_uniform":
                 request_histogram = self._uniform_request_histogram(request, layer_index or 0)
             elif not has_supplied and mode == "token_layer_stratified":
                 request_histogram = self._stratified_request_histogram(request, layer_index or 0)
@@ -200,6 +206,57 @@ class ExpertRouting:
         counts = np.bincount(np.concatenate(picks).astype(np.int64), minlength=experts)
         histogram = {int(expert): int(value) for expert, value in enumerate(counts) if value}
         return cache.put(key, histogram) if cache is not None else histogram
+
+    def synthetic_histogram_for_range(
+        self, request: Request, start: int, count: int, layer_index: int,
+    ) -> dict[int, int]:
+        """Source-graded token-identity hash for early layers; later layers uniform.
+
+        Anonymous trace block hashes preserve repeated synthetic identities,
+        but the checkpoint's actual tid2eid table values and token IDs are not
+        available. This route stream is stable across request batching and TP.
+        """
+        config = self.routing_config
+        if layer_index >= config.hash_router_layers:
+            return self.synthetic_histogram_range(request.id, start, count, layer_index)
+        if count <= 0:
+            return {}
+        histogram: Counter[int] = Counter()
+        experts = self.moe_config.num_experts
+        top_k = self.moe_config.num_experts_per_tok
+        for position in range(start, start + count):
+            token_id = self.synthetic_token_id(request, position)
+            base = self._mix64(token_id ^ (layer_index * 0xABC98388FB8FAC03) ^ config.seed)
+            chosen: set[int] = set()
+            for choice in range(top_k):
+                attempt = 0
+                while True:
+                    expert = self._mix64(base ^ (choice * 0x9E3779B97F4A7C15)
+                                         ^ (attempt * 0xBF58476D1CE4E5B9)) % experts
+                    if expert not in chosen:
+                        chosen.add(expert)
+                        histogram[expert] += 1
+                        break
+                    attempt += 1
+        return dict(histogram)
+
+    def synthetic_token_id(self, request: Request, position: int) -> int:
+        """Stable pseudo token identity from a trace block hash and offset."""
+        config = self.routing_config
+        if config.synthetic_vocab_size < 1:
+            raise WorkloadValidationError("synthetic token identity needs a positive vocabulary size")
+        block_index, offset = divmod(position, request.block_size)
+        if position < request.prefill_len and request.hash_ids and block_index < len(request.hash_ids):
+            identity = f"prompt:{request.hash_ids[block_index]}"
+        elif (position >= request.prefill_len and request.output_hash_ids
+              and (position - request.prefill_len) // request.block_size < len(request.output_hash_ids)):
+            out_index = (position - request.prefill_len) // request.block_size
+            identity = f"output:{request.output_hash_ids[out_index]}"
+            offset = (position - request.prefill_len) % request.block_size
+        else:
+            identity = f"request:{request.id}:block:{block_index}"
+        digest = int.from_bytes(hashlib.sha256(identity.encode()).digest()[:8], "big")
+        return self._mix64(digest ^ offset ^ config.seed) % config.synthetic_vocab_size
 
     def _affine_route(self, request_id: int, layer_index: int, group: int) -> tuple[int, int]:
         experts = self.moe_config.num_experts

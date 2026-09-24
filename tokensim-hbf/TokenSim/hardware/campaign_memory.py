@@ -125,7 +125,7 @@ class HbfSramMemorySystem:
 
     def __init__(self, profile: MemorySystemProfile, model: ModelSpec, device: DeviceSpec,
                  *, tensor_parallel_size: int = 1, pipeline_parallel_size: int = 1,
-                 _hybrid_moe_path: bool = False) -> None:
+                 _hybrid_moe_path: bool = False, _sparse_moe_path: bool = False) -> None:
         profile.validate()
         if device.device_id != profile.device_id:
             raise ConfigurationError("memory profile device_id does not match worker device")
@@ -147,7 +147,11 @@ class HbfSramMemorySystem:
         if (device.tier_for("weights"), device.tier_for("kv_cache"),
                 device.tier_for("linear_state")) != ("hbf", "hbf", "hbf"):
             raise ConfigurationError("this HBF path requires weights/KV/state backed by hbf")
-        if _hybrid_moe_path:
+        if _sparse_moe_path:
+            if (pipeline_parallel_size != 1 or not model.is_moe
+                    or model.sparse_attention is None):
+                raise ConfigurationError("sparse HBF path needs PP=1 and compressed sparse MoE")
+        elif _hybrid_moe_path:
             if (pipeline_parallel_size != 1 or not model.is_moe or not model.is_hybrid
                     or model.linear_attention is None
                     or model.linear_attention.kind not in {"gdn", "kda"}):
@@ -190,19 +194,33 @@ class HbfSramMemorySystem:
         self.caches = [FiniteLRUCache(initial_capacity) for _ in range(profile.stacks)]
         self.initialized_states: set[tuple[str, int, int]] = set()
         spec = model.linear_attention
-        _, local_value_heads = spec.local(tensor_parallel_size)
-        self.matrix_state_bytes_per_layer = math.ceil(
-            local_value_heads * spec.head_k_dim * spec.head_v_dim * dtype_bytes(spec.state_dtype)
-        )
-        self.conv_state_bytes_per_layer = math.ceil(
-            spec.conv_channel_count(tensor_parallel_size) * max(0, spec.conv_kernel - 1)
-            * dtype_bytes(model.activation_dtype)
-        )
+        if spec is not None:
+            _, local_value_heads = spec.local(tensor_parallel_size)
+            self.matrix_state_bytes_per_layer = math.ceil(
+                local_value_heads * spec.head_k_dim * spec.head_v_dim * dtype_bytes(spec.state_dtype)
+            )
+            self.conv_state_bytes_per_layer = math.ceil(
+                spec.conv_channel_count(tensor_parallel_size) * max(0, spec.conv_kernel - 1)
+                * dtype_bytes(model.activation_dtype)
+            )
+        else:
+            self.matrix_state_bytes_per_layer = 0
+            self.conv_state_bytes_per_layer = 0
         self.state_bytes_per_layer = self.matrix_state_bytes_per_layer + self.conv_state_bytes_per_layer
         # Two hidden buffers persist while this token tile crosses all layers.
         # GDN2 projections and SwiGLU FFN temporaries have disjoint lifetimes;
         # reserve the larger live phase, including the FFN down-output tile.
-        linear_temporaries = model.linear_attention.input_projection_features(tensor_parallel_size)
+        if spec is not None:
+            linear_temporaries = spec.input_projection_features(tensor_parallel_size)
+        elif model.sparse_attention is not None:
+            sparse = model.sparse_attention
+            linear_temporaries = (
+                sparse.hyperconnection_streams * model.hidden_size
+                + math.ceil(model.num_attention_heads / tensor_parallel_size) * model.head_dim
+                + math.ceil(sparse.indexer_dim * model.num_attention_heads / tensor_parallel_size)
+            )
+        else:
+            linear_temporaries = 0
         ffn_temporaries = (
             model.ffn_projection_count * model.intermediate_size + model.hidden_size
         )
@@ -436,7 +454,12 @@ class HbfSramMemorySystem:
         self._record_near_occupancy()
         cursor = self._writeback(stack, evicted, ready_s)
         tensor_class = (
-            key[0] if key[0] in {"linear_state", "convolution_state", "kv_cache", "expert_weights"}
+            key[0] if key[0] in {
+                "linear_state", "convolution_state", "kv_cache", "expert_weights",
+                "window_kv", "compressed_kv", "indexer_cache",
+                "compressor_state", "indexer_compressor_state",
+                "hash_table",
+            }
             else "weights"
         )
         return cursor if zero_fill else self._transfer(stack, "read", bytes_, cursor, tensor_class)

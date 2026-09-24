@@ -37,7 +37,7 @@ COMPONENTS = {
     "shared_expert_fp8": ("shared_expert", "shared_ffn", "replicated", "fp8_block"),
     "router_weights_bf16": ("router", "router", "replicated", "bf16"),
     "router_bias_fp32": ("router", "router", "replicated", "fp32"),
-    "hash_route_table_i64": ("router", "router", "replicated", "int64"),
+    "hash_route_table_i64": ("hash_table", "router", "replicated", "int64"),
     "attn_q_a_fp8": ("attention_layers", "mixer_pre", "replicated", "fp8_block"),
     "attn_q_b_fp8": ("attention_layers", "mixer_pre", "sharded", "fp8_block"),
     "attn_kv_fp8": ("attention_layers", "mixer_pre", "replicated", "fp8_block"),
@@ -45,14 +45,17 @@ COMPONENTS = {
     "attn_o_b_fp8": ("attention_layers", "mixer_post", "sharded", "fp8_block"),
     "attn_norms_bf16": ("normalization", "mixer_pre", "replicated", "bf16"),
     "attn_sink_fp32": ("attention_layers", "mixer_core", "sharded", "fp32"),
-    "compressor_weights_bf16": ("attention_layers", "mixer_core", "replicated", "bf16"),
-    "compressor_norm_bf16": ("normalization", "mixer_core", "replicated", "bf16"),
-    "compressor_ape_fp32": ("attention_layers", "mixer_core", "replicated", "fp32"),
-    "indexer_q_fp8": ("attention_layers", "mixer_core", "sharded", "fp8_block"),
-    "indexer_score_bf16": ("attention_layers", "mixer_core", "sharded", "bf16"),
-    "indexer_compressor_weights_bf16": ("attention_layers", "mixer_core", "replicated", "bf16"),
-    "indexer_compressor_norm_bf16": ("normalization", "mixer_core", "replicated", "bf16"),
-    "indexer_compressor_ape_fp32": ("attention_layers", "mixer_core", "replicated", "fp32"),
+    "compressor_r4_weights_bf16": ("attention_layers", "compressor", "replicated", "bf16"),
+    "compressor_r128_weights_bf16": ("attention_layers", "compressor", "replicated", "bf16"),
+    "compressor_r4_norm_bf16": ("normalization", "compressor", "replicated", "bf16"),
+    "compressor_r128_norm_bf16": ("normalization", "compressor", "replicated", "bf16"),
+    "compressor_r4_ape_fp32": ("attention_layers", "compressor", "replicated", "fp32"),
+    "compressor_r128_ape_fp32": ("attention_layers", "compressor", "replicated", "fp32"),
+    "indexer_q_fp8": ("attention_layers", "indexer", "sharded", "fp8_block"),
+    "indexer_score_bf16": ("attention_layers", "indexer", "sharded", "bf16"),
+    "indexer_compressor_weights_bf16": ("attention_layers", "indexer", "replicated", "bf16"),
+    "indexer_compressor_norm_bf16": ("normalization", "indexer", "replicated", "bf16"),
+    "indexer_compressor_ape_fp32": ("attention_layers", "indexer", "replicated", "fp32"),
     "block_norms_bf16": ("normalization", "mixer_pre", "replicated", "bf16"),
     "hc_attn_mixer_fp32": ("per_layer", "mixer_pre", "replicated", "fp32"),
     "hc_ffn_mixer_fp32": ("per_layer", "router", "replicated", "fp32"),
@@ -114,12 +117,13 @@ def _component_for(name: str, ratio: tuple[int, ...]) -> tuple[str, int | None]:
         if ratio[layer] == 0:
             raise ValueError("compressor tensor on noncompressed M5 layer")
         part = part.removeprefix("compressor.")
+        prefix = "compressor_r4_" if ratio[layer] == 4 else "compressor_r128_"
         if part in {"wkv.weight", "wgate.weight"}:
-            return "compressor_weights_bf16", layer
+            return prefix + "weights_bf16", layer
         if part == "norm.weight":
-            return "compressor_norm_bf16", layer
+            return prefix + "norm_bf16", layer
         if part == "ape":
-            return "compressor_ape_fp32", layer
+            return prefix + "ape_fp32", layer
     if part.startswith("indexer."):
         if ratio[layer] != 4:
             raise ValueError("indexer tensor outside ratio-4 M5 layer")
@@ -225,7 +229,7 @@ def build() -> tuple[dict, dict, dict]:
             "tp4-research-layout": {"grade": "D", "reference": "research/campaigns/hbf_arch_v1/PLAN.md",
                                     "notes": "Approved TP4 DP2 EP1 maps each routed expert over TP4; the published inference example partitions expert IDs across world ranks. Global byte/precision values still come exactly from official headers."},
             "synthetic-access": {"grade": "D", "reference": "research/campaigns/hbf_arch_v1/PLAN.md",
-                                 "notes": "Anonymous length/hash trace cannot reproduce true hash-table token IDs, indexer positions or expert scores; deterministic access model is still under implementation."},
+                                 "notes": "Anonymous length/hash trace cannot reproduce true hash-table token IDs, indexer positions or expert scores; deterministic block-hash token identities and uniform selected-page occupancy are analytical assumptions."},
         },
         "hidden_size": config["hidden_size"],
         "intermediate_size": config["moe_intermediate_size"],
@@ -246,6 +250,7 @@ def build() -> tuple[dict, dict, dict]:
             "hash_router_layers": config["num_hash_layers"],
             "q_lora_rank": config["q_lora_rank"], "o_lora_rank": config["o_lora_rank"],
             "o_groups": config["o_groups"],
+            "selection_policy": "uniform_page_occupancy",
         },
         "dtype": "fp8_block", "activation_dtype": "bf16", "kv_cache_dtype": "bf16",
         "module_dtypes": {"attention": "fp8_block", "routed_expert": "nvfp4",
@@ -254,21 +259,25 @@ def build() -> tuple[dict, dict, dict]:
         "shared_expert_intermediate_size": config["moe_intermediate_size"],
         "explicit_shared_expert_runtime": True,
         "shared_expert_output_gate": False,
+        "shared_expert_tp_partition": "replicated",
         "moe": {"num_experts": config["n_routed_experts"],
                 "num_experts_per_tok": config["num_experts_per_tok"],
                 "moe_intermediate_size": config["moe_intermediate_size"],
                 "num_shared_experts": config["n_shared_experts"],
                 "num_moe_layers": layers, "first_k_dense_replace": 0,
                 "moe_layer_freq": 1,
-                "routing": {"distribution": "uniform", "synthetic_mode": "token_layer_uniform",
-                            "seed": 0}},
+                "routing": {"distribution": "uniform", "synthetic_mode": "token_hash_then_uniform",
+                            "hash_router_layers": config["num_hash_layers"],
+                            "synthetic_vocab_size": config["vocab_size"], "seed": 0}},
         "weight_components": components,
         "notes": [
-            "Structural profile only: sparse compressor/indexer/HC runtime is deliberately rejected until implemented, so this cannot be used as a sliding-window or V3.2 MLA proxy.",
-            "First three layers use source token-ID hash routing; the configured uniform mode is a placeholder behind the execution guard and must be replaced by source-graded synthetic token identities before release.",
+            "A2/A3 candidate uses separate analytical compressor, indexer, local-window/selected-history attention and HC costs; no standard sliding-window or V3.2 MLA operator table is substituted.",
+            "First three layers use a deterministic block-hash-derived synthetic token identity in place of unavailable real token IDs and tid2eid table values; later layers use independent uniform top-k.",
             "MTP payload is excluded; per-expert TP4 sharding is a research deployment map, unlike the source inference example's expert-ID partition.",
             "FP4 expert weights are packed two values per I8 storage byte with F8_E8M0 scales; other FP8, BF16, F32 and I64 modules retain exact header bytes.",
-            "Source inference buffers use BF16 local/compressed/indexer caches; compressor accumulators are FP32, and prefix-on snapshots remain mandatory later.",
+            "B200 FP4 expert compute uses the native NVFP4 pipe with separate scale-byte accounting; dynamic FP8 activation quantization/FP4 input packing has a grade-D conversion component. BF16-stored compressor/router matrices executing in FP32 use an analytical GEMM/cast proxy, not measured kernels.",
+            "Source inference buffers use BF16 local/compressed/indexer caches; compressor accumulators are FP32. Within-step compressed groups are treated as on-chip while HBF reads only prior completed groups.",
+            "Random selected-page reuse uses deterministic uniform occupancy and bounded staging, not actual index scores or measured B200/HBF behavior. Prefix-on snapshots remain mandatory later.",
         ],
     }
     psla = {"name": MODEL_ID, "model": MODEL_ID, "qps": 4,
@@ -317,7 +326,7 @@ def main() -> None:
                    "parallel_config": {"tensor_parallel_size": 4, "pipeline_parallel_size": 1,
                                        "data_parallel_size": 2,
                                        "enable_expert_parallel": False},
-                   "worker_groups": [{"role": "sparse", "hardware": device,
+                   "worker_groups": [{"role": "hybrid", "hardware": device,
                                       "num_workers": 8, "network": "fabric"}]}
         (cluster_dir / cluster_file).write_text(
             json.dumps(cluster, indent=2) + "\n")
@@ -328,10 +337,17 @@ def main() -> None:
             for component in model.weight_components:
                 rows.append({
                     "rank_id": rank_id, "tp_rank": tp_rank,
-                    "tensor_class": {
-                        "routed_expert": "expert_weights", "shared_expert": "shared_expert_weights",
-                        "token_embedding": "token_embedding", "router": "router_weights",
-                    }.get(component.access_pattern, "weights"),
+                    "tensor_class": (
+                        "expert_weights" if component.access_pattern == "routed_expert"
+                        else "shared_expert_weights" if component.access_pattern == "shared_expert"
+                        else "token_embedding" if component.access_pattern == "token_embedding"
+                        else "router_weights" if component.access_pattern == "router"
+                        else "hash_table" if component.access_pattern == "hash_table"
+                        else "compressor_weights" if component.access_stage == "compressor"
+                        else "indexer_weights" if component.access_stage == "indexer"
+                        else "hyperconnection_weights" if component.name.startswith("hc_")
+                        else "weights"
+                    ),
                     "tensor": component.name, "logical_parameters": component.parameters,
                     "global_stored_bytes": component.global_stored_bytes,
                     "rank_stored_bytes": round(component.rank_stored_bytes(4, 1)),
@@ -393,7 +409,7 @@ def main() -> None:
                           "activation_workspace_minimum_bytes_per_token": sparse.hyperconnection_streams * model.hidden_size * 2,
                           "rows": rows})
         bundle = {"schema_version": "hbf-residency-bundle-v1",
-                  "status": "source_accounting_only_sparse_runtime_unsupported",
+                  "status": "local_fixture_passed_manager_review_pending",
                   "source_revision": REVISION,
                   "source_model": f"tokensim-hbf/data/models/{MODEL_ID}.yaml",
                   "source_psla": f"tokensim-hbf/data/psla/hbf_arch_v1/{MODEL_ID}.json",
@@ -404,8 +420,9 @@ def main() -> None:
                   "near_memory_bytes_per_stack": (memory_profile["hbm_cache_bytes_per_stack"]
                                                   if arch == "a3" else memory_profile["controller_sram_bytes_per_stack"]),
                   "ranks": ranks,
-                  "limitations": ["No sparse-attention executor, indexer access trace or verified finite activation tile yet.",
-                                  "No actual token IDs for first-three hash routes; prefix-on snapshots not implemented."]}
+                  "limitations": ["No measured B200/HBF sparse/compressor/indexer kernels; stage costs are analytical.",
+                                  "No actual token IDs or indexer scores; synthetic hash/uniform page access is grade D.",
+                                  "No prefix-on snapshots, FTL garbage collection or component energy model."]}
         (memory_dir / f"m5_{arch}_tensor_residency.json").write_text(
             json.dumps(bundle, indent=2) + "\n")
     print(json.dumps(audit, indent=2))

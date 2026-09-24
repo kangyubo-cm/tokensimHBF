@@ -83,6 +83,7 @@ class ModelSpec:
     shared_expert_intermediate_size: int = 0
     explicit_shared_expert_runtime: bool = False
     shared_expert_output_gate: bool = True
+    shared_expert_tp_partition: str = "sharded"
     kv_cache_tile_tokens: int = 1024
     aliases: tuple[str, ...] = ()
     moe: MoEModelConfig = field(default_factory=MoEModelConfig)
@@ -117,6 +118,8 @@ class ModelSpec:
             )
         if self.shared_expert_intermediate_size < 0:
             raise ConfigurationError("shared_expert_intermediate_size must be non-negative")
+        if self.shared_expert_tp_partition not in {"sharded", "replicated"}:
+            raise ConfigurationError("shared_expert_tp_partition must be sharded or replicated")
         if self.kv_cache_tile_tokens < 1:
             raise ConfigurationError("kv_cache_tile_tokens must be positive")
         object.__setattr__(self, "dtype", normalize_dtype(self.dtype))
@@ -457,6 +460,7 @@ class ModelSpec:
             shared_expert_intermediate_size=int(raw.get("shared_expert_intermediate_size", 0) or 0),
             explicit_shared_expert_runtime=bool(raw.get("explicit_shared_expert_runtime", False)),
             shared_expert_output_gate=bool(raw.get("shared_expert_output_gate", True)),
+            shared_expert_tp_partition=str(raw.get("shared_expert_tp_partition", "sharded")),
             kv_cache_tile_tokens=int(raw.get("kv_cache_tile_tokens", 1024)),
             aliases=tuple(str(alias) for alias in raw.get("aliases", [])),
             moe=moe,
@@ -501,6 +505,18 @@ class ModelSpec:
             "layers": self.architecture_summary,
             "linear_attention": self.linear_attention.to_dict() if self.linear_attention else None,
             "sparse_attention": self.sparse_attention.to_dict() if self.sparse_attention else None,
+            "sparse_compressed_history_bytes_per_token_approx": (
+                self.sparse_attention.approximate_history_bytes_per_token(self.kv_cache_dtype)
+                if self.sparse_attention else None
+            ),
+            "sparse_compressor_state_bytes_per_request": (
+                self.sparse_attention.compressor_state_bytes()
+                if self.sparse_attention else None
+            ),
+            "sparse_local_window_bytes_per_request_max": (
+                self.sparse_attention.local_window_bytes(self.kv_cache_dtype)
+                if self.sparse_attention else None
+            ),
             "linear_state_bytes_per_request": self.linear_state_bytes_per_request(),
             "kv_lora_rank": self.kv_lora_rank,
             "qk_rope_head_dim": self.qk_rope_head_dim,
@@ -512,6 +528,7 @@ class ModelSpec:
             "shared_expert_intermediate_size": self.shared_expert_width,
             "explicit_shared_expert_runtime": self.explicit_shared_expert_runtime,
             "shared_expert_output_gate": self.shared_expert_output_gate,
+            "shared_expert_tp_partition": self.shared_expert_tp_partition,
             "kv_cache_tile_tokens": self.kv_cache_tile_tokens,
         }
 

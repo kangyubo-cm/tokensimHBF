@@ -12,7 +12,7 @@
   },
   "worker_groups": [
     {
-      "role": "sparse",
+      "role": "hybrid",
       "hardware": "b200_h3_hbm_hbf_v1",
       "num_workers": 8,
       "network": "fabric"

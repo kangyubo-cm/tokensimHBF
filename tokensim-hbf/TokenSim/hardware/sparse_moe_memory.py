@@ -1,0 +1,416 @@
+"""Finite HBF service path for compressed sparse attention with MoE.
+
+Window KV, completed compressed groups, indexer cache and FP32 incremental
+compressor state are separate. The source trace contains lengths and hashes,
+not actual indexer scores or token IDs. Sparse historical reads therefore use
+an explicit deterministic uniform page-occupancy assumption, and the event
+metadata must identify that assumption rather than imply a measured route.
+"""
+
+from __future__ import annotations
+
+import math
+from collections import defaultdict
+from typing import Any
+
+from TokenSim.errors import ConfigurationError
+from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
+
+
+class SparseMoeMemorySystem(HybridMoeMemorySystem):
+    def __init__(self, profile, model, device, *, tensor_parallel_size: int, tp_rank: int) -> None:
+        if model.sparse_attention is None:
+            raise ConfigurationError("sparse HBF system needs a sparse_attention model")
+        super().__init__(profile, model, device, tensor_parallel_size=tensor_parallel_size,
+                         tp_rank=tp_rank)
+        self.sparse = model.sparse_attention
+        self.window_valid: dict[tuple, int] = {}
+        self.history_entries: dict[tuple, int] = {}
+        self.sparse_initialized: set[tuple] = set()
+        self.sparse_keys_by_request: dict[int, set[tuple[int, tuple]]] = defaultdict(set)
+        self.stats.update({
+            "logical_window_read_bytes": 0, "logical_window_write_bytes": 0,
+            "logical_compressed_read_bytes": 0, "logical_compressed_write_bytes": 0,
+            "logical_indexer_read_bytes": 0, "logical_indexer_write_bytes": 0,
+            "logical_compressor_state_read_bytes": 0,
+            "logical_compressor_state_write_bytes": 0,
+            "logical_hash_table_read_bytes": 0,
+            "synthetic_selected_unique_pages": 0,
+        })
+
+    def _remember(self, req_id: int, stack: int, key: tuple) -> None:
+        self.sparse_keys_by_request[req_id].add((stack, key))
+
+    def _lookup_hash_table(self, members: list[tuple[Any, int, int]],
+                           layer: int, cursor: float) -> float:
+        if layer >= self.sparse.hash_router_layers:
+            return cursor
+        page_size = self.profile.page_bytes
+        row_bytes = self.model.moe.num_experts_per_tok * 8
+        by_page: dict[int, int] = defaultdict(int)
+        for req, count, start in members:
+            for position in range(start, start + count):
+                token_id = self.router.synthetic_token_id(req, position)
+                first = token_id * row_bytes
+                last = first + row_bytes
+                for page in range(first // page_size, (last - 1) // page_size + 1):
+                    by_page[page] += min(last, (page + 1) * page_size) - max(first, page * page_size)
+        for page, logical_bytes in sorted(by_page.items()):
+            stack = page % self.profile.stacks
+            key = ("hash_table", layer, page)
+            cursor = self._fetch(stack, key, page_size, cursor)
+            cursor = self._consume_phase(cursor, 0.0, "hash_table",
+                                         read_bytes=logical_bytes)
+            self.stats["logical_hash_table_read_bytes"] += logical_bytes
+        return cursor
+
+    def _touch_state(self, req_id: int, layer: int, kind: str,
+                     size: int, cursor: float) -> float:
+        if not size:
+            return cursor
+        stack = (req_id + layer) % self.profile.stacks
+        key = (kind, req_id, layer)
+        initialized = key in self.sparse_initialized
+        cursor = self._fetch(stack, key, size, cursor, zero_fill=not initialized)
+        self.sparse_initialized.add(key)
+        self._remember(req_id, stack, key)
+        self.caches[stack].touch(key, dirty=True)
+        if initialized:
+            self.stats["logical_compressor_state_read_bytes"] += size
+        self.stats["logical_compressor_state_write_bytes"] += size
+        return self._consume_phase(
+            cursor, 0.0, kind, read_bytes=size if initialized else 0, write_bytes=size
+        )
+
+    def _touch_window(self, req_id: int, layer: int, start: int, count: int,
+                      cursor: float, budget_s: float) -> float:
+        spec = self.sparse
+        stack = (req_id + layer) % self.profile.stacks
+        key = ("window_kv", req_id, layer)
+        before = self.window_valid.get(key, 0)
+        expected_before = min(start, spec.window_size)
+        if before != expected_before:
+            raise ConfigurationError(f"non-causal sparse window for request {req_id} layer {layer}")
+        after = min(spec.window_size, start + count)
+        entry_bytes = spec.compressed_dim * 2
+        cursor = self._fetch(stack, key, before * entry_bytes if before else after * entry_bytes,
+                             cursor, zero_fill=not before)
+        cache = self.caches[stack]
+        target_bytes = after * entry_bytes
+        if cache.entries[key].bytes < target_bytes:
+            evicted = cache.insert(key, target_bytes, dirty=True)
+            self._record_near_occupancy()
+            cursor = self._writeback(stack, evicted, cursor)
+        self.window_valid[key] = after
+        self._remember(req_id, stack, key)
+        cache.touch(key, dirty=True)
+        # The chunk's new vectors participate only in causal on-chip work;
+        # historical HBF fill is just the prior ring state, not the whole chunk.
+        logical_read = sum(min(start + offset + 1, spec.window_size)
+                           for offset in range(count)) * entry_bytes
+        logical_write = count * entry_bytes
+        self.stats["logical_window_read_bytes"] += logical_read
+        self.stats["logical_window_write_bytes"] += logical_write
+        return self._consume_phase(cursor, budget_s, "window_kv",
+                                   read_bytes=logical_read, write_bytes=logical_write)
+
+    def _history_tile_entries(self, kind: str, entry_bytes: int) -> int:
+        return max(1, self.profile.weight_tile_bytes // entry_bytes)
+
+    def _append_history(self, req_id: int, layer: int, kind: str,
+                        old_groups: int, new_groups: int, entry_bytes: int,
+                        cursor: float) -> float:
+        identity = (kind, req_id, layer)
+        if self.history_entries.get(identity, 0) != old_groups or new_groups < old_groups:
+            raise ConfigurationError(f"non-causal {kind} append for request {req_id} layer {layer}")
+        if new_groups == old_groups:
+            return cursor
+        entries_per_tile = self._history_tile_entries(kind, entry_bytes)
+        stack = (req_id + layer) % self.profile.stacks
+        for tile in range(old_groups // entries_per_tile,
+                          (new_groups - 1) // entries_per_tile + 1):
+            key = (kind, req_id, layer, tile)
+            before = max(0, min(entries_per_tile, old_groups - tile * entries_per_tile))
+            after = max(0, min(entries_per_tile, new_groups - tile * entries_per_tile))
+            if after <= before:
+                continue
+            target_bytes = after * entry_bytes
+            cursor = self._fetch(
+                stack, key, before * entry_bytes if before else target_bytes,
+                cursor, zero_fill=not before,
+            )
+            cache = self.caches[stack]
+            if cache.entries[key].bytes < target_bytes:
+                evicted = cache.insert(key, target_bytes, dirty=True)
+                self._record_near_occupancy()
+                cursor = self._writeback(stack, evicted, cursor)
+            cache.touch(key, dirty=True)
+            self._remember(req_id, stack, key)
+            written = (after - before) * entry_bytes
+            cursor = self._consume_phase(cursor, 0.0, kind, write_bytes=written)
+            counter = ("logical_indexer_write_bytes" if kind == "indexer_cache"
+                       else "logical_compressed_write_bytes")
+            self.stats[counter] += written
+        self.history_entries[identity] = new_groups
+        return cursor
+
+    def _read_indexer(self, req_id: int, layer: int, groups: int,
+                      queries: int, cursor: float) -> float:
+        if not groups:
+            return cursor
+        entry_bytes = self.sparse.indexer_dim * 2
+        per_tile = self._history_tile_entries("indexer_cache", entry_bytes)
+        stack = (req_id + layer) % self.profile.stacks
+        for tile in range(math.ceil(groups / per_tile)):
+            valid = min(per_tile, groups - tile * per_tile) * entry_bytes
+            key = ("indexer_cache", req_id, layer, tile)
+            if self.history_entries.get(("indexer_cache", req_id, layer), 0) < groups:
+                raise ConfigurationError("indexer historical cache is incomplete")
+            cursor = self._fetch(stack, key, valid, cursor)
+            self._remember(req_id, stack, key)
+            # The score matrix is streamed. Repeated query reads use the
+            # primary bus but need not refetch the same tile from HBF.
+            read_bytes = valid * queries
+            cursor = self._consume_phase(cursor, 0.0, "indexer_cache",
+                                         read_bytes=read_bytes)
+            self.stats["logical_indexer_read_bytes"] += read_bytes
+        return cursor
+
+    def _selected_compressed(self, req_id: int, layer: int, old_groups: int,
+                             queries: int, cursor: float, budget_s: float) -> float:
+        if not old_groups:
+            return self._consume_phase(cursor, budget_s, "compressed_sparse_attention")
+        spec = self.sparse
+        selected_per_query = (min(spec.indexer_topk, old_groups)
+                              if layer in spec.indexer_layers else old_groups)
+        entry_bytes = spec.compressed_dim * 2
+        gpu_read = selected_per_query * queries * entry_bytes
+        entries_per_tile = self._history_tile_entries("compressed_kv", entry_bytes)
+        cached_entries = sum(
+            max(0, min(entry.bytes // entry_bytes,
+                       old_groups - entry.key[3] * entries_per_tile))
+            for cache in self.caches for entry in cache.entries.values()
+            if (len(entry.key) == 4 and entry.key[:3] == ("compressed_kv", req_id, layer))
+        )
+        cached_entries = min(old_groups, cached_entries)
+        unique_selected = min(
+            old_groups,
+            math.ceil(old_groups * (1 - (1 - selected_per_query / old_groups) ** queries)),
+        )
+        remote_entries = math.ceil(unique_selected * (old_groups - cached_entries) / old_groups)
+        if remote_entries:
+            remote_bytes = remote_entries * entry_bytes
+            total_pages = math.ceil((old_groups - cached_entries) * entry_bytes
+                                    / self.profile.page_bytes)
+            selected_pages = min(total_pages, max(math.ceil(remote_bytes / self.profile.page_bytes),
+                math.ceil(total_pages * (1 - (1 - min(1.0, self.profile.page_bytes /
+                         max(1, (old_groups - cached_entries) * entry_bytes))) ** remote_entries))))
+            self.stats["synthetic_selected_unique_pages"] += selected_pages
+            page_amplification = selected_pages * self.profile.page_bytes / remote_bytes
+            remaining = [remote_bytes // self.profile.stacks
+                         + int(i < remote_bytes % self.profile.stacks)
+                         for i in range(self.profile.stacks)]
+            charged_read = 0
+            charged_budget_s = 0.0
+            # A transfer wave consumes one bounded DMA chunk per stack before
+            # the following wave can reuse staging/near-cache capacity.
+            while any(remaining):
+                requests = []
+                logical_wave = 0
+                for stack, amount in enumerate(remaining):
+                    take = min(amount, self.profile.pipeline_chunk_bytes)
+                    if not take:
+                        continue
+                    physical = math.ceil(take * page_amplification /
+                                         self.profile.page_bytes) * self.profile.page_bytes
+                    requests.append((stack, "read", take, cursor, None,
+                                     max(physical, math.ceil(take / self.profile.page_bytes)
+                                         * self.profile.page_bytes)))
+                    remaining[stack] -= take
+                    logical_wave += take
+                transfers = self.fabric.transfer_many(requests, aggregate=True)
+                for transfer in transfers:
+                    self._record_reservations(transfer.reservations, "compressed_kv")
+                    self.stats["physical_page_read_bytes"] += transfer.physical_media_bytes
+                    self.stats["h2f_read_bytes"] += transfer.logical_bytes
+                cursor = max(transfer.completion_s for transfer in transfers)
+                final_wave = not any(remaining)
+                bus_share = (gpu_read - charged_read if final_wave
+                             else round(gpu_read * logical_wave / remote_bytes))
+                budget_share_s = (budget_s - charged_budget_s if final_wave
+                                  else budget_s * logical_wave / remote_bytes)
+                cursor = self._consume_phase(cursor, budget_share_s, "compressed_kv",
+                                             read_bytes=bus_share)
+                charged_read += bus_share
+                charged_budget_s += budget_share_s
+        else:
+            cursor = self._consume_phase(cursor, budget_s, "compressed_kv", read_bytes=gpu_read)
+        self.stats["logical_compressed_read_bytes"] += gpu_read
+        return cursor
+
+    def _sparse_mixer(self, req_id: int, layer: int, start: int, count: int,
+                      cursor: float, core_s: float) -> float:
+        spec = self.sparse
+        ratio = spec.compress_ratios[layer]
+        old_groups = start // ratio if ratio else 0
+        new_groups = (start + count) // ratio if ratio else 0
+        if ratio:
+            copies = 2 if layer in spec.indexer_layers else 1
+            main_state = 2 * (copies * ratio) * (copies * spec.compressed_dim) * 4
+            if layer in spec.indexer_layers:
+                index_state = 2 * (2 * ratio) * (2 * spec.indexer_dim) * 4
+                cursor = self._touch_state(req_id, layer, "indexer_compressor_state",
+                                           index_state, cursor)
+                cursor = self._read_indexer(req_id, layer, old_groups, count, cursor)
+                cursor = self._append_history(req_id, layer, "indexer_cache",
+                                              old_groups, new_groups, spec.indexer_dim * 2,
+                                              cursor)
+            cursor = self._touch_state(req_id, layer, "compressor_state",
+                                       main_state, cursor)
+            cursor = self._append_history(req_id, layer, "compressed_kv",
+                                          old_groups, new_groups, spec.compressed_dim * 2,
+                                          cursor)
+        cursor = self._touch_window(req_id, layer, start, count, cursor,
+                                    core_s * (1 if old_groups == 0 else 0.5))
+        if old_groups:
+            cursor = self._selected_compressed(req_id, layer, old_groups, count,
+                                                cursor, core_s * 0.5)
+        return cursor
+
+    def process_step(
+        self, requests: list[Any], start_s: float, baseline_latency_s: float,
+        *, lm_head_latency_s: float = 0.0,
+        expert_ids_by_layer: dict[int, tuple[int, ...]] | None = None,
+        layer_phase_budget_us: list[dict[str, Any]] | None = None,
+        step_overhead_budget_us: float | None = None,
+    ) -> dict[str, Any]:
+        if not requests:
+            return {"exposed_stall_s": 0.0}
+        keys = (
+            "mixer_pre_us", "compressor_us", "indexer_us", "mixer_core_us",
+            "mixer_post_us", "mixer_comm_us", "ffn_router_us", "ffn_expert_us",
+            "ffn_shared_us", "ffn_comm_us",
+        )
+        if layer_phase_budget_us is None or len(layer_phase_budget_us) != self.model.num_layers:
+            raise ConfigurationError("sparse HBF path needs a phase budget for every layer")
+        if step_overhead_budget_us is None or step_overhead_budget_us < 0:
+            raise ConfigurationError("sparse HBF path needs a nonnegative step overhead budget")
+        for layer, budget in enumerate(layer_phase_budget_us):
+            if budget.get("layer") != layer or any(budget.get(key, -1) < 0 for key in keys):
+                raise ConfigurationError(f"invalid sparse phase budget at layer {layer}")
+        allocated_s = (
+            sum(sum(budget[key] for key in keys) for budget in layer_phase_budget_us)
+            + step_overhead_budget_us
+        ) * 1e-6 + lm_head_latency_s
+        if not math.isclose(allocated_s, baseline_latency_s, rel_tol=1e-8, abs_tol=1e-9):
+            raise ConfigurationError("sparse phase budgets do not conserve baseline latency")
+        total_tokens = sum(int(req.step_tokens) for req in requests)
+        bins = self._token_bins(requests, self._max_token_tile())
+        samples_by_bin = [any(not req.is_prefill or position + count >= req.context_len
+                              for req, count, position in members) for members, _ in bins]
+        head_budget = lm_head_latency_s if any(samples_by_bin) else 0.0
+        head_per_bin = head_budget / sum(samples_by_bin) if head_budget else 0.0
+        kinds = {"prefill" if req.is_prefill else "decode" for req in requests}
+        self._step_phase = next(iter(kinds)) if len(kinds) == 1 else "mixed"
+        self._step_resources = {}
+        before_read = self.stats["physical_page_read_bytes"]
+        before_write = self.stats["physical_page_write_bytes"]
+        self.stats["steps"] += 1
+        self.stats["internal_token_tiles"] += len(bins)
+        observed_experts: dict[int, set[int]] = defaultdict(set)
+        cursor = start_s
+        for (members, token_count), samples in zip(bins, samples_by_bin):
+            fraction = token_count / total_tokens
+            cursor = self._shrink_for_tile(token_count, cursor)
+            cursor, embedding_bytes = self._transfer_embedding_batch(members, cursor)
+            cursor = self._consume_phase(cursor, 0.0, "token_embedding",
+                                         read_bytes=embedding_bytes)
+            for layer in range(self.model.num_layers):
+                budget = layer_phase_budget_us[layer]
+                cursor = self._shrink_for_tile(token_count, cursor)
+                cursor = self._run_fixed_stage(
+                    layer, "mixer_pre", cursor, budget["mixer_pre_us"] * fraction * 1e-6
+                )
+                cursor = self._run_fixed_stage(
+                    layer, "indexer", cursor, budget["indexer_us"] * fraction * 1e-6
+                )
+                cursor = self._run_fixed_stage(
+                    layer, "compressor", cursor, budget["compressor_us"] * fraction * 1e-6
+                )
+                cursor = self._run_fixed_stage(layer, "mixer_core", cursor, 0.0)
+                core_s = budget["mixer_core_us"] * fraction * 1e-6
+                for req, count, position in members:
+                    cursor = self._sparse_mixer(
+                        req.id, layer, position, count, cursor,
+                        core_s * count / token_count,
+                    )
+                cursor = self._run_fixed_stage(
+                    layer, "mixer_post", cursor, budget["mixer_post_us"] * fraction * 1e-6
+                )
+                cursor = self._consume_phase(
+                    cursor, budget["mixer_comm_us"] * fraction * 1e-6,
+                    "tp_communication",
+                )
+                cursor = self._run_fixed_stage(
+                    layer, "router", cursor, budget["ffn_router_us"] * fraction * 1e-6
+                )
+                cursor = self._lookup_hash_table(members, layer, cursor)
+                histogram: dict[int, int] = {}
+                for req, count, position in members:
+                    routed = self.router.synthetic_histogram_for_range(req, position, count, layer)
+                    for expert, routes in routed.items():
+                        histogram[expert] = histogram.get(expert, 0) + routes
+                active = sorted(histogram)
+                observed_experts[layer].update(active)
+                self.stats["active_expert_union_sum"] += len(active)
+                cursor = self._run_experts(
+                    layer, active, cursor, budget["ffn_expert_us"] * fraction * 1e-6
+                )
+                cursor = self._run_fixed_stage(
+                    layer, "shared_ffn", cursor, budget["ffn_shared_us"] * fraction * 1e-6
+                )
+                cursor = self._consume_phase(
+                    cursor, budget["ffn_comm_us"] * fraction * 1e-6,
+                    "tp_communication",
+                )
+            if samples:
+                total_output = sum(size for _, _, size in self.output_tiles)
+                consumed = 0
+                charged_s = 0.0
+                for offset in range(0, len(self.output_tiles), self.profile.stacks):
+                    wave = self.output_tiles[offset:offset + self.profile.stacks]
+                    cursor = self._fetch_weight_wave(wave, cursor)
+                    amount = sum(size for _, _, size in wave)
+                    consumed += amount
+                    wave_budget_s = (head_per_bin - charged_s if consumed == total_output
+                                     else head_per_bin * amount / total_output)
+                    cursor = self._consume_phase(cursor, wave_budget_s, "weights",
+                                                 read_bytes=amount)
+                    charged_s += wave_budget_s
+                if not total_output:
+                    cursor = self._consume_phase(cursor, head_per_bin, "lm_head")
+        cursor = self._consume_phase(cursor, step_overhead_budget_us * 1e-6,
+                                     "step_overhead")
+        if expert_ids_by_layer is not None:
+            for layer, ids in expert_ids_by_layer.items():
+                if observed_experts[layer] != set(ids):
+                    raise ConfigurationError(f"sparse layer {layer} backend/memory expert union differs")
+        result = self._finish_step(cursor, start_s, baseline_latency_s, head_budget,
+                                   len(bins), before_read, before_write)
+        result["moe_expert_union_per_layer"] = {
+            str(layer): len(ids) for layer, ids in observed_experts.items()
+        }
+        result["sparse_access_status"] = (
+            f"analytical_{self.sparse.selection_policy}_no_cross_step_selection_cache"
+        )
+        return result
+
+    def release_request(self, request_id: int) -> None:
+        super().release_request(request_id)
+        for stack, key in self.sparse_keys_by_request.pop(request_id, set()):
+            self.caches[stack].remove(key)
+            self.window_valid.pop(key, None)
+            self.sparse_initialized.discard(key)
+        for identity in list(self.history_entries):
+            if identity[1] == request_id:
+                del self.history_entries[identity]

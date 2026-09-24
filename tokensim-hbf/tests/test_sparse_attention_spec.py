@@ -61,8 +61,8 @@ class SparseAttentionSpecTest(unittest.TestCase):
         with self.assertRaisesRegex(ConfigurationError, "snapshot"):
             CacheConfig(16, device, model, parallel_config=parallel,
                         prefix_cache_enabled=True)
-        with self.assertRaisesRegex(ConfigurationError, "compressor and indexer"):
-            build_latency_backend("analytical", device=device, model=model,
+        with self.assertRaisesRegex(ConfigurationError, "not interchangeable"):
+            build_latency_backend("operator_table", device=device, model=model,
                                   parallel_config=parallel)
 
 

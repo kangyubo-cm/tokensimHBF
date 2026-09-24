@@ -21,18 +21,42 @@ from TokenSim.moe.routing import ExpertRouting
 
 
 class HybridMoeMemorySystem(HbfSramMemorySystem):
+    @staticmethod
+    def _component_tensor_class(component) -> str:
+        if component.access_pattern == "routed_expert":
+            return "expert_weights"
+        if component.access_pattern == "shared_expert":
+            return "shared_expert_weights"
+        if component.access_pattern == "router":
+            return "router_weights"
+        if component.access_pattern == "hash_table":
+            return "hash_table"
+        if component.access_pattern == "token_embedding":
+            return "token_embedding"
+        if component.access_stage == "compressor":
+            return "compressor_weights"
+        if component.access_stage == "indexer":
+            return "indexer_weights"
+        if component.name.startswith("hc_"):
+            return "hyperconnection_weights"
+        return "weights"
+
     def __init__(
         self, profile: MemorySystemProfile, model, device, *,
         tensor_parallel_size: int, tp_rank: int,
     ) -> None:
-        if model.moe.routing.synthetic_mode != "token_layer_uniform":
-            raise ConfigurationError("hybrid HBF path needs token_layer_uniform routing")
+        expected_route = ("token_hash_then_uniform" if model.sparse_attention is not None
+                          else "token_layer_uniform")
+        if model.moe.routing.synthetic_mode != expected_route:
+            raise ConfigurationError(f"hybrid HBF path needs {expected_route} routing")
         if tp_rank < 0 or tp_rank >= tensor_parallel_size:
             raise ConfigurationError("invalid hybrid TP rank")
         self.tp_rank = tp_rank
         super().__init__(
             profile, model, device, tensor_parallel_size=tensor_parallel_size,
-            pipeline_parallel_size=1, _hybrid_moe_path=True,
+            pipeline_parallel_size=1,
+            _sparse_moe_path=model.sparse_attention is not None,
+            _hybrid_moe_path=model.sparse_attention is None,
         )
         self.router = ExpertRouting(model.moe)
         self.kv_bytes_per_token_layer = (
@@ -98,10 +122,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             base, extra = divmod(total, len(layers))
             for position, layer in enumerate(layers):
                 amount = base + int(position < extra)
-                tensor_class = {
-                    "shared_expert": "shared_expert_weights",
-                    "router": "router_weights",
-                }.get(component.access_pattern, "weights")
+                tensor_class = self._component_tensor_class(component)
                 groups[layer][component.access_stage].append((
                     tensor_class, self._split_tiles((component.name, layer), amount)
                 ))
@@ -490,11 +511,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         rows = []
         for component in self.model.weight_components:
             rank_bytes = int(round(component.rank_stored_bytes(self.tp, 1)))
-            tensor_class = {
-                "routed_expert": "expert_weights",
-                "shared_expert": "shared_expert_weights",
-                "token_embedding": "token_embedding",
-            }.get(component.access_pattern, "weights")
+            tensor_class = self._component_tensor_class(component)
             rows.append({
                 "rank_id": rank_id, "tp_rank": self.tp_rank,
                 "tensor_class": tensor_class, "tensor": component.name,

@@ -6,11 +6,19 @@ import json
 import unittest
 from pathlib import Path
 
+import simpy
+
 from TokenSim.config.cache_config import CacheConfig
+from TokenSim.config.cluster_config import ClusterConfig
 from TokenSim.config.parallel_config import ParallelConfig
+from TokenSim.config.psla_config import PSLAConfig
 from TokenSim.errors import ConfigurationError
 from TokenSim.hardware import HardwareContext
 from TokenSim.latency import build_latency_backend
+from TokenSim.llm.llm_engine import LLMEngine
+from TokenSim.llm.llm_request import Request, reset_g_time
+from TokenSim.moe.routing import ExpertRouting
+from util.request import LLMSource
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,9 +42,20 @@ class DeepSeekV4FlashProfileTest(unittest.TestCase):
         self.assertEqual(sum(c.global_stored_bytes for c in model.weight_components),
                          156015698140)
         self.assertEqual(sum(c.scale_bytes for c in model.weight_components), 8657400960)
+        components = {component.name: component for component in model.weight_components}
+        self.assertEqual(components["routed_experts_fp4"].parameters, 277025390592)
+        self.assertEqual(components["routed_experts_fp4"].scale_bytes, 8657043456)
+        self.assertEqual(components["hash_route_table_i64"].global_stored_bytes, 18616320)
+        self.assertGreater(
+            components["compressor_r4_weights_bf16"].global_stored_bytes / 21,
+            components["compressor_r128_weights_bf16"].global_stored_bytes / 20,
+        )
         self.assertEqual(model.kv_cache_tensors, 1)
         self.assertEqual(model.kv_cache_head_dim, 512)
         self.assertEqual(model.moe.num_moe_layers, 43)
+        summary = model.to_dict()
+        self.assertEqual(summary["sparse_compressed_history_bytes_per_token_approx"], 6880)
+        self.assertEqual(summary["sparse_compressor_state_bytes_per_request"], 12206080)
 
     def test_tp4_rank_ledger_and_dynamic_sparse_state(self):
         model = self.ctx.model("deepseek-v4-flash-fp4")
@@ -48,7 +67,7 @@ class DeepSeekV4FlashProfileTest(unittest.TestCase):
             with self.subTest(arch=arch):
                 bundle = json.loads((ROOT / "data/memory_systems/hbf_arch_v1"
                                      / f"m5_{arch}_tensor_residency.json").read_text())
-                self.assertEqual(bundle["status"], "source_accounting_only_sparse_runtime_unsupported")
+                self.assertEqual(bundle["status"], "local_fixture_passed_manager_review_pending")
                 self.assertEqual(len(bundle["ranks"]), 8)
                 self.assertTrue(all(rank["weight_bytes"] == 40662817564
                                     and rank["compressor_state_bytes_per_request"] == 12206080
@@ -63,9 +82,190 @@ class DeepSeekV4FlashProfileTest(unittest.TestCase):
         with self.assertRaisesRegex(ConfigurationError, "snapshot"):
             CacheConfig(16, device, model, parallel_config=parallel,
                         prefix_cache_enabled=True)
-        with self.assertRaisesRegex(ConfigurationError, "compressor and indexer"):
-            build_latency_backend("analytical", device=device, model=model,
+        with self.assertRaisesRegex(ConfigurationError, "not interchangeable"):
+            build_latency_backend("operator_table", device=device, model=model,
                                   parallel_config=parallel)
+
+    def test_source_specific_analytical_phase_budget(self):
+        model = self.ctx.model("deepseek-v4-flash-fp4")
+        device = self.ctx.device("b200_hbf_sram_v1")
+        parallel = ParallelConfig(tensor_parallel_size=4, data_parallel_size=2)
+        backend = build_latency_backend("analytical", device=device, model=model,
+                                        parallel_config=parallel)
+        req = Request(7, 8, 2, block_size=16)
+        req.hash_ids = ["stable-prefix"]
+        req.scheduled_tokens = 8
+        latency = backend.estimate_step_latency([req])
+        self.assertGreater(latency, 0)
+        self.assertGreater(backend.last_step["components_us"]["conversion"], 0)
+        self.assertGreater(backend.last_step["scale_bytes"], 0)
+        rows = backend.last_step["layer_phase_budget_us"]
+        self.assertEqual(len(rows), 43)
+        self.assertEqual(rows[0]["compressor_us"], 0)
+        self.assertEqual(rows[0]["indexer_us"], 0)
+        self.assertGreater(rows[2]["compressor_us"], 0)
+        self.assertGreater(rows[2]["indexer_us"], 0)
+        self.assertGreater(rows[3]["compressor_us"], 0)
+        self.assertEqual(rows[3]["indexer_us"], 0)
+        phase_sum = sum(sum(value for key, value in row.items() if key.endswith("_us"))
+                        for row in rows)
+        phase_sum += (backend.last_step["lm_head_budget_us"]
+                      + backend.last_step["step_overhead_budget_us"])
+        self.assertAlmostEqual(phase_sum * 1e-6, latency, places=10)
+        self.assertAlmostEqual(
+            sum(backend.last_step["components_us"].values()) * 1e-6,
+            latency, places=10,
+        )
+
+    def test_sparse_attention_counts_only_causally_completed_groups(self):
+        model = self.ctx.model("deepseek-v4-flash-fp4")
+        backend = build_latency_backend(
+            "analytical", device=self.ctx.device("b200_hbf_sram_v1"), model=model,
+            parallel_config=ParallelConfig(tensor_parallel_size=4, data_parallel_size=2),
+        )
+        req = Request(0, 129, 1, block_size=16)
+        req.scheduled_tokens = 129
+        for ratio, indexer in ((4, True), (128, False)):
+            with self.subTest(ratio=ratio):
+                flops, read_bytes, index_flops = backend._context_work(
+                    [req], ratio, indexer=indexer
+                )
+                positions = sum(
+                    min(128, token) +
+                    (min(512, token // ratio) if indexer else token // ratio)
+                    for token in range(1, 130)
+                )
+                self.assertEqual(flops, 4 * positions * 16 * 512)
+                self.assertEqual(read_bytes, positions * 512 * 2)
+                self.assertEqual(index_flops,
+                                 2 * sum(token // ratio for token in range(1, 130))
+                                 * 16 * 128 if indexer else 0)
+
+    def test_early_hash_route_reuses_block_identity_then_uniform_route(self):
+        model = self.ctx.model("deepseek-v4-flash-fp4")
+        routing = ExpertRouting(model.moe)
+        first = Request(1, 16, 1, block_size=16)
+        second = Request(2, 16, 1, block_size=16)
+        first.hash_ids = ["same-prefix"]
+        second.hash_ids = ["same-prefix"]
+        for layer in range(3):
+            self.assertEqual(routing.synthetic_histogram_for_range(first, 0, 16, layer),
+                             routing.synthetic_histogram_for_range(second, 0, 16, layer))
+            whole = routing.synthetic_histogram_for_range(first, 0, 16, layer)
+            split = routing.synthetic_histogram_for_range(first, 0, 8, layer)
+            for expert, count in routing.synthetic_histogram_for_range(first, 8, 8, layer).items():
+                split[expert] = split.get(expert, 0) + count
+            self.assertEqual(whole, split)
+        self.assertNotEqual(routing.synthetic_histogram_for_range(first, 0, 16, 3),
+                            routing.synthetic_histogram_for_range(second, 0, 16, 3))
+
+    def test_a2_a3_small_engine_fixture_has_sparse_resource_events(self):
+        for arch in ("a2", "a3"):
+            with self.subTest(arch=arch):
+                reset_g_time()
+                env = simpy.Environment()
+                cluster = ClusterConfig.from_file(
+                    ROOT / "data/clusters/hbf_arch_v1" / f"m5_{arch}_b200_tp4_dp2.json"
+                )
+                psla = PSLAConfig.from_file(
+                    ROOT / "data/psla/hbf_arch_v1/deepseek-v4-flash-fp4.json"
+                )
+                memory = ("a2_b200_hbf_sram_v1.json" if arch == "a2"
+                          else "a3_b200_h3_hbm_hbf_v1.json")
+                engine = LLMEngine(
+                    env=env, block_size=16, batching="paged-attn",
+                    kv_transfer_config=cluster.effective_kv_transfer(),
+                    psla_config=psla, cluster_config=cluster, hardware=self.ctx,
+                    parallel_config=cluster.parallel_config,
+                    prefill_worker_pool_type="round_robin", decode_worker_pool_type="round_robin",
+                    max_parallem_sum=256, latency_backend_type="analytical",
+                    prefix_cache_enabled=False, dp_affinity_policy="stable_hash",
+                    memory_system_profile_path=str(ROOT / "data/memory_systems/hbf_arch_v1" / memory),
+                )
+                events = []
+                engine.set_campaign_event_sink(events.append)
+                req = Request(0, 1, 1, block_size=16, arrival_timestamp=0.0,
+                              session_root_id="0")
+                engine.validate_request_capacity([req])
+                env.process(LLMSource(env, engine, [req], qps=4, distribution="uniform"))
+                env.run()
+                engine.raise_if_failed()
+                self.assertTrue(req.is_done)
+                self.assertEqual({event["rank_id"] for event in events
+                                  if event["event_type"] == "resource"}, {0, 1, 2, 3})
+                capabilities = {event["payload"]["component"] for event in events
+                                if event["event_type"] == "capability"}
+                self.assertIn("compressed_sparse_moe_kv", capabilities)
+                self.assertIn("synthetic_sparse_selection", capabilities)
+
+    def test_sparse_model_without_finite_memory_path_is_explicitly_rejected(self):
+        cluster = ClusterConfig.from_file(
+            ROOT / "data/clusters/hbf_arch_v1/m5_a2_b200_tp4_dp2.json"
+        )
+        psla = PSLAConfig.from_file(
+            ROOT / "data/psla/hbf_arch_v1/deepseek-v4-flash-fp4.json"
+        )
+        with self.assertRaisesRegex(ConfigurationError, "A0/A1"):
+            LLMEngine(
+                env=simpy.Environment(), block_size=16, batching="paged-attn",
+                kv_transfer_config=cluster.effective_kv_transfer(),
+                psla_config=psla, cluster_config=cluster, hardware=self.ctx,
+                parallel_config=cluster.parallel_config,
+                prefill_worker_pool_type="round_robin", decode_worker_pool_type="round_robin",
+                max_parallem_sum=256, latency_backend_type="analytical",
+                prefix_cache_enabled=False, dp_affinity_policy="stable_hash",
+            )
+
+    def test_a2_engine_prefill_and_decode_cross_compression_boundaries(self):
+        reset_g_time()
+        env = simpy.Environment()
+        cluster = ClusterConfig.from_file(
+            ROOT / "data/clusters/hbf_arch_v1/m5_a2_b200_tp4_dp2.json"
+        )
+        psla = PSLAConfig.from_file(
+            ROOT / "data/psla/hbf_arch_v1/deepseek-v4-flash-fp4.json"
+        )
+        engine = LLMEngine(
+            env=env, block_size=16, batching="paged-attn",
+            kv_transfer_config=cluster.effective_kv_transfer(),
+            psla_config=psla, cluster_config=cluster, hardware=self.ctx,
+            parallel_config=cluster.parallel_config,
+            prefill_worker_pool_type="round_robin", decode_worker_pool_type="round_robin",
+            max_parallem_sum=256, latency_backend_type="analytical",
+            prefix_cache_enabled=False, dp_affinity_policy="stable_hash",
+            memory_system_profile_path=str(
+                ROOT / "data/memory_systems/hbf_arch_v1/a2_b200_hbf_sram_v1.json"
+            ),
+        )
+        events = []
+        engine.set_campaign_event_sink(events.append)
+        req = Request(0, 129, 2, block_size=16, arrival_timestamp=0.0,
+                      session_root_id="0")
+        req.hash_ids = [f"prefix-{i}" for i in range(9)]
+        engine.validate_request_capacity([req])
+        env.process(LLMSource(env, engine, [req], qps=4, distribution="uniform"))
+        env.run()
+        engine.raise_if_failed()
+        self.assertTrue(req.is_done)
+        resources = {event["payload"]["tensor_class"] for event in events
+                     if event["event_type"] == "resource"}
+        self.assertTrue(any(event["payload"].get("scale_bytes", 0) > 0
+                            for event in events if event["event_type"] == "operator"))
+        for event in events:
+            if event["event_type"] != "operator" or event["payload"]["kind"] != "compressed_sparse_moe":
+                continue
+            payload = event["payload"]
+            self.assertAlmostEqual(
+                payload["bytes"],
+                payload["weight_bytes"] + payload["kv_bytes"]
+                + payload["state_read_bytes"] + payload["state_write_bytes"]
+                + payload["activation_bytes"] + payload["scale_bytes"],
+                places=6,
+            )
+        self.assertTrue({"compressed_kv", "indexer_cache", "compressor_state",
+                         "hash_table", "expert_weights"}.issubset(resources))
+        self.assertEqual({event["rank_id"] for event in events
+                          if event["event_type"] == "resource"}, {0, 1, 2, 3})
 
 
 if __name__ == "__main__":

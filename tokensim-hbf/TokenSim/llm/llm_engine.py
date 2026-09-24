@@ -31,6 +31,7 @@ from TokenSim.hardware import HardwareContext
 from TokenSim.hardware.campaign_memory import HbfSramMemorySystem, MemorySystemProfile
 from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
 from TokenSim.moe.routing import StepRouteHistogramCache
+from TokenSim.hardware.sparse_moe_memory import SparseMoeMemorySystem
 from TokenSim.hardware.placement import build_topology_placement
 from TokenSim.hardware.topology import TopologyPlacement
 from TokenSim.latency import build_latency_backend, effective_fallback
@@ -215,6 +216,14 @@ class LLMWorker(Worker):
         )
         if memory_system_profile is None:
             self.memory_system = None
+        elif model_spec.sparse_attention is not None:
+            if self.parallel_config.enable_expert_parallel:
+                raise ConfigurationError("sparse HBF research mapping requires EP=1")
+            self.memory_system = SparseMoeMemorySystem(
+                memory_system_profile, model_spec, self.device,
+                tensor_parallel_size=self.parallel_config.tensor_parallel_size,
+                tp_rank=self.tp_rank,
+            )
         elif model_spec.is_moe and model_spec.is_hybrid:
             if self.parallel_config.enable_expert_parallel:
                 raise ConfigurationError("hybrid HBF path currently requires EP=1")
@@ -581,7 +590,8 @@ class LLMWorker(Worker):
             self.engine.emit_campaign_event("operator", {
                 "operator": "step_composition",
                 "kind": (
-                    ("hybrid_kda_mla_moe" if self.model_spec.linear_attention.kind == "kda"
+                    "compressed_sparse_moe" if isinstance(self.memory_system, SparseMoeMemorySystem)
+                    else ("hybrid_kda_mla_moe" if self.model_spec.linear_attention.kind == "kda"
                      else "hybrid_gdn_moe")
                     if isinstance(self.memory_system, HybridMoeMemorySystem)
                     else "gdn2_recurrent_block" if self.memory_system else "step_composition"
@@ -605,13 +615,15 @@ class LLMWorker(Worker):
                 "latency_s": latency,
                 "flops": float(step.get("flops", 0.0)),
                 "bytes": float(step.get("weight_bytes", 0.0) + step.get("kv_bytes", 0.0)
-                               + step.get("state_bytes", 0.0) + step.get("activation_bytes", 0.0)),
+                               + step.get("state_bytes", 0.0) + step.get("activation_bytes", 0.0)
+                               + step.get("scale_bytes", 0.0)),
                 "weight_bytes": float(step.get("weight_bytes", 0.0)),
                 "kv_bytes": float(step.get("kv_bytes", 0.0)),
                 "state_read_bytes": float(step.get("state_bytes", 0.0)) / 2,
                 "state_write_bytes": float(step.get("state_bytes", 0.0)) / 2,
                 "activation_bytes": float(step.get("activation_bytes", 0.0)),
-                "scale_bytes": None,
+                "scale_bytes": (float(step["scale_bytes"])
+                                if step.get("scale_bytes") is not None else None),
                 "comm_bytes": float(step.get("comm_bytes", 0.0)),
                 "engram_bytes": None,
                 "compressor_bytes": None,
@@ -705,6 +717,11 @@ class LLMEngine(Worker):
             MemorySystemProfile.from_file(memory_system_profile_path)
             if memory_system_profile_path else None
         )
+        if self.model_spec.sparse_attention is not None and self.memory_system_profile is None:
+            raise ConfigurationError(
+                "compressed sparse attention currently needs its finite HBF memory path; "
+                "A0/A1 placement and queue semantics are not implemented"
+            )
         if self.memory_system_profile is not None and latency_backend_type != "analytical":
             raise ConfigurationError(
                 "the current campaign HBF tile path requires analytical kernel costs; "
@@ -803,7 +820,8 @@ class LLMEngine(Worker):
                 if memory is None:
                     continue
                 capabilities = (
-                    (("hybrid_kda_mla_moe_kv" if worker.model_spec.linear_attention.kind == "kda"
+                    ("compressed_sparse_moe_kv" if isinstance(memory, SparseMoeMemorySystem)
+                     else ("hybrid_kda_mla_moe_kv" if worker.model_spec.linear_attention.kind == "kda"
                       else "hybrid_gdn_moe_kv")
                      if isinstance(memory, HybridMoeMemorySystem)
                      else "gdn2_state_spill", "modeled", None),
@@ -815,7 +833,20 @@ class LLMEngine(Worker):
                     ("hbf_component_energy", "not_modeled", "dynamic/static component energy parameters unavailable"),
                     ("prefix_state_snapshot", "not_modeled", "first-round prefix cache is disabled"),
                 )
-                if isinstance(memory, HybridMoeMemorySystem):
+                if isinstance(memory, SparseMoeMemorySystem):
+                    capabilities += (
+                        ("module_weight_components", "modeled",
+                         "pinned FP4/FP8/BF16/FP32/I64 components and TP4 research placement"),
+                        ("compressed_sparse_indexer", "modeled",
+                         "ratio-4 selected compressed history, ratio-128 full compressed history, window128; analytical cost"),
+                        ("synthetic_hash_router", "modeled",
+                         "first three layers use deterministic block-hash-derived token IDs; actual IDs/table unavailable"),
+                        ("synthetic_sparse_selection", "modeled",
+                         "uniform selected-page occupancy with bounded staging; actual index scores unavailable"),
+                        ("fp4_scale_tile_colocation", "modeled",
+                         "packed FP4 expert bytes and scales share a weight tile by research assumption"),
+                    )
+                elif isinstance(memory, HybridMoeMemorySystem):
                     capabilities += (
                         ("moe_token_layer_uniform", "modeled",
                          "deterministic independent uniform top-k; production expert routes are unavailable"),

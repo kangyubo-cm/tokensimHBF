@@ -264,3 +264,10 @@
 - **验证与界限**：M3 TP2每rank模型权重49,159,325,440 B；每请求KDA矩阵态20 MiB、卷积态737,280 B；MLA历史KV 8,064 B/token/rank。A2/A3小型端到端与超单片工作区prefill测试通过。KDA/MLA执行时间和路由仍是标源的分析预测及固定seed合成路由，没有B200/HBF真机误差保证；prefix-on需后续状态快照。
 - **共享专家附加门控的跨模型误计**：`operator_table.py` 原共享专家成本路径无条件给每个MoE层加一项`GEMM(T,1,H)`，符合Qwen3.5的共享专家输出门控，却不符合Kimi Linear官方`y + shared_experts(identity)`实现；官方20个权重文件头也没有这项标量门控权重。新增模型配置`shared_expert_output_gate`，默认保持Qwen旧行为，M3显式关闭。前后端对比测试只改变该开关，验证延迟差恰等于shared-expert组件差，原逐层预算仍守恒。
 - **输出标签误导**：M3虽为BF16/FP32权重、KDA+MLA混合器，原通用事件代码仍发Qwen专用`mixed_fp8_weight_components`和`hybrid_gdn_moe_kv`。现由实际模型精度与线性层类型选能力名；M3发`module_weight_components`和`hybrid_kda_mla_moe_kv`，没有量化scale时不发`scale_tile_colocation`。M1/M2的FP8/GDN标签保留。A2/A3 tiny engine事件测试只核对标签；不改物理时序或数值结果。
+
+## 十一、DeepSeek V4 Flash稀疏路径与MTP边界（2026-09-25）
+
+- **问题与原位置**：旧通用`hf_config_to_model_yaml.py`仅对`index_topk`发出未建模提醒，`ModelSpec`/算子后端若把V4当普通滑窗或V3.2 MLA，会漏掉逐层压缩KV、indexer全历史评分、随机选中页、FP32压缩器状态和Hyper-Connections。官方config的`compress_ratios`有44项，但主干只有43层；末项ratio0属于本轮不执行的MTP，若直接按全部项映射会错位或虚增一层。
+- **证据与影响**：固定官方revision `60d8d70770c6776ff598c94bb586a859a38244f1` 的config/inference代码及46个Safetensors头覆盖69,187张量、159,609,485,896 B；MTP 1,575张量/3,593,787,756 B。主干43层为2个ratio0、21个ratio4、20个ratio128。FP4专家有打包I8物理字节及F8_E8M0 scale；前3层存在I64 token-ID hash表。把固定KV或expert dtype一刀切会显著错算每rank容量和HBF流量。
+- **修复**：新增`deepseek-v4-flash-fp4`固定来源profile及30组模块账本；TP4×DP2/EP1每rank权重40,662,817,564 B，并明确这是不同于官方按expert-ID划分的研究分片。稀疏规格把window128、按ratio增长的压缩KV/indexer缓存、FP32累积态单列；A2/A3有限HBF路径区分顺序索引器读取、最多512个压缩项的选页访问、ratio128全压缩历史、脏状态回写与bounded DMA。成本后端单列压缩、索引、HC、稀疏注意力及转换预算；早期路由使用block hash派生的合成token identity，绝不宣称真实表命中。
+- **验证与限制**：来源张量、dtype、scale、MTP排除和每rank容量按官方头逐项核对；本地小引擎、129-token压缩边界、超tile长prefill及约88k-token稀疏历史DMA波次测试通过。A0/A1缺独立稀疏存储路径时明确拒绝；prefix-on缺全状态快照时明确拒绝。选页均匀占用、FP32 cast/FP8 pack、FP4 B200计算效率仍为grade-D分析假设；尚无HBF实体或此模型真机误差保证，不能在主会话批准前称正式supported。

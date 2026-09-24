@@ -243,6 +243,11 @@ class CacheConfig:
             "linear_layers_per_rank": self.linear_layers_per_rank,
             "linear_state_bytes_per_request": self.linear_state_bytes,
             "sparse_compressor_state_bytes_per_request": self.sparse_compressor_state_bytes,
+            "sparse_compressed_history_bytes_per_token_approx": (
+                self.model_spec.sparse_attention.approximate_history_bytes_per_token(
+                    self.model_spec.kv_cache_dtype, self.stage_layers
+                ) if self.model_spec.sparse_attention is not None else 0
+            ),
             "prefix_caching": self.prefix_caching,
             "num_layers_per_rank": self.num_layers_per_rank,
         }
