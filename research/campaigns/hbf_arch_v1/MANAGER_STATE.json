@@ -1,11 +1,35 @@
 {
   "campaign": "hbf_arch_v1",
-  "status": "authorized_setup",
+  "status": "implementation_in_progress",
   "baseline_commit": "e0f7390a8fce93c75f25be9cb8bd11b20f480558",
   "plan_version": "1.1",
   "prefix_off_first": true,
   "prefix_on_followup_required": true,
   "formal_execution_approved": false,
-  "threads": {},
-  "next_action": "create_two_sol_max_tasks_and_review_initial_audits"
+  "threads": {
+    "session1": {
+      "thread_id": "01a0d409-6df6-76b1-af81-c3e2baa32fcf",
+      "model": "gpt-6-sol",
+      "thinking": "max",
+      "worktree": "/home/kyb/HBFidea/session1/code"
+    },
+    "session2": {
+      "thread_id": "01a0d409-7033-72e0-baf3-cde15d6498af",
+      "model": "gpt-6-sol",
+      "thinking": "max",
+      "worktree": "/home/kyb/HBFidea/session2/code"
+    }
+  },
+  "next_action": "review_schema_and_model_hardware_audits_then_integration",
+  "server_observation": {
+    "hostname": "node04",
+    "physical_cores": 26,
+    "logical_threads": 52,
+    "memory_total_bytes": 252995837952,
+    "memory_available_bytes": 243714932736,
+    "disk_available_bytes": 1333037514752,
+    "target_workers": 20,
+    "memory_budget_bytes": 192000000000
+  },
+  "updated_at": "2026-09-24T15:31:59.526446+00:00"
 }
