@@ -1,10 +1,10 @@
 # 当前任务与不可遗忘后续
 
-权威运行状态见 MANAGER_STATE.json。当前逻辑矩阵为128个B200 prefix-off case；已批准32个P1实验组，其中M4/M1/M2共24个运行，M3的8个排队，尚无完整case通过最终验收。唯一dispatcher PID3782894，24个单线程worker上限，192GB RAM预算；服务器本任务全部文件在/home/kyb/HBFidea。此前版本与失败证据保留，不重跑或覆盖冻结输出。
+权威运行状态见 MANAGER_STATE.json。当前逻辑矩阵为128个B200 prefix-off case；已批准40个P1实验组，其中M4/M1/M2共24个运行，M3的8个排队，M5的8个已批准待登记，尚无完整case通过最终验收。唯一dispatcher PID3782894，24个单线程worker上限，192GB RAM预算；服务器本任务全部文件在/home/kyb/HBFidea。此前版本与失败证据保留，不重跑或覆盖冻结输出。
 
 ## 当前分工
 - session1：M5核心已完成集中修正并在经理3ad54a2整合通过；继续M6 CED/Engram完整runtime，必须继承修正后的稀疏历史/评分/通信/有界workspace与无放回selected覆盖。M6来源和25-stage账本已准备，尚无runtime/正式批准。
-- session2：M5从精确已验证3ad54a2核心建立最终release，只跑一次完整原traceA首请求A2短pilot，然后提交A2/A3×四trace8case的最终commit、manifest、配置hash和自查结果；正式运行仍等经理批准。维护唯一队列与自然完成case复核，旧32个逻辑case不重启。
+- session2：M5一次完整原traceA首请求短pilot及8case最终绑定已由经理复核，approval m5-prefix-off-3ad54a2-20260925-01；将该批追加唯一队列，按空闲slot运行。维护自然完成case的自查/原始证据和归档，旧case不重启。
 - manager：只审完整新批或明确缺陷修复；复用已过且未变的证据。独立复核每个完成case，之后才纳入正式比较。
 
 ## 已完成的进入实验条件
@@ -17,7 +17,7 @@
 ## 必须完成的剩余范围
 - [ ] M5/M6/M7/M8完整模型/精度/硬件runtime及审查。
 - [ ] A0原生HBM与A1 HBM+PCIe SSD路径、配置和相应验证。
-- [ ] P1：48个新模型HBF实验组全部完成并双重复核（32已批准不等于已完成）。
+- [ ] P1：48个新模型HBF实验组全部完成并双重复核（40已批准不等于已完成）。
 - [ ] P2：48个传统存储对照。
 - [ ] P3：32个空白模型对照。
 - [ ] 每个case完成后session2自查、manager复核；解释异常、保留所有失败和版本证据。
@@ -26,10 +26,12 @@
 - [ ] H100采用相同通信控制参数的单档平台比较。
 - [ ] 后续10档QPS及必要的缓冲/命中率敏感性，按资源分批推进。
 
-首轮prefix-off，后续prefix-on不是可选项。32个已批准case仅是首批的一部分，不能宣布整个项目完成。原始SQLite blocked计数包含多份manifest的重复未批准格，科学状态始终按逻辑128格及对应批准版本归并。
+首轮prefix-off，后续prefix-on不是可选项。40个已批准case仅是首批的一部分，不能宣布整个项目完成。原始SQLite blocked计数包含多份manifest的重复未批准格，科学状态始终按逻辑128格及对应批准版本归并。
 
 硬约束澄清：先前探索的“终止未完成M1/M2再换优化版本”方案已撤回，不执行。速度优化只对尚未启动的case和后续新任务生效；dispatcher可在保留所有worker的情况下受控接管，不能把调度器接管扩大成运行case重启。
 
 路由复用优化已只部署给未启动M3：旧7e八格为superseded_unstarted/attempt0，新5f八格pending/attempt0；24个原实验PID、attempt、输出路径与lease ID全部保留，没有worker信号或重跑。科学逻辑case总数仍32个获批，不把两个M3版本重复计数。M5上述核心修正已在3ad54a2通过；当前进入一次真实trace短pilot和最终绑定。
 
 等待最终核心期间，session2只读复用M7 Kimi-K2.7-Code现有固定来源，整理量化/模块/TP8与MLA差异；M5最终交付优先于该支持准备。
+
+M5新增8case已绑定3ad54a2与manifest24a860e4获批；首个791/532完整原请求532步通过经理二次回放结果复核。尚无完整正式case被视为完成。

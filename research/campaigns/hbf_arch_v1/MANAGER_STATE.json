@@ -1,6 +1,6 @@
 {
   "campaign": "hbf_arch_v1",
-  "status": "24_original_cases_running_8_optimized_M3_pending",
+  "status": "40_P1_cases_approved_M5_registration_requested",
   "baseline_commit": "e0f7390a8fce93c75f25be9cb8bd11b20f480558",
   "plan_version": "1.3",
   "prefix_off_first": true,
@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-24T23:18:44.400104+00:00",
+  "updated_at": "2026-09-24T23:40:04.250950+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -189,39 +189,6 @@
     "progress": "all eight produced events; first ~60 seconds have no new failure",
     "free_home_disk_bytes_reported": 126081163264
   },
-  "next_core_batch": {
-    "models": [
-      "M5"
-    ],
-    "source_commit": "3ad54a292b27639e9cc0f0b843db0a919cc04d84",
-    "worktree": "/home/kyb/HBFidea/manager/code",
-    "checkpoint": "/home/kyb/HBFidea/session1/reports/M5_SOURCE_CHECKPOINT.md",
-    "review_state": "core_accepted_pilot_and_final_bindings_authorized_no_formal_approval",
-    "follow_up_owner": "session2",
-    "mapping": "TP4 DP2 EP1 explicit research repartition, not official EP-like layout",
-    "source_commits": [
-      "5da9632",
-      "5572e13",
-      "39eab7b",
-      "333d8db",
-      "b032c4e",
-      "3ad54a2"
-    ],
-    "review": "reviews/M5_CORE_ACCEPTANCE.json",
-    "next_action": "session2 runs one full original first-request M5 A2 traceA nonformal pilot and submits8 exact final bindings for manager approval; session1 resumes M6 using corrected sparse core",
-    "preliminary_configuration": {
-      "owner": "session2",
-      "status": "preliminary_unapproved_zero_formal_ready",
-      "report": "/home/kyb/HBFidea/session2/reports/M5_PRELIM_CONFIG_CHECKPOINT.md",
-      "self_audit": "/home/kyb/HBFidea/session2/reports/M5_PRELIM_8CASE_SELF_AUDIT_333d8db.json",
-      "candidate_code_commit": "333d8db75ca13280edb5faa9cbb498b29a47b125",
-      "candidate_manifest_sha256": "3b2393fb906005d22e6bad54bc18a5aaf4ab9adf19df01968378b04ef3d0c9c9",
-      "target_cases": 8,
-      "formal_ready_count": 0,
-      "session_reported_config_errors": 0,
-      "manager_status": "Read preparation report; final review/approval only after core fixes and final binding. No pilot or formal admission."
-    }
-  },
   "queue_next_batch_work": {
     "owner": "session2",
     "reason": "current single-manifest dispatcher would idle remaining cores until long M4 cases finish",
@@ -330,10 +297,29 @@
         "b200-off-p1-m3-a3-traceb-q4"
       ],
       "state": "all8_pending_optimized_version"
+    },
+    {
+      "models": [
+        "M5"
+      ],
+      "approval": "approvals/m5_prefix_off_3ad54a2.json",
+      "code_commit": "3ad54a292b27639e9cc0f0b843db0a919cc04d84",
+      "manifest_file_sha256": "24a860e44f7aa45bb2eed36f63377701d80a1588939864f866a607d08c1bdb2b",
+      "allowed_case_ids": [
+        "b200-off-p1-m5-a2-tracea-q4",
+        "b200-off-p1-m5-a3-tracea-q4",
+        "b200-off-p1-m5-a2-thinking-q4",
+        "b200-off-p1-m5-a3-thinking-q4",
+        "b200-off-p1-m5-a2-coder-q4",
+        "b200-off-p1-m5-a3-coder-q4",
+        "b200-off-p1-m5-a2-traceb-q4",
+        "b200-off-p1-m5-a3-traceb-q4"
+      ],
+      "state": "approved_registration_requested"
     }
   ],
-  "logical_approved_cases": 32,
-  "latest_dispatch_review": "reviews/M1_M2_DISPATCH_START.json",
+  "logical_approved_cases": 40,
+  "latest_dispatch_review": "reviews/M5_FINAL_BINDING_REVIEW.json",
   "resource_scaling_reason": "20 existing single-thread workers; other users CPU light, I/O wait0 and ample RAM observed by sole dispatcher owner; manager compared all20 PID/starttick/uid/attempt/output/lease and forward progress after handoff; only4 approved traceB cases added",
   "supporting_source_handoffs": {
     "M6": {
@@ -418,5 +404,49 @@
     "worker_rss_bytes": 64718041088,
     "home_free_bytes": 117373861888,
     "note": "Healthy forward progress. Historical successful pilot m4_a2_prefix23 excluded from formal terminal counts. No reruns or worker mutations."
+  },
+  "completed_M5_core_batch": {
+    "models": [
+      "M5"
+    ],
+    "source_commit": "3ad54a292b27639e9cc0f0b843db0a919cc04d84",
+    "worktree": "/home/kyb/HBFidea/manager/code",
+    "checkpoint": "/home/kyb/HBFidea/session1/reports/M5_SOURCE_CHECKPOINT.md",
+    "review_state": "formal_eight_case_approval_issued",
+    "follow_up_owner": "session2",
+    "mapping": "TP4 DP2 EP1 explicit research repartition, not official EP-like layout",
+    "source_commits": [
+      "5da9632",
+      "5572e13",
+      "39eab7b",
+      "333d8db",
+      "b032c4e",
+      "3ad54a2"
+    ],
+    "review": "reviews/M5_CORE_ACCEPTANCE.json",
+    "next_action": "session2 registers approved8case batch; full-case completion needs second review",
+    "preliminary_configuration": {
+      "owner": "session2",
+      "status": "preliminary_unapproved_zero_formal_ready",
+      "report": "/home/kyb/HBFidea/session2/reports/M5_PRELIM_CONFIG_CHECKPOINT.md",
+      "self_audit": "/home/kyb/HBFidea/session2/reports/M5_PRELIM_8CASE_SELF_AUDIT_333d8db.json",
+      "candidate_code_commit": "333d8db75ca13280edb5faa9cbb498b29a47b125",
+      "candidate_manifest_sha256": "3b2393fb906005d22e6bad54bc18a5aaf4ab9adf19df01968378b04ef3d0c9c9",
+      "target_cases": 8,
+      "formal_ready_count": 0,
+      "session_reported_config_errors": 0,
+      "manager_status": "Read preparation report; final review/approval only after core fixes and final binding. No pilot or formal admission."
+    }
+  },
+  "next_core_batch": {
+    "models": [
+      "M6"
+    ],
+    "worktree": "/home/kyb/HBFidea/session1/m6_integrated",
+    "review_state": "complete_runtime_self_audit_in_progress_not_delivered",
+    "follow_up_owner": "session1",
+    "base_core_commit": "3ad54a292b27639e9cc0f0b843db0a919cc04d84",
+    "checkpoint": "/home/kyb/HBFidea/session1/reports/M6_SOURCE_CHECKPOINT.md",
+    "next_action": "session1 delivers complete CED/Engram finite A2/A3 module; manager reviews only new scientific paths"
   }
 }
