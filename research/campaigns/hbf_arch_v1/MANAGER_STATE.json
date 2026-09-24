@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "session1 deliver complete runnable M1/M2 HBF batch; session2 prepare exact next manifests and add only after manager approval; existing eight M4 cases continue; review each completion",
+  "next_action": "session1 complete one M1/M2 phase-liveness/budget correction; session2 keep 16-case binding preparation but defer production pilot until correction; existing 8 M4 cases continue under dispatcher3475616",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -32,7 +32,7 @@
     "memory_budget_bytes": 192000000000,
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space"
   },
-  "updated_at": "2026-09-24T19:12:29.290584+00:00",
+  "updated_at": "2026-09-24T19:26:40.806965+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -78,7 +78,7 @@
     "prefix-on state snapshot support and paired follow-up mandatory",
     "formal result review after each complete attempt; disk/log/CPU monitoring under home"
   ],
-  "integrated_code_commit": "8f1eb9eea0e26eb0c57e800c9f92d88ab3a8bf92",
+  "integrated_code_commit": "aa28ab089d6ec407f5f7f9a537c612f777b69bff",
   "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
   "remote_environment": {
     "python": "3.10.12",
@@ -88,7 +88,9 @@
     "passed_regression": "310 core + 19 campaign at a109; 31 affected repair-path checks passed; short production prefix at a466"
   },
   "model_source_locks": {
-    "M4": "sources/GDN2_SOURCE_LOCK.json"
+    "M4": "sources/GDN2_SOURCE_LOCK.json",
+    "M1": "sources/QWEN_FP8_SOURCE_LOCK.json",
+    "M2": "sources/QWEN_FP8_SOURCE_LOCK.json"
   },
   "pending_aggregate_commit": null,
   "latest_proposed_draft": {
@@ -186,12 +188,20 @@
     "free_home_disk_bytes_reported": 126081163264
   },
   "next_core_batch": {
-    "source_commit": "a42dc71ee792c262e029d21f5f961b201e5315c2",
+    "source_commit": "fb3c8fdff45b58e7b9572d647159bd6df8f3e690",
     "scope": "M1/M2 mixed precision and MoE foundation; finite HBF path next",
     "source_revision_check": "sources/QWEN_FP8_SOURCE_LOCK.json",
-    "review_state": "structure reviewed, one material routing correction requested; do not approve formal until runnable path delivered",
-    "routing_issue": "stratified consecutive tokens artificially cover each expert before reuse, not independent uniform top-k; forces M1 union256 instead of expected~163 for32tokens, biases HBF traffic/cache",
-    "follow_up_owner": "session1"
+    "review_state": "do_not_approve_M1_M2_formal_until_phase_liveness_repair",
+    "routing_issue": "corrected to independently sampled counter-based uniform top-k; source reviewed",
+    "follow_up_owner": "session1",
+    "source_commits": [
+      "a42dc71ee792c262e029d21f5f961b201e5315c2",
+      "2f28ce976cd6c3c4b3c05733ab064d61cee0828b",
+      "fb3c8fdff45b58e7b9572d647159bd6df8f3e690"
+    ],
+    "manager_integrated_commit": "aa28ab089d6ec407f5f7f9a537c612f777b69bff",
+    "review": "reviews/QWEN_HYBRID_BATCH_REVIEW.json",
+    "phase_liveness_issue": "M1 A2 32-token probe evicted64 of168 expert objects before mixer input became ready; session1 fixing executable phase order and heterogeneous budgets"
   },
   "queue_next_batch_work": {
     "owner": "session2",

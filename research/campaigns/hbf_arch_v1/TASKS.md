@@ -20,3 +20,5 @@
 前两阶段完成不能宣布所有研究完成；prefix-on是用户明确要求，不是可选建议。
 
 当前执行进度：P1中8个M4 case运行，尚无完整case验收；其余模型未批准。session1补齐M1/M2可运行HBF路径与独立逐token合成路由。单dispatcher多批次接入已完成，八个活worker/PID/attempt不变；后续批准批次可直接追加registry填空闲资源。
+
+M1/M2候选已集成但未批准正式执行：独立32-token A2反例发现mixer完成前已逐出64个待消费专家权重；session1整批修正按阶段的实际执行顺序及异构层预算，session2并行准备16-case绑定，修复后再做一次短真实trace验证。现有M4科学release不变。

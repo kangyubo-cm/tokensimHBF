@@ -1,0 +1,33 @@
+{
+  "reviewer": "manager",
+  "reviewed_utc": "2026-09-24T19:26:40.806965+00:00",
+  "source_commits": [
+    "a42dc71ee792c262e029d21f5f961b201e5315c2",
+    "2f28ce976cd6c3c4b3c05733ab064d61cee0828b",
+    "fb3c8fdff45b58e7b9572d647159bd6df8f3e690"
+  ],
+  "manager_integrated_commit": "aa28ab089d6ec407f5f7f9a537c612f777b69bff",
+  "disposition": "do_not_approve_M1_M2_formal_until_phase_liveness_repair",
+  "accepted_parts": [
+    "Official FP8 source config/index identity, per-module precision/TP replication ledger",
+    "Counter-based independent per-token top-k; stable counter input and per-token rejection inspected",
+    "Partial valid KV bytes and request cleanup across TP peers",
+    "Explicit all-TP-rank resource events and retained nonzero communication"
+  ],
+  "material_findings": [
+    {
+      "location": "TokenSim/hardware/hybrid_moe_memory.py:243-295",
+      "problem": "All fixed/expert weights fetched before GDN state or full KV, then one final layer compute. Finite A2 cache may evict expert weights before FFN inputs exist.",
+      "evidence": "HYBRID_A2_EXPERT_LIVENESS_REPRO.json: request0/prompt32/layer0, 168 active experts but 64 already evicted before first mixer-state touch",
+      "required_fix": "Executable phase order and consume each streamed wave while its data is available; stage-aware timing rather than fetch-all then compute"
+    },
+    {
+      "location": "TokenSim/hardware/hybrid_moe_memory.py:285",
+      "problem": "Whole-step latency evenly divided over heterogeneous layers before overlap with primary memory bus",
+      "evidence": "Source inspection establishes uniform allocation; B1 warm A3 probe does not show a large bias at that particular point and is not presented as such",
+      "required_fix": "Use actual per-layer/mixer/FFN budgets from backend, preserve total budget and explicit communication; integrate with same liveness correction"
+    }
+  ],
+  "validation_strategy": "Reuse existing structural tests, source/trace review and M4 evidence. Independently validate repaired phase/liveness counterexample once and review new exact candidate; no repeat full suite before changed implementation arrives.",
+  "unchanged_formal_scope": "Eight approved M4 a466 cases remain running; no M1/M2 formal cases started"
+}
