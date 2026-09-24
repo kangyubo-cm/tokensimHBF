@@ -19,6 +19,7 @@ from TokenSim.config.layers import (
     parse_layer_types,
 )
 from TokenSim.config.weights import WeightComponentSpec
+from TokenSim.config.sparse_attention import SparseAttentionSpec
 from TokenSim.errors import ConfigurationError
 from TokenSim.hardware._yaml import load_yaml_mapping, require
 from TokenSim.hardware.device import dtype_bytes, normalize_dtype
@@ -76,6 +77,7 @@ class ModelSpec:
     layer_types: tuple[str, ...] = ()
     ffn_types: tuple[str, ...] = ()
     linear_attention: LinearAttentionSpec | None = None
+    sparse_attention: SparseAttentionSpec | None = None
     weight_components: tuple[WeightComponentSpec, ...] = ()
     module_dtypes: Mapping[str, str] = field(default_factory=dict)
     shared_expert_intermediate_size: int = 0
@@ -156,6 +158,15 @@ class ModelSpec:
             raise ConfigurationError(f"{context}: linear_attention layers need a linear_attention block")
         if SLIDING in layers and self.sliding_window <= 0:
             raise ConfigurationError(f"{context}: sliding_attention layers need sliding_window > 0")
+        if self.sparse_attention is not None:
+            if (len(self.sparse_attention.compress_ratios) != self.num_layers
+                    or self.sliding_window != self.sparse_attention.window_size
+                    or any(mixer != SLIDING for mixer in layers)
+                    or self.kv_lora_rank):
+                raise ConfigurationError(
+                    f"{context}: sparse attention requires one ratio per sliding layer, "
+                    "matching window, and its own single-latent KV layout"
+                )
         # The fields keep what the config said (possibly empty) so that
         # ``dataclasses.replace`` re-derives the defaults; the resolved
         # per-layer structure lives in these non-field attributes.
@@ -210,6 +221,8 @@ class ModelSpec:
 
     @property
     def attention_type(self) -> str:
+        if self.sparse_attention is not None:
+            return "compressed_sparse"
         if self.is_mla:
             return "mla"
         return "mha" if self.num_key_value_heads == self.num_attention_heads else "gqa"
@@ -242,16 +255,18 @@ class ModelSpec:
     @property
     def kv_cache_heads(self) -> int:
         """KV heads stored in the cache (one shared latent for MLA)."""
-        return 1 if self.is_mla else self.num_key_value_heads
+        return 1 if self.is_mla or self.sparse_attention is not None else self.num_key_value_heads
 
     @property
     def kv_cache_head_dim(self) -> int:
+        if self.sparse_attention is not None:
+            return self.sparse_attention.compressed_dim
         return self.kv_lora_rank + self.qk_rope_head_dim if self.is_mla else self.head_dim
 
     @property
     def kv_cache_tensors(self) -> int:
         """Tensors cached per head: K and V, or the single MLA latent."""
-        return 1 if self.is_mla else 2
+        return 1 if self.is_mla or self.sparse_attention is not None else 2
 
     def kv_bytes_per_token_per_layer(self) -> int:
         """Unsharded KV bytes one token adds to one attention layer."""
@@ -431,6 +446,10 @@ class ModelSpec:
                 if raw.get("linear_attention")
                 else None
             ),
+            sparse_attention=(
+                SparseAttentionSpec.from_mapping(raw["sparse_attention"])
+                if raw.get("sparse_attention") else None
+            ),
             weight_components=tuple(
                 WeightComponentSpec.from_mapping(item) for item in (raw.get("weight_components") or ())
             ),
@@ -481,6 +500,7 @@ class ModelSpec:
             "attention_type": self.attention_type,
             "layers": self.architecture_summary,
             "linear_attention": self.linear_attention.to_dict() if self.linear_attention else None,
+            "sparse_attention": self.sparse_attention.to_dict() if self.sparse_attention else None,
             "linear_state_bytes_per_request": self.linear_state_bytes_per_request(),
             "kv_lora_rank": self.kv_lora_rank,
             "qk_rope_head_dim": self.qk_rope_head_dim,

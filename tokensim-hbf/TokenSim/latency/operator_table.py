@@ -179,6 +179,11 @@ class OperatorTableLatencyBackend(LatencyBackend):
             raise ConfigurationError(
                 f"latency backend 'table_only' requires operator data for device {device.device_id!r}"
             )
+        if model.sparse_attention is not None:
+            raise ConfigurationError(
+                f"model {model.model_id!r}: compressed sparse attention execution is not yet modeled; "
+                "a sliding-window or generic MLA proxy would omit compressor and indexer work"
+            )
         self.device = device
         self.model = model
         self.parallel_config = parallel_config or ParallelConfig.default()

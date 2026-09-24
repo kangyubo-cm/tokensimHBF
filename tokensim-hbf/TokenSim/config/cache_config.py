@@ -88,6 +88,10 @@ class CacheConfig:
                 dtype_bytes(spec.state_dtype),
                 dtype_bytes(model.activation_dtype),
             )
+        self.sparse_compressor_state_bytes = (
+            model.sparse_attention.compressor_state_bytes(self.stage_layers)
+            if model.sparse_attention is not None else 0
+        )
         # Paged blocks need a non-zero unit even when no layer grows per token
         # (all sliding / all linear stages); one byte keeps them negligible.
         self.block_token_bytes = max(self.size_per_token, 1)
@@ -96,11 +100,17 @@ class CacheConfig:
         model_prefix_capable = (
             self.full_layers_per_rank + self.sliding_layers_per_rank > 0
             and not (model.has_linear_attention and not model.linear_attention.prefix_caching)
+            and model.sparse_attention is None
         )
         if prefix_cache_enabled is True and model.has_linear_attention:
             raise ConfigurationError(
                 f"model {model.model_id!r}: explicit prefix-on requires recurrent and convolution "
                 "state snapshots, which are not implemented"
+            )
+        if prefix_cache_enabled is True and model.sparse_attention is not None:
+            raise ConfigurationError(
+                f"model {model.model_id!r}: explicit prefix-on requires window, compressed KV, "
+                "indexer and compressor-state snapshots, which are not implemented"
             )
         if prefix_cache_enabled is True and self.full_layers_per_rank + self.sliding_layers_per_rank == 0:
             raise ConfigurationError("explicit prefix-on requires attention KV on this pipeline stage")
@@ -135,6 +145,10 @@ class CacheConfig:
         if model.has_linear_attention and self.linear_state_tier != self.kv_tier:
             raise ConfigurationError(
                 "distinct linear_state and kv_cache tiers require a separate state allocator"
+            )
+        if model.sparse_attention is not None and self.linear_state_tier != self.kv_tier:
+            raise ConfigurationError(
+                "distinct compressor-state and KV tiers require a separate state allocator"
             )
 
         def tier_usable(tier: str) -> float:
@@ -174,6 +188,12 @@ class CacheConfig:
         at most the window (plus one partial block) over the request's life.
         """
         state = self.linear_state_bytes
+        state += self.sparse_compressor_state_bytes
+        if self.model_spec.sparse_attention is not None:
+            tokens = int(getattr(req, "prefill_len", 0)) + int(getattr(req, "decode_len", 0))
+            state += self.model_spec.sparse_attention.compressed_history_bytes(
+                tokens, self.model_spec.kv_cache_dtype, self.stage_layers
+            )
         if self.sliding_bytes_per_token:
             tokens = int(getattr(req, "prefill_len", 0)) + int(getattr(req, "decode_len", 0))
             state += self.sliding_bytes_per_token * min(tokens, self.sliding_window + self.block_size)
@@ -222,6 +242,7 @@ class CacheConfig:
             "sliding_layers_per_rank": self.sliding_layers_per_rank,
             "linear_layers_per_rank": self.linear_layers_per_rank,
             "linear_state_bytes_per_request": self.linear_state_bytes,
+            "sparse_compressor_state_bytes_per_request": self.sparse_compressor_state_bytes,
             "prefix_caching": self.prefix_caching,
             "num_layers_per_rank": self.num_layers_per_rank,
         }
