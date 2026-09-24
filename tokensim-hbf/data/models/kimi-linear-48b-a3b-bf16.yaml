@@ -95,6 +95,7 @@ module_dtypes:
   lm_head: bf16
 shared_expert_intermediate_size: 1024
 explicit_shared_expert_runtime: true
+shared_expert_output_gate: false
 kv_cache_tile_tokens: 1024
 moe:
   num_experts: 256

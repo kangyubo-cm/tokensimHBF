@@ -238,6 +238,7 @@ def build() -> tuple[dict, dict, dict]:
         },
         "shared_expert_intermediate_size": config["moe_intermediate_size"],
         "explicit_shared_expert_runtime": True,
+        "shared_expert_output_gate": False,
         "kv_cache_tile_tokens": 1024,
         "moe": {
             "num_experts": config["num_experts"],

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 import simpy
@@ -69,6 +70,7 @@ class KimiLinearBF16ProfileTest(unittest.TestCase):
 
     def test_layer_phase_budget_and_kda_mla_state(self):
         model, backend = self._backend("a2")
+        self.assertFalse(model.shared_expert_output_gate)
         profile = MemorySystemProfile.from_file(
             ROOT / "data/memory_systems/hbf_arch_v1/a2_b200_hbf_sram_v1.json"
         )
@@ -89,6 +91,19 @@ class KimiLinearBF16ProfileTest(unittest.TestCase):
         req = Request(0, 32, 2, block_size=16)
         req.scheduled_tokens = 32
         baseline = backend.estimate_step_latency([req])
+        with_gate = replace(model, shared_expert_output_gate=True)
+        parallel = ParallelConfig(tensor_parallel_size=2, data_parallel_size=4)
+        with_gate_backend = build_latency_backend(
+            "analytical", device=self.ctx.device("b200_hbf_sram_v1"), model=with_gate,
+            parallel_config=parallel,
+            expert_placement=build_expert_placement(with_gate.moe, parallel,
+                                                    total_layers=with_gate.num_layers),
+        )
+        with_gate_latency = with_gate_backend.estimate_step_latency([req])
+        gate_delta_us = (with_gate_backend.last_step["components_us"]["shared_expert"]
+                         - backend.last_step["components_us"]["shared_expert"])
+        self.assertGreater(gate_delta_us, 0)
+        self.assertAlmostEqual((with_gate_latency - baseline) * 1e6, gate_delta_us, places=7)
         phase = backend.last_step["layer_phase_budget_us"]
         self.assertEqual(len(phase), 27)
         self.assertGreater(phase[0]["ffn_dense_us"], 0)

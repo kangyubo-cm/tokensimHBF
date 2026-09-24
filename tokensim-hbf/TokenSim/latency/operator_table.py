@@ -630,7 +630,8 @@ class OperatorTableLatencyBackend(LatencyBackend):
                         )
                         if model.gated:
                             shared_layer_us += self._elementwise("swiglu", T, shared_width)
-                    shared_layer_us += self._gemm(T, 1, h, dtype=model.module_dtype("router"))
+                    if model.shared_expert_output_gate:
+                        shared_layer_us += self._gemm(T, 1, h, dtype=model.module_dtype("router"))
                     shared_expert_us = (
                         shared_layer_us * self.moe_layers_local * model.moe.num_shared_experts
                     )
