@@ -8,7 +8,7 @@
 - session1：/home/kyb/HBFidea/session1/code，research/hbf-v1-session1；负责tokensim-hbf/TokenSim核心、模型/硬件profile、新机制测试、核心计数生成。自己的tmp/results/reports仅写session1目录。
 - session2：/home/kyb/HBFidea/session2/code，research/hbf-v1-session2；负责research/hbf_campaign执行代码、trace转换、实验manifest、配置验证器、日志写出和结果分析；自己的tmp/results/reports仅写session2目录。引擎最小hook由session1实现，session2提供接口需求，勿争改同一文件。
 - 共同schema由session2先提出、session1检查、主会话冻结；放在research/hbf_campaign/contracts，首版尽快交付。schema未冻结仍可独立完成模型核对/生成器fixture，不空等。
-- 不编辑其他会话工作树，不直接写主会话approvals；交付commit SHA给主会话，以commit集成。小提交按逻辑边界进行，不重写共享历史，不force-push、不reset/clean旧树。保持private。不把原Claude记录、凭据、临时大文件放入Git。
+- 不编辑其他会话工作树，不直接写主会话approvals；交付commit SHA给主会话，以commit集成。小提交按逻辑边界进行，不重写共享历史，不force-push、不reset/clean旧树。保持private。不把原Claude记录、凭据、临时本任务文件放入Git。
 - /home/kyb/HBFidea/github/tokensimHBF是已交付main与只读大型artifact来源；tokensim-hbf旧开发目录和HBFstudy均不修改。
 - 模拟环境优先/home/kyb/HBFidea/.venv/bin/python。新worktree忽略文件不会自动恢复；只读共享已恢复数据、明确路径，不盲目重复下载。
 
@@ -24,8 +24,12 @@ B200×8、4 QPS全节点、四全量trace、8模型、128 cases；P1新模型×H
 6. 不支持的模型必须单独列出并继续实现，不能静默换代理/通过名字映射宣称完成。分析参数可用但须来源与范围；第一轮不引入新科研机制，不改研究问题。
 
 ## 服务器与队列
-39.104.72.129:13222，用户kyb，密钥/home/kyb/.ssh/hbfidea_server_ed25519；只引用密钥路径，不读取/回显私钥。目录/mnt/n0n1/kyb/work/hbfidea_campaigns/hbf_arch_v1；每个case在results下唯一目录；代码在releases/<commit>不可变快照。只由session2持有dispatch lease。
-现场只读探测：26物理核/52逻辑线程，内存252995837952 B，2026-09-24可用约243.7GB，磁盘约1.33TB可用。不是52物理核。先target20单线程worker，依据RSS/IO可到22–24；总RAM预算初始192000000000 B，按实际可用调整。26核不是盲目独占，检查其他用户负载。所有本任务开发/pilot/正式进程共享总预算，OMP/BLAS线程1；不要双dispatcher，不改系统驱动/频率。
+39.104.72.129:13222，用户kyb，密钥/home/kyb/.ssh/hbfidea_server_ed25519；只引用密钥路径，不读取/回显私钥。目录/home/kyb/HBFidea/campaigns/hbf_arch_v1；每个case在results下唯一目录；代码在releases/<commit>不可变快照。只由session2持有dispatch lease。
+现场只读探测：26物理核/52逻辑线程，内存252995837952 B，2026-09-24可用约243.7GB；旧/mnt数据盘空间不代表新/home目标可用空间，迁移由session2核对。不是52物理核。先target20单线程worker，依据RSS/IO可到22–24；总RAM预算初始192000000000 B，按实际可用调整。26核不是盲目独占，检查其他用户负载。所有本任务开发/pilot/正式进程共享总预算，OMP/BLAS线程1；不要双dispatcher，不改系统驱动/频率。
 
 ## 汇报与调度
 每个里程碑/阻塞/交付commit在自己的reports/STATUS.md更新，完成初次配置审计后给主会话发送简洁消息。主任务threadId=01a0ce52-38c7-7830-b63d-df63ab4545fb。不要每步工具输出都推送主会话；无关键变化不用通知。主会话负责跨任务指令、复核和低频heartbeat。缺项可继续独立工作；不要以等待所有模型完善为由停止已可推进的开发。
+
+## 2026-09-25用户提速纠正（覆盖更早工作方式）
+服务器全部本任务代码、输入、结果、环境、缓存和tmp都在/home/kyb下；统一根/home/kyb/HBFidea。session2迁移当前campaign并停用旧/mnt入口；不动其他人/其他项目，不搬活跃输出，不用软链接继续在旧根写入。
+整批交付而非零碎patch逐个等待复核。session1主攻M4:A2/A3完整路径，session2同时完成迁移/环境/联调/8-case候选。主会话集中审核共用实现+批量配置，每case保留独立证据；同一未变实现/输入不重复校验。物理/模型/时序/身份实质错误必须解决；附加指标可明确缺失、不用于比较，不能让附加汇总字段拖住首批。M4中先具备条件的HBF case可先跑，不要求全部8或128同时齐备。后续模型与prefix-on任务不取消。
