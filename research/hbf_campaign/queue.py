@@ -95,11 +95,12 @@ class Active:
 
 
 class DispatchQueue:
-    def __init__(self, *, mode: str, root: Path, repo: Path, max_workers: int = 20,
+    def __init__(self, *, mode: str, root: Path, repo: Path | None = None, max_workers: int = 20,
                  ram_budget_bytes: int = RAM_BUDGET_BYTES,
                  initial_reservation_bytes: int = INITIAL_RESERVATION_BYTES,
                  host_free_floor_bytes: int = HOST_FREE_FLOOR_BYTES,
                  manifest: Path | None = None, approval: Path | None = None,
+                 batch_registry: Path | None = None,
                  pilot_config_dir: Path | None = None, timeout_s: float = 24 * 3600,
                  stale_progress_s: float = 900, poll_s: float = 15.0) -> None:
         if mode not in {"pilot", "formal"}:
@@ -108,10 +109,11 @@ class DispatchQueue:
             raise ValueError("pilot <=4 workers; formal <=24 workers")
         if ram_budget_bytes <= 0 or initial_reservation_bytes <= 0:
             raise ValueError("RAM reservations must be positive")
-        self.mode, self.root, self.repo = mode, root.resolve(strict=True), repo.resolve(strict=True)
+        self.mode, self.root = mode, root.resolve(strict=True)
+        self.repo = repo.resolve(strict=True) if repo is not None else None
         if mode == "formal" and (
             not self.root.is_relative_to(Path("/home/kyb"))
-            or not self.repo.is_relative_to(Path("/home/kyb"))
+            or self.repo is not None and not self.repo.is_relative_to(Path("/home/kyb"))
         ):
             raise ValueError("formal campaign and code must reside under /home/kyb")
         self.max_workers, self.ram_budget_bytes = max_workers, ram_budget_bytes
@@ -125,9 +127,24 @@ class DispatchQueue:
         self.case_by_id: dict[str, dict[str, Any]] = {}
         self.pilot_configs: dict[str, Path] = {}
         self.entries: dict[str, dict[str, Any]] = {}
+        self.batch_registry = batch_registry.resolve(strict=True) if batch_registry is not None else None
+        self.batch_registry_sha256: str | None = None
+        self.batch_registry_failed_sha256: str | None = None
+        self.batch_registry_error: str | None = None
+        self.formal_batches: list[dict[str, Any]] = []
+        self._registered_descriptors: set[tuple[str, str, str]] = set()
         if mode == "formal":
-            self._preflight_formal()
+            if self.batch_registry is not None:
+                if self.batch_registry.parent != (self.root / "queue").resolve():
+                    raise ValueError("batch registry must reside in the campaign queue directory")
+                self._load_batch_registry()
+            else:
+                if self.repo is None:
+                    raise ValueError("single formal queue requires repo")
+                self._register_formal_batch(self.repo, manifest, approval)
         else:
+            if self.repo is None or self.batch_registry is not None:
+                raise ValueError("pilot queue requires one repo and no batch registry")
             self._preflight_pilot(pilot_config_dir)
         queue_dir = self.root / "queue"
         queue_dir.mkdir(parents=True, exist_ok=True)
@@ -160,35 +177,94 @@ class DispatchQueue:
             self.close()
             raise
 
-    def _preflight_formal(self) -> None:
-        if self.manifest_file is None or self.approval_file is None:
-            raise ValueError("formal queue requires manifest and manager approval")
+    def _register_formal_batch(self, repo: Path | None, manifest_file: Path | None,
+                               approval_file: Path | None) -> None:
+        if repo is None or manifest_file is None or approval_file is None:
+            raise ValueError("formal batch requires repo, manifest and manager approval")
+        repo = repo.resolve(strict=True)
+        manifest_file = manifest_file.resolve(strict=True)
+        approval_file = approval_file.resolve(strict=True)
+        if not all(path.is_relative_to(Path("/home/kyb"))
+                   for path in (repo, manifest_file, approval_file)):
+            raise ValueError("formal batch files must reside under /home/kyb")
+        descriptor = (str(repo), str(manifest_file), str(approval_file))
+        if descriptor in self._registered_descriptors:
+            return
         approvals = (self.root / "approvals").resolve(strict=True)
-        if approvals not in self.approval_file.resolve(strict=True).parents:
+        if approvals not in approval_file.parents:
             raise ValueError("formal approval must be manager-staged inside approvals/")
-        self.manifest_file_sha256 = sha256_file(self.manifest_file)
-        self.manifest = _read(self.manifest_file)
-        errors = validate_manifest(self.manifest)
+        manifest_sha = sha256_file(manifest_file)
+        manifest = _read(manifest_file)
+        errors = validate_manifest(manifest)
         if errors:
             raise ValueError("invalid manifest: " + "; ".join(errors[:10]))
-        self.approval = _read(self.approval_file)
-        allowed = self.approval.get("allowed_case_ids") or []
+        approval = _read(approval_file)
+        allowed = approval.get("allowed_case_ids") or []
         if not allowed:
             raise ValueError("approval has no allowed cases")
-        self.case_by_id = {case["case_id"]: case for case in self.manifest["cases"]}
+        case_by_id = {case["case_id"]: case for case in manifest["cases"]}
         for cid in allowed:
-            if cid not in self.case_by_id:
+            if cid not in case_by_id:
                 raise ValueError(f"approved case {cid} absent from manifest")
-            case = self.case_by_id[cid]
-            problems = approval_errors(self.manifest, case, self.approval,
-                                       self.manifest_file_sha256) + validate_case(case, formal=True)
+            case = case_by_id[cid]
+            problems = approval_errors(manifest, case, approval,
+                                       manifest_sha) + validate_case(case, formal=True)
             if problems:
                 raise ValueError(f"approved case {cid} invalid: " + "; ".join(problems))
-        commits = {self.case_by_id[cid]["code"]["commit"] for cid in allowed}
-        if len(commits) != 1 or _git(self.repo, "rev-parse", "HEAD") not in commits:
+        commits = {case_by_id[cid]["code"]["commit"] for cid in allowed}
+        if len(commits) != 1 or _git(repo, "rev-parse", "HEAD") not in commits:
             raise ValueError("formal release code commit differs from approval")
-        if _git(self.repo, "status", "--porcelain"):
+        if _git(repo, "status", "--porcelain"):
             raise ValueError("formal release checkout is dirty")
+        batch = {"repo": repo, "manifest_file": manifest_file,
+                 "approval_file": approval_file, "manifest_sha": manifest_sha,
+                 "manifest": manifest, "approval": approval, "case_by_id": case_by_id,
+                 "allowed": set(allowed), "order": len(self.formal_batches)}
+        self.formal_batches.append(batch)
+        self._registered_descriptors.add(descriptor)
+        if self.manifest is None:
+            # Keep these read-only aliases for single-batch clients and status.
+            self.repo, self.manifest_file, self.approval_file = repo, manifest_file, approval_file
+            self.manifest_file_sha256 = manifest_sha
+            self.manifest, self.approval, self.case_by_id = manifest, approval, case_by_id
+
+    def _load_batch_registry(self) -> None:
+        registry = _read(self.batch_registry)
+        if registry.get("schema_version") != "hbf-batch-registry-v1":
+            raise ValueError("invalid batch registry schema")
+        descriptors = registry.get("batches")
+        if not isinstance(descriptors, list) or not descriptors:
+            raise ValueError("batch registry must list at least one approved batch")
+        for descriptor in descriptors:
+            self._register_formal_batch(Path(descriptor["repo"]),
+                                        Path(descriptor["manifest"]),
+                                        Path(descriptor["approval"]))
+        self.batch_registry_sha256 = sha256_file(self.batch_registry)
+
+    def _refresh_batch_registry(self) -> None:
+        if self.batch_registry is None:
+            return
+        current_sha = sha256_file(self.batch_registry)
+        if current_sha in {self.batch_registry_sha256, self.batch_registry_failed_sha256}:
+            return
+        old_count = len(self.formal_batches)
+        old_descriptors = self._registered_descriptors.copy()
+        try:
+            self._load_batch_registry()
+        except Exception as exc:
+            self.formal_batches = self.formal_batches[:old_count]
+            self._registered_descriptors = old_descriptors
+            self.batch_registry_failed_sha256 = current_sha
+            self.batch_registry_error = f"{type(exc).__name__}: {exc}"
+            _atomic_json(self.root / "queue" / "registry_error.json", {
+                "batch_registry_sha256": current_sha, "reason": self.batch_registry_error,
+                "updated_epoch_s": time.time(),
+            })
+            return
+        self.batch_registry_failed_sha256 = None
+        self.batch_registry_error = None
+        self._build_entries()
+        self._populate()
 
     def _preflight_pilot(self, config_dir: Path | None) -> None:
         if config_dir is None:
@@ -202,26 +278,41 @@ class DispatchQueue:
             raise ValueError("pilot config directory is empty")
 
     def _build_entries(self) -> None:
-        commit = _git(self.repo, "rev-parse", "HEAD")
         if self.mode == "formal":
-            allowed = set(self.approval["allowed_case_ids"])
-            for ordinal, case in enumerate(self.manifest["cases"]):
-                cid, config_sha = case["case_id"], case["configuration_sha256"]
-                key = task_run_key("formal", cid, self.manifest_file_sha256,
-                               config_sha, case["code"]["commit"])
-                self.entries[key] = {"case_id": cid, "priority": case["priority"],
-                                     "ordinal": ordinal, "state": "pending" if cid in allowed else "blocked",
-                                     "model_id": case["model"]["id"],
-                                     "manifest_sha": self.manifest_file_sha256,
-                                     "config_sha": config_sha, "commit": case["code"]["commit"]}
+            for batch in self.formal_batches:
+                for ordinal, case in enumerate(batch["manifest"]["cases"]):
+                    cid, config_sha = case["case_id"], case["configuration_sha256"]
+                    key = task_run_key("formal", cid, batch["manifest_sha"],
+                                       config_sha, case["code"]["commit"])
+                    allowed = cid in batch["allowed"]
+                    if key in self.entries:
+                        # A later manager approval may expand a fixed manifest's
+                        # case set. Keep the original run identity and attempts.
+                        if allowed:
+                            self.entries[key]["state"] = "pending"
+                            self.entries[key]["approval_file"] = batch["approval_file"]
+                        continue
+                    self.entries[key] = {
+                        "case_id": cid, "priority": case["priority"],
+                        "ordinal": ordinal, "batch_order": batch["order"],
+                        "state": "pending" if allowed else "blocked",
+                        "model_id": case["model"]["id"],
+                        "manifest_sha": batch["manifest_sha"],
+                        "config_sha": config_sha, "commit": case["code"]["commit"],
+                        "repo": batch["repo"],
+                        "manifest_file": batch["manifest_file"],
+                        "approval_file": batch["approval_file"] if allowed else None,
+                    }
         else:
+            commit = _git(self.repo, "rev-parse", "HEAD")
             for ordinal, (cid, path) in enumerate(self.pilot_configs.items()):
                 config_sha = sha256_file(path)
                 key = task_run_key("pilot", cid, config_sha, commit)
                 self.entries[key] = {"case_id": cid, "priority": 0, "ordinal": ordinal,
-                                     "state": "pending", "model_id": cid,
+                                     "batch_order": 0, "state": "pending", "model_id": cid,
                                      "manifest_sha": None, "config_sha": config_sha,
-                                     "commit": commit}
+                                     "commit": commit, "repo": self.repo,
+                                     "manifest_file": None, "approval_file": None}
 
     def _populate(self) -> None:
         with self.db:
@@ -308,11 +399,11 @@ class DispatchQueue:
                              "expires_epoch_s": time.time() + max(600, self.poll_s * 10),
                              "dispatcher_pid": os.getpid()})
         command = [sys.executable, "-m", "research.hbf_campaign.run_case",
-                   "--mode", self.mode, "--repo", str(self.repo),
+                   "--mode", self.mode, "--repo", str(spec["repo"]),
                    "--output", str(output)]
         if self.mode == "formal":
-            command += ["--manifest", str(self.manifest_file), "--case-id", cid,
-                        "--approval", str(self.approval_file),
+            command += ["--manifest", str(spec["manifest_file"]), "--case-id", cid,
+                        "--approval", str(spec["approval_file"]),
                         "--campaign-root", str(self.root), "--lease", str(lease)]
         else:
             command += ["--pilot-config", str(self.pilot_configs[cid])]
@@ -325,11 +416,12 @@ class DispatchQueue:
         env.update({"TMPDIR": str(self.root / "tmp"),
                     "XDG_CACHE_HOME": str(self.root / "cache"),
                     "PIP_CACHE_DIR": str(self.root / "cache" / "pip"),
-                    "MPLCONFIGDIR": str(self.root / "cache" / "matplotlib")})
+                    "MPLCONFIGDIR": str(self.root / "cache" / "matplotlib"),
+                    "PYTHONPATH": str(spec["repo"])})
         log_file = self.root / "logs" / f"{cid}-{key[:12]}-attempt-{attempt:04d}.launcher.log"
         log_file.parent.mkdir(parents=True, exist_ok=True)
         with log_file.open("w", encoding="utf-8") as log:
-            process = subprocess.Popen(command, cwd=self.repo, env=env,
+            process = subprocess.Popen(command, cwd=spec["repo"], env=env,
                                        stdout=log, stderr=subprocess.STDOUT,
                                        start_new_session=True)
         identity = _process_identity(process.pid)
@@ -440,9 +532,13 @@ class DispatchQueue:
                 self._signal_verified(active, signal.SIGKILL, row)
 
     def _pending(self) -> list[str]:
-        return [row["run_key"] for row in self.db.execute(
-            "SELECT run_key FROM tasks_v2 WHERE state='pending' AND mode=? ORDER BY priority,ordinal",
+        keys = [row["run_key"] for row in self.db.execute(
+            "SELECT run_key FROM tasks_v2 WHERE state='pending' AND mode=?",
             (self.mode,)) if row["run_key"] in self.entries]
+        return sorted(keys, key=lambda key: (
+            self.entries[key]["batch_order"], self.entries[key]["priority"],
+            self.entries[key]["ordinal"]
+        ))
 
     def _counts(self) -> dict[str, int]:
         counts: dict[str, int] = {}
@@ -455,6 +551,9 @@ class DispatchQueue:
         _atomic_json(self.root / "queue" / "dispatcher_status.json", {
             "mode": self.mode, "pid": os.getpid(), "updated_epoch_s": time.time(),
             "manifest_file_sha256": self.manifest_file_sha256,
+            "batch_manifest_file_sha256s": [batch["manifest_sha"] for batch in self.formal_batches],
+            "batch_registry_sha256": self.batch_registry_sha256,
+            "batch_registry_error": self.batch_registry_error,
             "active_run_keys": list(self.active), "counts": self._counts(),
             "max_workers": self.max_workers, "ram_budget_bytes": self.ram_budget_bytes,
             "host_free_floor_bytes": self.host_free_floor_bytes,
@@ -465,6 +564,7 @@ class DispatchQueue:
     def run(self) -> dict[str, int]:
         while True:
             self._monitor()
+            self._refresh_batch_registry()
             pending = self._pending()
             for key in pending:
                 reservation = self._reservation(key)
@@ -497,9 +597,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("pilot", "formal"), required=True)
     parser.add_argument("--campaign-root", type=Path, required=True)
-    parser.add_argument("--repo", type=Path, required=True)
+    parser.add_argument("--repo", type=Path)
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--approval", type=Path)
+    parser.add_argument("--batch-registry", type=Path,
+                        help="Append-only JSON list of approved immutable formal batches")
     parser.add_argument("--pilot-config-dir", type=Path)
     parser.add_argument("--max-workers", type=int, default=20)
     parser.add_argument("--ram-budget-bytes", type=int, default=RAM_BUDGET_BYTES)
@@ -514,6 +616,7 @@ def main() -> None:
                           initial_reservation_bytes=args.initial_reservation_bytes,
                           host_free_floor_bytes=args.host_free_floor_bytes,
                           manifest=args.manifest, approval=args.approval,
+                          batch_registry=args.batch_registry,
                           pilot_config_dir=args.pilot_config_dir,
                           timeout_s=args.timeout_s,
                           stale_progress_s=args.stale_progress_s, poll_s=args.poll_s)

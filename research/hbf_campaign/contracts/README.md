@@ -12,6 +12,18 @@ Every referenced profile and prepared trace plan has an absolute or repository-r
 
 The manager stages `approvals/<name>.json` with `schema_version=hbf-approval-v1`, `status=approved`, `reviewer=manager`, `campaign_id`, `phase`, `configuration_schema_version`, `manifest_file_sha256`, `code_commit`, `allowed_case_ids`, and `approval_id`. **`manifest_file_sha256` hashes the exact UTF-8 file bytes**; `manifest_canonical_sha256` in an audit is only a diagnostic digest and cannot authorize a run. The queue creates `leases/<run_key>.json`, where `run_key` binds case ID, manifest file SHA256, per-case configuration SHA256 and code commit. A new manifest or config creates a new task identity and attempt namespace; the queue cannot mistake an older success for a new experiment. The case runner rejects a missing, expired, wrong-case, wrong-config, wrong-commit, or wrong-manifest lease. Pilot mode is explicitly non-scientific and capped at four workers.
 
+For one physical dispatcher to fill CPU slots from later approved campaigns, `queue.py --mode formal --batch-registry <campaign-root>/queue/batches.json` accepts an append-only registry:
+
+```json
+{"schema_version":"hbf-batch-registry-v1","batches":[
+  {"repo":"/home/kyb/.../releases/<commit>",
+   "manifest":"/home/kyb/.../queue/manifests/<name>.json",
+   "approval":"/home/kyb/.../approvals/<name>.json"}
+]}
+```
+
+Each batch independently verifies clean Git commit, raw manifest SHA, manager approval and allowed cases. The dispatcher keeps the release/manifest/approval path per task, not one mutable global set. It reloads a changed registry while running, adding only newly approved task identities; invalid registry updates are recorded while existing workers continue. On a controlled dispatcher handoff, the successor adopts already-running workers only after matching PID start time, UID and their exact output command, then renews the same leases. Their attempt directories and code processes are not restarted. Never remove an active batch from the registry during handoff.
+
 Trace plans retain every source record, hash/session field, request order, input length, and output length. They replace `timestamp` with `(timestamp-t0) * N/(7200*4)` and add `source_timestamp`, `source_index`, `request_id`, and `session_root_id`. A source `chat_id` is unique per turn; `session_root_id` follows the prior `parent_chat_id` chain and must drive stable DP affinity. The plan sidecar records source and plan identities, 7200-second source window, arrival window `N/4`, last arrival, token totals, and original/target active-span rates. The engine must not apply a second timestamp/QPS scale.
 
 ## Core to runner hook

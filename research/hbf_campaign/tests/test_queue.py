@@ -1,11 +1,15 @@
 import json
 import os
+import signal
+import subprocess
+import sys
 import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from research.hbf_campaign.queue import DispatchQueue
+from research.hbf_campaign.queue import DispatchQueue, _process_identity
 
 
 class QueueTests(unittest.TestCase):
@@ -110,6 +114,101 @@ class QueueTests(unittest.TestCase):
                 self.assertEqual(json.loads((output / "status.json").read_text())["state"], "failed")
             finally:
                 queue.close()
+
+    def test_handoff_keeps_old_pid_and_attempt_then_starts_only_new_batch(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            approvals = root / "approvals"
+            queue_dir = root / "queue"
+            approvals.mkdir()
+            queue_dir.mkdir()
+            repos = [root / "repo_old", root / "repo_new"]
+            for repo in repos:
+                repo.mkdir()
+            commits = {str(repos[0]): "1" * 40, str(repos[1]): "2" * 40}
+            descriptors = []
+            for index, cid in enumerate(("old", "new")):
+                manifest = root / f"manifest_{cid}.json"
+                approval = approvals / f"approved_{cid}.json"
+                manifest.write_text(json.dumps({"campaign_id": "fixture", "phase": cid,
+                                                "cases": [{"case_id": cid, "priority": 1,
+                                                           "configuration_sha256": str(index + 3) * 64,
+                                                           "code": {"commit": commits[str(repos[index])]},
+                                                           "model": {"id": "M4"}}]}))
+                approval.write_text(json.dumps({"allowed_case_ids": [cid]}))
+                descriptors.append({"repo": str(repos[index]),
+                                    "manifest": str(manifest), "approval": str(approval)})
+            registry = queue_dir / "batches.json"
+            registry.write_text(json.dumps({"schema_version": "hbf-batch-registry-v1",
+                                            "batches": descriptors[:1]}))
+
+            def fake_git(repo, *args):
+                return commits[str(repo)] if args == ("rev-parse", "HEAD") else ""
+
+            old_process = None
+            new_process = None
+            with (patch.object(Path, "is_relative_to", return_value=True),
+                  patch("research.hbf_campaign.queue.validate_manifest", return_value=[]),
+                  patch("research.hbf_campaign.queue.validate_case", return_value=[]),
+                  patch("research.hbf_campaign.queue.approval_errors", return_value=[]),
+                  patch("research.hbf_campaign.queue._git", side_effect=fake_git)):
+                first = DispatchQueue(mode="formal", root=root, batch_registry=registry,
+                                      max_workers=2, host_free_floor_bytes=0,
+                                      ram_budget_bytes=4_000_000_000,
+                                      initial_reservation_bytes=1_000_000_000)
+                old_key = next(iter(first.entries))
+                old_output = root / "results" / "old" / old_key / "attempt-0001"
+                old_output.mkdir(parents=True)
+                old_process = subprocess.Popen([
+                    sys.executable, "-c", "import time;time.sleep(60)",
+                    "research.hbf_campaign.run_case", "--mode", "formal",
+                    "--output", str(old_output),
+                ], start_new_session=True)
+                ticks, uid, _ = _process_identity(old_process.pid)
+                with first.db:
+                    first.db.execute("""UPDATE tasks_v2 SET state='running',attempt=1,
+                        pid=?,pid_start_ticks=?,uid=?,output_dir=?,started_epoch_s=?
+                        WHERE run_key=?""",
+                        (old_process.pid, ticks, uid, str(old_output), time.time(), old_key))
+                first.close()  # Dispatcher leaves the worker alive.
+                second = DispatchQueue(mode="formal", root=root, batch_registry=registry,
+                                       max_workers=2, host_free_floor_bytes=0,
+                                       ram_budget_bytes=4_000_000_000,
+                                       initial_reservation_bytes=1_000_000_000)
+                try:
+                    self.assertIn(old_key, second.active)
+                    registry.write_text(json.dumps({"schema_version": "hbf-batch-registry-v1",
+                                                    "batches": descriptors}))
+                    second._refresh_batch_registry()
+                    new_keys = [key for key in second.entries if key != old_key]
+                    self.assertEqual(len(new_keys), 1)
+                    new_key = new_keys[0]
+                    self.assertIn(old_key, second.active)
+                    self.assertEqual(second.active[old_key].pid, old_process.pid)
+                    self.assertIsNone(second.active[old_key].process)
+                    self.assertEqual(second.db.execute("SELECT attempt FROM tasks_v2 WHERE run_key=?",
+                                                      (old_key,)).fetchone()[0], 1)
+                    real_popen = subprocess.Popen
+
+                    def spawn_dummy(command, **kwargs):
+                        return real_popen([sys.executable, "-c", "import time;time.sleep(60)",
+                                           *command], start_new_session=True)
+
+                    with patch("research.hbf_campaign.queue.subprocess.Popen", side_effect=spawn_dummy):
+                        second._start(new_key, 1_000_000_000)
+                    new_process = second.active[new_key].process
+                    self.assertEqual(second.active[old_key].pid, old_process.pid)
+                    self.assertEqual(second.db.execute("SELECT attempt FROM tasks_v2 WHERE run_key=?",
+                                                      (old_key,)).fetchone()[0], 1)
+                    self.assertEqual(second.db.execute("SELECT attempt FROM tasks_v2 WHERE run_key=?",
+                                                      (new_key,)).fetchone()[0], 1)
+                    self.assertNotEqual(second.active[new_key].pid, old_process.pid)
+                finally:
+                    second.close()
+            for process in (old_process, new_process):
+                if process is not None and process.poll() is None:
+                    process.send_signal(signal.SIGTERM)
+                    process.wait(timeout=5)
 
 
 if __name__ == "__main__":
