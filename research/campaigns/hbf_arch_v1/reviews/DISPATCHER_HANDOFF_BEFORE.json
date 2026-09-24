@@ -1,0 +1,130 @@
+{
+  "phase": "before",
+  "captured_epoch_s": 1790276738.9502897,
+  "manifest_file_sha256": "a9d5a46fbb465b259463873e422541986189cb5218f8545196e52eecd8cc3cc4",
+  "dispatcher": {
+    "pid": 3441956,
+    "start_ticks": 108387389,
+    "uid": 1013,
+    "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.queue --mode formal --campaign-root /home/kyb/HBFidea/campaigns/hbf_arch_v1 --repo /home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/a4664f2d018cc17c26f5fb647f36d27ee8770427 --manifest /home/kyb/HBFidea/campaigns/hbf_arch_v1/queue/manifests/m4_8case_candidate_a4664f2.json --approval /home/kyb/HBFidea/campaigns/hbf_arch_v1/approvals/m4_prefix_off_a4664f2.json --max-workers 20 --ram-budget-bytes 192000000000 --initial-reservation-bytes 8000000000 --host-free-floor-bytes 48000000000 --timeout-s 86400 --stale-progress-s 900 --poll-s 15 "
+  },
+  "dispatcher_lock_held": true,
+  "active_worker_count": 8,
+  "workers": [
+    {
+      "case_id": "b200-off-p1-m4-a2-tracea-q4",
+      "run_key": "77c3d9a22dabe36d4ea20d8d87620e5fa9569a8c9a0a412304c974aa26e88c74",
+      "pid": 3441970,
+      "start_ticks": 108387421,
+      "uid": 1013,
+      "attempt": 1,
+      "output_dir": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/results/b200-off-p1-m4-a2-tracea-q4/77c3d9a22dabe36d4ea20d8d87620e5fa9569a8c9a0a412304c974aa26e88c74/attempt-0001",
+      "progress_events": 1355058,
+      "progress_sim_time_s": 115.3569419648214,
+      "lease_id": "bc19675d-9b79-411e-aa5e-a9d9da39c01f",
+      "lease_expires_epoch_s": 1790277329.2567394
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-tracea-q4",
+      "run_key": "4e0ed76e77da786b61bba2ccdf3d3fe0fc7c94e3591f3cd438785e21eb68baba",
+      "pid": 3441971,
+      "start_ticks": 108387423,
+      "uid": 1013,
+      "attempt": 1,
+      "output_dir": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/results/b200-off-p1-m4-a3-tracea-q4/4e0ed76e77da786b61bba2ccdf3d3fe0fc7c94e3591f3cd438785e21eb68baba/attempt-0001",
+      "progress_events": 5536522,
+      "progress_sim_time_s": 610.3739320700741,
+      "lease_id": "b9e0999b-44f7-4180-be26-2a170ddc15ea",
+      "lease_expires_epoch_s": 1790277329.2761261
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-thinking-q4",
+      "run_key": "aee1faebf67a89f3037f3b89a93aee8c7d4427f9562910fc0117d8d6d43e89c8",
+      "pid": 3441972,
+      "start_ticks": 108387425,
+      "uid": 1013,
+      "attempt": 1,
+      "output_dir": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/results/b200-off-p1-m4-a2-thinking-q4/aee1faebf67a89f3037f3b89a93aee8c7d4427f9562910fc0117d8d6d43e89c8/attempt-0001",
+      "progress_events": 304751,
+      "progress_sim_time_s": 48.97776612828696,
+      "lease_id": "dc3a9fd6-dc30-4f88-89d4-464b543db177",
+      "lease_expires_epoch_s": 1790277329.2858372
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-thinking-q4",
+      "run_key": "b5961c506cd486c40322adeba595b6c56142d18f10202ebfe712b35a3d12d583",
+      "pid": 3441973,
+      "start_ticks": 108387427,
+      "uid": 1013,
+      "attempt": 1,
+      "output_dir": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/results/b200-off-p1-m4-a3-thinking-q4/b5961c506cd486c40322adeba595b6c56142d18f10202ebfe712b35a3d12d583/attempt-0001",
+      "progress_events": 3925045,
+      "progress_sim_time_s": 52.24618397105606,
+      "lease_id": "9268923e-374e-46b1-82ea-6c273ee7a888",
+      "lease_expires_epoch_s": 1790277329.2956815
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-coder-q4",
+      "run_key": "fe7c9dd9f5d12833faca9d84d84304df0908c8166ebeab35a6feab3b06f47565",
+      "pid": 3441975,
+      "start_ticks": 108387429,
+      "uid": 1013,
+      "attempt": 1,
+      "output_dir": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/results/b200-off-p1-m4-a2-coder-q4/fe7c9dd9f5d12833faca9d84d84304df0908c8166ebeab35a6feab3b06f47565/attempt-0001",
+      "progress_events": 1099453,
+      "progress_sim_time_s": 46.041071564290164,
+      "lease_id": "56b95ff7-0f71-488b-af6a-cdef50b4c6b7",
+      "lease_expires_epoch_s": 1790277329.305187
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-coder-q4",
+      "run_key": "2b3c8b8291900cc1267ee3bd96e9768ec276e1ccee92dfc08603ac6c8228a540",
+      "pid": 3441977,
+      "start_ticks": 108387431,
+      "uid": 1013,
+      "attempt": 1,
+      "output_dir": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/results/b200-off-p1-m4-a3-coder-q4/2b3c8b8291900cc1267ee3bd96e9768ec276e1ccee92dfc08603ac6c8228a540/attempt-0001",
+      "progress_events": 5110734,
+      "progress_sim_time_s": 188.52211123275308,
+      "lease_id": "15bc7f35-ad45-43b1-88ea-1b1a50f1d26d",
+      "lease_expires_epoch_s": 1790277329.3147132
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-traceb-q4",
+      "run_key": "1c66b299577ffad9fa33baac23cae5369cd5b2171f08297cf67326477b5137b0",
+      "pid": 3441979,
+      "start_ticks": 108387433,
+      "uid": 1013,
+      "attempt": 1,
+      "output_dir": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/results/b200-off-p1-m4-a2-traceb-q4/1c66b299577ffad9fa33baac23cae5369cd5b2171f08297cf67326477b5137b0/attempt-0001",
+      "progress_events": 1375267,
+      "progress_sim_time_s": 187.3943718165402,
+      "lease_id": "4b1b1243-16f3-4b31-915b-fdaf82aec800",
+      "lease_expires_epoch_s": 1790277329.3241553
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-traceb-q4",
+      "run_key": "ad34a83409813338b1e6f6410275bc0be4aa3313c43c66ac94136d38c6ec7128",
+      "pid": 3441981,
+      "start_ticks": 108387435,
+      "uid": 1013,
+      "attempt": 1,
+      "output_dir": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/results/b200-off-p1-m4-a3-traceb-q4/ad34a83409813338b1e6f6410275bc0be4aa3313c43c66ac94136d38c6ec7128/attempt-0001",
+      "progress_events": 5380316,
+      "progress_sim_time_s": 1406.948301611313,
+      "lease_id": "d596485c-2d3a-44e8-bcdf-8f2c6d633318",
+      "lease_expires_epoch_s": 1790277329.333537
+    }
+  ],
+  "registry_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/queue/batches.json",
+  "registry": {
+    "schema_version": "hbf-batch-registry-v1",
+    "batches": [
+      {
+        "repo": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/a4664f2d018cc17c26f5fb647f36d27ee8770427",
+        "manifest": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/queue/manifests/m4_8case_candidate_a4664f2.json",
+        "approval": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/approvals/m4_prefix_off_a4664f2.json"
+      }
+    ]
+  }
+}

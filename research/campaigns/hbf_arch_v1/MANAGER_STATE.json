@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "session2 controlled dispatcher-only handoff preserving all eight worker PIDs/attempts; session1 finish runnable M1/M2; no new scientific case approval yet",
+  "next_action": "session1 deliver complete runnable M1/M2 HBF batch; session2 prepare exact next manifests and add only after manager approval; existing eight M4 cases continue; review each completion",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -32,7 +32,7 @@
     "memory_budget_bytes": 192000000000,
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space"
   },
-  "updated_at": "2026-09-24T19:01:39.113747+00:00",
+  "updated_at": "2026-09-24T19:12:29.290584+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -198,10 +198,20 @@
     "reason": "current single-manifest dispatcher would idle remaining cores until long M4 cases finish",
     "scope": "multiple separately approved frozen batches under one dispatcher; preserve/adopt live worker PID, run_key and attempt",
     "live_dispatcher_change_authorized_after_review": true,
-    "state": "review_passed_handoff_approved",
+    "state": "completed_handoff_independently_accepted",
     "source_commit": "b2c2a22e71871c96cd1bd542ca1a23265b95ebbd",
     "manager_commit": "e2b01b5a0f3c139d20c4a2ce5538401f31751006",
     "review": "reviews/MULTIBATCH_QUEUE_TESTS.json",
-    "approval": "approvals/dispatcher_multibatch_b2c2a22.json"
+    "approval": "approvals/dispatcher_multibatch_b2c2a22.json",
+    "handoff_review": "reviews/DISPATCHER_HANDOFF_REVIEW.json"
+  },
+  "active_dispatcher": {
+    "pid": 3475616,
+    "controller_commit": "b2c2a22e71871c96cd1bd542ca1a23265b95ebbd",
+    "batch_registry": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/queue/batches.json",
+    "batch_count": 1,
+    "running_cases": 8,
+    "worker_pids_unchanged": true,
+    "target_workers": 20
   }
 }

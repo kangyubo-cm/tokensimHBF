@@ -36,3 +36,6 @@ B200×8、4 QPS全节点、四全量trace、8模型、128 cases；P1新模型×H
 
 ## A3首轮带宽研究设计值（2026-09-25，主会话明确）
 为落实用户加速要求，A3不再等待未定的HBM阵列数值：B200-H3取HBM阵列总带宽8.0e12 B/s（读写共享总线），GPU共享入口独立上限8.0e12 B/s；H100后续两项各3.35e12 B/s。相同数值不表示两个独立带宽可相加，路径仍须满足共享入口/阵列各自约束。来源为对应GPU基线带宽上的研究设计选择，标research_assumption/grade D，不能写成H3硬件实测。容量/SRAM/HBF值不变，后续有现象再做敏感性；不为此重新开展广泛调研。
+
+## 当前多批次队列（2026-09-25）
+单dispatcher已支持queue/batches.json原子追加已批准的不可变批次，每批保留独立repo/commit/manifest/approval。控制器升级不改变已运行科学代码；已完成一次保留八个worker/PID/attempt的接管，证据reviews/DISPATCHER_HANDOFF_REVIEW.json。新批必须先获主会话科学配置批准再登记，不重启原有case，不另开dispatcher。

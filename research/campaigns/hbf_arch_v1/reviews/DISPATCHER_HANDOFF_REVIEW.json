@@ -1,0 +1,86 @@
+{
+  "reviewer": "manager",
+  "reviewed_utc": "2026-09-24T19:12:29.290584+00:00",
+  "result": "accepted",
+  "old_dispatcher_pid": 3441956,
+  "new_dispatcher_pid": 3475616,
+  "live_server_command_and_registry_checked": true,
+  "new_controller_commit": "b2c2a22e71871c96cd1bd542ca1a23265b95ebbd",
+  "scientific_commit_unchanged": "a4664f2d018cc17c26f5fb647f36d27ee8770427",
+  "all_8_original_workers_preserved_and_advanced": true,
+  "rows": [
+    {
+      "case_id": "b200-off-p1-m4-a2-tracea-q4",
+      "run_key": "77c3d9a22dabe36d4ea20d8d87620e5fa9569a8c9a0a412304c974aa26e88c74",
+      "pid": 3441970,
+      "attempt": 1,
+      "identity_preserved": true,
+      "event_increase": 204353,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-tracea-q4",
+      "run_key": "4e0ed76e77da786b61bba2ccdf3d3fe0fc7c94e3591f3cd438785e21eb68baba",
+      "pid": 3441971,
+      "attempt": 1,
+      "identity_preserved": true,
+      "event_increase": 843200,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-thinking-q4",
+      "run_key": "aee1faebf67a89f3037f3b89a93aee8c7d4427f9562910fc0117d8d6d43e89c8",
+      "pid": 3441972,
+      "attempt": 1,
+      "identity_preserved": true,
+      "event_increase": 17452,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-thinking-q4",
+      "run_key": "b5961c506cd486c40322adeba595b6c56142d18f10202ebfe712b35a3d12d583",
+      "pid": 3441973,
+      "attempt": 1,
+      "identity_preserved": true,
+      "event_increase": 546084,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-coder-q4",
+      "run_key": "fe7c9dd9f5d12833faca9d84d84304df0908c8166ebeab35a6feab3b06f47565",
+      "pid": 3441975,
+      "attempt": 1,
+      "identity_preserved": true,
+      "event_increase": 170938,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-coder-q4",
+      "run_key": "2b3c8b8291900cc1267ee3bd96e9768ec276e1ccee92dfc08603ac6c8228a540",
+      "pid": 3441977,
+      "attempt": 1,
+      "identity_preserved": true,
+      "event_increase": 939998,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-traceb-q4",
+      "run_key": "1c66b299577ffad9fa33baac23cae5369cd5b2171f08297cf67326477b5137b0",
+      "pid": 3441979,
+      "attempt": 1,
+      "identity_preserved": true,
+      "event_increase": 203277,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-traceb-q4",
+      "run_key": "ad34a83409813338b1e6f6410275bc0be4aa3313c43c66ac94136d38c6ec7128",
+      "pid": 3441981,
+      "attempt": 1,
+      "identity_preserved": true,
+      "event_increase": 818940,
+      "lease_renewed": true
+    }
+  ],
+  "scope": "Operational handoff only; no new scientific case or rerun authorized"
+}
