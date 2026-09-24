@@ -252,6 +252,7 @@ class Request:
     output_delay_per_running: float = field(default=0.0, repr=False)
     session_root_id: str | None = None
     source_timestamp: float | None = None
+    last_worker_id: int | None = field(default=None, repr=False)
     tqdm_submit_func = None
 
     def __post_init__(self):

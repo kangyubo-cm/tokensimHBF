@@ -68,6 +68,7 @@ class CacheConfig:
         self.full_layers_per_rank = mixers[FULL]
         self.sliding_layers_per_rank = mixers[SLIDING]
         self.linear_layers_per_rank = mixers[LINEAR]
+        self.zero_token_kv = self.full_layers_per_rank == 0 and self.sliding_layers_per_rank == 0
         all_mixers = model.mixer_counts()
         self.size_per_token_unsharded = int(
             tensors * self.num_kv_heads * self.head_dim * kv_bytes * (all_mixers[FULL] + all_mixers[SLIDING])
