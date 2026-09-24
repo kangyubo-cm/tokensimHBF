@@ -1,0 +1,39 @@
+# HBF architecture campaign contracts (draft v1)
+
+This is the shared interface between the simulator core and the campaign runner. The manager freezes a version after both sessions check it. `schema.py` validates scientific invariants independently of the execution engine.
+
+## Case manifest
+
+`manifest.json` has `schema_version`, `campaign_id`, `phase`, `prefix_followup`, `cases`, and `generation`. The 128 prefix-off cases are ordered P1 (48), P2 (48), P3 (32). Every case has a unique `case_id`, `priority`, `model`, `architecture`, `fabric`, `trace`, `serving`, `recording`, `code`, `capability`, and `configuration_sha256`.
+
+Every referenced profile and prepared trace plan has an absolute or repository-relative path and SHA256. The `code.commit` field is the exact integrated Git commit. The manager's separate approval binds the byte digest of the manifest, this commit, the schema version, and an explicit allowed case list. Draft cases may have unresolved profile paths and `capability.state=pending_review`; they are never executable in formal mode.
+
+Trace plans retain every source record, hash/session field, request order, input length, and output length. They replace `timestamp` with `(timestamp-t0) * N/(7200*4)` and add `source_timestamp`, `source_index`, `request_id`, and `session_root_id`. A source `chat_id` is unique per turn; `session_root_id` follows the prior `parent_chat_id` chain and must drive stable DP affinity. The plan sidecar records source and plan identities, 7200-second source window, arrival window `N/4`, last arrival, token totals, and original/target active-span rates. The engine must not apply a second timestamp/QPS scale.
+
+## Core to runner hook
+
+The core owns physics and emits an optional callback with envelope records:
+
+```python
+emit_campaign_event({
+    "schema_version": "hbf-event-v1",
+    "event_type": "request_arrival | request_final | step | operator | resource | counter | capability | detail",
+    "sequence": 0,                    # monotonic per case
+    "sim_time_s": 0.0,
+    "replica_id": 0,                   # nullable for global events
+    "rank_id": 0,                      # nullable for global events
+    "payload": {...},
+})
+```
+
+The runner writes events in bounded batches. `request_final` includes request ID, original and scaled arrival, replica, final state/reason, scheduled/first/last token times, requested and produced token counts, TTFT/TPOT/E2E when defined, preemptions, recompute, and tier wait. Every arrival has exactly one final record, including rejected and censored requests. `step` has actual batch/queue/step timing and per-rank work; no full-run `step_log` list is required when a sink is configured.
+
+`resource` records use distinct `logical_read_bytes`, `logical_write_bytes`, `physical_read_bytes`, `physical_write_bytes`, `queue_wait_s`, `service_busy_s`, `exposed_stall_s`, `occupancy_bytes`, and resource/tensor-class labels. Cumulative service time and exposed critical-path stall are separate; physical page amplification cannot be inferred from logical bytes. Unavailable quantities are `null` with `status=not_modeled` and a reason, never fabricated zero. `operator` records include layer/kind/shape/rank, FLOPs, bytes, precision, latency, and source status (`measured`, `interpolated`, `extrapolated`, `analytical`, `not_modeled`).
+
+The core also produces `tensor_residency_ledger.jsonl`, one row per model/architecture/rank/tensor class: logical/stored bytes, shard or replica rule, backing and cache tiers, cache object/tile size, live interval, dirty writeback rule, minimum workspace bytes, source and evidence. The runner checks the ledger and copies its identity into each case result.
+
+## Result status
+
+`succeeded`, `unsupported_model_path`, `weight_infeasible`, `workspace_infeasible`, `capacity_limited`, `overloaded_with_backlog`, `failed`, and `incomplete_timeout` are distinct. An execution process returning zero is insufficient to mark a case succeeded: full arrival count, request/token conservation, causal times, bytes/capacity bounds, and output identities must pass session review. Manager review is a separate field before scientific aggregation.
+
+Prefix-on is a mandatory subsequent phase: the manifest field `prefix_followup` records 128 paired B200 cases as `required_pending`. Its own future manifest must use state-snapshot semantics for KV, recurrent/convolution, compressor, and indexer state.
