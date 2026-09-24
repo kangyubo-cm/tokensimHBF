@@ -24,3 +24,5 @@
 M1/M2新增16-case正式批准已签发：b5f74c7 / manifest bf634082，完整源trace与参数未变，20个唯一profile文件及32份逐rank账本复核通过，两组最终真实短回放完整成功。session2热追加现有单dispatcher，目标20并发；与既有M4共24个逻辑case获批，完整case结果仍逐个验收。session1继续M3。
 
 实际执行已核对：单dispatcher PID3475616保持不变，M4原8个加M1/M2新12个，共20个worker运行；M1/M2的4个traceB case排队，全部24个获批case均保留独立代码/配置/attempt。原始队列两manifest的blocked232含重复未批准格，不代表研究矩阵扩大，逻辑矩阵仍128。
+
+最新资源扩展（已复核）：dispatcher3577119以同控制器/相同科学release接管全部20个旧worker，PID/attempt/输出未变；仅新增4个已批准traceB，当前24个获批case全部运行、0排队。依据26物理核现场CPU轻竞争、IOwait0与充足RAM，仍受192GB预算约束。M3核心已通过7项集中验证，等最终短回放/8case绑定。
