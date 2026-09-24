@@ -15,10 +15,12 @@ from TokenSim.config.layers import SLIDING
 from TokenSim.config.psla_config import PSLAConfig
 from TokenSim.errors import ConfigurationError
 from TokenSim.hardware import HardwareContext
+from TokenSim.hardware.device import SourcedValue
 from TokenSim.llm.llm_engine import LLMEngine
 from TokenSim.llm.llm_request import Request, reset_g_time
 from TokenSim.llm.llm_scheduler import LLMPagedAttnScheduler
 from TokenSim.operator_data.workload import linear_attention_work
+from TokenSim.operator_data.analytical.gpu import GPURooflineModel
 from tests.hardware_fixtures import test_device, test_hardware, test_model
 from util.request import LLMSource
 
@@ -71,6 +73,21 @@ class GDN2PathTest(unittest.TestCase):
         self.assertGreater(gdn2.state_bytes, 0)
         self.assertGreater(gdn2.flops, gdn.flops)
         self.assertGreater(gdn2.activation_bytes, gdn.activation_bytes)
+        key = {
+            "kind": "gdn2", "phase": "generation", "batch_size": 2,
+            "num_k_heads": 16, "head_k_dim": 128,
+            "num_v_heads": 16, "head_v_dim": 128,
+            "chunk_size": 64, "conv_channels": 6144, "conv_kernel": 4,
+            "state_dtype": "fp32", "act_dtype": "bf16",
+        }
+        analytical = GPURooflineModel()
+        device = self.ctx.device("b200_sxm")
+        decode = analytical.estimate("linear_attention", key, device)
+        prefill = analytical.estimate("linear_attention", {
+            **key, "phase": "context", "input_seq_len": 64,
+        }, device)
+        self.assertEqual(decode.details["core_compute_pipe"], "fp32")
+        self.assertEqual(prefill.details["core_compute_pipe"], "bf16")
 
     def test_zero_kv_allocator_charges_state_without_physical_kv_blocks(self):
         manager = BlockManager(
@@ -109,7 +126,11 @@ class GDN2PathTest(unittest.TestCase):
     def test_short_end_to_end_step_keeps_kv_zero(self):
         reset_g_time()
         env = simpy.Environment()
-        device = test_device("GDN2GPU", memory_gib=8)
+        base_device = test_device("GDN2GPU", memory_gib=8)
+        device = replace(base_device, peak_compute={
+            **base_device.peak_compute,
+            "fp32": SourcedValue(10e12, "test-fixture-fp32", "D"),
+        })
         cluster = ClusterConfig(
             num_workers=1, networks={"net1": "ethernet-test"},
             worker_groups=[WorkerGroupConfig(role="hybrid", hardware="GDN2GPU", num_workers=1,

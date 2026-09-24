@@ -20,3 +20,7 @@ class OutOfBlocksError(SimulationStateError):
 
 class TransferError(TokenSimError):
     """Swap or remote KV transfer cannot be completed."""
+
+
+class WorkspaceInfeasibleError(ConfigurationError):
+    """No legal token/weight/state tile fits the configured near-memory workspace."""

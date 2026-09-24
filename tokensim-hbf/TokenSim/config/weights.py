@@ -15,6 +15,7 @@ from TokenSim.hardware.device import dtype_bytes, normalize_dtype
 
 
 PARTITION_RULES = ("sharded", "replicated", "requires_mapping")
+ACCESS_PATTERNS = ("per_layer", "token_embedding", "output", "unclassified")
 
 
 @dataclass(frozen=True)
@@ -27,6 +28,7 @@ class WeightComponentSpec:
     source_id: str
     stored_bytes: int | None = None
     notes: str = ""
+    access_pattern: str = "unclassified"
 
     def __post_init__(self) -> None:
         if not self.name or not self.source_id:
@@ -35,6 +37,8 @@ class WeightComponentSpec:
             raise ConfigurationError(f"weight component {self.name!r}: parameters must be non-negative")
         if self.tp_partition not in PARTITION_RULES or self.pp_partition not in PARTITION_RULES:
             raise ConfigurationError(f"weight component {self.name!r}: invalid partition rule")
+        if self.access_pattern not in ACCESS_PATTERNS:
+            raise ConfigurationError(f"weight component {self.name!r}: invalid access_pattern")
         object.__setattr__(self, "dtype", normalize_dtype(self.dtype))
         if self.stored_bytes is not None and self.stored_bytes < 0:
             raise ConfigurationError(f"weight component {self.name!r}: stored_bytes must be non-negative")

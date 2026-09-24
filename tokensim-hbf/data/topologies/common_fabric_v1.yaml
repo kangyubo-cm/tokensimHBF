@@ -1,0 +1,12 @@
+schema_version: 1
+topology_id: common_fabric_v1
+description: Research control fabric, 8 endpoints in one nonblocking switched domain.
+source_id: hbf-arch-v1-research-assumption
+levels:
+  - name: common_domain
+    size: 8
+    link: common_fabric_v1
+    fabric: switched
+    links_per_endpoint: 1
+    oversubscription: 1.0
+    collective_algorithm: ring

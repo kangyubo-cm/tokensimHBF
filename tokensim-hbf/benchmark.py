@@ -173,6 +173,8 @@ def main(args: argparse.Namespace, campaign_event_sink=None):
             getattr(args, "prefix_cache", "auto")
         ],
         dp_affinity_policy=getattr(args, "dp_affinity_policy", "round_robin"),
+        memory_system_profile_path=getattr(args, "memory_system_profile", None),
+        effective_max_context_tokens=getattr(args, "effective_max_context_tokens", None),
     )
     engine.export_steps = bool(getattr(args, "export_steps", False))
     if campaign_event_sink is not None:
@@ -440,6 +442,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--dp_affinity_policy", choices=["round_robin", "stable_hash"], default="round_robin",
         help="DP dispatch; stable_hash uses session_root_id, then chat_id, then request ID.",
+    )
+    parser.add_argument(
+        "--memory_system_profile", type=str, default=None,
+        help="Optional finite HBF memory-system profile; capability-gated research execution.",
+    )
+    parser.add_argument(
+        "--effective_max_context_tokens", type=int, default=None,
+        help="Optional workload admission limit for input plus full output tokens.",
     )
     parser.add_argument("--dataset_path", type=str, default=None)
     parser.add_argument("--dataset_skip_count", type=int, default=0)

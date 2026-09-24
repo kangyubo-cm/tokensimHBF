@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import tempfile
 import unittest
 from dataclasses import replace
@@ -17,6 +18,7 @@ from TokenSim.config.config import ClusterConfig, WorkerGroupConfig
 from TokenSim.config.layers import LINEAR, LinearAttentionSpec
 from TokenSim.config.parallel_config import ParallelConfig
 from TokenSim.config.psla_config import MetricData, PSLAConfig
+from TokenSim.config.serving import ServingOverheads
 from TokenSim.errors import ConfigurationError
 from TokenSim.llm.llm_engine import LLMEngine
 from TokenSim.llm.llm_request import Request, reset_g_time
@@ -58,6 +60,8 @@ class CampaignCoreHooksTest(unittest.TestCase):
         )
         events: list[dict] = []
         engine.set_campaign_event_sink(events.append)
+        engine.serving = ServingOverheads(output_delay_s=0.02,
+                                          output_delay_per_running_s=0.001)
         with tempfile.TemporaryDirectory() as tmpdir:
             path = Path(tmpdir) / "two_turns.jsonl"
             rows = [
@@ -85,12 +89,23 @@ class CampaignCoreHooksTest(unittest.TestCase):
         self.assertEqual([e["event_type"] for e in events].count("request_arrival"), 2)
         self.assertEqual([e["event_type"] for e in events].count("request_final"), 2)
         self.assertGreater([e["event_type"] for e in events].count("step"), 0)
+        step_rows = [e["payload"] for e in events if e["event_type"] == "step"]
+        self.assertTrue(all(row["output_count_authoritative"] for row in step_rows))
+        self.assertEqual(sum(row["produced_output_tokens"] for row in step_rows), 4)
+        visible = [item["time_s"] for row in step_rows
+                   for item in row["visible_output_time_counts"] for _ in range(item["count"])]
+        self.assertEqual(len(visible), 4)
         finals = {e["payload"]["id"]: e["payload"] for e in events if e["event_type"] == "request_final"}
         self.assertEqual(finals[0]["produced_output_tokens"], 1)
         self.assertIsNone(finals[0]["tpot_s"])
         self.assertEqual(finals[1]["produced_output_tokens"], 3)
         self.assertEqual(finals[1]["source_arrival_s"], 0.0005)
         self.assertGreater(finals[1]["completion_s"], finals[1]["first_token_s"])
+        for record in finals.values():
+            self.assertTrue(any(math.isclose(at, record["first_token_s"], abs_tol=1e-12)
+                                for at in visible))
+            self.assertTrue(any(math.isclose(at, record["completion_s"], abs_tol=1e-12)
+                                for at in visible))
         self.assertEqual(finals[0]["assigned_replica_id"], finals[1]["assigned_replica_id"])
         self.assertEqual([req.session_root_id for req in requests], ["0", "0"])
         arrivals = {e["payload"]["id"]: e["payload"] for e in events if e["event_type"] == "request_arrival"}
@@ -127,6 +142,12 @@ class CampaignCoreHooksTest(unittest.TestCase):
         self.assertFalse(CacheConfig(16, device, base, prefix_cache_enabled=False).prefix_caching)
         with self.assertRaisesRegex(ConfigurationError, "state snapshots"):
             CacheConfig(16, device, linear, prefix_cache_enabled=True)
+
+    def test_effective_context_limit_checks_full_output(self):
+        engine = object.__new__(LLMEngine)
+        engine.effective_max_context_tokens = 32
+        with self.assertRaisesRegex(ConfigurationError, "total_tokens=33"):
+            engine.validate_request_capacity([Request(0, 16, 17, block_size=16)])
 
 
 if __name__ == "__main__":

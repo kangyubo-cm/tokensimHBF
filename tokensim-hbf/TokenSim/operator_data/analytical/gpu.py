@@ -79,9 +79,14 @@ class GPURooflineModel:
             )
         if table == "linear_attention":
             work = work_for_table(table, key)
+            # Recurrent decode updates a stored state, not a dense BF16 GEMM.
+            # Use the state pipe for this phase. Chunked prefill may employ
+            # matrix kernels; its activation pipe remains a grade-D assumption
+            # until this model/kernel is measured on the target platform.
+            core_dtype = str(key["state_dtype"] if key["phase"] == "generation" else key["act_dtype"])
             return roofline_estimate(
                 work=work,
-                peak_ops_per_s=device.peak_compute_for(str(key["act_dtype"])).value,
+                peak_ops_per_s=device.peak_compute_for(core_dtype).value,
                 bandwidth_bytes_per_s=bandwidth,
                 class_bandwidths=class_bandwidths,
                 class_latencies_us=class_latencies,
@@ -91,6 +96,8 @@ class GPURooflineModel:
                 overhead_us=3 * launch_us if key["phase"] == "context" else 2 * launch_us,
                 calibration=calibration,
                 source_id=source_id,
+                details={"core_compute_pipe": core_dtype,
+                         "compute_pipe_evidence": "D:phase-specific analytical assumption"},
             )
         if table == "moe":
             work = work_for_table(table, key, gated=gated, imbalance=imbalance)

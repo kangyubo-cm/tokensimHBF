@@ -1,0 +1,741 @@
+"""Explicit HBF/SRAM execution path for a pure recurrent text model.
+
+This first campaign path is intentionally capability-gated: every layer is
+GDN2, TP=PP=1, and all weight components name their execution access pattern.
+A2 uses stack-local SRAM as the finite near cache; A3 uses finite HBM while
+the HBF controller SRAM still has a separate finite staging reservation.
+Dirty evictions use HBF page/link/shared-entry resources. The result is an
+analytical prediction with a disclosed synthetic embedding access stream.
+"""
+
+from __future__ import annotations
+
+import json
+import hashlib
+import math
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Iterable
+
+from TokenSim.config.layers import LINEAR
+from TokenSim.config.model_config import ModelSpec
+from TokenSim.errors import ConfigurationError, WorkspaceInfeasibleError
+from TokenSim.hardware.device import DeviceSpec, dtype_bytes
+from TokenSim.hardware.memory_fabric import CacheEntry, FiniteLRUCache, MemoryFabric, PagedMedia
+
+
+@dataclass(frozen=True)
+class MemorySystemProfile:
+    architecture_id: str
+    mode: str
+    device_id: str
+    source_id: str
+    stacks: int
+    media_capacity_bytes_per_stack: int
+    controller_sram_bytes_per_stack: int
+    weight_tile_bytes: int
+    staging_reserved_bytes_per_stack: int
+    pipeline_chunk_bytes: int
+    staging_slots_per_stack: int
+    staging_buffer_bytes_per_slot: int
+    page_bytes: int
+    planes_per_stack: int
+    media_read_bytes_per_s_per_stack: float
+    media_write_bytes_per_s_per_stack: float
+    read_page_latency_s: float
+    write_page_latency_s: float
+    h2f_read_bytes_per_s_per_stack: float
+    h2f_write_bytes_per_s_per_stack: float
+    h2f_latency_s: float
+    gpu_shared_entry_bytes_per_s: float
+    primary_shared_bus_bytes_per_s: float
+    share_primary_entry: bool
+    cache_policy: str
+    prefetch_policy: str
+    overlap_policy: str
+    plane_mapping: str
+    initial_weights: str
+    initial_request_state: str
+    embedding_access_model: str
+    embedding_cache_policy: str
+    embedding_seed: int
+    extra_gc_write_amplification: float
+    gc_status: str
+    hbm_cache_bytes_per_stack: int | None = None
+    hbm_array_read_bytes_per_s: float | None = None
+    hbm_array_write_bytes_per_s: float | None = None
+    notes: str = ""
+
+    @classmethod
+    def from_file(cls, path: str | Path) -> "MemorySystemProfile":
+        raw = json.loads(Path(path).read_text())
+        if raw.pop("schema_version", None) != 1:
+            raise ConfigurationError("memory system profile needs schema_version=1")
+        known = set(cls.__dataclass_fields__)
+        unknown = sorted(set(raw) - known)
+        if unknown:
+            raise ConfigurationError(f"unknown memory system fields {unknown}")
+        try:
+            profile = cls(**raw)
+        except TypeError as exc:
+            raise ConfigurationError(f"incomplete memory system profile: {exc}") from exc
+        profile.validate()
+        return profile
+
+    def validate(self) -> None:
+        if self.mode not in {"hbf_sram", "h3_hbm_hbf"} or self.cache_policy != "lru":
+            raise ConfigurationError("this memory path supports hbf_sram or h3_hbm_hbf with lru")
+        if self.mode == "h3_hbm_hbf":
+            if (self.hbm_cache_bytes_per_stack is None or self.hbm_cache_bytes_per_stack <= 0
+                    or self.hbm_array_read_bytes_per_s is None or self.hbm_array_read_bytes_per_s <= 0
+                    or self.hbm_array_write_bytes_per_s is None or self.hbm_array_write_bytes_per_s <= 0):
+                raise ConfigurationError("H3 needs positive independent HBM capacity/read/write limits")
+        if (self.prefetch_policy, self.overlap_policy) != (
+            "none", "current_layer_fetch_before_compute"
+        ):
+            raise ConfigurationError("unsupported memory prefetch/overlap policy")
+        if self.plane_mapping != "synthetic_round_robin":
+            raise ConfigurationError("unsupported HBF plane mapping")
+        if self.initial_weights != "backing_hbf" or self.initial_request_state != "zero_initialized":
+            raise ConfigurationError("unsupported initial HBF placement")
+        if (self.embedding_access_model, self.embedding_cache_policy) != (
+            "deterministic_hash_rows_from_block_ids", "none"
+        ):
+            raise ConfigurationError("unsupported embedding access model")
+        if self.gc_status != "not_modeled" or self.extra_gc_write_amplification != 1.0:
+            raise ConfigurationError("GC sensitivity needs a separately versioned profile")
+        if self.stacks <= 0 or self.weight_tile_bytes <= 0:
+            raise ConfigurationError("memory system stacks and tile bytes must be positive")
+        if self.staging_buffer_bytes_per_slot < self.pipeline_chunk_bytes:
+            raise ConfigurationError("staging slot cannot be smaller than a pipeline chunk")
+        if (self.staging_reserved_bytes_per_stack < 2 * self.weight_tile_bytes
+                + self.staging_slots_per_stack * self.staging_buffer_bytes_per_slot):
+            raise ConfigurationError("SRAM reserve must cover double weight tiles and all pipeline chunks")
+        if self.staging_reserved_bytes_per_stack + self.weight_tile_bytes >= self.controller_sram_bytes_per_stack:
+            raise WorkspaceInfeasibleError("no room for even one weight tile beyond staging reserve")
+        if self.pipeline_chunk_bytes > self.planes_per_stack * self.page_bytes:
+            raise ConfigurationError("pipeline chunk exceeds one plane wave")
+
+
+class HbfSramMemorySystem:
+    """One rank's bounded HBF execution state and cumulative resource counters."""
+
+    def __init__(self, profile: MemorySystemProfile, model: ModelSpec, device: DeviceSpec,
+                 *, tensor_parallel_size: int = 1, pipeline_parallel_size: int = 1) -> None:
+        profile.validate()
+        if device.device_id != profile.device_id:
+            raise ConfigurationError("memory profile device_id does not match worker device")
+        near_bytes_per_stack = (
+            profile.controller_sram_bytes_per_stack if profile.mode == "hbf_sram"
+            else profile.hbm_cache_bytes_per_stack
+        )
+        if device.memory_capacity_bytes.value != profile.stacks * near_bytes_per_stack:
+            raise ConfigurationError("device near-memory capacity differs from memory profile")
+        if (profile.mode == "h3_hbm_hbf"
+                and (device.memory_bandwidth_bytes_per_s.value != profile.hbm_array_read_bytes_per_s
+                     or profile.hbm_array_read_bytes_per_s != profile.hbm_array_write_bytes_per_s
+                     or profile.hbm_array_read_bytes_per_s != profile.gpu_shared_entry_bytes_per_s)):
+            raise ConfigurationError("H3 shared-entry alias requires matching HBM read/write and entry caps")
+        if device.tier_capacity("hbf") != profile.stacks * profile.media_capacity_bytes_per_stack:
+            raise ConfigurationError("device HBF backing capacity differs from memory profile")
+        if device.tier_bandwidth("hbf") != profile.stacks * profile.media_read_bytes_per_s_per_stack:
+            raise ConfigurationError("device HBF read ceiling differs from memory profile")
+        if (device.tier_for("weights"), device.tier_for("kv_cache"),
+                device.tier_for("linear_state")) != ("hbf", "hbf", "hbf"):
+            raise ConfigurationError("this HBF path requires weights/KV/state backed by hbf")
+        if (tensor_parallel_size, pipeline_parallel_size) != (1, 1):
+            raise ConfigurationError("this HBF path currently needs TP=PP=1")
+        if model.is_moe or model.linear_attention is None or model.linear_attention.kind != "gdn2":
+            raise ConfigurationError("this HBF path currently supports pure GDN2 without MoE")
+        if any(mixer != LINEAR for mixer in model.layer_mixers):
+            raise ConfigurationError("this HBF path needs every layer to be recurrent")
+        if not model.weight_components or any(c.access_pattern == "unclassified" for c in model.weight_components):
+            raise ConfigurationError("all loaded weight components need an access pattern")
+        self.profile = profile
+        self.model = model
+        self.device = device
+        self.near_bytes_per_stack = near_bytes_per_stack
+        self.fabric = MemoryFabric(
+            media=[PagedMedia(
+                f"hbf-stack-{i}", profile.page_bytes, profile.planes_per_stack,
+                profile.media_read_bytes_per_s_per_stack,
+                profile.media_write_bytes_per_s_per_stack,
+                profile.read_page_latency_s, profile.write_page_latency_s,
+            ) for i in range(profile.stacks)],
+            link_read_bytes_per_s=profile.h2f_read_bytes_per_s_per_stack,
+            link_write_bytes_per_s=profile.h2f_write_bytes_per_s_per_stack,
+            link_latency_s=profile.h2f_latency_s,
+            shared_entry_bytes_per_s=profile.gpu_shared_entry_bytes_per_s,
+            primary_bus_bytes_per_s=profile.primary_shared_bus_bytes_per_s,
+            share_primary_entry=profile.share_primary_entry,
+            pipeline_chunk_bytes=profile.pipeline_chunk_bytes,
+            staging_slots_per_stack=profile.staging_slots_per_stack,
+            staging_buffer_bytes_per_slot=profile.staging_buffer_bytes_per_slot,
+        )
+        initial_capacity = (
+            profile.controller_sram_bytes_per_stack - profile.staging_reserved_bytes_per_stack
+            if profile.mode == "hbf_sram" else profile.hbm_cache_bytes_per_stack
+        )
+        self.caches = [FiniteLRUCache(initial_capacity) for _ in range(profile.stacks)]
+        self.initialized_states: set[tuple[str, int, int]] = set()
+        spec = model.linear_attention
+        self.matrix_state_bytes_per_layer = math.ceil(
+            spec.num_v_heads * spec.head_k_dim * spec.head_v_dim * dtype_bytes(spec.state_dtype)
+        )
+        self.conv_state_bytes_per_layer = math.ceil(
+            spec.conv_channel_count(1) * max(0, spec.conv_kernel - 1)
+            * dtype_bytes(model.activation_dtype)
+        )
+        self.state_bytes_per_layer = self.matrix_state_bytes_per_layer + self.conv_state_bytes_per_layer
+        self.activation_workspace_bytes_per_token = math.ceil(
+            (model.linear_attention.input_projection_features(1) + 2 * model.hidden_size)
+            * dtype_bytes(model.activation_dtype)
+        )
+        self.weight_tiles = self._weight_tiles()
+        self.output_tiles = self._output_tiles()
+        self.embedding_row_bytes = math.ceil(model.hidden_size * dtype_bytes(model.dtype))
+        self.stats = {
+            "logical_weight_read_bytes": 0, "logical_state_read_bytes": 0,
+            "logical_state_write_bytes": 0, "logical_embedding_read_bytes": 0,
+            "logical_conv_state_read_bytes": 0, "logical_conv_state_write_bytes": 0,
+            "physical_page_read_bytes": 0, "physical_page_write_bytes": 0,
+            "h2f_read_bytes": 0, "h2f_write_bytes": 0,
+            "cache_hits": 0, "cache_misses": 0, "dirty_writebacks": 0,
+            "exposed_stall_s": 0.0, "workspace_peak_bytes_per_stack": 0,
+            "internal_token_tiles": 0, "steps": 0,
+            "synthetic_embedding_unique_rows": 0,
+        }
+        self._step_resources: dict[tuple[str, str], dict[str, Any]] = {}
+        self._step_phase = "unknown"
+        self._current_workspace_bytes_per_stack = profile.staging_reserved_bytes_per_stack
+        self.near_occupancy_peak_bytes_per_stack = [0] * profile.stacks
+
+    def _record_near_occupancy(self) -> None:
+        for stack, cache in enumerate(self.caches):
+            occupied = cache.occupancy_bytes + self._current_workspace_bytes_per_stack
+            if occupied > self.near_bytes_per_stack:
+                raise WorkspaceInfeasibleError(
+                    f"stack {stack} near occupancy {occupied} B exceeds {self.near_bytes_per_stack} B"
+                )
+            self.near_occupancy_peak_bytes_per_stack[stack] = max(
+                self.near_occupancy_peak_bytes_per_stack[stack], occupied
+            )
+
+    @staticmethod
+    def _resource_kind(resource: str) -> str:
+        if resource.endswith(":planes"):
+            return "hbf_planes"
+        if resource.endswith(":bus"):
+            return "hbf_media_bus"
+        if resource.startswith("link-read-"):
+            return "h2f_read"
+        if resource.startswith("link-write-"):
+            return "h2f_write"
+        return "gpu_shared_entry" if resource == "gpu-shared-entry" else resource
+
+    def _record_reservations(self, reservations, tensor_class: str) -> None:
+        for reservation in reservations:
+            key = reservation.resource, tensor_class
+            row = self._step_resources.setdefault(key, {
+                "resource": reservation.resource,
+                "resource_kind": self._resource_kind(reservation.resource),
+                "tensor_class": tensor_class,
+                "phase": self._step_phase,
+                "source_id": self.profile.source_id,
+                "status": "modeled",
+                "measurement_semantics": "delta_per_step",
+                "evidence_grade": "D",
+                "logical_read_bytes": 0,
+                "logical_write_bytes": 0,
+                "physical_read_bytes": 0,
+                "physical_write_bytes": 0,
+                "queue_wait_s": 0.0,
+                "service_busy_s": 0.0,
+                "exposed_stall_s": None,
+                "occupancy_bytes": None,
+            })
+            detail = reservation.as_resource_payload(tensor_class=tensor_class)
+            for field in ("logical_read_bytes", "logical_write_bytes", "physical_read_bytes",
+                          "physical_write_bytes", "queue_wait_s", "service_busy_s"):
+                row[field] += detail[field]
+
+    def _split_tiles(self, prefix: tuple, bytes_: int) -> tuple[tuple[int, tuple, int], ...]:
+        result = []
+        tile = self.profile.weight_tile_bytes
+        for index in range(math.ceil(bytes_ / tile)):
+            size = min(tile, bytes_ - index * tile)
+            stack = index % self.profile.stacks
+            result.append((stack, (*prefix, index), size))
+        return tuple(result)
+
+    @staticmethod
+    def _splitmix64(value: int) -> int:
+        mask = (1 << 64) - 1
+        value = (value + 0x9E3779B97F4A7C15) & mask
+        value = ((value ^ (value >> 30)) * 0xBF58476D1CE4E5B9) & mask
+        value = ((value ^ (value >> 27)) * 0x94D049BB133111EB) & mask
+        return value ^ (value >> 31)
+
+    def _synthetic_embedding_row(self, req: Any, token_position: int) -> int:
+        block_index, offset = divmod(token_position, req.block_size)
+        if token_position < req.prefill_len and req.hash_ids and block_index < len(req.hash_ids):
+            block_identity = f"prompt:{req.hash_ids[block_index]}"
+        elif (token_position >= req.prefill_len and req.output_hash_ids
+              and (token_position - req.prefill_len) // req.block_size < len(req.output_hash_ids)):
+            out_index = (token_position - req.prefill_len) // req.block_size
+            block_identity = f"output:{req.output_hash_ids[out_index]}"
+        else:
+            block_identity = f"request:{req.id}:block:{block_index}"
+        seed = int.from_bytes(hashlib.sha256(block_identity.encode()).digest()[:8], "big")
+        return self._splitmix64(seed ^ offset ^ self.profile.embedding_seed) % self.model.vocab_size
+
+    def _embedding_accesses(self, requests: list[Any]) -> tuple[list[tuple[int, int, int]], int]:
+        """(stack, unique-row logical bytes, unique physical page bytes)."""
+        rows: set[int] = set()
+        requested = 0
+        for req in requests:
+            start = int(req.num_computed_tokens)
+            for position in range(start, start + int(req.step_tokens)):
+                rows.add(self._synthetic_embedding_row(req, position))
+                requested += 1
+        page = self.profile.page_bytes
+        pages_by_stack = [set() for _ in range(self.profile.stacks)]
+        logical_by_stack = [0] * self.profile.stacks
+        for row in rows:
+            start = row * self.embedding_row_bytes
+            end = start + self.embedding_row_bytes
+            first_page = start // page
+            last_page = (end - 1) // page
+            for page_id in range(first_page, last_page + 1):
+                stack = page_id % self.profile.stacks
+                pages_by_stack[stack].add(page_id)
+                logical_by_stack[stack] += min(end, (page_id + 1) * page) - max(start, page_id * page)
+        accesses = [
+            (stack, logical_by_stack[stack], len(pages_by_stack[stack]) * page)
+            for stack in range(self.profile.stacks) if pages_by_stack[stack]
+        ]
+        self.stats["synthetic_embedding_unique_rows"] += len(rows)
+        self.stats["logical_embedding_read_bytes"] += requested * self.embedding_row_bytes
+        return accesses, requested * self.embedding_row_bytes
+
+    def _weight_tiles(self) -> tuple[tuple[tuple[int, tuple, int], ...], ...]:
+        components = [c for c in self.model.weight_components if c.access_pattern == "per_layer"]
+        total = sum(c.global_stored_bytes for c in components)
+        count = self.model.num_layers
+        return tuple(self._split_tiles(("weight", layer), total // count + (layer < total % count))
+                     for layer in range(count))
+
+    def _output_tiles(self) -> tuple[tuple[int, tuple, int], ...]:
+        total = sum(c.global_stored_bytes for c in self.model.weight_components
+                    if c.access_pattern == "output")
+        return self._split_tiles(("output",), total)
+
+    def _max_token_tile(self) -> int:
+        p = self.profile
+        remaining_per_stack = (
+            p.controller_sram_bytes_per_stack - p.staging_reserved_bytes_per_stack - p.weight_tile_bytes
+            if p.mode == "hbf_sram" else p.hbm_cache_bytes_per_stack - p.weight_tile_bytes
+        )
+        limit = remaining_per_stack * p.stacks // self.activation_workspace_bytes_per_token
+        if limit < 1:
+            raise WorkspaceInfeasibleError(
+                f"minimum one-token working set needs staging={p.staging_reserved_bytes_per_stack}, "
+                f"weight_tile={p.weight_tile_bytes}, activation_per_token="
+                f"{self.activation_workspace_bytes_per_token} across {p.stacks} stacks; "
+                f"per-stack near memory={self.near_bytes_per_stack}"
+            )
+        return limit
+
+    @staticmethod
+    def _token_bins(requests: Iterable[Any], limit: int) -> list[tuple[list[tuple[Any, int]], int]]:
+        bins = []
+        current: list[tuple[Any, int]] = []
+        used = 0
+        for req in requests:
+            remaining = int(req.step_tokens)
+            while remaining:
+                take = min(remaining, limit - used)
+                current.append((req, take))
+                used += take
+                remaining -= take
+                if used == limit:
+                    bins.append((current, used))
+                    current, used = [], 0
+        if current:
+            bins.append((current, used))
+        return bins
+
+    def _transfer(self, stack: int, direction: str, bytes_: int, ready_s: float,
+                  tensor_class: str, physical_media_bytes: int | None = None) -> float:
+        if bytes_ == 0:
+            return ready_s
+        transfer = self.fabric.transfer(stack=stack, direction=direction,
+                                        logical_bytes=bytes_, ready_s=ready_s,
+                                        physical_media_bytes=physical_media_bytes)
+        self._record_reservations(transfer.reservations, tensor_class)
+        self.stats[f"physical_page_{'read' if direction == 'read' else 'write'}_bytes"] += transfer.physical_media_bytes
+        self.stats[f"h2f_{'read' if direction == 'read' else 'write'}_bytes"] += bytes_
+        return transfer.completion_s
+
+    def _transfer_embedding_batch(self, requests: list[Any], ready_s: float) -> tuple[float, int]:
+        accesses, local_logical = self._embedding_accesses(requests)
+        if not accesses:
+            return ready_s, local_logical
+        transfers = self.fabric.transfer_many([
+            (stack, "read", logical, ready_s, None, physical)
+            for stack, logical, physical in accesses
+        ])
+        for transfer in transfers:
+            self._record_reservations(transfer.reservations, "token_embedding")
+            self.stats["physical_page_read_bytes"] += transfer.physical_media_bytes
+            self.stats["h2f_read_bytes"] += transfer.logical_bytes
+        return max(transfer.completion_s for transfer in transfers), local_logical
+
+    def _writeback(self, stack: int, evicted: Iterable[CacheEntry], ready_s: float) -> float:
+        cursor = ready_s
+        for entry in evicted:
+            if entry.dirty:
+                cursor = self._transfer(stack, "write", entry.bytes, cursor, str(entry.key[0]))
+                self.stats["dirty_writebacks"] += 1
+        return cursor
+
+    def _fetch(self, stack: int, key: tuple, bytes_: int, ready_s: float,
+               *, zero_fill: bool = False) -> float:
+        cache = self.caches[stack]
+        if cache.touch(key):
+            self.stats["cache_hits"] += 1
+            return ready_s
+        self.stats["cache_misses"] += 1
+        evicted = cache.insert(key, bytes_)
+        self._record_near_occupancy()
+        cursor = self._writeback(stack, evicted, ready_s)
+        tensor_class = key[0] if key[0] in {"linear_state", "convolution_state"} else "weights"
+        return cursor if zero_fill else self._transfer(stack, "read", bytes_, cursor, tensor_class)
+
+    def _shrink_for_tile(self, token_count: int, ready_s: float) -> float:
+        p = self.profile
+        activation_workspace = math.ceil(
+            token_count * self.activation_workspace_bytes_per_token / p.stacks
+        )
+        workspace = (
+            p.staging_reserved_bytes_per_stack + activation_workspace
+            if p.mode == "hbf_sram" else activation_workspace
+        )
+        cache_capacity = self.near_bytes_per_stack - workspace
+        if cache_capacity < p.weight_tile_bytes:
+            raise WorkspaceInfeasibleError(
+                f"token tile {token_count} needs {workspace} B/stack workspace, "
+                f"leaving {cache_capacity} B for {p.weight_tile_bytes} B weight tile "
+                f"in {p.mode}"
+            )
+        self.stats["workspace_peak_bytes_per_stack"] = max(
+            self.stats["workspace_peak_bytes_per_stack"], workspace
+        )
+        self._current_workspace_bytes_per_stack = workspace
+        cursor = ready_s
+        for stack, cache in enumerate(self.caches):
+            cursor = self._writeback(stack, cache.shrink(cache_capacity), cursor)
+        self._record_near_occupancy()
+        return cursor
+
+    def process_step(self, requests: list[Any], start_s: float, baseline_latency_s: float) -> dict[str, Any]:
+        if not requests:
+            return {"exposed_stall_s": 0.0}
+        total_tokens = sum(int(req.step_tokens) for req in requests)
+        kinds = {"prefill" if req.is_prefill else "decode" for req in requests}
+        self._step_phase = next(iter(kinds)) if len(kinds) == 1 else "mixed"
+        self._step_resources = {}
+        bins = self._token_bins(requests, self._max_token_tile())
+        cursor = start_s
+        local_read_bytes = 0
+        local_write_bytes = 0
+        step_remote_read_before = self.stats["physical_page_read_bytes"]
+        step_remote_write_before = self.stats["physical_page_write_bytes"]
+        self.stats["steps"] += 1
+        self.stats["internal_token_tiles"] += len(bins)
+        cursor = self._shrink_for_tile(max(n for _, n in bins), cursor)
+        cursor, embedding_bytes = self._transfer_embedding_batch(requests, cursor)
+        local_read_bytes += embedding_bytes
+
+        for layer, weight_tiles in enumerate(self.weight_tiles):
+            for members, token_count in bins:
+                cursor = self._shrink_for_tile(token_count, cursor)
+                for stack, key, bytes_ in weight_tiles:
+                    cursor = self._fetch(stack, key, bytes_, cursor)
+                    self.stats["logical_weight_read_bytes"] += bytes_
+                    local_read_bytes += bytes_
+                for req, _ in members:
+                    stack = (req.id + layer) % self.profile.stacks
+                    for tensor_class, size, counter_prefix in (
+                        ("linear_state", self.matrix_state_bytes_per_layer, "state"),
+                        ("convolution_state", self.conv_state_bytes_per_layer, "conv_state"),
+                    ):
+                        if size == 0:
+                            continue
+                        state_key = (tensor_class, req.id, layer)
+                        initialized = state_key in self.initialized_states
+                        cursor = self._fetch(stack, state_key, size,
+                                             cursor, zero_fill=not initialized)
+                        self.initialized_states.add(state_key)
+                        self.caches[stack].touch(state_key, dirty=True)
+                        if initialized:
+                            self.stats[f"logical_{counter_prefix}_read_bytes"] += size
+                            local_read_bytes += size
+                        self.stats[f"logical_{counter_prefix}_write_bytes"] += size
+                        local_write_bytes += size
+                # Baseline kernel cost is paid exactly once across all layer
+                # and token tiles; near-memory bus demand may expose more.
+                kernel_s = baseline_latency_s * token_count / total_tokens / self.model.num_layers
+                bus = self.fabric.primary_access(
+                    cursor, read_bytes=local_read_bytes, write_bytes=local_write_bytes
+                )
+                self._record_reservations(bus, "mixed_near_tensor")
+                cursor = max(cursor + kernel_s, max((r.end_s for r in bus), default=cursor))
+                local_read_bytes = 0
+                local_write_bytes = 0
+        samples = any(
+            not req.is_prefill or req.num_computed_tokens + req.step_tokens >= req.context_len
+            for req in requests
+        )
+        if samples:
+            output_read = 0
+            for stack, key, bytes_ in self.output_tiles:
+                cursor = self._fetch(stack, key, bytes_, cursor)
+                self.stats["logical_weight_read_bytes"] += bytes_
+                output_read += bytes_
+            bus = self.fabric.primary_access(cursor, read_bytes=output_read)
+            self._record_reservations(bus, "weights")
+            cursor = max(cursor, max((r.end_s for r in bus), default=cursor))
+        exposed = max(0.0, cursor - start_s - baseline_latency_s)
+        self.stats["exposed_stall_s"] += exposed
+        # Full cumulative per-stack counters remain in snapshot(); the regular
+        # event stream keeps one row per resource kind and tensor class, so
+        # million-step traces do not emit one row for every stack and page.
+        grouped: dict[tuple[str, str], dict[str, Any]] = {}
+        for source_row in self._step_resources.values():
+            key = source_row["resource_kind"], source_row["tensor_class"]
+            if key not in grouped:
+                grouped[key] = {
+                    **source_row,
+                    "resource": f"{source_row['resource_kind']}:all_stacks",
+                    "resource_ids": [source_row["resource"]],
+                    "busy_time_semantics": "sum_across_resources",
+                }
+                continue
+            row = grouped[key]
+            row["resource_ids"].append(source_row["resource"])
+            for field in ("logical_read_bytes", "logical_write_bytes", "physical_read_bytes",
+                          "physical_write_bytes", "queue_wait_s", "service_busy_s"):
+                row[field] += source_row[field]
+        resource_events = list(grouped.values())
+        sram_occupancy = sum(
+            cache.occupancy_bytes + self._current_workspace_bytes_per_stack
+            if self.profile.mode == "hbf_sram" else self.profile.staging_reserved_bytes_per_stack
+            for cache in self.caches
+        )
+        resource_events.append({
+            "resource": "sram:all_stacks", "resource_kind": "sram",
+            "tensor_class": "activation_workspace", "phase": self._step_phase,
+            "source_id": self.profile.source_id, "status": "modeled", "evidence_grade": "D",
+            "measurement_semantics": "delta_per_step",
+            "logical_read_bytes": 0, "logical_write_bytes": 0,
+            "physical_read_bytes": 0, "physical_write_bytes": 0,
+            "queue_wait_s": 0.0, "service_busy_s": 0.0,
+            "exposed_stall_s": None,
+            "occupancy_bytes": sram_occupancy,
+            "maximum_stack_occupancy_bytes": max(
+                cache.occupancy_bytes + self._current_workspace_bytes_per_stack
+                if self.profile.mode == "hbf_sram" else self.profile.staging_reserved_bytes_per_stack
+                for cache in self.caches
+            ),
+            "stack_count": self.profile.stacks,
+        })
+        if self.profile.mode == "h3_hbm_hbf":
+            hbm_occupancies = [
+                cache.occupancy_bytes + self._current_workspace_bytes_per_stack
+                for cache in self.caches
+            ]
+            resource_events.append({
+                "resource": "hbm_cache:all_stacks", "resource_kind": "hbm_cache",
+                "tensor_class": "weights_and_state", "phase": self._step_phase,
+                "source_id": self.profile.source_id, "status": "modeled", "evidence_grade": "D",
+                "measurement_semantics": "delta_per_step",
+                "logical_read_bytes": 0, "logical_write_bytes": 0,
+                "physical_read_bytes": 0, "physical_write_bytes": 0,
+                "queue_wait_s": 0.0, "service_busy_s": 0.0,
+                "exposed_stall_s": None,
+                "occupancy_bytes": sum(hbm_occupancies),
+                "maximum_stack_occupancy_bytes": max(hbm_occupancies),
+                "stack_count": self.profile.stacks,
+            })
+        resource_events.append({
+            "resource": "critical_path", "resource_kind": "critical_path",
+            "tensor_class": "all", "phase": self._step_phase,
+            "source_id": self.profile.source_id, "status": "modeled", "evidence_grade": "D",
+            "measurement_semantics": "delta_per_step",
+            "logical_read_bytes": 0, "logical_write_bytes": 0,
+            "physical_read_bytes": 0, "physical_write_bytes": 0,
+            "queue_wait_s": None, "service_busy_s": None,
+            "exposed_stall_s": exposed, "occupancy_bytes": None,
+        })
+        return {
+            "source_id": self.profile.source_id,
+            "architecture_id": self.profile.architecture_id,
+            "cost_status": "analytical_prediction",
+            "embedding_page_status": "deterministic_synthetic_hash_rows",
+            "internal_token_tiles": len(bins),
+            "physical_page_read_bytes": self.stats["physical_page_read_bytes"] - step_remote_read_before,
+            "physical_page_write_bytes": self.stats["physical_page_write_bytes"] - step_remote_write_before,
+            "exposed_stall_s": exposed,
+            "workspace_peak_bytes_per_stack": self.stats["workspace_peak_bytes_per_stack"],
+            "cache_occupancy_bytes_per_stack": [cache.occupancy_bytes for cache in self.caches],
+            "resource_events": resource_events,
+            "counter": {"phase": self._step_phase, "status": "modeled",
+                        "source_id": self.profile.source_id,
+                        "measurement_semantics": "cumulative_snapshot",
+                        "counters": {
+                            key: value for key, value in self.snapshot().items()
+                            if isinstance(value, (int, float)) and not isinstance(value, bool)
+                        }},
+        }
+
+    def release_request(self, request_id: int) -> None:
+        # Prefix-off: final recurrent state has no future reader. Dirty near
+        # state can be discarded on completion; only intermediate spills paid
+        # HBF writeback.
+        for layer in range(self.model.num_layers):
+            stack = (request_id + layer) % self.profile.stacks
+            for tensor_class in ("linear_state", "convolution_state"):
+                key = (tensor_class, request_id, layer)
+                self.caches[stack].remove(key)
+                self.initialized_states.discard(key)
+
+    def snapshot(self) -> dict[str, Any]:
+        return {
+            **self.stats,
+            "cache_occupancy_bytes_per_stack": [cache.occupancy_bytes for cache in self.caches],
+            "cache_peak_bytes_per_stack": [cache.peak_bytes for cache in self.caches],
+            "near_occupancy_peak_bytes_per_stack": list(self.near_occupancy_peak_bytes_per_stack),
+            "near_cache_tier": "hbm" if self.profile.mode == "h3_hbm_hbf" else "controller_sram",
+            "controller_sram_reserved_bytes_per_stack": self.profile.staging_reserved_bytes_per_stack,
+            "media_bus_busy_s_per_stack": [item.shared_read_write_channel.busy_s for item in self.fabric.media],
+            "media_plane_busy_s_per_stack": [sum(item.plane_busy_s) for item in self.fabric.media],
+            "gpu_shared_entry_busy_s": self.fabric.shared_entry.busy_s,
+            "gc_status": self.profile.gc_status,
+            "energy_status": "not_modeled: HBF/SRAM/H2F dynamic and static energy lack component parameters",
+            "prefetch_policy": self.profile.prefetch_policy,
+            "overlap_policy": self.profile.overlap_policy,
+        }
+
+    def residency_ledger(self, rank_id: int) -> dict[str, Any]:
+        """Machine-readable tensor placement and minimum live working set."""
+        rows: list[dict[str, Any]] = []
+        for component in self.model.weight_components:
+            rows.append({
+                "rank_id": rank_id,
+                "tensor_class": "token_embedding" if component.access_pattern == "token_embedding" else "weights",
+                "tensor": component.name,
+                "logical_parameters": component.parameters,
+                "global_stored_bytes": component.global_stored_bytes,
+                "rank_stored_bytes": int(component.rank_stored_bytes(1, 1)),
+                "multiplicity": "one_model_copy_per_DP_replica",
+                "tp_rule": component.tp_partition,
+                "pp_rule": component.pp_partition,
+                "backing_tier": "hbf",
+                "cache_tier": (
+                    "controller_sram_staging_only" if component.access_pattern == "token_embedding"
+                    else "hbm_cache" if self.profile.mode == "h3_hbm_hbf"
+                    else "controller_sram_per_stack"
+                ),
+                "cache_object_bytes_max": (
+                    None if component.access_pattern == "token_embedding" else self.profile.weight_tile_bytes
+                ),
+                "minimum_tile_bytes": (
+                    self.embedding_row_bytes if component.access_pattern == "token_embedding"
+                    else min(self.profile.weight_tile_bytes, component.global_stored_bytes)
+                ),
+                "live_interval": "service_lifetime; tile only during current layer/output access",
+                "dirty_writeback": "never_read_only",
+                "access_pattern": component.access_pattern,
+                "source_id": component.source_id,
+                "evidence_grade": (self.model.sources.get(component.source_id) or {}).get("grade", "D"),
+            })
+        for layer in range(self.model.num_layers):
+            for tensor_class, bytes_, storage_dtype in (
+                ("linear_state", self.matrix_state_bytes_per_layer, self.model.linear_attention.state_dtype),
+                ("convolution_state", self.conv_state_bytes_per_layer, self.model.activation_dtype),
+            ):
+                rows.append({
+                    "rank_id": rank_id, "tensor_class": tensor_class,
+                    "tensor": f"layer_{layer}_{tensor_class}",
+                    "layer": layer, "logical_parameters": None,
+                    "global_stored_bytes": bytes_, "rank_stored_bytes": bytes_,
+                    "storage_dtype": storage_dtype,
+                    "multiplicity": "per_active_request",
+                    "tp_rule": "value_head_shard", "pp_rule": "owned_layer",
+                    "backing_tier": "hbf", "cache_tier": (
+                        "hbm_cache" if self.profile.mode == "h3_hbm_hbf" else "controller_sram_per_stack"
+                    ),
+                    "cache_object_bytes_max": bytes_, "minimum_tile_bytes": bytes_,
+                    "live_interval": "request_arrival_to_completion",
+                    "dirty_writeback": "on_LRU_eviction; final_state_discarded_when_prefix_off",
+                    "source_id": "nv-gdn2-op", "evidence_grade": "B",
+                })
+        rows.append({
+            "rank_id": rank_id, "tensor_class": "activation_workspace",
+            "tensor": "internal_token_tile_activations",
+            "logical_parameters": None,
+            "global_stored_bytes": None, "rank_stored_bytes": None,
+            "bytes_per_token": self.activation_workspace_bytes_per_token,
+            "multiplicity": "per_internal_token_tile",
+            "tp_rule": "local", "pp_rule": "local",
+            "backing_tier": None, "cache_tier": (
+                "hbm_workspace" if self.profile.mode == "h3_hbm_hbf" else "controller_sram_per_stack"
+            ),
+            "cache_object_bytes_max": None,
+            "minimum_tile_bytes": self.activation_workspace_bytes_per_token,
+            "live_interval": "current_layer_token_tile",
+            "dirty_writeback": "none",
+            "source_id": "analytical:gdn2-activation-geometry", "evidence_grade": "D",
+        })
+        for stack in range(self.profile.stacks):
+            rows.append({
+                "rank_id": rank_id, "tensor_class": "dma_and_weight_staging",
+                "tensor": f"stack_{stack}_double_weight_and_dma_buffers",
+                "logical_parameters": None,
+                "global_stored_bytes": self.profile.staging_reserved_bytes_per_stack,
+                "rank_stored_bytes": self.profile.staging_reserved_bytes_per_stack,
+                "multiplicity": "one_per_HBF_stack",
+                "tp_rule": "local", "pp_rule": "local",
+                "backing_tier": None, "cache_tier": "controller_sram_stack",
+                "cache_object_bytes_max": self.profile.staging_buffer_bytes_per_slot,
+                "minimum_tile_bytes": self.profile.staging_reserved_bytes_per_stack,
+                "live_interval": "service_lifetime_reserved",
+                "dirty_writeback": "none",
+                "source_id": self.profile.source_id, "evidence_grade": "D",
+            })
+        return {
+            "schema_version": "hbf-residency-v1",
+            "model_id": self.model.model_id,
+            "device_id": self.device.device_id,
+            "architecture_id": self.profile.architecture_id,
+            "rank_id": rank_id,
+            "near_capacity_bytes_per_stack": self.near_bytes_per_stack,
+            "controller_sram_capacity_bytes_per_stack": self.profile.controller_sram_bytes_per_stack,
+            "near_cache_tier": "hbm" if self.profile.mode == "h3_hbm_hbf" else "controller_sram",
+            "near_cache_capacity_bytes_per_stack": self.near_bytes_per_stack,
+            "backing_capacity_bytes_per_stack": self.profile.media_capacity_bytes_per_stack,
+            "weight_tile_bytes": self.profile.weight_tile_bytes,
+            "staging_reserved_bytes_per_stack": self.profile.staging_reserved_bytes_per_stack,
+            "minimum_token_tile": 1,
+            "maximum_token_tile": self._max_token_tile(),
+            "access_assumptions": {
+                "embedding": self.profile.embedding_access_model,
+                "embedding_cache": self.profile.embedding_cache_policy,
+                "plane_mapping": self.profile.plane_mapping,
+                "prefetch": self.profile.prefetch_policy,
+                "overlap": self.profile.overlap_policy,
+                "gc": self.profile.gc_status,
+            },
+            "rows": rows,
+        }

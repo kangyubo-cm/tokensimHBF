@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import Enum, auto
 from typing import Any, Callable, Optional
 import logging
@@ -28,6 +28,7 @@ from TokenSim.kv_transfer import (
 )
 from TokenSim.config.serving import ServingOverheads
 from TokenSim.hardware import HardwareContext
+from TokenSim.hardware.campaign_memory import HbfSramMemorySystem, MemorySystemProfile
 from TokenSim.hardware.placement import build_topology_placement
 from TokenSim.hardware.topology import TopologyPlacement
 from TokenSim.latency import build_latency_backend, effective_fallback
@@ -174,6 +175,7 @@ class LLMWorker(Worker):
         max_num_batched_tokens: int | None = DEFAULT_MAX_NUM_BATCHED_TOKENS,
         kv_allocation_mode: str = "eager",
         prefix_cache_enabled: bool | None = None,
+        memory_system_profile: MemorySystemProfile | None = None,
     ):
         super().__init__(env, id)
         self.hardware_context = hardware
@@ -209,6 +211,19 @@ class LLMWorker(Worker):
             expert_placement=self.expert_placement,
             prefix_cache_enabled=prefix_cache_enabled,
         )
+        self.memory_system = (
+            HbfSramMemorySystem(
+                memory_system_profile, model_spec, self.device,
+                tensor_parallel_size=self.parallel_config.tensor_parallel_size,
+                pipeline_parallel_size=self.parallel_config.pipeline_parallel_size,
+            ) if memory_system_profile is not None else None
+        )
+        self._pending_resource_events: list[dict[str, Any]] = []
+        self._pending_memory_counter: dict[str, Any] | None = None
+        # The operator kernel consumes a near-memory tile. HBF backing
+        # transfers are scheduled by memory_system, so static remote-tier
+        # pricing here would charge the same transfer twice.
+        execution_device = replace(self.device, placement={}) if self.memory_system else self.device
         self.preempted_cnt = 0
         self.step_log: list[dict] = []
         # Requests waiting out the asynchronous-scheduling lag: [request, steps left].
@@ -262,7 +277,7 @@ class LLMWorker(Worker):
 
         self.latency_backend = build_latency_backend(
             backend_type=latency_backend_type,
-            device=self.device,
+            device=execution_device,
             model=self.model_spec,
             package=self.operator_package,
             table_device=self.operator_device,
@@ -331,6 +346,8 @@ class LLMWorker(Worker):
                 self.engine.record_request_completion("prefill", request)
             if request.is_done:
                 self.engine.record_request_completion("decode", request)
+                if self.memory_system is not None:
+                    self.memory_system.release_request(request.id)
 
     def estimate_transfer_latency(self, remote_id: int, num_blocks: int) -> float:
         """Seconds to move ``num_blocks`` KV blocks to another worker."""
@@ -438,7 +455,14 @@ class LLMWorker(Worker):
                 self.send_task(self.engine, Task.STOP)
 
     def dynamic_batch(self, requests: list[Request]) -> float:
-        return self.latency_backend.estimate_step_latency(requests)
+        baseline = self.latency_backend.estimate_step_latency(requests)
+        if self.memory_system is None:
+            return baseline
+        memory = self.memory_system.process_step(requests, self.env.now, baseline)
+        self._pending_resource_events = memory.pop("resource_events")
+        self._pending_memory_counter = memory.pop("counter")
+        self.latency_backend.last_step["campaign_memory"] = memory
+        return baseline + memory["exposed_stall_s"]
 
     def _release_pending_admissions(self) -> None:
         if not self._pending_admission:
@@ -458,10 +482,26 @@ class LLMWorker(Worker):
         used = total = None
         if block_manager is not None:
             _, used, total = block_manager.get_gpu_status()
+        visible_counts: dict[float, int] = {}
+        for req in running:
+            if req.num_computed_tokens + req.step_tokens < req.context_len:
+                continue
+            delay = (
+                req.output_delay + req.output_delay_per_running * len(running)
+                if req.is_prefill else req.visible_output_delay_s
+            )
+            visible_at = start + latency + delay
+            visible_counts[visible_at] = visible_counts.get(visible_at, 0) + 1
         row = {
                 "worker": self.id,
                 "t": start,
                 "latency": latency,
+                "step_end_s": start + latency,
+                "produced_output_tokens": sum(visible_counts.values()),
+                "output_count_authoritative": self.engine._is_schedulable_worker(self),
+                "visible_output_time_counts": [
+                    {"time_s": at, "count": count} for at, count in sorted(visible_counts.items())
+                ],
                 "running": len(running),
                 "waiting": len(self.scheduler.waiting),
                 "preempted": len(schedule_output.preempted),
@@ -478,6 +518,54 @@ class LLMWorker(Worker):
                 **getattr(self.latency_backend, "last_step", {}),
             }
         self.engine.emit_campaign_event("step", row, worker=self, sim_time_s=start)
+        if self.engine.campaign_event_sink is not None:
+            step = getattr(self.latency_backend, "last_step", {})
+            prefill_tokens = int(step.get("prefill_tokens", 0))
+            decode_tokens = int(step.get("decode_tokens", 0))
+            phase = "mixed" if prefill_tokens and decode_tokens else "prefill" if prefill_tokens else "decode"
+            self.engine.emit_campaign_event("operator", {
+                "operator": "step_composition",
+                "kind": "gdn2_recurrent_block" if self.memory_system else "step_composition",
+                "layer": None,
+                "layer_count": self.model_spec.num_layers,
+                "phase": phase,
+                "status": "modeled",
+                "source_id": (
+                    f"analytical:{self.device.family}:{self.device.device_id}"
+                    if self.engine.latency_backend_type == "analytical"
+                    else "composite:operator_table"
+                ),
+                "evidence_grade": "D" if self.engine.latency_backend_type == "analytical" else None,
+                "backend": self.engine.latency_backend_type,
+                "source_status": "analytical" if self.engine.latency_backend_type == "analytical" else "mixed",
+                "precision": self.model_spec.activation_dtype,
+                "shape": {"batch": len(running), "tokens": step.get("tokens"),
+                          "prefill_tokens": prefill_tokens, "decode_tokens": decode_tokens},
+                "calls": 1,
+                "latency_s": latency,
+                "flops": float(step.get("flops", 0.0)),
+                "bytes": float(step.get("weight_bytes", 0.0) + step.get("kv_bytes", 0.0)
+                               + step.get("state_bytes", 0.0) + step.get("activation_bytes", 0.0)),
+                "weight_bytes": float(step.get("weight_bytes", 0.0)),
+                "kv_bytes": float(step.get("kv_bytes", 0.0)),
+                "state_read_bytes": float(step.get("state_bytes", 0.0)) / 2,
+                "state_write_bytes": float(step.get("state_bytes", 0.0)) / 2,
+                "activation_bytes": float(step.get("activation_bytes", 0.0)),
+                "scale_bytes": None,
+                "comm_bytes": float(step.get("comm_bytes", 0.0)),
+                "engram_bytes": None,
+                "compressor_bytes": None,
+                "indexer_bytes": None,
+                "tensor_class": "mixed_operator_work",
+            }, worker=self, sim_time_s=start)
+            for resource in self._pending_resource_events:
+                self.engine.emit_campaign_event("resource", resource, worker=self, sim_time_s=start)
+            if self._pending_memory_counter is not None:
+                self.engine.emit_campaign_event(
+                    "counter", self._pending_memory_counter, worker=self, sim_time_s=start
+                )
+        self._pending_resource_events = []
+        self._pending_memory_counter = None
         if self.engine.campaign_event_sink is None or self.engine.retain_step_log:
             self.step_log.append(row)
 
@@ -509,6 +597,8 @@ class LLMEngine(Worker):
         kv_allocation_mode: str = "eager",
         prefix_cache_enabled: bool | None = None,
         dp_affinity_policy: str = "round_robin",
+        memory_system_profile_path: str | None = None,
+        effective_max_context_tokens: int | None = None,
     ):
         super().__init__(env, -1)
         # Serving-runtime overheads (benchmark.py sets them from the CLI).
@@ -544,6 +634,19 @@ class LLMEngine(Worker):
         if dp_affinity_policy not in {"round_robin", "stable_hash"}:
             raise ConfigurationError("dp_affinity_policy must be round_robin or stable_hash")
         self.dp_affinity_policy = dp_affinity_policy
+        self.memory_system_profile_path = memory_system_profile_path
+        if effective_max_context_tokens is not None and effective_max_context_tokens < 1:
+            raise ConfigurationError("effective_max_context_tokens must be positive")
+        self.effective_max_context_tokens = effective_max_context_tokens
+        self.memory_system_profile = (
+            MemorySystemProfile.from_file(memory_system_profile_path)
+            if memory_system_profile_path else None
+        )
+        if self.memory_system_profile is not None and latency_backend_type != "analytical":
+            raise ConfigurationError(
+                "the current campaign HBF tile path requires analytical kernel costs; "
+                "operator tables measured against another memory placement are not interchangeable"
+            )
 
         worker_configs = cluster_config.workers(self.parallel_config)
         self.placement = build_topology_placement(cluster_config, worker_configs, hardware)
@@ -576,6 +679,7 @@ class LLMEngine(Worker):
                 max_num_batched_tokens=max_num_batched_tokens,
                 kv_allocation_mode=kv_allocation_mode,
                 prefix_cache_enabled=prefix_cache_enabled,
+                memory_system_profile=self.memory_system_profile,
             )
             for id, worker_config in enumerate(worker_configs)
         ]
@@ -631,6 +735,26 @@ class LLMEngine(Worker):
         self.retain_step_log = bool(retain_steps)
         if sink is not None:
             self.export_steps = True
+            for worker in self.workers:
+                memory = worker.memory_system
+                if memory is None:
+                    continue
+                capabilities = (
+                    ("gdn2_state_spill", "modeled", None),
+                    ("embedding_page_access_model", "modeled",
+                     "deterministic synthetic rows from block hashes and token positions; no cross-step embedding cache"),
+                    ("embedding_real_token_ids", "not_modeled",
+                     "anonymous length trace has no actual token IDs or measured embedding locality"),
+                    ("hbf_gc", "not_modeled", "FTL garbage collection and endurance are outside this service model"),
+                    ("hbf_component_energy", "not_modeled", "dynamic/static component energy parameters unavailable"),
+                    ("prefix_state_snapshot", "not_modeled", "first-round prefix cache is disabled"),
+                )
+                for name, status, reason in capabilities:
+                    self.emit_campaign_event("capability", {
+                        "component": name, "status": status, "reason": reason,
+                        "source_id": memory.profile.source_id, "evidence_grade": "D",
+                        "architecture_id": memory.profile.architecture_id,
+                    }, worker=worker)
 
     def emit_campaign_event(
         self,
@@ -693,6 +817,15 @@ class LLMEngine(Worker):
             )
 
     def validate_request_capacity(self, requests: list[Request]) -> None:
+        limit = getattr(self, "effective_max_context_tokens", None)
+        if limit is not None:
+            for req in requests:
+                total = req.prefill_len + req.decode_len
+                if total > limit:
+                    raise ConfigurationError(
+                        f"request {req.id} total_tokens={total} exceeds "
+                        f"effective_max_context_tokens={limit}"
+                    )
         # Real engines validate every rank; minimal scheduler adapters from
         # older callers expose only the two schedulable worker pools.
         all_workers = getattr(self, "workers", None)
