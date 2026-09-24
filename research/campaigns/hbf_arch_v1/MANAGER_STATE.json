@@ -31,7 +31,7 @@
     "target_workers": 20,
     "memory_budget_bytes": 192000000000
   },
-  "updated_at": "2026-09-24T18:36:20.353904+00:00",
+  "updated_at": "2026-09-24T18:38:38.168125+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -162,5 +162,14 @@
     "actual_failed_request_replay": "reviews/REAL_REQUEST22_PAGE_REPLAY.json",
     "later_ready_assessment": "observed only after original page error or swallowed SIGTERM; no causality tolerance relaxed",
     "previous_attempts": "6 natural page failures + 2 SIGTERM-stopped failures; all preserved"
+  },
+  "restart_candidate": {
+    "manifest": "manifests/m4_8case_candidate_a4664f2.json",
+    "remote_manifest": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/queue/manifests/m4_8case_candidate_a4664f2.json",
+    "sha256": "a9d5a46fbb465b259463873e422541986189cb5218f8545196e52eecd8cc3cc4",
+    "code_commit": "a4664f2d018cc17c26f5fb647f36d27ee8770427",
+    "manager_scientific_delta_review": "reviews/M4_RESTART_MANIFEST_DELTA.json",
+    "science_unchanged": true,
+    "state": "short_production_prefix_in_progress; then sign restart"
   }
 }

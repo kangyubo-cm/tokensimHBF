@@ -1,0 +1,12 @@
+{
+  "old_manifest_file_sha256": "bb57caa60bec472f6ee473a28ddbc8f8f80293ef7ae3ee51994137ffe6011fcd",
+  "new_manifest_file_sha256": "a9d5a46fbb465b259463873e422541986189cb5218f8545196e52eecd8cc3cc4",
+  "old_code": "a109fb50b825baa6ffa620d7ca2e54a0b9b8c05f",
+  "new_code": "a4664f2d018cc17c26f5fb647f36d27ee8770427",
+  "all_128_configs_scientifically_unchanged": true,
+  "all_configuration_hashes_checked": true,
+  "ready_case_count": 8,
+  "code_diff": " tokensim-hbf/TokenSim/hardware/memory_fabric.py | 35 +++++++++++++----------\n tokensim-hbf/TokenSim/llm/llm_engine.py         |  5 +++-\n tokensim-hbf/tests/test_campaign_core_hooks.py  | 38 +++++++++++++++++++++++++\n tokensim-hbf/tests/test_memory_fabric.py        | 31 +++++++++++++++++++-\n 4 files changed, 92 insertions(+), 17 deletions(-)\n",
+  "scope": "only page conservation/fail-fast source and associated test changes; scientific inputs, profiles, ledgers unchanged",
+  "approval_state": "waiting final short-production-prefix receipt"
+}
