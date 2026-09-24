@@ -14,7 +14,7 @@ from TokenSim.errors import ConfigurationError
 from TokenSim.hardware.device import dtype_bytes, normalize_dtype
 
 
-PARTITION_RULES = ("sharded", "replicated", "by_units", "requires_mapping")
+PARTITION_RULES = ("sharded", "replicated", "by_units", "row_sharded_ceil", "requires_mapping")
 ACCESS_PATTERNS = (
     "per_layer", "attention_layers", "linear_layers", "routed_expert",
     "shared_expert", "router", "hash_table", "normalization", "token_embedding", "output", "unclassified",
@@ -45,8 +45,8 @@ class WeightComponentSpec:
             raise ConfigurationError(f"weight component {self.name!r}: parameters must be non-negative")
         if self.tp_partition not in PARTITION_RULES or self.pp_partition not in PARTITION_RULES:
             raise ConfigurationError(f"weight component {self.name!r}: invalid partition rule")
-        if self.pp_partition == "by_units":
-            raise ConfigurationError(f"weight component {self.name!r}: by_units applies only to TP")
+        if self.pp_partition in {"by_units", "row_sharded_ceil"}:
+            raise ConfigurationError(f"weight component {self.name!r}: {self.pp_partition} applies only to TP")
         if self.access_pattern not in ACCESS_PATTERNS:
             raise ConfigurationError(f"weight component {self.name!r}: invalid access_pattern")
         if self.access_stage not in ACCESS_STAGES:
@@ -54,8 +54,12 @@ class WeightComponentSpec:
         object.__setattr__(self, "layer_indices", tuple(int(i) for i in self.layer_indices))
         if len(set(self.layer_indices)) != len(self.layer_indices) or any(i < 0 for i in self.layer_indices):
             raise ConfigurationError(f"weight component {self.name!r}: invalid layer indices")
-        if self.tp_partition == "by_units" and (self.tp_units is None or self.tp_units < 1):
-            raise ConfigurationError(f"weight component {self.name!r}: by_units needs positive tp_units")
+        if self.tp_partition in {"by_units", "row_sharded_ceil"} and (
+            self.tp_units is None or self.tp_units < 1
+        ):
+            raise ConfigurationError(
+                f"weight component {self.name!r}: {self.tp_partition} needs positive tp_units"
+            )
         object.__setattr__(self, "dtype", normalize_dtype(self.dtype))
         if self.stored_bytes is not None and self.stored_bytes < 0:
             raise ConfigurationError(f"weight component {self.name!r}: stored_bytes must be non-negative")
@@ -102,6 +106,12 @@ class WeightComponentSpec:
                     raise ConfigurationError(
                         f"weight component {self.name!r}: {units} units cannot map across {size} {axis} ranks"
                     )
+            elif rule == "row_sharded_ceil":
+                if axis != "TP":
+                    raise ConfigurationError("row_sharded_ceil applies only to TP")
+                result = ((self.tp_units + size - 1) // size) * (
+                    self.global_stored_bytes / self.tp_units
+                )
             elif rule == "sharded":
                 result /= size
         return result
