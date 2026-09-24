@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "accept consolidated M4 memory-budget and fast-schedule revision; freeze one home-root candidate; approve ready A3/A2 subset without other models",
+  "next_action": "review one final home M4 candidate and remote joint receipt; sign ready 8-case subset and start sole queue",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -31,7 +31,7 @@
     "target_workers": 20,
     "memory_budget_bytes": 192000000000
   },
-  "updated_at": "2026-09-24T17:45:35.190967+00:00",
+  "updated_at": "2026-09-24T18:04:55.596405+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -42,8 +42,8 @@
     "session1": "778fba5b-f0a0-4fb3-90a0-b742c1c7eb4c:5",
     "session2": "5d6adbca-1c9d-412d-8ce7-bc7dc0443a7a:2"
   },
-  "last_review": "reviews/OBSERVABILITY_TESTS.json",
-  "last_review_disposition": "observability patch independently passed 15 pipeline tests; input/process guards passed 7 changed-path tests; M4 source revision pinned",
+  "last_review": "reviews/M4_CONSOLIDATED_FINAL_TESTS.json",
+  "last_review_disposition": "81 changed-path tests passed; M4 scientific configuration ready for final server binding, no formal approval signed yet",
   "draft_manifest_file_sha256": "d4756aeb48d1bc926e2ede74b62a4bd00eb411786f78d080e2ea7e60348cf942",
   "integrated_core_commit": "0047acfab28ffb830b7d7aea3d5f2fe10cc2a4f3",
   "accepted_source_commits": [
@@ -61,20 +61,23 @@
     "4dd95cf798c94c6b42d011de0292a7116bdebb5b",
     "ace805a577acf27b2dc4e905fac21aa4b5f2ce26",
     "7022475340c412e18f4e96bdbd2626fd2462e907",
-    "afec7c1c37886f49902f0677ad67851625b5265f"
+    "afec7c1c37886f49902f0677ad67851625b5265f",
+    "77107b994d3d2d98f127e6748546a7919006d4de",
+    "904f5fdb7b84732c5800dee488350d7a5cf1cbe1",
+    "e80163da9529cffc557e85b972aa6d7ff91bdbe6",
+    "36a3cd3ca4590624bca25607cd25d08566dba85b",
+    "e98f0f6010e684b0422d185b0f559ec371cdbb4e"
   ],
   "draft_manifest_note": "v1.1 delta independently reviewed: M4 corrected; draft code identity changed; trace inputs unchanged; formal false",
   "parser_check": "build_parser import and qps=4/prefix=off/stable_hash parse passed",
   "draft_manifest_file": "/home/kyb/HBFidea/session2/reports/b200_prefix_off_draft_v1_1_manifest.json",
   "heartbeat_observation": "2026-09-25 00:02 CST: both tasks active, no formal queue, M4/core and pipeline in progress; writer per-ID conservation/output-overwrite requirements sent",
   "pending_issues": [
-    "memory runtime adapter: deduct actual staging bytes, distinguish chunk granularity from buffer capacity, schedule primary and remote readiness, pipeline propagation latency",
-    "GDN2 generation compute precision/peak assumption to document or correct",
-    "remaining M1/M2/M3/M5/M6/M7/M8 mixed-precision and special execution paths not complete",
-    "M4:A2 runtime profile/ledger and real emitted labels must be bound and checked end-to-end before first formal subset",
-    "aggregation arrival-window throughput counts only completed-request output; needs actual token completion window count; resource delta/cumulative semantics must be explicit"
+    "remaining seven model paths and subsequent prefix-on phase",
+    "freeze home-only final M4 profile/ledger/code/observability bindings; remote integrated receipt",
+    "optional arrival-window throughput aggregation must use actual visible tokens or remain null; resource deltas explicit"
   ],
-  "integrated_code_commit": "937880f450552efb07712d6ba98b390d35e8ca26",
+  "integrated_code_commit": "d501304365e1324f93b75e6fe44b6acb771a322a",
   "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
   "remote_environment": {
     "python": "3.10.12",
@@ -119,11 +122,13 @@
       "77107b994d3d2d98f127e6748546a7919006d4de",
       "904f5fdb7b84732c5800dee488350d7a5cf1cbe1"
     ],
-    "checks": 73,
+    "checks": 81,
     "initial_adapter_errors": 2,
     "manager_fixed_optional_memory_system_getattr": true,
     "affected_debug_tests_passed": 3,
-    "remaining_material_issue": "A2 cross-bin persistent activation accounting; minor head near-read duplicate cost; complete same batch with exact storage scheduling speedup",
-    "performance_issue": "A2 old 16-token simulator time10.769s; e801 vectorized path faster but exact repeated-wave caching requested"
+    "remaining_material_issue": null,
+    "performance_issue": "exact drained-wave templates and vectorized planes accepted; busy path unchanged, paired counter/time equivalence covered",
+    "status": "accepted consolidated implementation with declared analytical/synthetic assumptions",
+    "exit_code": 0
   }
 }

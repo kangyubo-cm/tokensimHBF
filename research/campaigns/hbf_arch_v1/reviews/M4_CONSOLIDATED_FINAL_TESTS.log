@@ -1,0 +1,7 @@
+/home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+----------------------------------------------------------------------
+Ran 81 tests in 1.937s
+
+OK
+[workload] Read 2 reqs from dataset "/tmp/tmppp6em317/two_turns.jsonl", prefill average 32.0, decode average 2.0
