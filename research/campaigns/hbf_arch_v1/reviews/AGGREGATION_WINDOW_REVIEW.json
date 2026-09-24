@@ -1,0 +1,22 @@
+{
+  "candidate_commit": "6533fcb",
+  "scope": "arrival-window throughput definition",
+  "example": {
+    "arrival_window_s": 10.0,
+    "request_first_token_s": 9.0,
+    "request_completion_s": 11.0,
+    "token_completion_times_s": [
+      9.0,
+      9.5,
+      10.5,
+      11.0
+    ],
+    "produced_output_tokens": 4
+  },
+  "actual_tokens_within_window": 2,
+  "candidate_counted_tokens": 0,
+  "actual_rate_tokens_per_s": 0.2,
+  "candidate_rate_tokens_per_s": 0.0,
+  "accepted": false,
+  "requested_fix": "use emitted-token window counts; label completed-request-only lower-bound separately; define resource delta/cumulative aggregation"
+}

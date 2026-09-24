@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "review_session1_M4_A2_commit_and_freeze_session2_runtime_candidate",
+  "next_action": "review_complete_M4_A2_commit_and_joint_runtime_checker; review_corrected_aggregate; no formal approval yet",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -31,7 +31,7 @@
     "target_workers": 20,
     "memory_budget_bytes": 192000000000
   },
-  "updated_at": "2026-09-24T16:55:14.698085+00:00",
+  "updated_at": "2026-09-24T17:01:52.517395+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -71,7 +71,8 @@
     "memory runtime adapter: deduct actual staging bytes, distinguish chunk granularity from buffer capacity, schedule primary and remote readiness, pipeline propagation latency",
     "GDN2 generation compute precision/peak assumption to document or correct",
     "remaining M1/M2/M3/M5/M6/M7/M8 mixed-precision and special execution paths not complete",
-    "M4:A2 runtime profile/ledger and real emitted labels must be bound and checked end-to-end before first formal subset"
+    "M4:A2 runtime profile/ledger and real emitted labels must be bound and checked end-to-end before first formal subset",
+    "aggregation arrival-window throughput counts only completed-request output; needs actual token completion window count; resource delta/cumulative semantics must be explicit"
   ],
   "integrated_code_commit": "937880f450552efb07712d6ba98b390d35e8ca26",
   "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
@@ -82,5 +83,11 @@
   },
   "model_source_locks": {
     "M4": "sources/GDN2_SOURCE_LOCK.json"
+  },
+  "pending_aggregate_commit": "6533fcb",
+  "latest_proposed_draft": {
+    "path": "/home/kyb/HBFidea/session2/reports/b200_prefix_off_draft_v1_3_manifest.json",
+    "reported_file_sha256": "cbfcc6eca2eab13c981a255ddfe0f6bddbe0f8d18423b8fdae8ef056cff7dfa6",
+    "state": "session_self_checked; wait_runtime_binding_before_manager_formal_review"
   }
 }
