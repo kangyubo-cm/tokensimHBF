@@ -1,6 +1,6 @@
 # tokensimHBF：新模型 × HBF架构实验设计与执行方案
 
-版本：批准执行版 v1.1，2026-09-24。用户已授权创建两个GPT-6-sol/max会话、实施和执行；正式批量运行仍需session自查与主会话复核。
+版本：批准执行版 v1.2，2026-09-24（v1.2修正GDN2完整参数口径，不改模型或实验矩阵）。用户已授权创建两个GPT-6-sol/max会话、实施和执行；正式批量运行仍需session自查与主会话复核。
 
 本方案承接已完成的 tokensimHBF，研究三类新模型在通用 HBF 系统中的推理行为。用户批准后，先补齐必要建模和记录能力，再按优先级运行。下文区分已有资料、研究配置和仍需实现的能力，不能把拟议参数或预测结果写成实测事实。
 
@@ -49,11 +49,13 @@
 | M1 / GDN | Qwen3.5-35B-A3B-FP8 | 官方混合FP8配置，非所有模块都1字节 | 34.882 GiB | TP2 × DP4 | 17.44 GiB |
 | M2 / GDN | Qwen3.5-397B-A17B-FP8 | 官方混合FP8配置 | 378.234 GiB | TP8 × DP1 | 47.28 GiB |
 | M3 / GDN | Kimi-Linear-48B-A3B-Instruct | BF16，状态另列精度 | 91.498 GiB | TP2 × DP4 | 45.75 GiB |
-| M4 / GDN2 | NVlabs gdn2_1.3B，纯GDN2版本 | BF16权重、FP32递推状态 | 1,302,638,112参数，约2.426 GiB | TP1 × DP8 | 2.43 GiB |
+| M4 / GDN2 | NVlabs gdn2_1.3B，纯GDN2版本 | BF16权重、FP32递推状态 | 1,450,096,416完整参数，BF16约2.701 GiB | TP1 × DP8 | 2.70 GiB |
 | M5 / ds | DeepSeek-V4-Flash | 原生FP4/FP8/BF16分模块记账 | 148.648 GiB | TP4 × DP2 | 37.16 GiB |
 | M6 / ds | DeepSeek-V4.1-Flash | 原生混合精度；Engram单独建模 | 475.241 GiB | TP8 × DP1 | 59.41 GiB |
 | M7 / MoE空白 | Kimi-K2.7-Code | 官方INT4/BF16等混合格式 | 554.275 GiB | TP8 × DP1 | 69.28 GiB |
 | M8 / Dense空白 | Llama-3.1-405B-FP8 | 官方混合FP8/BF16/F32格式 | 453.768 GiB | TP8 × DP1 | 56.72 GiB |
+
+v1.2纠正：NVlabs GDN2配置注释的1,302,638,112恰好为18个block的参数和，不含独立wte、lm_head及final norm；[训练代码明确仅统计transformer.h](https://github.com/NVlabs/GatedDeltaNet-2/blob/main/pretrain.py)。每block 72,368,784参数，两个未绑定词表矩阵各73,728,000，final norm2,304，因此完整模型为1,450,096,416参数，全BF16 2,900,192,832字节。若A_log/dt_bias按FP32存储，另加74,304字节并在模块账本注明。本次修正未改18 MiB/request的FP32递推矩阵状态。逐模块独立核算见`reviews/GDN2_WEIGHT_LEDGER_REVIEW.json`；不得继续用旧2.426 GiB作为全模型载荷。
 
 Kimi-K2.7-Code是本轮选定的K2.7具体检查点，版本名在所有图表中完整保留。Llama选择3.1的405B版本，以兼顾模型规模和长上下文；不能把它写成较早的8K上下文版本。
 

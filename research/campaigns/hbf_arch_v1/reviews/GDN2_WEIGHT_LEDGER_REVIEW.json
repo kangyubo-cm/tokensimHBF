@@ -1,0 +1,23 @@
+{
+  "method": "independent sum of cached source module dimensions, no checkpoint loaded",
+  "per_block_parts": {
+    "qkv_and_output": 18874368,
+    "erase_write_projections": 9437184,
+    "decay_two_stage": 557056,
+    "output_gate_two_stage": 559104,
+    "depthwise_qkv_convolution": 24576,
+    "A_log_dt_bias_o_norm": 2192,
+    "two_block_norms": 4608,
+    "swiglu_ffn": 42909696
+  },
+  "per_block_params": 72368784,
+  "blocks_params": 1302638112,
+  "embedding_params": 73728000,
+  "untied_lm_head_params": 73728000,
+  "final_norm_params": 2304,
+  "total_params": 1450096416,
+  "all_bf16_bytes": 2900192832,
+  "all_bf16_gib": 2.701015055179596,
+  "state_matrix_bytes_per_request": 18874368,
+  "gate_storage_dtype_note": "If A_log/dt_bias retained FP32 add 74304 bytes; selected inference storage precision must be explicit."
+}
