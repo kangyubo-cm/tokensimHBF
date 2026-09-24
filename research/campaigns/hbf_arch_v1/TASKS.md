@@ -21,4 +21,4 @@
 
 当前执行进度：P1中8个M4 case运行，尚无完整case验收；其余模型未批准。session1补齐M1/M2可运行HBF路径与独立逐token合成路由。单dispatcher多批次接入已完成，八个活worker/PID/attempt不变；后续批准批次可直接追加registry填空闲资源。
 
-M1/M2核心已通过集中审阅：专家/权重逐波消费、异构层预算及长KV逐块消费修正完成，24项+3项针对性检查通过。等待session2最终16-case commit/manifest绑定及一次短真实trace配对回放收据，主会话核对新增绑定后即可签发正式approval。session1继续M3完整实现。
+M1/M2新增16-case正式批准已签发：b5f74c7 / manifest bf634082，完整源trace与参数未变，20个唯一profile文件及32份逐rank账本复核通过，两组最终真实短回放完整成功。session2热追加现有单dispatcher，目标20并发；与既有M4共24个逻辑case获批，完整case结果仍逐个验收。session1继续M3。
