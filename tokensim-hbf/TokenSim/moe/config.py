@@ -26,8 +26,10 @@ class RoutingConfig:
             raise ConfigurationError("moe_hot_expert_fraction must be in [0, 1]")
         if self.hot_experts is not None:
             self.hot_experts = [int(expert_id) for expert_id in self.hot_experts]
-        if self.synthetic_mode not in {"legacy_histogram", "token_layer_stratified"}:
-            raise ConfigurationError("moe synthetic_mode must be legacy_histogram or token_layer_stratified")
+        if self.synthetic_mode not in {"legacy_histogram", "token_layer_stratified", "token_layer_uniform"}:
+            raise ConfigurationError(
+                "moe synthetic_mode must be legacy_histogram, token_layer_stratified or token_layer_uniform"
+            )
         self.seed = int(self.seed)
 
     @classmethod

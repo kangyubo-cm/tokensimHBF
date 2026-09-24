@@ -27,9 +27,9 @@ sources:
       a full safetensors-header dump.
   synthetic-route:
     grade: D
-    reference: TokenSim.moe.routing.ExpertRouting token_layer_stratified
-    notes: Fixed seed, per-request/token/layer deterministic distinct top-k; actual expert routes unavailable
-      in anonymous trace.
+    reference: TokenSim.moe.routing.ExpertRouting token_layer_uniform
+    notes: Counter-based independent uniform top-k per request/token/layer with no replacement inside
+      a token; actual expert routes unavailable in anonymous trace.
 hidden_size: 2048
 intermediate_size: 512
 num_layers: 40
@@ -116,7 +116,7 @@ moe:
   moe_layer_freq: 1
   routing:
     distribution: uniform
-    synthetic_mode: token_layer_stratified
+    synthetic_mode: token_layer_uniform
     seed: 0
 weight_components:
 - name: routed_experts_fp8

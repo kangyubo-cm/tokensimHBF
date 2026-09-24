@@ -39,7 +39,7 @@ class Qwen35FP8ProfilesTest(unittest.TestCase):
                 self.assertEqual(model.mixer_counts()["linear_attention"], gdn)
                 self.assertEqual(model.mixer_counts()["full_attention"], full)
                 self.assertEqual(model.moe.num_experts_per_tok, top_k)
-                self.assertEqual(model.moe.routing.synthetic_mode, "token_layer_stratified")
+                self.assertEqual(model.moe.routing.synthetic_mode, "token_layer_uniform")
                 self.assertEqual((model.dtype, model.module_dtype("gdn_gate"),
                                   model.module_dtype("router")),
                                  ("fp8_block", "bf16", "bf16"))
