@@ -291,9 +291,12 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
     status = {"state": "running", "mode": mode, "case_id": case_id,
               "started_utc": _utc(), "identity": {k: v for k, v in identity.items() if k != "case"}}
     _atomic_json(output / "status.json", status)
-    _atomic_json(output / "progress.json", {"events": 0, "sim_time_s": 0.0,
-                                             "wall_elapsed_s": 0.0,
-                                             "updated_utc": status["started_utc"]})
+    _atomic_json(output / "progress.json", {
+        "events": 0, "sim_time_s": 0.0, "wall_elapsed_s": 0.0,
+        "arrived_requests": 0, "succeeded_requests": 0, "step_count": 0,
+        "produced_output_tokens": 0,
+        "updated_utc": status["started_utc"],
+    })
     wall_start = time.perf_counter()
     usage_start = _cpu_io()
     terminal = "failed"
@@ -303,20 +306,40 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
     last_progress_wall = wall_start
     event_count = 0
     event_type_counts: dict[str, int] = {}
+    succeeded_requests = 0
+    produced_output_tokens_authoritative = 0
+
+    def progress_counts() -> dict[str, int]:
+        return {
+            "arrived_requests": event_type_counts.get("request_arrival", 0),
+            "succeeded_requests": succeeded_requests,
+            "step_count": event_type_counts.get("step", 0),
+            "produced_output_tokens": produced_output_tokens_authoritative,
+        }
 
     def sink(event: dict[str, Any]) -> None:
         nonlocal last_event_s, last_progress_wall, event_count
+        nonlocal succeeded_requests, produced_output_tokens_authoritative
         writer(event)
         last_event_s = max(last_event_s, float(event["sim_time_s"]))
         event_count += 1
         kind = event["event_type"]
         event_type_counts[kind] = event_type_counts.get(kind, 0) + 1
+        payload = event["payload"]
+        if kind == "request_final" and payload.get("status") == "succeeded":
+            succeeded_requests += 1
+        elif kind == "step" and payload.get("output_count_authoritative") is True:
+            # The producer marks this count authoritative; no request scan.
+            produced = payload.get("produced_output_tokens")
+            if isinstance(produced, int) and not isinstance(produced, bool) and produced >= 0:
+                produced_output_tokens_authoritative += produced
         now = time.perf_counter()
         if now - last_progress_wall >= 30.0:
             _atomic_json(output / "progress.json", {
                 "events": event_count, "sim_time_s": last_event_s,
                 "wall_elapsed_s": now - wall_start, "updated_utc": _utc(),
-                "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss})
+                "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                **progress_counts()})
             last_progress_wall = now
 
     def term_handler(signum, frame) -> None:
@@ -397,7 +420,8 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
             "events": event_count, "sim_time_s": last_event_s,
             "wall_elapsed_s": runtime["wall_time_s"],
             "updated_utc": runtime["finished_utc"],
-            "peak_rss_kib": runtime["peak_rss_kib"], "terminal": terminal})
+            "peak_rss_kib": runtime["peak_rss_kib"], "terminal": terminal,
+            **progress_counts()})
         _atomic_json(output / "runtime.json", runtime)
         status.update({"state": terminal, "reason": reason,
                        "finished_utc": runtime["finished_utc"],
