@@ -30,6 +30,7 @@ from TokenSim.config.serving import ServingOverheads
 from TokenSim.hardware import HardwareContext
 from TokenSim.hardware.campaign_memory import HbfSramMemorySystem, MemorySystemProfile
 from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
+from TokenSim.hardware.dense_attention_memory import DenseAttentionMemorySystem
 from TokenSim.hardware.mla_moe_memory import MLAMoeMemorySystem
 from TokenSim.moe.routing import StepRouteHistogramCache
 from TokenSim.hardware.sparse_moe_memory import SparseMoeMemorySystem
@@ -235,6 +236,14 @@ class LLMWorker(Worker):
             if self.parallel_config.enable_expert_parallel:
                 raise ConfigurationError("MLA INT4 MoE HBF mapping requires EP=1")
             self.memory_system = MLAMoeMemorySystem(
+                memory_system_profile, model_spec, self.device,
+                tensor_parallel_size=self.parallel_config.tensor_parallel_size,
+                tp_rank=self.tp_rank,
+            )
+        elif (not model_spec.is_moe and model_spec.weight_components
+              and not model_spec.is_mla
+              and all(mixer == "full_attention" for mixer in model_spec.layer_mixers)):
+            self.memory_system = DenseAttentionMemorySystem(
                 memory_system_profile, model_spec, self.device,
                 tensor_parallel_size=self.parallel_config.tensor_parallel_size,
                 tp_rank=self.tp_rank,
@@ -611,7 +620,8 @@ class LLMWorker(Worker):
             self.engine.emit_campaign_event("operator", {
                 "operator": "step_composition",
                 "kind": (
-                    "mla_int4_moe" if isinstance(self.memory_system, MLAMoeMemorySystem)
+                    "dense_gqa_hbf" if isinstance(self.memory_system, DenseAttentionMemorySystem)
+                    else "mla_int4_moe" if isinstance(self.memory_system, MLAMoeMemorySystem)
                     else "ced_sparse_engram_moe" if isinstance(self.memory_system, CEDEngramMemorySystem)
                     else "compressed_sparse_moe" if isinstance(self.memory_system, SparseMoeMemorySystem)
                     else ("hybrid_kda_mla_moe" if self.model_spec.linear_attention.kind == "kda"
@@ -846,7 +856,8 @@ class LLMEngine(Worker):
                 if memory is None:
                     continue
                 capabilities = (
-                    ("mla_int4_moe_compressed_kv" if isinstance(memory, MLAMoeMemorySystem)
+                    ("dense_gqa_full_kv" if isinstance(memory, DenseAttentionMemorySystem)
+                     else "mla_int4_moe_compressed_kv" if isinstance(memory, MLAMoeMemorySystem)
                      else "ced_sparse_engram_moe_kv" if isinstance(memory, CEDEngramMemorySystem)
                      else "compressed_sparse_moe_kv" if isinstance(memory, SparseMoeMemorySystem)
                      else ("hybrid_kda_mla_moe_kv" if worker.model_spec.linear_attention.kind == "kda"
@@ -861,7 +872,14 @@ class LLMEngine(Worker):
                     ("hbf_component_energy", "not_modeled", "dynamic/static component energy parameters unavailable"),
                     ("prefix_state_snapshot", "not_modeled", "first-round prefix cache is disabled"),
                 )
-                if isinstance(memory, MLAMoeMemorySystem):
+                if isinstance(memory, DenseAttentionMemorySystem):
+                    capabilities += (
+                        ("module_weight_components", "modeled",
+                         "per-module stored precision and TP placement from the selected checkpoint ledger"),
+                        ("gqa_full_kv", "modeled",
+                         "full-context K/V with local KV-head sharding and finite HBF page/cache/link resources"),
+                    )
+                elif isinstance(memory, MLAMoeMemorySystem):
                     capabilities += (
                         ("module_weight_components", "modeled",
                          "pinned Kimi-K2.7-Code text-only packed INT4 expert/BF16 scale/replicated I32 metadata and BF16 nonexpert components"),

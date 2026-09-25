@@ -13,6 +13,7 @@ from TokenSim.latency.operator_table import (
 from TokenSim.latency.sparse_attention import SparseAttentionLatencyBackend
 from TokenSim.latency.ced_engram import CEDEngramLatencyBackend
 from TokenSim.latency.mla_moe_int4 import MLAMoeInt4LatencyBackend
+from TokenSim.latency.dense_mixed_fp8 import DenseMixedFP8LatencyBackend
 from TokenSim.moe.placement import ExpertPlacement
 from TokenSim.operator_data.coverage import MissingShapeReport
 from TokenSim.operator_data.package import OperatorDataPackage
@@ -61,6 +62,9 @@ def build_latency_backend(
         else SparseAttentionLatencyBackend
         if model.sparse_attention is not None else MLAMoeInt4LatencyBackend
         if model.is_mla and model.is_moe and model.module_dtype("routed_expert") == "int4_wo"
+        and model.weight_components else DenseMixedFP8LatencyBackend
+        if not model.is_moe and model.dense_ffn_dtypes
+        and "fp8_block" in model.dense_ffn_dtypes
         and model.weight_components else OperatorTableLatencyBackend
     )
     return backend_class(

@@ -1,0 +1,21 @@
+{
+  "name": "llama-3.1-405b-fp8",
+  "model": "llama-3.1-405b-fp8",
+  "qps": 4,
+  "distribution": "uniform",
+  "prefill_mean_len": 1024,
+  "prefill_range_len": 0,
+  "decode_mean_len": 256,
+  "decode_range_len": 0,
+  "decode_len_distribution": "uniform",
+  "first_token_latency": {
+    "max": 10,
+    "p50": 2,
+    "p99": 3
+  },
+  "decode_token_latency": {
+    "max": 1,
+    "p50": 0.05,
+    "p99": 0.1
+  }
+}

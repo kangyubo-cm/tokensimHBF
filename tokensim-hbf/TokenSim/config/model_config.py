@@ -82,6 +82,7 @@ class ModelSpec:
     engram: EngramSpec | None = None
     weight_components: tuple[WeightComponentSpec, ...] = ()
     module_dtypes: Mapping[str, str] = field(default_factory=dict)
+    dense_ffn_dtypes: tuple[str, ...] = ()
     shared_expert_intermediate_size: int = 0
     explicit_shared_expert_runtime: bool = False
     shared_expert_output_gate: bool = True
@@ -137,6 +138,11 @@ class ModelSpec:
         object.__setattr__(self, "module_dtypes", {
             role: normalize_dtype(dtype) for role, dtype in self.module_dtypes.items()
         })
+        object.__setattr__(self, "dense_ffn_dtypes", tuple(
+            normalize_dtype(dtype) for dtype in self.dense_ffn_dtypes
+        ))
+        if self.dense_ffn_dtypes and len(self.dense_ffn_dtypes) != self.num_layers:
+            raise ConfigurationError("dense_ffn_dtypes must name every layer or be omitted")
         if not self.display_name:
             object.__setattr__(self, "display_name", self.model_id)
         self._normalize_layers()
@@ -338,6 +344,9 @@ class ModelSpec:
         """Effective storage/compute format of a named projection family."""
         return self.module_dtypes.get(role, self.dtype)
 
+    def dense_ffn_dtype(self, layer: int) -> str:
+        return self.dense_ffn_dtypes[layer] if self.dense_ffn_dtypes else self.dtype
+
     # -- parameter accounting --------------------------------------------
 
     def attention_params_per_layer(self) -> int:
@@ -464,6 +473,7 @@ class ModelSpec:
                 WeightComponentSpec.from_mapping(item) for item in (raw.get("weight_components") or ())
             ),
             module_dtypes=dict(raw.get("module_dtypes") or {}),
+            dense_ffn_dtypes=tuple(raw.get("dense_ffn_dtypes") or ()),
             shared_expert_intermediate_size=int(raw.get("shared_expert_intermediate_size", 0) or 0),
             explicit_shared_expert_runtime=bool(raw.get("explicit_shared_expert_runtime", False)),
             shared_expert_output_gate=bool(raw.get("shared_expert_output_gate", True)),
@@ -539,6 +549,7 @@ class ModelSpec:
             "total_params": self.total_params(),
             "weight_components": [component.to_dict() for component in self.weight_components],
             "module_dtypes": dict(self.module_dtypes),
+            "dense_ffn_dtypes": list(self.dense_ffn_dtypes),
             "shared_expert_intermediate_size": self.shared_expert_width,
             "explicit_shared_expert_runtime": self.explicit_shared_expert_runtime,
             "shared_expert_output_gate": self.shared_expert_output_gate,

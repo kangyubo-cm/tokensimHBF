@@ -35,6 +35,8 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             return "engram_table"
         if component.access_pattern == "engram_projection":
             return "engram_projection_weights"
+        if component.access_pattern == "quant_scale":
+            return "quant_scale"
         if component.access_pattern == "token_embedding":
             return "token_embedding"
         if component.access_stage == "compressor":
@@ -48,6 +50,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
     def __init__(
         self, profile: MemorySystemProfile, model, device, *,
         tensor_parallel_size: int, tp_rank: int, _mla_moe_path: bool = False,
+        _dense_attention_path: bool = False,
     ) -> None:
         expected_route = (
             "token_hash_then_uniform"
@@ -55,7 +58,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             and not model.sparse_attention.kv_source_layers
             else "token_layer_uniform"
         )
-        if model.moe.routing.synthetic_mode != expected_route:
+        if not _dense_attention_path and model.moe.routing.synthetic_mode != expected_route:
             raise ConfigurationError(f"hybrid HBF path needs {expected_route} routing")
         if tp_rank < 0 or tp_rank >= tensor_parallel_size:
             raise ConfigurationError("invalid hybrid TP rank")
@@ -64,8 +67,10 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             profile, model, device, tensor_parallel_size=tensor_parallel_size,
             pipeline_parallel_size=1,
             _sparse_moe_path=model.sparse_attention is not None,
-            _hybrid_moe_path=model.sparse_attention is None and not _mla_moe_path,
+            _hybrid_moe_path=(model.sparse_attention is None and not _mla_moe_path
+                              and not _dense_attention_path),
             _mla_moe_path=_mla_moe_path,
+            _dense_attention_path=_dense_attention_path,
         )
         self.router = ExpertRouting(model.moe)
         self.kv_bytes_per_token_layer = (
@@ -87,7 +92,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             component for component in model.weight_components
             if component.access_pattern == "routed_expert"
         )
-        if not routed_components:
+        if not routed_components and not _dense_attention_path:
             raise ConfigurationError("hybrid model lacks routed expert weight component")
         self.expert_layer_ordinals = {
             layer: ordinal
@@ -98,16 +103,20 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             int(round(component.rank_stored_bytes(tensor_parallel_size, 1)))
             for component in routed_components
         )
-        self.expert_base_bytes, self.expert_extra_bytes = divmod(routed_rank_bytes, expert_count)
-        moe_temp = (
-            2 * model.hidden_size
-            + model.moe.num_experts_per_tok
-            * (model.hidden_size + model.ffn_projection_count * math.ceil(model.moe_intermediate_size / tensor_parallel_size))
+        self.expert_base_bytes, self.expert_extra_bytes = (
+            divmod(routed_rank_bytes, expert_count) if expert_count else (0, 0)
         )
-        self.activation_workspace_bytes_per_token = max(
-            self.activation_workspace_bytes_per_token,
-            math.ceil(moe_temp * dtype_bytes(model.activation_dtype)),
-        )
+        if expert_count:
+            moe_temp = (
+                2 * model.hidden_size
+                + model.moe.num_experts_per_tok
+                * (model.hidden_size + model.ffn_projection_count
+                   * math.ceil(model.moe_intermediate_size / tensor_parallel_size))
+            )
+            self.activation_workspace_bytes_per_token = max(
+                self.activation_workspace_bytes_per_token,
+                math.ceil(moe_temp * dtype_bytes(model.activation_dtype)),
+            )
         self.stats.update({
             "logical_kv_read_bytes": 0, "logical_kv_write_bytes": 0,
             "active_expert_union_sum": 0,
@@ -120,7 +129,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         for component in self.model.weight_components:
             if component.access_pattern not in {
                 "attention_layers", "linear_layers", "shared_expert", "router", "normalization",
-                "per_layer", "engram_projection",
+                "per_layer", "engram_projection", "quant_scale",
             }:
                 continue
             if not component.access_stage:

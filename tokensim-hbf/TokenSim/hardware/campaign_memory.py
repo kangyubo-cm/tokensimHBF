@@ -126,7 +126,8 @@ class HbfSramMemorySystem:
     def __init__(self, profile: MemorySystemProfile, model: ModelSpec, device: DeviceSpec,
                  *, tensor_parallel_size: int = 1, pipeline_parallel_size: int = 1,
                  _hybrid_moe_path: bool = False, _sparse_moe_path: bool = False,
-                 _mla_moe_path: bool = False) -> None:
+                 _mla_moe_path: bool = False,
+                 _dense_attention_path: bool = False) -> None:
         profile.validate()
         if device.device_id != profile.device_id:
             raise ConfigurationError("memory profile device_id does not match worker device")
@@ -161,6 +162,10 @@ class HbfSramMemorySystem:
             if (pipeline_parallel_size != 1 or not model.is_moe or not model.is_mla
                     or any(mixer != FULL for mixer in model.layer_mixers)):
                 raise ConfigurationError("MLA+MoE HBF path needs PP=1 and all-full MLA mixers")
+        elif _dense_attention_path:
+            if (pipeline_parallel_size != 1 or model.is_moe or model.is_mla
+                    or any(mixer != FULL for mixer in model.layer_mixers)):
+                raise ConfigurationError("dense HBF path needs PP=1 and all-full attention without MoE")
         else:
             if (tensor_parallel_size, pipeline_parallel_size) != (1, 1):
                 raise ConfigurationError("this HBF path currently needs TP=PP=1")

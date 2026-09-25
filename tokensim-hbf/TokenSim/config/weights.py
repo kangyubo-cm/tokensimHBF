@@ -18,6 +18,7 @@ PARTITION_RULES = ("sharded", "replicated", "by_units", "row_sharded_ceil", "req
 ACCESS_PATTERNS = (
     "per_layer", "attention_layers", "linear_layers", "routed_expert",
     "shared_expert", "router", "hash_table", "engram_table", "engram_projection",
+    "quant_scale",
     "normalization", "token_embedding", "output", "unclassified",
 )
 ACCESS_STAGES = ("", "engram", "mixer_pre", "compressor", "indexer_key", "indexer", "mixer_core", "mixer_post", "ffn_pre", "router", "shared_ffn", "dense_ffn")

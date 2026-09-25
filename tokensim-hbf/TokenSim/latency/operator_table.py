@@ -608,9 +608,38 @@ class OperatorTableLatencyBackend(LatencyBackend):
                 linear_gemm_us, linear_elem_us = self._linear_projections(T)
         dense_ffn_gemm_us = 0.0
         dense_ffn_elem_us = 0.0
+        dense_ffn_gemm_by_layer_us: dict[int, float] = {}
         if self.dense_layers_local:
+            if model.dense_ffn_dtypes:
+                stage = stage_layer_range(model.num_layers,
+                                          self.parallel_config.pipeline_parallel_size,
+                                          self.rank_info.pp_rank)
+                dense_layers = [layer for layer in stage
+                                if model.layer_ffns[layer] == DENSE_FFN]
+                counts = Counter(model.dense_ffn_dtype(layer) for layer in dense_layers)
+                cost_by_dtype = {}
+                for dtype, count in counts.items():
+                    with self._scaled(count):
+                        gemm_us = (
+                            self._gemm(T, model.ffn_projection_count * self.inter_local,
+                                       h, dtype=dtype)
+                            + self._gemm(T, h, self.inter_local, dtype=dtype)
+                        )
+                    cost_by_dtype[dtype] = gemm_us + self._dense_ffn_extra_us(T, dtype, count)
+                dense_ffn_gemm_by_layer_us = {
+                    layer: cost_by_dtype[model.dense_ffn_dtype(layer)]
+                    for layer in dense_layers
+                }
+                dense_ffn_gemm_us = (
+                    sum(dense_ffn_gemm_by_layer_us.values()) / self.dense_layers_local
+                )
+            else:
+                with self._scaled(self.dense_layers_local):
+                    dense_ffn_gemm_us = (
+                        self._gemm(T, model.ffn_projection_count * self.inter_local, h)
+                        + self._gemm(T, h, self.inter_local)
+                    )
             with self._scaled(self.dense_layers_local):
-                dense_ffn_gemm_us = self._gemm(T, model.ffn_projection_count * self.inter_local, h) + self._gemm(T, h, self.inter_local)
                 norm_us, residual_us = self._pre_norm(T, h)
                 dense_ffn_elem_us = norm_us + residual_us
                 if model.gated:
@@ -711,16 +740,21 @@ class OperatorTableLatencyBackend(LatencyBackend):
         comm_s = self._communication(T, moe_comm_bytes)
         stats.record_component("comm", comm_s)
         self._step_components["comm"] = comm_s * 1e6
-        if ((model.is_hybrid or (model.is_mla and model.weight_components
-                                  and all(mixer == FULL for mixer in model.layer_mixers)))
-                and model.is_moe
-                and model.moe.routing.synthetic_mode == "token_layer_uniform"
+        phased_moe = (
+            model.is_moe and model.moe.routing.synthetic_mode == "token_layer_uniform"
+            and (model.is_hybrid or (model.is_mla and model.weight_components
+                 and all(mixer == FULL for mixer in model.layer_mixers)))
+        )
+        phased_dense = (not model.is_moe and model.weight_components
+                        and all(mixer == FULL for mixer in model.layer_mixers))
+        if ((phased_moe or phased_dense)
                 and self.parallel_config.pipeline_parallel_size == 1 and not self.ep_enabled):
             self._build_layer_phase_budget(
                 mixer_us=mixer_us,
                 attn_gemm_us=attn_gemm_us, attn_elem_us=attn_elem_us,
                 linear_gemm_us=linear_gemm_us, linear_elem_us=linear_elem_us,
                 dense_ffn_gemm_us=dense_ffn_gemm_us,
+                dense_ffn_gemm_by_layer_us=dense_ffn_gemm_by_layer_us,
                 dense_ffn_elem_us=dense_ffn_elem_us,
                 router_us=router_us, moe_elem_us=moe_elem_us,
                 shared_expert_us=shared_expert_us,
@@ -768,7 +802,9 @@ class OperatorTableLatencyBackend(LatencyBackend):
                 "ffn_expert_us": self._step_moe_cost_us.get(layer, 0.0) if ffn == MOE_FFN else 0.0,
                 "ffn_shared_us": shared_per_layer_us if ffn == MOE_FFN else 0.0,
                 "ffn_dense_us": (
-                    parts["dense_ffn_gemm_us"] + parts["dense_ffn_elem_us"]
+                    parts["dense_ffn_gemm_by_layer_us"].get(
+                        layer, parts["dense_ffn_gemm_us"]
+                    ) + parts["dense_ffn_elem_us"]
                     if ffn == DENSE_FFN else 0.0
                 ),
                 "ffn_comm_us": per_collective_us if self.tp > 1 and ffn != NO_FFN else 0.0,
@@ -1042,6 +1078,9 @@ class OperatorTableLatencyBackend(LatencyBackend):
         return (compute_s + straggler_s) * 1e6
 
     def _router_extra_us(self, tokens: int) -> float:
+        return 0.0
+
+    def _dense_ffn_extra_us(self, tokens: int, dtype: str, layer_count: int) -> float:
         return 0.0
 
     def _moe_layers_stratified(self, requests: list[Request]) -> float:
