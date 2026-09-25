@@ -47,7 +47,8 @@ def build_manifest(*, plans_dir: Path, code_root: Path, source_dir: Path | None 
                    code_commit: str | None = None) -> dict[str, Any]:
     bindings = bindings or {}
     model_roster_path = PROFILES / "model_roster_v1_1.json"
-    arch_catalog_path = PROFILES / "b200_architectures_v1.json"
+    arch_catalog_path = Path(bindings.get("architecture_catalog_file")
+                             or PROFILES / "b200_architectures_v1.json").resolve(strict=True)
     fabric_path = PROFILES / "common_fabric_v1.json"
     roster, arch_catalog, fabric = _read(model_roster_path), _read(arch_catalog_path), _read(fabric_path)
     roster_sha, arch_sha, fabric_sha = (sha256_file(p) for p in
@@ -142,9 +143,9 @@ def build_manifest(*, plans_dir: Path, code_root: Path, source_dir: Path | None 
                             "memory_system_profile_file": memory_file,
                             "memory_system_profile_sha256": memory_sha,
                             "data_root": str((code_root / "tokensim-hbf" / "data").resolve()),
-                            "latency_backend": "analytical" if aid in {"A0", "A2", "A3"} else "operator_table",
-                            "latency_fallback": "analytical_only" if aid in {"A0", "A2", "A3"} else "table_first",
-                            "operator_backend": None if aid in {"A0", "A2", "A3"} else "vllm",
+                            "latency_backend": "analytical" if aid in {"A0", "A1", "A2", "A3"} else "operator_table",
+                            "latency_fallback": "analytical_only" if aid in {"A0", "A1", "A2", "A3"} else "table_first",
+                            "operator_backend": None if aid in {"A0", "A1", "A2", "A3"} else "vllm",
                             "decode_attention_grouping": "ragged",
                         },
                         "recording": {

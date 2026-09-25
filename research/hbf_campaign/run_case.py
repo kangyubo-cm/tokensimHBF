@@ -172,7 +172,7 @@ def verify_formal(*, manifest_file: Path, case_id: str, approval_file: Path,
                                      ("cluster_file", "cluster_sha256", "cluster"),
                                      ("memory_system_profile_file", "memory_system_profile_sha256",
                                       "memory system")):
-        if label == "memory system" and case["architecture"]["id"] not in {"A0", "A2", "A3"}:
+        if label == "memory system" and case["architecture"]["id"] not in {"A0", "A1", "A2", "A3"}:
             continue
         _verify_file(case["runtime"].get(key_file), case["runtime"].get(key_sha), label)
     _verify_file(case["tensor_residency_ledger"].get("file"),
