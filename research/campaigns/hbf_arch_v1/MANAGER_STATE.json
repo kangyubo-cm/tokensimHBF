@@ -1261,7 +1261,8 @@
     "no_silent_scope_or_trace_changes": true,
     "full_512_completion_supported_by_current_evidence": false,
     "user_scope_question_pending": null,
-    "latest_user_strategy": "Prioritize H100off/on thenB200off/on four128 waves; useful completedwork within timebudget; no sampling authorized andno claim full512 by72h."
+    "latest_user_strategy": "Explicitlycontinueautonomouslybeyond3daysuntilall512terminal; H100first, fulltraces unchanged",
+    "automatic_admission_cutoff_utc": null
   },
   "urgent_workstreams": {
     "session1": "collector9540and3corebackports accepted; idle afterSTATUS, no repeatedwork",
@@ -1335,8 +1336,8 @@
       "path": "research/hbf_campaign/local_status.py",
       "no_llm_calls": true
     },
-    "deadline_question_pending": "At3days stopnewandfinishrunning versuscontinue512; optionaluserchoice; preserve reversible stopnewdefault ifunanswered",
+    "deadline_question_pending": null,
     "off206_science_approval": "reviews/SIX_FROZEN_CPU_BACKPORTS_AND_OFF206_REVIEW.json",
-    "deadline_default": "stop_new_after_2026-09-28T10:00:00Z_finish_running_keep_collection; userchoice_unanswered_not_consent"
+    "deadline_default": "superseded_by_explicit_user_continue_all512_no_date_cutoff"
   }
 }
