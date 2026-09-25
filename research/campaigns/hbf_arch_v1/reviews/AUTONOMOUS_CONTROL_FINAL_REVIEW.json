@@ -1,0 +1,23 @@
+{
+  "status": "accepted_final_control_wait_paused_operational_handoff",
+  "controller_commit": "1bd329d83564d65005388d1fc2fea43448521de6",
+  "reviewed_parent": "e77caf5",
+  "manager_direct_tests": 16,
+  "test_log": "/home/kyb/HBFidea/manager/tmp/autonomous_control_1bd_tests.log",
+  "accepted_blob_identity": {
+    "collector": "9540fa484bf629d4eb97ea5368fceda9f9715543",
+    "archive": "dcfdf3604c0e9f00f10efb5e4976e80d4f7ebc10"
+  },
+  "reviewed_modules": [
+    "queue phase/disk/manualpause",
+    "supervisor lowdiskcollector fix andprojecttmp",
+    "pending_migration fullmodule",
+    "servicewrapper andKillModeprocess template"
+  ],
+  "scientific_case_mutations": "none until exactseparate migrationplan approved",
+  "control_handoff_pending": "Requiretemporary allow_new_starts=false innewcontroller beforeoff/onmigration; resumeonlyafterfinal512inventory andsupervisor ready",
+  "no_date_cutoff": true,
+  "all_existing_workers_preserved": true,
+  "machine_second_review_authorized_by_latest_user": true,
+  "main_merge_conflicts": "Kept exact premerge manager run_case with accepted progress; queue tests exactly incoming1bd. Other merged filesautomatic, server1bd unchanged."
+}

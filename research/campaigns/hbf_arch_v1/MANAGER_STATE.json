@@ -1338,6 +1338,11 @@
     },
     "deadline_question_pending": null,
     "off206_science_approval": "reviews/SIX_FROZEN_CPU_BACKPORTS_AND_OFF206_REVIEW.json",
-    "deadline_default": "superseded_by_explicit_user_continue_all512_no_date_cutoff"
+    "deadline_default": "superseded_by_explicit_user_continue_all512_no_date_cutoff",
+    "final_control": {
+      "commit": "1bd329d83564d65005388d1fc2fea43448521de6",
+      "status": "accepted_not_live",
+      "review": "reviews/AUTONOMOUS_CONTROL_FINAL_REVIEW.json"
+    }
   }
 }
