@@ -102,7 +102,10 @@ class Config:
         controller = Path(data["controller_release"]).resolve(strict=True)
         collector = Path(data["collector_release"]).resolve(strict=True)
         inventory = Path(data["inventory_file"]).resolve(strict=True)
-        python = Path(data["python"]).resolve(strict=True)
+        # Keep the virtualenv executable path; resolving its symlink loses site-packages.
+        python = Path(data["python"]).absolute()
+        if not python.is_file():
+            raise ValueError("configured Python executable is absent")
         output = Path(data["supervisor_output_dir"])
         result_output = Path(data["collector_output_dir"])
         for release in (controller, collector):
