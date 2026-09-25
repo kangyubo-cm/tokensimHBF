@@ -10,7 +10,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from research.hbf_campaign.queue import Active, AdmissionHeld, DispatchQueue, DEFAULT_NEW_START_DEADLINE_EPOCH_S, MATURE_AFTER_S, PHASE_ORDER, _process_identity
+from research.hbf_campaign.queue import Active, AdmissionHeld, DispatchQueue, MATURE_AFTER_S, PHASE_ORDER, _process_identity
 
 
 class QueueTests(unittest.TestCase):
@@ -280,7 +280,7 @@ class QueueTests(unittest.TestCase):
             finally:
                 queue.close()
 
-    def test_deadline_and_operator_pause_hold_only_new_starts(self):
+    def test_operator_pause_holds_only_new_starts_until_resumed(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             queue = DispatchQueue(
@@ -290,23 +290,15 @@ class QueueTests(unittest.TestCase):
             try:
                 key = next(iter(queue.entries))
                 control = root / "queue/admission_control.json"
-                with patch("research.hbf_campaign.queue.time.time",
-                           return_value=DEFAULT_NEW_START_DEADLINE_EPOCH_S - 1):
-                    queue._refresh_admission_control()
-                    self.assertEqual(queue.admission_control_state, "open")
-                with patch("research.hbf_campaign.queue.time.time",
-                           return_value=DEFAULT_NEW_START_DEADLINE_EPOCH_S + 1):
-                    queue._refresh_admission_control()
-                    self.assertEqual(queue.admission_control_state,
-                                     "paused_at_deadline")
-                for allow, deadline, state in (
-                    (False, None, "paused_by_operator"),
-                    (True, 0, "paused_at_deadline"),
-                    (True, None, "open"),
+                queue._refresh_admission_control()
+                self.assertEqual(queue.admission_control_state, "open")
+                for allow, state in (
+                    (False, "paused_by_operator"),
+                    (True, "open"),
                 ):
                     control.write_text(json.dumps({
                         "schema_version": "hbf-admission-control-v1",
-                        "allow_new_starts": allow, "deadline_epoch_s": deadline,
+                        "allow_new_starts": allow,
                     }))
                     pending = queue._dispatchable_pending()
                     self.assertEqual(pending, [key] if state == "open" else [])

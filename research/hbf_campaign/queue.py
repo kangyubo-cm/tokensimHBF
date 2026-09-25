@@ -29,7 +29,6 @@ INITIAL_RESERVATION_BYTES = 8_000_000_000
 RAM_BUDGET_BYTES = 192_000_000_000
 HOST_FREE_FLOOR_BYTES = 48_000_000_000
 MIN_FREE_DISK_BYTES = 20 * 1024**3
-DEFAULT_NEW_START_DEADLINE_EPOCH_S = 1790589600  # 2026-09-28 10:00 UTC
 MATURE_AFTER_S = 900.0
 PHASE_ORDER = {
     "h100_prefix_off_v1": 0,
@@ -177,7 +176,6 @@ class DispatchQueue:
         self.admission_control_state = "open"
         self.admission_control_sha256: str | None = None
         self.admission_control_error: str | None = None
-        self.admission_deadline_epoch_s: int | None = DEFAULT_NEW_START_DEADLINE_EPOCH_S
         self.formal_batches: list[dict[str, Any]] = []
         self._registered_descriptors: set[tuple[str, str, str]] = set()
         if mode == "formal":
@@ -696,24 +694,16 @@ class DispatchQueue:
             if path.exists():
                 raw = path.read_bytes()
                 data = json.loads(raw)
-                deadline = data.get("deadline_epoch_s")
                 if (data.get("schema_version") != "hbf-admission-control-v1"
-                        or not isinstance(data.get("allow_new_starts"), bool)
-                        or (deadline is not None and
-                            (not isinstance(deadline, (int, float))
-                             or isinstance(deadline, bool) or deadline < 0))):
+                        or not isinstance(data.get("allow_new_starts"), bool)):
                     raise ValueError("invalid admission control document")
                 self.admission_control_sha256 = hashlib.sha256(raw).hexdigest()
-                self.admission_deadline_epoch_s = deadline
                 allow = data["allow_new_starts"]
             else:
                 self.admission_control_sha256 = None
-                self.admission_deadline_epoch_s = DEFAULT_NEW_START_DEADLINE_EPOCH_S
                 allow = True
             self.admission_control_state = (
-                "paused_by_operator" if not allow else
-                "paused_at_deadline" if self.admission_deadline_epoch_s is not None
-                and time.time() >= self.admission_deadline_epoch_s else "open"
+                "open" if allow else "paused_by_operator"
             )
             self.admission_control_error = None
         except (OSError, ValueError, TypeError) as exc:
@@ -762,7 +752,6 @@ class DispatchQueue:
             "admission_control_state": self.admission_control_state,
             "admission_control_sha256": self.admission_control_sha256,
             "admission_control_error": self.admission_control_error,
-            "admission_deadline_epoch_s": self.admission_deadline_epoch_s,
             "active_run_keys": list(self.active), "counts": self._counts(),
             "max_workers": self.max_workers, "ram_budget_bytes": self.ram_budget_bytes,
             "initial_reservation_bytes": self.initial_reservation_bytes,

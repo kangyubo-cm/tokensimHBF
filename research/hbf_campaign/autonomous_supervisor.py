@@ -459,8 +459,6 @@ class Supervisor:
             "committed_bytes_total": heartbeat.get("committed_bytes_total"),
             "stale_worker_alerts": heartbeat.get("stale_worker_alerts") or {},
             "admission_control_state": admission_state,
-            "admission_deadline_epoch_s":
-                heartbeat.get("admission_deadline_epoch_s"),
             "last_collector": self.last_collector,
             "alerts": list(self.alerts),
             "autonomous_review_label": "automated_independent_review",
@@ -489,8 +487,7 @@ class Supervisor:
             "",
             f"Home free: {status['disk_free_bytes']} B; floor {DISK_FREE_FLOOR} B.",
             f"Admission committed: {status['committed_bytes_total']} B; budget {RAM_BUDGET} B.",
-            f"New-start control: {status['admission_control_state']}; "
-            f"deadline epoch {status['admission_deadline_epoch_s']}.",
+            f"New-start control: {status['admission_control_state']}.",
             "",
             "Automated review receipts: campaign/autonomous/reviews/<run_key>.json.",
             "Local archive receipts: campaign/autonomous/archive_receipts/<run_key>.json.",

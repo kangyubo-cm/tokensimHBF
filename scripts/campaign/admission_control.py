@@ -3,9 +3,6 @@ from __future__ import annotations
 import argparse,json,os,time
 from pathlib import Path
 
-DEFAULT_DEADLINE = 1790589600  # 2026-09-28 10:00 UTC
-
-
 def read(path: Path):
     if path.exists():
         value=json.loads(path.read_text())
@@ -13,7 +10,7 @@ def read(path: Path):
             raise ValueError("wrong admission control schema")
         return value
     return {"schema_version":"hbf-admission-control-v1",
-            "allow_new_starts":True,"deadline_epoch_s":DEFAULT_DEADLINE}
+            "allow_new_starts":True}
 
 
 def write(path: Path, value: dict):
@@ -41,12 +38,10 @@ def main():
                      reason="operator_paused_new_starts",updated_uid=os.getuid())
         write(path,state)
     elif args.command=="resume":
-        state.update(allow_new_starts=True,deadline_epoch_s=None,
+        state.update(allow_new_starts=True,
                      updated_epoch_s=time.time(),reason="operator_resumed_new_starts",
                      updated_uid=os.getuid())
         write(path,state)
     print(json.dumps({"file":str(path),"state":state,
-                      "effective_new_starts":bool(state["allow_new_starts"])
-                      and (state.get("deadline_epoch_s") is None
-                           or time.time()<state["deadline_epoch_s"])}))
+                      "effective_new_starts":bool(state["allow_new_starts"])}))
 if __name__=="__main__":main()
