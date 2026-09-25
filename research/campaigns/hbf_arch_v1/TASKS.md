@@ -39,3 +39,5 @@
 ## 后续版本CPU优化
 
 经理提交1913a16精简MemoryFabric idle-template，只复制/回放参与当前传输的存储栈，并缓存平面索引。三个局部cold8/warm1探针的延迟、资源事件和所有rank快照逐字节一致，24相关检查通过；单次本机前后样本耗时降低约16–24%，不外推完整trace速度。冻结实验不改，不为此重启case；A1关闭该模板路径。
+
+A1配置/账本生成器fa2a0dc已经理集成d841d6d并通过7项合同检查；原traceA row46完整68输入/10输出/10步的8rank SSD/PCIe/HBM事件与32个HBM partition峰值独立核对通过。只待不影响数值的SSD capability标签更正和32case最终绑定，不重跑该数值pilot。

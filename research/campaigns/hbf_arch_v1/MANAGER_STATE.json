@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-25T04:02:37.355292+00:00",
+  "updated_at": "2026-09-25T04:06:13.814388+00:00",
   "automation": {
     "id": "tokensimhbf-40",
     "interval_minutes": 60,
@@ -81,7 +81,7 @@
     "Prefix-on physical snapshot ownership repair, integration and paired128 pending",
     "Later H100 and requested QPS stages remain required"
   ],
-  "integrated_code_commit": "1913a16a5576f2d373d2e21ee69d3c6a0731575a",
+  "integrated_code_commit": "d841d6d",
   "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
   "remote_environment": {
     "python": "3.10.12",
@@ -640,8 +640,11 @@
     },
     "A1": {
       "code": "96f437e2a51e6a0176166a711c4a1c69441d5009",
-      "state": "accepted_core_27tests_wait_config_pilot",
-      "review": "reviews/A1_INTEGRATED_ACCEPTANCE.json"
+      "state": "core27tests_pipeline7tests_complete_original_pilot_accepted_wait_metadata_fix_and32_bindings",
+      "review": "reviews/A1_INTEGRATED_ACCEPTANCE.json",
+      "pipeline_source_commit": "fa2a0dceef29c4a7a31cd2c47597aa3818231e40",
+      "pipeline_integrated_commit": "d841d6d",
+      "pilot_review": "reviews/A1_COMPLETE_PILOT_INDEPENDENT_REVIEW.json"
     }
   },
   "runtime_deadline_check": {
