@@ -370,6 +370,7 @@ class LLMWorker(Worker):
                 connector=self.connector,
                 max_num_batched_tokens=max_num_batched_tokens,
                 kv_allocation_mode=kv_allocation_mode,
+                on_preempt=self._on_preempt,
             )
         elif batching == "static":
             self.scheduler = LLMStaticScheduler(
@@ -387,6 +388,14 @@ class LLMWorker(Worker):
 
     def workload(self):
         return self.scheduler.workload()
+
+    def _on_preempt(self, request: Request) -> None:
+        # The scheduler just released this request's BlockManager KV. The
+        # matching finite rank states must be dropped before recomputation
+        # can start at token zero on every TP peer.
+        for worker in self.engine.memory_peers(self):
+            if worker.memory_system is not None:
+                worker.memory_system.release_request(request.id)
 
     def cpu_workload(self):
         return self.scheduler.cpu_workload()

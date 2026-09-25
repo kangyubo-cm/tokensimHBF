@@ -3,6 +3,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from enum import Enum, auto
 import logging
+from typing import Callable
 
 
 from TokenSim.llm.llm_comm import KVConnectorMetadata, KVConnectorWorkerMetadata
@@ -195,11 +196,13 @@ class LLMPagedAttnScheduler(LLMScheduler):
         connector=None,
         max_num_batched_tokens: int | None = DEFAULT_MAX_NUM_BATCHED_TOKENS,
         kv_allocation_mode: str = "eager",
+        on_preempt: Callable[[Request], None] | None = None,
     ):
         super().__init__(connector=connector)
         if kv_allocation_mode not in KV_ALLOCATION_MODES:
             raise ConfigurationError(f"kv_allocation_mode must be one of {KV_ALLOCATION_MODES}")
         self.kv_allocation_mode = kv_allocation_mode
+        self.on_preempt = on_preempt
         if kv_allocation_mode == "scheduled" and not isinstance(self.connector, NoopConnector):
             raise ConfigurationError(
                 "scheduled KV allocation currently supports local KV only; "
@@ -435,6 +438,8 @@ class LLMPagedAttnScheduler(LLMScheduler):
         if req.status != RequestStatus.RUNNING:
             logger.debug("preempting request %s with status %s", req.id, req.status)
         self.block_manager.release_request_blocks(req)
+        if self.on_preempt is not None:
+            self.on_preempt(req)
         req.prepare_recompute()
         req.status = RequestStatus.WAITING
         self.waiting.insert(0, req)

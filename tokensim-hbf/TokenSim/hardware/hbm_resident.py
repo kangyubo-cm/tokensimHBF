@@ -61,6 +61,8 @@ class HBMResidentMemorySystem:
         self.model = model
         self.device = device
         self.cache_config = cache_config
+        if cache_config.prefix_caching:
+            raise ConfigurationError("A0 prefix-on needs state snapshots before cached tokens can be skipped")
         self.capacity_bytes = profile.capacity_bytes - device.memory_reserved_bytes.value
         self.weight_bytes = math.ceil(cache_config.model_param_size)
         if self.weight_bytes >= self.capacity_bytes:
@@ -69,6 +71,7 @@ class HBMResidentMemorySystem:
         self.request_tokens: dict[int, int] = {}
         self.stats = {"steps": 0, "hbm_logical_read_bytes": 0,
                       "hbm_logical_write_bytes": 0,
+                      "kv_persistent_write_bytes": 0,
                       "peak_resident_bytes": self.weight_bytes,
                       "exposed_stall_s": 0.0}
         c = cache_config
@@ -117,6 +120,32 @@ class HBMResidentMemorySystem:
             )
         return math.ceil(state)
 
+    def _known_kv_writes(self, transitions: list[tuple[int, int]]) -> dict[str, int]:
+        c = self.cache_config
+        writes = {"full_kv": 0, "window_kv": 0,
+                  "compressed_main": 0, "compressed_index_key": 0}
+        sparse = self.model.sparse_attention
+        for start, through in transitions:
+            count = through - start
+            writes["full_kv"] += count * c.size_per_token
+            writes["window_kv"] += count * c.sliding_bytes_per_token
+            if sparse is None:
+                continue
+            element_bytes = dtype_bytes(self.model.kv_cache_dtype)
+            main_bytes = sparse.compressed_entry_bytes or sparse.compressed_dim * element_bytes
+            index_bytes = sparse.indexer_entry_bytes or sparse.indexer_dim * element_bytes
+            for layer in sparse.actual_kv_source_layers:
+                ratio = sparse.compress_ratios[layer]
+                writes["compressed_main"] += (
+                    through // ratio - start // ratio
+                ) * main_bytes
+            for layer in sparse.actual_index_cache_source_layers:
+                ratio = sparse.compress_ratios[layer]
+                writes["compressed_index_key"] += (
+                    through // ratio - start // ratio
+                ) * index_bytes
+        return writes
+
     def process_step(self, requests: list[Any], start_s: float,
                      baseline_latency_s: float, *, lm_head_latency_s: float = 0.0,
                      step_report: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -127,9 +156,21 @@ class HBMResidentMemorySystem:
         prefill = int(step_report.get("prefill_tokens", 0))
         decode = int(step_report.get("decode_tokens", 0))
         phase = "mixed" if prefill and decode else "prefill" if prefill else "decode"
+        transitions = []
         for req in requests:
+            start = int(req.num_computed_tokens)
+            before = self.request_tokens.get(req.id)
+            if before is None and start:
+                raise ConfigurationError(
+                    f"A0 request {req.id} skipped {start} tokens without a resident snapshot"
+                )
+            if before is not None and start != before:
+                raise ConfigurationError(
+                    f"A0 request {req.id} non-causal step: resident={before}, scheduled={start}"
+                )
             through = int(req.num_computed_tokens) + int(req.step_tokens)
-            self.request_tokens[req.id] = max(self.request_tokens.get(req.id, 0), through)
+            self.request_tokens[req.id] = through
+            transitions.append((start, through))
         token_tile = sum(int(req.step_tokens) for req in requests)
         request_state = sum(self._request_state_bytes(req_id, tokens)
                             for req_id, tokens in self.request_tokens.items())
@@ -141,20 +182,31 @@ class HBMResidentMemorySystem:
                 f"A0 resident set {resident} B exceeds usable HBM {self.capacity_bytes} B"
             )
         self.stats["peak_resident_bytes"] = max(self.stats["peak_resident_bytes"], resident)
-        kv_total = max(0, round(float(step_report.get("kv_bytes", 0.0))))
-        kv_write = min(kv_total, token_tile * self.cache_config.size_per_token)
+        writes = self._known_kv_writes(transitions)
+        structural_kv_write = sum(writes.values())
+        self.stats["kv_persistent_write_bytes"] += structural_kv_write
+        kv_total = max(structural_kv_write,
+                       max(0, round(float(step_report.get("kv_bytes", 0.0)))))
         state_total = max(0, round(float(step_report.get("state_bytes", 0.0))))
-        classes = (
+        known = [
             ("weights", max(0, round(float(step_report.get("weight_bytes", 0.0)))), 0),
             ("engram_table", max(0, round(float(step_report.get("engram_weight_bytes", 0.0)))), 0),
             ("quant_scale", max(0, round(float(step_report.get("scale_bytes", 0.0)))), 0),
-            ("kv_cache", kv_total - kv_write, kv_write),
-            ("state", state_total // 2, state_total - state_total // 2),
-            ("activation", max(0, round(float(step_report.get("activation_bytes", 0.0)))), 0),
-        )
+        ]
+        total_only = []
+        if self.model.sparse_attention is None and not self.cache_config.sliding_bytes_per_token:
+            known.append(("kv_full", max(0, kv_total - writes["full_kv"]),
+                          writes["full_kv"]))
+        elif kv_total:
+            total_only.append(("kv_mixed_or_sparse_total", kv_total))
+        if state_total:
+            total_only.append(("recurrent_or_compressor_state_total", state_total))
+        activation_total = max(0, round(float(step_report.get("activation_bytes", 0.0))))
+        if activation_total:
+            total_only.append(("activation_total", activation_total))
         cursor = start_s
         resources = []
-        for kind, read, write in classes:
+        for kind, read, write in known:
             for direction, bytes_ in (("read", read), ("write", write)):
                 if not bytes_:
                     continue
@@ -176,6 +228,27 @@ class HBMResidentMemorySystem:
                     "exposed_stall_s": None, "occupancy_bytes": None,
                 })
                 self.stats[f"hbm_logical_{direction}_bytes"] += bytes_
+        for kind, bytes_ in total_only:
+            reservation = self.array.reserve(
+                cursor, logical_bytes=bytes_, direction="read"
+            )
+            cursor = reservation.end_s
+            resources.append({
+                "resource": self.array.name, "resource_kind": "hbm_array",
+                "tensor_class": kind, "phase": phase,
+                "source_id": self.profile.source_id, "status": "modeled_total_only",
+                "evidence_grade": "D", "measurement_semantics": "delta_per_step",
+                "logical_read_bytes": None, "logical_write_bytes": None,
+                "physical_read_bytes": None, "physical_write_bytes": None,
+                "logical_total_bytes": bytes_, "physical_total_bytes": bytes_,
+                "direction_status": "not_modeled",
+                "queue_wait_s": reservation.queue_wait_s,
+                "service_busy_s": reservation.busy_s,
+                "exposed_stall_s": None, "occupancy_bytes": None,
+            })
+            self.stats["hbm_total_only_bytes"] = (
+                self.stats.get("hbm_total_only_bytes", 0) + bytes_
+            )
         exposed = max(0.0, cursor - start_s - baseline_latency_s)
         self.stats["steps"] += 1
         self.stats["exposed_stall_s"] += exposed
@@ -191,6 +264,20 @@ class HBMResidentMemorySystem:
             "exposed_stall_s": None, "occupancy_bytes": resident,
             "capacity_bytes": self.capacity_bytes,
         })
+        for tensor_class, amount in writes.items():
+            if amount:
+                resources.append({
+                    "resource": "hbm-structural-kv", "resource_kind": "hbm_kv_annotation",
+                    "tensor_class": tensor_class, "phase": phase,
+                    "source_id": self.profile.source_id,
+                    "status": "derived_subset_nonadditive", "evidence_grade": "D",
+                    "measurement_semantics": "subset_of_array_traffic_not_additive",
+                    "logical_read_bytes": 0, "logical_write_bytes": 0,
+                    "physical_read_bytes": 0, "physical_write_bytes": 0,
+                    "derived_persistent_write_bytes": amount,
+                    "queue_wait_s": 0.0, "service_busy_s": 0.0,
+                    "exposed_stall_s": None, "occupancy_bytes": None,
+                })
         resources.append({
             "resource": "critical_path", "resource_kind": "critical_path",
             "tensor_class": "all", "phase": phase,
@@ -208,6 +295,7 @@ class HBMResidentMemorySystem:
                             "counters": {**self.stats,
                                          "hbm_resident_bytes": resident,
                                          "hbm_capacity_bytes": self.capacity_bytes}},
+                "kv_structural_write_bytes": writes,
                 "workspace_peak_bytes_per_stack": workspace,
                 "hbm_resident_weight_bytes": self.weight_bytes}
 
