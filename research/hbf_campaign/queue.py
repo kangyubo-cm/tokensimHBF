@@ -27,6 +27,13 @@ from .trace_plan import sha256_file
 INITIAL_RESERVATION_BYTES = 8_000_000_000
 RAM_BUDGET_BYTES = 192_000_000_000
 HOST_FREE_FLOOR_BYTES = 48_000_000_000
+MATURE_AFTER_S = 900.0
+PHASE_ORDER = {
+    "b200_prefix_off_v1": 0,
+    "b200_prefix_on_v1": 1,
+    "h100_prefix_off_v1": 2,
+    "h100_prefix_on_v1": 3,
+}
 
 
 def _mem_available_bytes() -> int:
@@ -85,6 +92,22 @@ class AdmissionHeld(RuntimeError):
     """A pending run key became held before process launch."""
 
 
+def _progress_evidence(output: Path) -> tuple[int, float | None, int]:
+    """Saved worker high-water RSS and recent progress for reservation settling."""
+    path = output / "progress.json"
+    try:
+        stat = path.stat()
+        value = _read(path)
+        peak_kib = value.get("peak_rss_kib")
+        events = value.get("events")
+        if (not isinstance(peak_kib, int) or peak_kib <= 0
+                or not isinstance(events, int) or events <= 0):
+            return 0, None, 0
+        return peak_kib * 1024, stat.st_mtime, events
+    except (OSError, ValueError, TypeError):
+        return 0, None, 0
+
+
 @dataclass
 class Active:
     run_key: str
@@ -100,6 +123,8 @@ class Active:
     pidfd: int | None = None
     termination_sent_epoch_s: float | None = None
     max_observed_rss_bytes: int = 0
+    progress_mtime_s: float | None = None
+    progress_events: int = 0
 
 
 class DispatchQueue:
@@ -113,8 +138,8 @@ class DispatchQueue:
                  stale_progress_s: float = 900, poll_s: float = 15.0) -> None:
         if mode not in {"pilot", "formal"}:
             raise ValueError("queue mode must be pilot or formal")
-        if max_workers < 1 or max_workers > (4 if mode == "pilot" else 40):
-            raise ValueError("pilot <=4 workers; formal <=40 workers")
+        if max_workers < 1 or max_workers > (4 if mode == "pilot" else 50):
+            raise ValueError("pilot <=4 workers; formal <=50 workers")
         if ram_budget_bytes <= 0 or initial_reservation_bytes <= 0:
             raise ValueError("RAM reservations must be positive")
         self.mode, self.root = mode, root.resolve(strict=True)
@@ -206,6 +231,9 @@ class DispatchQueue:
             raise ValueError("formal approval must be manager-staged inside approvals/")
         manifest_sha = sha256_file(manifest_file)
         manifest = _read(manifest_file)
+        if (manifest.get("campaign_id") == "hbf_arch_v1"
+                and manifest.get("phase") not in PHASE_ORDER):
+            raise ValueError("unknown HBF campaign phase")
         is_prefix_on = manifest.get("schema_version") == PREFIX_ON_SCHEMA_VERSION
         errors = (validate_prefix_on_manifest(manifest) if is_prefix_on
                   else validate_manifest(manifest))
@@ -315,8 +343,7 @@ class DispatchQueue:
                     self.entries[key] = {
                         "case_id": cid, "priority": case["priority"],
                         "ordinal": ordinal, "batch_order": batch["order"],
-                        "phase_order": (1 if batch["manifest"].get("phase")
-                                        == "b200_prefix_on_v1" else 0),
+                        "phase_order": PHASE_ORDER.get(batch["manifest"].get("phase"), 0),
                         "state": "pending" if allowed else "blocked",
                         "model_id": case["model"]["id"],
                         "manifest_sha": batch["manifest_sha"],
@@ -369,13 +396,19 @@ class DispatchQueue:
             if self._matches_task(row):
                 if key not in self.entries:
                     raise RuntimeError("older manifest has a live worker; finish it before starting a new queue")
-                self.active[key] = Active(key, row["case_id"], row["pid"],
-                                          row["pid_start_ticks"], row["uid"], None,
-                                          Path(row["output_dir"]),
-                                          self.root / "leases" / f"{key}.json",
-                                          self.initial_reservation_bytes,
-                                          row["started_epoch_s"] or time.time(),
-                                          pidfd=_pidfd_for_identity(row["pid"], row["pid_start_ticks"], row["uid"]))
+                output = Path(row["output_dir"])
+                peak, progress_mtime, events = _progress_evidence(output)
+                self.active[key] = Active(
+                    key, row["case_id"], row["pid"], row["pid_start_ticks"],
+                    row["uid"], None, output,
+                    self.root / "leases" / f"{key}.json",
+                    self.initial_reservation_bytes,
+                    row["started_epoch_s"] or time.time(),
+                    pidfd=_pidfd_for_identity(row["pid"], row["pid_start_ticks"], row["uid"]),
+                    max_observed_rss_bytes=max(peak, _rss_bytes(row["pid"])),
+                    progress_mtime_s=progress_mtime,
+                    progress_events=events,
+                )
             else:
                 self._finish(key, None, default_reason="dead worker or process identity mismatch")
 
@@ -389,11 +422,28 @@ class DispatchQueue:
         p95 = samples[min(len(samples)-1, math.ceil(0.95 * len(samples))-1)]
         return max(self.initial_reservation_bytes, math.ceil(1.25 * p95))
 
+    def _active_commitment(self, active: Active, *, now: float | None = None) -> tuple[int, bool]:
+        """Use saved peak+25% after a worker is mature and actively progressing."""
+        now = time.time() if now is None else now
+        observed_peak = max(active.max_observed_rss_bytes, _rss_bytes(active.pid))
+        measured = math.ceil(1.25 * observed_peak)
+        mature = (
+            self.mode == "formal"
+            and now - active.started_epoch_s >= MATURE_AFTER_S
+            and active.progress_mtime_s is not None
+            and 0 <= now - active.progress_mtime_s <= min(self.stale_progress_s, 900.0)
+            and active.progress_events > 0
+            and observed_peak > 0
+        )
+        return (measured if mature else max(active.reservation_bytes, measured),
+                mature)
+
     def _can_start(self, key: str) -> tuple[bool, int]:
         reservation = self._reservation(key)
         if len(self.active) >= self.max_workers:
             return False, reservation
-        committed = sum(max(active.reservation_bytes, math.ceil(_rss_bytes(active.pid) * 1.25))
+        now = time.time()
+        committed = sum(self._active_commitment(active, now=now)[0]
                         for active in self.active.values())
         if committed + reservation > self.ram_budget_bytes:
             return False, reservation
@@ -544,7 +594,12 @@ class DispatchQueue:
                     os.close(active.pidfd)
                 del self.active[key]
                 continue
-            active.max_observed_rss_bytes = max(active.max_observed_rss_bytes, _rss_bytes(active.pid))
+            peak, progress_mtime, events = _progress_evidence(active.output)
+            active.max_observed_rss_bytes = max(
+                active.max_observed_rss_bytes, _rss_bytes(active.pid), peak
+            )
+            active.progress_mtime_s = progress_mtime
+            active.progress_events = events
             if active.lease.exists():
                 lease = _read(active.lease)
                 lease["expires_epoch_s"] = time.time() + max(600, self.poll_s * 10)
@@ -615,6 +670,11 @@ class DispatchQueue:
         return counts
 
     def _heartbeat(self) -> None:
+        now = time.time()
+        commitments = {
+            key: self._active_commitment(active, now=now)
+            for key, active in self.active.items()
+        }
         _atomic_json(self.root / "queue" / "dispatcher_status.json", {
             "mode": self.mode, "pid": os.getpid(), "updated_epoch_s": time.time(),
             "manifest_file_sha256": self.manifest_file_sha256,
@@ -626,9 +686,14 @@ class DispatchQueue:
             "admission_hold_run_keys": sorted(self.admission_hold_keys),
             "active_run_keys": list(self.active), "counts": self._counts(),
             "max_workers": self.max_workers, "ram_budget_bytes": self.ram_budget_bytes,
+            "initial_reservation_bytes": self.initial_reservation_bytes,
             "host_free_floor_bytes": self.host_free_floor_bytes,
             "mem_available_bytes": _mem_available_bytes(),
             "rss_bytes_by_run_key": {key: _rss_bytes(active.pid) for key, active in self.active.items()},
+            "committed_bytes_by_run_key": {key: value[0] for key, value in commitments.items()},
+            "committed_bytes_total": sum(value[0] for value in commitments.values()),
+            "mature_worker_count": sum(value[1] for value in commitments.values()),
+            "reservation_policy": "initial_reservation_then_saved_peak_RSS_plus_25pct_after_900s_recent_progress",
         })
 
     def run(self) -> dict[str, int]:

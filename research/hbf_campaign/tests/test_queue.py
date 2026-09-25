@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from research.hbf_campaign.queue import AdmissionHeld, DispatchQueue, _process_identity
+from research.hbf_campaign.queue import Active, AdmissionHeld, DispatchQueue, MATURE_AFTER_S, _process_identity
 
 
 class QueueTests(unittest.TestCase):
@@ -107,12 +107,14 @@ class QueueTests(unittest.TestCase):
             finally:
                 queue.close()
 
-    def test_prefix_off_phase_precedes_on_priority_and_on_fills_after_off_starts(self):
+    def test_four_phase_order_precedes_priority_and_later_phase_fills_idle_slots(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             configs = root / "pilot_configs"
             configs.mkdir()
-            for name in ("off_p2", "off_p3", "on_p1"):
+            names = ("b200_off_p2", "b200_off_p3", "b200_on_p1",
+                     "h100_off_p1", "h100_on_p1")
+            for name in names:
                 (configs / f"{name}.json").write_text(json.dumps({
                     "non_scientific": True, "expected_requests": 1,
                     "plan_file": "/unused", "argv": [],
@@ -122,26 +124,66 @@ class QueueTests(unittest.TestCase):
             try:
                 by_name = {entry["case_id"]: key for key, entry in queue.entries.items()}
                 for name, priority, phase in (
-                    ("off_p2", 2, 0), ("off_p3", 3, 0), ("on_p1", 1, 1)
+                    ("b200_off_p2", 2, 0), ("b200_off_p3", 3, 0),
+                    ("b200_on_p1", 1, 1), ("h100_off_p1", 1, 2),
+                    ("h100_on_p1", 1, 3),
                 ):
                     queue.entries[by_name[name]]["priority"] = priority
                     queue.entries[by_name[name]]["phase_order"] = phase
                 self.assertEqual(
                     [queue.entries[key]["case_id"] for key in queue._pending()],
-                    ["off_p2", "off_p3", "on_p1"],
+                    list(names),
                 )
                 with queue.db:
-                    for name in ("off_p2", "off_p3"):
+                    for name in ("b200_off_p2", "b200_off_p3"):
                         queue.db.execute(
                             "UPDATE tasks_v2 SET state='running',attempt=1 WHERE run_key=?",
                             (by_name[name],),
                         )
                 self.assertEqual(
                     [queue.entries[key]["case_id"] for key in queue._pending()],
-                    ["on_p1"],
+                    list(names[2:]),
                 )
             finally:
                 queue.close()
+
+    def test_mature_progress_uses_saved_peak_without_permanent_startup_floor(self):
+        queue = object.__new__(DispatchQueue)
+        queue.mode = "formal"
+        queue.max_workers = 50
+        queue.ram_budget_bytes = 1_500_000_000
+        queue.host_free_floor_bytes = 0
+        queue.stale_progress_s = 900
+        queue.active = {}
+        queue._reservation = lambda key: 1_000_000_000
+        now = time.time()
+        active = Active(
+            "a" * 64, "fixture", os.getpid(), 1, os.getuid(), None,
+            Path("/unused"), Path("/unused"), 1_000_000_000,
+            now - MATURE_AFTER_S - 1,
+            max_observed_rss_bytes=200_000_000,
+            progress_mtime_s=now - 1, progress_events=10,
+        )
+        queue.active[active.run_key] = active
+        with (patch("research.hbf_campaign.queue._rss_bytes", return_value=0),
+              patch("research.hbf_campaign.queue._mem_available_bytes",
+                    return_value=2_000_000_000)):
+            self.assertEqual(queue._active_commitment(active, now=now),
+                             (250_000_000, True))
+            self.assertEqual(queue._can_start("next"), (True, 1_000_000_000))
+            active.progress_mtime_s = now - 901
+            self.assertEqual(queue._active_commitment(active, now=now),
+                             (1_000_000_000, False))
+            self.assertEqual(queue._can_start("next"), (False, 1_000_000_000))
+            active.progress_mtime_s = now
+            active.max_observed_rss_bytes = 1_300_000_000
+            self.assertEqual(queue._active_commitment(active, now=now),
+                             (1_625_000_000, True))
+            self.assertEqual(queue._can_start("next"), (False, 1_000_000_000))
+
+    def test_formal_worker_cap_is_50(self):
+        with self.assertRaisesRegex(ValueError, "formal <=50"):
+            DispatchQueue(mode="formal", root=Path.cwd(), max_workers=51)
 
     def test_second_dispatcher_cannot_take_same_lease(self):
         with tempfile.TemporaryDirectory() as folder:
