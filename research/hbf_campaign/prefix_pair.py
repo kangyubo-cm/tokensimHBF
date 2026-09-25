@@ -106,7 +106,7 @@ def build_pending_template(off_manifest_file: Path) -> dict[str, Any]:
     off_manifest_file = Path(off_manifest_file)
     off = _read(off_manifest_file)
     errors = validate_manifest(off)
-    if errors or off.get("phase") != "b200_prefix_off_v1":
+    if errors or off.get("phase") not in {"b200_prefix_off_v1", "h100_prefix_off_v1"}:
         raise ValueError("off reference is not a valid complete prefix-off manifest: "
                          + "; ".join(errors[:5]))
     off_sha = _sha(off_manifest_file)
@@ -142,7 +142,7 @@ def build_pending_template(off_manifest_file: Path) -> dict[str, Any]:
     result = {
         "schema_version": TEMPLATE_VERSION,
         "campaign_id": off["campaign_id"],
-        "phase": "b200_prefix_on_pending_v1",
+        "phase": off["phase"].replace("_prefix_off_v1", "_prefix_on_pending_v1"),
         "source_off_manifest_file_sha256": off_sha,
         "off_reference_status": OFF_REFERENCE_PENDING,
         "generation": {"method": "one_to_one_copy_from_valid_128_off_reference",
@@ -273,7 +273,8 @@ def validate_pair_identity(on: dict[str, Any], off: dict[str, Any], off_sha: str
 def validate_template(on: dict[str, Any], off: dict[str, Any], off_sha: str) -> list[str]:
     errors = []
     if (on.get("schema_version") != TEMPLATE_VERSION
-            or on.get("phase") != "b200_prefix_on_pending_v1"
+            or on.get("phase") != off.get("phase", "").replace(
+                "_prefix_off_v1", "_prefix_on_pending_v1")
             or on.get("campaign_id") != off.get("campaign_id")
             or on.get("source_off_manifest_file_sha256") != off_sha
             or on.get("formal_ready_case_ids") != []):

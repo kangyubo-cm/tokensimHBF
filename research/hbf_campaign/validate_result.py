@@ -8,6 +8,8 @@ from typing import Any
 
 import pyarrow.parquet as pq
 
+from .capacity_outcome import receipt_errors
+
 
 def _near(a: Any, b: Any, *, atol: float = 1e-7) -> bool:
     try:
@@ -298,6 +300,14 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
                 if step["produced_output_tokens"] != step_visible:
                     issue(f"step {step_count} visible/produced output token mismatch")
                 visible_output_tokens_total += step_visible
+    if terminal_status == "capacity_limited":
+        if case is None or case.get("expected_capacity_preflight") is None:
+            issue("capacity_limited requires an exact formal declaration")
+        else:
+            for problem in receipt_errors(case, plan_file, output_dir):
+                issue(problem)
+        if arrivals or finals or step_count or visible_output_tokens_total:
+            issue("capacity preflight has inference progress before env.run")
     if case is not None and terminal_status == "succeeded":
         if visible_output_tokens_total != case["trace"]["output_tokens"]:
             issue("authoritative step-visible output total differs from trace")

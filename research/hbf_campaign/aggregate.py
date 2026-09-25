@@ -300,7 +300,7 @@ def summarize_campaign(*, manifest_file: Path, results_root: Path,
         base = results_root / cid / key
         attempts = sorted(base.glob("attempt-*")) if base.is_dir() else []
         entry: dict[str, Any] = {
-            "case_id": cid, "run_key": key,
+            "case_id": cid, "run_key": key, "manifest_file_sha256": manifest_sha,
             "priority": case["priority"], "model": case["model"]["id"],
             "architecture": case["architecture"]["id"], "trace": case["trace"]["id"],
             "capability_state": case["capability"]["state"],
@@ -333,6 +333,18 @@ def summarize_campaign(*, manifest_file: Path, results_root: Path,
             entry["attempt_reason"] = status.get("reason")
             if status.get("state") != "succeeded":
                 entry["state"] = status.get("state", "failed")
+                if entry["state"] == "capacity_limited":
+                    receipt = attempt / "capacity_preflight.json"
+                    if receipt.is_file():
+                        capacity = _read(receipt)
+                        entry["capacity_preflight"] = {
+                            "receipt_sha256": sha256_file(receipt),
+                            "oversized_request_ids": [
+                                row["request_id"] for row in
+                                capacity.get("oversized_requests", ())
+                            ],
+                            "engine_event_count": capacity.get("engine_event_count"),
+                        }
             elif check.get("valid") is not True:
                 entry["state"] = "failed_session_check"
             elif not _reviewed(attempt, case, manifest_sha, review_file):

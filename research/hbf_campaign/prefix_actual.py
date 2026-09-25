@@ -35,6 +35,7 @@ def _read(path: Path) -> dict[str, Any]:
 
 def load_current_approved_off_sources(
     *, inventory_file: Path, manifest_dir: Path, approval_dir: Path,
+    platform: str = "B200",
 ) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
     """Resolve all 128 current case IDs to their exact approved releases.
 
@@ -42,8 +43,12 @@ def load_current_approved_off_sources(
     The caller must still obtain manager approval of this selection before
     treating any pair as scientifically comparable.
     """
+    if platform not in {"B200", "H100"}:
+        raise ValueError("prefix-off selection platform must be B200 or H100")
     inventory_file = Path(inventory_file)
     inventory = _read(inventory_file)
+    if inventory.get("platform", platform) != platform:
+        raise ValueError("off inventory platform differs from requested platform")
     rows = inventory.get("current_cases") or []
     if (inventory.get("schema_version") != INVENTORY_VERSION
             or inventory.get("status") != "identity_inventory_pending_manager_prefix_selection_review"
@@ -51,7 +56,7 @@ def load_current_approved_off_sources(
             or inventory.get("current_logical_case_count") != 128):
         raise ValueError("current approved off inventory is incomplete or unreviewed")
     expected = {
-        f"b200-off-p{expected_priority(mid, aid)}-{mid.lower()}-{aid.lower()}-{tid.lower()}-q4"
+        f"{platform.lower()}-off-p{expected_priority(mid, aid)}-{mid.lower()}-{aid.lower()}-{tid.lower()}-q4"
         for mid in MODEL_TP_DP for aid in ARCHITECTURES for tid in TRACES
     }
     if {row.get("case_id") for row in rows} != expected:
@@ -69,7 +74,7 @@ def load_current_approved_off_sources(
             manifest = _read(manifest_file)
             manifest_sha = _sha(manifest_file)
             problems = validate_manifest(manifest)
-            if problems or manifest.get("phase") != "b200_prefix_off_v1":
+            if problems or manifest.get("phase") != f"{platform.lower()}_prefix_off_v1":
                 raise ValueError(f"{manifest_file}: invalid approved off manifest: {problems[:3]}")
             manifest_cache[str(manifest_file)] = manifest, manifest_sha
         if str(approval_file) not in approval_cache:
@@ -114,11 +119,11 @@ def load_current_approved_off_sources(
 
 def build_actual_pending_template(
     *, inventory_file: Path, manifest_dir: Path, approval_dir: Path,
-    selection_review_file: Path | None = None,
+    selection_review_file: Path | None = None, platform: str = "B200",
 ) -> dict[str, Any]:
     inventory, sources = load_current_approved_off_sources(
         inventory_file=inventory_file, manifest_dir=manifest_dir,
-        approval_dir=approval_dir,
+        approval_dir=approval_dir, platform=platform,
     )
     selection_review = _read(Path(selection_review_file)) if selection_review_file else None
     if selection_review is not None:
@@ -181,7 +186,7 @@ def build_actual_pending_template(
     template = {
         "schema_version": ACTUAL_TEMPLATE_VERSION,
         "campaign_id": "hbf_arch_v1",
-        "phase": "b200_prefix_on_pending_actual_off_v1",
+        "phase": f"{platform.lower()}_prefix_on_pending_actual_off_v1",
         "source_off_inventory_file_sha256": _sha(Path(inventory_file)),
         "off_batch_registry_sha256_at_capture": inventory["batch_registry_sha256"],
         "off_selection_status": ("manager_selected_approved_off" if selection_review
@@ -281,9 +286,11 @@ def compare_actual_paired_results(
 ) -> dict[str, Any]:
     """Compare the whole prefix-serving policy only after per-cell review."""
     inventory_file = Path(off_inventory_file)
+    inventory = _read(inventory_file)
+    platform = inventory.get("platform", "B200")
     inventory, sources = load_current_approved_off_sources(
         inventory_file=inventory_file, manifest_dir=manifest_dir,
-        approval_dir=approval_dir,
+        approval_dir=approval_dir, platform=platform,
     )
     selection_file = Path(selection_review_file)
     selection = _read(selection_file)
@@ -380,15 +387,24 @@ def compare_actual_paired_results(
             item["state"] = "pending_on_code_identity"
         else:
             off_result, on_result = off_rows.get(off_id), on_rows.get(on_id)
-            if (not off_result or not on_result
+            on_key = task_run_key(
+                "formal", on_id, on_sha,
+                case["configuration_sha256"], case["code"]["commit"],
+            )
+            if (off_result and on_result
+                    and off_result.get("state") == on_result.get("state") == "capacity_limited"):
+                if (off_result.get("manifest_file_sha256") != old_sha
+                        or on_result.get("manifest_file_sha256") != on_sha
+                        or off_result.get("run_key") != selected["run_key"]
+                        or on_result.get("run_key") != on_key):
+                    item["state"] = "result_provenance_mismatch"
+                else:
+                    item["state"] = "capacity_infeasible_pair"
+            elif (not off_result or not on_result
                     or off_result.get("state") != "reviewed_succeeded"
                     or on_result.get("state") != "reviewed_succeeded"):
                 item["state"] = "incomplete_or_unreviewed_pair"
             else:
-                on_key = task_run_key(
-                    "formal", on_id, on_sha,
-                    case["configuration_sha256"], case["code"]["commit"],
-                )
                 if (off_result.get("manifest_file_sha256") != old_sha
                         or on_result.get("manifest_file_sha256") != on_sha
                         or off_result.get("run_key") != selected["run_key"]

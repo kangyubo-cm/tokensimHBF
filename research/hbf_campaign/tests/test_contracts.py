@@ -53,6 +53,48 @@ class ContractTests(unittest.TestCase):
         modified["cases"][0] = copy.deepcopy(modified["cases"][1])
         self.assertTrue(any("repeated model/architecture/trace" in e for e in validate_manifest(modified)))
 
+    def test_h100_matrix_requires_platform_catalog_and_3350_shared_a3_bus(self):
+        with self.assertRaisesRegex(ValueError, "reviewed architecture catalog"):
+            build_manifest(plans_dir=Path(self.temp.name), code_root=Path.cwd(),
+                           code_commit="a" * 40, platform="H100")
+        # Synthetic catalog here tests phase and bandwidth contracts only.
+        catalog = json.loads((Path(__file__).resolve().parents[1] / "profiles"
+                              / "b200_architectures_v1.json").read_text())
+        a3 = catalog["architectures"]["A3"]
+        a3["hbm_array_shared_read_write_Bps_per_gpu"] = 3350000000000
+        a3["shared_gpu_entry_shared_read_write_Bps"] = 3350000000000
+        with tempfile.TemporaryDirectory() as folder:
+            catalog_path = Path(folder) / "h100_synthetic_catalog.json"
+            catalog_path.write_text(json.dumps(catalog))
+            manifest = build_manifest(
+                plans_dir=Path(self.temp.name), code_root=Path.cwd(),
+                platform="H100", code_commit="a" * 40,
+                bindings={"architecture_catalog_file": str(catalog_path)},
+            )
+        self.assertEqual(validate_manifest(manifest), [])
+        self.assertEqual(manifest["phase"], "h100_prefix_off_v1")
+        self.assertEqual(len(manifest["cases"]), 128)
+        self.assertTrue(all(case["case_id"].startswith("h100-off-")
+                            and case["architecture"]["platform"] == "H100"
+                            for case in manifest["cases"]))
+        a3_case = next(case for case in manifest["cases"]
+                       if case["architecture"]["id"] == "A3")
+        self.assertFalse(any("independent HBM array bandwidth" in error for error in
+                             validate_case(a3_case, formal=True)))
+        a3_case["architecture"]["spec"]["shared_gpu_entry_shared_read_write_Bps"] = 8000000000000
+        a3_case["configuration_sha256"] = digest({
+            key: value for key, value in a3_case.items() if key != "configuration_sha256"
+        })
+        self.assertTrue(any("independent HBM array bandwidth" in error for error in
+                            validate_case(a3_case, formal=True)))
+        manifest["cases"][0]["architecture"]["platform"] = "B200"
+        manifest["cases"][0]["configuration_sha256"] = digest({
+            key: value for key, value in manifest["cases"][0].items()
+            if key != "configuration_sha256"
+        })
+        self.assertTrue(any("platform differs from manifest phase" in error
+                            for error in validate_manifest(manifest)))
+
     def test_aggregate_keeps_all_128_unrun_cells_visible(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

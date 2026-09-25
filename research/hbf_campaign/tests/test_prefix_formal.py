@@ -130,6 +130,17 @@ class PrefixFormalTests(unittest.TestCase):
             off_file=root/"off.json"
             off_file.write_text(json.dumps(off)+"\n")
             pending=build_pending_template(off_file)
+            h100_off=copy.deepcopy(off)
+            h100_off["phase"]="h100_prefix_off_v1"
+            for item in h100_off["cases"]:
+                item["case_id"]=item["case_id"].replace("b200-off-","h100-off-",1)
+                item["architecture"]["platform"]="H100"
+                item["configuration_sha256"]=digest({
+                    k:v for k,v in item.items() if k!="configuration_sha256"})
+            h100_off_file=root/"h100_off.json"
+            h100_off_file.write_text(json.dumps(h100_off)+"\n")
+            self.assertEqual(build_pending_template(h100_off_file)["phase"],
+                             "h100_prefix_on_pending_v1")
             cases=[]
             for case in pending["cases"]:
                 aid=case["architecture"]["id"]
@@ -186,6 +197,16 @@ class PrefixFormalTests(unittest.TestCase):
                 "cases":cases,
             }
             self.assertEqual(validate_prefix_on_manifest(on),[])
+            h100_on=copy.deepcopy(on)
+            h100_on["phase"]="h100_prefix_on_v1"
+            for item in h100_on["cases"]:
+                item["case_id"]=item["case_id"].replace("b200-on-","h100-on-",1)
+                item["paired_off"]["case_id"]=item["paired_off"]["case_id"].replace(
+                    "b200-off-","h100-off-",1)
+                item["architecture"]["platform"]="H100"
+                item["configuration_sha256"]=digest({
+                    k:v for k,v in item.items() if k!="configuration_sha256"})
+            self.assertEqual(validate_prefix_on_manifest(h100_on),[])
             mixed=copy.deepcopy(on)
             catalog_case=next(c for c in mixed["cases"]
                               if c["model"]["id"]=="M7"
