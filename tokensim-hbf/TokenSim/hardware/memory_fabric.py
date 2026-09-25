@@ -173,6 +173,7 @@ class PagedMedia:
     def reserve_plane(
         self, ready_s: float, logical_bytes: int, direction: str,
         *, plane_start: int | None = None, physical_bytes: int | None = None,
+        io_commands: int | None = None,
     ) -> Reservation:
         """Queue page waves on independent planes.
 
@@ -191,17 +192,20 @@ class PagedMedia:
         if physical < logical_bytes or physical % self.page_bytes:
             raise ConfigurationError("media physical bytes must cover logical bytes in whole pages")
         pages = physical // self.page_bytes
+        operations = pages if io_commands is None else io_commands
+        if operations < 0 or (pages and not operations):
+            raise ConfigurationError("media command count must cover nonzero physical IO")
         page_latency = self.read_page_latency_s if direction == "read" else self.write_page_latency_s
         first_plane = self.next_plane if plane_start is None else plane_start % self.planes
         if plane_start is None:
-            self.next_plane = (self.next_plane + pages) % self.planes
-        if pages:
+            self.next_plane = (self.next_plane + operations) % self.planes
+        if operations:
             # Exactly the scalar per-plane recurrence, evaluated in NumPy.
             # Indices are unique because one chunk uses at most one plane wave;
             # the count expression also handles a direct larger reservation.
-            offsets = np.arange(min(pages, self.planes), dtype=np.int64)
+            offsets = np.arange(min(operations, self.planes), dtype=np.int64)
             indices = (first_plane + offsets) % self.planes
-            counts = 1 + (pages - offsets - 1) // self.planes
+            counts = 1 + (operations - offsets - 1) // self.planes
             starts = np.maximum(ready_s, self.plane_available_s[indices])
             services = counts * page_latency
             ends = starts + services
@@ -216,7 +220,8 @@ class PagedMedia:
                            logical_bytes, physical, direction)
 
     def reserve_bus(self, ready_s: float, logical_bytes: int, direction: str,
-                    *, physical_bytes: int | None = None) -> Reservation:
+                    *, physical_bytes: int | None = None,
+                    io_commands: int | None = None) -> Reservation:
         physical = (
             math.ceil(logical_bytes / self.page_bytes) * self.page_bytes
             if physical_bytes is None else physical_bytes
@@ -440,11 +445,13 @@ class MemoryFabric:
     def transfer(
         self, *, stack: int, direction: str, logical_bytes: int, ready_s: float,
         plane_start: int | None = None, physical_media_bytes: int | None = None,
-        aggregate: bool = False,
+        aggregate: bool = False, io_mode: str = "contiguous",
     ) -> Transfer:
-        return self.transfer_many([
-            (stack, direction, logical_bytes, ready_s, plane_start, physical_media_bytes)
-        ], aggregate=aggregate)[0]
+        item = (stack, direction, logical_bytes, ready_s, plane_start,
+                physical_media_bytes)
+        if io_mode != "contiguous":
+            item = (*item, io_mode)
+        return self.transfer_many([item], aggregate=aggregate)[0]
 
     def transfer_many(
         self, requests: list[tuple], *, aggregate: bool = False,
@@ -494,13 +501,20 @@ class MemoryFabric:
                 stack, direction, logical_bytes, ready_s = item
                 plane_start = None
                 physical_total = None
+                io_mode = "contiguous"
             elif len(item) == 5:
                 stack, direction, logical_bytes, ready_s, plane_start = item
                 physical_total = None
+                io_mode = "contiguous"
             elif len(item) == 6:
                 stack, direction, logical_bytes, ready_s, plane_start, physical_total = item
+                io_mode = "contiguous"
+            elif len(item) == 7:
+                stack, direction, logical_bytes, ready_s, plane_start, physical_total, io_mode = item
             else:
-                raise ConfigurationError("transfer request needs stack, direction, bytes, ready, optional plane/pages")
+                raise ConfigurationError("transfer request needs stack, direction, bytes, ready, optional plane/pages/IO mode")
+            if io_mode not in {"contiguous", "scatter_pages"}:
+                raise ConfigurationError("unsupported media IO command geometry")
             if stack < 0 or stack >= len(self.media):
                 raise ConfigurationError(f"invalid media stack {stack}")
             if direction not in {"read", "write"} or logical_bytes < 0 or ready_s < 0:
@@ -541,6 +555,7 @@ class MemoryFabric:
             states.append({
                 "stack": stack, "direction": direction, "logical": logical_bytes,
                 "ready": ready_s, "chunks": chunks, "plane_start": plane_start,
+                "io_mode": io_mode,
                 "reservations": [], "physical": 0, "completion": ready_s,
             })
             for chunk_id in range(len(chunks)):
@@ -555,6 +570,8 @@ class MemoryFabric:
             direction = state["direction"]
             bytes_, physical_bytes = state["chunks"][chunk_id]
             medium = self.media[stack]
+            io_commands = (medium.io_commands(bytes_, physical_bytes, state["io_mode"])
+                           if hasattr(medium, "io_commands") else None)
             plane_start = state["plane_start"]
             if plane_start is not None:
                 plane_start += chunk_id * (self.pipeline_chunk_bytes // medium.page_bytes)
@@ -562,11 +579,12 @@ class MemoryFabric:
                 if stage == 0:
                     reservation = medium.reserve_plane(
                         ready, bytes_, "read", plane_start=plane_start,
-                        physical_bytes=physical_bytes,
+                        physical_bytes=physical_bytes, io_commands=io_commands,
                     )
                 elif stage == 1:
                     reservation = medium.reserve_bus(
                         ready, bytes_, "read", physical_bytes=physical_bytes,
+                        io_commands=io_commands,
                     )
                 elif stage == 2:
                     reservation = self.link_read[stack].reserve(
@@ -588,11 +606,12 @@ class MemoryFabric:
                 elif stage == 2:
                     reservation = medium.reserve_bus(
                         ready, bytes_, "write", physical_bytes=physical_bytes,
+                        io_commands=io_commands,
                     )
                 else:
                     reservation = medium.reserve_plane(
                         ready, bytes_, "write", plane_start=plane_start,
-                        physical_bytes=physical_bytes,
+                        physical_bytes=physical_bytes, io_commands=io_commands,
                     )
             state["reservations"].append(reservation)
             if reservation.resource == medium.shared_read_write_channel.name:

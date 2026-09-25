@@ -71,6 +71,7 @@ class MemorySystemProfile:
     ssd_mixed_iops_per_stack: float | None = None
     ssd_io_coalesce_bytes: int | None = None
     ssd_small_io_curve: tuple[dict[str, Any], ...] | None = None
+    ssd_small_io_curve_status: str | None = None
     notes: str = ""
 
     @classmethod
@@ -110,13 +111,30 @@ class MemorySystemProfile:
             raise ConfigurationError("A1 SSD needs positive IOPS and page-aligned coalescing assumptions")
         if self.mode == "hbm_ssd":
             sizes = [int(row.get("size_bytes", 0)) for row in self.ssd_small_io_curve]
-            if (sizes != sorted(set(sizes)) or sizes[0] != self.page_bytes
+            if (self.ssd_small_io_curve_status != "derived_reference_not_direct_lookup"
+                    or sizes != sorted(set(sizes)) or sizes[0] != self.page_bytes
                     or sizes[-1] < 131072
                     or any(row.get("grade") != "D"
                            or float(row.get("qd1_read_latency_us_candidate", 0)) <= 0
                            or float(row.get("qd1_write_latency_us_candidate", 0)) <= 0
                            for row in self.ssd_small_io_curve)):
                 raise ConfigurationError("A1 small-IO curve must be ordered and explicitly grade D")
+            for row in self.ssd_small_io_curve:
+                size = int(row["size_bytes"])
+                commands = math.ceil(size / self.ssd_io_coalesce_bytes)
+                for direction in ("read", "write"):
+                    latency = (self.read_page_latency_s if direction == "read"
+                               else self.write_page_latency_s)
+                    bandwidth = (self.media_read_bytes_per_s_per_stack
+                                 if direction == "read" else self.media_write_bytes_per_s_per_stack)
+                    iops = (self.ssd_read_iops_per_stack if direction == "read"
+                            else self.ssd_write_iops_per_stack)
+                    expected_us = (latency + max(size / bandwidth, commands / iops)) * 1e6
+                    recorded_us = float(row[f"qd1_{direction}_latency_us_candidate"])
+                    if abs(recorded_us - expected_us) > 0.005:
+                        raise ConfigurationError(
+                            f"A1 derived {direction} curve at {size} B disagrees with service formula"
+                        )
         if (self.prefetch_policy, self.overlap_policy) != (
             "none", "current_layer_fetch_before_compute"
         ):
@@ -501,6 +519,8 @@ class HbfSramMemorySystem:
         if not accesses:
             return ready_s, local_logical
         transfers = self.fabric.transfer_many([
+            (stack, "read", logical, ready_s, None, physical, "scatter_pages")
+            if self.profile.mode == "hbm_ssd" else
             (stack, "read", logical, ready_s, None, physical)
             for stack, logical, physical in accesses
         ], aggregate=True)

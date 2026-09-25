@@ -43,12 +43,13 @@
   "ssd_write_iops_per_stack": 600000,
   "ssd_mixed_iops_per_stack": 1049000,
   "ssd_io_coalesce_bytes": 131072,
+  "ssd_small_io_curve_status": "derived_reference_not_direct_lookup",
   "ssd_small_io_curve": [
-    {"size_bytes": 4096, "qd1_read_latency_us_candidate": 80.293, "qd1_write_latency_us_candidate": 40.607, "grade": "D"},
+    {"size_bytes": 4096, "qd1_read_latency_us_candidate": 80.370, "qd1_write_latency_us_candidate": 41.667, "grade": "D"},
     {"size_bytes": 16384, "qd1_read_latency_us_candidate": 81.170, "qd1_write_latency_us_candidate": 42.427, "grade": "D"},
     {"size_bytes": 65536, "qd1_read_latency_us_candidate": 84.681, "qd1_write_latency_us_candidate": 49.709, "grade": "D"},
     {"size_bytes": 131072, "qd1_read_latency_us_candidate": 89.362, "qd1_write_latency_us_candidate": 59.418, "grade": "D"},
     {"size_bytes": 1048576, "qd1_read_latency_us_candidate": 154.898, "qd1_write_latency_us_candidate": 195.345, "grade": "D"}
   ],
-  "notes": "KIOXIA CM7-V E3.S 3.2 TB x4: 14/6.75 GB/s and 2.7M/600k 4KiB IOPS per drive are manufacturer up-to ceilings. QD1 80/40 us, mixed-QD32 1.049M IOPS, four-drive PCIe 5.0 x16 effective 0.90 payload and intermediate size curve are explicit grade-D research assumptions. HBM is finite; no host DRAM cache, SSD GC or endurance model."
+  "notes": "KIOXIA CM7-V E3.S 3.2 TB x4: 14/6.75 GB/s and 2.7M/600k 4KiB IOPS per drive are manufacturer up-to ceilings. Intrinsic QD1 80/40 us, mixed-QD32 1.049M IOPS and four-drive PCIe 5.0 x16 effective 0.90 payload are grade-D assumptions. The listed intermediate-size curve is a derived reference (latency + max(bytes/bandwidth, commands/IOPS)), not a separately measured lookup table. HBM is finite; no host DRAM cache, SSD GC or endurance model."
 }

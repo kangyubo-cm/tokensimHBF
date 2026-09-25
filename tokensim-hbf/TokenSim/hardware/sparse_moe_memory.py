@@ -341,9 +341,11 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                         )
                     logical_wave = fitting
                     physical = physical_pages(logical_wave)
-                transfer = self.fabric.transfer_many(
-                    [(stack, "read", logical_wave, cursor, None, physical)], aggregate=True
-                )[0]
+                request = (stack, "read", logical_wave, cursor, None, physical)
+                if (self.profile.mode == "hbm_ssd"
+                        and selected_per_query < available_groups):
+                    request = (*request, "scatter_pages")
+                transfer = self.fabric.transfer_many([request], aggregate=True)[0]
                 self._record_reservations(transfer.reservations, "compressed_kv")
                 self.stats["physical_page_read_bytes"] += transfer.physical_media_bytes
                 self.stats["h2f_read_bytes"] += transfer.logical_bytes
