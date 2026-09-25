@@ -23,6 +23,73 @@ class QueueTests(unittest.TestCase):
         }))
         return configs
 
+    def test_exact_admission_hold_preserves_running_and_prioritizes_p2_before_p3(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            configs = root / "pilot_configs"
+            configs.mkdir()
+            for name in ("held_p1", "running", "old_p3", "new_p2"):
+                (configs / f"{name}.json").write_text(json.dumps({
+                    "non_scientific": True, "expected_requests": 1,
+                    "plan_file": "/unused", "argv": [], "label": name,
+                }))
+            queue = DispatchQueue(mode="pilot", root=root, repo=Path.cwd(),
+                                  pilot_config_dir=configs, max_workers=1)
+            try:
+                by_id = {item["case_id"]: key for key, item in queue.entries.items()}
+                held = by_id["held_p1"]
+                running = by_id["running"]
+                p2 = by_id["new_p2"]
+                p3 = by_id["old_p3"]
+                for key, priority, batch in (
+                    (held, 1, 0), (running, 1, 0), (p2, 2, 3), (p3, 3, 1)
+                ):
+                    queue.entries[key]["priority"] = priority
+                    queue.entries[key]["batch_order"] = batch
+                with queue.db:
+                    queue.db.execute(
+                        "UPDATE tasks_v2 SET state='running',attempt=1,pid=? WHERE run_key=?",
+                        (os.getpid(), running))
+                hold_file = root / "queue" / "admission_holds.json"
+                hold_file.write_text(json.dumps({
+                    "schema_version": "hbf-admission-holds-v1",
+                    "hold_run_keys": [held], "reason": "fixture known-invalid science",
+                }))
+                new_key = "f" * 64
+                queue.entries[new_key] = {
+                    **queue.entries[held], "case_id": "held_p1",
+                    "priority": 1, "batch_order": 4,
+                }
+                with queue.db:
+                    queue.db.execute(
+                        """INSERT INTO tasks_v2
+                        (run_key,case_id,mode,manifest_file_sha256,
+                         configuration_sha256,code_commit,model_id,
+                         priority,ordinal,state,attempt)
+                        VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+                        (new_key, "held_p1", "pilot", None, "e" * 64,
+                         "d" * 40, "held_p1", 1, 10, "pending", 0))
+                self.assertEqual(queue._dispatchable_pending(), [new_key, p2, p3])
+                with self.assertRaisesRegex(RuntimeError, "admission hold"):
+                    queue._start(held, 1_000_000_000)
+                state = queue.db.execute(
+                    "SELECT state,attempt,pid FROM tasks_v2 WHERE run_key=?",
+                    (running,)).fetchone()
+                self.assertEqual(tuple(state), ("running", 1, os.getpid()))
+                self.assertEqual(queue.db.execute(
+                    "SELECT attempt FROM tasks_v2 WHERE run_key=?",
+                    (held,)).fetchone()[0], 0)
+                hold_file.unlink()
+                self.assertEqual(queue._dispatchable_pending()[0], held)
+                hold_file.write_text("{broken json")
+                self.assertEqual(queue._dispatchable_pending(), [])
+                self.assertTrue(queue.admission_holds_error)
+                self.assertEqual(queue.db.execute(
+                    "SELECT state FROM tasks_v2 WHERE run_key=?",
+                    (running,)).fetchone()[0], "running")
+            finally:
+                queue.close()
+
     def test_second_dispatcher_cannot_take_same_lease(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

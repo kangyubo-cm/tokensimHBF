@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import hashlib
 import json
 import math
 import os
@@ -131,6 +132,9 @@ class DispatchQueue:
         self.batch_registry_sha256: str | None = None
         self.batch_registry_failed_sha256: str | None = None
         self.batch_registry_error: str | None = None
+        self.admission_hold_keys: set[str] = set()
+        self.admission_holds_sha256: str | None = None
+        self.admission_holds_error: str | None = None
         self.formal_batches: list[dict[str, Any]] = []
         self._registered_descriptors: set[tuple[str, str, str]] = set()
         if mode == "formal":
@@ -379,6 +383,8 @@ class DispatchQueue:
         return True, reservation
 
     def _start(self, key: str, reservation: int) -> None:
+        if key in self._load_admission_holds():
+            raise RuntimeError(f"run key {key} has an admission hold")
         spec = self.entries[key]
         cid = spec["case_id"]
         row = self.db.execute("SELECT attempt FROM tasks_v2 WHERE run_key=?", (key,)).fetchone()
@@ -531,14 +537,51 @@ class DispatchQueue:
                   and time.time() - active.termination_sent_epoch_s > 120):
                 self._signal_verified(active, signal.SIGKILL, row)
 
+    def _load_admission_holds(self) -> set[str]:
+        path = self.root / "queue" / "admission_holds.json"
+        if not path.exists():
+            self.admission_hold_keys = set()
+            self.admission_holds_sha256 = None
+            self.admission_holds_error = None
+            return set()
+        try:
+            raw = path.read_bytes()
+            payload = json.loads(raw)
+            if not isinstance(payload, dict):
+                raise ValueError("admission hold document must be an object")
+            keys = payload.get("hold_run_keys")
+            if payload.get("schema_version") != "hbf-admission-holds-v1":
+                raise ValueError("wrong admission hold schema")
+            if (not isinstance(keys, list) or len(keys) != len(set(keys))
+                    or any(not isinstance(key, str) or len(key) != 64
+                           or any(char not in "0123456789abcdef" for char in key)
+                           for key in keys)):
+                raise ValueError("admission holds require unique SHA256 run keys")
+            self.admission_hold_keys = set(keys)
+            self.admission_holds_sha256 = hashlib.sha256(raw).hexdigest()
+            self.admission_holds_error = None
+            return set(keys)
+        except (OSError, ValueError, TypeError) as exc:
+            self.admission_holds_error = f"{type(exc).__name__}: {exc}"
+            raise
+
     def _pending(self) -> list[str]:
         keys = [row["run_key"] for row in self.db.execute(
             "SELECT run_key FROM tasks_v2 WHERE state='pending' AND mode=?",
             (self.mode,)) if row["run_key"] in self.entries]
         return sorted(keys, key=lambda key: (
-            self.entries[key]["batch_order"], self.entries[key]["priority"],
+            self.entries[key]["priority"], self.entries[key]["batch_order"],
             self.entries[key]["ordinal"]
         ))
+
+    def _dispatchable_pending(self) -> list[str]:
+        try:
+            holds = self._load_admission_holds()
+        except (OSError, ValueError, TypeError):
+            # Fail closed for new admissions while continuing to monitor and
+            # renew leases for already running workers.
+            return []
+        return [key for key in self._pending() if key not in holds]
 
     def _counts(self) -> dict[str, int]:
         counts: dict[str, int] = {}
@@ -554,6 +597,9 @@ class DispatchQueue:
             "batch_manifest_file_sha256s": [batch["manifest_sha"] for batch in self.formal_batches],
             "batch_registry_sha256": self.batch_registry_sha256,
             "batch_registry_error": self.batch_registry_error,
+            "admission_holds_sha256": self.admission_holds_sha256,
+            "admission_holds_error": self.admission_holds_error,
+            "admission_hold_run_keys": sorted(self.admission_hold_keys),
             "active_run_keys": list(self.active), "counts": self._counts(),
             "max_workers": self.max_workers, "ram_budget_bytes": self.ram_budget_bytes,
             "host_free_floor_bytes": self.host_free_floor_bytes,
@@ -565,7 +611,7 @@ class DispatchQueue:
         while True:
             self._monitor()
             self._refresh_batch_registry()
-            pending = self._pending()
+            pending = self._dispatchable_pending()
             for key in pending:
                 reservation = self._reservation(key)
                 if reservation > self.ram_budget_bytes:
@@ -579,7 +625,7 @@ class DispatchQueue:
                 # A high-RSS case waiting for space does not block a later
                 # eligible case; priority still governs selection among fits.
             self._heartbeat()
-            if not self._pending() and not self.active:
+            if not self._pending() and not self.active and not self.admission_holds_error:
                 return self._counts()
             time.sleep(self.poll_s)
 
