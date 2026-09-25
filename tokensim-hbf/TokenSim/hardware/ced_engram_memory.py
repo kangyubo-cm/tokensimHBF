@@ -37,7 +37,6 @@ class CEDEngramMemorySystem(SparseMoeMemorySystem):
         )
         self._candidate_by_request: dict[int, CandidateBlocks] = {}
         self._topk_by_request: dict[int, PublishedTopK] = {}
-        self._staged_projection_groups: set[tuple[int, str]] = set()
         self.stats.update({"ced_index_source_steps": 0,
                            "ced_compression_source_steps": 0,
                            "engram_output_workspace_reserved_bytes_per_token":
@@ -104,20 +103,6 @@ class CEDEngramMemorySystem(SparseMoeMemorySystem):
 
     def _defer_projection_stages(self) -> bool:
         return True
-
-    def _begin_sparse_layer(self, layer: int) -> None:
-        self._staged_projection_groups.clear()
-
-    def _run_fixed_stage(self, layer: int, stage: str,
-                         cursor: float, budget_s: float) -> float:
-        if stage in {"compressor", "indexer_key", "indexer"}:
-            identity = (layer, stage)
-            if identity in self._staged_projection_groups:
-                # The tile's batched GEMM reuses one fetched weight wave;
-                # its remaining request-shaped compute budget is still paid.
-                return self._consume_phase(cursor, budget_s, stage)
-            self._staged_projection_groups.add(identity)
-        return super()._run_fixed_stage(layer, stage, cursor, budget_s)
 
     def _source_for(self, layer: int) -> int:
         sources = [source for source in self.kv_sources if source <= layer]

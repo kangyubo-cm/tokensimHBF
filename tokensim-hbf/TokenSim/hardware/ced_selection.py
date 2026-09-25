@@ -158,6 +158,11 @@ class PublishedTopK:
         """
         if self.candidates is None:
             return None
+        # No block is removed in this domain: preserve the accepted baseline
+        # page estimate instead of changing traffic merely because a mask exists.
+        last_groups = (self.start + self.count) // self.ratio
+        if last_groups <= self.candidates.max_blocks * self.candidates.block_size:
+            return None
         def one(position: int) -> float:
             groups, _, blocks = self.candidates._geometry(position)
             if not blocks:

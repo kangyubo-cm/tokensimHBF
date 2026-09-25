@@ -182,7 +182,9 @@ class CEDEngramRuntimeTest(unittest.TestCase):
                          sorted(events.index(name) for name in ordered))
         first_weight_read = system.stats["logical_weight_read_bytes"]
         cursor = system._sparse_mixer(1, 2, 0, 2, 1.0, phase, is_prefill=True)
-        self.assertEqual(system.stats["logical_weight_read_bytes"], first_weight_read)
+        # The second request consumes projection weights again. Physical
+        # reuse is determined by finite cache residency, not a seen-stage flag.
+        self.assertGreater(system.stats["logical_weight_read_bytes"], first_weight_read)
 
         events.clear()
         req = Request(11, 1, 1, block_size=16)
