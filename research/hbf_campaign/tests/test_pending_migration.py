@@ -48,6 +48,22 @@ class PendingMigrationTests(unittest.TestCase):
                             hashlib.sha256(hold.read_bytes()).hexdigest()})
         return op
 
+    def test_exact_new_start_pause_is_required_before_migration(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "queue").mkdir()
+            status = root / "queue/dispatcher_status.json"
+            status.write_text(json.dumps({
+                "pid": 123, "admission_control_state": "open",
+                "admission_control_sha256": None,
+            }))
+            op = migration.Migration.__new__(migration.Migration)
+            op.plan = {"expected_admission_control_sha256": "a" * 64}
+            op.status = status
+            with patch.object(migration, "ROOT", root):
+                with self.assertRaisesRegex(RuntimeError, "exact new-start pause"):
+                    op._controller()
+
     def test_retire_only_exact_pending_attempt_zero(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

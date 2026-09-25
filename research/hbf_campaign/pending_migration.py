@@ -130,6 +130,13 @@ class Migration:
 
     def _controller(self) -> dict[str, Any]:
         heartbeat = _read(self.status)
+        pause_file = ROOT / "queue/admission_control.json"
+        expected_pause = self.plan.get("expected_admission_control_sha256")
+        if (not expected_pause or not pause_file.is_file()
+                or _sha(pause_file) != expected_pause
+                or heartbeat.get("admission_control_state") != "paused_by_operator"
+                or heartbeat.get("admission_control_sha256") != expected_pause):
+            raise RuntimeError("exact new-start pause missing during migration")
         pid = heartbeat.get("pid")
         if not isinstance(pid, int):
             raise RuntimeError("sole dispatcher PID absent")
@@ -289,6 +296,8 @@ class Migration:
             "new_run_key_count": sum(len(item["run_keys"]) for item in self.plan["new_batches"]),
             "registry_sha256": _sha(self.registry),
             "hold_sha256": _sha(self.hold),
+            "admission_control_sha256":
+                self.plan["expected_admission_control_sha256"],
             "dispatcher_pid": heartbeat["pid"], **resources,
         }
         return result
