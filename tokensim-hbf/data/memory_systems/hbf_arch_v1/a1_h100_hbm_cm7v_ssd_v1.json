@@ -76,6 +76,6 @@
       "grade": "D"
     }
   ],
-  "notes": "KIOXIA CM7-V E3.S 3.2 TB x4: 14/6.75 GB/s and 2.7M/600k 4KiB IOPS per drive are manufacturer up-to ceilings. Intrinsic QD1 80/40 us, mixed-QD32 1.049M IOPS and four-drive PCIe 5.0 x16 effective 0.90 payload are grade-D assumptions. The listed intermediate-size curve is a derived reference (latency + max(bytes/bandwidth, commands/IOPS)), not a separately measured lookup table. HBM is finite; no host DRAM cache, SSD GC or endurance model. H100 variant keeps the same four CM7-V media/controller/PCIe ceilings and grade-D small-I/O curve; installed HBM is 80 GiB (20 GiB installed per stack) with a 3.35e12 B/s grade-D shared array. The existing H100 catalog runtime reserve is explicitly removed from usable near-cache capacity.",
-  "hbm_runtime_reserved_bytes_per_stack": 1042284544
+  "notes": "KIOXIA CM7-V E3.S 3.2 TB x4: 14/6.75 GB/s and 2.7M/600k 4KiB IOPS per drive are manufacturer up-to ceilings. Intrinsic QD1 80/40 us, mixed-QD32 1.049M IOPS and four-drive PCIe 5.0 x16 effective 0.90 payload are grade-D assumptions. The listed intermediate-size curve is a derived reference (latency + max(bytes/bandwidth, commands/IOPS)), not a separately measured lookup table. HBM is finite; no host DRAM cache, SSD GC or endurance model. H100 variant keeps the same four CM7-V media/controller/PCIe ceilings and grade-D small-I/O curve; installed HBM is 80 GiB (20 GiB installed per stack) with a 3.35e12 B/s grade-D shared array. A1 keeps the accepted B200 raw near-cache budget convention: no extra catalog runtime reserve is subtracted from the profile cache; staging/workspace still is.",
+  "hbm_runtime_reserved_bytes_per_stack": 0
 }

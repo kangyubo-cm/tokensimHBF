@@ -41,9 +41,16 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         self.score_comm_schedule: dict[tuple[int, int, int, int, int, int], float] = {}
         self._w4a16_dequant_us = 0.0
         self._indexer_fp4_unpack_us = 0.0
+        self._indexer_fp4_unpack_vectors = 0
+        self._indexer_fp4_unpack_subtiles = 0
         self._w4a16_packed_per_expert = 0.0
         self._w4a16_scale_per_expert = 0.0
+        self._w4a16_dequant_by_layer_bin: dict[int, tuple[float, ...]] = {}
+        self._w4a16_active_by_layer_bin: dict[int, tuple[int, ...]] = {}
+        self._w4a16_fragments_by_layer_bin: dict[int, tuple[int, ...]] = {}
         if self._routed_expert_execution_dtype() == "nvfp4_wo":
+            if int(self.device.analytical.get("w4a16_dequant_workspace_bytes_per_stack", 0)) <= 0:
+                raise ConfigurationError("FP4 weight-only execution needs finite decoded-fragment workspace")
             packed = [part for part in self.model.weight_components
                       if part.access_pattern == "routed_expert"
                       and part.dtype == "nvfp4" and part.scale_bytes > 0]
@@ -72,15 +79,48 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         efficiency = max(0.01, float(self.device.analytical.get("memory_efficiency", 0.8)))
         fp32_peak = self.device.peak_compute_for("fp32").value * efficiency
         memory_peak = self.device.memory_bandwidth_bytes_per_s.value * efficiency
+        fragment_bytes = int(self.device.analytical["w4a16_dequant_workspace_bytes_per_stack"])
+        limit = self.internal_token_tile_limit or sum(step_tokens(req) for req in requests)
+        bins = HbfSramMemorySystem._token_bins(requests, limit)
         extra_us = 0.0
-        for layer, active in self._step_moe_union.items():
-            packed_bytes = active * self._w4a16_packed_per_expert
-            scale_bytes = active * self._w4a16_scale_per_expert
-            unpack_flops = packed_bytes * 2 * 2  # two 4-bit weights/byte, two scale ops
-            layer_us = max(unpack_flops / fp32_peak,
-                           scale_bytes / memory_peak) * 1e6
+        fragments_per_expert = math.ceil(
+            self._w4a16_packed_per_expert * 4 / fragment_bytes
+        )
+        for layer in self._step_moe_union:
+            by_bin_us = []
+            by_bin_active = []
+            by_bin_fragments = []
+            whole_union: set[int] = set()
+            for members, _ in bins:
+                active: set[int] = set()
+                for req, count, position in members:
+                    active.update(self.expert_routing.synthetic_histogram_for_range(
+                        req, position, count, layer,
+                    ))
+                whole_union.update(active)
+                count = len(active)
+                packed_bytes = count * self._w4a16_packed_per_expert
+                scale_bytes = count * self._w4a16_scale_per_expert
+                unpack_flops = packed_bytes * 2 * 2
+                bin_us = max(unpack_flops / fp32_peak,
+                             scale_bytes / memory_peak) * 1e6
+                by_bin_us.append(bin_us)
+                by_bin_active.append(count)
+                by_bin_fragments.append(count * fragments_per_expert)
+                self._step_work["flops"] += unpack_flops
+                self._step_work["fp4_w4a16_unpack_flops"] += unpack_flops
+                self._step_work["fp4_w4a16_packed_consumed_bytes"] += packed_bytes
+                self._step_work["fp4_w4a16_scale_consumed_bytes"] += scale_bytes
+                self._step_work["fp4_w4a16_fragment_consumptions"] += (
+                    count * fragments_per_expert
+                )
+            if whole_union != set(self.moe_expert_ids_by_layer[layer]):
+                raise ConfigurationError("whole-step and token-bin expert unions differ")
+            layer_us = sum(by_bin_us)
             self._step_moe_cost_us[layer] += layer_us
-            self._step_work["flops"] += unpack_flops
+            self._w4a16_dequant_by_layer_bin[layer] = tuple(by_bin_us)
+            self._w4a16_active_by_layer_bin[layer] = tuple(by_bin_active)
+            self._w4a16_fragments_by_layer_bin[layer] = tuple(by_bin_fragments)
             extra_us += layer_us
         self._w4a16_dequant_us = extra_us
         self.moe_stats.moe_compute_latency += extra_us * 1e-6
@@ -199,6 +239,11 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         self.score_comm_schedule = {}
         self._w4a16_dequant_us = 0.0
         self._indexer_fp4_unpack_us = 0.0
+        self._indexer_fp4_unpack_vectors = 0
+        self._indexer_fp4_unpack_subtiles = 0
+        self._w4a16_dequant_by_layer_bin = {}
+        self._w4a16_active_by_layer_bin = {}
+        self._w4a16_fragments_by_layer_bin = {}
         indexer_comm_us_total = 0.0
         engram_comm_us_total = 0.0
         indexer_score_subtiles = 0
@@ -364,15 +409,25 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                             launches=len(score_tiles),
                             traffic="kv_bytes",
                         )
-                        if score_dtype == "bf16":
+                        packed_index_key = bool(
+                            sparse.indexer_entry_bytes
+                            and sparse.indexer_entry_bytes < sparse.indexer_dim * 2
+                        )
+                        if score_dtype == "bf16" and packed_index_key:
+                            # A decoded key fragment is consumed once per
+                            # query subtile, then reused by its queries.
+                            vectors = sum(groups for _, _, _, _, _, groups
+                                          in score_tiles)
                             unpack_us = self._roof_us(
-                                flops=index_flops, bytes_=0,
+                                flops=vectors * sparse.indexer_dim * 2,
+                                bytes_=0,
                                 dtype="fp32", family="sparse_indexer_fp4_unpack",
                                 launches=0,
                             )
                             indexer_score_us += unpack_us
                             self._indexer_fp4_unpack_us += unpack_us
-                            category["conversion"] += unpack_us
+                            self._indexer_fp4_unpack_vectors += vectors
+                            self._indexer_fp4_unpack_subtiles += len(score_tiles)
                     if score_cells:
                         indexer_topk_us = self._roof_us(
                             flops=score_cells * 16,
@@ -517,6 +572,9 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                 "mixer_comm_us": 0.0,
                 "ffn_router_us": ffn_router,
                 "ffn_expert_us": self._step_moe_cost_us[layer] + expert_quant_us,
+                "ffn_expert_dequant_us_by_bin": self._w4a16_dequant_by_layer_bin.get(layer, ()),
+                "ffn_expert_dequant_active_by_bin": self._w4a16_active_by_layer_bin.get(layer, ()),
+                "ffn_expert_dequant_fragments_by_bin": self._w4a16_fragments_by_layer_bin.get(layer, ()),
                 "ffn_shared_us": shared,
                 "ffn_comm_us": 0.0,
                 "engram_us": engram_us,
@@ -602,13 +660,19 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
             "sparse_access_source": "pinned_v4_structure_analytical_synthetic_index_and_hash",
             "sparse_selection_policy": sparse.selection_policy,
             "conversion_status": (
-                "grade_D_Hopper_W4A16_fused_FP4_expert_index_unpack_no_expert_FP8_pack"
+                "grade_D_Hopper_W4A16_fused_FP4_expert_optional_index_unpack_no_expert_FP8_pack"
                 if self._routed_expert_execution_dtype() == "nvfp4_wo" else
                 "grade_D_dynamic_FP8_activation_quant_FP4_pack_BF16_to_FP32_compressor_in_gemm_proxy"
             ),
             "routed_expert_execution_dtype": self._routed_expert_execution_dtype(),
             "fp4_w4a16_dequant_us": self._w4a16_dequant_us,
             "indexer_fp4_unpack_us": self._indexer_fp4_unpack_us,
+            "indexer_fp4_unpack_vectors": self._indexer_fp4_unpack_vectors,
+            "indexer_fp4_unpack_query_subtiles": self._indexer_fp4_unpack_subtiles,
+            "indexer_fp4_unpack_accounting": (
+                "one_key_decode_per_query_subtile;subset_of_sparse_indexer_and_indexer_score_phase;not_additive"
+                if self._indexer_fp4_unpack_us else "not_used"
+            ),
             "indexer_score_collective_dtype": "bf16",
             "row_parallel_collective_dtype": "fp32",
             "indexer_score_query_subtiles": indexer_score_subtiles,

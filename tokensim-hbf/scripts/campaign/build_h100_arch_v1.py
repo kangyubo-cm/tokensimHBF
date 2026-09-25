@@ -15,8 +15,6 @@ MEMORY = ROOT / "data/memory_systems/hbf_arch_v1"
 CLUSTERS = ROOT / "data/clusters/hbf_arch_v1"
 H100_ARRAY_BPS = 3_350_000_000_000
 H100_NATIVE_HBM_BYTES = 80 * (1 << 30)
-# Existing official H100 catalog runtime reserve: 392 MB NCCL + 3.5 GB framework.
-H100_RUNTIME_RESERVED_BYTES = 4_169_138_176
 
 DEVICE_FOR_ARCH = {
     "a0": "h100_hbm_control_v1",
@@ -52,9 +50,7 @@ def build_profiles() -> None:
             )
         elif arch == "a1":
             profile["hbm_cache_bytes_per_stack"] = H100_NATIVE_HBM_BYTES // profile["stacks"]
-            profile["hbm_runtime_reserved_bytes_per_stack"] = (
-                H100_RUNTIME_RESERVED_BYTES // profile["stacks"]
-            )
+            profile["hbm_runtime_reserved_bytes_per_stack"] = 0
             profile["hbm_array_read_bytes_per_s"] = H100_ARRAY_BPS
             profile["hbm_array_write_bytes_per_s"] = H100_ARRAY_BPS
             profile["primary_shared_bus_bytes_per_s"] = H100_ARRAY_BPS
@@ -62,8 +58,9 @@ def build_profiles() -> None:
                 " H100 variant keeps the same four CM7-V media/controller/PCIe "
                 "ceilings and grade-D small-I/O curve; installed HBM is 80 GiB "
                 "(20 GiB installed per stack) with a 3.35e12 B/s grade-D "
-                "shared array. The existing H100 catalog runtime reserve is "
-                "explicitly removed from usable near-cache capacity."
+                "shared array. A1 keeps the accepted B200 raw near-cache "
+                "budget convention: no extra catalog runtime reserve is "
+                "subtracted from the profile cache; staging/workspace still is."
             )
         elif arch == "a2":
             profile["architecture_id"] = "A2_H100_HBF_SRAM_V1"

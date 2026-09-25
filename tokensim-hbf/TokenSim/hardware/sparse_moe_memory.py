@@ -49,6 +49,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             "indexer_score_workspace_reserved_bytes_per_stack": self._extra_workspace_bytes_per_stack,
             "indexer_score_query_subtiles": 0,
             "indexer_score_subtile_max_tokens": 0,
+            "w4a16_dequant_fragment_consumptions": 0,
         })
 
     def _score_subtiles(self, start: int, count: int, ratio: int,
@@ -497,6 +498,17 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             raise ConfigurationError("sparse phase budgets do not conserve baseline latency")
         total_tokens = sum(int(req.step_tokens) for req in requests)
         bins = self._token_bins(requests, self._max_token_tile())
+        dequant_totals_us = [
+            sum(budget.get("ffn_expert_dequant_us_by_bin", ()))
+            for budget in layer_phase_budget_us
+        ]
+        for layer, budget in enumerate(layer_phase_budget_us):
+            schedule = budget.get("ffn_expert_dequant_us_by_bin", ())
+            if schedule and (len(schedule) != len(bins)
+                             or len(budget.get("ffn_expert_dequant_active_by_bin", ())) != len(bins)
+                             or len(budget.get("ffn_expert_dequant_fragments_by_bin", ())) != len(bins)
+                             or dequant_totals_us[layer] > budget["ffn_expert_us"] + 1e-7):
+                raise ConfigurationError(f"invalid W4A16 token-bin dequant schedule at layer {layer}")
         samples_by_bin = [any(not req.is_prefill or position + count >= req.context_len
                               for req, count, position in members) for members, _ in bins]
         head_budget = lm_head_latency_s if any(samples_by_bin) else 0.0
@@ -509,10 +521,13 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         self.stats["steps"] += 1
         self.stats["internal_token_tiles"] += len(bins)
         subtiles_before = self.stats["indexer_score_query_subtiles"]
+        fragments_before = self.stats["w4a16_dequant_fragment_consumptions"]
         self._step_score_subtile_max = 0
         observed_experts: dict[int, set[int]] = defaultdict(set)
         cursor = start_s
-        for (members, token_count), samples in zip(bins, samples_by_bin):
+        for bin_index, ((members, token_count), samples) in enumerate(
+            zip(bins, samples_by_bin)
+        ):
             fraction = token_count / total_tokens
             cursor = self._shrink_for_tile(token_count, cursor)
             cursor, embedding_bytes = self._transfer_embedding_batch(members, cursor)
@@ -594,8 +609,23 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                 active = sorted(histogram)
                 observed_experts[layer].update(active)
                 self.stats["active_expert_union_sum"] += len(active)
+                dequant_schedule = budget.get("ffn_expert_dequant_us_by_bin", ())
+                if dequant_schedule:
+                    if len(active) != budget["ffn_expert_dequant_active_by_bin"][bin_index]:
+                        raise ConfigurationError("backend/memory W4A16 token-bin expert union differs")
+                    dequant_us = dequant_schedule[bin_index]
+                    dequant_total_us = dequant_totals_us[layer]
+                    self.stats["w4a16_dequant_fragment_consumptions"] += (
+                        budget["ffn_expert_dequant_fragments_by_bin"][bin_index]
+                    )
+                    expert_budget_s = (
+                        (budget["ffn_expert_us"] - dequant_total_us) * fraction
+                        + dequant_us
+                    ) * 1e-6
+                else:
+                    expert_budget_s = budget["ffn_expert_us"] * fraction * 1e-6
                 cursor = self._run_experts(
-                    layer, active, cursor, budget["ffn_expert_us"] * fraction * 1e-6
+                    layer, active, cursor, expert_budget_s
                 )
                 cursor = self._run_fixed_stage(
                     layer, "shared_ffn", cursor, budget["ffn_shared_us"] * fraction * 1e-6
@@ -653,6 +683,9 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             self.stats["indexer_score_query_subtiles"] - subtiles_before
         )
         result["indexer_score_subtile_max_tokens_observed"] = self._step_score_subtile_max
+        result["w4a16_dequant_fragment_consumptions"] = (
+            self.stats["w4a16_dequant_fragment_consumptions"] - fragments_before
+        )
         return result
 
     def residency_ledger(self, rank_id: int) -> dict[str, Any]:
