@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "new_controller_code": "5708ce080d2b319aa7a23573e2dee62574d4e151",
+  "existing_batches": [
+    {
+      "manifest": "m4_8case_candidate_a4664f2.json",
+      "sha256": "a9d5a46fbb465b259463873e422541986189cb5218f8545196e52eecd8cc3cc4",
+      "approved_case_ids": 8
+    },
+    {
+      "manifest": "m1m2_16case_candidate_b5f74c7.json",
+      "sha256": "bf634082470776e192ac183d8f74c1b5916aeaae54d0a42a1b9a4cd3d3056784",
+      "approved_case_ids": 16
+    },
+    {
+      "manifest": "m3_8case_candidate_7e41ae3.json",
+      "sha256": "6bdd2604af1918581f6ef2647c3899163673333e89168ce7422d2c5ff4130762",
+      "approved_case_ids": 8
+    },
+    {
+      "manifest": "m3_pending_only_route_cache_5f6464b.json",
+      "sha256": "1a01ecfb0475f916ac996931cfa5858ea20134a78f876b1cc53ab8dcf4da6719",
+      "approved_case_ids": 8
+    },
+    {
+      "manifest": "m5_a2a3_8case_3ad54a2.json",
+      "sha256": "24a860e44f7aa45bb2eed36f63377701d80a1588939864f866a607d08c1bdb2b",
+      "approved_case_ids": 8
+    },
+    {
+      "manifest": "m6_a2a3_8case_792e72a.json",
+      "sha256": "4e3f61e56e811e19bbcb60162961897d4967bd1623f1a7b51b3e3b3c5dbb9681",
+      "approved_case_ids": 8
+    },
+    {
+      "manifest": "m7_a2a3_8case_6b3d614.json",
+      "sha256": "30354376347c23cbe7df2c176451cff7bdb53646c03bd813ccc9644b9020a5a5",
+      "approved_case_ids": 8
+    },
+    {
+      "manifest": "m8_a2a3_8case_corrected_049b81a.json",
+      "sha256": "ee58119f68e5eecf875f5ca8f941a4679b4ce34b33de9a413251e69d13515ebd",
+      "approved_case_ids": 8
+    },
+    {
+      "manifest": "m6_replacement_8case_60e6482.json",
+      "sha256": "cbc0e0dbf034a39d7c2c11516d5fa98d6cf18d662fc84880772cac59b1e28c36",
+      "approved_case_ids": 8
+    },
+    {
+      "manifest": "a0_32case_6fb23f3.json",
+      "sha256": "c54b5f74f7b4a0182e8cfe8678b932e08be73469ae13fa37dad3592f2c18b64d",
+      "approved_case_ids": 32
+    },
+    {
+      "manifest": "a1_32case_411dd43.json",
+      "sha256": "29d431ff056b279c694dfa7cc1e78d6afe2b3fd5de5049f68c34e8720d7b3e4c",
+      "approved_case_ids": 32
+    },
+    {
+      "manifest": "m7_16case_540f670.json",
+      "sha256": "e9af88513f2f8f756c37f6e268c94f906cdcf3a4c0d11dba7f26bb661e9b6e66",
+      "approved_case_ids": 16
+    },
+    {
+      "manifest": "b200_prefix_on_128_979784e.json",
+      "sha256": "b01e64246fc19914921d2b5c0d03ad32ba27de4ef148d129d63fc7e6b7d85fb1",
+      "approved_case_ids": 128
+    }
+  ],
+  "scope": "New H100-aware validators accept every prior manager-approved B200 batch including historical superseded descriptors; no scientific rerun"
+}

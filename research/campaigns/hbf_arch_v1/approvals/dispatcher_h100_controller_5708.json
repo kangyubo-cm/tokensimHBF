@@ -1,0 +1,40 @@
+{
+  "schema_version": "hbf-operational-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "expected_old_uid": 1013,
+  "max_workers_after": 50,
+  "initial_reservation_bytes_before": 4000000000,
+  "initial_reservation_bytes_after": 4000000000,
+  "ram_budget_bytes": 192000000000,
+  "host_free_floor_bytes": 48000000000,
+  "minimum_free_disk_bytes": 21474836480,
+  "worker_signals_allowed": false,
+  "reservation_policy": "new or missing/stale evidence retain initial floor; mature>=900s plus fresh progress use max(saved peak,current RSS,observed peak)*1.25; recover highwater on adoption",
+  "approval_id": "dispatcher-h100-controller-5708-20260925-01",
+  "approved_utc": "2026-09-25T08:29:40.275434+00:00",
+  "previous_controller_commit": "24ff232bb7569928c6744708195f2ba13cccdcd4",
+  "controller_commit": "5708ce080d2b319aa7a23573e2dee62574d4e151",
+  "expected_old_pid": 421874,
+  "expected_old_start_ticks": 112987203,
+  "expected_registry_sha256": "44644a652fc8bd7731f76d2b10e4c18058229fbe9515753cc0ee79ff8d47e85a",
+  "expected_hold_sha256": "3f1f2393ae3ddcdd69977e92b6b9933e68b310cedbcb0bc60217a0bace8ef68a",
+  "expected_running_workers_before": "snapshot_all_live",
+  "max_workers_before": 50,
+  "approved_action": "One dispatcher-only H100-aware upgrade50to50; snapshot/adopt everyliveworker unchanged andpreserve historicalattempts/outputs/leases. No worker signals, no frozen scientific release edits.",
+  "script": "/home/kyb/HBFidea/session2/tmp/controller_handoff_h100_5708.py",
+  "script_review": "Compared against alreadyaccepted50handoff; only exactidentities/resources/dynamiclivecount androllback50 updated",
+  "preflight_requirements": [
+    "ExactoldPID/starttick/UID/cwd/args/soleflock andregistry/hold",
+    "Clean exact5708 controllerrelease",
+    "Before/after liveworkeridentities andattempt/output/lease preservation; no overwrittenreceipts",
+    "192GB admissionbudget/48GBhostfree/20GiBhome floors"
+  ],
+  "recovery": "Ifnewcontroller cannotstart afteroldstops, restore old24ff at50 onlyif noothercontroller live; never signalworkers. Post-startverification failure preservesactiveworkers andreportsattention.",
+  "review_evidence": [
+    "reviews/H100_OFF_5708_FINAL_REVIEW.json",
+    "reviews/H100_CONTROLLER_EXISTING_BATCH_COMPATIBILITY.json",
+    "reviews/H100_PIPELINE_TESTS.log"
+  ],
+  "following_action": "After successfulhandoff andexactremoteverification may directlyregister approvedH100off128, export actualoffinventory for one managerselection review; H100on requires exactfinalscienceapproval beforeappend. No adjacentcontrollerupgrade planned."
+}

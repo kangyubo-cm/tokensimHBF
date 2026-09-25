@@ -1,0 +1,43 @@
+{
+  "status": "accepted_H100_off128_scientific_configuration_and_capacity_pipeline",
+  "code_commit": "5708ce080d2b319aa7a23573e2dee62574d4e151",
+  "manifest_sha256": "552eea15d247f0c5109aeed072bac21ebe1769d676a09569a935e13592fc2d86",
+  "case_count": 128,
+  "identity_only_change_from_reviewed51": true,
+  "physical_review_reused": "reviews/H100_OFF_51_PHYSICAL_CONFIG_REVIEW.json",
+  "focused_pipeline_tests_passed": 13,
+  "actual_preflight_fixture": {
+    "path": "/home/kyb/HBFidea/session2/tmp/non_scientific_h100_m7_a0_capacity_fixture_v2/results/h100-off-p3-m7-a0-tracea-q4/21ed701d0215b250cb19a3c0d86cc9285d97ad025354e18b8528b591dd5b815f/attempt-0001",
+    "non_scientific": true,
+    "formal_admission_mocked": true,
+    "dirty_worktree_then_finalized_to5708": true,
+    "fixture_case_code_identity": "51a45b79ae3254b03950b3db251777d3578aab4a",
+    "original_fullplan_requests": 43058,
+    "unreached_requests": 43058,
+    "input_tokens_preserved": 100382715,
+    "output_demand_tokens_preserved": 18535289,
+    "step_count": 0,
+    "metadata_events": 64,
+    "inference_events": 0,
+    "parsed_error": {
+      "request_id": 40976,
+      "role": "prefill",
+      "worker": 0,
+      "required_blocks": 4962,
+      "token_blocks": 4962,
+      "state_blocks": 0,
+      "available_blocks": 4932,
+      "input_tokens": 79389,
+      "output_tokens": 828,
+      "block_size": 16
+    },
+    "aggregate_gate_states": {
+      "aggregate_unreviewed.json": "awaiting_manager_review",
+      "aggregate_synthetic_matching.json": "reviewed_capacity_limited",
+      "aggregate_synthetic_wrong.json": "awaiting_manager_review"
+    }
+  },
+  "no_formal_result_claimed_from_fixture": true,
+  "H100_controller_upgrade_needed": true,
+  "errors": []
+}
