@@ -43,3 +43,5 @@ M6八格已准确绑定792e72a和manifest4e3f61e5获得审批；首批P1六模�
 首批48个P1 case均已登记同一dispatcher：24running、24pending；M6登记核对见M6_REGISTRATION_REVIEW.json。未新增正式完成或本次失败，不重复启动已有case。
 
 最新用户提速要求已经同步AGENTS第28节及自动监看：服务器目标40，本机两个session各2CPU位；M7另8格P3已获批，总获批56，但应在24→40接管结束后登记，不能与接管同时修改registry。
+
+A0 db09898集中审核要求：HBM resident状态须与scheduler抢占/重算/释放一致；可知KV/state按真实结构计量，无法确定方向的总traffic明确total-only/null，不机械对半或虚构dummy KV。保留整步HBM下界近似，见A0_CONCENTRATED_REVIEW.json。

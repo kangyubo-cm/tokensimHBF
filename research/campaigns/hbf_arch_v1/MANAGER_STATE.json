@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-25T01:44:28.529705+00:00",
+  "updated_at": "2026-09-25T01:50:55.915195+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -572,8 +572,11 @@
   "next_storage_batch": {
     "architecture": "A0",
     "source_commit": "db09898",
-    "review_state": "candidate_delivered_pending_manager_review",
-    "report": "/home/kyb/HBFidea/session1/reports/A0_HBM_CANDIDATE.md"
+    "review_state": "changes_requested_lifecycle_and_truthful_traffic_contract",
+    "report": "/home/kyb/HBFidea/session1/reports/A0_HBM_CANDIDATE.md",
+    "review": "reviews/A0_CONCENTRATED_REVIEW.json",
+    "follow_up_owner": "session1",
+    "next_action": "correct allocator/preempt/recompute lifecycle and truthful memory traffic classification, then one batch review"
   },
   "runtime_deadline_check": {
     "status": "closed_no_change_needed",
