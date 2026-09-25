@@ -1,0 +1,62 @@
+{
+  "schema_version": "hbf-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "campaign_id": "hbf_arch_v1",
+  "phase": "b200_prefix_off_v1",
+  "configuration_schema_version": "hbf-campaign-v1",
+  "manifest_file_sha256": "4e3f61e56e811e19bbcb60162961897d4967bd1623f1a7b51b3e3b3c5dbb9681",
+  "code_commit": "792e72ae69694bd62028df2f66d83919b56e4103",
+  "allowed_case_ids": [
+    "b200-off-p1-m6-a2-tracea-q4",
+    "b200-off-p1-m6-a3-tracea-q4",
+    "b200-off-p1-m6-a2-thinking-q4",
+    "b200-off-p1-m6-a3-thinking-q4",
+    "b200-off-p1-m6-a2-coder-q4",
+    "b200-off-p1-m6-a3-coder-q4",
+    "b200-off-p1-m6-a2-traceb-q4",
+    "b200-off-p1-m6-a3-traceb-q4"
+  ],
+  "case_configuration_sha256": {
+    "b200-off-p1-m6-a2-tracea-q4": "883f0d64b2eb85879260de55438bb3de2151619fca1ebc37b5b45a74772a12ed",
+    "b200-off-p1-m6-a3-tracea-q4": "a54084591c0bcd7341d0d5a6326676f2b348b8144d8039e651c3a2fb8a9afe36",
+    "b200-off-p1-m6-a2-thinking-q4": "548efb3df6ee425d159ce5991e11fcc4c7d4218e65d1b664a4f43e8245fc11fd",
+    "b200-off-p1-m6-a3-thinking-q4": "6ea3ba815c2e16da6bddc89179d0ee1cddeb1a7ca2abc7d4594a8c61bc440525",
+    "b200-off-p1-m6-a2-coder-q4": "0934a37d0ad5b31f84dc5e02734b69b0993b7309e15ae933fe0b01151408d4fd",
+    "b200-off-p1-m6-a3-coder-q4": "15b58246c8ae834f5225823417a14c1e97d29244a70f1aec079fe4f4e6696e0d",
+    "b200-off-p1-m6-a2-traceb-q4": "c10949a256caa775476107ed6f56e62ffda695e5bf2d916a1ab183a0a737100d",
+    "b200-off-p1-m6-a3-traceb-q4": "c28290fbbeee44ff22cf77a3c4a5922cce16c984a1bc5ae1361fd3a4e01fadf7"
+  },
+  "approval_id": "m6-prefix-off-792e72a-20260925-01",
+  "approved_utc": "2026-09-25T00:47:12.949373+00:00",
+  "review_evidence": [
+    "reviews/M6_CORE_ACCEPTANCE.json",
+    "reviews/M6_INTEGRATED_FOCUSED_TESTS.log",
+    "reviews/M6_PILOT_TIME_ORIGIN_REVIEW.json",
+    "reviews/M6_FINAL_BINDING_REVIEW.json",
+    "reviews/M6_FINAL_8CASE_SELF_AUDIT_792e72a.json",
+    "reviews/M6_A2_ROW61_FUNCTIONAL_PILOT_DIAGNOSTIC_792e72a.json"
+  ],
+  "scope": "Eight new M6 A2/A3 full-trace prefix-off cases only; append one immutable batch to current dispatcher registry. Earlier cases and releases remain unchanged.",
+  "assumptions": [
+    "Analytical B200/HBF prediction, not measured hardware accuracy",
+    "Official text-only mixed checkpoint tensor ledger; TP8 DP1 PP1 EP1 research mapping",
+    "40 CED layers both phases; four owning KV/index caches; packed528/288/68B serving representation",
+    "FP4 expert storage, W4A8 effective compute; real finite LRU for dependent projections",
+    "Official Engram prime bucket geometry with synthetic ngrams; paired weight/scale decode before BF16 collective",
+    "Bounded shared candidate/topk state; candidate-aware page occupancy approximate; selected KV stream-bypasses near cache",
+    "Single extracted-request pilot raw failure is retained and explicitly explained by time-origin mismatch; full formal plans start at0 and must pass unchanged strict validation",
+    "Prefix-off now; full state restoration and paired prefix-on128 remain mandatory",
+    "GC/endurance and component energy not modeled"
+  ],
+  "operational_limits": {
+    "single_dispatcher": true,
+    "max_workers": 24,
+    "ram_budget_bytes": 192000000000,
+    "minimum_free_disk_bytes": 21474836480,
+    "archive_completed_results_to_local_before_freeing_server_copies": true,
+    "all_server_task_files_under": "/home/kyb/HBFidea",
+    "never_restart_started_case": true
+  },
+  "review_note": "Manager independently checked8config hashes,14accepted Git/remote assets, full trace/serving identity and all frozen A2 observable fields. Reused already reviewed original776/65 request evidence; no pilot rerun, no raw result relabeling or formal validator relaxation. Every complete formal case requires a later second review."
+}

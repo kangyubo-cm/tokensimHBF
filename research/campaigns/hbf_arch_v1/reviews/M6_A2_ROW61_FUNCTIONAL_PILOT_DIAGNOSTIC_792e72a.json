@@ -1,0 +1,114 @@
+{
+  "scope": "one original complete M6 A2 traceA row61 functionality pilot; not scientific performance evidence",
+  "code_commit": "792e72ae69694bd62028df2f66d83919b56e4103",
+  "source_plan_row_one_based": 61,
+  "selection_rule": "first64; input>753 and output>=2; minimum input+output with row tie break",
+  "eligible_count_in_first64": 30,
+  "A2_internal_token_tile_limit": 753,
+  "raw_row_sha256": "b26a5501862154f79490b94f8e8ae1d4994de0f10d83679bec1737e15d1ed63a",
+  "raw_row_byte_identical_to_full_plan": true,
+  "request_id": 60,
+  "source_index": 60,
+  "source_arrival_s": 20.668,
+  "planned_scaled_arrival_s": 30.900095277777776,
+  "simulator_arrival_s": 0.0,
+  "arrival_origin_shift_s": 30.900095277777776,
+  "input_tokens": 776,
+  "requested_output_tokens": 65,
+  "produced_output_tokens": 65,
+  "hash_id_count": 49,
+  "simulated_steps": 65,
+  "first_prefill_internal_token_tiles_by_tp_rank": {
+    "0": 2.0,
+    "1": 2.0,
+    "2": 2.0,
+    "3": 2.0,
+    "4": 2.0,
+    "5": 2.0,
+    "6": 2.0,
+    "7": 2.0
+  },
+  "event_counts": {
+    "capability": 96,
+    "request_arrival": 1,
+    "step": 65,
+    "operator": 65,
+    "resource": 34096,
+    "counter": 520,
+    "request_final": 1
+  },
+  "resource_rank_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "resource_kinds": [
+    "critical_path",
+    "gpu_shared_entry",
+    "h2f_read",
+    "h2f_write",
+    "hbf_media_bus",
+    "hbf_planes",
+    "sram"
+  ],
+  "tensor_classes": [
+    "activation_workspace",
+    "all",
+    "ced_candidate_block_ids",
+    "ced_topk_ids",
+    "compressed_kv",
+    "compressor_state",
+    "compressor_weights",
+    "engram_dequant",
+    "engram_projection_weights",
+    "engram_scale",
+    "engram_tp_allreduce",
+    "engram_weight",
+    "expert_weights",
+    "hyperconnection_weights",
+    "indexer_cache",
+    "indexer_weights",
+    "router_weights",
+    "shared_expert_weights",
+    "token_embedding",
+    "weights",
+    "window_kv"
+  ],
+  "operator_kinds": [
+    "ced_sparse_engram_moe"
+  ],
+  "operator_phases": [
+    "decode",
+    "prefill"
+  ],
+  "modeled_capabilities": [
+    "ced_indexer_candidate",
+    "ced_source_owned_compression",
+    "ced_sparse_engram_moe_kv",
+    "embedding_page_access_model",
+    "engram_row_sharded_hbf",
+    "fp4_scale_tile_colocation",
+    "module_weight_components"
+  ],
+  "engine_terminal_status": "succeeded",
+  "run_case_status": "failed",
+  "original_session_check_valid": false,
+  "original_session_check_errors": [
+    "request 60 scaled arrival mismatch"
+  ],
+  "normalized_diagnostic_check_valid": true,
+  "normalized_diagnostic_is_not_pilot_input": true,
+  "wall_time_s": 79.55977611399999,
+  "peak_rss_kib": 386052,
+  "limitations": [
+    "singleton qwen_jsonl loader rebases first timestamp to zero",
+    "raw original pilot input is unchanged; derived zero-timestamp file was used only for read-only validator diagnosis",
+    "original official session_check remains invalid; no formal or target-hardware performance claim"
+  ],
+  "errors": []
+}
