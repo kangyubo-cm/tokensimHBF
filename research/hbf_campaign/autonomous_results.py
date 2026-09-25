@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import hashlib
 import io
 import json
 import math
@@ -40,7 +41,8 @@ STATES = ("waiting", "running", "validating", "review_passed",
           "capacity_limited", "failed")
 REQUEST_COLUMNS = (
     "request_id", "status", "requested_input_tokens", "requested_output_tokens",
-    "produced_output_tokens", "arrival_s", "first_scheduled_s",
+    "produced_output_tokens", "source_arrival_s", "arrival_s", "session_root_id",
+    "first_scheduled_s",
     "first_token_s", "completion_s", "ttft_s", "tpot_s", "e2e_s",
 )
 SMALL_EVIDENCE = ("manifest.json", "status.json", "session_check.json",
@@ -212,7 +214,36 @@ def _queue_snapshot(campaign_root: Path) -> dict[str, dict[str, Any]]:
         connection.close()
 
 
-def _request_metrics(path: Path, *, case: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
+def _plan_index(case: dict[str, Any], cache: dict[tuple[str, str], dict[int, tuple]]) -> dict[int, tuple]:
+    trace = case["trace"]
+    path = Path(trace["plan_file"])
+    identity = (str(path), trace["plan_sha256"])
+    if identity in cache:
+        return cache[identity]
+    checksum = hashlib.sha256()
+    expected: dict[int, tuple] = {}
+    with path.open("rb") as handle:
+        for raw in handle:
+            checksum.update(raw)
+            if not raw.strip():
+                continue
+            item = json.loads(raw)
+            rid = int(item["request_id"])
+            if rid in expected:
+                raise ValueError("approved plan repeats request ID")
+            expected[rid] = (int(item["input_length"]), int(item["output_length"]),
+                             float(item["timestamp"]), float(item["source_timestamp"]),
+                             str(item["session_root_id"]))
+    if checksum.hexdigest() != trace["plan_sha256"]:
+        raise ValueError("approved plan content SHA differs")
+    if len(expected) != trace["request_count"]:
+        raise ValueError("approved plan request count differs")
+    cache[identity] = expected
+    return expected
+
+
+def _request_metrics(path: Path, *, case: dict[str, Any],
+                     plan: dict[int, tuple]) -> tuple[dict[str, Any], list[str]]:
     errors: list[str] = []
     def issue(message: str) -> None:
         if len(errors) < 50:
@@ -230,6 +261,9 @@ def _request_metrics(path: Path, *, case: dict[str, Any]) -> tuple[dict[str, Any
                 issue("request IDs repeat or are invalid")
             else:
                 seen.add(rid)
+            expected_row = plan.get(rid)
+            if expected_row is None:
+                issue(f"request {rid} absent from approved plan")
             asked_in, asked_out, produced = (row[key] for key in
                                              ("requested_input_tokens", "requested_output_tokens",
                                               "produced_output_tokens"))
@@ -242,6 +276,12 @@ def _request_metrics(path: Path, *, case: dict[str, Any]) -> tuple[dict[str, Any
             input_tokens += asked_in
             wanted_output += asked_out
             produced_output += produced
+            if (expected_row is not None and
+                    (asked_in != expected_row[0] or asked_out != expected_row[1]
+                     or not _near(row["arrival_s"], expected_row[2])
+                     or not _near(row["source_arrival_s"], expected_row[3])
+                     or row["session_root_id"] != expected_row[4])):
+                issue(f"request {rid} differs from approved plan")
             arrival, scheduled, first, completion = (row[key] for key in
                 ("arrival_s", "first_scheduled_s", "first_token_s", "completion_s"))
             if (not all(_finite_number(value, nonnegative=True) for value in
@@ -264,6 +304,8 @@ def _request_metrics(path: Path, *, case: dict[str, Any]) -> tuple[dict[str, Any
                 if value is not None and _finite_number(value, nonnegative=True):
                     values[field].append(float(value))
     trace = case["trace"]
+    if seen != set(plan):
+        issue("request IDs differ from approved plan")
     if (count != trace["request_count"] or input_tokens != trace["input_tokens"]
             or wanted_output != trace["output_tokens"]
             or produced_output != trace["output_tokens"]):
@@ -274,7 +316,8 @@ def _request_metrics(path: Path, *, case: dict[str, Any]) -> tuple[dict[str, Any
     return metrics, errors[:50]
 
 
-def _review_success(attempt: Path, selected: dict[str, Any]) -> tuple[dict[str, Any] | None, list[str]]:
+def _review_success(attempt: Path, selected: dict[str, Any],
+                    plan_cache: dict[tuple[str, str], dict[int, tuple]]) -> tuple[dict[str, Any] | None, list[str]]:
     case = selected["case"]
     errors: list[str] = []
     try:
@@ -360,7 +403,8 @@ def _review_success(attempt: Path, selected: dict[str, Any]) -> tuple[dict[str, 
     if not request_file.is_file():
         return None, errors + ["requests.parquet missing"]
     try:
-        metrics, request_errors = _request_metrics(request_file, case=case)
+        plan = _plan_index(case, plan_cache)
+        metrics, request_errors = _request_metrics(request_file, case=case, plan=plan)
         errors.extend(request_errors)
     except (OSError, ValueError, KeyError) as exc:
         return None, errors + [f"request projection invalid: {type(exc).__name__}: {exc}"]
@@ -455,7 +499,8 @@ def _review_capacity(attempt: Path, selected: dict[str, Any]) -> list[str]:
 
 
 def _review_receipt(*, selected: dict[str, Any], attempt: Path,
-                    terminal: str, review_root: Path) -> dict[str, Any]:
+                    terminal: str, review_root: Path,
+                    plan_cache: dict[tuple[str, str], dict[int, tuple]]) -> dict[str, Any]:
     row, case = selected["inventory"], selected["case"]
     path = review_root / "reviews" / f"{row['run_key']}.json"
     fingerprint = _fingerprint(attempt)
@@ -477,7 +522,7 @@ def _review_receipt(*, selected: dict[str, Any], attempt: Path,
         if case.get("expected_capacity_preflight") is not None:
             errors = ["declared capacity case cannot become a performance success"]
         else:
-            metrics, errors = _review_success(attempt, selected)
+            metrics, errors = _review_success(attempt, selected, plan_cache)
         state = "accepted" if not errors else "rejected"
     elif terminal == "capacity_limited":
         errors = _review_capacity(attempt, selected)
@@ -498,7 +543,8 @@ def _review_receipt(*, selected: dict[str, Any], attempt: Path,
 
 
 def _current_row(*, selected: dict[str, Any], queue: dict[str, Any] | None,
-                 campaign_root: Path, review_root: Path) -> dict[str, Any]:
+                 campaign_root: Path, review_root: Path,
+                 plan_cache: dict[tuple[str, str], dict[int, tuple]]) -> dict[str, Any]:
     inventory = selected["inventory"]
     row = {key: inventory[key] for key in
            ("case_id", "run_key", "phase", "model", "architecture", "trace",
@@ -549,7 +595,8 @@ def _current_row(*, selected: dict[str, Any], queue: dict[str, Any] | None,
         row.update(state="failed", reason=f"unknown queue state {queue_state}")
         return row
     receipt = _review_receipt(selected=selected, attempt=expected_path,
-                              terminal=queue_state, review_root=review_root)
+                              terminal=queue_state, review_root=review_root,
+                              plan_cache=plan_cache)
     row["review_receipt"] = str(review_root / "reviews" / f"{inventory['run_key']}.json")
     if receipt["state"] == "accepted":
         row.update(state="review_passed", metrics=receipt["metrics"])
@@ -688,13 +735,15 @@ def run_once(*, inventory_file: Path, campaign_root: Path,
     inventory, selected = _inventory(inventory_file, campaign_root, expected_cells)
     queue = _queue_snapshot(campaign_root)
     review_root = campaign_root / "autonomous"
+    plan_cache: dict[tuple[str, str], dict[int, tuple]] = {}
     rows = []
     for item in inventory["cases"]:
         try:
             current = _current_row(selected=selected[item["run_key"]],
                                    queue=queue.get(item["run_key"]),
                                    campaign_root=campaign_root,
-                                   review_root=review_root)
+                                   review_root=review_root,
+                                   plan_cache=plan_cache)
         except (OSError, ValueError, TypeError, KeyError) as exc:
             current = {key: item[key] for key in
                        ("case_id", "run_key", "phase", "model", "architecture",

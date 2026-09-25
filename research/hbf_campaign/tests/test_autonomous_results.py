@@ -55,6 +55,14 @@ class AutonomousResultTests(unittest.TestCase):
         self.dbrows = []
         self.root.joinpath("queue").mkdir()
         self.root.joinpath("approvals").mkdir()
+        self.plan_file = self.root / "plan.jsonl"
+        self.plan_file.write_text("\n".join(json.dumps(row, sort_keys=True) for row in (
+            {"request_id": 1, "input_length": 10, "output_length": 2,
+             "timestamp": 0.0, "source_timestamp": 0.0, "session_root_id": 1},
+            {"request_id": 2, "input_length": 20, "output_length": 3,
+             "timestamp": 0.1, "source_timestamp": 0.1, "session_root_id": 2},
+        )) + "\n", encoding="utf-8")
+        self.plan_sha = sha256_file(self.plan_file)
         registry = self.root / "queue" / "batches.json"
         write(registry, {"schema_version": "hbf-batch-registry-v1", "batches": []})
         for phase, _ in WAVES:
@@ -69,9 +77,9 @@ class AutonomousResultTests(unittest.TestCase):
                 "fabric": {"profile_sha256": "f" * 64},
                 "trace": {"id": "traceA", "request_count": 2,
                           "input_tokens": 30, "output_tokens": 5,
-                          "arrival_window_s": 1.0, "plan_sha256": "b" * 64,
+                          "arrival_window_s": 1.0, "plan_sha256": self.plan_sha,
                           "source_sha256": "c" * 64,
-                          "plan_file": str(self.root / "plan.jsonl")},
+                          "plan_file": str(self.plan_file)},
                 "serving": {"prefix_cache": on, "target_qps_node": 4,
                             "total_gpus": 8, "max_step_tokens": 8192},
                 "runtime": {"model_psla_file": "/model.json",
@@ -103,7 +111,7 @@ class AutonomousResultTests(unittest.TestCase):
                    "target_qps_node": 4, "total_gpus": 8,
                    "tp": 2, "dp": 4, "pp": 1,
                    "fabric_profile_sha256": "f" * 64,
-                   "plan_sha256": "b" * 64, "source_sha256": "c" * 64,
+                   "plan_sha256": self.plan_sha, "source_sha256": "c" * 64,
                    "manifest_file": str(manifest_file),
                    "manifest_sha256": manifest_sha,
                    "approval_file": str(approval_file),
@@ -196,11 +204,13 @@ class AutonomousResultTests(unittest.TestCase):
         requests = [
             {"request_id": 1, "status": "succeeded", "requested_input_tokens": 10,
              "requested_output_tokens": 2, "produced_output_tokens": 2,
+             "source_arrival_s": 0.0, "session_root_id": "1",
              "arrival_s": 0.0, "first_scheduled_s": 0.01,
              "first_token_s": 0.02, "completion_s": 0.05,
              "ttft_s": 0.02, "tpot_s": 0.03, "e2e_s": 0.05},
             {"request_id": 2, "status": "succeeded", "requested_input_tokens": 20,
              "requested_output_tokens": 3, "produced_output_tokens": 3,
+             "source_arrival_s": 0.1, "session_root_id": "2",
              "arrival_s": 0.1, "first_scheduled_s": 0.11,
              "first_token_s": 0.12, "completion_s": 0.16,
              "ttft_s": 0.02, "tpot_s": 0.02, "e2e_s": 0.06},
@@ -280,6 +290,20 @@ class AutonomousResultTests(unittest.TestCase):
                               f"{self.rows[0]['run_key']}.json").read_text())
         self.assertEqual(receipt["state"], "rejected")
         self.assertIn("engine decode_lens", " ".join(receipt["errors"]))
+
+    def test_equal_total_output_cannot_hide_swapped_request_lengths(self):
+        attempt = self._successful_attempt()
+        path = attempt / "requests.parquet"
+        requests = pq.read_table(path).to_pylist()
+        requests[0].update(requested_output_tokens=3, produced_output_tokens=3,
+                           tpot_s=0.015)
+        requests[1].update(requested_output_tokens=2, produced_output_tokens=2,
+                           tpot_s=0.04)
+        pq.write_table(pa.Table.from_pylist(requests), path)
+        self.assertEqual(self._run()["totals"]["failed"], 1)
+        receipt = json.loads((self.root / "autonomous" / "reviews" /
+                              f"{self.rows[0]['run_key']}.json").read_text())
+        self.assertIn("approved plan", " ".join(receipt["errors"]))
 
     def test_unapproved_case_is_not_collected(self):
         approval_file = Path(self.rows[0]["approval_file"])
