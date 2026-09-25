@@ -859,8 +859,8 @@ class HbfSramMemorySystem:
         cursor = ready_s
         if writes:
             transfers = self.fabric.transfer_many(writes, aggregate=True)
-            for transfer, tensor_class in zip(transfers, write_classes):
-                self._record_reservations(transfer.reservations, tensor_class)
+            for transfer, write_class in zip(transfers, write_classes):
+                self._record_reservations(transfer.reservations, write_class)
                 self.stats["physical_page_write_bytes"] += transfer.physical_media_bytes
                 self.stats["h2f_write_bytes"] += transfer.logical_bytes
             cursor = max(cursor, *(transfer.completion_s for transfer in transfers))

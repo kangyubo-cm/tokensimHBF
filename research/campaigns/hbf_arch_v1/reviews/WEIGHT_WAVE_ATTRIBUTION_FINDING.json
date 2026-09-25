@@ -1,0 +1,70 @@
+{
+  "status": "fixed_for_future_versions",
+  "function": "HbfSramMemorySystem._fetch_weight_wave",
+  "trigger": "a weight fetch wave evicts dirty state",
+  "effect": "write loop shadows read tensor_class; subsequent weight reads assigned to last writeback class",
+  "numeric_delay_capacity_and_total_traffic_unchanged_in_counterexample": true,
+  "frozen_versions": [
+    {
+      "commit": "a4664f2",
+      "shadows_read_class_argument": true,
+      "read_passes_variable": false
+    },
+    {
+      "commit": "b5f74c7",
+      "shadows_read_class_argument": true,
+      "read_passes_variable": true
+    },
+    {
+      "commit": "5f6464b",
+      "shadows_read_class_argument": true,
+      "read_passes_variable": true
+    },
+    {
+      "commit": "3ad54a2",
+      "shadows_read_class_argument": true,
+      "read_passes_variable": true
+    },
+    {
+      "commit": "60e6482",
+      "shadows_read_class_argument": true,
+      "read_passes_variable": true
+    },
+    {
+      "commit": "6b3d614",
+      "shadows_read_class_argument": true,
+      "read_passes_variable": true
+    },
+    {
+      "commit": "049b81a",
+      "shadows_read_class_argument": true,
+      "read_passes_variable": true
+    },
+    {
+      "commit": "411dd43",
+      "shadows_read_class_argument": true,
+      "read_passes_variable": true
+    }
+  ],
+  "planned_remedy": "rename write loop local, preserve raw old evidence; old affected categorized physical traffic/service breakdown unavailable for comparison, resource totals and independent logical counters usable",
+  "regression": "newforced dirtyevictionweights/expert_weights test failedbefore,passesafter;9 campaign memorytests pass",
+  "frozen_result_qualification": {
+    "applicable_architectures": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "affected_commits": [
+      "b5f74c7",
+      "5f6464b",
+      "3ad54a2",
+      "60e6482",
+      "6b3d614",
+      "049b81a",
+      "411dd43"
+    ],
+    "condition": "at least one dirty writeback; if zero then shadow path not triggered",
+    "unreliable": "resource read traffic/service/queue breakdown by tensor_class",
+    "unaffected": "E2E/TTFT/TPOT,totalresource traffic,capacity,independent cumulative logical weight/expert/state counters; A0 unaffected; a466 M4 literal readclass unaffected"
+  }
+}

@@ -246,5 +246,27 @@ class CampaignMemoryPathTest(unittest.TestCase):
         self.assertFalse(active[0].step_log)
 
 
+    def test_dirty_eviction_keeps_weight_reads_in_the_requested_class(self):
+        from TokenSim.hardware.memory_fabric import FiniteLRUCache
+        for read_class in ("weights", "expert_weights"):
+            with self.subTest(read_class=read_class):
+                system = HbfSramMemorySystem(self.profile, self.model, self.device)
+                tile = system.weight_tiles[0][0]
+                stack, _, size = tile
+                system.caches[stack] = FiniteLRUCache(size)
+                system.caches[stack].insert(("convolution_state", 99, 0), 4096, dirty=True)
+                finish = system._fetch_weight_wave((tile,), 0.0, tensor_class=read_class)
+                resources = list(system._step_resources.values())
+                reads = [row for row in resources if row["logical_read_bytes"] > 0]
+                writes = [row for row in resources if row["logical_write_bytes"] > 0]
+                self.assertTrue(reads and writes)
+                self.assertEqual({row["tensor_class"] for row in reads}, {read_class})
+                self.assertEqual({row["tensor_class"] for row in writes}, {"convolution_state"})
+                self.assertEqual(system.stats["h2f_read_bytes"], size)
+                self.assertEqual(system.stats["h2f_write_bytes"], 4096)
+                self.assertEqual(system.stats["dirty_writebacks"], 1)
+                self.assertGreater(finish, 0)
+
+
 if __name__ == "__main__":
     unittest.main()
