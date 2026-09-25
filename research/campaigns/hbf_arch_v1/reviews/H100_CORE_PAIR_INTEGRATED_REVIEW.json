@@ -1,0 +1,52 @@
+{
+  "status": "accepted_H100_core_profiles_and_rank_ledgers_for_formal_binding",
+  "source_commit": "7e021bed386831edac539ebc250a7e59745f419d",
+  "base_integration_commit": "9bf755a",
+  "model_architecture_pairs": 32,
+  "prefix_modes": [
+    "off",
+    "on"
+  ],
+  "full_off_rank_ledgers": 32,
+  "on_overlay_ledgers": 32,
+  "global_rank_entries_per_ledger": 8,
+  "manager_focused_tests_passed": 5,
+  "test_log": "reviews/H100_CORE_PAIR_TESTS.log",
+  "model_storage_precision_TP_DP_and_fabric_unchanged": true,
+  "H100_execution": "M5/M6 packedFP4 checkpoint with W4A16 software/fusedunpack andBF16 execution; M7INT4 weightonly; no nativeFP4 pipeline",
+  "off_on_memory_profile_deltas_only": [
+    "prefix_snapshot_capacity_bytes_per_rank",
+    "notes"
+  ],
+  "prefix_quota_design": {
+    "A0_stateful_H100_bytes_per_rank": 8589934592,
+    "A0_stateful_B200_bytes_per_rank": 17179869184,
+    "A1_A2_A3_stateful_bytes_per_rank": 137438953472,
+    "M7_M8_effective_nonKV_bytes_per_rank": 0,
+    "reason": "H100 M6 A0 base resident64837462280B with usable81730207744B cannot reserve16GiB; commonH100 A0 8GiB fits allstatefulmodels",
+    "evidence_grade": "D studyconfiguration, no newmeasuredhardwareclaim",
+    "cross_platform_interpretation": "whole configured deployment including nativeHBM capacity and declaredprefixquota; H100A0on versusB200A0on is not a compute-onlyGPU comparison"
+  },
+  "manager_metadata_correction": {
+    "affected_models": [
+      "M4",
+      "M5",
+      "M6"
+    ],
+    "fields": [
+      "a0_scheduled_allocator_max_total_tokens_per_request",
+      "a0_one_token_workspace_resident_upper_bound_tokens"
+    ],
+    "action": "null forzero-token orvariable compressedstate accounting; ordinaryKV ceiling explicitly necessary-only",
+    "runtime_or_tensor_ledger_changed": false,
+    "files_changed": [
+      "generate_h100_pair_ledgers.py",
+      "h100_model_hardware_pair_audit.json",
+      "h100_core_pair_bindings_v1.json"
+    ]
+  },
+  "capacity_outcome_review": "reviews/H100_M7_A0_CAPACITY_INDEPENDENT_REVIEW.json",
+  "formal_H100_cases_approved": 0,
+  "remaining": "Session2 exactH100 off/on256 manifests andnarrowcapacity_limited runner/aggregate; manager finalbatchapproval stillrequired",
+  "checked_utc": "2026-09-25T07:57:58.989137+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "accepted_for_exact_finalization",
+  "code_commit": "979784ec1c3be4ea573c020aba77d35c03713ff4",
+  "pending_manifest_sha256": "18d0e05a978daa6cae6702869dd64ec8e8c9546abe33d2b002bf0ad6cf0a722c",
+  "profile_proposal_sha256": "0ddcaae4cbac15bb0f4b6ab0e55c47baea4a3760525c17162070977050313ad7",
+  "bridge_proposal_sha256": "b851bf4ca8a08450eb86eb87049b012e1ae334dabcb9f07444eea0922c863ff4",
+  "independently_checked_cases": 128,
+  "selected_off_manifest_count": 9,
+  "verified_unique_git_assets": 93,
+  "physical_model_architecture_fabric_trace_serving_controls_unchanged": true,
+  "intended_delta": "wholeprefixpolicy: block geometry/content placement/state quota/pinned snapshots and physicalcost, not pure cachehit",
+  "reused_evidence": [
+    "PREFIX_RUNTIME_INTEGRATED_REVIEW.json",
+    "PREFIX_ORIGINAL_PAIR_INDEPENDENT_REVIEW.json",
+    "PREFIX_OFF_VERSION_BRIDGE_REVIEW.json",
+    "M7_CORRECTED_VERSION_BRIDGE_REVIEW.json",
+    "CPU_SHARED_IDLE_POOL_REVIEW.json",
+    "PREFIX_FE2_INTEGRATED_MODULE_REVIEW.json"
+  ],
+  "new_catalog_tests_passed": 2,
+  "formal_ready_before_review": 0,
+  "errors": []
+}

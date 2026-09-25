@@ -52,3 +52,15 @@ B200 prefix-off的所有可运行pending优先于新B200 prefix-on；各阶段�
 
 ## 最新QPS与并行推进约束
 QPS_STRATEGY.md规定原十档保留候选、当前4不变、后续先粗筛再补拐点；同model/trace四架构两GPU使用相同绝对负载。尚未启动额外负载扫描。服务器运行时两session继续代码/配置并独立自查修复，经理集中核对完整模块；不扩展无关审批或保护层。
+
+## 最新用户决定：固定4 QPS、512格、最多50并发（覆盖旧范围）
+
+本轮最终范围为8模型×4存储×4trace×B200/H100×prefix-off/on×1个节点总4QPS=512格。完成、双重结果检查与分析交付后收尾；不再将QPS十档、96粗筛或缓冲敏感性列作本轮必做。B200 off/on各128、H100 off/on各128。QPS_STRATEGY.md仅保留历史参考，不能自动据其扩展队列。
+用户授权最多50单线程worker，52逻辑线程留2；仍保留RAM192GB、hostfree48GB、home20GiB底线和唯一dispatcher。新worker初始4GB预算；运行成熟后按真实RSS高水位+25%余量计占位，需准确实现/操作审核，不把永久4GB floor误当实际内存。原worker不重启。本机仍4核，两个sol/max任务不增员。
+
+## H100预期容量不可行的窄范围结果分类
+
+H100 M7 A0 traceA的prefix-off/on两格仍保留在512格中，完整43058请求计划保持。允许session2实现expected_capacity_infeasibility声明与capacity_limited终态：仅在准确case/model/code/plan身份、声明request ID/长度、rank/blocksize与required_blocks>available_blocks的实际ConfigurationError匹配，且env.run前无推理进度时分类。原engine错误/退出码/日志保留；所有请求unreached，性能/能耗/SLO吞吐指标null，不能归入performance success。普通配置错误、主机OOM和未匹配错误仍失败。该off身份可作为已批准的on容量配对，不计算性能比值。声明四请求40976/41813/42334/42811及长度见reviews/H100_M7_A0_CAPACITY_INDEPENDENT_REVIEW.json。这是实现方向批准，H100整批正式科学配置尚未放行。
+
+## 已审阅H100 prefix预算
+H100 A0所有需要非KV快照的模型统一8GiB/rank；B200 A0为16GiB/rank。M6 H100 A0权重/基础状态/工作区64,837,462,280B，可用HBM81,730,207,744B，16GiB快照预留超限，8GiB可容纳。A1/A2/A3非KV快照仍128GiB/rank；M7/M8有效非KV quota0。跨GPU A0 prefix-on结果必须注明该配置差异，不能声称只隔离GPU计算单元差别；其他物理/算法对照按冻结配置。

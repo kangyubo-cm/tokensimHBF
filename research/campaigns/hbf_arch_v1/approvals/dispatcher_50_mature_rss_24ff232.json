@@ -1,0 +1,40 @@
+{
+  "schema_version": "hbf-operational-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "approval_id": "dispatcher-50-mature-rss-24ff232-20260925-01",
+  "approved_utc": "2026-09-25T07:30:10.537700+00:00",
+  "previous_controller_commit": "f12815789b0da5347fadc36d2f57dc2eebe95429",
+  "controller_commit": "24ff232bb7569928c6744708195f2ba13cccdcd4",
+  "expected_old_pid": 10242,
+  "expected_old_start_ticks": 111397686,
+  "expected_old_uid": 1013,
+  "expected_registry_sha256": "b4b7a20d2d2d741e578a74c096f9c55aee63c7e06f70758f13dc2f062a4d636f",
+  "expected_hold_sha256": "3f1f2393ae3ddcdd69977e92b6b9933e68b310cedbcb0bc60217a0bace8ef68a",
+  "expected_running_workers_before": 40,
+  "max_workers_before": 40,
+  "max_workers_after": 50,
+  "initial_reservation_bytes_before": 4000000000,
+  "initial_reservation_bytes_after": 4000000000,
+  "ram_budget_bytes": 192000000000,
+  "host_free_floor_bytes": 48000000000,
+  "minimum_free_disk_bytes": 21474836480,
+  "worker_signals_allowed": false,
+  "reservation_policy": "new or missing/stale evidence retain initial floor; mature>=900s plus fresh progress use max(saved peak,current RSS,observed peak)*1.25; recover highwater on adoption",
+  "review_evidence": [
+    "reviews/CONTROLLER50_INDEPENDENT_REVIEW.json",
+    "reviews/CONTROLLER50_TESTS.log",
+    "reviews/WORKER_PROGRESS_BEFORE_50.json"
+  ],
+  "approved_action": "One dispatcher-only replacement at the exact old identity, preserve/adopt every current worker PID/starttick/UID/attempt/output/lease, then start only approved never-started pending cases up to resource-admissible maximum50. No worker signals or science release edits.",
+  "preflight_requirements": [
+    "Clean exact old and new controller Git releases",
+    "Exact registry/hold/old sole dispatcher PID/starttick/UID/args and flock",
+    "All40 running worker identities match DB and active leases",
+    "Home disk and host available memory satisfy floors",
+    "Atomic before and after receipts; no overwrite of prior operation receipts"
+  ],
+  "recovery": "If old controller stops but new controller cannot start, restore old controller at40 only if no controller is live; never signal workers. A post-start verification problem preserves new live controller/workers and reports attention instead of restarting cases.",
+  "science_scope": "512fixed4QPS; B200off/on128 each thenH100off/on128 each; new controller includes four-phase scheduling, scientific manifests remain frozen",
+  "following_on_registration": "After successful handoff and boundremote asset verification, may atomically register separately approved B200on128979/b01 without another permission turn; no H100 formal approval yet"
+}

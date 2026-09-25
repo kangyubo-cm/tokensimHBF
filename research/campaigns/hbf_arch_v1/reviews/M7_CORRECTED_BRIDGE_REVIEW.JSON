@@ -1,0 +1,36 @@
+{
+  "scope": "new off/on code comparability probes only; no full trace rerun",
+  "old_profiles_used_on_both": true,
+  "cases": [
+    {
+      "id": "M7_A2",
+      "off_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+      "differences": [],
+      "passed": true,
+      "wall_s": 8.565771341323853
+    },
+    {
+      "id": "M7_A3",
+      "off_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+      "differences": [],
+      "passed": true,
+      "wall_s": 7.544163942337036
+    },
+    {
+      "id": "M7_A0",
+      "off_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+      "differences": [],
+      "passed": true,
+      "wall_s": 2.081210136413574
+    },
+    {
+      "id": "M7_A1",
+      "off_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+      "differences": [],
+      "passed": true,
+      "wall_s": 14.493089437484741
+    }
+  ],
+  "passed": 4,
+  "failed": 0
+}
