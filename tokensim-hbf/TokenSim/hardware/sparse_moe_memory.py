@@ -165,7 +165,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                 cursor = self._fetch(stack, key, target_bytes, cursor, zero_fill=True)
             elif self.caches[stack].entries[key].bytes != target_bytes:
                 evicted = self.caches[stack].insert(key, target_bytes, dirty=True)
-                self._record_near_occupancy()
+                self._record_near_occupancy(stack)
                 cursor = self._writeback(stack, evicted, cursor)
             self.caches[stack].touch(key, dirty=True)
             self.partial_state_live_slots[key] = after_live
@@ -206,7 +206,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         target_bytes = after * entry_bytes
         if cache.entries[key].bytes < target_bytes:
             evicted = cache.insert(key, target_bytes, dirty=True)
-            self._record_near_occupancy()
+            self._record_near_occupancy(stack)
             cursor = self._writeback(stack, evicted, cursor)
         self.window_valid[key] = after
         self._remember(req_id, stack, key)
@@ -249,7 +249,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             cache = self.caches[stack]
             if cache.entries[key].bytes < target_bytes:
                 evicted = cache.insert(key, target_bytes, dirty=True)
-                self._record_near_occupancy()
+                self._record_near_occupancy(stack)
                 cursor = self._writeback(stack, evicted, cursor)
             cache.touch(key, dirty=True)
             self._remember(req_id, stack, key)

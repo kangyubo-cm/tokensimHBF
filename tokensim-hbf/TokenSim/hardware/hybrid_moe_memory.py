@@ -357,7 +357,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             entry = self.caches[stack].entries[key]
             if entry.bytes < target_bytes:
                 evicted = self.caches[stack].insert(key, target_bytes, dirty=True)
-                self._record_near_occupancy()
+                self._record_near_occupancy(stack)
                 cursor = self._writeback(stack, evicted, cursor)
             self.kv_valid_tokens[key] = after_tokens
             self.initialized_kv.add(key)

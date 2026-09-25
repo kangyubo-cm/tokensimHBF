@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import unittest
 import random
+import sys
+
+import numpy as np
 
 from TokenSim.errors import ConfigurationError
 from TokenSim.hardware.memory_fabric import (
@@ -27,6 +30,38 @@ def _fabric(stacks: int = 2, slot_bytes: int | None = None) -> MemoryFabric:
 
 
 class MemoryFabricTest(unittest.TestCase):
+    def test_idle_template_charge_covers_plane_views_and_reservations(self):
+        def deep_payload_size(value, seen):
+            if id(value) in seen:
+                return 0
+            seen.add(id(value))
+            shallow = sys.getsizeof(value)
+            if isinstance(value, np.ndarray):
+                return max(shallow, value.nbytes + 128)
+            if isinstance(value, dict):
+                return shallow + sum(
+                    deep_payload_size(key, seen) + deep_payload_size(item, seen)
+                    for key, item in value.items()
+                )
+            if isinstance(value, (tuple, list)):
+                return shallow + sum(deep_payload_size(item, seen) for item in value)
+            if hasattr(value, "__dict__"):
+                return shallow + deep_payload_size(vars(value), seen)
+            return shallow
+
+        for request_count in (1, 8, 64):
+            with self.subTest(request_count=request_count):
+                pool = IdleWaveTemplatePool(max_bytes=1 << 29)
+                fabric = _fabric(stacks=8)
+                fabric.bind_shared_idle_templates(pool)
+                fabric.transfer_many([
+                    (index % 8, "read", 2 << 20, 0.0)
+                    for index in range(request_count)
+                ], aggregate=True)
+                template, charged = next(iter(pool._items.values()))
+                self.assertEqual(charged, pool.used_bytes)
+                self.assertGreaterEqual(charged, deep_payload_size(template, set()))
+
     def test_shared_idle_templates_keep_rank_state_and_structure_isolated(self):
         pool = IdleWaveTemplatePool(max_entries=2, max_bytes=1 << 20)
         first_rank, second_rank = _fabric(), _fabric()

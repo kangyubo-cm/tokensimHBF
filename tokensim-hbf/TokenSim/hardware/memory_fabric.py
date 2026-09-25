@@ -289,28 +289,29 @@ class IdleWaveTemplatePool:
 
     @staticmethod
     def _estimate_bytes(template: dict) -> int:
-        # Count owning NumPy buffers and Python containers once. Shared
-        # interned strings are counted per template, conservatively.
-        seen: set[int] = set()
-
-        def size(value) -> int:
-            identity = id(value)
-            if identity in seen:
-                return 0
-            seen.add(identity)
-            total = sys.getsizeof(value)
-            if isinstance(value, np.ndarray):
-                return total
-            if isinstance(value, dict):
-                return total + sum(size(key) + size(item)
-                                   for key, item in value.items())
-            if isinstance(value, (tuple, list)):
-                return total + sum(size(item) for item in value)
-            if hasattr(value, "__dict__"):
-                return total + size(vars(value))
-            return total
-
-        return size(template)
+        # Templates have a fixed schema. Charge their containers and NumPy
+        # payloads, then a conservative amount per frozen reservation instead
+        # of traversing every field of every reservation on each cache miss.
+        # nbytes is essential here: rolled plane arrays can be views whose
+        # sys.getsizeof does not include their backing buffer.
+        resources = template["resources"]
+        media = template["media"]
+        transfers = template["transfers"]
+        total = (sys.getsizeof(template) + sys.getsizeof(resources)
+                 + sys.getsizeof(media) + sys.getsizeof(transfers) + 1024)
+        for name, delta in resources.items():
+            total += (sys.getsizeof(name) + sys.getsizeof(delta) + 128
+                      + sum(sys.getsizeof(value) for value in delta))
+        for item in media:
+            total += sys.getsizeof(item) + 128
+            for array in item[2:5]:
+                total += max(sys.getsizeof(array), array.nbytes + 128)
+        for item in transfers:
+            reservations = item[5]
+            total += (sys.getsizeof(item) + sys.getsizeof(reservations) + 256
+                      + sum(sys.getsizeof(value) for value in item[:5])
+                      + 512 * len(reservations))
+        return total
 
     def put(self, structure_id: int, key: tuple, template: dict) -> None:
         size = self._estimate_bytes(template)

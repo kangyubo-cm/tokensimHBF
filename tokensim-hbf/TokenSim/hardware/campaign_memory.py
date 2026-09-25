@@ -376,8 +376,10 @@ class HbfSramMemorySystem:
         self._extra_workspace_bytes_per_stack = 0
         self.near_occupancy_peak_bytes_per_stack = [0] * profile.stacks
 
-    def _record_near_occupancy(self) -> None:
-        for stack, cache in enumerate(self.caches):
+    def _record_near_occupancy(self, changed_stack: int | None = None) -> None:
+        stacks = range(len(self.caches)) if changed_stack is None else (changed_stack,)
+        for stack in stacks:
+            cache = self.caches[stack]
             occupied = cache.occupancy_bytes + self._current_workspace_bytes_per_stack
             if occupied > self.near_bytes_per_stack:
                 raise WorkspaceInfeasibleError(
@@ -635,28 +637,35 @@ class HbfSramMemorySystem:
     def _record_reservations(self, reservations, tensor_class: str) -> None:
         for reservation in reservations:
             key = reservation.resource, tensor_class
-            row = self._step_resources.setdefault(key, {
-                "resource": reservation.resource,
-                "resource_kind": self._resource_kind(reservation.resource),
-                "tensor_class": tensor_class,
-                "phase": self._step_phase,
-                "source_id": self.profile.source_id,
-                "status": "modeled",
-                "measurement_semantics": "delta_per_step",
-                "evidence_grade": "D",
-                "logical_read_bytes": 0,
-                "logical_write_bytes": 0,
-                "physical_read_bytes": 0,
-                "physical_write_bytes": 0,
-                "queue_wait_s": 0.0,
-                "service_busy_s": 0.0,
-                "exposed_stall_s": None,
-                "occupancy_bytes": None,
-            })
-            detail = reservation.as_resource_payload(tensor_class=tensor_class)
-            for field in ("logical_read_bytes", "logical_write_bytes", "physical_read_bytes",
-                          "physical_write_bytes", "queue_wait_s", "service_busy_s"):
-                row[field] += detail[field]
+            row = self._step_resources.get(key)
+            if row is None:
+                row = {
+                    "resource": reservation.resource,
+                    "resource_kind": self._resource_kind(reservation.resource),
+                    "tensor_class": tensor_class,
+                    "phase": self._step_phase,
+                    "source_id": self.profile.source_id,
+                    "status": "modeled",
+                    "measurement_semantics": "delta_per_step",
+                    "evidence_grade": "D",
+                    "logical_read_bytes": 0,
+                    "logical_write_bytes": 0,
+                    "physical_read_bytes": 0,
+                    "physical_write_bytes": 0,
+                    "queue_wait_s": 0.0,
+                    "service_busy_s": 0.0,
+                    "exposed_stall_s": None,
+                    "occupancy_bytes": None,
+                }
+                self._step_resources[key] = row
+            if reservation.direction == "read":
+                row["logical_read_bytes"] += reservation.logical_bytes
+                row["physical_read_bytes"] += reservation.physical_bytes
+            else:
+                row["logical_write_bytes"] += reservation.logical_bytes
+                row["physical_write_bytes"] += reservation.physical_bytes
+            row["queue_wait_s"] += reservation.queue_wait_s
+            row["service_busy_s"] += reservation.busy_s
 
     def _split_tiles(self, prefix: tuple, bytes_: int) -> tuple[tuple[int, tuple, int], ...]:
         result = []
@@ -820,7 +829,7 @@ class HbfSramMemorySystem:
             return ready_s
         self.stats["cache_misses"] += 1
         evicted = cache.insert(key, bytes_)
-        self._record_near_occupancy()
+        self._record_near_occupancy(stack)
         cursor = self._writeback(stack, evicted, ready_s)
         tensor_class = (
             key[0] if key[0] in {
@@ -874,7 +883,7 @@ class HbfSramMemorySystem:
                 continue
             self.stats["cache_misses"] += 1
             evicted = cache.insert(key, bytes_)
-            self._record_near_occupancy()
+            self._record_near_occupancy(stack)
             for entry in evicted:
                 if entry.dirty:
                     writes.append((stack, "write", entry.bytes, ready_s))
