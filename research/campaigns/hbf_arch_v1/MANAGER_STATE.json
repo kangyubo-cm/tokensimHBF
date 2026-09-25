@@ -1115,17 +1115,17 @@
     "off_and_on_ledgers": 64
   },
   "latest_execution_priority": {
-    "source": "user20260925_prepare512_enqueue_autonomous_reduce_model_chatter",
-    "priority": "finishall512configs_andqueue_before_optional_improvements",
-    "optional_CPU_candidate_deferred": {
-      "commit": "e6fe978",
-      "report": "/home/kyb/HBFidea/session1/reports/CPU_HOTSPOT_CANDIDATE.md",
-      "no_current_release_switch": true
-    },
-    "session1": "closecompletedhandoff_afterSTATUS; wakeonlyforrealcoreissues",
-    "session2": "finishcohesiveH100off/on256_andautonomousqueue/resultselfcheck",
-    "manager": "oneconcentratedreview thenbatchnewresults; no unchangedpolls",
-    "post_setup_monitor_interval_minutes": 120
+    "source": "latest_direct_user_autonomous_fourwaves_no_gpt_tokens",
+    "phase_order": [
+      "h100_prefix_off_v1",
+      "h100_prefix_on_v1",
+      "b200_prefix_off_v1",
+      "b200_prefix_on_v1"
+    ],
+    "cases_per_wave": 128,
+    "existing_started_b200_preserved": true,
+    "deliverable": "standalone scheduler/independent resultchecker/collector/reports, noLLM calls",
+    "pause_gpt_heartbeat_after_live_autonomous_handoff": true
   },
   "H100_off_candidate": {
     "code_commit": "51a45b79ae3254b03950b3db251777d3578aab4a",
@@ -1260,12 +1260,13 @@
     "deadline_is_target_not_proven_feasible": true,
     "no_silent_scope_or_trace_changes": true,
     "full_512_completion_supported_by_current_evidence": false,
-    "user_scope_question_pending": "retain512 combinations using common representative windows vs fulltrace extendeddeadline vs deliver only complete fulltrace cases by72h; no answer yet and no scopechange applied"
+    "user_scope_question_pending": null,
+    "latest_user_strategy": "Prioritize H100off/on thenB200off/on four128 waves; useful completedwork within timebudget; no sampling authorized andno claim full512 by72h."
   },
   "urgent_workstreams": {
-    "session1": "Active: minimal index backports onto pending411/979/5708 frozen science bases; reuse accepted evidence, no new optimization research.",
-    "session2": "Active: six frozen-source writer/checker/progress minimal backports, integrate3corepatches, prepare exact pending-only manifests andguarded migration forone manager review; staging allowed, queue mutation requires manager exactapproval.",
-    "manager": "Technical fix deployment remains authorized independent ofunanswered sampling question. Review complete delivery once, approve onlyunstartedreplacements. Existing50workers andfulltrace kept."
+    "session1": "autonomous_results.py independent machine secondreview/collector/fourwave reports; index3backports accepted",
+    "session2": "six frozen-source CPU patches/bindings plusfourwave autonomous queue/supervisor; finalbatchdelivery forone managerapproval",
+    "manager": "one concentrated science/config/control review andlivehandoff; pauseGPTmonitoronlyafterstandaloneprogramworks"
   },
   "urgent_cpu_candidate": {
     "status": "minimal_frozen_source_backports_in_progress",
@@ -1292,5 +1293,12 @@
     "stale_worker_policy": "alert_only",
     "review": "reviews/FORMAL_WATCHDOG_HANDOFF_LIVE_REVIEW.json",
     "science_worker_versions_unchanged": true
+  },
+  "autonomous_transition": {
+    "status": "implementation_in_progress",
+    "full_scope": 512,
+    "manual_per_case_review_superseded_by_explicit_automated_independent_second_check": true,
+    "server_switched": false,
+    "gpt_heartbeat_stopped": false
   }
 }

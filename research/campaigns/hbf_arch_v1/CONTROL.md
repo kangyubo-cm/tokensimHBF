@@ -88,3 +88,8 @@ H100 A0所有需要非KV快照的模型统一8GiB/rank；B200 A0为16GiB/rank。
 
 ## 用户追问加速是否已生效后的继续执行
 实际50running/462pending，1格engine完成仍校验；只上线watchdog，CPU加速尚未部署。必要技术修复已有授权，不能把抽样尚未答复当作全部加速工作的阻塞。session1对pending适用411/979/5708作索引最小回补；session2对六个pending科学来源作writer/checker/progress最小回补并组合，整批给出新精确manifest、配对引用和操作脚本供manager集中审阅。避免共同最新C带入其他科学变化，复用已过证据，不新增可选优化或长pilot。仅staging允许，队列替换仍待manager确切科学与操作批准；现有50不重启，完整trace不改。
+
+## 34. 最新用户要求：四波自主运行，不再消耗GPT定时监管额度
+用户要求服务器程序自动推进、校验和收集结果，按每波128组织：H100 prefix-off → H100 prefix-on → B200 prefix-off → B200 prefix-on。覆盖此前B200优先顺序。原已启动50个B200任务保留，腾出的槽先H100；不能为重排而杀/重跑已有任务。四完整trace、8模型、4存储、节点4QPS与512总范围保持，不执行未同意的抽样。时间有限时优先交付H100完整波次及已完成结果，不把抽样澄清当自主部署阻塞。
+本轮经理一次审阅全部科学版本/配置与自主程序；每case之后由程序执行独立第二次检查，必须标automated_independent_review，不冒充GPT逐例人工审阅。失败/不完整/容量不可行明确区分，性能null规则保持，机器检查通过不等于科学模型已真机校准。程序自动写四波progress、机器可读结果/校验收据、汇总与使用说明，不调用任何LLM/API。唯一dispatcher、max50、RAM192GB、hostfree48GB、home20GiB、全路径/home/kyb和保留冻结输出规则不变；监督程序可恢复控制器，不能偷偷重复case或热改worker。
+session1做独立autonomous_results.py复核/收集/报告模块；session2完成六冻结来源CPU最小回补、精确待启动迁移与四波自主controller/supervisor部署；经理集中验收与管理当前入口。自主运行真实接管并确认可靠后，暂停本线程GPT heartbeat，两个工作任务结束等待，以省额度；不要求用户之后继续用GPT才能推进实验。已有采样问题未获回答且不阻塞该方案。
