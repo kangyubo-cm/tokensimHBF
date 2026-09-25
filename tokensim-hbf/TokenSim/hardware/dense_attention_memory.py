@@ -108,7 +108,7 @@ class DenseAttentionMemorySystem(HybridMoeMemorySystem):
                 "tensor_class": "quant_scale_workspace",
                 "tensor": f"stack_{stack}_fp8_layer_scale_buffer",
                 "rank_reserved_bytes_per_stack": self.scale_workspace_bytes_per_stack,
-                "cache_tier": ("hbm_workspace" if self.profile.mode == "h3_hbm_hbf"
+                "cache_tier": ("hbm_workspace" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"}
                                else "controller_sram"),
                 "live_interval": "one_FP8_dense_layer_weight_waves",
                 "dirty_writeback": "none",

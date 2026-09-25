@@ -14,6 +14,7 @@ from collections import defaultdict
 from typing import Any
 
 from TokenSim.errors import ConfigurationError
+from TokenSim.hardware.device import dtype_bytes
 from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
 from TokenSim.operator_data.sparse_work import sparse_range_work, expected_selected_unique_groups
 
@@ -651,6 +652,76 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         )
         result["indexer_score_subtile_max_tokens_observed"] = self._step_score_subtile_max
         return result
+
+    def residency_ledger(self, rank_id: int) -> dict[str, Any]:
+        ledger = super().residency_ledger(rank_id)
+        spec = self.sparse
+        element_bytes = dtype_bytes(self.model.kv_cache_dtype)
+        window_entry = spec.window_entry_bytes or spec.compressed_dim * element_bytes
+        main_entry = spec.compressed_entry_bytes or spec.compressed_dim * element_bytes
+        index_entry = spec.indexer_entry_bytes or spec.indexer_dim * element_bytes
+        cache_tier = ("hbm_cache" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"}
+                      else "controller_sram")
+        kv_sources = set(spec.actual_kv_source_layers)
+        index_sources = set(spec.actual_index_cache_source_layers)
+        for layer, ratio in enumerate(spec.compress_ratios):
+            ledger["rows"].append({
+                "rank_id": rank_id, "tp_rank": self.tp_rank,
+                "tensor_class": "local_window_kv", "layer": layer,
+                "rank_bytes_per_request_max": spec.window_size * window_entry,
+                "backing_tier": self.backing_tier, "cache_tier": cache_tier,
+                "live_interval": "request_arrival_to_completion_bounded_window",
+                "source_id": "sparse-model-structure", "evidence_grade": "B",
+            })
+            if layer in kv_sources:
+                ledger["rows"].append({
+                    "rank_id": rank_id, "tp_rank": self.tp_rank,
+                    "tensor_class": "compressed_kv", "layer": layer,
+                    "one_entry_per_tokens": ratio,
+                    "rank_bytes_per_completed_entry": main_entry,
+                    "backing_tier": self.backing_tier, "cache_tier": cache_tier,
+                    "live_interval": "grows_with_completed_groups",
+                    "source_id": "sparse-model-structure", "evidence_grade": "B",
+                })
+            if layer in index_sources:
+                ledger["rows"].append({
+                    "rank_id": rank_id, "tp_rank": self.tp_rank,
+                    "tensor_class": "indexer_cache", "layer": layer,
+                    "one_entry_per_tokens": ratio,
+                    "rank_bytes_per_completed_entry": index_entry,
+                    "backing_tier": self.backing_tier, "cache_tier": cache_tier,
+                    "live_interval": "grows_with_completed_groups",
+                    "source_id": "sparse-model-structure", "evidence_grade": "B",
+                })
+            state_bytes = spec.compressor_state_bytes([layer])
+            if state_bytes:
+                ledger["rows"].append({
+                    "rank_id": rank_id, "tp_rank": self.tp_rank,
+                    "tensor_class": "compressor_partial_state", "layer": layer,
+                    "rank_bytes_per_request_max": state_bytes,
+                    "backing_tier": self.backing_tier, "cache_tier": cache_tier,
+                    "live_interval": "request_arrival_to_completion_partial_group",
+                    "source_id": "sparse-model-structure", "evidence_grade": "B",
+                })
+        ledger["rows"].append({
+            "rank_id": rank_id, "tp_rank": self.tp_rank,
+            "tensor_class": "bounded_index_score_workspace",
+            "rank_reserved_bytes_per_stack": self._extra_workspace_bytes_per_stack,
+            "stack_count": self.profile.stacks,
+            "cache_tier": ("hbm_workspace" if cache_tier == "hbm_cache"
+                           else "controller_sram"),
+            "source_id": "bounded-score-research", "evidence_grade": "D",
+        })
+        selection_bytes = getattr(self, "selection_workspace_bytes_per_token", 0)
+        if selection_bytes:
+            ledger["rows"].append({
+                "rank_id": rank_id, "tp_rank": self.tp_rank,
+                "tensor_class": "candidate_topk_id_workspace",
+                "rank_reserved_bytes_per_token": selection_bytes,
+                "cache_tier": "hbm_workspace" if cache_tier == "hbm_cache" else "controller_sram",
+                "source_id": "compact-selection-research", "evidence_grade": "D",
+            })
+        return ledger
 
     def release_request(self, request_id: int) -> None:
         super().release_request(request_id)

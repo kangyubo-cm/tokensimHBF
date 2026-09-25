@@ -551,10 +551,14 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                 "tp_units": component.tp_units,
                 "pp_rule": component.pp_partition,
                 "layer_indices": list(component.layer_indices),
-                "backing_tier": "hbf",
-                "cache_tier": "hbm_cache" if self.profile.mode == "h3_hbm_hbf" else "controller_sram",
+                "backing_tier": self.backing_tier,
+                "cache_tier": ("hbm_staging_only" if self.profile.mode == "hbm_ssd"
+                               and component.access_pattern == "token_embedding"
+                               else "hbm_cache" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"}
+                               else "controller_sram"),
                 "cache_object_bytes_max": (
-                    self.expert_base_bytes + int(self.expert_extra_bytes > 0)
+                    None if component.access_pattern == "token_embedding"
+                    else self.expert_base_bytes + int(self.expert_extra_bytes > 0)
                     if component.access_pattern == "routed_expert"
                     else self.profile.weight_tile_bytes
                 ),
@@ -579,8 +583,8 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                         "tensor": f"layer_{layer}_{tensor_class}", "layer": layer,
                         "rank_stored_bytes_per_request": size,
                         "storage_dtype": dtype, "tp_rule": "value_head_shard",
-                        "backing_tier": "hbf",
-                        "cache_tier": "hbm_cache" if self.profile.mode == "h3_hbm_hbf" else "controller_sram",
+                        "backing_tier": self.backing_tier,
+                        "cache_tier": "hbm_cache" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"} else "controller_sram",
                         "cache_object_bytes_max": size,
                         "live_interval": "request_arrival_to_completion",
                         "dirty_writeback": "on_LRU_eviction; final_state_discarded_when_prefix_off",
@@ -597,8 +601,8 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                         else "kv_heads_replicated" if self.tp > self.model.num_key_value_heads
                         else "kv_heads_sharded"
                     ),
-                    "backing_tier": "hbf",
-                    "cache_tier": "hbm_cache" if self.profile.mode == "h3_hbm_hbf" else "controller_sram",
+                    "backing_tier": self.backing_tier,
+                    "cache_tier": "hbm_cache" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"} else "controller_sram",
                     "cache_object_tokens": self.kv_tile_tokens,
                     "cache_object_bytes_max": self.kv_tile_bytes,
                     "live_interval": "request_arrival_to_completion; grows_with_context",
@@ -609,7 +613,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             "rank_id": rank_id, "tp_rank": self.tp_rank,
             "tensor_class": "activation_workspace", "tensor": "token_tile_hidden_and_max_operator_temporary",
             "bytes_per_token": self.activation_workspace_bytes_per_token,
-            "cache_tier": "hbm_workspace" if self.profile.mode == "h3_hbm_hbf" else "controller_sram",
+            "cache_tier": "hbm_workspace" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"} else "controller_sram",
             "live_interval": "one_token_tile_across_all_model_layers",
             "dirty_writeback": "none", "source_id": "analytic-shape", "evidence_grade": "D",
         })
@@ -617,9 +621,13 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             rows.append({
                 "rank_id": rank_id, "tp_rank": self.tp_rank,
                 "tensor_class": "dma_and_weight_staging",
-                "tensor": f"hbf_stack_{stack}_double_tile_and_dma",
+                "tensor": (f"ssd_drive_{stack}_double_tile_and_dma"
+                           if self.profile.mode == "hbm_ssd"
+                           else f"hbf_stack_{stack}_double_tile_and_dma"),
                 "rank_stored_bytes": self.profile.staging_reserved_bytes_per_stack,
-                "cache_tier": "hbf_controller_sram", "live_interval": "service_lifetime_reserved",
+                "cache_tier": ("hbm_staging" if self.profile.mode == "hbm_ssd"
+                               else "hbf_controller_sram"),
+                "live_interval": "service_lifetime_reserved",
                 "dirty_writeback": "none", "source_id": self.profile.source_id,
                 "evidence_grade": "D",
             })
@@ -630,7 +638,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             "device_id": self.device.device_id,
             "rank_id": rank_id,
             "tp_rank": self.tp_rank,
-            "near_cache_tier": "hbm" if self.profile.mode == "h3_hbm_hbf" else "controller_sram",
+            "near_cache_tier": "hbm" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"} else "controller_sram",
             "near_cache_capacity_bytes_per_stack": self.near_bytes_per_stack,
             "hbf_controller_sram_capacity_bytes_per_stack": self.profile.controller_sram_bytes_per_stack,
             "hbf_staging_reserved_bytes_per_stack": self.profile.staging_reserved_bytes_per_stack,
