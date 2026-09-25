@@ -48,3 +48,5 @@ B200 on128最终批准：approvals/b200_prefix_on_128_979784e.json，science9797
 50worker操作已完成并独立核查：reviews/CONTROLLER50_HANDOFF_LIVE_REVIEW.json；不是只配置上限。M6的8格已实际启动。H100 M7 A0 traceA在off/on两格各有4条请求超过单请求容量上界，按capacity-infeasible结果明确记录，不删请求或改QPS；其余H100配置继续。
 
 B200 off/on256格已实际登记并经理现场复核：registry44644a65...，13批，50个off运行、78个off与128个on待运行，完整结果验收0。后续主要配置工作只剩H100 off/on256；不再反复检查已冻结B200输入。
+
+H100核心与32组合off/on共64账本已接受：reviews/H100_CORE_PAIR_INTEGRATED_REVIEW.json，5测试通过。A0 stateful快照8GiB（B20016GiB）是明确研究预算差异；M4/M5/M6的标量token容量上限字段已置null避免把虚拟allocator槽当物理最大上下文。session2继续256格准确配置和capacity_limited接口；session1转M5/M6实测CPU热点优化，冻结case保持。

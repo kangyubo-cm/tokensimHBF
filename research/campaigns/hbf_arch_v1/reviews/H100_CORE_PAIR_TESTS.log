@@ -1,0 +1,12 @@
+/home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+test_all_32_off_and_on_ledgers_conserve_source_and_rank_binding (research.hbf_campaign.tests.test_h100_pair_assets.H100PairAssetsTest.test_all_32_off_and_on_ledgers_conserve_source_and_rank_binding) ... ok
+test_h100_a0_quota_and_full_kv_only_m7_are_distinct (research.hbf_campaign.tests.test_h100_pair_assets.H100PairAssetsTest.test_h100_a0_quota_and_full_kv_only_m7_are_distinct) ... ok
+test_h100_arch_catalog_and_s2_binding_paths_are_exact (research.hbf_campaign.tests.test_h100_pair_assets.H100PairAssetsTest.test_h100_arch_catalog_and_s2_binding_paths_are_exact) ... ok
+test_short_h100_m6_a0_pair_reuses_only_with_prefix_on (research.hbf_campaign.tests.test_h100_pair_assets.H100PairAssetsTest.test_short_h100_m6_a0_pair_reuses_only_with_prefix_on) ... ok
+test_short_h100_m6_on_restores_across_ssd_and_hbf (research.hbf_campaign.tests.test_h100_pair_assets.H100PairAssetsTest.test_short_h100_m6_on_restores_across_ssd_and_hbf) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 23.886s
+
+OK

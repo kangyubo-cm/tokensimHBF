@@ -380,7 +380,8 @@ def build() -> dict:
                 ],
                 "a0_scheduled_allocator_max_total_tokens_per_request": (
                     (off_cache.num_gpu_blocks - 1) * off_cache.block_size
-                    if aid == "A0" and not off_cache.zero_token_kv else None
+                    if aid == "A0" and not off_cache.zero_token_kv
+                    and model.sparse_attention is None else None
                 ),
                 "a0_one_token_workspace_resident_upper_bound_tokens": (
                     math.floor((off_system.capacity_bytes - off_system.weight_bytes
@@ -388,7 +389,16 @@ def build() -> dict:
                                 - off_system.activation_workspace_bytes_per_token)
                                / (off_cache.block_size * off_cache.size_per_token))
                     * off_cache.block_size
-                    if aid == "A0" and off_cache.size_per_token else None
+                    if aid == "A0" and off_cache.size_per_token
+                    and not off_cache.zero_token_kv
+                    and model.sparse_attention is None else None
+                ),
+                "a0_scalar_capacity_bound_status": (
+                    "token_KV_only_upper_bound_not_full_concurrency_bound"
+                    if aid == "A0" and not off_cache.zero_token_kv
+                    and model.sparse_attention is None else
+                    "not_applicable_variable_or_zero_token_state_accounting"
+                    if aid == "A0" else "not_applicable_nonresident_architecture"
                 ),
                 "capacity_status": "one_token_workspace_feasible_all_8_ranks",
             })

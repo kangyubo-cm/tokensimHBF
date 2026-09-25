@@ -10,7 +10,7 @@
   "fabric_profile_file": "research/hbf_campaign/profiles/common_fabric_v1.json",
   "fabric_profile_sha256": "c3f7f6a70aa0ba1ece86dd06914e4ff6c66cdf4bebbef6c7855fcd58322918aa",
   "audit_file": "research/hbf_campaign/profiles/h100_model_hardware_pair_audit.json",
-  "audit_sha256": "06e932e3a3ce27392695997b9849039f78d79f7bb88ffffaefc72fee01f3f3c9",
+  "audit_sha256": "c284aa8c6ebc0e92fa6bc7f591ff2a0927fd87c3c587725ff88c5166db9b6520",
   "models": {
     "M1": {
       "model_id": "qwen3.5-35b-a3b-fp8",

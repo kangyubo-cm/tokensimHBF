@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Session1 deliver completedH100 off/on32 modelarchitecture ledger audit; session2 H100256 manifests and explicitcapacity-infeasible outcome adapter. Manager review fullmodule, then approvedH100off/on stagedregistration. Server continues50worker B200off thenon. No QPS expansion.",
+  "next_action": "Session2 bindH100off/on256 usingmanager acceptedcorepair andimplement narrowcapacity_limited outcomes. Session1 profileM5/M6 CPUhotspot anddeliver equivalentoptimization forfutureversions. Manager reviewpipeline+exactmanifests, thenstagedH100approvals. Existing50 continue.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -36,7 +36,7 @@
     "last_committed_bytes_total": 192496599040,
     "commitment_note": "Conservative active commitment may rise after admission; no further admission over192GB. Actual RSS139.2GB at this snapshot, no active worker stop."
   },
-  "updated_at": "2026-09-25T07:46:46.855853+00:00",
+  "updated_at": "2026-09-25T07:57:58.994432+00:00",
   "automation": {
     "id": "tokensimhbf-40",
     "interval_minutes": 60,
@@ -79,7 +79,7 @@
   "draft_manifest_file": "/home/kyb/HBFidea/session2/reports/b200_prefix_off_draft_v1_1_manifest.json",
   "heartbeat_observation": "2026-09-25 00:02 CST: both tasks active, no formal queue, M4/core and pipeline in progress; writer per-ID conservation/output-overwrite requirements sent",
   "pending_issues": [
-    "H100 off/on256 profiles/ledgers and manifest/outcome pipeline stillconfiguring;2 M7A0traceA cells expectedcapacity-infeasible",
+    "H100 corepair64ledgers accepted; formal256 manifest andcapacity_limited pipeline pending",
     "MoE CPUcost high; futureequivalent optimization follows H100 config delivery",
     "All512 fixed4QPS outcomes and analysisdelivery incomplete; B200256 registered not completed"
   ],
@@ -1013,5 +1013,14 @@
     "performance_metrics": null,
     "pipeline_owner": "session2",
     "formal_scientific_cases_approved": false
+  },
+  "H100_core_pair": {
+    "status": "accepted_with_scalar_capacity_metadata_correction",
+    "source_commit": "7e021bed386831edac539ebc250a7e59745f419d",
+    "review": "reviews/H100_CORE_PAIR_INTEGRATED_REVIEW.json",
+    "bindings": "research/hbf_campaign/profiles/h100_core_pair_bindings_v1.json",
+    "formal_ready": 0,
+    "pairs": 32,
+    "off_and_on_ledgers": 64
   }
 }

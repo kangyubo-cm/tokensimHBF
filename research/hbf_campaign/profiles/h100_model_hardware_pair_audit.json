@@ -42,7 +42,8 @@
       "on_snapshot_16_charged_bytes": 32194560,
       "a0_scheduled_allocator_max_total_tokens_per_request": 6235616,
       "a0_one_token_workspace_resident_upper_bound_tokens": 6235632,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "token_KV_only_upper_bound_not_full_concurrency_bound"
     },
     {
       "model_id": "M1",
@@ -74,7 +75,8 @@
       "on_snapshot_16_charged_bytes": 32194560,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M1",
@@ -106,7 +108,8 @@
       "on_snapshot_16_charged_bytes": 32194560,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M1",
@@ -138,7 +141,8 @@
       "on_snapshot_16_charged_bytes": 32194560,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M2",
@@ -170,7 +174,8 @@
       "on_snapshot_16_charged_bytes": 24007680,
       "a0_scheduled_allocator_max_total_tokens_per_request": 2060944,
       "a0_one_token_workspace_resident_upper_bound_tokens": 2060960,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "token_KV_only_upper_bound_not_full_concurrency_bound"
     },
     {
       "model_id": "M2",
@@ -202,7 +207,8 @@
       "on_snapshot_16_charged_bytes": 24145920,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M2",
@@ -234,7 +240,8 @@
       "on_snapshot_16_charged_bytes": 24145920,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M2",
@@ -266,7 +273,8 @@
       "on_snapshot_16_charged_bytes": 24145920,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M3",
@@ -298,7 +306,8 @@
       "on_snapshot_16_charged_bytes": 21708800,
       "a0_scheduled_allocator_max_total_tokens_per_request": 4039024,
       "a0_one_token_workspace_resident_upper_bound_tokens": 4039040,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "token_KV_only_upper_bound_not_full_concurrency_bound"
     },
     {
       "model_id": "M3",
@@ -330,7 +339,8 @@
       "on_snapshot_16_charged_bytes": 21708800,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M3",
@@ -362,7 +372,8 @@
       "on_snapshot_16_charged_bytes": 21708800,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M3",
@@ -394,7 +405,8 @@
       "on_snapshot_16_charged_bytes": 21708800,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M4",
@@ -426,7 +438,8 @@
       "on_snapshot_16_charged_bytes": 19537920,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_variable_or_zero_token_state_accounting"
     },
     {
       "model_id": "M4",
@@ -458,7 +471,8 @@
       "on_snapshot_16_charged_bytes": 19537920,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M4",
@@ -490,7 +504,8 @@
       "on_snapshot_16_charged_bytes": 19537920,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M4",
@@ -522,7 +537,8 @@
       "on_snapshot_16_charged_bytes": 19537920,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M5",
@@ -552,9 +568,10 @@
       "on_effective_snapshot_quota_bytes": 8589934592,
       "on_snapshot_16_payload_bytes": 2982912,
       "on_snapshot_16_charged_bytes": 2982912,
-      "a0_scheduled_allocator_max_total_tokens_per_request": 41067390160,
+      "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_variable_or_zero_token_state_accounting"
     },
     {
       "model_id": "M5",
@@ -586,7 +603,8 @@
       "on_snapshot_16_charged_bytes": 3047424,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M5",
@@ -618,7 +636,8 @@
       "on_snapshot_16_charged_bytes": 3047424,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M5",
@@ -650,7 +669,8 @@
       "on_snapshot_16_charged_bytes": 3047424,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M6",
@@ -680,9 +700,10 @@
       "on_effective_snapshot_quota_bytes": 8589934592,
       "on_snapshot_16_payload_bytes": 352208,
       "on_snapshot_16_charged_bytes": 352208,
-      "a0_scheduled_allocator_max_total_tokens_per_request": 16911644384,
+      "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_variable_or_zero_token_state_accounting"
     },
     {
       "model_id": "M6",
@@ -714,7 +735,8 @@
       "on_snapshot_16_charged_bytes": 536576,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M6",
@@ -746,7 +768,8 @@
       "on_snapshot_16_charged_bytes": 536576,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M6",
@@ -778,7 +801,8 @@
       "on_snapshot_16_charged_bytes": 536576,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M7",
@@ -810,7 +834,8 @@
       "on_snapshot_16_charged_bytes": 0,
       "a0_scheduled_allocator_max_total_tokens_per_request": 78912,
       "a0_one_token_workspace_resident_upper_bound_tokens": 78896,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "token_KV_only_upper_bound_not_full_concurrency_bound"
     },
     {
       "model_id": "M7",
@@ -842,7 +867,8 @@
       "on_snapshot_16_charged_bytes": 0,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M7",
@@ -874,7 +900,8 @@
       "on_snapshot_16_charged_bytes": 0,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M7",
@@ -906,7 +933,8 @@
       "on_snapshot_16_charged_bytes": 0,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M8",
@@ -938,7 +966,8 @@
       "on_snapshot_16_charged_bytes": 0,
       "a0_scheduled_allocator_max_total_tokens_per_request": 322592,
       "a0_one_token_workspace_resident_upper_bound_tokens": 322592,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "token_KV_only_upper_bound_not_full_concurrency_bound"
     },
     {
       "model_id": "M8",
@@ -970,7 +999,8 @@
       "on_snapshot_16_charged_bytes": 0,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M8",
@@ -1002,7 +1032,8 @@
       "on_snapshot_16_charged_bytes": 0,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     },
     {
       "model_id": "M8",
@@ -1034,7 +1065,8 @@
       "on_snapshot_16_charged_bytes": 0,
       "a0_scheduled_allocator_max_total_tokens_per_request": null,
       "a0_one_token_workspace_resident_upper_bound_tokens": null,
-      "capacity_status": "one_token_workspace_feasible_all_8_ranks"
+      "capacity_status": "one_token_workspace_feasible_all_8_ranks",
+      "a0_scalar_capacity_bound_status": "not_applicable_nonresident_architecture"
     }
   ]
 }
