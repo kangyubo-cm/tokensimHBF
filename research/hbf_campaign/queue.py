@@ -105,8 +105,8 @@ class DispatchQueue:
                  stale_progress_s: float = 900, poll_s: float = 15.0) -> None:
         if mode not in {"pilot", "formal"}:
             raise ValueError("queue mode must be pilot or formal")
-        if max_workers < 1 or max_workers > (4 if mode == "pilot" else 24):
-            raise ValueError("pilot <=4 workers; formal <=24 workers")
+        if max_workers < 1 or max_workers > (4 if mode == "pilot" else 40):
+            raise ValueError("pilot <=4 workers; formal <=40 workers")
         if ram_budget_bytes <= 0 or initial_reservation_bytes <= 0:
             raise ValueError("RAM reservations must be positive")
         self.mode, self.root = mode, root.resolve(strict=True)
