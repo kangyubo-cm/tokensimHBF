@@ -13,7 +13,7 @@
 ## 当前分工
 
 - session1（gpt-6-sol，max）：修复prefix-on快照后备存储owner与按需恢复位置不一致，涵盖recurrent/window/compressor/压缩history；在独立worktree从96f437e整理干净prefix-only模块。交付配置变化清单，尤其KV tile16与旧1024的独立影响。只对变更路径测试，勿重做全模型旧检查。
-- session2（gpt-6-sol，max）：唯一服务器队列；A0登记与M6 receipt取回已经完成。继续准备A1八模型×四trace的账本/配置和一个必要原始完整request功能pilot，代码96f437e；继续prefix配对绑定接口。
+- session2（gpt-6-sol，max）：唯一服务器队列；A0登记与M6 receipt取回已经完成。完成已批准A1 exact411dd43上传/验证/登记，不再重复pilot；随后继续真实off版本catalog与prefix策略配对绑定接口。
 - manager：只对完整新模块、真实缺陷与新完整结果集中复核；已通过且未变证据复用。保持Git/current入口准确，逐个完整case双重结果审核。
 - 本机只用4核心：session1 CPU0,2，session2 CPU4,6；manager复用此池，各进程OMP/BLAS单线程。服务器计算时继续开发，不另开工作会话。
 
@@ -21,7 +21,7 @@
 
 - M1–M8模型/精度与A2/A3核心、原始请求功能证据均已审阅；HBF64case有准确科学审批与冻结配置。
 - A0 HBM核心修复抢占/重算状态、方向记账和最终导出；两组原完整数值事件保持失败导出原状态，以最终微型export结合验证，无全量重跑。32配置集中核对38个Git资产及控制变量通过。
-- A1 SSD保留180GiB HBM、4个PCIe5 SSD，无额外DRAM；NVMe命令粒度/mixed队列/散读/物理staging修正，27项集中检查通过。尚未签发正式A1实验。
+- A1 SSD保留180GiB HBM、4个PCIe5 SSD，无额外DRAM；NVMe命令粒度/mixed队列/散读/物理staging修正，27项集中检查通过。A1正式32case已签发exact411dd43批准，待远端文件验证后登记。
 - prefix配对pending接口17c2fd7已集成，2项测试通过；模板不具备正式运行资格，不能把参考off manifest当全部实际off版本。
 
 ## 必须完成的剩余范围
@@ -43,3 +43,5 @@
 A1配置/账本生成器fa2a0dc已经理集成d841d6d并通过7项合同检查；原traceA row46完整68输入/10输出/10步的8rank SSD/PCIe/HBM事件与32个HBM partition峰值独立核对通过。只待不影响数值的SSD capability标签更正和32case最终绑定，不重跑该数值pilot。
 
 Prefix f56f653已修正物理owner；经理发现并复现活跃请求的压缩history引用在snapshot LRU驱逐后丢失后备来源，需补生命周期与piece offset物理页计量。A0/HBF/SSD均按真实引用或显式复制处理，不能免费恢复已释放的history。
+
+首轮prefix-off128个科学case已全部逐项复核并批准。当前96已登记，最后A1 32审批为a1-prefix-off-411dd43-20260925-01、manifest29d431ff...；session2完成远端前置文件验证后可直接原子登记，不需再等批准。批准/登记都不等于完整运行或结果验收。
