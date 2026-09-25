@@ -1,0 +1,25 @@
+{
+  "status": "accepted_prefix_runtime_for_pilot_and_final_pair_binding",
+  "integrated_commit": "21791a843d3f3a6118865841e3cbf8a98b25463c",
+  "source_commits": [
+    "f56f653de8a9e246b31ecb194e84258edfee17a9",
+    "b3553af6da975906d576bdac552931793f6890c3"
+  ],
+  "checks": {
+    "prefix_tests": 15,
+    "prefix_suite_wall_s": 71.614,
+    "manager_history_counterexample_fixed": "two active readers pin ancestors; contender writes rejected with no side effects until both release; lineage preserved",
+    "page_geometry": "all typed pieces4KiB aligned; padding charged to quota and physical writes",
+    "prefix_off_parity": "M6A2/A3 andM5A3 old scientific fields bitwise-identical, only additional prefix metrics",
+    "common_fields_sha256": "efde048143356577648f6f4aea4ee537b9020b7f4e7f5cd3aa31575e6e84bf52"
+  },
+  "integration_conflicts": "Kept SSD metadata guard plus new prefix capability; M6A1 cluster JSON identical except formatting, preserved accepted manager bytes",
+  "comparison_scope": "whole prefix-serving policy on/off including tile16,content placement,quota,page padding,snapshot cost and retainedKV; not pure saved prefill",
+  "limits": [
+    "coarse ancestor checkpoints pinned until request release/preemption; this retention policy is explicit",
+    "intermediate boundary state capture modeled analytically, no tensor values or realkernel capture profile",
+    "synthetic block/token addresses; analytical HBF/SSD target costs",
+    "formal prefix-on128 still requires exact per-case configs,model ledgers,session functional pilot and manager approval"
+  ],
+  "formal_execution_authorized": false
+}

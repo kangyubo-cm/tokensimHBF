@@ -4,16 +4,16 @@
 
 ## 当前运行与审批
 
-- 唯一服务器 dispatcher：PID10242，代码 f128157；上限40单线程worker。A0登记后确认40 running、56 pending，所有40个progress更新，无新正式完整结果。M1–M5各8个运行；修正版M6及M7/M8各8个排队。
-- 64个HBF和32个A0共96个逻辑case已经登记；仍未有完整正式case被验收，登记不等于实验完成。
+- 唯一服务器 dispatcher：PID10242，代码 f128157；上限40单线程worker。A0登记后确认40 running、88 pending，所有40个progress更新，无新正式完整结果。M1–M5各8个运行；修正版M6及M7/M8各8个排队。
+- 64个HBF、32个A0、32个A1共128个逻辑case已经登记；仍未有完整正式case被验收，登记不等于实验完成。
 - M6旧792e72a八个runkey均未运行，已被60e6482修正版替代并标superseded_unstarted。M3旧7e版本同样仅为未运行历史。不能重复计数或重新启动。
 - A0批准：代码6fb23f3，manifest c54b5f74f7b4a0182e8cfe8678b932e08be73469ae13fa37dad3592f2c18b64d，approvals/a0_prefix_off_6fb23f3.json。M1–M6共24个P2，M7/M8共8个P3。远端前置验证通过后无需再次等批准。
 - 服务器所有任务文件在/home/kyb/HBFidea；旧/mnt记录仅历史。内存预算192GB、hostfree48GB、home磁盘底线20GiB；不改驱动、不动他人任务/HBFstudy。
 
 ## 当前分工
 
-- session1（gpt-6-sol，max）：修复prefix-on快照后备存储owner与按需恢复位置不一致，涵盖recurrent/window/compressor/压缩history；在独立worktree从96f437e整理干净prefix-only模块。交付配置变化清单，尤其KV tile16与旧1024的独立影响。只对变更路径测试，勿重做全模型旧检查。
-- session2（gpt-6-sol，max）：唯一服务器队列；A0登记与M6 receipt取回已经完成。完成已批准A1 exact411dd43上传/验证/登记，不再重复pilot；随后继续真实off版本catalog与prefix策略配对绑定接口。
+- session1（gpt-6-sol，max）：prefix核心已通过经理复核并集成21791a8。继续H100四架构硬件/执行精度模块，沿用同模型TPDP/fabric，不启动正式实验。A0/A1原生80GiB；A3仍研究192GiB；H100 HBM阵列和A2/A3入口采用3.35TB/s研究预算。不能套用B200原生FP4峰值。
+- session2（gpt-6-sol，max）：128个prefix-off已登记；继续prefix-on完整模块、各模型状态账本及准确配对配置，使用经理批准的真实off128版本清单；选一个M6 A2原始完整请求对功能pilot，正式on仍需准确审批。继续唯一队列和完整结果自查。
 - manager：只对完整新模块、真实缺陷与新完整结果集中复核；已通过且未变证据复用。保持Git/current入口准确，逐个完整case双重结果审核。
 - 本机只用4核心：session1 CPU0,2，session2 CPU4,6；manager复用此池，各进程OMP/BLAS单线程。服务器计算时继续开发，不另开工作会话。
 
@@ -45,3 +45,7 @@ A1配置/账本生成器fa2a0dc已经理集成d841d6d并通过7项合同检查�
 Prefix f56f653已修正物理owner；经理发现并复现活跃请求的压缩history引用在snapshot LRU驱逐后丢失后备来源，需补生命周期与piece offset物理页计量。A0/HBF/SSD均按真实引用或显式复制处理，不能免费恢复已释放的history。
 
 首轮prefix-off128个科学case已全部逐项复核并批准。当前96已登记，最后A1 32审批为a1-prefix-off-411dd43-20260925-01、manifest29d431ff...；session2完成远端前置文件验证后可直接原子登记，不需再等批准。批准/登记都不等于完整运行或结果验收。
+
+## 当前完成检查点
+
+首轮128个prefix-off正式case已全部登记，最后一次独立live检查40运行/88排队，原40worker身份保持，无新完整case验收。prefix核心f56+b355集成21791a8通过15项测试及经理独立history生命周期/page-padding反例，3个off科学探针共同字段逐字节一致。旧缺陷已修复，不再作为当前blocker；新的prefix配对执行schema/配置/pilot仍在进行。真实off选择reviews/PREFIX_OFF_SELECTION_REVIEW.json已批准128项，排除16旧版本。

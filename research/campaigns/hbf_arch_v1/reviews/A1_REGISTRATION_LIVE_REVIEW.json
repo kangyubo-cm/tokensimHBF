@@ -1,0 +1,17 @@
+{
+  "captured_epoch_s": 1790310831.073433,
+  "registry_sha256": "5db4cc90996cbf353a69253dd3dc5f23bb8dd2011155c6147831544f592080b5",
+  "pid": 10242,
+  "same_original40": 40,
+  "changed_original40": [],
+  "a1_count": 32,
+  "a1_states": {
+    "pending": 32
+  },
+  "counts": {
+    "blocked": 1264,
+    "running": 40,
+    "superseded_unstarted": 16,
+    "pending": 88
+  }
+}

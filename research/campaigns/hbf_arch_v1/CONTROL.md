@@ -43,3 +43,6 @@ B200×8、4 QPS全节点、四全量trace、8模型、128 cases；P1新模型×H
 ## 2026-09-25最新用户提速授权：扩大并发与本机4核
 用户明确要求一次布置更多服务器任务、两session在服务器实验运行期间继续后续代码，并允许本机4核心用于简单测试。覆盖旧20/24并发上限：本轮先以40单线程worker执行，资源健康且总推进速度获益时可进一步评估至48；52逻辑线程不等于52物理核。RAM192GB预算、hostfree48GB、home磁盘20GiB底线及单dispatcher保持。只改变CPU任务并发，不更改已冻结科学case配置、代码或结果；原worker不得信号/重启。旧case approval中的max_workers24由本条和补充操作批准覆盖，不覆写旧文件。
 本机WSL暴露CPU0-7，core成对0/1、2/3、4/5、6/7；session1测试亲和CPU0,2，session2测试亲和CPU4,6，各2个单线程执行位，总计4。使用taskset及OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=NUMEXPR_NUM_THREADS=1；主会话小测试使用同一0,2,4,6池、借用空闲份额，不能另加第五个重测试。不要改WSL全局CPU限制或其他应用。正式长trace仍服务器唯一队列；两个session持续做后续模块，不等待case完成再开发。
+
+## H100后续模块设计边界（2026-09-25经理推进）
+H100 A0/A1保留80GiB原生HBM；A2/A3的HBF/控制SRAM容量与B200相同，A3研究HBM仍192GiB。A0/A1/A3 HBM共享阵列3.35e12B/s，A2/A3 GPU共享入口同3.35e12B/s，作为同基线接口预算的gradeD研究设定；不能称实测H3。模型存储精度、TPDP、fabric、媒体/H2F/SSD不变，H100必须使用显式可解释的低位权重解包和实际执行dtype，不能调用B200原生FP4峰值。先实现和小fixture，不提前启动下一平台128正式case。
