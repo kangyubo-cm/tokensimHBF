@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Session2 finish prefix-on128 runner/schema/ledgers and exact per-case binding to approved off catalog plus one complete original M6A2 request pair pilot; no formal on execution until manager approval. Session1 prepares H100 four-architecture hardware/precision module while server queue runs. Manager reviews deliveries and each completed formal result.",
+  "next_action": "Session2 deliver final prefix-on128 campaign module/ledgers/bindings using approved actual off catalog; original M6 A2 two-request pilot accepted and must not rerun. Session1 H100 module continues. Manager checks on/off non-prefix science version differences before exact on approval and reviews completed formal results.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-25T04:37:58.428825+00:00",
+  "updated_at": "2026-09-25T04:49:59.296474+00:00",
   "automation": {
     "id": "tokensimhbf-40",
     "interval_minutes": 60,
@@ -763,9 +763,10 @@
       "b3553af6da975906d576bdac552931793f6890c3"
     ],
     "integrated_commit": "21791a843d3f3a6118865841e3cbf8a98b25463c",
-    "state": "accepted_core_for_pair_pipeline_and_one_functional_original_request_pair",
+    "state": "core_and_original_complete_pair_accepted_wait_final128_pipeline_binding",
     "review": "reviews/PREFIX_RUNTIME_INTEGRATED_REVIEW.json",
-    "formal_prefix_on_execution_approved": false
+    "formal_prefix_on_execution_approved": false,
+    "original_pair_review": "reviews/PREFIX_ORIGINAL_PAIR_INDEPENDENT_REVIEW.json"
   },
   "logical_registered_cases": 128,
   "prefix_off_selection_review": "reviews/PREFIX_OFF_SELECTION_REVIEW.json"

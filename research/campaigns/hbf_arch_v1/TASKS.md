@@ -49,3 +49,5 @@ Prefix f56f653已修正物理owner；经理发现并复现活跃请求的压缩h
 ## 当前完成检查点
 
 首轮128个prefix-off正式case已全部登记，最后一次独立live检查40运行/88排队，原40worker身份保持，无新完整case验收。prefix核心f56+b355集成21791a8通过15项测试及经理独立history生命周期/page-padding反例，3个off科学探针共同字段逐字节一致。旧缺陷已修复，不再作为当前blocker；新的prefix配对执行schema/配置/pilot仍在进行。真实off选择reviews/PREFIX_OFF_SELECTION_REVIEW.json已批准128项，排除16旧版本。
+
+原始prefix请求对功能证据已经理复核：core217，原traceA rows42952/42989完整保留，off/on均136输入/10输出/10step，on有效prefill136→88、复用48token，8rank状态恢复，snapshot媒体write=payload+padding且页对齐。此证据不外推全trace性能；无需重跑。正式on128仍等完整执行配置模块与精确审批，比较前需逐off版本检查非prefix数值差异。
