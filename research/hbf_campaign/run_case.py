@@ -229,6 +229,7 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
     _atomic_json(output / "status.json", status)
     _atomic_json(output / "progress.json", {
         "events": 0, "sim_time_s": 0.0, "wall_elapsed_s": 0.0,
+        "phase": "simulating",
         "arrived_requests": 0, "succeeded_requests": 0, "step_count": 0,
         "produced_output_tokens": 0,
         "updated_utc": status["started_utc"],
@@ -273,6 +274,7 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
         if now - last_progress_wall >= 30.0:
             _atomic_json(output / "progress.json", {
                 "events": event_count, "sim_time_s": last_event_s,
+                "phase": "simulating",
                 "wall_elapsed_s": now - wall_start, "updated_utc": _utc(),
                 "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                 **progress_counts()})
@@ -314,8 +316,22 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
         event_counts: dict[str, Any] | None = None
         session_check: dict[str, Any] | None = None
         try:
+            finalization_progress = {
+                "events": event_count, "sim_time_s": last_event_s,
+                "wall_elapsed_s": time.perf_counter() - wall_start,
+                "updated_utc": _utc(), "phase": "finalizing",
+                "engine_terminal": terminal,
+                "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                **progress_counts(),
+            }
+            _atomic_json(output / "progress.json", finalization_progress)
             event_counts = writer.close(terminal_status=terminal, reason=reason,
                                         sim_time_s=last_event_s, plan_file=plan_file)
+            _atomic_json(output / "progress.json", {
+                **finalization_progress, "phase": "validating",
+                "wall_elapsed_s": time.perf_counter() - wall_start,
+                "updated_utc": _utc(),
+            })
             session_check = validate_result(output_dir=output, plan_file=plan_file,
                                             expected_requests=expected, terminal_status=terminal,
                                             case=identity.get("case"))
@@ -347,6 +363,7 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
             "wall_elapsed_s": runtime["wall_time_s"],
             "updated_utc": runtime["finished_utc"],
             "peak_rss_kib": runtime["peak_rss_kib"], "terminal": terminal,
+            "phase": "terminal",
             **progress_counts()})
         _atomic_json(output / "runtime.json", runtime)
         status.update({"state": terminal, "reason": reason,
