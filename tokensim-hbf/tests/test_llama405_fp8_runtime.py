@@ -81,6 +81,13 @@ class Llama405FP8RuntimeTest(unittest.TestCase):
                     self.assertEqual(rank["f32_quant_scale_bytes"], 14729216)
                     self.assertEqual(rank["full_gqa_kv_bytes_per_token_per_rank"],
                                      64512)
+                    self.assertEqual(rank["scale_workspace_reserved_bytes_per_stack"],
+                                     118784)
+                    scale_buffers = [row for row in rank["rows"]
+                                     if row["tensor_class"] == "quant_scale_workspace"]
+                    self.assertEqual(len(scale_buffers), 8)
+                    self.assertTrue(all(row["rank_reserved_bytes_per_stack"] == 118784
+                                        for row in scale_buffers))
                     kv = [row for row in rank["rows"]
                           if row["tensor_class"] == "kv_cache"]
                     self.assertEqual(len(kv), 126)
@@ -108,6 +115,49 @@ class Llama405FP8RuntimeTest(unittest.TestCase):
         self.assertNotEqual(rows[0]["ffn_dense_us"], rows[1]["ffn_dense_us"])
         self.assertEqual(rows[0]["ffn_dense_us"], rows[125]["ffn_dense_us"])
         self.assertEqual(rows[1]["ffn_dense_us"], rows[124]["ffn_dense_us"])
+
+    def test_fp8_scale_buffer_precedes_weight_compute_under_cache_pressure(self):
+        profile = MemorySystemProfile.from_file(
+            ROOT / "data/memory_systems/hbf_arch_v1/a2_b200_hbf_sram_v1.json"
+        )
+        system = DenseAttentionMemorySystem(
+            profile, self.model, self.ctx.device(profile.device_id),
+            tensor_parallel_size=8, tp_rank=0,
+        )
+        self.assertEqual(system.scale_workspace_bytes_per_stack, 118784)
+        system._shrink_for_tile(1, 0.0)
+        for stack, cache in enumerate(system.caches):
+            cache.insert(("pressure", stack), cache.capacity_bytes
+                         - profile.weight_tile_bytes)
+        system._record_near_occupancy()
+        stages = []
+        original_consume = system._consume_phase
+
+        def consume(cursor, budget, kind, **kwargs):
+            stages.append(kind)
+            if kind == "weights" and budget > 0:
+                self.assertGreaterEqual(
+                    system.stats["logical_fp8_scale_buffer_fill_bytes"], 118784
+                )
+            return original_consume(cursor, budget, kind, **kwargs)
+
+        system._consume_phase = consume
+        cursor = system._run_fixed_stage(1, "dense_ffn", 0.0, 1e-4)
+        self.assertLess(stages.index("quant_scale_buffer"), stages.index("weights"))
+        self.assertEqual(system.stats["logical_fp8_scale_buffer_fill_bytes"], 118784)
+        self.assertTrue(all(cache.occupancy_bytes
+                            + system._current_workspace_bytes_per_stack
+                            <= system.near_bytes_per_stack for cache in system.caches))
+
+        # Evict the LRU source pages explicitly. A later invocation must ask
+        # the finite cache again; no stage-seen shortcut may imply residency.
+        for stack, cache in enumerate(system.caches):
+            cache.insert(("pressure-after", stack), cache.capacity_bytes)
+        before_remote = system.stats["h2f_read_bytes"]
+        system._run_fixed_stage(1, "dense_ffn", cursor + 1.0, 1e-4)
+        self.assertEqual(system.stats["logical_fp8_scale_buffer_fill_bytes"],
+                         2 * 118784)
+        self.assertGreater(system.stats["h2f_read_bytes"], before_remote)
 
     def test_a2_a3_one_request_engine_resource_events(self):
         for arch, memory_name in (("a2", "a2_b200_hbf_sram_v1.json"),
