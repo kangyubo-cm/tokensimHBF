@@ -49,3 +49,6 @@ H100 A0/A1保留80GiB原生HBM；A2/A3的HBF/控制SRAM容量与B200相同，A3�
 
 ## Prefix后续队列阶段顺序
 B200 prefix-off的所有可运行pending优先于新B200 prefix-on；各阶段内部仍P1→P2→P3，不改科学case priority或ID。off全部已启动后，空闲槽可运行on，无需等off最长尾全部完成而闲置CPU。H100随后。prefix新schema需要受控controller升级，必须一次交接保留原worker/attempt/output/lease，未取得准确操作审批前不修改正在运行的controller。
+
+## 最新QPS与并行推进约束
+QPS_STRATEGY.md规定原十档保留候选、当前4不变、后续先粗筛再补拐点；同model/trace四架构两GPU使用相同绝对负载。尚未启动额外负载扫描。服务器运行时两session继续代码/配置并独立自查修复，经理集中核对完整模块；不扩展无关审批或保护层。

@@ -1,6 +1,6 @@
 {
   "campaign": "hbf_arch_v1",
-  "status": "128_off_registered_M7_exact16_held_for_common_INT4_correction_others_continue",
+  "status": "128_off_registered_M7_corrected16_approved_registration_in_progress",
   "baseline_commit": "e0f7390a8fce93c75f25be9cb8bd11b20f480558",
   "plan_version": "1.3",
   "prefix_off_first": true,
@@ -20,20 +20,21 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Session2 bind correctedM7 off16 atafafe30, one complete original request crossingnew553 A2tile, then manager approve precise replacement andoffselection/on128. Session1 CPUtemplate optimization futureversions only. No worker restarts; dispatcherphasehandoff draft staleuntilM7cutover.",
+  "next_action": "Session2 execute approved540f670 M7 exact16 replacement without worker restart, provide receipt and currentoff128 inventory; then bind prefixon128/H100128. Session1 QPS analysis/config preparation. Manager review new delivery/results only.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
     "logical_threads": 52,
     "memory_total_bytes": 252995837952,
-    "memory_available_bytes": 132121780224,
-    "disk_available_bytes": 106360508416,
+    "memory_available_bytes": 127852519424,
+    "disk_available_bytes": 102064324608,
     "target_workers": 40,
     "memory_budget_bytes": 192000000000,
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
-    "last_observed_worker_rss_bytes": 60582326272
+    "last_observed_worker_rss_bytes": 116261593088,
+    "cpu_busy_pct_logical52": 77.20545838939074
   },
-  "updated_at": "2026-09-25T06:21:11.466681+00:00",
+  "updated_at": "2026-09-25T06:45:22.740087+00:00",
   "automation": {
     "id": "tokensimhbf-40",
     "interval_minutes": 60,
@@ -41,13 +42,13 @@
     "notify": "milestone_failure_decision_only"
   },
   "thread_cursors": {
-    "session1": "778fba5b-f0a0-4fb3-90a0-b742c1c7eb4c:17",
-    "session2": "5d6adbca-1c9d-412d-8ce7-bc7dc0443a7a:12"
+    "session1": "e2a50b47-b52d-40e4-8af3-6e5a18f94008:2",
+    "session2": "f27f2d14-4909-439a-9dcb-6b45c282a998:2"
   },
-  "last_review": "reviews/M4_RESTART_PREFIX_RECEIPT.json",
-  "last_review_disposition": "Repair production-prefix passed; scientific configurations unchanged; restart approved",
+  "last_review": "reviews/M7_CORRECTED_16CASE_INDEPENDENT_REVIEW.json",
+  "last_review_disposition": "M7 core and16 correctedcase bindings plus originalcomplete2bin pilot accepted; approved replacement pending receipt",
   "draft_manifest_file_sha256": "d4756aeb48d1bc926e2ede74b62a4bd00eb411786f78d080e2ea7e60348cf942",
-  "integrated_core_commit": "afafe30baebd8e9b07d0914426eb8bf013c87597",
+  "integrated_core_commit": "918f5f96c055ae48d8863d69b140d2f56885d814",
   "accepted_source_commits": [
     "4b9e202f4fca107122c8cdb595801841f8b7ac6f",
     "282ab13189b5c38f3191d6fd49a5f597fca1def7",
@@ -75,12 +76,12 @@
   "draft_manifest_file": "/home/kyb/HBFidea/session2/reports/b200_prefix_off_draft_v1_1_manifest.json",
   "heartbeat_observation": "2026-09-25 00:02 CST: both tasks active, no formal queue, M4/core and pipeline in progress; writer per-ID conservation/output-overwrite requirements sent",
   "pending_issues": [
-    "M7 old16 pending0 held; correctedcore accepted but residency/manifest/pilot replacement pending",
-    "Other112 off entries continue; latest40running and88pending includes16held",
-    "Prefix fullmodule accepted; actualoff selection andon proposals must be regenerated afterM7cutover",
-    "H100 core prepared, fullH100 andQPS later work stillrequired"
+    "M7 corrected16 approved; pending exact remote replacement receipt and refreshedoff128 selection",
+    "Prefix-on fullmodule accepted; bind128 against correctedM7 off baseline before formal launch",
+    "H100 core prepared; full128 formal bindings next",
+    "All384 base cases plus later adaptiveQPS remain uncompleted; latest snapshot0 fullformal results"
   ],
-  "integrated_code_commit": "afafe30baebd8e9b07d0914426eb8bf013c87597",
+  "integrated_code_commit": "2aa6beeb524aadbe78aeffa11aad6f85550559a9",
   "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
   "remote_environment": {
     "python": "3.10.12",
@@ -807,16 +808,65 @@
   "prefix_dispatch_order": "B200off pending first byP1/P2/P3; thenB200on; do not idle free slots waiting for alreadyrunning off longtails; H100later",
   "performance_next": {
     "owner": "session1",
-    "candidate_direction": "bounded shared immutable idle-transfer templates across same-structure rank fabrics; SSDdisabled preserved",
-    "source_profile": "/home/kyb/HBFidea/manager/tmp/m6_cpu_profile_20260925/prefill8.txt",
-    "acceptance": "scientific outputs/perrank state unchanged; demonstrated localCPU benefit; no livecase mutation"
+    "completed": "shared idle templates9526102 integrated918f5f9; futureversions only",
+    "review": "reviews/CPU_SHARED_IDLE_POOL_REVIEW.json",
+    "next": "QPS workload summary and adaptive selection preparation, no sweep launch"
   },
   "M7_correction": {
-    "status": "core_integrated_wait16replacement_binding",
+    "status": "corrected16_approved_wait_registration_receipt",
     "review": "reviews/M7_AND_PREFIX_CORE_INTEGRATED_REVIEW.json",
     "counterexample": "reviews/M7_INT4_BIN_SCOPE_COUNTEREXAMPLE.json",
     "held_old_cases": 16,
     "old_cases_never_started": true,
-    "on_old_selection_requires_replacement": true
+    "on_old_selection_requires_replacement": true,
+    "approval": "approvals/m7_prefix_off_540f670_bin_fix.json",
+    "code_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+    "manifest_sha256": "e9af88513f2f8f756c37f6e268c94f906cdcf3a4c0d11dba7f26bb661e9b6e66",
+    "replacement_review": "reviews/M7_CORRECTED_16CASE_INDEPENDENT_REVIEW.json"
+  },
+  "latest_user_qps_discussion": {
+    "plan": "QPS_STRATEGY.md",
+    "current_qps_node": 4,
+    "original_ten_rates_retained_as_candidates": true,
+    "next_coarse_rates": [
+      1,
+      4,
+      16
+    ],
+    "formal_sweep_started": false,
+    "base_case_count": 384,
+    "continuous_self_audited_parallel_development": true
+  },
+  "latest_compact_live_snapshot": {
+    "captured_epoch_s": 1790317738.7980723,
+    "pid": 10242,
+    "registered_current_cases": 128,
+    "states": {
+      "running": 40,
+      "pending": 88
+    },
+    "by_model_state": {
+      "M4:running": 8,
+      "M1:running": 8,
+      "M2:running": 8,
+      "M3:running": 8,
+      "M5:running": 8,
+      "M7:pending": 16,
+      "M8:pending": 16,
+      "M6:pending": 16,
+      "M1:pending": 8,
+      "M2:pending": 8,
+      "M3:pending": 8,
+      "M4:pending": 8,
+      "M5:pending": 8
+    },
+    "held_keys": 16,
+    "new_terminal": [],
+    "worker_rss_bytes": 116261593088,
+    "memory_available_bytes": 127852519424,
+    "home_free_bytes": 102064324608,
+    "cpu_busy_pct": 77.20545838939074,
+    "io_wait_pct": 0.0,
+    "max_progress_age_s": 202.8420214653015
   }
 }

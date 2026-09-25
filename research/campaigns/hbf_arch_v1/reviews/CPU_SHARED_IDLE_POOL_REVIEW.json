@@ -1,0 +1,22 @@
+{
+  "status": "accepted_future_versions_only",
+  "source_commit": "9526102dde6520e510693133479ac1c663e9d28b",
+  "manager_integration_commit": "918f5f9",
+  "focused_tests_passed": 3,
+  "test_log": "reviews/CPU_SHARED_IDLE_POOL_TESTS.log",
+  "reviewed": [
+    "full static media/link/chunk/staging/primary bus structure signature",
+    "rank-private mutable queues/planes/cursors/LRU and idle replay gate",
+    "read-only NumPy template arrays; replay does not mutate cached data",
+    "1024-entry/32MiB deep template budget; A1 SSD excluded"
+  ],
+  "precision_limit": "integer/string science exact; maximum observed float difference4.44e-16s, tests require<=1e-12s; not bitwise float equality",
+  "session_small_probe_cpu_reduction_pct": [
+    29.1,
+    29.3,
+    22.3
+  ],
+  "performance_scope": "local cold8/warm1 probes only, no fulltrace or server throughput guarantee",
+  "running_or_frozen_cases_changed": false,
+  "M7_replacement_release_retains_afafe_core_without_this_optimization": true
+}
