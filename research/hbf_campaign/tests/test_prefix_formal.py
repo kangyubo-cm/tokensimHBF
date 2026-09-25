@@ -62,7 +62,10 @@ class PrefixFormalTests(unittest.TestCase):
                 })
                 case["prefix_policy"]={
                     "comparison_interpretation":POLICY_COMPARISON_SCOPE,
-                    "prefix_kv_block_tokens":16,"internal_token_tile_tokens":16,
+                    "prefix_kv_block_tokens":16,"snapshot_boundary_tokens":16,
+                    "internal_token_tile_policy":(
+                        "not_applicable_hbm_resident" if aid=="A0" else "capacity_bounded_dynamic"),
+                    "internal_token_tile_limit_tokens":None if aid=="A0" else 1024,
                     "content_based_state_placement":True,
                     "snapshot_write_read_cost_status":"analytical_modeled",
                     "snapshot_quota_bytes_per_rank":1024,
@@ -140,12 +143,26 @@ class PrefixFormalTests(unittest.TestCase):
                          "prefix_snapshot_restores":0,
                          "prefix_snapshot_used_bytes":0,
                          "prefix_snapshot_capacity_bytes":1024,
+                         "prefix_snapshot_evictions":0,
                          "prefix_snapshot_publish_rejected":0,
                      } for i in range(8)]}
             self.assertTrue(any("lacks any state restore" in issue
                                 for issue in validate_prefix_result_fields(first,missing)))
             missing["campaign_memory_per_rank"][0]["prefix_snapshot_restores"]=1
             self.assertEqual(validate_prefix_result_fields(first,missing),[])
+            a0_case=next(c for c in cases if c["architecture"]["id"]=="A0"
+                         and c["model"]["id"]=="M1")
+            a0_result=copy.deepcopy(missing)
+            a0_result["reuse_hit_blocks"]=0
+            a0_result["reuse_hit_tokens"]=0
+            a0_result["prefix_cache_hit_rate"]=0.0
+            for rank in a0_result["campaign_memory_per_rank"]:
+                rank["prefix_snapshot_read_bytes"]=None
+                rank["prefix_snapshot_read_status"]="not_modeled_included_in_analytical_state_work"
+            self.assertEqual(validate_prefix_result_fields(a0_case,a0_result),[])
+            a0_result["campaign_memory_per_rank"][0]["prefix_snapshot_read_bytes"]=0
+            self.assertTrue(any("must be null/included" in issue
+                                for issue in validate_prefix_result_fields(a0_case,a0_result)))
 
 
 if __name__=="__main__":

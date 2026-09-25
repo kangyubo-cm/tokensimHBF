@@ -18,7 +18,7 @@
   ],
   "comparison_interpretation": "whole_prefix_serving_strategy_on_vs_off_not_isolated_prefix_hit",
   "prefix_policy_differences": [
-    "full_KV_block_and_internal_token_tile_16",
+    "full_KV_block_and_snapshot_boundary_16_with_capacity_bounded_execution_tile",
     "content_based_state_placement",
     "finite_non_KV_snapshot_quota",
     "active_ancestor_pin_retention_until_release_or_preemption",
@@ -38,6 +38,8 @@
   "effective_snapshot_quota_bytes_per_rank": 137438953472,
   "non_kv_snapshot_required": true,
   "snapshot_piece_page_bytes": 4096,
+  "internal_token_tile_policy": "capacity_bounded_dynamic",
+  "internal_token_tile_limit_tokens": 1734444,
   "snapshot_layout_samples": [
     {
       "previous_tokens": 0,
@@ -102,7 +104,9 @@
       "non_kv_snapshot_required": true,
       "effective_snapshot_quota_bytes": 137438953472,
       "snapshot_backing_tier": "ssd",
-      "snapshot_piece_page_bytes": 4096
+      "snapshot_piece_page_bytes": 4096,
+      "internal_token_tile_policy": "capacity_bounded_dynamic",
+      "internal_token_tile_limit_tokens": 1734444
     },
     {
       "rank_id": 1,
@@ -111,7 +115,9 @@
       "non_kv_snapshot_required": true,
       "effective_snapshot_quota_bytes": 137438953472,
       "snapshot_backing_tier": "ssd",
-      "snapshot_piece_page_bytes": 4096
+      "snapshot_piece_page_bytes": 4096,
+      "internal_token_tile_policy": "capacity_bounded_dynamic",
+      "internal_token_tile_limit_tokens": 1734444
     },
     {
       "rank_id": 2,
@@ -120,7 +126,9 @@
       "non_kv_snapshot_required": true,
       "effective_snapshot_quota_bytes": 137438953472,
       "snapshot_backing_tier": "ssd",
-      "snapshot_piece_page_bytes": 4096
+      "snapshot_piece_page_bytes": 4096,
+      "internal_token_tile_policy": "capacity_bounded_dynamic",
+      "internal_token_tile_limit_tokens": 1734444
     },
     {
       "rank_id": 3,
@@ -129,7 +137,9 @@
       "non_kv_snapshot_required": true,
       "effective_snapshot_quota_bytes": 137438953472,
       "snapshot_backing_tier": "ssd",
-      "snapshot_piece_page_bytes": 4096
+      "snapshot_piece_page_bytes": 4096,
+      "internal_token_tile_policy": "capacity_bounded_dynamic",
+      "internal_token_tile_limit_tokens": 1734444
     },
     {
       "rank_id": 4,
@@ -138,7 +148,9 @@
       "non_kv_snapshot_required": true,
       "effective_snapshot_quota_bytes": 137438953472,
       "snapshot_backing_tier": "ssd",
-      "snapshot_piece_page_bytes": 4096
+      "snapshot_piece_page_bytes": 4096,
+      "internal_token_tile_policy": "capacity_bounded_dynamic",
+      "internal_token_tile_limit_tokens": 1734444
     },
     {
       "rank_id": 5,
@@ -147,7 +159,9 @@
       "non_kv_snapshot_required": true,
       "effective_snapshot_quota_bytes": 137438953472,
       "snapshot_backing_tier": "ssd",
-      "snapshot_piece_page_bytes": 4096
+      "snapshot_piece_page_bytes": 4096,
+      "internal_token_tile_policy": "capacity_bounded_dynamic",
+      "internal_token_tile_limit_tokens": 1734444
     },
     {
       "rank_id": 6,
@@ -156,7 +170,9 @@
       "non_kv_snapshot_required": true,
       "effective_snapshot_quota_bytes": 137438953472,
       "snapshot_backing_tier": "ssd",
-      "snapshot_piece_page_bytes": 4096
+      "snapshot_piece_page_bytes": 4096,
+      "internal_token_tile_policy": "capacity_bounded_dynamic",
+      "internal_token_tile_limit_tokens": 1734444
     },
     {
       "rank_id": 7,
@@ -165,7 +181,9 @@
       "non_kv_snapshot_required": true,
       "effective_snapshot_quota_bytes": 137438953472,
       "snapshot_backing_tier": "ssd",
-      "snapshot_piece_page_bytes": 4096
+      "snapshot_piece_page_bytes": 4096,
+      "internal_token_tile_policy": "capacity_bounded_dynamic",
+      "internal_token_tile_limit_tokens": 1734444
     }
   ],
   "evidence_grade": "D_analytical_state_geometry_and_quota_not_measured"

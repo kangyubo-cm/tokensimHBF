@@ -209,9 +209,14 @@ def build_prefix_on_manifest(
         }
         obs = case["required_observability"]
         obs["status"] = "frozen"
-        for name in ("prefix_snapshot_write_bytes", "prefix_snapshot_padding_write_bytes",
-                     "prefix_snapshot_read_bytes", "prefix_snapshot_restores",
-                     "prefix_snapshot_used_bytes", "prefix_snapshot_capacity_bytes"):
+        required_counters = [
+            "prefix_snapshot_write_bytes", "prefix_snapshot_padding_write_bytes",
+            "prefix_snapshot_restores", "prefix_snapshot_used_bytes",
+            "prefix_snapshot_capacity_bytes", "prefix_snapshot_evictions",
+        ]
+        if aid != "A0":
+            required_counters.append("prefix_snapshot_read_bytes")
+        for name in required_counters:
             if name not in obs["counter_names"]:
                 obs["counter_names"].append(name)
         if "prefix_state_snapshot" not in obs["required_capabilities"]:
@@ -219,7 +224,9 @@ def build_prefix_on_manifest(
         case["prefix_policy"] = {
             "comparison_interpretation": POLICY_COMPARISON_SCOPE,
             "prefix_kv_block_tokens": 16,
-            "internal_token_tile_tokens": 16,
+            "snapshot_boundary_tokens": 16,
+            "internal_token_tile_policy": ledger["internal_token_tile_policy"],
+            "internal_token_tile_limit_tokens": ledger["internal_token_tile_limit_tokens"],
             "content_based_state_placement": True,
             "snapshot_write_read_cost_status": "analytical_modeled",
             "snapshot_quota_bytes_per_rank": ledger["effective_snapshot_quota_bytes_per_rank"],

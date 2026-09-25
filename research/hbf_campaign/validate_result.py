@@ -90,8 +90,8 @@ def validate_prefix_result_fields(case: dict[str, Any], result: dict[str, Any]) 
         rank = row.get("rank")
         values = {}
         for field in ("prefix_snapshot_write_bytes", "prefix_snapshot_padding_write_bytes",
-                      "prefix_snapshot_read_bytes", "prefix_snapshot_restores",
-                      "prefix_snapshot_used_bytes", "prefix_snapshot_capacity_bytes",
+                      "prefix_snapshot_restores", "prefix_snapshot_used_bytes",
+                      "prefix_snapshot_capacity_bytes", "prefix_snapshot_evictions",
                       "prefix_snapshot_publish_rejected"):
             value = row.get(field)
             if (not isinstance(value, (int, float)) or isinstance(value, bool)
@@ -99,6 +99,20 @@ def validate_prefix_result_fields(case: dict[str, Any], result: dict[str, Any]) 
                 errors.append(f"rank {rank} lacks nonnegative {field}")
             else:
                 values[field] = value
+        read_bytes = row.get("prefix_snapshot_read_bytes")
+        if case["architecture"]["id"] == "A0":
+            if case["model"]["id"] in {"M1", "M2", "M3", "M4", "M5", "M6"}:
+                if (read_bytes is not None
+                        or row.get("prefix_snapshot_read_status")
+                           != "not_modeled_included_in_analytical_state_work"):
+                    errors.append(f"rank {rank} A0 non-KV snapshot read must be null/included")
+            elif (read_bytes != 0
+                  or row.get("prefix_snapshot_read_status") != "not_applicable_kv_only"):
+                errors.append(f"rank {rank} A0 KV-only snapshot read status differs")
+        elif (not isinstance(read_bytes, (int, float))
+              or isinstance(read_bytes, bool)
+              or not math.isfinite(read_bytes) or read_bytes < 0):
+            errors.append(f"rank {rank} lacks nonnegative prefix_snapshot_read_bytes")
         if (values.get("prefix_snapshot_used_bytes", 0)
                 > values.get("prefix_snapshot_capacity_bytes", -1)):
             errors.append(f"rank {rank} prefix snapshot quota exceeded")

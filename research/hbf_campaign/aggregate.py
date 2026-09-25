@@ -12,6 +12,7 @@ from typing import Any, Iterable
 import pyarrow.parquet as pq
 
 from .contracts.schema import task_run_key, validate_manifest
+from .prefix_formal import PREFIX_ON_SCHEMA_VERSION, validate_prefix_on_manifest
 from .trace_plan import sha256_file
 
 
@@ -119,6 +120,15 @@ def _summarize_attempt(attempt: Path, case: dict[str, Any]) -> dict[str, Any]:
             "snapshot_padding_write_bytes_all_ranks":
                 total("prefix_snapshot_padding_write_bytes"),
             "snapshot_read_bytes_all_ranks": total("prefix_snapshot_read_bytes"),
+            "snapshot_read_status": (
+                "not_modeled_included_in_analytical_state_work"
+                if case.get("architecture", {}).get("id") == "A0"
+                and case.get("model", {}).get("id") in {"M1", "M2", "M3", "M4", "M5", "M6"}
+                else "not_applicable_kv_only"
+                if case.get("architecture", {}).get("id") == "A0"
+                else "modeled" if total("prefix_snapshot_read_bytes") is not None
+                else "not_modeled_missing_counter"
+            ),
             "snapshot_restores_all_ranks": total("prefix_snapshot_restores"),
             "snapshot_used_bytes_at_end_all_ranks": total("prefix_snapshot_used_bytes"),
             "snapshot_capacity_bytes_all_ranks": total("prefix_snapshot_capacity_bytes"),
@@ -276,9 +286,12 @@ def summarize_campaign(*, manifest_file: Path, results_root: Path,
                        review_dir: Path) -> dict[str, Any]:
     manifest_sha = sha256_file(manifest_file)
     manifest = _read(manifest_file)
-    problems = validate_manifest(manifest)
+    is_prefix_on = manifest.get("schema_version") == PREFIX_ON_SCHEMA_VERSION
+    problems = (validate_prefix_on_manifest(manifest)
+                if is_prefix_on else validate_manifest(manifest))
     if problems:
         raise ValueError("invalid 128-case manifest: " + "; ".join(problems[:10]))
+    ready_ids = set(manifest.get("formal_ready_case_ids") or ()) if is_prefix_on else None
     cells = []
     for case in manifest["cases"]:
         cid = case["case_id"]
@@ -294,8 +307,12 @@ def summarize_campaign(*, manifest_file: Path, results_root: Path,
             "attempts": [p.name for p in attempts], "metrics": None,
         }
         if not attempts:
-            entry["state"] = ("configuration_pending" if case["capability"]["state"] != "supported"
-                              else "not_run")
+            entry["state"] = (
+                "configuration_pending"
+                if case["capability"]["state"] != "supported"
+                or is_prefix_on and cid not in ready_ids
+                else "not_run"
+            )
         else:
             review_file = review_dir / f"{key}.json"
             if len(attempts) > 1:

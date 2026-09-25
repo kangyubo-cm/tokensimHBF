@@ -20,6 +20,12 @@ sys.path.insert(0,str(REPO/"tokensim-hbf"))
 from TokenSim.config.cache_config import CacheConfig
 from TokenSim.config.parallel_config import ParallelConfig
 from TokenSim.hardware import HardwareContext
+from TokenSim.hardware.campaign_memory import HbfSramMemorySystem, MemorySystemProfile
+from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
+from TokenSim.hardware.sparse_moe_memory import SparseMoeMemorySystem
+from TokenSim.hardware.ced_engram_memory import CEDEngramMemorySystem
+from TokenSim.hardware.mla_moe_memory import MLAMoeMemorySystem
+from TokenSim.hardware.dense_attention_memory import DenseAttentionMemorySystem
 from TokenSim.hardware.prefix_state import (requires_prefix_snapshot,
                                             snapshot_layout,snapshot_pieces)
 from research.hbf_campaign.prefix_actual import load_current_approved_off_sources
@@ -32,6 +38,12 @@ PROFILES={
  "A3":"a3_b200_h3_hbm_hbf_prefix_on_v1.json",
 }
 COMPARISON="whole_prefix_serving_strategy_on_vs_off_not_isolated_prefix_hit"
+FINITE_CLASS={
+ "M1":HybridMoeMemorySystem,"M2":HybridMoeMemorySystem,
+ "M3":HybridMoeMemorySystem,"M4":HbfSramMemorySystem,
+ "M5":SparseMoeMemorySystem,"M6":CEDEngramMemorySystem,
+ "M7":MLAMoeMemorySystem,"M8":DenseAttentionMemorySystem,
+}
 
 
 def sha(path):
@@ -75,6 +87,22 @@ def bundle_for_group(mid,aid,selected,context):
  if needed and cache.prefix_snapshot_capacity_bytes<=0:
   raise ValueError(f"{mid}:{aid} non-KV state lacks finite quota")
  page=0 if aid=="A0" else 4096
+ if aid=="A0":
+  internal_tile_policy="not_applicable_hbm_resident"
+  internal_tile_limit=None
+ else:
+  finite_profile=MemorySystemProfile.from_file(profile_file)
+  memory_class=FINITE_CLASS[mid]
+  if memory_class is HbfSramMemorySystem:
+   memory=memory_class(finite_profile,model,device,
+                       tensor_parallel_size=1,pipeline_parallel_size=1)
+  else:
+   memory=memory_class(finite_profile,model,device,
+                       tensor_parallel_size=tp,tp_rank=0)
+  internal_tile_policy="capacity_bounded_dynamic"
+  internal_tile_limit=memory._max_token_tile()
+  if internal_tile_limit<1:
+   raise ValueError(f"{mid}:{aid} finite internal tile is empty")
  samples=[]
  for previous,tokens in ((0,16),(16,32)):
   layout=snapshot_layout(model,cache,tokens,previous)
@@ -101,6 +129,8 @@ def bundle_for_group(mid,aid,selected,context):
    "snapshot_backing_tier":(
        "hbm" if aid=="A0" else "ssd" if aid=="A1" else "hbf"),
    "snapshot_piece_page_bytes":page,
+   "internal_token_tile_policy":internal_tile_policy,
+   "internal_token_tile_limit_tokens":internal_tile_limit,
  } for i in range(8)]
  return {
   "schema_version":"hbf-prefix-on-residency-overlay-v1",
@@ -119,7 +149,7 @@ def bundle_for_group(mid,aid,selected,context):
   "base_off_manifest_file_sha256s":sorted(off_sha),
   "comparison_interpretation":COMPARISON,
   "prefix_policy_differences":[
-      "full_KV_block_and_internal_token_tile_16",
+      "full_KV_block_and_snapshot_boundary_16_with_capacity_bounded_execution_tile",
       "content_based_state_placement",
       "finite_non_KV_snapshot_quota",
       "active_ancestor_pin_retention_until_release_or_preemption",
@@ -132,6 +162,8 @@ def bundle_for_group(mid,aid,selected,context):
   "effective_snapshot_quota_bytes_per_rank":cache.prefix_snapshot_capacity_bytes,
   "non_kv_snapshot_required":needed,
   "snapshot_piece_page_bytes":page,
+  "internal_token_tile_policy":internal_tile_policy,
+  "internal_token_tile_limit_tokens":internal_tile_limit,
   "snapshot_layout_samples":samples,
   "tp":tp,"dp":dp,"pp":1,"ep":1,
   "ranks":rank_rows,

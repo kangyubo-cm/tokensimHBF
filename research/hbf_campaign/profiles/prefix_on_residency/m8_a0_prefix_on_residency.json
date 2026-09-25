@@ -18,7 +18,7 @@
   ],
   "comparison_interpretation": "whole_prefix_serving_strategy_on_vs_off_not_isolated_prefix_hit",
   "prefix_policy_differences": [
-    "full_KV_block_and_internal_token_tile_16",
+    "full_KV_block_and_snapshot_boundary_16_with_capacity_bounded_execution_tile",
     "content_based_state_placement",
     "finite_non_KV_snapshot_quota",
     "active_ancestor_pin_retention_until_release_or_preemption",
@@ -33,6 +33,8 @@
   "effective_snapshot_quota_bytes_per_rank": 0,
   "non_kv_snapshot_required": false,
   "snapshot_piece_page_bytes": 0,
+  "internal_token_tile_policy": "not_applicable_hbm_resident",
+  "internal_token_tile_limit_tokens": null,
   "snapshot_layout_samples": [
     {
       "previous_tokens": 0,
@@ -87,7 +89,9 @@
       "non_kv_snapshot_required": false,
       "effective_snapshot_quota_bytes": 0,
       "snapshot_backing_tier": "hbm",
-      "snapshot_piece_page_bytes": 0
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
     },
     {
       "rank_id": 1,
@@ -96,7 +100,9 @@
       "non_kv_snapshot_required": false,
       "effective_snapshot_quota_bytes": 0,
       "snapshot_backing_tier": "hbm",
-      "snapshot_piece_page_bytes": 0
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
     },
     {
       "rank_id": 2,
@@ -105,7 +111,9 @@
       "non_kv_snapshot_required": false,
       "effective_snapshot_quota_bytes": 0,
       "snapshot_backing_tier": "hbm",
-      "snapshot_piece_page_bytes": 0
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
     },
     {
       "rank_id": 3,
@@ -114,7 +122,9 @@
       "non_kv_snapshot_required": false,
       "effective_snapshot_quota_bytes": 0,
       "snapshot_backing_tier": "hbm",
-      "snapshot_piece_page_bytes": 0
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
     },
     {
       "rank_id": 4,
@@ -123,7 +133,9 @@
       "non_kv_snapshot_required": false,
       "effective_snapshot_quota_bytes": 0,
       "snapshot_backing_tier": "hbm",
-      "snapshot_piece_page_bytes": 0
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
     },
     {
       "rank_id": 5,
@@ -132,7 +144,9 @@
       "non_kv_snapshot_required": false,
       "effective_snapshot_quota_bytes": 0,
       "snapshot_backing_tier": "hbm",
-      "snapshot_piece_page_bytes": 0
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
     },
     {
       "rank_id": 6,
@@ -141,7 +155,9 @@
       "non_kv_snapshot_required": false,
       "effective_snapshot_quota_bytes": 0,
       "snapshot_backing_tier": "hbm",
-      "snapshot_piece_page_bytes": 0
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
     },
     {
       "rank_id": 7,
@@ -150,7 +166,9 @@
       "non_kv_snapshot_required": false,
       "effective_snapshot_quota_bytes": 0,
       "snapshot_backing_tier": "hbm",
-      "snapshot_piece_page_bytes": 0
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
     }
   ],
   "evidence_grade": "D_analytical_state_geometry_and_quota_not_measured"

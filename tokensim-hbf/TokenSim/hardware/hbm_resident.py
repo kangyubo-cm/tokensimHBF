@@ -85,6 +85,7 @@ class HBMResidentMemorySystem:
                       "hbm_logical_write_bytes": 0,
                       "kv_persistent_write_bytes": 0,
                       "prefix_snapshot_write_bytes": 0,
+                      "prefix_snapshot_padding_write_bytes": 0,
                       "prefix_snapshot_restores": 0,
                       "prefix_snapshot_publish_rejected": 0,
                       "peak_resident_bytes": self.weight_bytes,
@@ -407,6 +408,9 @@ class HBMResidentMemorySystem:
                             "source_id": self.profile.source_id,
                             "measurement_semantics": "cumulative_snapshot",
                             "counters": {**self.stats,
+                                         "prefix_snapshot_used_bytes": self.prefix_store.used_bytes,
+                                         "prefix_snapshot_capacity_bytes": self.prefix_store.capacity_bytes,
+                                         "prefix_snapshot_evictions": self.prefix_store.evictions,
                                          "unique_full_kv_resident_bytes": kv_resident,
                                          "hbm_resident_bytes": resident,
                                          "hbm_capacity_bytes": self.capacity_bytes}},
@@ -445,6 +449,17 @@ class HBMResidentMemorySystem:
             "hbm_cached_or_active_full_kv_bytes": cached_or_active_kv,
             "prefix_snapshot_used_bytes": self.prefix_store.used_bytes,
             "prefix_snapshot_capacity_bytes": self.prefix_store.capacity_bytes,
+            "prefix_snapshot_evictions": self.prefix_store.evictions,
+            "prefix_snapshot_read_bytes": (
+                None if self.cache_config.prefix_caching and self.prefix_snapshot_required
+                else 0
+            ),
+            "prefix_snapshot_read_status": (
+                "not_modeled_included_in_analytical_state_work"
+                if self.cache_config.prefix_caching and self.prefix_snapshot_required
+                else "not_applicable_kv_only"
+                if self.cache_config.prefix_caching else "disabled_prefix_off"
+            ),
             "hbm_current_resident_bytes": (
                 self.weight_bytes + active_state + cached_or_active_kv
                 + self.prefix_store.used_bytes

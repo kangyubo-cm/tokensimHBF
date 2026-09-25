@@ -49,7 +49,7 @@ def validate_prefix_on_case(case: dict[str, Any], *, formal: bool = False) -> li
     policy = case.get("prefix_policy") or {}
     if (policy.get("comparison_interpretation") != POLICY_COMPARISON_SCOPE
             or policy.get("prefix_kv_block_tokens") != 16
-            or policy.get("internal_token_tile_tokens") != 16
+            or policy.get("snapshot_boundary_tokens") != 16
             or policy.get("content_based_state_placement") is not True
             or policy.get("snapshot_write_read_cost_status") != "analytical_modeled"
             or policy.get("retention_policy") != "active_ancestor_pinned_until_release_or_preemption"
@@ -57,6 +57,14 @@ def validate_prefix_on_case(case: dict[str, Any], *, formal: bool = False) -> li
             or policy.get("snapshot_quota_bytes_per_rank", 0) < 0):
         errors.append("whole prefix-serving policy description incomplete")
     aid = case.get("architecture", {}).get("id")
+    if aid == "A0":
+        if (policy.get("internal_token_tile_policy") != "not_applicable_hbm_resident"
+                or policy.get("internal_token_tile_limit_tokens") is not None):
+            errors.append("A0 has no finite internal execution tile")
+    elif (policy.get("internal_token_tile_policy") != "capacity_bounded_dynamic"
+          or not isinstance(policy.get("internal_token_tile_limit_tokens"), int)
+          or policy["internal_token_tile_limit_tokens"] < 1):
+        errors.append("finite A1/A2/A3 execution tile must use actual capacity limit")
     if policy.get("snapshot_piece_page_alignment_bytes") != (0 if aid == "A0" else 4096):
         errors.append("prefix snapshot piece page geometry differs from architecture")
     restore = case.get("prefix_restore") or {}
