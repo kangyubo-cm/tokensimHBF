@@ -66,6 +66,13 @@ class HBMResidentA0Test(unittest.TestCase):
         self.assertEqual(snapshot["hbm_array_total_service_bytes"],
                          system.array.logical_bytes)
         self.assertNotIn("physical_page_read_bytes", snapshot)
+        result = system.process_step(
+            [Request(4, 1, 1, block_size=16)], 1.0, 0.0,
+            step_report={"prefill_tokens": 1, "activation_bytes": 32},
+        )
+        self.assertTrue(all(row["busy_time_semantics"] == "per_resource"
+                            for row in result["resource_events"]
+                            if row["resource_kind"] == "hbm_array"))
 
     def test_all_eight_selected_models_fit_a_causal_a0_step(self):
         profile = HBMResidentProfile.from_file(
