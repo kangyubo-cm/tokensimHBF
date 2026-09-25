@@ -154,6 +154,20 @@ class WriterTests(unittest.TestCase):
                          produced_output_tokens=1))
             writer.close(terminal_status="succeeded")
             rows = pq.read_table(output / "counters.parquet").to_pylist()
+            original_snapshot = {
+                "phase": "decode", "status": "modeled",
+                "source_id": "hbf-analytical-v1",
+                "measurement_semantics": "cumulative_snapshot",
+                "counters": {"hbf_read_bytes": 4096,
+                             "media_queue_wait_s": 0.25,
+                             "hbf_page_reads": 1},
+            }
+            snapshot_bytes = json.dumps(
+                original_snapshot, ensure_ascii=False, separators=(",", ":"),
+                allow_nan=False,
+            ).encode()
+            self.assertEqual([row["payload_json"].encode() for row in rows],
+                             [snapshot_bytes] * 3)
             values = {row["name"]: (row["value"], row["unit"]) for row in rows}
             self.assertEqual(values, {"hbf_read_bytes": (4096.0, "bytes"),
                                       "media_queue_wait_s": (0.25, "seconds"),
