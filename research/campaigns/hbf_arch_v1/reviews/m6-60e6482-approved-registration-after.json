@@ -1,0 +1,312 @@
+{
+  "captured_epoch_s": 1790307198.5005417,
+  "approval_id": "m6-prefix-off-60e6482-physical-fix-20260925-01",
+  "manifest_sha256": "cbc0e0dbf034a39d7c2c11516d5fa98d6cf18d662fc84880772cac59b1e28c36",
+  "registry_sha256_before": "071334bae9d0249f0a339fb6d8b030c4d0980456ab66e7a5065fa0ad70a0d1c6",
+  "registry_sha256_after": "fcffa69690c4d1f582cbaff3a2d961637ad277ef9c4ffae10bf61960dff6e72b",
+  "dispatcher_pid_before_after": [
+    10242,
+    10242
+  ],
+  "dispatcher_start_ticks_before_after": [
+    111397686,
+    111397686
+  ],
+  "queue_counts": {
+    "blocked": 1072,
+    "running": 40,
+    "superseded_unstarted": 8,
+    "pending": 32
+  },
+  "old_attempted_case_count": 48,
+  "old_cases_restarted": [],
+  "old_running_before": 40,
+  "old_running_identity_or_natural_terminal": [
+    {
+      "case_id": "b200-off-p1-m4-a2-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    }
+  ],
+  "old_natural_terminal_since_before": [],
+  "terminal_attempt_counts_current_including_historical": {
+    "M4": {
+      "failed": 8
+    }
+  },
+  "M6_approved_cases": [
+    {
+      "case_id": "b200-off-p1-m6-a2-tracea-q4",
+      "run_key": "91d799e815380149a14902d1b45e838315ded76e5df2af56180a483a19e627a9",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "d15edeafd45118c07eb78a8aa6f9fbd0ac7aad673d4fc99445c1112fe10cb6fa"
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-tracea-q4",
+      "run_key": "74dcfeca2159af2850434df0dcda1c85aa87c66a44d1abff1cb0bcc9e6d8d3dc",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "8cc6cf545a88e4f397b656015286ecbc389529c0c3273577f60910f3a0e5166d"
+    },
+    {
+      "case_id": "b200-off-p1-m6-a2-thinking-q4",
+      "run_key": "f536ecbf334fa27d645b2ec970fe414797c0f94feaa03e35922017c2d08aaadb",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "8de10871946ba9a93f097d63f91f789d0d76a4ff8880e0f00047eb2be48990c9"
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-thinking-q4",
+      "run_key": "15129e12f1c976f6eab436394b30ff6a5187cbafc61a040349ce5716218c94fa",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "c4b82b9c6055b19c1be21194b89e6ab7b159628a9c8aff0fe6482f8dc1a5723d"
+    },
+    {
+      "case_id": "b200-off-p1-m6-a2-coder-q4",
+      "run_key": "e5266e1dacfc03b290c081ef5e6d654d9abe3904e9e306507272b6897abb4fdf",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "77d52be996fa095ca846bc259c0bb761d70904210e48a34005b6c3591ba21648"
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-coder-q4",
+      "run_key": "1b59631f9f7c64bcff3fee2917dbad7755a30f90f029683a70dcaabce53fe6f7",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "11b20f0a5e9e065386215a98d5f630a1ff8024749bbf2f8d313cd81b59d36af0"
+    },
+    {
+      "case_id": "b200-off-p1-m6-a2-traceb-q4",
+      "run_key": "dbf64ef0e5441e271ce4b33dbc2fd7c159d7384e0f54d8e88df64eec21ebef0c",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "39386870febbbed71574adbb1afca487603f35802598155874c51b586bd04cc8"
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-traceb-q4",
+      "run_key": "29ba26b2bbff42f39af7692ada333fe25cfefeaffcfedda8eb76aa7415a1d9bb",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "5f5cec59c7a97560c3a6142140bd027920b448b565e6d3c07c9643fe0bd73680"
+    }
+  ],
+  "M6_status_counts": {
+    "pending": 8,
+    "running": 0
+  },
+  "worker_signal_sent": false,
+  "dispatcher_restarted": false
+}

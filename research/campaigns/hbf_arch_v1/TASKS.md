@@ -4,8 +4,8 @@
 
 ## 当前运行与审批
 
-- 唯一服务器 dispatcher：PID10242，代码 f128157；上限40单线程worker。最近03:53UTC确认40 running、24 pending，所有40个progress更新，无新正式完整结果。M1–M5各8个运行；修正版M6及M7/M8各8个排队。
-- 共64个逻辑HBF case已经登记；A0另32个已完成科学配置批准，待准确远端release/输入文件验证后登记，因此96个获批不等于96个已运行。
+- 唯一服务器 dispatcher：PID10242，代码 f128157；上限40单线程worker。A0登记后确认40 running、56 pending，所有40个progress更新，无新正式完整结果。M1–M5各8个运行；修正版M6及M7/M8各8个排队。
+- 64个HBF和32个A0共96个逻辑case已经登记；仍未有完整正式case被验收，登记不等于实验完成。
 - M6旧792e72a八个runkey均未运行，已被60e6482修正版替代并标superseded_unstarted。M3旧7e版本同样仅为未运行历史。不能重复计数或重新启动。
 - A0批准：代码6fb23f3，manifest c54b5f74f7b4a0182e8cfe8678b932e08be73469ae13fa37dad3592f2c18b64d，approvals/a0_prefix_off_6fb23f3.json。M1–M6共24个P2，M7/M8共8个P3。远端前置验证通过后无需再次等批准。
 - 服务器所有任务文件在/home/kyb/HBFidea；旧/mnt记录仅历史。内存预算192GB、hostfree48GB、home磁盘底线20GiB；不改驱动、不动他人任务/HBFstudy。
@@ -13,7 +13,7 @@
 ## 当前分工
 
 - session1（gpt-6-sol，max）：修复prefix-on快照后备存储owner与按需恢复位置不一致，涵盖recurrent/window/compressor/压缩history；在独立worktree从96f437e整理干净prefix-only模块。交付配置变化清单，尤其KV tile16与旧1024的独立影响。只对变更路径测试，勿重做全模型旧检查。
-- session2（gpt-6-sol，max）：唯一服务器队列；完成A0上传/准确文件验证/原子登记，取回M6缺失的注册receipt。并行准备A1八模型×四trace的账本/配置和一个必要原始完整request功能pilot，代码96f437e；继续prefix配对绑定接口。
+- session2（gpt-6-sol，max）：唯一服务器队列；A0登记与M6 receipt取回已经完成。继续准备A1八模型×四trace的账本/配置和一个必要原始完整request功能pilot，代码96f437e；继续prefix配对绑定接口。
 - manager：只对完整新模块、真实缺陷与新完整结果集中复核；已通过且未变证据复用。保持Git/current入口准确，逐个完整case双重结果审核。
 - 本机只用4核心：session1 CPU0,2，session2 CPU4,6；manager复用此池，各进程OMP/BLAS单线程。服务器计算时继续开发，不另开工作会话。
 
@@ -41,3 +41,5 @@
 经理提交1913a16精简MemoryFabric idle-template，只复制/回放参与当前传输的存储栈，并缓存平面索引。三个局部cold8/warm1探针的延迟、资源事件和所有rank快照逐字节一致，24相关检查通过；单次本机前后样本耗时降低约16–24%，不外推完整trace速度。冻结实验不改，不为此重启case；A1关闭该模板路径。
 
 A1配置/账本生成器fa2a0dc已经理集成d841d6d并通过7项合同检查；原traceA row46完整68输入/10输出/10步的8rank SSD/PCIe/HBM事件与32个HBM partition峰值独立核对通过。只待不影响数值的SSD capability标签更正和32case最终绑定，不重跑该数值pilot。
+
+Prefix f56f653已修正物理owner；经理发现并复现活跃请求的压缩history引用在snapshot LRU驱逐后丢失后备来源，需补生命周期与piece offset物理页计量。A0/HBF/SSD均按真实引用或显式复制处理，不能免费恢复已释放的history。
