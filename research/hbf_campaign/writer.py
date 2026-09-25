@@ -171,15 +171,15 @@ class CampaignWriter:
             self.counts[kind] += 1
             return
         if kind == "counter" and isinstance(payload.get("counters"), dict):
+            snapshot_json = json.dumps(payload, ensure_ascii=False,
+                                       separators=(",", ":"), allow_nan=False)
             for name, value in payload["counters"].items():
                 unit = ("bytes" if "bytes" in name else "seconds" if name.endswith("_s")
                         else "count")
                 expanded = {**event, "payload": {**payload, "name": name,
                                                    "value": value, "unit": unit}}
-                row = self._row(kind, expanded)
-                # Keep the original cumulative snapshot visible on every row.
-                row["payload_json"] = json.dumps(payload, ensure_ascii=False,
-                                                  separators=(",", ":"), allow_nan=False)
+                # Every expanded row keeps the identical original snapshot bytes.
+                row = self._row(kind, expanded, payload_json=snapshot_json)
                 self.buffers[kind].append(row)
                 if len(self.buffers[kind]) >= self.batch_rows:
                     self._flush(kind)
@@ -226,12 +226,15 @@ class CampaignWriter:
         self.operator_groups.clear()
 
     @staticmethod
-    def _row(kind: str, event: dict[str, Any]) -> dict[str, Any]:
+    def _row(kind: str, event: dict[str, Any],
+             *, payload_json: str | None = None) -> dict[str, Any]:
         payload = event["payload"]
         row: dict[str, Any] = {
             "sequence": event["sequence"], "sim_time_s": event["sim_time_s"],
             "replica_id": event.get("replica_id"), "rank_id": event.get("rank_id"),
-            "payload_json": json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False),
+            "payload_json": (payload_json if payload_json is not None else
+                             json.dumps(payload, ensure_ascii=False,
+                                        separators=(",", ":"), allow_nan=False)),
         }
         if kind in ("request_arrival", "request_final"):
             row["request_id"] = int(payload["id"])
