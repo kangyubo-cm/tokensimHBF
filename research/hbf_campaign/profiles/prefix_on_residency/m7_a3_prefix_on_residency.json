@@ -12,9 +12,9 @@
   "cluster_profile_sha256": "17aaff0dff53961e2fe475d4db94ff848999e4092e24f32784a15e27c9bef8c9",
   "prefix_memory_profile_file": "tokensim-hbf/data/memory_systems/hbf_arch_v1/a3_b200_h3_hbm_hbf_prefix_on_v1.json",
   "prefix_memory_profile_sha256": "b44867a63a8267ad72e4e06aaab12b8552ec47bf3020579ef90548e42cb45295",
-  "base_off_ledger_sha256": "e2fda4ff750c51487dbc51cb316e6d5f6e7cc99113434168f157488f323b4736",
+  "base_off_ledger_sha256": "0cfd4e47cf0e9f29f61dfbad9e60208fb278b078661b98d3b6b72ae74e1c69be",
   "base_off_manifest_file_sha256s": [
-    "30354376347c23cbe7df2c176451cff7bdb53646c03bd813ccc9644b9020a5a5"
+    "e9af88513f2f8f756c37f6e268c94f906cdcf3a4c0d11dba7f26bb661e9b6e66"
   ],
   "comparison_interpretation": "whole_prefix_serving_strategy_on_vs_off_not_isolated_prefix_hit",
   "prefix_policy_differences": [
@@ -34,7 +34,7 @@
   "non_kv_snapshot_required": false,
   "snapshot_piece_page_bytes": 4096,
   "internal_token_tile_policy": "capacity_bounded_dynamic",
-  "internal_token_tile_limit_tokens": 1359872,
+  "internal_token_tile_limit_tokens": 1359761,
   "snapshot_layout_samples": [
     {
       "previous_tokens": 0,
@@ -91,7 +91,7 @@
       "snapshot_backing_tier": "hbf",
       "snapshot_piece_page_bytes": 4096,
       "internal_token_tile_policy": "capacity_bounded_dynamic",
-      "internal_token_tile_limit_tokens": 1359872
+      "internal_token_tile_limit_tokens": 1359761
     },
     {
       "rank_id": 1,
@@ -102,7 +102,7 @@
       "snapshot_backing_tier": "hbf",
       "snapshot_piece_page_bytes": 4096,
       "internal_token_tile_policy": "capacity_bounded_dynamic",
-      "internal_token_tile_limit_tokens": 1359872
+      "internal_token_tile_limit_tokens": 1359761
     },
     {
       "rank_id": 2,
@@ -113,7 +113,7 @@
       "snapshot_backing_tier": "hbf",
       "snapshot_piece_page_bytes": 4096,
       "internal_token_tile_policy": "capacity_bounded_dynamic",
-      "internal_token_tile_limit_tokens": 1359872
+      "internal_token_tile_limit_tokens": 1359761
     },
     {
       "rank_id": 3,
@@ -124,7 +124,7 @@
       "snapshot_backing_tier": "hbf",
       "snapshot_piece_page_bytes": 4096,
       "internal_token_tile_policy": "capacity_bounded_dynamic",
-      "internal_token_tile_limit_tokens": 1359872
+      "internal_token_tile_limit_tokens": 1359761
     },
     {
       "rank_id": 4,
@@ -135,7 +135,7 @@
       "snapshot_backing_tier": "hbf",
       "snapshot_piece_page_bytes": 4096,
       "internal_token_tile_policy": "capacity_bounded_dynamic",
-      "internal_token_tile_limit_tokens": 1359872
+      "internal_token_tile_limit_tokens": 1359761
     },
     {
       "rank_id": 5,
@@ -146,7 +146,7 @@
       "snapshot_backing_tier": "hbf",
       "snapshot_piece_page_bytes": 4096,
       "internal_token_tile_policy": "capacity_bounded_dynamic",
-      "internal_token_tile_limit_tokens": 1359872
+      "internal_token_tile_limit_tokens": 1359761
     },
     {
       "rank_id": 6,
@@ -157,7 +157,7 @@
       "snapshot_backing_tier": "hbf",
       "snapshot_piece_page_bytes": 4096,
       "internal_token_tile_policy": "capacity_bounded_dynamic",
-      "internal_token_tile_limit_tokens": 1359872
+      "internal_token_tile_limit_tokens": 1359761
     },
     {
       "rank_id": 7,
@@ -168,7 +168,7 @@
       "snapshot_backing_tier": "hbf",
       "snapshot_piece_page_bytes": 4096,
       "internal_token_tile_policy": "capacity_bounded_dynamic",
-      "internal_token_tile_limit_tokens": 1359872
+      "internal_token_tile_limit_tokens": 1359761
     }
   ],
   "evidence_grade": "D_analytical_state_geometry_and_quota_not_measured"

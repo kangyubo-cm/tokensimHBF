@@ -12,9 +12,9 @@
   "cluster_profile_sha256": "e81c90bfaa67489633a9740c346cb8c36e47585516fdb8c2ffd0fd9acf8d783f",
   "prefix_memory_profile_file": "tokensim-hbf/data/memory_systems/hbf_arch_v1/a0_b200_hbm_resident_prefix_on_v1.json",
   "prefix_memory_profile_sha256": "6a7bba4b313ee7dad3864da399c03cba7e1fd0656938d47f1c547a29cd2f5927",
-  "base_off_ledger_sha256": "f0afe96c5ce70b6818b8928a7636352600c172790dab78a797ae3ab0b99c389d",
+  "base_off_ledger_sha256": "685f52f00915ae404c91a00099940be0042a30e348620ca1cd93574f57dacfa0",
   "base_off_manifest_file_sha256s": [
-    "c54b5f74f7b4a0182e8cfe8678b932e08be73469ae13fa37dad3592f2c18b64d"
+    "e9af88513f2f8f756c37f6e268c94f906cdcf3a4c0d11dba7f26bb661e9b6e66"
   ],
   "comparison_interpretation": "whole_prefix_serving_strategy_on_vs_off_not_isolated_prefix_hit",
   "prefix_policy_differences": [
