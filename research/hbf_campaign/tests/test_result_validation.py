@@ -59,6 +59,47 @@ class ResultValidationTests(unittest.TestCase):
             pq.write_table(pa.Table.from_pylist([row]), resource_file)
             delta = _summarize_attempt(attempt, case)
             self.assertEqual(delta["resource_totals"][0]["delta_sums"]["physical_read_bytes"], 4096.0)
+            total = {**row, "sequence": 20, "resource": "hbm-array-shared-bus",
+                     "resource_kind": "hbm_array", "tensor_class": "activation_total",
+                     "status": "modeled_total_only",
+                     "busy_time_semantics": "per_resource",
+                     "logical_read_bytes": None, "logical_write_bytes": None,
+                     "physical_read_bytes": None, "physical_write_bytes": None,
+                     "occupancy_bytes": None,
+                     "payload_json": json.dumps({
+                         "logical_total_bytes": 1024, "physical_total_bytes": 1024,
+                         "direction_status": "not_modeled"})}
+            state = {**row, "sequence": 21, "resource": "hbm-residency",
+                     "resource_kind": "hbm_capacity", "tensor_class": "resident",
+                     "status": "modeled", "measurement_semantics": "state_at_step_end",
+                     "logical_read_bytes": 0, "logical_write_bytes": 0,
+                     "physical_read_bytes": 0, "physical_write_bytes": 0,
+                     "service_busy_s": 0.0, "occupancy_bytes": 100,
+                     "payload_json": json.dumps({"capacity_bytes": 200})}
+            annotation = {**row, "sequence": 22, "resource": "hbm-structural-kv",
+                          "resource_kind": "hbm_kv_annotation",
+                          "tensor_class": "window_kv",
+                          "status": "derived_subset_nonadditive",
+                          "measurement_semantics": "subset_of_array_traffic_not_additive",
+                          "logical_read_bytes": 0, "logical_write_bytes": 0,
+                          "physical_read_bytes": 0, "physical_write_bytes": 0,
+                          "service_busy_s": 0.0, "occupancy_bytes": None,
+                          "payload_json": json.dumps({"derived_persistent_write_bytes": 64})}
+            pq.write_table(pa.Table.from_pylist([total, state, annotation]),
+                           resource_file)
+            a0 = _summarize_attempt(attempt, {
+                **case, "architecture": {"id": "A0"}})
+            self.assertEqual(len(a0["resource_totals"]), 1)
+            self.assertEqual(a0["resource_totals"][0]["status"], "modeled_total_only")
+            self.assertEqual(a0["resource_totals"][0]["direction_status"], "not_modeled")
+            self.assertNotIn("physical_read_bytes",
+                             a0["resource_totals"][0]["delta_sums"])
+            self.assertEqual(a0["resource_totals"][0]["delta_sums"]
+                             ["logical_total_bytes"], 1024.0)
+            self.assertEqual(a0["resource_state_by_rank"][0]
+                             ["final_occupancy_bytes"], 100)
+            self.assertEqual(a0["resource_nonadditive_annotations"][0]
+                             ["derived_persistent_write_bytes"], 64)
 
     def test_equal_total_tokens_cannot_hide_swapped_request_outputs(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -118,6 +159,52 @@ class ResultValidationTests(unittest.TestCase):
                                 missing_mechanisms["errors"]))
             self.assertTrue(any("required active resource kind" in e for e in
                                 missing_mechanisms["errors"]))
+            a0_case = json.loads(json.dumps(formal_case))
+            a0_case["architecture"] = {"id": "A0"}
+            common = {"sequence": 20, "source_id": "research-A0",
+                      "resource_kind": "hbm_array", "tensor_class": "activation_total",
+                      "status": "modeled_total_only",
+                      "measurement_semantics": "delta_per_step",
+                      "busy_time_semantics": "per_resource",
+                      "logical_read_bytes": None, "logical_write_bytes": None,
+                      "physical_read_bytes": None, "physical_write_bytes": None,
+                      "queue_wait_s": 0.0, "service_busy_s": 0.01,
+                      "exposed_stall_s": None, "occupancy_bytes": None,
+                      "payload_json": json.dumps({
+                          "logical_total_bytes": 1024, "physical_total_bytes": 1024,
+                          "direction_status": "not_modeled"})}
+            capacity = {**common, "sequence": 21, "resource_kind": "hbm_capacity",
+                        "tensor_class": "resident_weights_request_state_workspace",
+                        "status": "modeled", "measurement_semantics": "state_at_step_end",
+                        "logical_read_bytes": 0, "logical_write_bytes": 0,
+                        "physical_read_bytes": 0, "physical_write_bytes": 0,
+                        "service_busy_s": 0.0, "occupancy_bytes": 100,
+                        "payload_json": json.dumps({"capacity_bytes": 200})}
+            annotation = {**common, "sequence": 22,
+                          "resource_kind": "hbm_kv_annotation",
+                          "tensor_class": "compressed_main",
+                          "status": "derived_subset_nonadditive",
+                          "measurement_semantics": "subset_of_array_traffic_not_additive",
+                          "logical_read_bytes": 0, "logical_write_bytes": 0,
+                          "physical_read_bytes": 0, "physical_write_bytes": 0,
+                          "service_busy_s": 0.0,
+                          "payload_json": json.dumps({"derived_persistent_write_bytes": 64})}
+            resource_file = output / "memory_and_links.parquet"
+            pq.write_table(pa.Table.from_pylist([common, capacity, annotation]),
+                           resource_file)
+            typed = validate_result(output_dir=output, plan_file=plan,
+                                    expected_requests=2, terminal_status="succeeded",
+                                    case=a0_case)
+            self.assertFalse(any("A0 " in e or "per-step delta" in e
+                                 for e in typed["errors"]), typed["errors"])
+            tampered = dict(common, logical_read_bytes=1024)
+            pq.write_table(pa.Table.from_pylist([tampered, capacity, annotation]),
+                           resource_file)
+            wrong_direction = validate_result(
+                output_dir=output, plan_file=plan, expected_requests=2,
+                terminal_status="succeeded", case=a0_case)
+            self.assertTrue(any("invents direction" in e
+                                for e in wrong_direction["errors"]))
             request_file = output / "requests.parquet"
             table = pq.read_table(request_file)
             rows = table.to_pylist()

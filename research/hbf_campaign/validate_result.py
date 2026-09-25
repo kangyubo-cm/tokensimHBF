@@ -253,7 +253,43 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
                 if row[key] is not None and row[key] < 0:
                     issue(f"negative resource {key} at sequence {row['sequence']}")
             if case is not None and terminal_status == "succeeded":
-                if row["measurement_semantics"] != "delta_per_step":
+                is_a0 = case["architecture"]["id"] == "A0"
+                kind, status = row["resource_kind"], row["status"]
+                semantics = row["measurement_semantics"]
+                payload = json.loads(row["payload_json"] or "{}") if is_a0 else {}
+                if is_a0:
+                    if kind == "hbm_array":
+                        if semantics != "delta_per_step" or status not in {
+                            "modeled", "modeled_total_only"
+                        }:
+                            issue(f"A0 array sequence {row['sequence']} has wrong status/semantics")
+                        if status == "modeled_total_only":
+                            if (any(row[key] is not None for key in (
+                                    "logical_read_bytes", "logical_write_bytes",
+                                    "physical_read_bytes", "physical_write_bytes"))
+                                    or payload.get("direction_status") != "not_modeled"
+                                    or not isinstance(payload.get("logical_total_bytes"), (int, float))
+                                    or payload["logical_total_bytes"] <= 0):
+                                issue(f"A0 total-only sequence {row['sequence']} invents direction or lacks total")
+                    elif kind == "hbm_capacity":
+                        if (status != "modeled" or semantics != "state_at_step_end"
+                                or row["occupancy_bytes"] is None
+                                or row["occupancy_bytes"] > payload.get("capacity_bytes", -1)):
+                            issue(f"A0 capacity sequence {row['sequence']} has invalid state")
+                    elif kind == "hbm_kv_annotation":
+                        if (status != "derived_subset_nonadditive"
+                                or semantics != "subset_of_array_traffic_not_additive"
+                                or any((row[key] or 0) != 0 for key in (
+                                    "logical_read_bytes", "logical_write_bytes",
+                                    "physical_read_bytes", "physical_write_bytes"))
+                                or payload.get("derived_persistent_write_bytes", 0) <= 0):
+                            issue(f"A0 KV annotation sequence {row['sequence']} is additive or invalid")
+                    elif kind == "critical_path":
+                        if status != "modeled" or semantics != "delta_per_step":
+                            issue(f"A0 critical-path sequence {row['sequence']} is invalid")
+                    else:
+                        issue(f"A0 resource sequence {row['sequence']} has unknown kind {kind}")
+                elif semantics != "delta_per_step":
                     issue(f"resource sequence {row['sequence']} is not a per-step delta")
                 if (row["service_busy_s"] or 0) > 0 and row["busy_time_semantics"] not in {
                     "sum_across_resources", "per_resource"
@@ -265,9 +301,9 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
                     "logical_read_bytes", "logical_write_bytes", "physical_read_bytes",
                     "physical_write_bytes", "service_busy_s", "exposed_stall_s",
                     "occupancy_bytes"))
-                if active and row["status"] == "modeled":
-                    if row["resource_kind"]:
-                        observed_resource_kinds.add(row["resource_kind"])
+                if active and status == "modeled":
+                    if kind:
+                        observed_resource_kinds.add(kind)
                     if row["tensor_class"]:
                         observed_tensor_classes.add(row["tensor_class"])
     observed_phases: set[str] = set()

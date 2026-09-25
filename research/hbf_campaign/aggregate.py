@@ -109,25 +109,74 @@ def _summarize_attempt(attempt: Path, case: dict[str, Any]) -> dict[str, Any]:
         metrics["operator_calls_by_phase"] = dict(phases)
     resources = attempt / "memory_and_links.parquet"
     if resources.exists():
+        is_a0 = case["architecture"]["id"] == "A0" if "architecture" in case else False
         traffic: dict[tuple[Any, ...], dict[str, float]] = defaultdict(lambda: defaultdict(float))
+        states: dict[tuple[int | None, str], dict[str, Any]] = {}
+        annotations: dict[tuple[int | None, str], float] = defaultdict(float)
         for row in _rows(resources):
-            if row["measurement_semantics"] != "delta_per_step":
+            semantics = row["measurement_semantics"]
+            detail = json.loads(row["payload_json"] or "{}")
+            if is_a0 and semantics == "state_at_step_end":
+                key = (row["rank_id"], row["resource_kind"])
+                previous = states.get(key)
+                occupancy = row["occupancy_bytes"]
+                if occupancy is None:
+                    raise ValueError("A0 occupancy state lacks bytes")
+                states[key] = {
+                    "rank_id": key[0], "resource_kind": key[1],
+                    "final_occupancy_bytes": occupancy if previous is None
+                    or row["sequence"] > previous["final_sequence"] else previous["final_occupancy_bytes"],
+                    "peak_occupancy_bytes": max(occupancy, previous["peak_occupancy_bytes"])
+                    if previous else occupancy,
+                    "capacity_bytes": detail.get("capacity_bytes"),
+                    "final_sequence": max(row["sequence"], previous["final_sequence"])
+                    if previous else row["sequence"],
+                    "status": row["status"],
+                    "measurement_semantics": semantics,
+                }
+                continue
+            if is_a0 and semantics == "subset_of_array_traffic_not_additive":
+                amount = detail.get("derived_persistent_write_bytes")
+                if not isinstance(amount, (int, float)) or amount < 0:
+                    raise ValueError("A0 nonadditive annotation lacks derived bytes")
+                annotations[(row["rank_id"], row["tensor_class"])] += amount
+                continue
+            if semantics != "delta_per_step":
                 raise ValueError("resource totals require explicit delta_per_step rows")
-            detail = json.loads(row["payload_json"])
             resource_ids = tuple(detail.get("resource_ids") or ())
             key = (row["rank_id"], row["resource"], row["resource_kind"],
-                   row["tensor_class"], row["phase"], row["busy_time_semantics"], resource_ids)
+                   row["tensor_class"], row["phase"], row["busy_time_semantics"],
+                   resource_ids, row["status"] if is_a0 else None,
+                   detail.get("direction_status") if is_a0 else None)
             for field in ("logical_read_bytes", "logical_write_bytes", "physical_read_bytes",
                           "physical_write_bytes", "queue_wait_s", "service_busy_s",
                           "exposed_stall_s"):
                 if row[field] is not None:
                     traffic[key][field] += float(row[field])
+            if is_a0 and row["status"] == "modeled_total_only":
+                for field in ("logical_total_bytes", "physical_total_bytes"):
+                    amount = detail.get(field)
+                    if not isinstance(amount, (int, float)) or amount < 0:
+                        raise ValueError(f"A0 total-only resource lacks {field}")
+                    traffic[key][field] += float(amount)
         metrics["resource_totals"] = [
             {"rank_id": key[0], "resource": key[1], "resource_kind": key[2],
              "tensor_class": key[3], "phase": key[4], "busy_time_semantics": key[5],
-             "resource_ids": list(key[6]), "delta_sums": dict(values)}
+             "resource_ids": list(key[6]), "delta_sums": dict(values),
+             **({"status": key[7], "direction_status": key[8]}
+                if is_a0 else {})}
             for key, values in sorted(traffic.items(), key=lambda item: str(item[0]))
         ]
+        if is_a0:
+            metrics["resource_state_by_rank"] = [
+                state for _, state in sorted(states.items(), key=lambda item: str(item[0]))
+            ]
+            metrics["resource_nonadditive_annotations"] = [
+                {"rank_id": key[0], "tensor_class": key[1],
+                 "derived_persistent_write_bytes": value,
+                 "status": "derived_subset_nonadditive"}
+                for key, value in sorted(annotations.items(), key=lambda item: str(item[0]))
+            ]
     counters = attempt / "counters.parquet"
     if counters.exists():
         final_snapshots: dict[tuple[int | None, str], dict[str, Any]] = {}
