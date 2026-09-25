@@ -50,3 +50,5 @@ B200 on128最终批准：approvals/b200_prefix_on_128_979784e.json，science9797
 B200 off/on256格已实际登记并经理现场复核：registry44644a65...，13批，50个off运行、78个off与128个on待运行，完整结果验收0。后续主要配置工作只剩H100 off/on256；不再反复检查已冻结B200输入。
 
 H100核心与32组合off/on共64账本已接受：reviews/H100_CORE_PAIR_INTEGRATED_REVIEW.json，5测试通过。A0 stateful快照8GiB（B20016GiB）是明确研究预算差异；M4/M5/M6的标量token容量上限字段已置null避免把虚拟allocator槽当物理最大上下文。session2继续256格准确配置和capacity_limited接口；session1转M5/M6实测CPU热点优化，冻结case保持。
+
+最新用户要求优先512全部入队自动产出，节省模型调用。H100off51物理128格和93资产已核对通过，可复用；剩余为capacity_limited汇总/配对的双重审阅gate与真实runner契约、H100on完整绑定。可选e6fe978 CPU优化不插入本轮，session1提交STATUS后等待具体核心问题；配置后降低轮询频率，不持续询问。

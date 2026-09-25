@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Session2 bindH100off/on256 usingmanager acceptedcorepair andimplement narrowcapacity_limited outcomes. Session1 profileM5/M6 CPUhotspot anddeliver equivalentoptimization forfutureversions. Manager reviewpipeline+exactmanifests, thenstagedH100approvals. Existing50 continue.",
+  "next_action": "Session2 consolidate H100capacity reviewed-result gate, realpreflight integration, off/on256finalconfigs; nooptionalCPUcodeinsertion. Manager reuse128physicalcontrols review, reviewcompletepipeline, signexactH100off/on andone50to50controllerhandoff. Thenall512queueautomaticresults andlowfrequencybatchreview.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -36,17 +36,17 @@
     "last_committed_bytes_total": 192496599040,
     "commitment_note": "Conservative active commitment may rise after admission; no further admission over192GB. Actual RSS139.2GB at this snapshot, no active worker stop."
   },
-  "updated_at": "2026-09-25T07:57:58.994432+00:00",
+  "updated_at": "2026-09-25T08:16:28.014278+00:00",
   "automation": {
     "id": "tokensimhbf-40",
-    "interval_minutes": 60,
+    "interval_minutes": 120,
     "status": "ACTIVE",
     "notify": "milestone_failure_decision_only",
-    "scope": "512 fixed4QPS twoGPU twoPrefix; newestprompt50 updated"
+    "scope": "512fixed4QPS automaticqueue; session1waitspecificissues; nooptionalCPU/repeatedpolls"
   },
   "thread_cursors": {
-    "session1": "778fba5b-f0a0-4fb3-90a0-b742c1c7eb4c:21",
-    "session2": "5d6adbca-1c9d-412d-8ce7-bc7dc0443a7a:16"
+    "session1": "778fba5b-f0a0-4fb3-90a0-b742c1c7eb4c:22",
+    "session2": "5d6adbca-1c9d-412d-8ce7-bc7dc0443a7a:17"
   },
   "last_review": "reviews/B200_PREFIX_ON_REGISTRATION_LIVE_REVIEW.json",
   "last_review_disposition": "ActualB200256registered; all50workers preserved andon128pending0; no new terminalresults",
@@ -1022,5 +1022,26 @@
     "formal_ready": 0,
     "pairs": 32,
     "off_and_on_ledgers": 64
+  },
+  "latest_execution_priority": {
+    "source": "user20260925_prepare512_enqueue_autonomous_reduce_model_chatter",
+    "priority": "finishall512configs_andqueue_before_optional_improvements",
+    "optional_CPU_candidate_deferred": {
+      "commit": "e6fe978",
+      "report": "/home/kyb/HBFidea/session1/reports/CPU_HOTSPOT_CANDIDATE.md",
+      "no_current_release_switch": true
+    },
+    "session1": "closecompletedhandoff_afterSTATUS; wakeonlyforrealcoreissues",
+    "session2": "finishcohesiveH100off/on256_andautonomousqueue/resultselfcheck",
+    "manager": "oneconcentratedreview thenbatchnewresults; no unchangedpolls",
+    "post_setup_monitor_interval_minutes": 120
+  },
+  "H100_off_candidate": {
+    "code_commit": "51a45b79ae3254b03950b3db251777d3578aab4a",
+    "manifest_sha256": "ee3dac985f476bbe6a83275d4838bbbe4a6757a3c15cedc848c69da0e2ede993",
+    "physical_config_review": "reviews/H100_OFF_51_PHYSICAL_CONFIG_REVIEW.json",
+    "physical_case_count": 128,
+    "formal_execution_approved": false,
+    "remaining": "capacity_limited aggregate/pair must require session+managerreview; actualrunnerfixture; finalonpipeline"
   }
 }
