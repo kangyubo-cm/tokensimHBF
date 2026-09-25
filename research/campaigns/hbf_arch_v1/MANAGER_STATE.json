@@ -1295,7 +1295,7 @@
     "science_worker_versions_unchanged": true
   },
   "autonomous_transition": {
-    "status": "implementation_in_progress",
+    "status": "collector_archive_accepted_off206_approved_wait_control_migration_then_on_bindings",
     "full_scope": 512,
     "manual_per_case_review_superseded_by_explicit_automated_independent_second_check": true,
     "server_switched": false,
@@ -1335,6 +1335,8 @@
       "path": "research/hbf_campaign/local_status.py",
       "no_llm_calls": true
     },
-    "deadline_question_pending": "At3days stopnewandfinishrunning versuscontinue512; optionaluserchoice; preserve reversible stopnewdefault ifunanswered"
+    "deadline_question_pending": "At3days stopnewandfinishrunning versuscontinue512; optionaluserchoice; preserve reversible stopnewdefault ifunanswered",
+    "off206_science_approval": "reviews/SIX_FROZEN_CPU_BACKPORTS_AND_OFF206_REVIEW.json",
+    "deadline_default": "stop_new_after_2026-09-28T10:00:00Z_finish_running_keep_collection; userchoice_unanswered_not_consent"
   }
 }
