@@ -1,0 +1,86 @@
+{
+  "status": "replacement_science_candidate_pending_manager_approval_not_dispatched",
+  "old_code_commit": "792e72ae69694bd62028df2f66d83919b56e4103",
+  "new_code_commit": "60e648234c9ab90ae925ec58e22775108e5ce158",
+  "old_manifest_raw_sha256": "4e3f61e56e811e19bbcb60162961897d4967bd1623f1a7b51b3e3b3c5dbb9681",
+  "new_manifest_raw_sha256": "cbc0e0dbf034a39d7c2c11516d5fa98d6cf18d662fc84880772cac59b1e28c36",
+  "generator_formal_ready_count": 8,
+  "old_exact_runkeys_held": true,
+  "approved_science_inputs_unchanged": true,
+  "boundary_microfixture": "/home/kyb/HBFidea/session2/reports/M6_288B_PHYSICAL_WAVE_MICROFIXTURE_60e6482.json",
+  "cases": [
+    {
+      "case_id": "b200-off-p1-m6-a2-coder-q4",
+      "old_configuration_sha256": "0934a37d0ad5b31f84dc5e02734b69b0993b7309e15ae933fe0b01151408d4fd",
+      "new_configuration_sha256": "77d52be996fa095ca846bc259c0bb761d70904210e48a34005b6c3591ba21648",
+      "old_held_run_key": "baabd2ada508c71957f34b3c4f723acc284137b2cb0397313584a0252ac5460f",
+      "new_run_key": "e5266e1dacfc03b290c081ef5e6d654d9abe3904e9e306507272b6897abb4fdf",
+      "normalized_case_semantics_equal": true,
+      "trace_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b"
+    },
+    {
+      "case_id": "b200-off-p1-m6-a2-thinking-q4",
+      "old_configuration_sha256": "548efb3df6ee425d159ce5991e11fcc4c7d4218e65d1b664a4f43e8245fc11fd",
+      "new_configuration_sha256": "8de10871946ba9a93f097d63f91f789d0d76a4ff8880e0f00047eb2be48990c9",
+      "old_held_run_key": "b0398bdcd6e30f0200c61dd46e86fd69500456f396316c6c4d82c6d20e432d65",
+      "new_run_key": "f536ecbf334fa27d645b2ec970fe414797c0f94feaa03e35922017c2d08aaadb",
+      "normalized_case_semantics_equal": true,
+      "trace_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593"
+    },
+    {
+      "case_id": "b200-off-p1-m6-a2-tracea-q4",
+      "old_configuration_sha256": "883f0d64b2eb85879260de55438bb3de2151619fca1ebc37b5b45a74772a12ed",
+      "new_configuration_sha256": "d15edeafd45118c07eb78a8aa6f9fbd0ac7aad673d4fc99445c1112fe10cb6fa",
+      "old_held_run_key": "f7ccc8b9454c497902fb99341340d3f84215dfd4a0fb98e82d2fc78fe9af40a2",
+      "new_run_key": "91d799e815380149a14902d1b45e838315ded76e5df2af56180a483a19e627a9",
+      "normalized_case_semantics_equal": true,
+      "trace_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3"
+    },
+    {
+      "case_id": "b200-off-p1-m6-a2-traceb-q4",
+      "old_configuration_sha256": "c10949a256caa775476107ed6f56e62ffda695e5bf2d916a1ab183a0a737100d",
+      "new_configuration_sha256": "39386870febbbed71574adbb1afca487603f35802598155874c51b586bd04cc8",
+      "old_held_run_key": "2e8a1232b2f5b14f6368ffc13c5b5a7a50024a2e8bac03ac644f31c5f9c37016",
+      "new_run_key": "dbf64ef0e5441e271ce4b33dbc2fd7c159d7384e0f54d8e88df64eec21ebef0c",
+      "normalized_case_semantics_equal": true,
+      "trace_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c"
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-coder-q4",
+      "old_configuration_sha256": "15b58246c8ae834f5225823417a14c1e97d29244a70f1aec079fe4f4e6696e0d",
+      "new_configuration_sha256": "11b20f0a5e9e065386215a98d5f630a1ff8024749bbf2f8d313cd81b59d36af0",
+      "old_held_run_key": "034da07fe268175908bfbb1ee417ac2c72aefff21cb65908f2fbc84aa8e8ccc7",
+      "new_run_key": "1b59631f9f7c64bcff3fee2917dbad7755a30f90f029683a70dcaabce53fe6f7",
+      "normalized_case_semantics_equal": true,
+      "trace_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b"
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-thinking-q4",
+      "old_configuration_sha256": "6ea3ba815c2e16da6bddc89179d0ee1cddeb1a7ca2abc7d4594a8c61bc440525",
+      "new_configuration_sha256": "c4b82b9c6055b19c1be21194b89e6ab7b159628a9c8aff0fe6482f8dc1a5723d",
+      "old_held_run_key": "914a0985bd99d24f56fe823700766b74238fb2ee4f1b492fd109cbdc5ea80149",
+      "new_run_key": "15129e12f1c976f6eab436394b30ff6a5187cbafc61a040349ce5716218c94fa",
+      "normalized_case_semantics_equal": true,
+      "trace_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593"
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-tracea-q4",
+      "old_configuration_sha256": "a54084591c0bcd7341d0d5a6326676f2b348b8144d8039e651c3a2fb8a9afe36",
+      "new_configuration_sha256": "8cc6cf545a88e4f397b656015286ecbc389529c0c3273577f60910f3a0e5166d",
+      "old_held_run_key": "f426ec372c5e460b971731ff9c996df1b18cc0ea917e3fcb8b0383cfda535bd7",
+      "new_run_key": "74dcfeca2159af2850434df0dcda1c85aa87c66a44d1abff1cb0bcc9e6d8d3dc",
+      "normalized_case_semantics_equal": true,
+      "trace_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3"
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-traceb-q4",
+      "old_configuration_sha256": "c28290fbbeee44ff22cf77a3c4a5922cce16c984a1bc5ae1361fd3a4e01fadf7",
+      "new_configuration_sha256": "5f5cec59c7a97560c3a6142140bd027920b448b565e6d3c07c9643fe0bd73680",
+      "old_held_run_key": "017e7bcf0a693c6c56a5f0c6e49e03e0de5c1ea71f38b79dd4096f0ff4e68de8",
+      "new_run_key": "29ba26b2bbff42f39af7692ada333fe25cfefeaffcfedda8eb76aa7415a1d9bb",
+      "normalized_case_semantics_equal": true,
+      "trace_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c"
+    }
+  ],
+  "errors": []
+}

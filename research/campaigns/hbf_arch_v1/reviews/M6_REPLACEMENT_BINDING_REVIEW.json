@@ -1,0 +1,63 @@
+{
+  "reviewed_utc": "2026-09-25T03:23:59.545317+00:00",
+  "status": "accepted_only_held_unstarted_M6_replacement",
+  "code_commit": "60e648234c9ab90ae925ec58e22775108e5ce158",
+  "manifest_file_sha256": "cbc0e0dbf034a39d7c2c11516d5fa98d6cf18d662fc84880772cac59b1e28c36",
+  "old_code_commit": "792e72ae69694bd62028df2f66d83919b56e4103",
+  "old_manifest_file_sha256": "4e3f61e56e811e19bbcb60162961897d4967bd1623f1a7b51b3e3b3c5dbb9681",
+  "cases": [
+    {
+      "case_id": "b200-off-p1-m6-a2-tracea-q4",
+      "old_configuration_sha256": "883f0d64b2eb85879260de55438bb3de2151619fca1ebc37b5b45a74772a12ed",
+      "configuration_sha256": "d15edeafd45118c07eb78a8aa6f9fbd0ac7aad673d4fc99445c1112fe10cb6fa",
+      "only_release_path_and_code_identity_changed": true
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-tracea-q4",
+      "old_configuration_sha256": "a54084591c0bcd7341d0d5a6326676f2b348b8144d8039e651c3a2fb8a9afe36",
+      "configuration_sha256": "8cc6cf545a88e4f397b656015286ecbc389529c0c3273577f60910f3a0e5166d",
+      "only_release_path_and_code_identity_changed": true
+    },
+    {
+      "case_id": "b200-off-p1-m6-a2-thinking-q4",
+      "old_configuration_sha256": "548efb3df6ee425d159ce5991e11fcc4c7d4218e65d1b664a4f43e8245fc11fd",
+      "configuration_sha256": "8de10871946ba9a93f097d63f91f789d0d76a4ff8880e0f00047eb2be48990c9",
+      "only_release_path_and_code_identity_changed": true
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-thinking-q4",
+      "old_configuration_sha256": "6ea3ba815c2e16da6bddc89179d0ee1cddeb1a7ca2abc7d4594a8c61bc440525",
+      "configuration_sha256": "c4b82b9c6055b19c1be21194b89e6ab7b159628a9c8aff0fe6482f8dc1a5723d",
+      "only_release_path_and_code_identity_changed": true
+    },
+    {
+      "case_id": "b200-off-p1-m6-a2-coder-q4",
+      "old_configuration_sha256": "0934a37d0ad5b31f84dc5e02734b69b0993b7309e15ae933fe0b01151408d4fd",
+      "configuration_sha256": "77d52be996fa095ca846bc259c0bb761d70904210e48a34005b6c3591ba21648",
+      "only_release_path_and_code_identity_changed": true
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-coder-q4",
+      "old_configuration_sha256": "15b58246c8ae834f5225823417a14c1e97d29244a70f1aec079fe4f4e6696e0d",
+      "configuration_sha256": "11b20f0a5e9e065386215a98d5f630a1ff8024749bbf2f8d313cd81b59d36af0",
+      "only_release_path_and_code_identity_changed": true
+    },
+    {
+      "case_id": "b200-off-p1-m6-a2-traceb-q4",
+      "old_configuration_sha256": "c10949a256caa775476107ed6f56e62ffda695e5bf2d916a1ab183a0a737100d",
+      "configuration_sha256": "39386870febbbed71574adbb1afca487603f35802598155874c51b586bd04cc8",
+      "only_release_path_and_code_identity_changed": true
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-traceb-q4",
+      "old_configuration_sha256": "c28290fbbeee44ff22cf77a3c4a5922cce16c984a1bc5ae1361fd3a4e01fadf7",
+      "configuration_sha256": "5f5cec59c7a97560c3a6142140bd027920b448b565e6d3c07c9643fe0bd73680",
+      "only_release_path_and_code_identity_changed": true
+    }
+  ],
+  "data_identity_evidence_reused": "All8normalized scientific objects identical; prior14asset checks/source/trace/pilot evidence reused; no source-data change in minimal2file patch.",
+  "core_review": "reviews/SPARSE_PHYSICAL_STAGING_FIX_REVIEW.json",
+  "M6_288B_fixture": "reviews/M6_288B_PHYSICAL_WAVE_MICROFIXTURE_60e6482.json",
+  "old_complete_pilot_reused": "reviews/M6_PILOT_TIME_ORIGIN_REVIEW.json; fitting-wave execution unchanged",
+  "registration_conditions": "Old exact8runkeys remainheld pending0; append distinct new8keys only. Do not release old holds or restart running M5/other cases."
+}

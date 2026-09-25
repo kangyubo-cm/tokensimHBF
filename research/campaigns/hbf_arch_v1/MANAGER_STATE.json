@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-25T03:19:20.037512+00:00",
+  "updated_at": "2026-09-25T03:29:20.211828+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -380,6 +380,26 @@
       ],
       "state": "approved_registration_requested_P3",
       "priority": 3
+    },
+    {
+      "models": [
+        "M6"
+      ],
+      "approval": "approvals/m6_prefix_off_60e6482_physical_fix.json",
+      "code_commit": "60e648234c9ab90ae925ec58e22775108e5ce158",
+      "manifest_file_sha256": "cbc0e0dbf034a39d7c2c11516d5fa98d6cf18d662fc84880772cac59b1e28c36",
+      "allowed_case_ids": [
+        "b200-off-p1-m6-a2-tracea-q4",
+        "b200-off-p1-m6-a3-tracea-q4",
+        "b200-off-p1-m6-a2-thinking-q4",
+        "b200-off-p1-m6-a3-thinking-q4",
+        "b200-off-p1-m6-a2-coder-q4",
+        "b200-off-p1-m6-a3-coder-q4",
+        "b200-off-p1-m6-a2-traceb-q4",
+        "b200-off-p1-m6-a3-traceb-q4"
+      ],
+      "state": "corrected_replacement_approved_registration_requested",
+      "priority": 1
     }
   ],
   "logical_approved_cases": 64,
@@ -620,7 +640,7 @@
     "reference_only_not_authoritative_all128_baseline": true
   },
   "sparse_physical_staging_issue": {
-    "state": "M6_hold_effective_replacement_manifest_pending",
+    "state": "M6_corrected8approved_registration_requested",
     "counterexample": "reviews/SPARSE_PHYSICAL_STAGING_COUNTEREXAMPLE.json",
     "source_fix_commit": "60e648234c9ab90ae925ec58e22775108e5ce158",
     "review": "reviews/SPARSE_PHYSICAL_STAGING_FIX_REVIEW.json",
@@ -653,9 +673,10 @@
       "M6"
     ],
     "source_commit": "60e648234c9ab90ae925ec58e22775108e5ce158",
-    "review_state": "minimal_physical_fix_accepted_replacement8bindings_pending",
+    "review_state": "corrected8replacement_science_approval_issued",
     "follow_up_owner": "session2",
     "review": "reviews/SPARSE_PHYSICAL_STAGING_FIX_REVIEW.json",
-    "next_action": "replaceonlyoldheldunstarted8M6withsame-science fixed code; final manifest approval remains required"
+    "next_action": "session2 registers newdistinct8 and guardedly retires oldheld pending rows; no worker restart",
+    "approval": "approvals/m6_prefix_off_60e6482_physical_fix.json"
   }
 }
