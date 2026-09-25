@@ -25,6 +25,18 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         super().__init__(profile, model, device, tensor_parallel_size=tensor_parallel_size,
                          tp_rank=tp_rank)
         self.sparse = model.sparse_attention
+        # Only resident compressed tiles for the queried request/layer matter
+        # when estimating a selected cold read. A3 can retain many unrelated
+        # weight, hash and state entries, so scanning every stack on every
+        # sparse layer makes a long trace grow with the entire HBM cache.
+        self._compressed_cached_tiles: dict[tuple[int, int], dict[tuple[int, int], int]] = {}
+        for stack, cache in enumerate(self.caches):
+            if cache.entries:
+                raise ConfigurationError("sparse cache index must bind before admission")
+            cache.on_entry_change = (
+                lambda entry, inserted, stack=stack:
+                self._track_compressed_cache_entry(stack, entry, inserted)
+            )
         # A fixed score/top-k tile is reused over query subtiles. Dense
         # prefill score matrices are never parked whole in controller SRAM.
         self._extra_workspace_bytes_per_stack = self.sparse.score_workspace_bytes_per_stack
@@ -46,6 +58,33 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             "indexer_score_query_subtiles": 0,
             "indexer_score_subtile_max_tokens": 0,
         })
+
+    def _track_compressed_cache_entry(self, stack: int, entry, inserted: bool) -> None:
+        key = entry.key
+        if not isinstance(key, tuple) or len(key) != 4 or key[0] != "compressed_kv":
+            return
+        owner = (key[1], key[2])
+        location = (stack, key[3])
+        if inserted:
+            self._compressed_cached_tiles.setdefault(owner, {})[location] = entry.bytes
+        else:
+            tiles = self._compressed_cached_tiles[owner]
+            if tiles.pop(location) != entry.bytes:
+                raise ConfigurationError("compressed cache index diverged from finite LRU")
+            if not tiles:
+                del self._compressed_cached_tiles[owner]
+
+    def _cached_compressed_entry_count(
+        self, req_id: int, layer: int, available_groups: int,
+        entry_bytes: int, entries_per_tile: int,
+    ) -> int:
+        return sum(
+            max(0, min(bytes_ // entry_bytes,
+                       available_groups - tile * entries_per_tile))
+            for (_, tile), bytes_ in self._compressed_cached_tiles.get(
+                (req_id, layer), {}
+            ).items()
+        )
 
     def _score_subtiles(self, start: int, count: int, ratio: int,
                         groups: int) -> tuple[tuple[int, int], ...]:
@@ -264,11 +303,8 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         entry_bytes = spec.compressed_dim * 2
         gpu_read = selected_total * entry_bytes
         entries_per_tile = self._history_tile_entries("compressed_kv", entry_bytes)
-        cached_entries = sum(
-            max(0, min(entry.bytes // entry_bytes,
-                       available_groups - entry.key[3] * entries_per_tile))
-            for cache in self.caches for entry in cache.entries.values()
-            if (len(entry.key) == 4 and entry.key[:3] == ("compressed_kv", req_id, layer))
+        cached_entries = self._cached_compressed_entry_count(
+            req_id, layer, available_groups, entry_bytes, entries_per_tile
         )
         cached_entries = min(available_groups, cached_entries)
         unique_selected = min(
