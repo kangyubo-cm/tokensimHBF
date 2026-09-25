@@ -1,0 +1,15 @@
+{
+  "status": "changes_requested_complete_module",
+  "candidate_commit": "1551e49d2cc5d052d1e354b5c5d84f2d8d035eab",
+  "accepted_scope": [
+    "4H100devices,4memoryprofiles,32clusters preserve modelTPDP/fabric",
+    "explicit packedFP4-to-BF16 execution,not nativeHopper FP4",
+    "source checkpoint bytes unchanged"
+  ],
+  "required_changes": [
+    "charge repeated W4A16 unpack for experts consumed in distinct finite token bins; verify boundedfragment conservation",
+    "remove indexer unpack double attribution in component categories; totalphase latency was not double charged",
+    "first-roundA1H100 followsB200A1 zeroextra catalogreserve policy while keeping staging/workspace; A0 nativecatalog reserve unchanged"
+  ],
+  "note": "no formalH100 run; preserveB200science versions; targeted changed-path fixture only"
+}

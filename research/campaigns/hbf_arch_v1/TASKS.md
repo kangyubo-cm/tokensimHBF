@@ -51,3 +51,7 @@ Prefix f56f653已修正物理owner；经理发现并复现活跃请求的压缩h
 首轮128个prefix-off正式case已全部登记，最后一次独立live检查40运行/88排队，原40worker身份保持，无新完整case验收。prefix核心f56+b355集成21791a8通过15项测试及经理独立history生命周期/page-padding反例，3个off科学探针共同字段逐字节一致。旧缺陷已修复，不再作为当前blocker；新的prefix配对执行schema/配置/pilot仍在进行。真实off选择reviews/PREFIX_OFF_SELECTION_REVIEW.json已批准128项，排除16旧版本。
 
 原始prefix请求对功能证据已经理复核：core217，原traceA rows42952/42989完整保留，off/on均136输入/10输出/10step，on有效prefill136→88、复用48token，8rank状态恢复，snapshot媒体write=payload+padding且页对齐。此证据不外推全trace性能；无需重跑。正式on128仍等完整执行配置模块与精确审批，比较前需逐off版本检查非prefix数值差异。
+
+## 2026-09-25版本配对检查与H100集中审阅
+32个模型/架构old→new同profile冷prefill8+热decode1探针，延迟及snapshot数值全匹配；发现并修复_fetch_weight_wave日志变量遮蔽，commit41d8742。新9项内存路径检查通过，M4A2资源分类已恢复与旧a466一致。旧受影响版本dirtywriteback后按tensor_class拆分read/service/queue不可用于对比，原始数据保留，总量与独立logical计数仍可用；A0和a466M4不受该归类缺陷影响。旧低精度GPU能耗的scale-byte估算差异另作指标资格限制。不要重跑正式case。
+H100155模块集中待修：重复token bins的W4A16专家解包不能免费复用；indexer_unpack报告分类避免双重加和（E2E phase只计一次）；首轮H100 A1采用B200 A1同样0额外catalog reserve政策并扣staging/workspace。未来可选reserve敏感性另列，不更改B200冻结结果。
