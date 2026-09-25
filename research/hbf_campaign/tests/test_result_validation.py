@@ -8,12 +8,38 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from research.hbf_campaign.validate_result import validate_result
+from research.hbf_campaign.validate_result import (
+    _valid_modeled_counter_names, validate_result,
+)
 from research.hbf_campaign.writer import CampaignWriter
 from research.hbf_campaign.aggregate import _summarize_attempt
 
 
 class ResultValidationTests(unittest.TestCase):
+    def test_counter_predicate_keeps_valid_finite_cumulative_names_only(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "counters.parquet"
+            base = {"status": "modeled", "source_id": "profile",
+                    "measurement_semantics": "cumulative_snapshot"}
+            rows = [
+                {**base, "name": "valid_zero", "value": 0.0},
+                {**base, "name": "valid_positive", "value": 2.0},
+                {**base, "name": "negative", "value": -1.0},
+                {**base, "name": "nan", "value": float("nan")},
+                {**base, "name": "null_value", "value": None},
+                {**base, "name": "empty_source", "value": 1.0,
+                 "source_id": ""},
+                {**base, "name": "wrong_status", "value": 1.0,
+                 "status": "not_modeled"},
+                {**base, "name": "wrong_semantics", "value": 1.0,
+                 "measurement_semantics": "delta_per_step"},
+            ]
+            pq.write_table(pa.Table.from_pylist(rows), path)
+            self.assertEqual(
+                _valid_modeled_counter_names(path),
+                {"valid_zero", "valid_positive"},
+            )
+
     def test_window_throughput_counts_tokens_before_completion_and_rejects_cumulative_resources(self):
         with tempfile.TemporaryDirectory() as folder:
             attempt = Path(folder)
