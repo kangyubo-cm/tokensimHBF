@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Session2 deliver full prefix-on pipeline/schema/ledgers with actual off128 catalog and metadatafix41d8742; originalpair pilot accepted, no rerun. Session1 fix H100 dequant bin accounting/component attribution and use matchedA1reserve policy. Manager review full delivery andnewcompletecase results.",
+  "next_action": "Session2 correct formal-on aggregate/comparator routing, execution tile description, A0 optional prefix-read counter semantics; one tiny actual-producer export check and regenerate full module/proposals. No original pair/core reruns. Session1 H100 concentrated fixes continue; manager awaits complete deliveries and reviews actual complete formal results.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-25T05:16:37.650054+00:00",
+  "updated_at": "2026-09-25T05:24:30.201879+00:00",
   "automation": {
     "id": "tokensimhbf-40",
     "interval_minutes": 60,
@@ -782,5 +782,11 @@
     "commit": "1551e49d2cc5d052d1e354b5c5d84f2d8d035eab",
     "state": "concentrated_adjustments_requested",
     "review": "reviews/H100_CONCENTRATED_REVIEW.json"
+  },
+  "prefix_pipeline_candidate": {
+    "code_commit": "df9fe38e466855c9564ddb78a1370c10061c34f9",
+    "state": "concentrated_interface_corrections_requested",
+    "review": "reviews/PREFIX_DF9_MODULE_REVIEW.json",
+    "pending_manifest_sha256": "c3e420eb0008fbcd7dcb1ac59c067a5a94ce5ba18636f8269ce578edd927abcf"
   }
 }

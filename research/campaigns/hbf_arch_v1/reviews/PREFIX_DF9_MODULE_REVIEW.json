@@ -1,0 +1,28 @@
+{
+  "candidate_commit": "df9fe38e466855c9564ddb78a1370c10061c34f9",
+  "status": "concentrated_interface_corrections_requested",
+  "findings": [
+    {
+      "id": "on_schema_routing",
+      "evidence": "summarize_campaign uses off validate_manifest; immutable prefix_actual validator requires ACTUAL_TEMPLATE_VERSION",
+      "fix": "accept validated formal on schema in aggregate/comparator entry points; exercise actual generated candidate"
+    },
+    {
+      "id": "execution_tile_metadata",
+      "evidence": "formal policy says internal_token_tile_tokens16 but accepted runtime _max_token_tile is capacity formula; A0 no such inner tile",
+      "fix": "describe 16token cache/snapshot boundary separately from capacity-bound execution tile; keep runtime unchanged"
+    },
+    {
+      "id": "a0_counter_contract",
+      "evidence": "formal validator requires padding/read numbers that HBMResident snapshot does not emit",
+      "fix": "padding0; unseparated A0 nonKV restore reads null with explicit status; align producer/checker/obs/aggregate without inventing zero"
+    }
+  ],
+  "verified_nonissues": [
+    "M6A2 originalpair actual stream has all required prefixcounter names",
+    "actual off128 selection already manager approved",
+    "32 modelarch old/new latency andsnapshot numeric probes andmetadata41fix already reviewed"
+  ],
+  "next_evidence": "one tiny A0 actual producer export through on formal checker/aggregate; reuse existing original request pair and core tests",
+  "no_formal_on_approval": true
+}

@@ -55,3 +55,5 @@ Prefix f56f653已修正物理owner；经理发现并复现活跃请求的压缩h
 ## 2026-09-25版本配对检查与H100集中审阅
 32个模型/架构old→new同profile冷prefill8+热decode1探针，延迟及snapshot数值全匹配；发现并修复_fetch_weight_wave日志变量遮蔽，commit41d8742。新9项内存路径检查通过，M4A2资源分类已恢复与旧a466一致。旧受影响版本dirtywriteback后按tensor_class拆分read/service/queue不可用于对比，原始数据保留，总量与独立logical计数仍可用；A0和a466M4不受该归类缺陷影响。旧低精度GPU能耗的scale-byte估算差异另作指标资格限制。不要重跑正式case。
 H100155模块集中待修：重复token bins的W4A16专家解包不能免费复用；indexer_unpack报告分类避免双重加和（E2E phase只计一次）；首轮H100 A1采用B200 A1同样0额外catalog reserve政策并扣staging/workspace。未来可选reserve敏感性另列，不更改B200冻结结果。
+
+Prefix正式模块df9集中检查待统一修复：on-schema aggregate/comparator真实入口；16token缓存边界与容量执行tile分开描述；A0 snapshot_read不能独立归因时null+status，padding0，producer/checker/observability/aggregate一致。用微型A0真实导出衔接验证，原M6A2pair不重跑。当前df9不批准正式on。
