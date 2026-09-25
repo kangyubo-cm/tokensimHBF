@@ -17,11 +17,15 @@ class EngramSpec:
     hashes_per_token_per_layer: int
     ngram_sizes: tuple[int, ...] = (2, 3, 4)
     hash_heads: int = 8
+    bucket_sizes_by_layer: tuple[tuple[int, ...], ...] = ()
     synthetic_policy: str = "block_hash_ngram"
 
     def __post_init__(self) -> None:
         for name in ("layer_indices", "rows_per_layer", "ngram_sizes"):
             object.__setattr__(self, name, tuple(int(value) for value in getattr(self, name)))
+        object.__setattr__(self, "bucket_sizes_by_layer", tuple(
+            tuple(int(size) for size in layer) for layer in self.bucket_sizes_by_layer
+        ))
         if (not self.layer_indices or len(self.layer_indices) != len(self.rows_per_layer)
                 or len(set(self.layer_indices)) != len(self.layer_indices)
                 or any(layer < 0 for layer in self.layer_indices)
@@ -35,6 +39,14 @@ class EngramSpec:
             raise ConfigurationError("Engram n-gram sizes and hash-head count disagree")
         if self.synthetic_policy != "block_hash_ngram":
             raise ConfigurationError("unsupported Engram synthetic access policy")
+        if self.bucket_sizes_by_layer and (
+            len(self.bucket_sizes_by_layer) != len(self.layer_indices)
+            or any(len(sizes) != self.hashes_per_token_per_layer
+                   or any(size < 1 for size in sizes)
+                   or sum(sizes) != rows
+                   for sizes, rows in zip(self.bucket_sizes_by_layer, self.rows_per_layer))
+        ):
+            raise ConfigurationError("Engram bucket geometry must partition each table exactly")
 
     @classmethod
     def from_mapping(cls, raw: Mapping[str, Any]) -> "EngramSpec":

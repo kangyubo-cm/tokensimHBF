@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 
 from TokenSim.hardware import HardwareContext
+from TokenSim.hardware.device import dtype_bytes
+from TokenSim.operator_data.workload import activation_bytes_for
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +21,12 @@ class DeepSeekV41StagedProfileTest(unittest.TestCase):
 
     def test_owner_and_engram_components_keep_exact_bytes(self):
         model = self.ctx.model("deepseek-v4.1-flash-fp4")
+        self.assertEqual(model.module_dtype("routed_expert"), "nvfp4_a8")
+        self.assertEqual(dtype_bytes("nvfp4_a8"), 0.5)
+        self.assertEqual(activation_bytes_for("nvfp4_a8"), 1.0)
+        device = self.ctx.device("b200_hbf_sram_v1")
+        self.assertEqual(device.peak_compute_for("nvfp4_a8").value,
+                         device.peak_compute_for("fp8").value)
         components = {component.name: component for component in model.weight_components}
         self.assertEqual(len(components), 25)
         self.assertEqual(sum(component.global_stored_bytes
@@ -35,6 +43,8 @@ class DeepSeekV41StagedProfileTest(unittest.TestCase):
         self.assertTrue(all(component.access_stage == "engram"
                             for component in components.values()
                             if component.access_pattern == "engram_projection"))
+        self.assertEqual(components["indexer_owner_bf16_replicated"].access_stage,
+                         "indexer_key")
 
     def test_a2_a3_candidate_residency_is_source_owned_and_conserved(self):
         for arch in ("a2", "a3"):

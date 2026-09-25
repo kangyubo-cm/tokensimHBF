@@ -23,6 +23,14 @@ class SyntheticEngramHash:
         self.seed = int(seed)
         self.pad_token_id = int(pad_token_id)
         self.rows_by_layer = dict(zip(spec.layer_indices, spec.rows_per_layer))
+        self.buckets_by_layer = {}
+        for layer, sizes in zip(spec.layer_indices, spec.bucket_sizes_by_layer):
+            offset = 0
+            buckets = []
+            for size in sizes:
+                buckets.append((offset, size))
+                offset += size
+            self.buckets_by_layer[layer] = tuple(buckets)
 
     @staticmethod
     def _mix64(value: int) -> int:
@@ -58,6 +66,7 @@ class SyntheticEngramHash:
             history.append(self.token_id(request, position))
             suffix = tuple(history)
             selected = []
+            buckets = self.buckets_by_layer.get(layer)
             for ngram_size in self.spec.ngram_sizes:
                 ngram = suffix[-ngram_size:]
                 for head in range(self.spec.hash_heads):
@@ -68,5 +77,9 @@ class SyntheticEngramHash:
                     )
                     for token_id in ngram:
                         value = self._mix64(value ^ token_id)
-                    selected.append(value % rows)
+                    if buckets:
+                        offset, modulus = buckets[len(selected)]
+                        selected.append(offset + value % modulus)
+                    else:
+                        selected.append(value % rows)
             yield tuple(selected)

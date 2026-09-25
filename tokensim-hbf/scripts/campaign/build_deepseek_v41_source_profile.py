@@ -38,7 +38,7 @@ def _component_group(category: str) -> tuple[str, str]:
         "attn_pre": ("attention_layers", "mixer_pre"),
         "attn_post": ("attention_layers", "mixer_post"),
         "attn_core": ("attention_layers", "mixer_core"),
-        "indexer_owner": ("attention_layers", "indexer"),
+        "indexer_owner": ("attention_layers", "indexer_key"),
         "indexer_query": ("attention_layers", "indexer"),
         "engram_projection_and_gate": ("engram_projection", "engram"),
         "hc_attn": ("per_layer", "mixer_pre"),
@@ -163,6 +163,32 @@ def _components(rows: list[dict], text: dict) -> list[dict]:
     return components
 
 
+def _engram_bucket_sizes(config: dict) -> list[list[int]]:
+    def is_prime(value: int) -> bool:
+        if value < 2:
+            return False
+        if value % 2 == 0:
+            return value == 2
+        return all(value % divisor for divisor in range(3, math.isqrt(value) + 1, 2))
+
+    seen: set[int] = set()
+    result = []
+    for rows in config["engram_num_embeddings"]:
+        sizes = []
+        for _ in range(config["engram_max_ngram_size"] - 1):
+            current = config["engram_vocab_size"] - 1
+            for _ in range(config["engram_n_heads"]):
+                current += 1
+                while current in seen or not is_prime(current):
+                    current += 1
+                seen.add(current)
+                sizes.append(current)
+        if sum(sizes) != rows:
+            raise ValueError("M6 official Engram prime buckets do not fill the table")
+        result.append(sizes)
+    return result
+
+
 def build() -> tuple[dict, dict, dict]:
     if hashlib.sha256(CONFIG.read_bytes()).hexdigest() != CONFIG_SHA256:
         raise ValueError("M6 raw official config snapshot changed")
@@ -236,9 +262,10 @@ def build() -> tuple[dict, dict, dict]:
             "hashes_per_token_per_layer": (config["engram_max_ngram_size"] - 1)
                                             * config["engram_n_heads"],
             "ngram_sizes": [2, 3, 4], "hash_heads": config["engram_n_heads"],
+            "bucket_sizes_by_layer": _engram_bucket_sizes(config),
         },
         "dtype": "fp8_block", "activation_dtype": "bf16", "kv_cache_dtype": "bf16",
-        "module_dtypes": {"attention": "fp8_block", "routed_expert": "nvfp4",
+        "module_dtypes": {"attention": "fp8_block", "routed_expert": "nvfp4_a8",
                           "shared_expert": "fp8_block", "router": "fp32",
                           "embedding": "bf16", "lm_head": "bf16"},
         "shared_expert_intermediate_size": config["moe_intermediate_size"],
@@ -259,6 +286,7 @@ def build() -> tuple[dict, dict, dict]:
             "Global text includes Engram 202,758,032,400B; TP8 maximum rank weight 64,818,563,336B from row-ceil tables and a research per-expert sharding map.",
             "Main compressed KV 890B/token comes from four owning layers' 288B FP4 latents and 68B FP4 index keys with ratios 2,2,2,1; sliding window, partial state and Engram are extra.",
             "Anonymous trace does not contain real n-gram hashes, expert routes, candidate index scores or image spans. Prefix-on state snapshots remain mandatory later.",
+            "Engram synthetic hash values use the source's 48 disjoint prime buckets; candidate/top-k IDs use bounded compact GPU arrays with synthetic affine membership.",
         ],
     }
     psla = {"name": MODEL_ID, "model": MODEL_ID, "qps": 4,
@@ -366,6 +394,7 @@ def write_runtime_candidates(profile: dict) -> None:
             "limitations": [
                 "No measured B200/HBF CED, compressor, indexer or Engram kernels.",
                 "Anonymous trace has no real n-gram hashes, expert routes or index scores; synthetic locality is grade D.",
+                "Compact int32 candidate/top-k IDs replace the reference boolean mask; candidate page occupancy is analytical and selected KV data stream-bypasses the near cache.",
                 "Vision and DSpark/MTP are unloaded; prefix-on snapshots are not implemented.",
                 "No FTL garbage collection or component energy measurement.",
             ],

@@ -62,7 +62,7 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
             return ()
         sparse = self.model.sparse_attention
         capacity = sparse.score_workspace_bytes_per_stack * self.score_stack_count
-        per_query = groups * 2 + sparse.indexer_topk * (2 + 4)
+        per_query = self._score_bytes_per_query(groups)
         if per_query > capacity:
             raise ConfigurationError(
                 f"one indexer score/top-k query needs {per_query} B, "
@@ -71,6 +71,10 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         limit = max(1, capacity // per_query)
         return tuple((start + offset, min(limit, count - offset), groups)
                      for offset in range(0, count, limit))
+
+    def _score_bytes_per_query(self, groups: int) -> int:
+        sparse = self.model.sparse_attention
+        return groups * 2 + sparse.indexer_topk * (2 + 4)
 
     def _index_score_payload_bytes(self, requests, ratio: int) -> int:
         # Indexer scores are BF16 in the reference: unlike row-parallel GEMM,
@@ -130,8 +134,8 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         )
         return window_flops + selected_flops, window_reads + selected_reads, index_flops
 
-    def _engram_budget(self, layer: int, padded: int, tokens: int) -> tuple[float, float]:
-        return 0.0, 0.0
+    def _engram_budget(self, layer: int, padded: int, tokens: int) -> tuple[float, float, float]:
+        return 0.0, 0.0, 0.0
 
     def estimate_step_latency(self, requests) -> float:
         if not requests:
@@ -168,8 +172,10 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         budgets = []
         category = Counter()
         for layer, ratio in enumerate(sparse.compress_ratios):
-            engram_us, engram_comm_us = self._engram_budget(layer, padded, tokens)
-            category["engram"] += engram_us
+            engram_dequant_us, engram_us, engram_comm_us = self._engram_budget(
+                layer, padded, tokens
+            )
+            category["engram"] += engram_dequant_us + engram_us
             engram_comm_us_total += engram_comm_us
             # Source: wq_a, wq_b, wkv and q/kv norm precede the sparse kernel.
             pre_gemm = (
@@ -200,9 +206,10 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
             category["hyperconnection"] += hc_us
             category["conversion"] += pre_quant_us
 
-            compressor_projection_us = compressor_pool_us = 0.0
-            indexer_projection_us = indexer_pool_us = 0.0
+            compressor_projection_us = compressor_pool_us = compressor_quant_us = 0.0
+            indexer_projection_us = indexer_key_us = indexer_pool_us = 0.0
             indexer_score_us = indexer_topk_us = 0.0
+            candidate_select_us = candidate_mask_us = 0.0
             indexer_comm_us = 0.0
             if ratio:
                 kv_owner = layer in kv_sources
@@ -232,6 +239,21 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                         dtype="fp32", family="sparse_compressor_pool", launches=2,
                         traffic="state_bytes",
                     ) + self._elementwise("rmsnorm", completed_groups, sparse.compressed_dim)
+                elif completed_groups and source_owned:
+                    # The ratio-1 source still normalizes every completed
+                    # BF16 latent before its index key is projected.
+                    compressor_pool_us = self._elementwise(
+                        "rmsnorm", completed_groups, sparse.compressed_dim
+                    )
+                if source_owned and completed_groups:
+                    compressor_quant_us = self._roof_us(
+                        flops=completed_groups * sparse.compressed_dim * 6,
+                        bytes_=completed_groups * (
+                            sparse.compressed_dim * 2 + sparse.compressed_entry_bytes
+                        ),
+                        dtype="fp32", family="ced_main_latent_fp4_pack", launches=1,
+                        traffic="kv_bytes",
+                    )
                 if index_source:
                     (_, _, selected_flops, _, index_flops) = self._context_parts(
                         requests, ratio, indexer=True, selected_indexed=True
@@ -253,11 +275,19 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                         )
                     if source_owned:
                         if index_key_owner and completed_groups:
-                            indexer_projection_us += (
+                            indexer_key_us = (
                                 self._gemm(completed_groups, sparse.indexer_dim,
                                            sparse.compressed_dim, dtype="bf16")
                                 + self._elementwise("rmsnorm", completed_groups,
                                                     sparse.indexer_dim)
+                                + self._roof_us(
+                                    flops=completed_groups * sparse.indexer_dim * 6,
+                                    bytes_=completed_groups * (
+                                        sparse.indexer_dim * 2
+                                        + sparse.indexer_entry_bytes
+                                    ), dtype="fp32", family="ced_index_key_fp4_pack",
+                                    launches=1, traffic="kv_bytes",
+                                )
                             )
                     else:
                         indexer_projection_us += 2 * self._gemm(
@@ -298,14 +328,23 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                                 ) * sparse.candidate_block_size
                                     for _, count, start in self._ranges_for(requests)),
                             )
-                            candidate_us = self._roof_us(
-                                flops=(score_cells + candidate_cells) * 8,
-                                bytes_=(score_cells + candidate_cells) * 2,
-                                dtype="fp32", family="ced_candidate_block_filter",
-                                launches=len(score_tiles),
+                            if layer == sparse.candidate_source_layer:
+                                candidate_select_us = self._roof_us(
+                                    flops=(score_cells + candidate_cells) * 8,
+                                    bytes_=(score_cells + candidate_cells) * 2,
+                                    dtype="fp32", family="ced_candidate_block_select",
+                                    launches=len(score_tiles),
+                                )
+                            else:
+                                candidate_mask_us = self._roof_us(
+                                    flops=score_cells,
+                                    bytes_=score_cells,
+                                    dtype="fp32", family="ced_candidate_mask_apply",
+                                    launches=len(score_tiles),
+                                )
+                            category["sparse_candidate"] += (
+                                candidate_select_us + candidate_mask_us
                             )
-                            indexer_topk_us += candidate_us
-                            category["sparse_candidate"] += candidate_us
                     for req_id, start, count, substart, subcount, groups in score_tiles:
                         score_payload = subcount * groups * 2
                         tile_comm_us = (
@@ -317,9 +356,12 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                         indexer_comm_us += tile_comm_us
                         self._step_work["comm_bytes"] += score_payload
                     indexer_comm_us_total += indexer_comm_us
-            category["sparse_compressor"] += compressor_projection_us + compressor_pool_us
-            category["sparse_indexer"] += (indexer_projection_us + indexer_pool_us
-                                            + indexer_score_us + indexer_topk_us)
+            category["sparse_compressor"] += (compressor_projection_us
+                                               + compressor_pool_us + compressor_quant_us)
+            category["sparse_indexer"] += (indexer_projection_us + indexer_key_us
+                                            + indexer_pool_us
+                                            + indexer_score_us + indexer_topk_us
+                                            + candidate_select_us + candidate_mask_us)
 
             window_flops, window_bytes, selected_flops, selected_bytes, _ = self._context_parts(
                 requests, ratio, indexer=layer in sparse.indexer_layers,
@@ -391,11 +433,15 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                 "mixer_pre_us": mixer_pre,
                 "compressor_projection_us": compressor_projection_us,
                 "compressor_pool_us": compressor_pool_us,
+                "compressor_quant_us": compressor_quant_us,
                 "indexer_projection_us": indexer_projection_us,
+                "indexer_key_us": indexer_key_us,
                 "indexer_pool_us": indexer_pool_us,
                 "indexer_score_us": indexer_score_us,
                 "indexer_comm_us": indexer_comm_us,
                 "indexer_topk_us": indexer_topk_us,
+                "candidate_select_us": candidate_select_us,
+                "candidate_mask_us": candidate_mask_us,
                 "mixer_window_us": mixer_window_us,
                 "mixer_selected_us": mixer_selected_us,
                 "window_positions_total": window_positions_total,
@@ -409,6 +455,7 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                 "ffn_shared_us": shared,
                 "ffn_comm_us": 0.0,
                 "engram_us": engram_us,
+                "engram_dequant_us": engram_dequant_us,
                 "engram_comm_us": engram_comm_us,
             })
         category["moe"] = moe_us
@@ -455,10 +502,13 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         category["overhead"] = overhead_us
         phase_keys = (
             "mixer_pre_us", "compressor_projection_us", "compressor_pool_us",
-            "indexer_projection_us", "indexer_pool_us", "indexer_score_us",
-            "indexer_comm_us", "indexer_topk_us", "mixer_window_us", "mixer_selected_us",
+            "compressor_quant_us", "indexer_projection_us", "indexer_key_us",
+            "indexer_pool_us", "indexer_score_us",
+            "indexer_comm_us", "indexer_topk_us", "candidate_select_us",
+            "candidate_mask_us", "mixer_window_us", "mixer_selected_us",
             "mixer_post_us", "mixer_comm_us", "ffn_router_us", "ffn_expert_us",
-            "ffn_shared_us", "ffn_comm_us", "engram_us", "engram_comm_us",
+            "ffn_shared_us", "ffn_comm_us", "engram_dequant_us", "engram_us",
+            "engram_comm_us",
         )
         total_us = sum(sum(row[key] for key in phase_keys) for row in budgets) + lm_head + overhead_us
         latency_s = total_us * 1e-6

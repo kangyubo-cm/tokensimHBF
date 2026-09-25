@@ -39,7 +39,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             return "token_embedding"
         if component.access_stage == "compressor":
             return "compressor_weights"
-        if component.access_stage == "indexer":
+        if component.access_stage in {"indexer", "indexer_key"}:
             return "indexer_weights"
         if component.name.startswith("hc_"):
             return "hyperconnection_weights"

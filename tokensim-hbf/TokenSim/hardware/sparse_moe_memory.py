@@ -55,7 +55,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         if not groups:
             return ()
         capacity = self._extra_workspace_bytes_per_stack * self.profile.stacks
-        per_query = groups * 2 + self.sparse.indexer_topk * (2 + 4)
+        per_query = self._score_bytes_per_query(groups)
         if per_query > capacity:
             raise ConfigurationError(
                 f"one indexer score/top-k query needs {per_query} B, "
@@ -64,6 +64,9 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         limit = max(1, capacity // per_query)
         return tuple((start + offset, min(limit, count - offset))
                      for offset in range(0, count, limit))
+
+    def _score_bytes_per_query(self, groups: int) -> int:
+        return groups * 2 + self.sparse.indexer_topk * (2 + 4)
 
     def _remember(self, req_id: int, stack: int, key: tuple) -> None:
         self.sparse_keys_by_request[req_id].add((stack, key))
@@ -251,7 +254,9 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
     def _selected_compressed(self, req_id: int, layer: int, available_groups: int,
                              queries: int, cursor: float, budget_s: float,
                              *, query_start: int | None = None,
-                             ratio: int | None = None) -> float:
+                             ratio: int | None = None,
+                             selected_pages_override: int | None = None,
+                             remote_entries_override: int | None = None) -> float:
         if not available_groups:
             return self._consume_phase(cursor, budget_s, "compressed_sparse_attention")
         spec = self.sparse
@@ -283,6 +288,8 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             ) - 1e-9),
         )
         remote_entries = math.ceil(unique_selected * (available_groups - cached_entries) / available_groups)
+        if remote_entries_override is not None:
+            remote_entries = remote_entries_override
         if remote_entries:
             remote_bytes = remote_entries * entry_bytes
             total_pages = math.ceil((available_groups - cached_entries) * entry_bytes
@@ -290,6 +297,11 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             selected_pages = min(total_pages, max(math.ceil(remote_bytes / self.profile.page_bytes),
                 math.ceil(total_pages * (1 - (1 - min(1.0, self.profile.page_bytes /
                          max(1, (available_groups - cached_entries) * entry_bytes))) ** remote_entries))))
+            if selected_pages_override is not None:
+                selected_pages = max(
+                    math.ceil(remote_bytes / self.profile.page_bytes),
+                    min(total_pages, selected_pages_override),
+                )
             self.stats["synthetic_selected_unique_pages"] += selected_pages
             page_amplification = selected_pages * self.profile.page_bytes / remote_bytes
             # _append_history places every tile for this request/layer on one
@@ -388,8 +400,9 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         return cursor
 
     def _before_layer(self, members: list[tuple[Any, int, int]], layer: int,
-                      cursor: float, engram_s: float, engram_comm_s: float) -> float:
-        if engram_s or engram_comm_s:
+                      cursor: float, engram_dequant_s: float,
+                      engram_s: float, engram_comm_s: float) -> float:
+        if engram_dequant_s or engram_s or engram_comm_s:
             raise ConfigurationError("Engram budget needs the CED/Engram memory path")
         return cursor
 
@@ -403,6 +416,15 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
     def _indexer_stage_active(self, layer: int,
                               members: list[tuple[Any, int, int]]) -> bool:
         return True
+
+    def _defer_projection_stages(self) -> bool:
+        return False
+
+    def _begin_sparse_layer(self, layer: int) -> None:
+        pass
+
+    def _after_token_bin(self) -> None:
+        pass
 
     def process_step(
         self, requests: list[Any], start_s: float, baseline_latency_s: float,
@@ -429,11 +451,21 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             if (budget.get("layer") != layer
                     or any(budget.get(key, -1) < 0 for key in keys)
                     or budget.get("engram_us", 0) < 0
-                    or budget.get("engram_comm_us", 0) < 0):
+                    or budget.get("engram_dequant_us", 0) < 0
+                    or budget.get("engram_comm_us", 0) < 0
+                    or budget.get("compressor_quant_us", 0) < 0
+                    or budget.get("indexer_key_us", 0) < 0
+                    or budget.get("candidate_select_us", 0) < 0
+                    or budget.get("candidate_mask_us", 0) < 0):
                 raise ConfigurationError(f"invalid sparse phase budget at layer {layer}")
         allocated_s = (
             sum(sum(budget[key] for key in keys)
+                + budget.get("engram_dequant_us", 0.0)
                 + budget.get("engram_us", 0.0) + budget.get("engram_comm_us", 0.0)
+                + budget.get("compressor_quant_us", 0.0)
+                + budget.get("indexer_key_us", 0.0)
+                + budget.get("candidate_select_us", 0.0)
+                + budget.get("candidate_mask_us", 0.0)
                 for budget in layer_phase_budget_us)
             + step_overhead_budget_us
         ) * 1e-6 + lm_head_latency_s
@@ -464,33 +496,40 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                                          read_bytes=embedding_bytes)
             for layer in range(self.model.num_layers):
                 budget = layer_phase_budget_us[layer]
+                self._begin_sparse_layer(layer)
                 cursor = self._shrink_for_tile(token_count, cursor)
                 cursor = self._before_layer(
                     members, layer, cursor,
+                    budget.get("engram_dequant_us", 0.0) * fraction * 1e-6,
                     budget.get("engram_us", 0.0) * fraction * 1e-6,
                     budget.get("engram_comm_us", 0.0) * fraction * 1e-6,
                 )
                 cursor = self._run_fixed_stage(
                     layer, "mixer_pre", cursor, budget["mixer_pre_us"] * fraction * 1e-6
                 )
-                if self._indexer_stage_active(layer, members):
+                if not self._defer_projection_stages():
+                    if self._indexer_stage_active(layer, members):
+                        cursor = self._run_fixed_stage(
+                            layer, "indexer", cursor,
+                            budget["indexer_projection_us"] * fraction * 1e-6,
+                        )
                     cursor = self._run_fixed_stage(
-                        layer, "indexer", cursor,
-                        budget["indexer_projection_us"] * fraction * 1e-6,
+                        layer, "compressor", cursor,
+                        budget["compressor_projection_us"] * fraction * 1e-6
                     )
-                cursor = self._run_fixed_stage(
-                    layer, "compressor", cursor,
-                    budget["compressor_projection_us"] * fraction * 1e-6
-                )
                 cursor = self._run_fixed_stage(layer, "mixer_core", cursor, 0.0)
                 for req, count, position in members:
                     work = self._range_work(layer, position, count)
                     dependent_units = {
                         "compressor_pool_us": (work.completed_groups, "completed_groups_total"),
+                        "compressor_quant_us": (work.completed_groups, "completed_groups_total"),
+                        "indexer_key_us": (work.completed_groups, "completed_groups_total"),
                         "indexer_pool_us": (work.completed_groups, "completed_groups_total"),
                         "indexer_score_us": (work.score_cells, "indexer_score_cells_total"),
                         "indexer_comm_us": (work.score_cells, "indexer_score_cells_total"),
                         "indexer_topk_us": (work.score_cells, "indexer_score_cells_total"),
+                        "candidate_select_us": (work.score_cells, "indexer_score_cells_total"),
+                        "candidate_mask_us": (work.score_cells, "indexer_score_cells_total"),
                         "mixer_window_us": (work.window_positions, "window_positions_total"),
                         "mixer_selected_us": (work.selected_positions, "selected_positions_total"),
                     }
@@ -498,7 +537,15 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                     for key, (units, total_key) in dependent_units.items():
                         total = budget.get(total_key)
                         share = (units / total if total else count / total_tokens)
-                        phase_s[key] = budget[key] * share * 1e-6
+                        phase_s[key] = budget.get(key, 0.0) * share * 1e-6
+                    if self._defer_projection_stages():
+                        share = count / total_tokens
+                        phase_s["compressor_projection_us"] = (
+                            budget["compressor_projection_us"] * share * 1e-6
+                        )
+                        phase_s["indexer_projection_us"] = (
+                            budget["indexer_projection_us"] * share * 1e-6
+                        )
                     cursor = self._sparse_mixer(
                         req.id, layer, position, count, cursor, phase_s,
                         is_prefill=req.is_prefill,
@@ -549,6 +596,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                     charged_s += wave_budget_s
                 if not total_output:
                     cursor = self._consume_phase(cursor, head_per_bin, "lm_head")
+            self._after_token_bin()
         cursor = self._consume_phase(cursor, step_overhead_budget_us * 1e-6,
                                      "step_overhead")
         if expert_ids_by_layer is not None:
@@ -569,8 +617,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             self.sparse.compress_ratios[layer]
             for layer in self.sparse.indexer_layers
         ) if self.sparse.indexer_layers else 0
-        score_bytes_per_query = (score_columns * 2
-                                 + self.sparse.indexer_topk * (2 + 4))
+        score_bytes_per_query = self._score_bytes_per_query(score_columns)
         score_capacity = self._extra_workspace_bytes_per_stack * self.profile.stacks
         result["indexer_score_workspace_reserved_bytes_per_stack"] = (
             self._extra_workspace_bytes_per_stack

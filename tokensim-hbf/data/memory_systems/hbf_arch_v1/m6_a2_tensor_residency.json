@@ -571,7 +571,7 @@
           "scale_bytes_global": 0,
           "storage_dtype": "bf16",
           "tp_rule": "replicated",
-          "access_stage": "indexer",
+          "access_stage": "indexer_key",
           "layer_indices": [
             2,
             8,
@@ -1997,7 +1997,7 @@
           "scale_bytes_global": 0,
           "storage_dtype": "bf16",
           "tp_rule": "replicated",
-          "access_stage": "indexer",
+          "access_stage": "indexer_key",
           "layer_indices": [
             2,
             8,
@@ -3423,7 +3423,7 @@
           "scale_bytes_global": 0,
           "storage_dtype": "bf16",
           "tp_rule": "replicated",
-          "access_stage": "indexer",
+          "access_stage": "indexer_key",
           "layer_indices": [
             2,
             8,
@@ -4849,7 +4849,7 @@
           "scale_bytes_global": 0,
           "storage_dtype": "bf16",
           "tp_rule": "replicated",
-          "access_stage": "indexer",
+          "access_stage": "indexer_key",
           "layer_indices": [
             2,
             8,
@@ -6275,7 +6275,7 @@
           "scale_bytes_global": 0,
           "storage_dtype": "bf16",
           "tp_rule": "replicated",
-          "access_stage": "indexer",
+          "access_stage": "indexer_key",
           "layer_indices": [
             2,
             8,
@@ -7701,7 +7701,7 @@
           "scale_bytes_global": 0,
           "storage_dtype": "bf16",
           "tp_rule": "replicated",
-          "access_stage": "indexer",
+          "access_stage": "indexer_key",
           "layer_indices": [
             2,
             8,
@@ -9127,7 +9127,7 @@
           "scale_bytes_global": 0,
           "storage_dtype": "bf16",
           "tp_rule": "replicated",
-          "access_stage": "indexer",
+          "access_stage": "indexer_key",
           "layer_indices": [
             2,
             8,
@@ -10553,7 +10553,7 @@
           "scale_bytes_global": 0,
           "storage_dtype": "bf16",
           "tp_rule": "replicated",
-          "access_stage": "indexer",
+          "access_stage": "indexer_key",
           "layer_indices": [
             2,
             8,
@@ -11422,6 +11422,7 @@
   "limitations": [
     "No measured B200/HBF CED, compressor, indexer or Engram kernels.",
     "Anonymous trace has no real n-gram hashes, expert routes or index scores; synthetic locality is grade D.",
+    "Compact int32 candidate/top-k IDs replace the reference boolean mask; candidate page occupancy is analytical and selected KV data stream-bypasses the near cache.",
     "Vision and DSpark/MTP are unloaded; prefix-on snapshots are not implemented.",
     "No FTL garbage collection or component energy measurement."
   ]

@@ -42,7 +42,7 @@ class EngramPageAccessTest(unittest.TestCase):
         first_weight = memory.stats["logical_engram_weight_read_bytes"]
         first_scale = memory.stats["logical_engram_scale_read_bytes"]
         self.assertEqual(memory.stats["engram_hash_rows_total"], 32 * 24)
-        self.assertGreater(memory.stats["engram_hash_rows_local"], 0)
+        self.assertEqual(memory.stats["engram_hash_rows_local"], 32 * 3)
         self.assertEqual(first_weight, memory.stats["engram_hash_rows_local"] * 256)
         self.assertEqual(first_scale, memory.stats["engram_hash_rows_local"] * 8)
         self.assertGreater(first_physical, 0)
@@ -54,6 +54,34 @@ class EngramPageAccessTest(unittest.TestCase):
         self.assertEqual(memory.stats["logical_engram_scale_read_bytes"], 2 * first_scale)
         self.assertTrue(all(cache.occupancy_bytes <= cache.capacity_bytes
                             for cache in memory.caches))
+
+    def test_official_bucket_ranges_and_tp8_columns(self):
+        m6 = self.ctx.model("deepseek-v4.1-flash-fp4")
+        spec = m6.engram
+        self.assertEqual([sum(sizes) for sizes in spec.bucket_sizes_by_layer],
+                         list(spec.rows_per_layer))
+        access = EngramPageAccess(
+            type("Sink", (), {"profile": type("P", (), {"page_bytes": 4096})(),
+                              "stats": {}})(), spec, tp_size=8, tp_rank=0,
+            vocab_size=m6.vocab_size,
+        )
+        req = Request(0, 16, 1, block_size=16)
+        req.hash_ids = ["same"]
+        for layer_index, layer in enumerate(spec.layer_indices):
+            sizes = spec.bucket_sizes_by_layer[layer_index]
+            offsets = [0]
+            for size in sizes:
+                offsets.append(offsets[-1] + size)
+            part = (spec.rows_per_layer[layer_index] + 7) // 8
+            for row_ids in access.hash.rows_for_range(req, 0, 16, layer):
+                self.assertEqual(len(row_ids), 24)
+                for column, row in enumerate(row_ids):
+                    self.assertLessEqual(offsets[column], row)
+                    self.assertLess(row, offsets[column + 1])
+                self.assertEqual([sum(rank * part <= row < min((rank + 1) * part,
+                                                               spec.rows_per_layer[layer_index])
+                                      for row in row_ids)
+                                  for rank in range(8)], [3] * 8)
 
 
 if __name__ == "__main__":

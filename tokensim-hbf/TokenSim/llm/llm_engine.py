@@ -855,7 +855,7 @@ class LLMEngine(Worker):
                         ("ced_source_owned_compression", "modeled",
                          "four published packed KV/index-key sources with ratio-2 FP32 partial state and ratio-1 BF16 projection"),
                         ("ced_indexer_candidate", "modeled",
-                         "eight index sources, analytical candidate-block stage, uniform synthetic top-k selection"),
+                         "eight index sources; compact int32 candidate/top-k IDs in bounded GPU workspace; latest block pinned, synthetic affine membership and analytical page occupancy"),
                         ("engram_row_sharded_hbf", "modeled",
                          "separate FP8 weight and scale pages, deterministic synthetic n-gram rows and BF16 TP reduction"),
                         ("engram_real_ngram_locality", "not_modeled",

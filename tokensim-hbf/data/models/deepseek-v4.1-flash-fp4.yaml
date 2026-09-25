@@ -160,12 +160,61 @@ engram:
   - 3
   - 4
   hash_heads: 8
+  bucket_sizes_by_layer:
+  - - 16000057
+    - 16000079
+    - 16000081
+    - 16000097
+    - 16000121
+    - 16000129
+    - 16000133
+    - 16000183
+    - 16000189
+    - 16000207
+    - 16000211
+    - 16000253
+    - 16000277
+    - 16000289
+    - 16000307
+    - 16000321
+    - 16000339
+    - 16000381
+    - 16000393
+    - 16000399
+    - 16000403
+    - 16000409
+    - 16000447
+    - 16000463
+  - - 16000477
+    - 16000487
+    - 16000499
+    - 16000507
+    - 16000511
+    - 16000573
+    - 16000609
+    - 16000627
+    - 16000667
+    - 16000669
+    - 16000693
+    - 16000697
+    - 16000711
+    - 16000729
+    - 16000759
+    - 16000769
+    - 16000781
+    - 16000799
+    - 16000813
+    - 16000819
+    - 16000841
+    - 16000877
+    - 16000879
+    - 16000889
 dtype: fp8_block
 activation_dtype: bf16
 kv_cache_dtype: bf16
 module_dtypes:
   attention: fp8_block
-  routed_expert: nvfp4
+  routed_expert: nvfp4_a8
   shared_expert: fp8_block
   router: fp32
   embedding: bf16
@@ -645,7 +694,7 @@ weight_components:
   tp_partition: replicated
   pp_partition: sharded
   access_pattern: attention_layers
-  access_stage: indexer
+  access_stage: indexer_key
   layer_indices:
   - 2
   - 8
@@ -1000,3 +1049,5 @@ notes:
   with ratios 2,2,2,1; sliding window, partial state and Engram are extra.
 - Anonymous trace does not contain real n-gram hashes, expert routes, candidate index scores or image
   spans. Prefix-on state snapshots remain mandatory later.
+- Engram synthetic hash values use the source's 48 disjoint prime buckets; candidate/top-k IDs use bounded
+  compact GPU arrays with synthetic affine membership.
