@@ -8,6 +8,7 @@ import json
 import math
 import os
 import signal
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -27,12 +28,13 @@ from .trace_plan import sha256_file
 INITIAL_RESERVATION_BYTES = 8_000_000_000
 RAM_BUDGET_BYTES = 192_000_000_000
 HOST_FREE_FLOOR_BYTES = 48_000_000_000
+MIN_FREE_DISK_BYTES = 20 * 1024**3
 MATURE_AFTER_S = 900.0
 PHASE_ORDER = {
-    "b200_prefix_off_v1": 0,
-    "b200_prefix_on_v1": 1,
-    "h100_prefix_off_v1": 2,
-    "h100_prefix_on_v1": 3,
+    "h100_prefix_off_v1": 0,
+    "h100_prefix_on_v1": 1,
+    "b200_prefix_off_v1": 2,
+    "b200_prefix_on_v1": 3,
 }
 
 
@@ -132,6 +134,7 @@ class DispatchQueue:
                  ram_budget_bytes: int = RAM_BUDGET_BYTES,
                  initial_reservation_bytes: int = INITIAL_RESERVATION_BYTES,
                  host_free_floor_bytes: int = HOST_FREE_FLOOR_BYTES,
+                 min_free_disk_bytes: int = MIN_FREE_DISK_BYTES,
                  manifest: Path | None = None, approval: Path | None = None,
                  batch_registry: Path | None = None,
                  pilot_config_dir: Path | None = None, timeout_s: float = 24 * 3600,
@@ -142,6 +145,8 @@ class DispatchQueue:
             raise ValueError("pilot <=4 workers; formal <=50 workers")
         if ram_budget_bytes <= 0 or initial_reservation_bytes <= 0:
             raise ValueError("RAM reservations must be positive")
+        if min_free_disk_bytes < 0:
+            raise ValueError("minimum free disk bytes must be non-negative")
         self.mode, self.root = mode, root.resolve(strict=True)
         self.repo = repo.resolve(strict=True) if repo is not None else None
         if mode == "formal" and (
@@ -152,6 +157,7 @@ class DispatchQueue:
         self.max_workers, self.ram_budget_bytes = max_workers, ram_budget_bytes
         self.initial_reservation_bytes = initial_reservation_bytes
         self.host_free_floor_bytes = host_free_floor_bytes
+        self.min_free_disk_bytes = min_free_disk_bytes
         self.timeout_s, self.stale_progress_s, self.poll_s = timeout_s, stale_progress_s, poll_s
         self.manifest_file, self.approval_file = manifest, approval
         self.manifest: dict[str, Any] | None = None
@@ -450,6 +456,11 @@ class DispatchQueue:
             return False, reservation
         if _mem_available_bytes() - reservation < self.host_free_floor_bytes:
             return False, reservation
+        try:
+            if shutil.disk_usage(self.root).free < self.min_free_disk_bytes:
+                return False, reservation
+        except OSError:
+            return False, reservation
         return True, reservation
 
     def _start(self, key: str, reservation: int) -> None:
@@ -693,6 +704,11 @@ class DispatchQueue:
             key: self._active_commitment(active, now=now)
             for key, active in self.active.items()
         }
+        try:
+            disk_free = shutil.disk_usage(self.root).free
+        except OSError:
+            disk_free = None
+        disk_blocked = disk_free is None or disk_free < self.min_free_disk_bytes
         _atomic_json(self.root / "queue" / "dispatcher_status.json", {
             "mode": self.mode, "pid": os.getpid(), "updated_epoch_s": time.time(),
             "manifest_file_sha256": self.manifest_file_sha256,
@@ -707,6 +723,12 @@ class DispatchQueue:
             "initial_reservation_bytes": self.initial_reservation_bytes,
             "host_free_floor_bytes": self.host_free_floor_bytes,
             "mem_available_bytes": _mem_available_bytes(),
+            "min_free_disk_bytes": self.min_free_disk_bytes,
+            "home_disk_free_bytes": disk_free,
+            "disk_admission": (
+                "blocked_new_starts_preserve_workers_and_outputs"
+                if disk_blocked else "open"
+            ),
             "rss_bytes_by_run_key": {key: _rss_bytes(active.pid) for key, active in self.active.items()},
             "committed_bytes_by_run_key": {key: value[0] for key, value in commitments.items()},
             "committed_bytes_total": sum(value[0] for value in commitments.values()),
@@ -767,6 +789,7 @@ def main() -> None:
     parser.add_argument("--ram-budget-bytes", type=int, default=RAM_BUDGET_BYTES)
     parser.add_argument("--initial-reservation-bytes", type=int, default=INITIAL_RESERVATION_BYTES)
     parser.add_argument("--host-free-floor-bytes", type=int, default=HOST_FREE_FLOOR_BYTES)
+    parser.add_argument("--min-free-disk-bytes", type=int, default=MIN_FREE_DISK_BYTES)
     parser.add_argument("--timeout-s", type=float, default=24 * 3600)
     parser.add_argument("--stale-progress-s", type=float, default=900)
     parser.add_argument("--poll-s", type=float, default=15)
@@ -775,6 +798,7 @@ def main() -> None:
                           max_workers=args.max_workers, ram_budget_bytes=args.ram_budget_bytes,
                           initial_reservation_bytes=args.initial_reservation_bytes,
                           host_free_floor_bytes=args.host_free_floor_bytes,
+                          min_free_disk_bytes=args.min_free_disk_bytes,
                           manifest=args.manifest, approval=args.approval,
                           batch_registry=args.batch_registry,
                           pilot_config_dir=args.pilot_config_dir,

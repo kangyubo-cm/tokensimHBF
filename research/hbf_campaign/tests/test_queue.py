@@ -7,9 +7,10 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
-from research.hbf_campaign.queue import Active, AdmissionHeld, DispatchQueue, MATURE_AFTER_S, _process_identity
+from research.hbf_campaign.queue import Active, AdmissionHeld, DispatchQueue, MATURE_AFTER_S, PHASE_ORDER, _process_identity
 
 
 class QueueTests(unittest.TestCase):
@@ -112,8 +113,8 @@ class QueueTests(unittest.TestCase):
             root = Path(folder)
             configs = root / "pilot_configs"
             configs.mkdir()
-            names = ("b200_off_p2", "b200_off_p3", "b200_on_p1",
-                     "h100_off_p1", "h100_on_p1")
+            names = ("h100_off_p2", "h100_off_p3", "h100_on_p1",
+                     "b200_off_p1", "b200_on_p1")
             for name in names:
                 (configs / f"{name}.json").write_text(json.dumps({
                     "non_scientific": True, "expected_requests": 1,
@@ -124,18 +125,23 @@ class QueueTests(unittest.TestCase):
             try:
                 by_name = {entry["case_id"]: key for key, entry in queue.entries.items()}
                 for name, priority, phase in (
-                    ("b200_off_p2", 2, 0), ("b200_off_p3", 3, 0),
-                    ("b200_on_p1", 1, 1), ("h100_off_p1", 1, 2),
-                    ("h100_on_p1", 1, 3),
+                    ("h100_off_p2", 2, 0), ("h100_off_p3", 3, 0),
+                    ("h100_on_p1", 1, 1), ("b200_off_p1", 1, 2),
+                    ("b200_on_p1", 1, 3),
                 ):
                     queue.entries[by_name[name]]["priority"] = priority
                     queue.entries[by_name[name]]["phase_order"] = phase
+                self.assertEqual(
+                    tuple(sorted(PHASE_ORDER, key=PHASE_ORDER.get)),
+                    ("h100_prefix_off_v1", "h100_prefix_on_v1",
+                     "b200_prefix_off_v1", "b200_prefix_on_v1"),
+                )
                 self.assertEqual(
                     [queue.entries[key]["case_id"] for key in queue._pending()],
                     list(names),
                 )
                 with queue.db:
-                    for name in ("b200_off_p2", "b200_off_p3"):
+                    for name in ("h100_off_p2", "h100_off_p3"):
                         queue.db.execute(
                             "UPDATE tasks_v2 SET state='running',attempt=1 WHERE run_key=?",
                             (by_name[name],),
@@ -150,7 +156,9 @@ class QueueTests(unittest.TestCase):
     def test_mature_progress_uses_saved_peak_without_permanent_startup_floor(self):
         queue = object.__new__(DispatchQueue)
         queue.mode = "formal"
+        queue.root = Path.cwd()
         queue.max_workers = 50
+        queue.min_free_disk_bytes = 0
         queue.ram_budget_bytes = 1_500_000_000
         queue.host_free_floor_bytes = 0
         queue.stale_progress_s = 900
@@ -236,6 +244,38 @@ class QueueTests(unittest.TestCase):
                     active.termination_sent_epoch_s = time.time() - 121
                     queue._monitor()
                     self.assertEqual(send.call_args.args[1], signal.SIGKILL)
+            finally:
+                queue.close()
+
+    def test_low_home_disk_blocks_new_start_and_publishes_alert(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            configs = self._fixture(root)
+            queue = DispatchQueue(
+                mode="pilot", root=root, repo=Path.cwd(),
+                pilot_config_dir=configs, max_workers=1,
+                min_free_disk_bytes=20 * 1024**3,
+                host_free_floor_bytes=0,
+            )
+            try:
+                key = next(iter(queue.entries))
+                with (patch("research.hbf_campaign.queue._mem_available_bytes",
+                            return_value=100_000_000_000),
+                      patch("research.hbf_campaign.queue.shutil.disk_usage",
+                            return_value=SimpleNamespace(free=1_000_000_000))):
+                    self.assertEqual(queue._can_start(key)[0], False)
+                    queue._heartbeat()
+                    status = json.loads((root / "queue/dispatcher_status.json").read_text())
+                    self.assertEqual(status["disk_admission"],
+                                     "blocked_new_starts_preserve_workers_and_outputs")
+                    self.assertEqual(queue.db.execute(
+                        "SELECT state,attempt FROM tasks_v2 WHERE run_key=?", (key,)
+                    ).fetchone()[:], ("pending", 0))
+                with (patch("research.hbf_campaign.queue._mem_available_bytes",
+                            return_value=100_000_000_000),
+                      patch("research.hbf_campaign.queue.shutil.disk_usage",
+                            return_value=SimpleNamespace(free=30 * 1024**3))):
+                    self.assertTrue(queue._can_start(key)[0])
             finally:
                 queue.close()
 
