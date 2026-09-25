@@ -1,0 +1,32 @@
+{
+  "schema_version": "hbf-operational-approval-v1",
+  "approval_id": "dispatcher-m6-admission-hold-20260925-01",
+  "status": "approved",
+  "reviewer": "manager",
+  "approved_utc": "2026-09-25T03:06:05.289925+00:00",
+  "operation": "controller_only_handoff_for_exact_pending_admission_hold_and_priority_first",
+  "previous_controller_commit": "405232199a4a285997300e15205285e7932792df",
+  "controller_commit": "f12815789b0da5347fadc36d2f57dc2eebe95429",
+  "expected_old_pid": 4051001,
+  "expected_old_start_ticks": 110785337,
+  "expected_registry_sha256": "0c4df4e635e789371eb65aa748c508ce8ccd187ce70eb869a7a48e1ae9797171",
+  "expected_hold_sha256": "5d421f5958c8a7dcfc43a10aba4e04e45e76e49878aa81d4b813926131ed5905",
+  "max_workers_before": 40,
+  "max_workers_after": 40,
+  "initial_reservation_bytes_before": 4000000000,
+  "initial_reservation_bytes_after": 4000000000,
+  "ram_budget_bytes": 192000000000,
+  "host_free_floor_bytes": 48000000000,
+  "minimum_free_disk_bytes": 21474836480,
+  "worker_signals_allowed": false,
+  "case_restart_allowed": false,
+  "preserve_all_running_workers": true,
+  "all_server_paths_under": "/home/kyb/HBFidea",
+  "admission_scope": "Exactly8 original792e72a M6 runkeys, only while pending/attempt0/PIDnull/outputnull; no DB state mutation and no running worker signal. New corrected runkeys not implicitly held.",
+  "review_evidence": [
+    "reviews/SPARSE_PHYSICAL_STAGING_COUNTEREXAMPLE.json",
+    "reviews/SPARSE_PHYSICAL_STAGING_FIX_REVIEW.json",
+    "reviews/M6_ADMISSION_HOLD_CONTROLLER_TEST.log"
+  ],
+  "review_note": "Manager read0b+f128 source changes and passed focused late-hold/running-preservation/priority fixture. Malformed or newly added hold blocks admission but does not stop monitor/lease renewal; unrelated launch errors still propagate. Priority precedes batch age so laterP2 is not queued after olderP3."
+}

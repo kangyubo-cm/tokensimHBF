@@ -1,0 +1,59 @@
+{
+  "schema_version": "hbf-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "campaign_id": "hbf_arch_v1",
+  "phase": "b200_prefix_off_v1",
+  "configuration_schema_version": "hbf-campaign-v1",
+  "manifest_file_sha256": "ee58119f68e5eecf875f5ca8f941a4679b4ce34b33de9a413251e69d13515ebd",
+  "code_commit": "049b81a5d58aecc5cd185f4fbd0732e4bd51f316",
+  "allowed_case_ids": [
+    "b200-off-p3-m8-a2-tracea-q4",
+    "b200-off-p3-m8-a3-tracea-q4",
+    "b200-off-p3-m8-a2-thinking-q4",
+    "b200-off-p3-m8-a3-thinking-q4",
+    "b200-off-p3-m8-a2-coder-q4",
+    "b200-off-p3-m8-a3-coder-q4",
+    "b200-off-p3-m8-a2-traceb-q4",
+    "b200-off-p3-m8-a3-traceb-q4"
+  ],
+  "case_configuration_sha256": {
+    "b200-off-p3-m8-a2-tracea-q4": "4a134e305214b74e6036ec9f84e86a4e78e7da2f50893d4061a3e95062309aa6",
+    "b200-off-p3-m8-a3-tracea-q4": "0cc0d1047aa3a2e3d7f8f28aa6b012bf19899e8d163bafd9bafffc625eed11b5",
+    "b200-off-p3-m8-a2-thinking-q4": "0de7919580401cb2ee66777c0911d854ffcc6de7ca6b2a19293dbb36f9b88028",
+    "b200-off-p3-m8-a3-thinking-q4": "db0c937c8fba533560b9c84b5f4df23e9a762de29b70c6a9fb7a4c1ca6272fe7",
+    "b200-off-p3-m8-a2-coder-q4": "2f0d627684ec9757c030a80e2e17f2726ce96fd80c04abed2782265234af2934",
+    "b200-off-p3-m8-a3-coder-q4": "bc69d6b42cd836e2ee12c97c7a7ff34b91a8229bf5804d7dc32bb0aa5dbec16b",
+    "b200-off-p3-m8-a2-traceb-q4": "27c7b7040b17d00df5970eb834365c47da74ade4ce5c75ca0997ecab15e0f454",
+    "b200-off-p3-m8-a3-traceb-q4": "eeef05f59372f5d80190a4fe2eecaa52b694f7fa7167130fb6ebe1b3a87d8e82"
+  },
+  "approval_id": "m8-prefix-off-049b81a-20260925-01",
+  "approved_utc": "2026-09-25T03:19:20.037512+00:00",
+  "priority": 3,
+  "review_evidence": [
+    "reviews/M8_TP_WORKSPACE_REVIEW.json",
+    "reviews/M8_TP_WORKSPACE_FIX_TESTS.log",
+    "reviews/M8_FINAL_BINDING_REVIEW.json",
+    "reviews/M8_A2_ROW20_CORRECTED_PILOT_AUDIT_049b81a.json"
+  ],
+  "scope": "Eight corrected M8 A2/A3 full-trace P3 cells only; never register superseded2f/d61 candidate. Register after M6 admission-hold handoff, retain runnable P1/P2 priority.",
+  "assumptions": [
+    "Public dtype totals and511exceptions support mixed module layout; individual109headers unavailable",
+    "F32 per-output scales and TP placement are explicit gradeD inference",
+    "Dense TP8 local FFN scratch124928B/token and finite118784B/stack scale buffer; A2tile798",
+    "Analytical target costs, not measured B200/HBF accuracy",
+    "Text-only,prefix-off; complete prefix-on128 remains mandatory",
+    "GC/endurance/component energy not modeled"
+  ],
+  "operational_limits": {
+    "single_dispatcher": true,
+    "max_workers": 40,
+    "initial_reservation_bytes": 4000000000,
+    "ram_budget_bytes": 192000000000,
+    "host_free_floor_bytes": 48000000000,
+    "minimum_free_disk_bytes": 21474836480,
+    "all_server_task_files_under": "/home/kyb/HBFidea",
+    "never_restart_started_case": true
+  },
+  "review_note": "Manager verified all8config hashes,14Git+remote assets and corrected full original row20 pilot859/93/93steps,8TP two initial bins,causality/capacity/observability. Old numerical candidate superseded and excluded; raw history retained."
+}
