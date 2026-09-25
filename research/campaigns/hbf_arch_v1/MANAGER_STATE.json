@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Session2 correct formal-on aggregate/comparator routing, execution tile description, A0 optional prefix-read counter semantics; one tiny actual-producer export check and regenerate full module/proposals. No original pair/core reruns. Session1 H100 concentrated fixes continue; manager awaits complete deliveries and reviews actual complete formal results.",
+  "next_action": "Session1 finish analogous M7 INT4 per-bin conversion andworkspace ledger issue, report exactB200impact without changing queue/releases. Session2 finish fullprefix producer/consumer/schema/stage-order module and one tinyA0 export check. Manager reviews complete modules, then signs exactmanifest/controller operation; no existing case rerun.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-25T05:27:06.396465+00:00",
+  "updated_at": "2026-09-25T05:45:46.337704+00:00",
   "automation": {
     "id": "tokensimhbf-40",
     "interval_minutes": 60,
@@ -79,7 +79,7 @@
     "Prefix-on finalmodule/config/approval pending; core+originalpair accepted; metadatafix andpermetric versionqualifications must be included",
     "H100155 needs concentrated adjustments beforeintegration; H100 andQPS later scope remains"
   ],
-  "integrated_code_commit": "41d874201715dd5b4acbcb156d9b73d31ac477e9",
+  "integrated_code_commit": "1e27b372260b5eaa79b4a0275ed2eab81dc68655",
   "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
   "remote_environment": {
     "python": "3.10.12",
@@ -780,8 +780,10 @@
   },
   "H100_candidate": {
     "commit": "1551e49d2cc5d052d1e354b5c5d84f2d8d035eab",
-    "state": "concentrated_adjustments_requested",
-    "review": "reviews/H100_CONCENTRATED_REVIEW.json"
+    "state": "integrated_candidate_M5M6_fixes_closed_M7_bin_accounting_pending",
+    "review": "reviews/H100_INTEGRATED_STAGE_REVIEW.json",
+    "source_fix_commit": "7ebdd8ec5278ba9b1cc7d09283fce18a3aeca700",
+    "integrated_commit": "1e27b372260b5eaa79b4a0275ed2eab81dc68655"
   },
   "prefix_pipeline_candidate": {
     "code_commit": "df9fe38e466855c9564ddb78a1370c10061c34f9",

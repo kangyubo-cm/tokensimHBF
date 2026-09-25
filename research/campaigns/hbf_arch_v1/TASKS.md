@@ -57,3 +57,5 @@ Prefix f56f653已修正物理owner；经理发现并复现活跃请求的压缩h
 H100155模块集中待修：重复token bins的W4A16专家解包不能免费复用；indexer_unpack报告分类避免双重加和（E2E phase只计一次）；首轮H100 A1采用B200 A1同样0额外catalog reserve政策并扣staging/workspace。未来可选reserve敏感性另列，不更改B200冻结结果。
 
 Prefix正式模块df9集中检查待统一修复：on-schema aggregate/comparator真实入口；16token缓存边界与容量执行tile分开描述；A0 snapshot_read不能独立归因时null+status，padding0，producer/checker/observability/aggregate一致。用微型A0真实导出衔接验证，原M6A2pair不重跑。当前df9不批准正式on。
+
+H100155+7eb已在经理集成1e27b37：M5/M6按bin重复解包、indexer子块复用/非加和归类和A1预算政策已落实。M7的INT4路径仍按整步union解包再按tokenfraction摊，需要补同类跨bin计费和MoE workspace账本；session1交影响范围，不修改任何已冻结case或队列。H100尚未正式放行。
