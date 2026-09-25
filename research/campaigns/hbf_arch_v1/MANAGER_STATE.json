@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Session2 deliver reviewed50worker matureRSS controller/handoff; preserve old40 then verify+register alreadyapproved B200on128 exact979/b01. Session1 H100 off/on32 core ledger combinations, session2 H100256 manifest support. Fixed4QPS512 scope, no scans.",
+  "next_action": "Session2 execute alreadyapproved24ff232 controller50 handoff and then verify/register approvedB200on128979/b01; manager onceverify receipts/live state. Session1 completeH100 off/on32 core ledger audit, then futureMoE CPUhotspot. Formal512fixed4QPS only.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -34,7 +34,7 @@
     "last_observed_worker_rss_bytes": 116980174848,
     "cpu_busy_pct_logical52": 77.20545838939074
   },
-  "updated_at": "2026-09-25T07:19:37.031148+00:00",
+  "updated_at": "2026-09-25T07:31:31.744779+00:00",
   "automation": {
     "id": "tokensimhbf-40",
     "interval_minutes": 60,
@@ -83,7 +83,7 @@
     "Very slow MoE CPU simulation; sampled40 all advancing; future equivalent CPU optimization needed",
     "512 fixed4QPS formal cases not completed; no QPS scan obligation remains"
   ],
-  "integrated_code_commit": "2aa6beeb524aadbe78aeffa11aad6f85550559a9",
+  "integrated_code_commit": "6e4bcbf4fe50919183fb4ee94ab7c9f8ce5a649c",
   "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
   "remote_environment": {
     "python": "3.10.12",
@@ -945,5 +945,26 @@
     "science_code_commit": "979784ec1c3be4ea573c020aba77d35c03713ff4",
     "formal_ready_cases": 128,
     "independent_review": "reviews/PREFIX_979_COMPLETE_INDEPENDENT_REVIEW.json"
+  },
+  "controller50": {
+    "source_commit": "24ff232bb7569928c6744708195f2ba13cccdcd4",
+    "manager_integration_commit": "6e4bcbf4fe50919183fb4ee94ab7c9f8ce5a649c",
+    "status": "operation_approved_session2_executing_handoff_pending_receipt",
+    "approval": "approvals/dispatcher_50_mature_rss_24ff232.json",
+    "approval_sha256": "f7a3febcf49cfc71380d8384f699d115eeab226b51ff07929b01426472b75c99",
+    "independent_tests_passed": 9,
+    "old_worker_count_to_preserve": 40,
+    "max_workers_after": 50,
+    "handoff_script": "/home/kyb/HBFidea/session2/tmp/controller_handoff_50_phase_order.py",
+    "handoff_review": "Diff against prior guarded mechanism changes only exactidentity/resources/newpolicy heartbeat checks; actualapprovalpath/ID/SHA are managerchosen"
+  },
+  "qps_prep_module": {
+    "status": "sealed_not_integrated_scope_cancelled",
+    "candidate": "682517556fc99d72f12917bb9175a005b12843bb",
+    "minimal_fix": "0baf5af5123eaab995b619a3f78fd5b03d865743",
+    "manager_findings": "prepareCLI overwrote newplan; computed<context misclassifieddecode; DPsample lackedreplica identity",
+    "session_fixed_and_selfchecked": true,
+    "no_frozen_science_or_queue_used_this_module": true,
+    "resume_only_if_user_reopens_scope": true
   }
 }
