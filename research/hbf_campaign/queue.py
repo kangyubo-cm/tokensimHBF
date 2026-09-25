@@ -310,6 +310,8 @@ class DispatchQueue:
                     self.entries[key] = {
                         "case_id": cid, "priority": case["priority"],
                         "ordinal": ordinal, "batch_order": batch["order"],
+                        "phase_order": (1 if batch["manifest"].get("phase")
+                                        == "b200_prefix_on_v1" else 0),
                         "state": "pending" if allowed else "blocked",
                         "model_id": case["model"]["id"],
                         "manifest_sha": batch["manifest_sha"],
@@ -324,7 +326,8 @@ class DispatchQueue:
                 config_sha = sha256_file(path)
                 key = task_run_key("pilot", cid, config_sha, commit)
                 self.entries[key] = {"case_id": cid, "priority": 0, "ordinal": ordinal,
-                                     "batch_order": 0, "state": "pending", "model_id": cid,
+                                     "batch_order": 0, "phase_order": 0,
+                                     "state": "pending", "model_id": cid,
                                      "manifest_sha": None, "config_sha": config_sha,
                                      "commit": commit, "repo": self.repo,
                                      "manifest_file": None, "approval_file": None}
@@ -585,6 +588,7 @@ class DispatchQueue:
             "SELECT run_key FROM tasks_v2 WHERE state='pending' AND mode=?",
             (self.mode,)) if row["run_key"] in self.entries]
         return sorted(keys, key=lambda key: (
+            self.entries[key]["phase_order"],
             self.entries[key]["priority"], self.entries[key]["batch_order"],
             self.entries[key]["ordinal"]
         ))

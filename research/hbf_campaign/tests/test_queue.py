@@ -107,6 +107,42 @@ class QueueTests(unittest.TestCase):
             finally:
                 queue.close()
 
+    def test_prefix_off_phase_precedes_on_priority_and_on_fills_after_off_starts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            configs = root / "pilot_configs"
+            configs.mkdir()
+            for name in ("off_p2", "off_p3", "on_p1"):
+                (configs / f"{name}.json").write_text(json.dumps({
+                    "non_scientific": True, "expected_requests": 1,
+                    "plan_file": "/unused", "argv": [],
+                }))
+            queue = DispatchQueue(mode="pilot", root=root, repo=Path.cwd(),
+                                  pilot_config_dir=configs, max_workers=1)
+            try:
+                by_name = {entry["case_id"]: key for key, entry in queue.entries.items()}
+                for name, priority, phase in (
+                    ("off_p2", 2, 0), ("off_p3", 3, 0), ("on_p1", 1, 1)
+                ):
+                    queue.entries[by_name[name]]["priority"] = priority
+                    queue.entries[by_name[name]]["phase_order"] = phase
+                self.assertEqual(
+                    [queue.entries[key]["case_id"] for key in queue._pending()],
+                    ["off_p2", "off_p3", "on_p1"],
+                )
+                with queue.db:
+                    for name in ("off_p2", "off_p3"):
+                        queue.db.execute(
+                            "UPDATE tasks_v2 SET state='running',attempt=1 WHERE run_key=?",
+                            (by_name[name],),
+                        )
+                self.assertEqual(
+                    [queue.entries[key]["case_id"] for key in queue._pending()],
+                    ["on_p1"],
+                )
+            finally:
+                queue.close()
+
     def test_second_dispatcher_cannot_take_same_lease(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
