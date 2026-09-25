@@ -71,7 +71,16 @@ def compare_effective_config(case: dict[str, Any], result: dict[str, Any]) -> li
 
 
 def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int,
-                    terminal_status: str, case: dict[str, Any] | None = None) -> dict[str, Any]:
+                    terminal_status: str, case: dict[str, Any] | None = None,
+                    pilot_loader_time_origin_s: float | None = None) -> dict[str, Any]:
+    if pilot_loader_time_origin_s is not None:
+        if case is not None:
+            raise ValueError("formal case validation cannot use a pilot time origin")
+        if (isinstance(pilot_loader_time_origin_s, bool)
+                or not math.isfinite(float(pilot_loader_time_origin_s))
+                or float(pilot_loader_time_origin_s) < 0):
+            raise ValueError("pilot loader time origin must be finite and nonnegative")
+        pilot_loader_time_origin_s = float(pilot_loader_time_origin_s)
     output_dir, plan_file = Path(output_dir), Path(plan_file)
     errors: list[str] = []
     error_count = 0
@@ -123,7 +132,9 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
                 issue(f"request {rid} output token mismatch")
             if not _near(row["source_arrival_s"], plan["source_timestamp"]):
                 issue(f"request {rid} raw arrival mismatch")
-            if not _near(row["arrival_s"], plan["timestamp"]):
+            expected_arrival = (plan["timestamp"] - pilot_loader_time_origin_s
+                                if pilot_loader_time_origin_s is not None else plan["timestamp"])
+            if not _near(row["arrival_s"], expected_arrival):
                 issue(f"request {rid} scaled arrival mismatch")
             if row["session_root_id"] != str(plan["session_root_id"]):
                 issue(f"request {rid} session root mismatch")
@@ -314,6 +325,8 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
             if component not in observed_capabilities:
                 issue(f"required modeled capability {component} absent")
     return {"valid": error_count == 0, "error_count": error_count, "errors": errors,
+            **({"pilot_loader_time_origin_s": pilot_loader_time_origin_s}
+               if pilot_loader_time_origin_s is not None else {}),
             "planned_requests": planned, "arrived_requests": len(arrivals),
             "final_requests": len(finals), "unreached_requests": len(unreached),
             "succeeded_requests": succeeded, "arrived_input_tokens": input_total,

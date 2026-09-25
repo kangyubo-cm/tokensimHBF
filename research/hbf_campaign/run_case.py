@@ -5,6 +5,7 @@ import argparse
 import contextlib
 import datetime as dt
 import json
+import math
 import os
 import resource
 import signal
@@ -53,6 +54,50 @@ def _verify_file(path_value: str | None, expected_sha: str | None, label: str) -
         raise ValueError(f"{label} file or SHA256 absent")
     if sha256_file(Path(path_value)) != expected_sha:
         raise ValueError(f"{label} SHA256 mismatch")
+
+
+def _pilot_loader_time_origin(pilot: dict[str, Any], plan_file: Path,
+                              expected_requests: int) -> float | None:
+    """Verify an explicit pilot-only origin against the input plan before execution."""
+    declared = pilot.get("loader_time_origin_s")
+    if declared is None:
+        return None
+    if isinstance(declared, bool):
+        raise ValueError("pilot loader_time_origin_s must be a finite nonnegative number")
+    try:
+        origin = float(declared)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("pilot loader_time_origin_s must be numeric") from exc
+    if not math.isfinite(origin) or origin < 0:
+        raise ValueError("pilot loader_time_origin_s must be finite and nonnegative")
+    argv = pilot["argv"]
+
+    def option(flag: str) -> str | None:
+        return argv[argv.index(flag) + 1] if flag in argv and argv.index(flag) + 1 < len(argv) else None
+
+    if (option("--workload_type") != "qwen_jsonl"
+            or option("--dataset_path") is None
+            or Path(option("--dataset_path")).resolve(strict=True) != plan_file.resolve(strict=True)
+            or option("--request_count") != str(expected_requests)
+            or option("--dataset_skip_count") not in (None, "0")):
+        raise ValueError("pilot time origin requires the exact unsliced qwen_jsonl plan")
+    timestamps = []
+    with plan_file.open("r", encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                value = json.loads(line).get("timestamp")
+                if isinstance(value, bool) or value is None:
+                    raise ValueError("pilot time-origin plan lacks numeric timestamps")
+                timestamp = float(value)
+                if not math.isfinite(timestamp) or timestamp < 0:
+                    raise ValueError("pilot time-origin plan has invalid timestamp")
+                timestamps.append(timestamp)
+    if len(timestamps) != expected_requests:
+        raise ValueError("pilot time-origin plan row count differs from expected requests")
+    actual = min(timestamps)
+    if not math.isclose(origin, actual, rel_tol=1e-9, abs_tol=1e-9):
+        raise ValueError(f"pilot loader_time_origin_s {origin} differs from input plan minimum {actual}")
+    return origin
 
 
 def approval_errors(manifest: dict[str, Any], case: dict[str, Any],
@@ -195,6 +240,7 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
     repo = repo.resolve(strict=True)
     if output.exists():
         raise FileExistsError(f"case output already exists: {output}")
+    pilot_loader_time_origin_s = None
     if mode == "formal":
         if not all((manifest_file, case_id, approval_file, campaign_root, lease_file)):
             raise ValueError("formal mode requires manifest, case, approval, campaign root and lease")
@@ -215,8 +261,12 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
         if not (1 <= expected <= 2000):
             raise ValueError("pilot request count must be 1..2000")
         plan_file = Path(pilot["plan_file"])
+        pilot_loader_time_origin_s = _pilot_loader_time_origin(pilot, plan_file, expected)
         identity = {"pilot_config_sha256": sha256_file(pilot_config),
                     "code_commit": _git(repo, "rev-parse", "HEAD")}
+        if pilot_loader_time_origin_s is not None:
+            identity["pilot_loader_time_origin_s"] = pilot_loader_time_origin_s
+            identity["pilot_loader_time_origin_source"] = "input_plan_min_timestamp_preflight"
         argv_factory = lambda result_dir: [*pilot["argv"], "--results_path", str(result_dir)]
     else:
         raise ValueError("mode must be formal or pilot")
@@ -292,7 +342,8 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
                                         sim_time_s=last_event_s, plan_file=plan_file)
             session_check = validate_result(output_dir=output, plan_file=plan_file,
                                             expected_requests=expected, terminal_status=terminal,
-                                            case=identity.get("case"))
+                                            case=identity.get("case"),
+                                            pilot_loader_time_origin_s=pilot_loader_time_origin_s)
             _atomic_json(output / "session_check.json", session_check)
             if not session_check["valid"]:
                 terminal = "failed"
