@@ -1,0 +1,13 @@
+{
+  "reviewed_utc": "2026-09-25T01:31:58.126098+00:00",
+  "source_commit": "d1c97446121c2def20a9b862920d0014ebfa449a",
+  "status": "changes_requested_quant_scale_wave_dependency",
+  "pilot_or_formal_authorized": false,
+  "accepted_source_scope": "Public dtype totals and511exceptions conserve architecture-derived mixed modules; no individual109headers. F32 scale layout/TP placement stays explicit gradeD research assumption, not a new header-download blocker.",
+  "finding": {
+    "implementation": "builder puts FP8 gate_up/down components before quant_scale; _weight_tiles preserves order; _run_fixed_stage consumes each weight wave before loading later scale components",
+    "impact": "FP8 work can consume weights before associated scales exist/reside; large8MiB waves can also evict scales",
+    "required": "Bounded companion/co-located weight+scale consumption or explicit finite scale buffer; correct bytes and simultaneous residency, with scale-before-compute under capacity pressure; no seen-stage shortcut"
+  },
+  "evidence_reuse": "Other source/rank/126layer GQA and mixed-dtype evidence can be retained while correcting this specific path."
+}

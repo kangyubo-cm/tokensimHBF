@@ -1,0 +1,6 @@
+test_declared_plan_origin_passes_but_wrong_origin_arrival_and_formal_exception_fail (research.hbf_campaign.tests.test_pilot_time_origin.PilotTimeOriginTests.test_declared_plan_origin_passes_but_wrong_origin_arrival_and_formal_exception_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.059s
+
+OK

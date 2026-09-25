@@ -1,10 +1,10 @@
 # 当前任务与不可遗忘后续
 
-权威运行状态见 MANAGER_STATE.json。当前逻辑矩阵为128个B200 prefix-off case；首批48个P1实验组已全部获批，其中M4/M1/M2共24个运行，M3/M5/M6各8个排队，尚无完整case通过最终验收。唯一dispatcher PID3782894，24个单线程worker上限，192GB RAM预算；服务器本任务全部文件在/home/kyb/HBFidea。此前版本与失败证据保留，不重跑或覆盖冻结输出。
+权威运行状态见 MANAGER_STATE.json。首批P1共48格已登记：M1–M5共40个运行，M6八个排队；M7另八个P3获批等待登记，总获批56。尚无完整正式case通过最终验收。唯一dispatcher PID4051001，40个单线程worker上限，初始预留4GB、RAM预算192GB；原24worker全部保留未重启。服务器全部任务文件位于/home/kyb/HBFidea。
 
 ## 当前分工
-- session1：M7核心d2c839a通过集中审核及19项检查；继续M8精确mixed-FP8/BF16 Dense/GQA有限HBF实现，复用session2来源，保持独立版本。
-- session2：M6登记已完成；随后M7基于d2c839a做一次最短必要完整原请求A2 pilot和八格P3最终绑定。提取请求必须在pilot元数据明确时间原点并按loader同样映射核验，正式validator仍严格不变。旧48案按唯一队列和完成后双重复核流程执行。
+- session1：M8候选仅剩已定位的FP8权重/scale有限驻留配对修正；完成后继续A0/A1与完整prefix-on恢复，不等服务器结果。CPU0,2、单线程小测试。
+- session2：40worker扩容已完成；登记M7八格P3后独立实现prefix-on128配对manifest/结果比较接口，默认能力pending，不提前执行。CPU4,6、单线程小测试。维护唯一服务器队列、完成case自查与归档。
 - manager：只审完整新批或明确缺陷修复；复用已过且未变的证据。独立复核每个完成case，之后才纳入正式比较。
 
 ## 已完成的进入实验条件
@@ -41,3 +41,5 @@ M5新增8case已绑定3ad54a2与manifest24a860e4获批；首个791/532完整原�
 M6八格已准确绑定792e72a和manifest4e3f61e5获得审批；首批P1六模型×A2/A3×四trace的48格全部具备执行条件。正式完成数仍按实际完整case验收计算。
 
 首批48个P1 case均已登记同一dispatcher：24running、24pending；M6登记核对见M6_REGISTRATION_REVIEW.json。未新增正式完成或本次失败，不重复启动已有case。
+
+最新用户提速要求已经同步AGENTS第28节及自动监看：服务器目标40，本机两个session各2CPU位；M7另8格P3已获批，总获批56，但应在24→40接管结束后登记，不能与接管同时修改registry。
