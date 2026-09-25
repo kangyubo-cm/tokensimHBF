@@ -36,7 +36,7 @@
     "last_committed_bytes_total": 192496599040,
     "commitment_note": "Conservative active commitment may rise after admission; no further admission over192GB. Actual RSS139.2GB at this snapshot, no active worker stop."
   },
-  "updated_at": "2026-09-25T07:43:44.381002+00:00",
+  "updated_at": "2026-09-25T07:46:46.855853+00:00",
   "automation": {
     "id": "tokensimhbf-40",
     "interval_minutes": 60,
@@ -1006,6 +1006,12 @@
     "review": "reviews/H100_M7_A0_CAPACITY_INDEPENDENT_REVIEW.json",
     "oversized_requests": 4,
     "classify_as": "capacity_infeasible_not_performance_success",
-    "do_not_modify_trace_or_qps": true
+    "do_not_modify_trace_or_qps": true,
+    "classification_design": "approved_scoped_capacity_limited_terminal_after_matching_real_preflight",
+    "preserve_full_plan": true,
+    "all_requests_unreached_without_engine_run": true,
+    "performance_metrics": null,
+    "pipeline_owner": "session2",
+    "formal_scientific_cases_approved": false
   }
 }

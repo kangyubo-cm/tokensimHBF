@@ -57,3 +57,7 @@ QPS_STRATEGY.md规定原十档保留候选、当前4不变、后续先粗筛再�
 
 本轮最终范围为8模型×4存储×4trace×B200/H100×prefix-off/on×1个节点总4QPS=512格。完成、双重结果检查与分析交付后收尾；不再将QPS十档、96粗筛或缓冲敏感性列作本轮必做。B200 off/on各128、H100 off/on各128。QPS_STRATEGY.md仅保留历史参考，不能自动据其扩展队列。
 用户授权最多50单线程worker，52逻辑线程留2；仍保留RAM192GB、hostfree48GB、home20GiB底线和唯一dispatcher。新worker初始4GB预算；运行成熟后按真实RSS高水位+25%余量计占位，需准确实现/操作审核，不把永久4GB floor误当实际内存。原worker不重启。本机仍4核，两个sol/max任务不增员。
+
+## H100预期容量不可行的窄范围结果分类
+
+H100 M7 A0 traceA的prefix-off/on两格仍保留在512格中，完整43058请求计划保持。允许session2实现expected_capacity_infeasibility声明与capacity_limited终态：仅在准确case/model/code/plan身份、声明request ID/长度、rank/blocksize与required_blocks>available_blocks的实际ConfigurationError匹配，且env.run前无推理进度时分类。原engine错误/退出码/日志保留；所有请求unreached，性能/能耗/SLO吞吐指标null，不能归入performance success。普通配置错误、主机OOM和未匹配错误仍失败。该off身份可作为已批准的on容量配对，不计算性能比值。声明四请求40976/41813/42334/42811及长度见reviews/H100_M7_A0_CAPACITY_INDEPENDENT_REVIEW.json。这是实现方向批准，H100整批正式科学配置尚未放行。
