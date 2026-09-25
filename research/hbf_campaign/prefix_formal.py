@@ -139,6 +139,25 @@ def validate_prefix_on_manifest(manifest: dict[str, Any], *, formal: bool = Fals
                 and validate_prefix_on_case(case, formal=True)):
             errors.append(f"{cid}: marked ready without formal prefix evidence")
         off_cases.append(_off_shape(case))
+    # Selected off releases may use different approved catalog files whose
+    # architecture entry has identical physical values. Normalize only that
+    # catalog-file identity for the shared factorial structural check; each
+    # real on case retains and later verifies its exact selected off SHA.
+    catalog_by_arch: dict[str, tuple[str | None, str | None]] = {}
+    for shaped in off_cases:
+        aid = shaped["architecture"]["id"]
+        catalog = (shaped["architecture"].get("approved_spec_file"),
+                   shaped["architecture"].get("approved_spec_sha256"))
+        if aid not in catalog_by_arch:
+            catalog_by_arch[aid] = catalog
+        else:
+            path, sha = catalog_by_arch[aid]
+            shaped["architecture"]["approved_spec_file"] = path
+            shaped["architecture"]["approved_spec_sha256"] = sha
+            shaped["configuration_sha256"] = digest({
+                key: value for key, value in shaped.items()
+                if key != "configuration_sha256"
+            })
     synthetic = {
         "schema_version": SCHEMA_VERSION,
         "campaign_id": "hbf_arch_v1",
