@@ -334,7 +334,9 @@ class MemoryFabric:
             signature.append((item[0], item[1], item[2], physical))
         return base_ready, tuple(signature)
 
-    def _template_snapshot(self) -> dict:
+    def _template_snapshot(self, media_indices=None) -> dict:
+        if media_indices is None:
+            media_indices = range(len(self.media))
         return {
             "resources": {
                 name: (
@@ -343,10 +345,12 @@ class MemoryFabric:
                     resource.physical_bytes, resource.reservations,
                 ) for name, resource in self._resources().items()
             },
-            "media": [
-                (medium.next_plane, medium.plane_available_s.copy(), medium.plane_busy_s.copy())
-                for medium in self.media
-            ],
+            "media": {
+                index: (self.media[index].next_plane,
+                        self.media[index].plane_available_s.copy(),
+                        self.media[index].plane_busy_s.copy())
+                for index in media_indices
+            },
         }
 
     @staticmethod
@@ -375,7 +379,7 @@ class MemoryFabric:
         self, key: tuple, ready_s: float, before: dict,
         transfers: list[Transfer],
     ) -> None:
-        after = self._template_snapshot()
+        after = self._template_snapshot(before["media"])
         resource_deltas = {}
         for name, old in before["resources"].items():
             new = after["resources"][name]
@@ -386,15 +390,17 @@ class MemoryFabric:
                 *(new[index] - old[index] for index in range(2, 7)),
             )
         media_deltas = []
-        for medium, (old_cursor, old_avail, old_busy), (new_cursor, new_avail, new_busy) in zip(
-            self.media, before["media"], after["media"]
-        ):
+        for index, (old_cursor, old_avail, old_busy) in before["media"].items():
+            medium = self.media[index]
+            new_cursor, new_avail, new_busy = after["media"][index]
             busy_delta = np.roll(new_busy - old_busy, -old_cursor)
             used = busy_delta > 0
             availability_offset = np.roll(new_avail - ready_s, -old_cursor)
+            # A wave cannot change another stack's planes. Keep only the
+            # participating stacks and precompute the relative active indices.
             media_deltas.append((
-                (new_cursor - old_cursor) % medium.planes,
-                used, availability_offset, busy_delta, bool(used.all()),
+                index, (new_cursor - old_cursor) % medium.planes,
+                np.flatnonzero(used), availability_offset, busy_delta, bool(used.all()),
             ))
         template = {
             "resources": resource_deltas,
@@ -419,9 +425,8 @@ class MemoryFabric:
             resource.logical_bytes += delta[4]
             resource.physical_bytes += delta[5]
             resource.reservations += delta[6]
-        for medium, (cursor_delta, used, availability, busy, all_used) in zip(
-            self.media, template["media"]
-        ):
+        for index, cursor_delta, relative, availability, busy, all_used in template["media"]:
+            medium = self.media[index]
             cursor = medium.next_plane
             if all_used:
                 split = medium.planes - cursor
@@ -430,7 +435,6 @@ class MemoryFabric:
                 medium.plane_busy_s[cursor:] += busy[:split]
                 medium.plane_busy_s[:cursor] += busy[split:]
             else:
-                relative = np.flatnonzero(used)
                 indices = (relative + cursor) % medium.planes
                 medium.plane_available_s[indices] = ready_s + availability[relative]
                 medium.plane_busy_s[indices] += busy[relative]
@@ -476,7 +480,9 @@ class MemoryFabric:
                 if template is not None:
                     self.template_busy_fallback_count += 1
                 elif self._idle_at(template_ready):
-                    template_before = self._template_snapshot()
+                    template_before = self._template_snapshot(sorted({
+                        item[0] for item in requests if 0 <= item[0] < len(self.media)
+                    }))
                     self.template_miss_count += 1
         states: list[dict] = []
         heap: list[tuple[float, int, int, int, int]] = []

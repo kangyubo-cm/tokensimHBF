@@ -1,0 +1,31 @@
+{
+  "status": "accepted_cpu_only_optimization_future_versions",
+  "baseline_commit": "6ce93e5",
+  "scope": "snapshot and replay only media stacks participating in each existing idle template; cache relative active-plane indices",
+  "science_parity_sha256": "efde048143356577648f6f4aea4ee537b9020b7f4e7f5cd3aa31575e6e84bf52",
+  "parity": "bitwise_equal latency, every resource event and every per-rank memory snapshot across cold prefill8 and warm decode1 for M6 A2, M6 A3 and M5 A3",
+  "baseline_seconds": {
+    "m6_a2": 4.06601109300027,
+    "m6_a3": 3.271163040000829,
+    "m5_a3": 1.9118220069995004
+  },
+  "optimized_seconds": {
+    "m6_a2": 3.077553744999932,
+    "m6_a3": 2.735418951000611,
+    "m5_a3": 1.507985823999661
+  },
+  "local_speedup": {
+    "m6_a2": 1.321182806183734,
+    "m6_a3": 1.1958544919798277,
+    "m5_a3": 1.2677983947678875
+  },
+  "timing_scope": "one local before/after observation, CPU4 single thread; not a full trace throughput claim",
+  "checks_passed": 24,
+  "test_modules": [
+    "tests.test_memory_fabric",
+    "tests.test_campaign_memory_path"
+  ],
+  "running_releases_changed": false,
+  "A1_note": "A1 idle templates remain disabled, so SSD numerical path unaffected",
+  "evidence_directory": "/home/kyb/HBFidea/manager/tmp/m6_cpu_profile_20260925"
+}
