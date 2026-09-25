@@ -315,10 +315,31 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             # Consume each bounded chunk before another can reuse staging.
             while remaining:
                 logical_wave = min(remaining, self.profile.pipeline_chunk_bytes)
-                physical = math.ceil(logical_wave * page_amplification /
-                                     self.profile.page_bytes) * self.profile.page_bytes
-                physical = max(physical, math.ceil(logical_wave / self.profile.page_bytes)
-                               * self.profile.page_bytes)
+
+                def physical_pages(logical: int) -> int:
+                    page = self.profile.page_bytes
+                    return max(math.ceil(logical * page_amplification / page),
+                               math.ceil(logical / page)) * page
+
+                physical = physical_pages(logical_wave)
+                if physical > self.profile.staging_buffer_bytes_per_slot:
+                    # The logical pipeline chunk fit, but random-page
+                    # amplification did not. Only this failing path changes:
+                    # split by the actual physical slot, not by logical bytes.
+                    low, high, fitting = 1, logical_wave - 1, 0
+                    while low <= high:
+                        middle = (low + high) // 2
+                        if physical_pages(middle) <= self.profile.staging_buffer_bytes_per_slot:
+                            fitting = middle
+                            low = middle + 1
+                        else:
+                            high = middle - 1
+                    if not fitting:
+                        raise ConfigurationError(
+                            "one selected-KV byte cannot fit its amplified physical page"
+                        )
+                    logical_wave = fitting
+                    physical = physical_pages(logical_wave)
                 transfer = self.fabric.transfer_many(
                     [(stack, "read", logical_wave, cursor, None, physical)], aggregate=True
                 )[0]
