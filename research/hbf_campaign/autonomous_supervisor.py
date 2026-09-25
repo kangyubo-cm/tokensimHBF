@@ -415,6 +415,11 @@ class Supervisor:
         )
         if not inventory_matches:
             self.alerts.append("frozen inventory differs from live registry; collector paused")
+        admission_state = heartbeat.get("admission_control_state")
+        if admission_state not in (None, "open"):
+            self.alerts.append(
+                f"new scientific starts paused: {admission_state}; existing workers continue"
+            )
         states, terminal, failures = self._db_states()
         if failures:
             self.alerts.append(f"{len(failures)} failed/incomplete/blocked cases retained")
@@ -453,6 +458,9 @@ class Supervisor:
             "ram_budget_bytes": RAM_BUDGET,
             "committed_bytes_total": heartbeat.get("committed_bytes_total"),
             "stale_worker_alerts": heartbeat.get("stale_worker_alerts") or {},
+            "admission_control_state": admission_state,
+            "admission_deadline_epoch_s":
+                heartbeat.get("admission_deadline_epoch_s"),
             "last_collector": self.last_collector,
             "alerts": list(self.alerts),
             "autonomous_review_label": "automated_independent_review",
@@ -481,6 +489,8 @@ class Supervisor:
             "",
             f"Home free: {status['disk_free_bytes']} B; floor {DISK_FREE_FLOOR} B.",
             f"Admission committed: {status['committed_bytes_total']} B; budget {RAM_BUDGET} B.",
+            f"New-start control: {status['admission_control_state']}; "
+            f"deadline epoch {status['admission_deadline_epoch_s']}.",
             "",
             "Automated review receipts: campaign/autonomous/reviews/<run_key>.json.",
             "Local archive receipts: campaign/autonomous/archive_receipts/<run_key>.json.",

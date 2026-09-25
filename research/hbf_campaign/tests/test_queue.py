@@ -10,7 +10,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from research.hbf_campaign.queue import Active, AdmissionHeld, DispatchQueue, MATURE_AFTER_S, PHASE_ORDER, _process_identity
+from research.hbf_campaign.queue import Active, AdmissionHeld, DispatchQueue, DEFAULT_NEW_START_DEADLINE_EPOCH_S, MATURE_AFTER_S, PHASE_ORDER, _process_identity
 
 
 class QueueTests(unittest.TestCase):
@@ -159,6 +159,7 @@ class QueueTests(unittest.TestCase):
         queue.root = Path.cwd()
         queue.max_workers = 50
         queue.min_free_disk_bytes = 0
+        queue.admission_control_state = "open"
         queue.ram_budget_bytes = 1_500_000_000
         queue.host_free_floor_bytes = 0
         queue.stale_progress_s = 900
@@ -276,6 +277,47 @@ class QueueTests(unittest.TestCase):
                       patch("research.hbf_campaign.queue.shutil.disk_usage",
                             return_value=SimpleNamespace(free=30 * 1024**3))):
                     self.assertTrue(queue._can_start(key)[0])
+            finally:
+                queue.close()
+
+    def test_deadline_and_operator_pause_hold_only_new_starts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            queue = DispatchQueue(
+                mode="pilot", root=root, repo=Path.cwd(),
+                pilot_config_dir=self._fixture(root), max_workers=1,
+            )
+            try:
+                key = next(iter(queue.entries))
+                control = root / "queue/admission_control.json"
+                with patch("research.hbf_campaign.queue.time.time",
+                           return_value=DEFAULT_NEW_START_DEADLINE_EPOCH_S - 1):
+                    queue._refresh_admission_control()
+                    self.assertEqual(queue.admission_control_state, "open")
+                with patch("research.hbf_campaign.queue.time.time",
+                           return_value=DEFAULT_NEW_START_DEADLINE_EPOCH_S + 1):
+                    queue._refresh_admission_control()
+                    self.assertEqual(queue.admission_control_state,
+                                     "paused_at_deadline")
+                for allow, deadline, state in (
+                    (False, None, "paused_by_operator"),
+                    (True, 0, "paused_at_deadline"),
+                    (True, None, "open"),
+                ):
+                    control.write_text(json.dumps({
+                        "schema_version": "hbf-admission-control-v1",
+                        "allow_new_starts": allow, "deadline_epoch_s": deadline,
+                    }))
+                    pending = queue._dispatchable_pending()
+                    self.assertEqual(pending, [key] if state == "open" else [])
+                    self.assertEqual(queue.admission_control_state, state)
+                    self.assertEqual(queue.db.execute(
+                        "SELECT state,attempt FROM tasks_v2 WHERE run_key=?", (key,)
+                    ).fetchone()[:], ("pending", 0))
+                control.write_text("{broken")
+                self.assertEqual(queue._dispatchable_pending(), [])
+                self.assertEqual(queue.admission_control_state,
+                                 "invalid_file_new_starts_blocked")
             finally:
                 queue.close()
 
