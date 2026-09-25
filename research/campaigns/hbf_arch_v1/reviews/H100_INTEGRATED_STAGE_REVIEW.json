@@ -13,5 +13,11 @@
   ],
   "remaining": "M7 INT4 backend still whole-step dequant union whileHybridMemory distributes bytokenfraction; repeated internalbins need proper bounded conversion accounting. MoE ledgers must expose actualdequantworkspace reserved.",
   "formal_H100_approved": false,
-  "frozen_B200_versions_changed": false
+  "frozen_B200_versions_changed": false,
+  "integrated_checks": {
+    "module": "tests.test_h100_arch_v1",
+    "passed": 7,
+    "wall_s": 13.432,
+    "scope": "32 cluster/rank construction,precision/capacity,representative4architectures andchangedbin fixtures; M7 repeatedINT4 issue separate"
+  }
 }

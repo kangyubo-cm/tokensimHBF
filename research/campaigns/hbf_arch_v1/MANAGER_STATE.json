@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-25T05:45:46.337704+00:00",
+  "updated_at": "2026-09-25T05:49:44.611546+00:00",
   "automation": {
     "id": "tokensimhbf-40",
     "interval_minutes": 60,
@@ -670,7 +670,7 @@
     "review": "reviews/M7_CORE_ACCEPTANCE.json"
   },
   "parallel_work": {
-    "session1": "H100 hardware and precision module based217, no server run",
+    "session1": "M7 bin dequant/ledger fix first, then one profile-backed CPUoptimization candidate for future versions only",
     "session2": "prefix-on paired128 pipeline/config/original pair functional pilot plus sole dispatcher monitoring"
   },
   "next_storage_batch": {
@@ -783,7 +783,8 @@
     "state": "integrated_candidate_M5M6_fixes_closed_M7_bin_accounting_pending",
     "review": "reviews/H100_INTEGRATED_STAGE_REVIEW.json",
     "source_fix_commit": "7ebdd8ec5278ba9b1cc7d09283fce18a3aeca700",
-    "integrated_commit": "1e27b372260b5eaa79b4a0275ed2eab81dc68655"
+    "integrated_commit": "1e27b372260b5eaa79b4a0275ed2eab81dc68655",
+    "integrated_checks_passed": 7
   },
   "prefix_pipeline_candidate": {
     "code_commit": "df9fe38e466855c9564ddb78a1370c10061c34f9",
@@ -793,5 +794,11 @@
     "partial_followup_commit": "f72641a495bdb54f76bb46ef424b9e52a3476524",
     "partial_followup_note": "comparator-only fix reported; await aggregate/tile/A0 counter andstage-order module completion; do not sign intermediate proposals"
   },
-  "prefix_dispatch_order": "B200off pending first byP1/P2/P3; thenB200on; do not idle free slots waiting for alreadyrunning off longtails; H100later"
+  "prefix_dispatch_order": "B200off pending first byP1/P2/P3; thenB200on; do not idle free slots waiting for alreadyrunning off longtails; H100later",
+  "performance_next": {
+    "owner": "session1",
+    "candidate_direction": "bounded shared immutable idle-transfer templates across same-structure rank fabrics; SSDdisabled preserved",
+    "source_profile": "/home/kyb/HBFidea/manager/tmp/m6_cpu_profile_20260925/prefill8.txt",
+    "acceptance": "scientific outputs/perrank state unchanged; demonstrated localCPU benefit; no livecase mutation"
+  }
 }
