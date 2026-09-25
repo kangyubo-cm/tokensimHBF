@@ -1,0 +1,215 @@
+"""A0 finite HBM residency and shared-array service for analytical steps."""
+
+from __future__ import annotations
+
+import json
+import math
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from TokenSim.config.cache_config import CacheConfig
+from TokenSim.errors import ConfigurationError, WorkspaceInfeasibleError
+from TokenSim.hardware.device import PRIMARY_TIER, DeviceSpec, dtype_bytes
+from TokenSim.hardware.memory_fabric import SerialResource
+
+
+@dataclass(frozen=True)
+class HBMResidentProfile:
+    architecture_id: str
+    mode: str
+    device_id: str
+    source_id: str
+    capacity_bytes: int
+    array_read_bytes_per_s: float
+    array_write_bytes_per_s: float
+    initial_weights: str
+    notes: str = ""
+
+    @classmethod
+    def from_file(cls, path: str | Path) -> "HBMResidentProfile":
+        raw = json.loads(Path(path).read_text())
+        if raw.pop("schema_version", None) != 1:
+            raise ConfigurationError("HBM resident profile needs schema_version=1")
+        unknown = set(raw) - set(cls.__dataclass_fields__)
+        if unknown:
+            raise ConfigurationError(f"unknown HBM resident fields {sorted(unknown)}")
+        profile = cls(**raw)
+        profile.validate()
+        return profile
+
+    def validate(self) -> None:
+        if (self.mode != "hbm_resident" or self.initial_weights != "resident_hbm"
+                or self.capacity_bytes <= 0 or self.array_read_bytes_per_s <= 0
+                or self.array_write_bytes_per_s <= 0):
+            raise ConfigurationError("A0 requires positive resident HBM capacity/read/write service")
+        if self.array_read_bytes_per_s != self.array_write_bytes_per_s:
+            raise ConfigurationError("A0 first round has one shared HBM read/write array cap")
+
+
+class HBMResidentMemorySystem:
+    def __init__(self, profile: HBMResidentProfile, model, device: DeviceSpec,
+                 cache_config: CacheConfig) -> None:
+        profile.validate()
+        if (device.device_id != profile.device_id
+                or device.memory_capacity_bytes.value != profile.capacity_bytes
+                or device.memory_bandwidth_bytes_per_s.value != profile.array_read_bytes_per_s
+                or any(device.tier_for(kind) != PRIMARY_TIER
+                       for kind in ("weights", "kv_cache", "linear_state"))):
+            raise ConfigurationError("A0 device, HBM profile and tensor placement disagree")
+        self.profile = profile
+        self.model = model
+        self.device = device
+        self.cache_config = cache_config
+        self.capacity_bytes = profile.capacity_bytes - device.memory_reserved_bytes.value
+        self.weight_bytes = math.ceil(cache_config.model_param_size)
+        if self.weight_bytes >= self.capacity_bytes:
+            raise WorkspaceInfeasibleError("A0 resident weights leave no HBM for request state")
+        self.array = SerialResource("hbm-array-shared-bus", profile.array_read_bytes_per_s)
+        self.request_tokens: dict[int, int] = {}
+        self.stats = {"steps": 0, "hbm_logical_read_bytes": 0,
+                      "hbm_logical_write_bytes": 0,
+                      "peak_resident_bytes": self.weight_bytes,
+                      "exposed_stall_s": 0.0}
+        c = cache_config
+        model = self.model
+        tp = c.parallel_config.tensor_parallel_size
+        local_inter = math.ceil(model.intermediate_size / tp)
+        ffn_temporary = model.ffn_projection_count * local_inter + model.hidden_size
+        mixer_temporary = model.hidden_size
+        if model.linear_attention is not None:
+            mixer_temporary = max(mixer_temporary,
+                                  model.linear_attention.input_projection_features(tp))
+        elif model.sparse_attention is not None:
+            sparse = model.sparse_attention
+            mixer_temporary = (
+                sparse.hyperconnection_streams * model.hidden_size
+                + math.ceil(model.num_attention_heads / tp) * model.head_dim
+                + math.ceil(sparse.indexer_dim * model.num_attention_heads / tp)
+            )
+        intermediate = max(ffn_temporary, mixer_temporary)
+        self.activation_workspace_bytes_per_token = math.ceil(
+            (2 * model.hidden_size + intermediate)
+            * dtype_bytes(model.activation_dtype)
+        )
+        self.fixed_workspace_bytes = 0
+        if model.sparse_attention is not None:
+            sparse = model.sparse_attention
+            self.fixed_workspace_bytes += sparse.score_workspace_bytes_per_stack * 8
+            self.activation_workspace_bytes_per_token += 4 * (
+                sparse.indexer_topk + sparse.candidate_topk_blocks
+            )
+        if model.engram is not None:
+            self.activation_workspace_bytes_per_token += (
+                model.engram.allreduce_bf16_bytes_per_token_per_layer()
+            )
+
+    def _request_state_bytes(self, request_id: int, tokens: int) -> int:
+        c = self.cache_config
+        state = tokens * c.size_per_token
+        if c.sliding_bytes_per_token:
+            state += c.sliding_bytes_per_token * min(tokens,
+                                                     c.sliding_window + c.block_size)
+        state += c.linear_state_bytes + c.sparse_compressor_state_bytes
+        if self.model.sparse_attention is not None:
+            state += self.model.sparse_attention.compressed_history_bytes(
+                tokens, self.model.kv_cache_dtype, c.stage_layers
+            )
+        return math.ceil(state)
+
+    def process_step(self, requests: list[Any], start_s: float,
+                     baseline_latency_s: float, *, lm_head_latency_s: float = 0.0,
+                     step_report: dict[str, Any] | None = None) -> dict[str, Any]:
+        if not requests:
+            return {"exposed_stall_s": 0.0, "resource_events": [], "counter": {}}
+        if step_report is None or baseline_latency_s < 0:
+            raise ConfigurationError("A0 needs a nonnegative analytical step with work counters")
+        prefill = int(step_report.get("prefill_tokens", 0))
+        decode = int(step_report.get("decode_tokens", 0))
+        phase = "mixed" if prefill and decode else "prefill" if prefill else "decode"
+        for req in requests:
+            through = int(req.num_computed_tokens) + int(req.step_tokens)
+            self.request_tokens[req.id] = max(self.request_tokens.get(req.id, 0), through)
+        token_tile = sum(int(req.step_tokens) for req in requests)
+        request_state = sum(self._request_state_bytes(req_id, tokens)
+                            for req_id, tokens in self.request_tokens.items())
+        workspace = (self.fixed_workspace_bytes
+                     + token_tile * self.activation_workspace_bytes_per_token)
+        resident = self.weight_bytes + request_state + workspace
+        if resident > self.capacity_bytes:
+            raise WorkspaceInfeasibleError(
+                f"A0 resident set {resident} B exceeds usable HBM {self.capacity_bytes} B"
+            )
+        self.stats["peak_resident_bytes"] = max(self.stats["peak_resident_bytes"], resident)
+        kv_total = max(0, round(float(step_report.get("kv_bytes", 0.0))))
+        kv_write = min(kv_total, token_tile * self.cache_config.size_per_token)
+        state_total = max(0, round(float(step_report.get("state_bytes", 0.0))))
+        classes = (
+            ("weights", max(0, round(float(step_report.get("weight_bytes", 0.0)))), 0),
+            ("engram_table", max(0, round(float(step_report.get("engram_weight_bytes", 0.0)))), 0),
+            ("quant_scale", max(0, round(float(step_report.get("scale_bytes", 0.0)))), 0),
+            ("kv_cache", kv_total - kv_write, kv_write),
+            ("state", state_total // 2, state_total - state_total // 2),
+            ("activation", max(0, round(float(step_report.get("activation_bytes", 0.0)))), 0),
+        )
+        cursor = start_s
+        resources = []
+        for kind, read, write in classes:
+            for direction, bytes_ in (("read", read), ("write", write)):
+                if not bytes_:
+                    continue
+                reservation = self.array.reserve(
+                    cursor, logical_bytes=bytes_, direction=direction
+                )
+                cursor = reservation.end_s
+                resources.append({
+                    "resource": self.array.name, "resource_kind": "hbm_array",
+                    "tensor_class": kind, "phase": phase,
+                    "source_id": self.profile.source_id, "status": "modeled",
+                    "evidence_grade": "D", "measurement_semantics": "delta_per_step",
+                    "logical_read_bytes": bytes_ if direction == "read" else 0,
+                    "logical_write_bytes": bytes_ if direction == "write" else 0,
+                    "physical_read_bytes": bytes_ if direction == "read" else 0,
+                    "physical_write_bytes": bytes_ if direction == "write" else 0,
+                    "queue_wait_s": reservation.queue_wait_s,
+                    "service_busy_s": reservation.busy_s,
+                    "exposed_stall_s": None, "occupancy_bytes": None,
+                })
+                self.stats[f"hbm_logical_{direction}_bytes"] += bytes_
+        exposed = max(0.0, cursor - start_s - baseline_latency_s)
+        self.stats["steps"] += 1
+        self.stats["exposed_stall_s"] += exposed
+        resources.append({
+            "resource": "hbm-residency", "resource_kind": "hbm_capacity",
+            "tensor_class": "resident_weights_request_state_workspace",
+            "phase": phase, "source_id": self.profile.source_id,
+            "status": "modeled", "evidence_grade": "D",
+            "measurement_semantics": "state_at_step_end",
+            "logical_read_bytes": 0, "logical_write_bytes": 0,
+            "physical_read_bytes": 0, "physical_write_bytes": 0,
+            "queue_wait_s": 0.0, "service_busy_s": 0.0,
+            "exposed_stall_s": None, "occupancy_bytes": resident,
+            "capacity_bytes": self.capacity_bytes,
+        })
+        resources.append({
+            "resource": "critical_path", "resource_kind": "critical_path",
+            "tensor_class": "all", "phase": phase,
+            "source_id": self.profile.source_id, "status": "modeled",
+            "evidence_grade": "D", "measurement_semantics": "delta_per_step",
+            "logical_read_bytes": 0, "logical_write_bytes": 0,
+            "physical_read_bytes": 0, "physical_write_bytes": 0,
+            "queue_wait_s": None, "service_busy_s": None,
+            "exposed_stall_s": exposed, "occupancy_bytes": None,
+        })
+        return {"exposed_stall_s": exposed, "resource_events": resources,
+                "counter": {"phase": phase, "status": "modeled",
+                            "source_id": self.profile.source_id,
+                            "measurement_semantics": "cumulative_snapshot",
+                            "counters": {**self.stats,
+                                         "hbm_resident_bytes": resident,
+                                         "hbm_capacity_bytes": self.capacity_bytes}},
+                "workspace_peak_bytes_per_stack": workspace,
+                "hbm_resident_weight_bytes": self.weight_bytes}
+
+    def release_request(self, request_id: int) -> None:
+        self.request_tokens.pop(request_id, None)

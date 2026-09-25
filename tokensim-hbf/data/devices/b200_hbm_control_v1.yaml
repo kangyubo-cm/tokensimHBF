@@ -1,0 +1,21 @@
+schema_version: 1
+device_id: b200_hbm_control_v1
+base_device: b200_sxm
+display_name: B200 compute platform + resident 180 GiB HBM (research A0)
+sources:
+  hbf-arch-v1-research-assumption:
+    grade: D
+    reference: research/campaigns/hbf_arch_v1/PLAN.md
+    notes: Shared 8.0e12 B/s HBM array and common eight-GPU fabric are study controls, not a B200 hardware measurement.
+memory:
+  kind: hbm3e
+  capacity_bytes: {value: 193273528320, source_id: hbf-arch-v1-research-assumption, grade: D}
+  bandwidth_bytes_per_s: {value: 8.0e12, source_id: hbf-arch-v1-research-assumption, grade: D}
+interconnect:
+  scale_up_link: common_fabric_v1
+  scale_up_ports: 1
+analytical:
+  source_id: hbf-arch-v1-research-assumption
+  grade: D
+  collective_launch_us: 0.0
+  memory_efficiency: 0.8

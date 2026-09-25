@@ -4,8 +4,10 @@ from dataclasses import dataclass, replace
 from enum import Enum, auto
 from typing import Any, Callable, Optional
 import logging
+import json
 import math
 import time
+from pathlib import Path
 
 import simpy
 
@@ -29,6 +31,7 @@ from TokenSim.kv_transfer import (
 from TokenSim.config.serving import ServingOverheads
 from TokenSim.hardware import HardwareContext
 from TokenSim.hardware.campaign_memory import HbfSramMemorySystem, MemorySystemProfile
+from TokenSim.hardware.hbm_resident import HBMResidentMemorySystem, HBMResidentProfile
 from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
 from TokenSim.hardware.dense_attention_memory import DenseAttentionMemorySystem
 from TokenSim.hardware.mla_moe_memory import MLAMoeMemorySystem
@@ -181,7 +184,7 @@ class LLMWorker(Worker):
         max_num_batched_tokens: int | None = DEFAULT_MAX_NUM_BATCHED_TOKENS,
         kv_allocation_mode: str = "eager",
         prefix_cache_enabled: bool | None = None,
-        memory_system_profile: MemorySystemProfile | None = None,
+        memory_system_profile: MemorySystemProfile | HBMResidentProfile | None = None,
     ):
         super().__init__(env, id)
         self.hardware_context = hardware
@@ -217,7 +220,11 @@ class LLMWorker(Worker):
             expert_placement=self.expert_placement,
             prefix_cache_enabled=prefix_cache_enabled,
         )
-        if memory_system_profile is None:
+        if isinstance(memory_system_profile, HBMResidentProfile):
+            self.memory_system = HBMResidentMemorySystem(
+                memory_system_profile, model_spec, self.device, self.cache_config,
+            )
+        elif memory_system_profile is None:
             self.memory_system = None
         elif model_spec.sparse_attention is not None:
             if self.parallel_config.enable_expert_parallel:
@@ -510,6 +517,25 @@ class LLMWorker(Worker):
                 raise
 
     def dynamic_batch(self, requests: list[Request]) -> float:
+        if isinstance(self.memory_system, HBMResidentMemorySystem):
+            baseline = self.latency_backend.estimate_step_latency(requests)
+            per_rank = []
+            for worker in self.engine.memory_peers(self):
+                memory = worker.memory_system.process_step(
+                    requests, self.env.now, baseline,
+                    step_report=self.latency_backend.last_step,
+                )
+                worker._pending_resource_events = memory.pop("resource_events")
+                worker._pending_memory_counter = memory.pop("counter")
+                per_rank.append((worker.global_rank, memory))
+            critical = max(per_rank, key=lambda item: item[1]["exposed_stall_s"])[1]
+            self.latency_backend.last_step["campaign_memory"] = {
+                **critical,
+                "tp_rank_exposed_stall_s": {
+                    str(rank): result["exposed_stall_s"] for rank, result in per_rank
+                },
+            }
+            return baseline + critical["exposed_stall_s"]
         if isinstance(self.memory_system, HybridMoeMemorySystem):
             peers = self.engine.memory_peers(self)
             routing_instances = [self.latency_backend.expert_routing]
@@ -620,7 +646,8 @@ class LLMWorker(Worker):
             self.engine.emit_campaign_event("operator", {
                 "operator": "step_composition",
                 "kind": (
-                    "dense_gqa_hbf" if isinstance(self.memory_system, DenseAttentionMemorySystem)
+                    "hbm_resident_operator" if isinstance(self.memory_system, HBMResidentMemorySystem)
+                    else "dense_gqa_hbf" if isinstance(self.memory_system, DenseAttentionMemorySystem)
                     else "mla_int4_moe" if isinstance(self.memory_system, MLAMoeMemorySystem)
                     else "ced_sparse_engram_moe" if isinstance(self.memory_system, CEDEngramMemorySystem)
                     else "compressed_sparse_moe" if isinstance(self.memory_system, SparseMoeMemorySystem)
@@ -749,10 +776,15 @@ class LLMEngine(Worker):
         if effective_max_context_tokens is not None and effective_max_context_tokens < 1:
             raise ConfigurationError("effective_max_context_tokens must be positive")
         self.effective_max_context_tokens = effective_max_context_tokens
-        self.memory_system_profile = (
-            MemorySystemProfile.from_file(memory_system_profile_path)
-            if memory_system_profile_path else None
-        )
+        if memory_system_profile_path:
+            profile_mode = json.loads(Path(memory_system_profile_path).read_text()).get("mode")
+            self.memory_system_profile = (
+                HBMResidentProfile.from_file(memory_system_profile_path)
+                if profile_mode == "hbm_resident"
+                else MemorySystemProfile.from_file(memory_system_profile_path)
+            )
+        else:
+            self.memory_system_profile = None
         if self.model_spec.sparse_attention is not None and self.memory_system_profile is None:
             raise ConfigurationError(
                 "compressed sparse attention currently needs its finite HBF memory path; "
@@ -856,7 +888,8 @@ class LLMEngine(Worker):
                 if memory is None:
                     continue
                 capabilities = (
-                    ("dense_gqa_full_kv" if isinstance(memory, DenseAttentionMemorySystem)
+                    ("hbm_resident_model_state" if isinstance(memory, HBMResidentMemorySystem)
+                     else "dense_gqa_full_kv" if isinstance(memory, DenseAttentionMemorySystem)
                      else "mla_int4_moe_compressed_kv" if isinstance(memory, MLAMoeMemorySystem)
                      else "ced_sparse_engram_moe_kv" if isinstance(memory, CEDEngramMemorySystem)
                      else "compressed_sparse_moe_kv" if isinstance(memory, SparseMoeMemorySystem)
@@ -872,7 +905,14 @@ class LLMEngine(Worker):
                     ("hbf_component_energy", "not_modeled", "dynamic/static component energy parameters unavailable"),
                     ("prefix_state_snapshot", "not_modeled", "first-round prefix cache is disabled"),
                 )
-                if isinstance(memory, DenseAttentionMemorySystem):
+                if isinstance(memory, HBMResidentMemorySystem):
+                    capabilities += (
+                        ("finite_hbm_array", "modeled",
+                         "resident weights, causal request state and activation workspace share one 8 TB/s HBM array and explicit usable capacity"),
+                        ("hbm_work_source", "modeled",
+                         "analytical per-step operator work bytes provide HBM traffic; memory roof overlaps kernel baseline"),
+                    )
+                elif isinstance(memory, DenseAttentionMemorySystem):
                     capabilities += (
                         ("module_weight_components", "modeled",
                          "per-module stored precision and TP placement from the selected checkpoint ledger"),
@@ -1063,7 +1103,8 @@ class LLMEngine(Worker):
         return pool_cls(workers)
 
     def memory_peers(self, worker: LLMWorker) -> list[LLMWorker]:
-        if not isinstance(getattr(worker, "memory_system", None), HybridMoeMemorySystem):
+        if not isinstance(getattr(worker, "memory_system", None),
+                          (HybridMoeMemorySystem, HBMResidentMemorySystem)):
             return [worker]
         return [
             peer for peer in self.workers
