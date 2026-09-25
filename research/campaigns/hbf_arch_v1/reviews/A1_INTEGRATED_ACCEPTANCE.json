@@ -1,0 +1,34 @@
+{
+  "status": "accepted_analytical_candidate_for_config_and_single_functional_pilot",
+  "integrated_commit": "96f437e2a51e6a0176166a711c4a1c69441d5009",
+  "source_commits": [
+    "13bd74a22f2756aea245d874265ab27d7abc4f8e",
+    "71516ef1cb95324d839605dd8d1282c3e1cfcc2e"
+  ],
+  "prior_review": "A1_CONCENTRATED_REVIEW.json",
+  "resolved": [
+    "NVMe command units shared by latency slots and IOPS",
+    "scatter_pages explicit for sparse selection and embedding",
+    "mixed-cap tracks outstanding opposite direction",
+    "small IO curve explicitly derived and formula checked",
+    "logical/physical sparse transfer cap retained"
+  ],
+  "checks": {
+    "passed": 27,
+    "wall_seconds": 23.571,
+    "modules": [
+      "tests.test_ssd_a1_memory",
+      "tests.test_memory_fabric",
+      "tests.test_sparse_physical_staging"
+    ]
+  },
+  "integration": {
+    "sparse_file_vs_b666e0c": "blank line only",
+    "dense_file_vs_049b81a": "A1 cache tier label only; TP-local workspace preserved"
+  },
+  "limitations": [
+    "SSD latency/controller queue service are grade-D hypotheses",
+    "Not actual B200 or SSD measured model accuracy",
+    "No formal A1 batch approved yet"
+  ]
+}

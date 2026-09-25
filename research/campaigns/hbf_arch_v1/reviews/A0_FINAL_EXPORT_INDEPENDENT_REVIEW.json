@@ -1,0 +1,47 @@
+{
+  "code_commit": "6fb23f33a91e277eaa8b4c738776f760af68b60b",
+  "checks_passed": 9,
+  "test_note": "First invocation used one nonexistent test module; corrected module then passed two tests; six contracts and one pilot-origin already passed. No simulator rerun.",
+  "artifacts": [
+    {
+      "model": "M8",
+      "output_dir": "/home/kyb/HBFidea/session2/tmp/a0_m8_row46_c47_output",
+      "input": 68,
+      "output": 10,
+      "steps": 10,
+      "capacity_peak": 60930904064,
+      "full_original_row": 46,
+      "terminal_failed_export_preserved": true
+    },
+    {
+      "model": "M6",
+      "output_dir": "/home/kyb/HBFidea/session2/tmp/a0_m6_row57_c47_output",
+      "input": 203,
+      "output": 113,
+      "steps": 113,
+      "capacity_peak": 64857710768,
+      "full_original_row": 57,
+      "terminal_failed_export_preserved": true
+    },
+    {
+      "model": "M8",
+      "output_dir": "/home/kyb/HBFidea/session2/tmp/a0_tiny_export_m8_6fb_output",
+      "input": 1,
+      "output": 2,
+      "steps": 2,
+      "capacity_peak": 60918276096,
+      "aggregate_resource_rows": 80,
+      "resource_states": 8
+    },
+    {
+      "model": "M6",
+      "output_dir": "/home/kyb/HBFidea/session2/tmp/a0_tiny_export_m6_6fb_output",
+      "input": 1,
+      "output": 2,
+      "steps": 2,
+      "capacity_peak": 64835503356,
+      "aggregate_resource_rows": 104,
+      "resource_states": 8
+    }
+  ]
+}

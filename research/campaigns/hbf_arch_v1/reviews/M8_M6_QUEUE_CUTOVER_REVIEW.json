@@ -1,0 +1,12 @@
+{
+  "status": "accepted_M8_registration_M6_replacement_and_retirement",
+  "direct_identity_comparison": "M8-before40 running vs M6-retirement-before40: PID/starttick/UID/attempt/output/lease equal; lease expiries advanced",
+  "retirement": "exact old8 pending0 became superseded_unstarted; new8 distinct corrected keys pending0",
+  "registry_sha256": "fcffa69690c4d1f582cbaff3a2d961637ad277ef9c4ffae10bf61960dff6e72b",
+  "empty_hold_sha256": "074b46dc703eabc4d4f1ae3dce5505849283e45f50149f557f3ef3000c3eb0f6",
+  "queue_running": 40,
+  "queue_pending": 24,
+  "registration_raw_m6_receipts": "awaiting remote copy after intermittent SSH handshake refusal; local retirement before includes corrected registered keys",
+  "worker_signals": false,
+  "new_scientific_results_accepted": 0
+}

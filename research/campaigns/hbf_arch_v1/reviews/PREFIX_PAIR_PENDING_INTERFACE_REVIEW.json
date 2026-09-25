@@ -1,0 +1,8 @@
+{
+  "status": "accepted_pending_template_only",
+  "source_commit": "17c2fd765e66ff0c4c5e96babbc7b87fbba5ed51",
+  "integrated_commit": "d135363",
+  "tests_passed": 2,
+  "scope": "128 non-runnable paired template and reviewed metric comparison; no live queue change",
+  "next_required": "bind actual mixed-release approved off catalog and reviewed prefix-specific profile deltas after physical state implementation accepted; identical non-prefix controls remain required"
+}

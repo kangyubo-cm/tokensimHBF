@@ -54,3 +54,13 @@ A1 SSD候选13bd74a与prefix-on配对接口17c2fd7已交付待经理集中审核
 A0完整数值pilot已完成tokens但导出因snapshot缺失失败；730ef18补snapshot和busy语义，原失败保留，用最终微型export+已有数值证据组合验证。A1 IO command单位/mixed重叠/曲线合同按集中review修正。
 
 控制器f128157/PID10242已生效：保留40worker并续租，原M6八runkey held pending0，等待最小60e6482修复版重新绑定。M8 corrected049八格P3已通过最终审核并签m8-prefix-off-049b81a-20260925-01；旧2f/d61从未批准。总逻辑审核记录64格，但M6旧版暂缓且完整case仍未完成。
+
+
+## 2026-09-25 A0/A1 batch integration and corrected M6 dispatch
+
+- M8 eight P3 and corrected M6 eight P1 registered; old M6 exact8 retired unstarted. Forty prior worker identities preserved;64 logical HBF cases registered,40 running and24 pending at receipt.
+- A0 core6fb accepted after9 campaign tests and direct reads of two complete pre-export streams plus two tiny final-export fixtures. No full numerical rerun; S2 finalizes32 remote-path cases locally during SSH handshake refusal.
+- A1 core96f437e accepted,27 focused checks; S2 prepares eight-model ledgers and one necessary original-request functional pilot.
+- Prefix pending comparison interface17c integrated asd135363,2 tests pass. Runtime3011ca6 remains unapproved: snapshot write/restore physical ownership must match, including sparse history; S1 fixes with clean prefix-only delivery. Paired128 still mandatory.
+
+- A0 full32 final configuration approved: commit6fb23f3, manifestc54b5f74..., approvala0-prefix-off-6fb23f3-20260925-01. 38 unique Git assets and paired controls independently pass. Session2 may upload/verify remote files and append once SSH accepts connections without another approval round.96 logical cases now approved,64 registered; no new complete result claimed.
