@@ -301,3 +301,27 @@ class HBMResidentMemorySystem:
 
     def release_request(self, request_id: int) -> None:
         self.request_tokens.pop(request_id, None)
+
+    def snapshot(self) -> dict[str, Any]:
+        """Cumulative, JSON-safe A0 rank state for final result export."""
+        active_state = sum(
+            self._request_state_bytes(req_id, tokens)
+            for req_id, tokens in self.request_tokens.items()
+        )
+        return {
+            **self.stats,
+            "source_id": self.profile.source_id,
+            "architecture_id": self.profile.architecture_id,
+            "backing_tier": "hbm",
+            "near_cache_tier": "hbm",
+            "hbm_capacity_bytes": self.capacity_bytes,
+            "hbm_resident_weight_bytes": self.weight_bytes,
+            "hbm_active_request_state_bytes": active_state,
+            "hbm_current_resident_bytes": self.weight_bytes + active_state,
+            "hbm_array_busy_s": self.array.busy_s,
+            "hbm_array_queue_wait_s": self.array.queue_wait_s,
+            "hbm_array_total_service_bytes": self.array.logical_bytes,
+            "direction_status": "known_read_write_plus_total_only_state_activation_sparse",
+            "gc_status": "not_applicable_hbm",
+            "component_energy_status": "not_modeled",
+        }

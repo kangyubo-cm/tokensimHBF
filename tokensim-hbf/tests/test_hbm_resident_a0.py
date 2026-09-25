@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+import json
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -39,6 +40,32 @@ class HBMResidentA0Test(unittest.TestCase):
         self.assertEqual(profile.array_read_bytes_per_s,
                          profile.array_write_bytes_per_s)
         self.assertEqual(device.memory_bandwidth_bytes_per_s.value, 8e12)
+
+    def test_final_rank_snapshot_exports_only_actual_a0_counters(self):
+        profile = HBMResidentProfile.from_file(
+            ROOT / "data/memory_systems/hbf_arch_v1/a0_b200_hbm_resident_v1.json"
+        )
+        device = self.context.device(profile.device_id)
+        model = self.context.model("llama-3.1-405b-fp8")
+        cache = CacheConfig(
+            16, device, model,
+            parallel_config=ParallelConfig(tensor_parallel_size=8,
+                                           data_parallel_size=1),
+            prefix_cache_enabled=False,
+        )
+        system = HBMResidentMemorySystem(profile, model, device, cache)
+        req = Request(3, 1, 1, block_size=16)
+        req.scheduled_tokens = 1
+        system.process_step([req], 0.0, 0.0,
+                            step_report={"prefill_tokens": 1, "kv_bytes": 0})
+        system.release_request(req.id)
+        snapshot = system.snapshot()
+        json.dumps(snapshot)
+        self.assertEqual(snapshot["hbm_active_request_state_bytes"], 0)
+        self.assertEqual(snapshot["hbm_current_resident_bytes"], system.weight_bytes)
+        self.assertEqual(snapshot["hbm_array_total_service_bytes"],
+                         system.array.logical_bytes)
+        self.assertNotIn("physical_page_read_bytes", snapshot)
 
     def test_all_eight_selected_models_fit_a_causal_a0_step(self):
         profile = HBMResidentProfile.from_file(
