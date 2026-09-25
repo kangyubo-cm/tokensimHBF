@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 from typing import Any
 
+import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 
@@ -16,11 +17,63 @@ def _near(a: Any, b: Any, *, atol: float = 1e-7) -> bool:
         return False
 
 
-def _rows(path: Path):
+# Project every field the checks use; keep all rows and all existing checks.
+ARRIVAL_COLUMNS = (
+    "request_id", "source_arrival_s", "arrival_s",
+    "requested_input_tokens", "requested_output_tokens", "session_root_id",
+)
+REQUEST_COLUMNS = ARRIVAL_COLUMNS + (
+    "status", "produced_output_tokens", "first_scheduled_s", "first_token_s",
+    "completion_s", "ttft_s", "tpot_s", "e2e_s",
+)
+UNREACHED_COLUMNS = ("request_id",)
+STEP_COLUMNS = (
+    "latency_s", "kv_blocks_used", "kv_blocks_total", "running",
+    "output_count_authoritative", "payload_json", "produced_output_tokens",
+)
+RESOURCE_NEGATIVE_COLUMNS = (
+    "logical_read_bytes", "logical_write_bytes", "physical_read_bytes",
+    "physical_write_bytes", "queue_wait_s", "service_busy_s",
+    "exposed_stall_s", "occupancy_bytes",
+)
+RESOURCE_SEMANTIC_COLUMNS = (
+    "resource_kind", "status", "measurement_semantics", "busy_time_semantics",
+    "source_id", "tensor_class",
+)
+OPERATOR_COLUMNS = (
+    "sequence", "phase", "operator", "source_id", "backend",
+    "evidence_grade", "status", "flops", "weight_bytes", "kv_bytes",
+    "state_read_bytes", "state_write_bytes", "activation_bytes",
+)
+COUNTER_COLUMNS = ("name", "value", "status", "source_id", "measurement_semantics")
+CAPABILITY_COLUMNS = ("component", "status", "source_id", "reason")
+
+
+def _rows(path: Path, columns: tuple[str, ...]):
     parquet = pq.ParquetFile(path)
-    for batch in parquet.iter_batches(batch_size=4096):
+    for batch in parquet.iter_batches(batch_size=4096, columns=columns):
         for row in batch.to_pylist():
             yield row
+
+
+def _valid_modeled_counter_names(path: Path) -> set[str]:
+    """Evaluate the existing per-row counter predicate with Arrow batches."""
+    names: set[str] = set()
+    parquet = pq.ParquetFile(path)
+    for batch in parquet.iter_batches(batch_size=65536, columns=COUNTER_COLUMNS):
+        column = lambda name: batch.column(batch.schema.get_field_index(name))
+        value = column("value")
+        source = column("source_id")
+        modeled = pc.equal(column("status"), "modeled")
+        has_source = pc.and_(pc.is_valid(source), pc.not_equal(source, ""))
+        cumulative = pc.equal(column("measurement_semantics"), "cumulative_snapshot")
+        finite_nonnegative = pc.and_(
+            pc.is_finite(value), pc.greater_equal(value, 0),
+        )
+        mask = pc.and_(pc.and_(modeled, has_source),
+                       pc.and_(cumulative, finite_nonnegative))
+        names.update(pc.unique(pc.filter(column("name"), mask)).to_pylist())
+    return names
 
 
 def compare_effective_config(case: dict[str, Any], result: dict[str, Any]) -> list[str]:
@@ -84,12 +137,12 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
 
     arrivals: dict[int, dict[str, Any]] = {}
     finals: dict[int, dict[str, Any]] = {}
-    for row in _rows(output_dir / "arrivals.parquet") if (output_dir / "arrivals.parquet").exists() else ():
+    for row in _rows(output_dir / "arrivals.parquet", ARRIVAL_COLUMNS) if (output_dir / "arrivals.parquet").exists() else ():
         rid = row["request_id"]
         if rid in arrivals:
             issue(f"duplicate arrival {rid}")
         arrivals[rid] = row
-    for row in _rows(output_dir / "requests.parquet") if (output_dir / "requests.parquet").exists() else ():
+    for row in _rows(output_dir / "requests.parquet", REQUEST_COLUMNS) if (output_dir / "requests.parquet").exists() else ():
         rid = row["request_id"]
         if rid in finals:
             issue(f"duplicate final {rid}")
@@ -97,7 +150,7 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
     if set(finals) != set(arrivals):
         issue(f"final IDs differ from observed arrivals: {len(finals)} vs {len(arrivals)}")
     unreached_file = output_dir / "unreached_plan.parquet"
-    unreached = ({row["request_id"] for row in _rows(unreached_file)}
+    unreached = ({row["request_id"] for row in _rows(unreached_file, UNREACHED_COLUMNS)}
                  if unreached_file.exists() else set())
     planned = 0
     input_total = output_total = produced_total = 0
@@ -199,7 +252,7 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
     visible_output_tokens_within_arrival_window = 0
     last_visible_output_s: float | None = None
     if (output_dir / "steps.parquet").exists():
-        for step in _rows(output_dir / "steps.parquet"):
+        for step in _rows(output_dir / "steps.parquet", STEP_COLUMNS):
             step_count += 1
             if (step["latency_s"] is None or step["latency_s"] < 0
                     or step["kv_blocks_used"] is not None and step["kv_blocks_total"] is not None
@@ -235,7 +288,13 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
     observed_resource_kinds: set[str] = set()
     observed_tensor_classes: set[str] = set()
     if (output_dir / "memory_and_links.parquet").exists():
-        for row in _rows(output_dir / "memory_and_links.parquet"):
+        completed_formal = case is not None and terminal_status == "succeeded"
+        resource_columns = ("sequence",) + RESOURCE_NEGATIVE_COLUMNS
+        if completed_formal:
+            resource_columns += RESOURCE_SEMANTIC_COLUMNS
+            if case["architecture"]["id"] == "A0":
+                resource_columns += ("payload_json",)
+        for row in _rows(output_dir / "memory_and_links.parquet", resource_columns):
             for key in ("logical_read_bytes", "logical_write_bytes", "physical_read_bytes",
                         "physical_write_bytes", "queue_wait_s", "service_busy_s",
                         "exposed_stall_s", "occupancy_bytes"):
@@ -271,7 +330,7 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
                 issue(f"required {kind} event stream is empty")
         operator_file = output_dir / "operators.parquet"
         if operator_file.exists():
-            for row in _rows(operator_file):
+            for row in _rows(operator_file, OPERATOR_COLUMNS):
                 if row["phase"]:
                     observed_phases.add(row["phase"])
                 if not row["operator"] or not row["source_id"] or not row["backend"] or not row["evidence_grade"]:
@@ -294,18 +353,13 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
                 issue(f"required active tensor class {tensor_class} absent")
         counter_file = output_dir / "counters.parquet"
         if counter_file.exists():
-            for row in _rows(counter_file):
-                value = row["value"]
-                if (row["status"] == "modeled" and row["source_id"]
-                        and row["measurement_semantics"] == "cumulative_snapshot"
-                        and value is not None and math.isfinite(value) and value >= 0):
-                    observed_counter_names.add(row["name"])
+            observed_counter_names.update(_valid_modeled_counter_names(counter_file))
         for name in obs.get("counter_names", []):
             if name not in observed_counter_names:
                 issue(f"required modeled counter {name} absent")
         capability_file = output_dir / "capability.parquet"
         if capability_file.exists():
-            for row in _rows(capability_file):
+            for row in _rows(capability_file, CAPABILITY_COLUMNS):
                 if row["status"] in {"modeled", "supported"} and row["source_id"]:
                     observed_capabilities.add(row["component"])
                 elif row["status"] == "not_modeled" and not row["reason"]:
