@@ -46,3 +46,6 @@ B200×8、4 QPS全节点、四全量trace、8模型、128 cases；P1新模型×H
 
 ## H100后续模块设计边界（2026-09-25经理推进）
 H100 A0/A1保留80GiB原生HBM；A2/A3的HBF/控制SRAM容量与B200相同，A3研究HBM仍192GiB。A0/A1/A3 HBM共享阵列3.35e12B/s，A2/A3 GPU共享入口同3.35e12B/s，作为同基线接口预算的gradeD研究设定；不能称实测H3。模型存储精度、TPDP、fabric、媒体/H2F/SSD不变，H100必须使用显式可解释的低位权重解包和实际执行dtype，不能调用B200原生FP4峰值。先实现和小fixture，不提前启动下一平台128正式case。
+
+## Prefix后续队列阶段顺序
+B200 prefix-off的所有可运行pending优先于新B200 prefix-on；各阶段内部仍P1→P2→P3，不改科学case priority或ID。off全部已启动后，空闲槽可运行on，无需等off最长尾全部完成而闲置CPU。H100随后。prefix新schema需要受控controller升级，必须一次交接保留原worker/attempt/output/lease，未取得准确操作审批前不修改正在运行的controller。
