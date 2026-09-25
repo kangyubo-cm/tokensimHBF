@@ -1,0 +1,17 @@
+{
+  "status": "independently_verified",
+  "checked_epoch_s": 1790337974.6568904,
+  "controller_pid": 838963,
+  "controller_start_ticks": 114617985,
+  "controller_commit": "a1ff9f6b97ac20966b8799f28326dbc1941c63b2",
+  "original_workers": 50,
+  "still_running_identity_preserved": 50,
+  "naturally_terminal": [],
+  "worker_signals": false,
+  "worker_restarts": 0,
+  "stale_worker_policy": "alert_only",
+  "stale_worker_alerts": {},
+  "registry_sha256": "b02e0e884b57893ba0d9748b7da477afbd72410ccee7129e1295975892346fae",
+  "committed_bytes": 196974371840,
+  "mem_available_bytes": 92280406016
+}

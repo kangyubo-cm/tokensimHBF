@@ -81,3 +81,7 @@ H100 A0所有需要非KV快照的模型统一8GiB/rank；B200 A0为16GiB/rank。
 本机组合候选 23f272cc8cd2b1f53ab4a856eab14d257be2283f 已通过经理集中复核：压缩KV缓存索引、counter单次JSON序列化、校验器精确列投影/Arrow谓词、权威请求/output进度及finalizing/validating阶段。见reviews/URGENT_CPU_ONLY_INTEGRATED_REVIEW.json。仍未部署服务器，也未重启/热改任何现有worker。session2准备仅替换未开始任务的准确版本/manifest/配对引用迁移方案；不自动执行。
 首个当前正式完整engine结果M4 A3 traceB（ad34a834）已成功172800请求/15833228输出，engine墙钟58871.8秒；旧进程正在全表结果自查，仍非manager已接受终态。不得与同case ID的历史失败attempt混淆。
 修复后的M5/M6批量形状仍慢，三天完成全512没有吞吐证据；此前几百天线性虚拟时间外推已撤回为不可靠全矩阵预测。已向用户提出期限与完整trace取舍澄清，未答复前维持完整范围，不静默抽样/截断。
+
+## 正式结果校验的超时误判已修复并上线
+唯一controller已从5708/PID520164受控替换为a1ff9f6b97ac20966b8799f28326dbc1941c63b2/PID838963/start114617985。只改监管：正式worker总龄超过24h且事件progress过旧时发布stale_worker_alerts交manager核查，不再自动TERM/KILL；pilot时限行为保持。不能把CPU活跃等同成功，告警仍需按实际阶段处理。session2执行后manager独立核对，原50worker的PID/start/UID/attempt/output/code/lease全部保留，0信号/0重启，registry b02e0...不变；证据reviews/FORMAL_WATCHDOG_HANDOFF_LIVE_REVIEW.json。
+这不是CPU科学候选23f272c的部署，也没有迁移462待启动格或缩短trace。M4完整engine结果继续旧校验流程。预留约197GB超过192GB准入预算时继续暂停新增，实际可用RAM约92GB，不能抬预算或杀现有进程。
