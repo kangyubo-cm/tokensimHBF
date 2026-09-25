@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-25T00:26:48.056068+00:00",
+  "updated_at": "2026-09-25T00:35:14.549938+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -349,13 +349,16 @@
     },
     "M7": {
       "owner": "session2",
-      "state": "source preparation reused; session1 begins separate full mixed-INT4/MLA MoE runtime from accepted M6 core, not approved",
+      "state": "source-only ledger delivered; mixed-model finite runtime continues independently; no formal approval",
       "report": "/home/kyb/HBFidea/session2/reports/M7_KIMI_K27_CODE_SOURCE_GAPS.md",
       "seed": "/home/kyb/HBFidea/session2/reports/M7_KIMI_K27_CODE_SOURCE_SEED.json",
       "revision": "74797c9c62378b951a1f6fcf5c4631024e9b8bef",
       "reported_text_checkpoint_bytes": 594205904896,
       "reported_MLA_B_per_token_per_TP_rank": 70272,
-      "scope": "Reused existing64header metadata; source evidence only. Preserve M5 priority. Final module/rank/latency review remains pending."
+      "scope": "Reused existing64header metadata; source evidence only. Preserve M5 priority. Final module/rank/latency review remains pending.",
+      "latest_source_only_commit": "f6ef180",
+      "source_worktree": "/home/kyb/HBFidea/session1/m7_source",
+      "reported_research_tp8_rank_stored_bytes": 76183146496
     }
   },
   "cpu_optimization_investigation": {
@@ -446,11 +449,11 @@
       "M6"
     ],
     "worktree": "/home/kyb/HBFidea/manager/code",
-    "review_state": "core_accepted_one_original_request_pilot_authorized_no_formal_approval",
+    "review_state": "functional_pilot_accepted_with_explained_time_origin_mismatch_final_binding_pending",
     "follow_up_owner": "session2",
     "base_core_commit": "3ad54a292b27639e9cc0f0b843db0a919cc04d84",
     "checkpoint": "/home/kyb/HBFidea/session1/reports/M6_SOURCE_CHECKPOINT.md",
-    "next_action": "session2 chooses one unchanged original traceA row with tiled prefill and >=2output tokens for shortest necessary pilot, then8 final bindings; session1 develops M7 independently",
+    "next_action": "session2 preserves original failed check plus explicit origin mapping and submits final8case manifest; no rerun or formal validator relaxation",
     "source_commit": "792e72ae69694bd62028df2f66d83919b56e4103",
     "review": "reviews/M6_CORE_ACCEPTANCE.json",
     "preliminary_configuration": {
@@ -459,6 +462,7 @@
       "candidate_commit": "b5a57aa",
       "manifest_sha256": "87a84de9b8e309e1422621c08b7bbfdf44baa7f8f3f9a046a20bd83e86ae1627",
       "formal_ready": 0
-    }
+    },
+    "pilot_review": "reviews/M6_PILOT_TIME_ORIGIN_REVIEW.json"
   }
 }

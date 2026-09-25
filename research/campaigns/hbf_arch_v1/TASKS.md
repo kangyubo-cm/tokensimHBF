@@ -4,7 +4,7 @@
 
 ## 当前分工
 - session1：M6核心在经理792e72a通过42项检查；继续独立实现M7 mixed-INT4/scale、全MLA+MoE有限HBF路径，复用固定来源，不污染M6待pilot版本。
-- session2：M6从792e72a精确核心执行一次必要的原始完整请求A2短pilot（允许前64条traceA中选择跨内部token tile且至少2输出的最短完整行；不得改行），然后8case最终绑定待经理审批。A3 tiny engine证据复用，不重跑长pilot。旧40案由唯一队列继续运行，完成后自查与经理复核。
+- session2：M6原traceA第61行776/65完整pilot已由经理解释时间原点后接受功能门槛；原始failed/session_check false永久保留，诊断不替换原数据。直接完成792e72a的8case最终绑定待审批，不重跑、不放松正式验收。A3 tiny engine证据复用，不重跑长pilot。旧40案由唯一队列继续运行，完成后自查与经理复核。
 - manager：只审完整新批或明确缺陷修复；复用已过且未变的证据。独立复核每个完成case，之后才纳入正式比较。
 
 ## 已完成的进入实验条件
