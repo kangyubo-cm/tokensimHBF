@@ -1,0 +1,14 @@
+{
+  "code_commit": "3ad54a292b27639e9cc0f0b843db0a919cc04d84",
+  "model": "M5",
+  "arch": "A2",
+  "context_end": 88000,
+  "query_start": 87992,
+  "query_count": 8,
+  "available_compressed_groups": 22000,
+  "cold_backing_state_declared": true,
+  "staging_slot_B": 2097152,
+  "outcome": "failure",
+  "exception": "ConfigurationError",
+  "message": "physical chunk 3035136 B exceeds finite staging slot 2097152 B"
+}

@@ -49,3 +49,6 @@ A0 db09898集中审核要求：HBM resident状态须与scheduler抢占/重算/�
 监看模板持久化修复：同一主任务的新heartbeat tokensimhbf-40已核实包含40worker/本机4CPU规则；旧tokensimhbf已暂停，仅新版启用。
 
 A1 SSD候选13bd74a与prefix-on配对接口17c2fd7已交付待经理集中审核，均未批准正式运行；128配对模板目前只是reference-only、formal-ready0。
+
+新稀疏DMA物理页边界已在独立60e6482修正、15项经理检查通过：只拆原本会越界的wave，保留可成功旧波行为。M5健康运行版本不热改不重启；M6旧8个未启动runkey先hold，修正后以准确新manifest替换准入。控制器hot hold与priority-first补丁正在最终竞态修正后接管，hold文件存在不代表旧405controller已生效。
+A0完整数值pilot已完成tokens但导出因snapshot缺失失败；730ef18补snapshot和busy语义，原失败保留，用最终微型export+已有数值证据组合验证。A1 IO command单位/mixed重叠/曲线合同按集中review修正。

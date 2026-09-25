@@ -1,0 +1,21 @@
+{
+  "reviewed_utc": "2026-09-25T03:03:01.137707+00:00",
+  "status": "accepted_sparse_physical_wave_correction",
+  "source_commit": "60e648234c9ab90ae925ec58e22775108e5ce158",
+  "minimal_base_commit": "792e72ae69694bd62028df2f66d83919b56e4103",
+  "manager_integrated_commit": "0e393df0ad87a0a68548fc295b58e5b785947bdc",
+  "original_counterexample": "reviews/SPARSE_PHYSICAL_STAGING_COUNTEREXAMPLE.json",
+  "tests": {
+    "count": 15,
+    "result": "PASS",
+    "log": "reviews/SPARSE_PHYSICAL_STAGING_FIX_TESTS.log"
+  },
+  "change_scope": "Original wave calculation and execution retained whenever its physical size fits. Only formerly failing amplified waves are split until physical slot bound holds. Extra whole-page rounding is charged, not hidden.",
+  "old_successful_wave_compatibility": "Same inputs that never trip the old guard take the unchanged fitting path; numerical pilot evidence can be reused where that condition holds.",
+  "case_actions": {
+    "M5_running": "do not hot-patch or restart; preserve original versions. If a case naturally fails at this guard, preserve failure and independently review corrected-version continuation before any retry.",
+    "M6_old_pending": "hold exact old8runkeys before admission; prepare replacement release60e6482 and new manifest, no duplicate originalcase dispatch",
+    "other_models": "M1-M4/M7/M8 not consumers of this sparse selected-read function"
+  },
+  "new_M6_formal_approval_required": true
+}
