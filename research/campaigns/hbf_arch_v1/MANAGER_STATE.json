@@ -1265,9 +1265,9 @@
     "automatic_admission_cutoff_utc": null
   },
   "urgent_workstreams": {
-    "session1": "collector9540and3corebackports accepted; idle afterSTATUS, no repeatedwork",
-    "session2": "six frozen-source CPU patches/bindings plusfourwave autonomous queue/supervisor; finalbatchdelivery forone managerapproval",
-    "manager": "one concentrated science/config/control review andlivehandoff; pauseGPTmonitoronlyafterstandaloneprogramworks"
+    "manager": "deploymentcomplete; no recurringGPT work",
+    "session1": "stopped",
+    "session2": "stopped"
   },
   "urgent_cpu_candidate": {
     "status": "minimal_frozen_source_backports_in_progress",
@@ -1288,19 +1288,19 @@
     "manager_review_complete": false
   },
   "active_controller": {
-    "commit": "a1ff9f6b97ac20966b8799f28326dbc1941c63b2",
-    "pid": 838963,
-    "start_ticks": 114617985,
+    "commit": "1bd329d83564d65005388d1fc2fea43448521de6",
+    "pid": 977882,
+    "start_ticks": 115255607,
     "stale_worker_policy": "alert_only",
-    "review": "reviews/FORMAL_WATCHDOG_HANDOFF_LIVE_REVIEW.json",
-    "science_worker_versions_unchanged": true
+    "admission_control_state": "open",
+    "review": "reviews/AUTONOMOUS_CONTROLLER_PAUSED_LIVE_REVIEW.json"
   },
   "autonomous_transition": {
-    "status": "collector_archive_accepted_off206_approved_wait_control_migration_then_on_bindings",
+    "status": "deployed_and_live_verified",
     "full_scope": 512,
     "manual_per_case_review_superseded_by_explicit_automated_independent_second_check": true,
-    "server_switched": false,
-    "gpt_heartbeat_stopped": false,
+    "server_switched": true,
+    "gpt_heartbeat_stopped": true,
     "archive_module": {
       "status": "accepted_local_module_transport_fixture_passed_not_production_deployed",
       "commit": "dcfdf3604c0e9f00f10efb5e4976e80d4f7ebc10",
@@ -1343,6 +1343,36 @@
       "commit": "1bd329d83564d65005388d1fc2fea43448521de6",
       "status": "accepted_not_live",
       "review": "reviews/AUTONOMOUS_CONTROL_FINAL_REVIEW.json"
-    }
+    },
+    "server_controller_switched": true,
+    "new_science_admission_paused_for_binding": false,
+    "current_running": 50,
+    "current_pending": 460,
+    "current_first_check_successes": 2,
+    "started_science_identities_to_preserve": 52,
+    "off_pending_now": 204,
+    "a0_pending24_approval": "/home/kyb/HBFidea/manager/code/research/campaigns/hbf_arch_v1/approvals/cpu_off_84532dbe_pending24.json",
+    "local_archive_installed": true,
+    "local_archive_scheduled_task": "tokensimHBF-LocalArchive; login plus5minute recovery",
+    "local_archive_first_poll": "idle_ready0_no_unreviewed_cases_copied",
+    "scope512_fully_bound": true,
+    "runtime_commit": "2d6c23ce2b6f2443209a5c05671a9c0f4d84c587",
+    "supervisor_pid": 1040446,
+    "supervisor_service": "active_enabled_linger_yes",
+    "holds": 0,
+    "registry_sha256": "b684a4eadf8dd04847ffa50f710f460f3e1889493df8e511ed5809f583a2aa6b",
+    "inventory_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/reports/approved_512_inventory_b684a4eadf8dd04847ffa50f710f460f3e1889493df8e511ed5809f583a2aa6b.json",
+    "review_passed": 2,
+    "final_acceptance": "reviews/AUTONOMOUS_FINAL_LIVE_ACCEPTANCE.json",
+    "date_cutoff": null
+  },
+  "gpt_coordination": {
+    "status": "disabled_after_autonomous_handoff",
+    "heartbeat_ids_paused": [
+      "tokensimhbf",
+      "tokensimhbf-40"
+    ],
+    "work_sessions_stopped": true,
+    "continuous_gpt_coordination_required": false
   }
 }

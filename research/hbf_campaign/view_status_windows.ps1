@@ -6,8 +6,11 @@ $arguments = @(
     '--config', '/home/kyb/HBFidea/manager/autonomous_client/config.json',
     '--output-dir', '/mnt/d/HBFidea/自动实验/状态'
 )
+$ErrorActionPreference = 'Continue'
 & $wslProgram @arguments
-if ($LASTEXITCODE -ne 0) {
+$nativeExitCode = $LASTEXITCODE
+$ErrorActionPreference = 'Stop'
+if ($nativeExitCode -ne 0) {
     Write-Host '读取进度失败。请检查网络、WSL和服务器连接；已有实验不会因此被停止。'
     Read-Host '按回车关闭'
     exit 1

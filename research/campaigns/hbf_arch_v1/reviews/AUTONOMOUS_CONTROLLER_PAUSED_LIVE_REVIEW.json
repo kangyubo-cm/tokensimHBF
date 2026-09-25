@@ -1,0 +1,32 @@
+{
+  "admission_control_state": "paused_by_operator",
+  "current_terminal_cases": [
+    {
+      "case_id": "b200-off-p1-m4-a3-tracea-q4",
+      "run_key": "4e0ed76e77da786b61bba2ccdf3d3fe0fc7c94e3591f3cd438785e21eb68baba",
+      "state": "succeeded",
+      "output_dir": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/results/b200-off-p1-m4-a3-tracea-q4/4e0ed76e77da786b61bba2ccdf3d3fe0fc7c94e3591f3cd438785e21eb68baba/attempt-0001"
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-traceb-q4",
+      "run_key": "ad34a83409813338b1e6f6410275bc0be4aa3313c43c66ac94136d38c6ec7128",
+      "state": "succeeded",
+      "output_dir": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/results/b200-off-p1-m4-a3-traceb-q4/ad34a83409813338b1e6f6410275bc0be4aa3313c43c66ac94136d38c6ec7128/attempt-0001"
+    }
+  ],
+  "status": "independently_verified",
+  "checked_epoch_s": 1790344510.6876233,
+  "controller_pid": 977882,
+  "controller_start_ticks": 115255607,
+  "controller_commit": "1bd329d83564d65005388d1fc2fea43448521de6",
+  "original_workers": 50,
+  "still_running_identity_preserved": 50,
+  "naturally_terminal": [],
+  "worker_signals": false,
+  "worker_restarts": 0,
+  "stale_worker_policy": "alert_only",
+  "stale_worker_alerts": {},
+  "registry_sha256": "b02e0e884b57893ba0d9748b7da477afbd72410ccee7129e1295975892346fae",
+  "committed_bytes": 183154728960,
+  "mem_available_bytes": 103463481344
+}

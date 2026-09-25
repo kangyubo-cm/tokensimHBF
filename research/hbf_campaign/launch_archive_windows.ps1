@@ -16,6 +16,10 @@ $wslArguments = @(
     '/usr/bin/nice', '-n', '10', '/usr/bin/taskset', '-c', '4', '/usr/bin/python3',
     $Client, 'client', '--config', $Config
 )
+# Native stderr can include WSL startup warnings; preserve its real exit code.
+$ErrorActionPreference = 'Continue'
 & $wslProgram @wslArguments >> $LogFile 2>&1
-exit $LASTEXITCODE
+$nativeExitCode = $LASTEXITCODE
+$ErrorActionPreference = 'Stop'
+exit $nativeExitCode
 

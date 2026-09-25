@@ -1,0 +1,21 @@
+{
+  "plan": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/approvals/autonomous-on256-final-v1_plan.json",
+  "approval": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/approvals/autonomous-on256-final-v1_operation.json",
+  "approval_sha256": "298786a0e8da8ab99ac5bfd4e765e2a673b1df0eee5b97ce2165a772a9a1a1f7",
+  "batches": [
+    {
+      "platform": "B200",
+      "count": 128,
+      "manifest": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/queue/manifests/b200_autonomous_cpu_on_v1.json",
+      "approval": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/approvals/b200_autonomous_cpu_on_v1.json",
+      "manifest_sha": "d4ac4ad483dd4471fa2abd733ea9049dbe1f2c5645c24135a05d900d74dc1726"
+    },
+    {
+      "platform": "H100",
+      "count": 128,
+      "manifest": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/queue/manifests/h100_autonomous_cpu_on_v1.json",
+      "approval": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/approvals/h100_autonomous_cpu_on_v1.json",
+      "manifest_sha": "7e2ada33cf237acb78b8e08123a763a8e68192b159050061a61932425c2852ed"
+    }
+  ]
+}

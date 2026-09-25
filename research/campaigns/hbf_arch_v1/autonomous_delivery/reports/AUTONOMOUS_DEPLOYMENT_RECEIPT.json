@@ -1,0 +1,17 @@
+{
+  "runtime": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/2d6c23ce2b6f2443209a5c05671a9c0f4d84c587",
+  "config": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/autonomous/supervisor_config.json",
+  "inventory": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/reports/approved_512_inventory_b684a4eadf8dd04847ffa50f710f460f3e1889493df8e511ed5809f583a2aa6b.json",
+  "supervisor_service": "active",
+  "linger_enabled": true,
+  "initial_reviews": {
+    "capacity_limited": 0,
+    "failed": 0,
+    "review_passed": 2,
+    "running": 49,
+    "validating": 1,
+    "waiting": 460
+  },
+  "all512_registered": true,
+  "admission_resume_requested": true
+}
