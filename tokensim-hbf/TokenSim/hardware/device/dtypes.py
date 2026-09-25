@@ -24,6 +24,7 @@ _DTYPE_ALIASES = {
     "float8": "fp8",
     "fp8_block": "fp8_block",
     "int8": "int8",
+    "int32": "int32",  # storage-only expert shape metadata
     "int64": "int64",  # storage-only lookup tables, not a GEMM compute dtype
     "int8_wo": "int8_wo",
     "int8_sq": "int8_sq",
@@ -58,6 +59,7 @@ _DTYPE_BYTES = {
     "fp8": 1.0,
     "fp8_block": 1.0,
     "int8": 1.0,
+    "int32": 4.0,
     "int64": 8.0,
     "int8_wo": 1.0,
     "int8_sq": 1.0,

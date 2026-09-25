@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
 
-from TokenSim.config.layers import LINEAR
+from TokenSim.config.layers import FULL, LINEAR
 from TokenSim.config.model_config import ModelSpec
 from TokenSim.errors import ConfigurationError, WorkspaceInfeasibleError
 from TokenSim.hardware.device import DeviceSpec, dtype_bytes
@@ -125,7 +125,8 @@ class HbfSramMemorySystem:
 
     def __init__(self, profile: MemorySystemProfile, model: ModelSpec, device: DeviceSpec,
                  *, tensor_parallel_size: int = 1, pipeline_parallel_size: int = 1,
-                 _hybrid_moe_path: bool = False, _sparse_moe_path: bool = False) -> None:
+                 _hybrid_moe_path: bool = False, _sparse_moe_path: bool = False,
+                 _mla_moe_path: bool = False) -> None:
         profile.validate()
         if device.device_id != profile.device_id:
             raise ConfigurationError("memory profile device_id does not match worker device")
@@ -156,6 +157,10 @@ class HbfSramMemorySystem:
                     or model.linear_attention is None
                     or model.linear_attention.kind not in {"gdn", "kda"}):
                 raise ConfigurationError("hybrid HBF path needs PP=1, GDN/KDA and full mixers with MoE")
+        elif _mla_moe_path:
+            if (pipeline_parallel_size != 1 or not model.is_moe or not model.is_mla
+                    or any(mixer != FULL for mixer in model.layer_mixers)):
+                raise ConfigurationError("MLA+MoE HBF path needs PP=1 and all-full MLA mixers")
         else:
             if (tensor_parallel_size, pipeline_parallel_size) != (1, 1):
                 raise ConfigurationError("this HBF path currently needs TP=PP=1")

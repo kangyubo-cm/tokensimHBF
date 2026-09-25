@@ -625,6 +625,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
             with self._scaled(self.moe_layers_local):
                 router_us = self._gemm(T, model.moe.num_experts, h,
                                        dtype=model.module_dtype("router"))
+                router_us += self._router_extra_us(T)
                 norm_us, residual_us = self._pre_norm(T, h)
                 moe_elem_us = norm_us + residual_us
                 moe_us = self._moe_layers(T, requests_list)
@@ -710,7 +711,9 @@ class OperatorTableLatencyBackend(LatencyBackend):
         comm_s = self._communication(T, moe_comm_bytes)
         stats.record_component("comm", comm_s)
         self._step_components["comm"] = comm_s * 1e6
-        if (model.is_hybrid and model.is_moe
+        if ((model.is_hybrid or (model.is_mla and model.weight_components
+                                  and all(mixer == FULL for mixer in model.layer_mixers)))
+                and model.is_moe
                 and model.moe.routing.synthetic_mode == "token_layer_uniform"
                 and self.parallel_config.pipeline_parallel_size == 1 and not self.ep_enabled):
             self._build_layer_phase_budget(
@@ -1037,6 +1040,9 @@ class OperatorTableLatencyBackend(LatencyBackend):
             all2all_event_count=1 if (self.ep_enabled and self.moe_layers_local) else 0,
         )
         return (compute_s + straggler_s) * 1e6
+
+    def _router_extra_us(self, tokens: int) -> float:
+        return 0.0
 
     def _moe_layers_stratified(self, requests: list[Request]) -> float:
         """Analytical MoE cost from the actual per-layer synthetic expert union.

@@ -30,6 +30,7 @@ from TokenSim.config.serving import ServingOverheads
 from TokenSim.hardware import HardwareContext
 from TokenSim.hardware.campaign_memory import HbfSramMemorySystem, MemorySystemProfile
 from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
+from TokenSim.hardware.mla_moe_memory import MLAMoeMemorySystem
 from TokenSim.moe.routing import StepRouteHistogramCache
 from TokenSim.hardware.sparse_moe_memory import SparseMoeMemorySystem
 from TokenSim.hardware.ced_engram_memory import CEDEngramMemorySystem
@@ -224,6 +225,16 @@ class LLMWorker(Worker):
                             if model_spec.sparse_attention.kv_source_layers
                             else SparseMoeMemorySystem)
             self.memory_system = memory_class(
+                memory_system_profile, model_spec, self.device,
+                tensor_parallel_size=self.parallel_config.tensor_parallel_size,
+                tp_rank=self.tp_rank,
+            )
+        elif (model_spec.is_mla and model_spec.is_moe
+              and model_spec.weight_components
+              and model_spec.module_dtype("routed_expert") == "int4_wo"):
+            if self.parallel_config.enable_expert_parallel:
+                raise ConfigurationError("MLA INT4 MoE HBF mapping requires EP=1")
+            self.memory_system = MLAMoeMemorySystem(
                 memory_system_profile, model_spec, self.device,
                 tensor_parallel_size=self.parallel_config.tensor_parallel_size,
                 tp_rank=self.tp_rank,
@@ -600,7 +611,8 @@ class LLMWorker(Worker):
             self.engine.emit_campaign_event("operator", {
                 "operator": "step_composition",
                 "kind": (
-                    "ced_sparse_engram_moe" if isinstance(self.memory_system, CEDEngramMemorySystem)
+                    "mla_int4_moe" if isinstance(self.memory_system, MLAMoeMemorySystem)
+                    else "ced_sparse_engram_moe" if isinstance(self.memory_system, CEDEngramMemorySystem)
                     else "compressed_sparse_moe" if isinstance(self.memory_system, SparseMoeMemorySystem)
                     else ("hybrid_kda_mla_moe" if self.model_spec.linear_attention.kind == "kda"
                      else "hybrid_gdn_moe")
@@ -834,7 +846,8 @@ class LLMEngine(Worker):
                 if memory is None:
                     continue
                 capabilities = (
-                    ("ced_sparse_engram_moe_kv" if isinstance(memory, CEDEngramMemorySystem)
+                    ("mla_int4_moe_compressed_kv" if isinstance(memory, MLAMoeMemorySystem)
+                     else "ced_sparse_engram_moe_kv" if isinstance(memory, CEDEngramMemorySystem)
                      else "compressed_sparse_moe_kv" if isinstance(memory, SparseMoeMemorySystem)
                      else ("hybrid_kda_mla_moe_kv" if worker.model_spec.linear_attention.kind == "kda"
                       else "hybrid_gdn_moe_kv")
@@ -848,7 +861,18 @@ class LLMEngine(Worker):
                     ("hbf_component_energy", "not_modeled", "dynamic/static component energy parameters unavailable"),
                     ("prefix_state_snapshot", "not_modeled", "first-round prefix cache is disabled"),
                 )
-                if isinstance(memory, CEDEngramMemorySystem):
+                if isinstance(memory, MLAMoeMemorySystem):
+                    capabilities += (
+                        ("module_weight_components", "modeled",
+                         "pinned Kimi-K2.7-Code text-only packed INT4 expert/BF16 scale/replicated I32 metadata and BF16 nonexpert components"),
+                        ("mla_compressed_latent", "modeled",
+                         "576-wide BF16 MLA latent replicated on every TP rank, 70,272 B/token across 61 layers"),
+                        ("int4_weight_only_dequant", "modeled",
+                         "grade-D fused unpack/scale cost on FP16 execution path; no measured B200 kernel table"),
+                        ("synthetic_expert_routes", "modeled",
+                         "deterministic token-layer uniform top-8; true router choices unavailable"),
+                    )
+                elif isinstance(memory, CEDEngramMemorySystem):
                     capabilities += (
                         ("module_weight_components", "modeled",
                          "pinned mixed-precision text headers and TP8 research placement; vision and DSpark excluded"),

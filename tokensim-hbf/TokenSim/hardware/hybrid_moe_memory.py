@@ -47,7 +47,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
 
     def __init__(
         self, profile: MemorySystemProfile, model, device, *,
-        tensor_parallel_size: int, tp_rank: int,
+        tensor_parallel_size: int, tp_rank: int, _mla_moe_path: bool = False,
     ) -> None:
         expected_route = (
             "token_hash_then_uniform"
@@ -64,7 +64,8 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             profile, model, device, tensor_parallel_size=tensor_parallel_size,
             pipeline_parallel_size=1,
             _sparse_moe_path=model.sparse_attention is not None,
-            _hybrid_moe_path=model.sparse_attention is None,
+            _hybrid_moe_path=model.sparse_attention is None and not _mla_moe_path,
+            _mla_moe_path=_mla_moe_path,
         )
         self.router = ExpertRouting(model.moe)
         self.kv_bytes_per_token_layer = (
@@ -82,18 +83,21 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         self.initialized_kv: set[tuple] = set()
         self.kv_valid_tokens: dict[tuple, int] = {}
         self.kv_keys_by_request: dict[int, set[tuple[int, tuple]]] = defaultdict(set)
-        routed = next(
-            (component for component in model.weight_components
-             if component.access_pattern == "routed_expert"), None
+        routed_components = tuple(
+            component for component in model.weight_components
+            if component.access_pattern == "routed_expert"
         )
-        if routed is None:
+        if not routed_components:
             raise ConfigurationError("hybrid model lacks routed expert weight component")
         self.expert_layer_ordinals = {
             layer: ordinal
             for ordinal, layer in enumerate(model.moe.moe_layer_indices(model.num_layers))
         }
         expert_count = len(self.expert_layer_ordinals) * model.moe.num_experts
-        routed_rank_bytes = int(round(routed.rank_stored_bytes(tensor_parallel_size, 1)))
+        routed_rank_bytes = sum(
+            int(round(component.rank_stored_bytes(tensor_parallel_size, 1)))
+            for component in routed_components
+        )
         self.expert_base_bytes, self.expert_extra_bytes = divmod(routed_rank_bytes, expert_count)
         moe_temp = (
             2 * model.hidden_size
@@ -444,6 +448,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                 cursor = self._consume_phase(
                     cursor, budget["mixer_comm_us"] * token_fraction * 1e-6, "tp_communication"
                 )
+                cursor = self._run_fixed_stage(layer, "ffn_pre", cursor, 0.0)
                 cursor = self._run_fixed_stage(
                     layer, "router", cursor, budget["ffn_router_us"] * token_fraction * 1e-6
                 )
@@ -517,6 +522,11 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
 
     def residency_ledger(self, rank_id: int) -> dict[str, Any]:
         rows = []
+        architecture_source = next(
+            (source_id for source_id, source in self.model.sources.items()
+             if source.get("grade") in {"A", "B"}),
+            "model-architecture-config",
+        )
         for component in self.model.weight_components:
             rank_bytes = int(round(component.rank_stored_bytes(self.tp, 1)))
             tensor_class = self._component_tensor_class(component)
@@ -527,6 +537,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                 "global_stored_bytes": component.global_stored_bytes,
                 "rank_stored_bytes": rank_bytes,
                 "scale_bytes_global": component.scale_bytes,
+                "storage_dtype": component.dtype,
                 "tp_rule": component.tp_partition,
                 "tp_units": component.tp_units,
                 "pp_rule": component.pp_partition,
@@ -564,7 +575,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                         "cache_object_bytes_max": size,
                         "live_interval": "request_arrival_to_completion",
                         "dirty_writeback": "on_LRU_eviction; final_state_discarded_when_prefix_off",
-                        "source_id": "official-fp8-config", "evidence_grade": "B",
+                        "source_id": architecture_source, "evidence_grade": "B",
                     })
             elif mixer == FULL:
                 rows.append({
@@ -573,7 +584,8 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                     "layer": layer, "rank_bytes_per_token": int(self.kv_bytes_per_token_layer),
                     "storage_dtype": self.model.kv_cache_dtype,
                     "tp_rule": (
-                        "kv_heads_replicated" if self.tp > self.model.num_key_value_heads
+                        "replicated_mla_latent" if self.model.is_mla
+                        else "kv_heads_replicated" if self.tp > self.model.num_key_value_heads
                         else "kv_heads_sharded"
                     ),
                     "backing_tier": "hbf",
@@ -582,7 +594,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                     "cache_object_bytes_max": self.kv_tile_bytes,
                     "live_interval": "request_arrival_to_completion; grows_with_context",
                     "dirty_writeback": "on_LRU_eviction; final_KV_discarded_when_prefix_off",
-                    "source_id": "official-fp8-config", "evidence_grade": "B",
+                    "source_id": architecture_source, "evidence_grade": "B",
                 })
         rows.append({
             "rank_id": rank_id, "tp_rank": self.tp_rank,
