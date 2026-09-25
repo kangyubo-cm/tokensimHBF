@@ -4,11 +4,11 @@
 
 ## 正式运行
 
-- 首轮B200八卡、节点总4QPS、prefix-off128逻辑格全部曾登记。最新一次实际快照：40运行、88排队、0完整正式成功/新失败；运行的是M1–M5各8个A2/A3。M6已具备配置和批准，但尚未启动；不能把建好配置叫跑到M6。
+- 首轮B200八卡、节点总4QPS、prefix-off128逻辑格全部曾登记。50并发接管后实际复核：50运行、78排队；M1–M6全部48个A2/A3已启动，另有M1/M2的A0 traceA。尚无完整正式结果验收。
 - M7旧16已全部按未启动历史退休并清除hold，共性INT4跨内部bin解包漏计已修；新16 exact540f670已登记并经经理现场复核，manifest e9af88513f2f8f756c37f6e268c94f906cdcf3a4c0d11dba7f26bb661e9b6e66，approval m7_prefix_off_540f670_bin_fix.json。40原worker身份/attempt/输出保持，未信号或重启；新16正常pending，当前hold0。
 - 原始M7 traceA row24577完整556输入/11输出/11步已双重检查；首prefill两内部bin、60 MoE层每bin正成本、8rank有限2MiB片段，实际near峰41,941,192B<40MiB。不是完整trace结果或新硬件精度证明。
 - 其他112科学版本保持；M3旧7e、M6旧792是未启动退休历史，不重新调度。8个历史M4失败和所有非正式pilot不计入当前128完成数。
-- 唯一dispatcher PID10242/f128157，当前40单线程worker；用户已授权最多50，待controller改动/接管。所有服务器文件/home/kyb/HBFidea；RAM预算192GB、hostfree48GB、home20GiB底线。无驱动/他人任务/HBFstudy修改。
+- 唯一dispatcher PID421874/24ff232，当前50单线程worker，原40身份与所有attempt/output/lease保持。所有服务器文件/home/kyb/HBFidea；RAM预算192GB、hostfree48GB、home20GiB底线。无驱动/他人任务/HBFstudy修改。
 
 ## 并行分工
 
@@ -44,3 +44,5 @@
 用户授权最多50单线程worker，52逻辑线程留2；仍保留RAM192GB、hostfree48GB、home20GiB底线和唯一dispatcher。新worker初始4GB预算；运行成熟后按真实RSS高水位+25%余量计占位，需准确实现/操作审核，不把永久4GB floor误当实际内存。原worker不重启。本机仍4核，两个sol/max任务不增员。
 
 B200 on128最终批准：approvals/b200_prefix_on_128_979784e.json，science979784e，manifest b01e64246fc19914921d2b5c0d03ad32ba27de4ef148d129d63fc7e6b7d85fb1，formal-ready128。准确profile/code桥均在approvals；不得在旧f128 controller上登记on。配置完成256/512（B200两prefix），H100256继续补齐。
+
+50worker操作已完成并独立核查：reviews/CONTROLLER50_HANDOFF_LIVE_REVIEW.json；不是只配置上限。M6的8格已实际启动。H100 M7 A0 traceA在off/on两格各有4条请求超过单请求容量上界，按capacity-infeasible结果明确记录，不删请求或改QPS；其余H100配置继续。
