@@ -22,6 +22,7 @@ for _var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
 
 from .contracts.schema import (SCHEMA_VERSION, TERMINAL_STATUSES, task_run_key,
                                validate_case, validate_manifest)
+from .capacity_outcome import classify_expected_preflight
 from .trace_plan import sha256_file
 from .validate_result import validate_result
 from .writer import CampaignWriter
@@ -341,8 +342,16 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
                     terminal, reason = "incomplete_timeout", str(exc)
                     traceback.print_exc()
                 except Exception as exc:
-                    proposed = getattr(exc, "campaign_status", None)
-                    terminal = proposed if proposed in TERMINAL_STATUSES else "failed"
+                    capacity_receipt = classify_expected_preflight(
+                        case=identity.get("case"), plan_file=plan_file,
+                        exception=exc, event_count=event_count, result_file=result_file,
+                    )
+                    if capacity_receipt is not None:
+                        terminal = "capacity_limited"
+                        _atomic_json(output / "capacity_preflight.json", capacity_receipt)
+                    else:
+                        proposed = getattr(exc, "campaign_status", None)
+                        terminal = proposed if proposed in TERMINAL_STATUSES else "failed"
                     reason = f"{type(exc).__name__}: {exc}"
                     traceback.print_exc()
     finally:

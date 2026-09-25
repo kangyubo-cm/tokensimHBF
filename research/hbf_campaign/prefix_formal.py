@@ -19,6 +19,7 @@ from .prefix_pair import OFF_REFERENCE_APPROVED, SNAPSHOT_MINIMUM, SNAPSHOT_SUPP
 
 PREFIX_ON_SCHEMA_VERSION = "hbf-campaign-prefix-on-v1"
 PREFIX_ON_PHASE = "b200_prefix_on_v1"
+PREFIX_ON_PHASE_BY_PLATFORM = {"B200": PREFIX_ON_PHASE, "H100": "h100_prefix_on_v1"}
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 
@@ -27,6 +28,8 @@ def _off_shape(case: dict[str, Any]) -> dict[str, Any]:
     shaped = copy.deepcopy(case)
     shaped["case_id"] = (case.get("paired_off") or {}).get("case_id")
     shaped["serving"]["prefix_cache"] = False
+    if shaped.get("expected_capacity_preflight"):
+        shaped["expected_capacity_preflight"]["case_id"] = shaped["case_id"]
     shaped["configuration_sha256"] = digest({
         key: value for key, value in shaped.items()
         if key != "configuration_sha256"
@@ -40,6 +43,9 @@ def validate_prefix_on_case(case: dict[str, Any], *, formal: bool = False) -> li
     if not isinstance(pair.get("case_id"), str) or "-off-" not in pair["case_id"]:
         return ["paired_off.case_id must name one prefix-off case"]
     errors += validate_case(_off_shape(case), formal=formal)
+    if case.get("expected_capacity_preflight"):
+        from .capacity_outcome import declaration_errors
+        errors += declaration_errors(case)
     if case.get("case_id") != pair["case_id"].replace("-off-", "-on-", 1):
         errors.append("on case ID differs from selected off case")
     if case.get("serving", {}).get("prefix_cache") is not True:
@@ -116,8 +122,10 @@ def validate_prefix_on_case(case: dict[str, Any], *, formal: bool = False) -> li
 def validate_prefix_on_manifest(manifest: dict[str, Any], *, formal: bool = False) -> list[str]:
     errors = []
     cases = manifest.get("cases") or []
+    platform = next((key for key, phase in PREFIX_ON_PHASE_BY_PLATFORM.items()
+                     if phase == manifest.get("phase")), None)
     if (manifest.get("schema_version") != PREFIX_ON_SCHEMA_VERSION
-            or manifest.get("phase") != PREFIX_ON_PHASE
+            or platform is None
             or manifest.get("campaign_id") != "hbf_arch_v1"
             or manifest.get("comparison_interpretation") != POLICY_COMPARISON_SCOPE
             or manifest.get("prefix_followup", {}).get("state") != "current_on_phase"
@@ -161,7 +169,7 @@ def validate_prefix_on_manifest(manifest: dict[str, Any], *, formal: bool = Fals
     synthetic = {
         "schema_version": SCHEMA_VERSION,
         "campaign_id": "hbf_arch_v1",
-        "phase": "b200_prefix_off_v1",
+        "phase": f"{platform.lower()}_prefix_off_v1" if platform else None,
         "prefix_followup": {"state": "required_pending", "paired_case_count": 128},
         "cases": off_cases,
     }

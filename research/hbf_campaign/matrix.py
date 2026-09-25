@@ -11,6 +11,7 @@ from .contracts.schema import (ARCHITECTURES, MODEL_TP_DP, SCHEMA_VERSION,
                                TRACE_EXPECTED, TRACES, digest, validate_case,
                                validate_manifest)
 from .trace_plan import audit_plan, sha256_file
+from .capacity_outcome import build_declaration
 
 HERE = Path(__file__).resolve().parent
 PROFILES = HERE / "profiles"
@@ -44,8 +45,12 @@ def _bound_file(bindings: dict[str, Any], category: str, key: str) -> tuple[str 
 
 def build_manifest(*, plans_dir: Path, code_root: Path, source_dir: Path | None = None,
                    bindings: dict[str, Any] | None = None,
-                   code_commit: str | None = None) -> dict[str, Any]:
+                   code_commit: str | None = None, platform: str = "B200") -> dict[str, Any]:
     bindings = bindings or {}
+    if platform not in {"B200", "H100"}:
+        raise ValueError("platform must be B200 or H100")
+    if platform == "H100" and not bindings.get("architecture_catalog_file"):
+        raise ValueError("H100 requires a reviewed architecture catalog binding")
     model_roster_path = PROFILES / "model_roster_v1_1.json"
     arch_catalog_path = Path(bindings.get("architecture_catalog_file")
                              or PROFILES / "b200_architectures_v1.json").resolve(strict=True)
@@ -83,7 +88,7 @@ def build_manifest(*, plans_dir: Path, code_root: Path, source_dir: Path | None 
                     memory_file, memory_sha = _bound_file(bindings, "memory_system_profiles", aid)
                     ledger_file, ledger_sha = _bound_file(bindings, "residency_ledgers", f"{mid}:{aid}")
                     fabric_core_file, fabric_core_sha = _bound_file(bindings, "fabric_profiles", "common_fabric_v1")
-                    case_id = f"b200-off-p{priority}-{mid.lower()}-{aid.lower()}-{tid.lower()}-q4"
+                    case_id = f"{platform.lower()}-off-p{priority}-{mid.lower()}-{aid.lower()}-{tid.lower()}-q4"
                     case: dict[str, Any] = {
                         "case_id": case_id,
                         "priority": priority,
@@ -97,7 +102,7 @@ def build_manifest(*, plans_dir: Path, code_root: Path, source_dir: Path | None 
                             "revision": (bindings.get("model_revisions") or {}).get(mid),
                         },
                         "architecture": {
-                            "id": aid, "platform": "B200", "approved_spec_file": str(arch_catalog_path),
+                            "id": aid, "platform": platform, "approved_spec_file": str(arch_catalog_path),
                             "approved_spec_sha256": arch_sha,
                             "spec": arch_catalog["architectures"][aid],
                             "profile_file": arch_file, "profile_sha256": core_arch_sha,
@@ -173,16 +178,24 @@ def build_manifest(*, plans_dir: Path, code_root: Path, source_dir: Path | None 
                         "capability": {"state": (bindings.get("capability") or {}).get(f"{mid}:{aid}", "pending_review"),
                                        "reason": "awaiting core model/storage path and tensor ledger review"},
                     }
+                    capacity_binding = (bindings.get("capacity_review_files") or {}).get(case_id)
+                    if capacity_binding:
+                        case["expected_capacity_preflight"] = build_declaration(
+                            case,
+                            review_content_file=Path(capacity_binding["content_file"]),
+                            published_review_file=Path(capacity_binding["published_file"]),
+                        )
                     case["configuration_sha256"] = digest(case)
                     cases.append(case)
     manifest = {
         "schema_version": SCHEMA_VERSION,
         "campaign_id": "hbf_arch_v1",
-        "phase": "b200_prefix_off_v1",
+        "phase": f"{platform.lower()}_prefix_off_v1",
         "prefix_followup": {"state": "required_pending", "paired_case_count": 128,
                             "requirements": ["KV", "recurrent_state", "convolution_state",
                                              "compressor_state", "indexer_state"]},
-        "generation": {"method": "full_factorial_8x4x4", "priority_order": "P1_48_then_P2_48_then_P3_32",
+        "generation": {"method": "full_factorial_8x4x4", "platform": platform,
+                       "priority_order": "P1_48_then_P2_48_then_P3_32",
                        "plan_rule": "scale=N/(7200*4)",
                        "manifest_kind": "formal_candidate" if bindings else "draft",
                        "model_roster_version": roster["schema_version"],
@@ -288,12 +301,14 @@ def main() -> None:
     parser.add_argument("--audit-out", type=Path, required=True)
     parser.add_argument("--bindings", type=Path)
     parser.add_argument("--code-commit")
+    parser.add_argument("--platform", choices=("B200", "H100"), default="B200")
     parser.add_argument("--skip-source-row-audit", action="store_true")
     args = parser.parse_args()
     bindings = _read(args.bindings) if args.bindings else None
     manifest = build_manifest(plans_dir=args.plans_dir, code_root=args.code_root,
                               source_dir=args.source_dir,
-                              bindings=bindings, code_commit=args.code_commit)
+                              bindings=bindings, code_commit=args.code_commit,
+                              platform=args.platform)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     audit = audit_manifest_files(manifest, compare_source_rows=not args.skip_source_row_audit)

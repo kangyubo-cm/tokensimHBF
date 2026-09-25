@@ -6,6 +6,8 @@ import json
 import math
 from typing import Any
 
+from ..capacity_outcome import declaration_errors
+
 SCHEMA_VERSION = "hbf-campaign-v1"
 EVENT_VERSION = "hbf-event-v1"
 SOURCE_WINDOW_S = 7200
@@ -16,6 +18,8 @@ MODEL_TP_DP = {
     "M5": (4, 2), "M6": (8, 1), "M7": (8, 1), "M8": (8, 1),
 }
 ARCHITECTURES = {"A0", "A1", "A2", "A3"}
+PLATFORM_A3_SHARED_BW = {"B200": 8000000000000, "H100": 3350000000000}
+OFF_PHASE_PLATFORM = {"b200_prefix_off_v1": "B200", "h100_prefix_off_v1": "H100"}
 TRACES = {"traceA", "traceB", "coder", "thinking"}
 TRACE_EXPECTED = {
     "traceA": (43058, 100382715, 18535289),
@@ -65,6 +69,14 @@ def validate_case(case: dict[str, Any], *, formal: bool = False) -> list[str]:
     observability = case.get("required_observability") or {}
     code = case.get("code") or {}
     mid, aid, tid = model.get("id"), arch.get("id"), trace.get("id")
+    platform = arch.get("platform")
+    if platform not in PLATFORM_A3_SHARED_BW:
+        errors.append("architecture.platform must be B200 or H100")
+    elif mid in MODEL_TP_DP and aid in ARCHITECTURES and tid in TRACES:
+        expected_id = (f"{platform.lower()}-off-p{expected_priority(mid, aid)}-"
+                       f"{mid.lower()}-{aid.lower()}-{tid.lower()}-q4")
+        if case.get("case_id") != expected_id:
+            errors.append("case ID differs from platform/model/architecture/trace/QPS")
     if mid not in MODEL_TP_DP:
         errors.append("model.id must be M1..M8")
     if aid not in ARCHITECTURES:
@@ -103,6 +115,10 @@ def validate_case(case: dict[str, Any], *, formal: bool = False) -> list[str]:
         errors.append("trace source window must be 7200 seconds")
     if trace.get("order_preserved") is not True or trace.get("lengths_preserved") is not True:
         errors.append("trace order and full token lengths must be preserved")
+    errors.extend(declaration_errors(case))
+    if (formal and platform == "H100" and mid == "M7" and aid == "A0"
+            and tid == "traceA" and case.get("expected_capacity_preflight") is None):
+        errors.append("formal H100 M7 A0 traceA requires declared capacity preflight outcome")
     cd = case.get("configuration_sha256")
     if cd is not None and cd != digest({k: v for k, v in case.items() if k != "configuration_sha256"}):
         errors.append("case configuration_sha256 mismatch")
@@ -123,10 +139,11 @@ def validate_case(case: dict[str, Any], *, formal: bool = False) -> list[str]:
         arch_spec = arch.get("spec") or {}
         if aid == "A1" and arch_spec.get("ssd_small_io_curve") is None:
             errors.append("formal A1 lacks a reviewed SSD small-I/O service curve")
+        expected_a3_bw = PLATFORM_A3_SHARED_BW.get(platform)
         if aid == "A3" and (arch_spec.get("hbm_array_read_Bps_per_gpu") is None
                              or arch_spec.get("hbm_array_write_Bps_per_gpu") is None
-                             or arch_spec.get("hbm_array_shared_read_write_Bps_per_gpu") != 8000000000000
-                             or arch_spec.get("shared_gpu_entry_shared_read_write_Bps") != 8000000000000
+                             or arch_spec.get("hbm_array_shared_read_write_Bps_per_gpu") != expected_a3_bw
+                             or arch_spec.get("shared_gpu_entry_shared_read_write_Bps") != expected_a3_bw
                              or arch_spec.get("hbm_array_bus_semantics") != "shared_read_write_total_cap"):
             errors.append("formal A3 lacks independent HBM array bandwidth")
         for key in ("model_psla_sha256", "cluster_sha256"):
@@ -190,6 +207,9 @@ def validate_manifest(manifest: dict[str, Any], *, formal: bool = False) -> list
     errors: list[str] = []
     if manifest.get("schema_version") != SCHEMA_VERSION:
         errors.append("wrong manifest schema_version")
+    platform = OFF_PHASE_PLATFORM.get(manifest.get("phase"))
+    if platform is None:
+        errors.append("unknown prefix-off platform phase")
     followup = manifest.get("prefix_followup") or {}
     if followup.get("state") != "required_pending" or followup.get("paired_case_count") != 128:
         errors.append("mandatory paired prefix-on phase is missing")
@@ -208,6 +228,8 @@ def validate_manifest(manifest: dict[str, Any], *, formal: bool = False) -> list
     for index, case in enumerate(cases):
         label = f"case[{index}]"
         errors.extend(f"{label}: {error}" for error in validate_case(case, formal=formal))
+        if platform is not None and case.get("architecture", {}).get("platform") != platform:
+            errors.append(f"{label}: architecture platform differs from manifest phase")
         cid = case.get("case_id")
         if not isinstance(cid, str) or not cid or cid in ids:
             errors.append(f"{label}: absent or repeated case_id")
