@@ -803,6 +803,9 @@ class FiniteLRUCache:
         self.hits = 0
         self.misses = 0
         self.dirty_evictions = 0
+        # Optional secondary index maintained by specialized memory systems.
+        # The cache remains the sole owner of admission, LRU and eviction.
+        self.on_entry_change = None
 
     def touch(self, key: Hashable, *, dirty: bool = False) -> bool:
         entry = self.entries.get(key)
@@ -820,6 +823,7 @@ class FiniteLRUCache:
             raise ConfigurationError(
                 f"cache object {key!r} needs {bytes_} B; capacity {self.capacity_bytes} B"
             )
+        old = None
         if key in self.entries:
             old = self.entries.pop(key)
             self.occupancy_bytes -= old.bytes
@@ -832,15 +836,24 @@ class FiniteLRUCache:
             evicted.append(victim)
             self.occupancy_bytes -= victim.bytes
             self.dirty_evictions += int(victim.dirty)
-        self.entries[key] = CacheEntry(key, bytes_, dirty)
+        entry = CacheEntry(key, bytes_, dirty)
+        self.entries[key] = entry
         self.occupancy_bytes += bytes_
         self.peak_bytes = max(self.peak_bytes, self.occupancy_bytes)
+        if self.on_entry_change is not None:
+            if old is not None:
+                self.on_entry_change(old, False)
+            for victim in evicted:
+                self.on_entry_change(victim, False)
+            self.on_entry_change(entry, True)
         return tuple(evicted)
 
     def remove(self, key: Hashable) -> CacheEntry | None:
         entry = self.entries.pop(key, None)
         if entry is not None:
             self.occupancy_bytes -= entry.bytes
+            if self.on_entry_change is not None:
+                self.on_entry_change(entry, False)
         return entry
 
     def shrink(self, capacity_bytes: int) -> tuple[CacheEntry, ...]:
@@ -853,4 +866,7 @@ class FiniteLRUCache:
             evicted.append(victim)
             self.occupancy_bytes -= victim.bytes
             self.dirty_evictions += int(victim.dirty)
+        if self.on_entry_change is not None:
+            for victim in evicted:
+                self.on_entry_change(victim, False)
         return tuple(evicted)

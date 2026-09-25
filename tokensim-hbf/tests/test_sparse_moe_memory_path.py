@@ -44,6 +44,56 @@ class SparseMoeMemoryPathTest(unittest.TestCase):
             })
         return rows
 
+    def test_a3_compressed_index_matches_full_cache_scan_through_eviction(self):
+        model = self.ctx.model("deepseek-v4-flash-fp4")
+        profile = MemorySystemProfile.from_file(
+            ROOT / "data/memory_systems/hbf_arch_v1/a3_b200_h3_hbm_hbf_v1.json"
+        )
+        system = SparseMoeMemorySystem(
+            profile, model, self.ctx.device(profile.device_id),
+            tensor_parallel_size=4, tp_rank=0,
+        )
+        layer = next(iter(model.sparse_attention.indexer_layers))
+        entry_bytes = (model.sparse_attention.compressed_entry_bytes
+                       or model.sparse_attention.compressed_dim * 2)
+        per_tile = system._history_tile_entries("compressed_kv", entry_bytes)
+        first = ("compressed_kv", 7, layer, 0)
+        second = ("compressed_kv", 7, layer, 1)
+        other = ("hash_table", layer, 17)
+        left, right = system.caches[:2]
+        left.shrink(12 * entry_bytes)
+        right.shrink(12 * entry_bytes)
+
+        def check():
+            for available in (0, 1, 4, per_tile - 1, per_tile + 2, 2 * per_tile):
+                scanned = sum(
+                    max(0, min(entry.bytes // entry_bytes,
+                               available - entry.key[3] * per_tile))
+                    for cache in system.caches for entry in cache.entries.values()
+                    if len(entry.key) == 4 and entry.key[:3] == first[:3]
+                )
+                self.assertEqual(
+                    system._cached_compressed_entry_count(
+                        7, layer, available, entry_bytes, per_tile
+                    ), scanned,
+                )
+
+        left.insert(first, 5 * entry_bytes)
+        check()
+        right.insert(first, 3 * entry_bytes)
+        check()
+        left.insert(other, 8 * entry_bytes)  # evicts left's compressed tile
+        check()
+        right.insert(second, 6 * entry_bytes)
+        check()
+        right.touch(second, dirty=True)
+        right.insert(second, 4 * entry_bytes)  # resize without changing owner
+        check()
+        right.shrink(2 * entry_bytes)  # evicts both compressed tiles
+        check()
+        left.remove(other)
+        self.assertFalse(system._compressed_cached_tiles)
+
     def test_a2_short_prefill_then_decode_preserves_sparse_states(self):
         model = self.ctx.model("deepseek-v4-flash-fp4")
         profile = MemorySystemProfile.from_file(
@@ -81,6 +131,7 @@ class SparseMoeMemoryPathTest(unittest.TestCase):
                             for cache in system.caches))
         system.release_request(req.id)
         self.assertFalse(system.sparse_keys_by_request)
+        self.assertFalse(system._compressed_cached_tiles)
 
     def test_ratio_four_indexer_and_ratio_128_compression_cross_boundaries(self):
         model = self.ctx.model("deepseek-v4-flash-fp4")
