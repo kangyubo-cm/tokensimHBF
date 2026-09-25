@@ -1,0 +1,20 @@
+{
+  "status": "control_reviewed_wait_low_disk_fix_and_final_bindings",
+  "reviewed_commit": "e77caf5",
+  "accepted": [
+    "H100off/on beforeB200off/on phasepriority",
+    "queue 20GiB admission guard",
+    "single supervisor flock andqueue flock",
+    "restartcontroller onlywhen noPID/noqueuelease",
+    "formal stale alerts preserved",
+    "stop supervisor targetsdispatcher only; KillMode=process; no inheritedsmall cgroupquota",
+    "collector invokes accepted independent reviewer; noLLM"
+  ],
+  "required_fix": "collector must keep running below20GiB because accepted reviews are required forarchive release; otherwise lowdisk\u2192nocheck\u2192noarchive deadlock",
+  "other_batch_notes": [
+    "collector/unit TMPDIR andXDG_CACHE_HOME explicitlyunderproject",
+    "overloaded_with_backlog shouldappear in failurereport",
+    "optional three-day stop-new/resume policy awaitinguserchoice"
+  ],
+  "deployment_approved": false
+}

@@ -1327,6 +1327,14 @@
       "source_commit": "9540fa484bf629d4eb97ea5368fceda9f9715543",
       "review": "reviews/AUTONOMOUS_RESULTS_INTEGRATED_REVIEW.json",
       "status": "accepted_not_deployed"
-    }
+    },
+    "supervisor_review": "reviews/AUTONOMOUS_SUPERVISOR_INITIAL_REVIEW.json",
+    "local_viewer": {
+      "commit": "095f347",
+      "status": "prepared_not_installed",
+      "path": "research/hbf_campaign/local_status.py",
+      "no_llm_calls": true
+    },
+    "deadline_question_pending": "At3days stopnewandfinishrunning versuscontinue512; optionaluserchoice; preserve reversible stopnewdefault ifunanswered"
   }
 }
