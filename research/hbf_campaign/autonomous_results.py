@@ -639,13 +639,21 @@ def _paired_progress(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "platform": on["platform"], "model": on["model"],
                 "architecture": on["architecture"], "trace": on["trace"],
                 "metrics": None}
-        if off is None or off["state"] != on["state"] or on["state"] != "review_passed":
+        provenance_matches = off is not None and (
+            reference.get("reference_state") == "manager_selected_approved_off"
+            and reference.get("run_key_if_formal") == off["run_key"]
+            and reference.get("manifest_file_sha256") == off["manifest_sha256"]
+            and reference.get("configuration_sha256") == off["configuration_sha256"]
+            and reference.get("code_commit") == off["code_commit"]
+        )
+        if off is None or off["state"] != on["state"]:
             pair["state"] = "incomplete_pair"
-        elif (reference.get("reference_state") != "manager_selected_approved_off"
-              or reference.get("run_key_if_formal") != off["run_key"]
-              or reference.get("manifest_file_sha256") != off["manifest_sha256"]
-              or reference.get("configuration_sha256") != off.get("configuration_sha256")
-              or reference.get("code_commit") != off["code_commit"]):
+        elif on["state"] == "capacity_limited":
+            pair["state"] = ("capacity_limited_pair" if provenance_matches
+                             else "off_provenance_unverified")
+        elif on["state"] != "review_passed":
+            pair["state"] = "incomplete_pair"
+        elif not provenance_matches:
             pair["state"] = "off_provenance_unverified"
         elif on["code_commit"] != off["code_commit"]:
             # A separate manager code-equivalence review is required before

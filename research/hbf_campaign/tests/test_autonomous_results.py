@@ -45,6 +45,10 @@ class AutonomousResultTests(unittest.TestCase):
         on["code_commit"] = "b" * 40
         self.assertEqual(_paired_progress([off, on])[0]["state"],
                          "code_equivalence_review_required")
+        off["state"] = on["state"] = "capacity_limited"
+        limited = _paired_progress([off, on])[0]
+        self.assertEqual(limited["state"], "capacity_limited_pair")
+        self.assertIsNone(limited["metrics"])
 
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
