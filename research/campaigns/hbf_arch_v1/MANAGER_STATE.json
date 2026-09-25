@@ -1,6 +1,6 @@
 {
   "campaign": "hbf_arch_v1",
-  "status": "40_running_8_P1_pending_M7_registration_requested",
+  "status": "56_registered_40_running_16_pending_M8_pilot_pending",
   "baseline_commit": "e0f7390a8fce93c75f25be9cb8bd11b20f480558",
   "plan_version": "1.3",
   "prefix_off_first": true,
@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-25T01:31:58.126098+00:00",
+  "updated_at": "2026-09-25T01:44:28.529705+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -205,14 +205,14 @@
     "pid": 4051001,
     "controller_commit": "405232199a4a285997300e15205285e7932792df",
     "batch_registry": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/queue/batches.json",
-    "batch_count": 6,
+    "batch_count": 7,
     "running_cases": 40,
     "worker_pids_unchanged": true,
     "target_workers": 40,
-    "pending_approved_cases": 8,
+    "pending_approved_cases": 16,
     "last_handoff_review": "reviews/DISPATCHER_24TO40_REVIEW.json",
-    "registry_sha256": "9854f483efcee23a0ab7e5c400241025f8891c81946c10629c0c2c42356dc4f6",
-    "latest_registration_review": "reviews/M6_REGISTRATION_REVIEW.json",
+    "registry_sha256": "0c4df4e635e789371eb65aa748c508ce8ccd187ce70eb869a7a48e1ae9797171",
+    "latest_registration_review": "reviews/M7_REGISTRATION_REVIEW.json",
     "initial_reservation_bytes": 4000000000
   },
   "formal_batches": [
@@ -356,7 +356,7 @@
         "b200-off-p3-m7-a2-traceb-q4",
         "b200-off-p3-m7-a3-traceb-q4"
       ],
-      "state": "approved_registration_requested_after_completed_resource_handoff",
+      "state": "all8_pending_registered_P3",
       "priority": 3
     }
   ],
@@ -545,13 +545,13 @@
     "models": [
       "M8"
     ],
-    "source_commit": "d1c9744",
-    "worktree": "/home/kyb/HBFidea/session1/m8_source",
-    "review_state": "single_quant_scale_dependency_fix_requested",
-    "follow_up_owner": "session1",
+    "source_commit": "2fbb3273f4ca42f192389ce9591e7d21aef30e2d",
+    "worktree": "/home/kyb/HBFidea/manager/code",
+    "review_state": "core_accepted_pilot_and_final_bindings_pending",
+    "follow_up_owner": "session2",
     "checkpoint": "/home/kyb/HBFidea/session1/reports/M8_RUNTIME_CANDIDATE.md",
-    "review": "reviews/M8_CONCENTRATED_REVIEW.json",
-    "next_action": "fix finite paired FP8 weight/scale consumption, then continue A0/A1 and full prefix restoration"
+    "review": "reviews/M8_CORE_ACCEPTANCE.json",
+    "next_action": "one shortest original-request A2 functional pilot with declared time origin and8P3final bindings"
   },
   "parallel_work": {
     "session1": "M8 dependency correction then A0/A1 and full prefix state restoration",
@@ -568,5 +568,16 @@
     },
     "model": "gpt-6-sol",
     "thinking": "max"
+  },
+  "next_storage_batch": {
+    "architecture": "A0",
+    "source_commit": "db09898",
+    "review_state": "candidate_delivered_pending_manager_review",
+    "report": "/home/kyb/HBFidea/session1/reports/A0_HBM_CANDIDATE.md"
+  },
+  "runtime_deadline_check": {
+    "status": "closed_no_change_needed",
+    "controller": "4052321",
+    "finding": "timeout86400 is age threshold before stale checking, not a hard deadline; continued progress prevents termination. Preserve current monitoring and avoid another handoff."
   }
 }

@@ -1,0 +1,44 @@
+{
+  "reviewed_utc": "2026-09-25T01:44:28.529705+00:00",
+  "status": "core_accepted_for_one_short_nonformal_original_request_pilot",
+  "code_commit": "2fbb3273f4ca42f192389ce9591e7d21aef30e2d",
+  "source_commits": [
+    "d1c97446121c2def20a9b862920d0014ebfa449a",
+    "4e8ecde5e3c9900be44395e6da89c283b4fb64db"
+  ],
+  "source_revision": "cb4739810a51170037906b5daa2bb78ed13cd43c",
+  "formal_cases_authorized": false,
+  "source_scope": "Pinned public Safetensors dtype totals and511exceptions; architecture-derived module shapes. Individual109shard headers not available; per-outputF32 scale layout andTP placement explicitly gradeD.",
+  "reviewed_semantics": [
+    "126dense GQA layers and per-layer FFN compute dtypes",
+    "BF16 attention/first-last FFN;124interior FP8 FFNs",
+    "F32 scales fetched into reserved finite buffer before dependent weight-wave compute",
+    "Actual LRU consulted at every invocation; evicted scale reloaded",
+    "Shared finite KV path and all8TP physical resource peers; no synthetic MoE traffic"
+  ],
+  "verified_arithmetic": {
+    "global_stored_B": 487229259776,
+    "research_rank_stored_B": 60918022144,
+    "rank_formula": "global/8 + (2*126+1)*16384*2*(7/8) +124*16384*4*(7/8)",
+    "rank_GQA_KV_B_per_token": 64512,
+    "rank_F32_scales_B": 14729216,
+    "scale_buffer_reserved_B_per_stack": 118784,
+    "FP8_FFN_layer_count": 124,
+    "BF16_edge_FFN_layer_count": 2
+  },
+  "tests": {
+    "count": 18,
+    "result": "PASS",
+    "log": "reviews/M8_INTEGRATED_FOCUSED_TESTS.log",
+    "affinity_cpu": [
+      4
+    ],
+    "scope": "M8source/scale pressure and A2/A3engines,toy dense causality,affected hybridMoE/MLA/sparse/CED and routecache"
+  },
+  "limitations": [
+    "Analytical B200/HBF costs; no new target-hardware accuracy claim",
+    "Scale tensor shape inference from exact metadata totals, not individual headers",
+    "FP8 conversion/TP layout are stated research assumptions",
+    "A0/A1 and prefix-on128 remain required later work"
+  ]
+}
