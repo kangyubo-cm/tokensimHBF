@@ -1,0 +1,64 @@
+{
+  "schema_version": "hbf-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "campaign_id": "hbf_arch_v1",
+  "phase": "b200_prefix_off_v1",
+  "configuration_schema_version": "hbf-campaign-v1",
+  "manifest_file_sha256": "3f02aff7db940759bd5d169cf2642e96dbb1408656c5d377818ad9fc50afa7e8",
+  "code_commit": "d7c5e1df3d30a1108a70d91724e69dd0c6783885",
+  "allowed_case_ids": [
+    "b200-off-p1-m5-a2-tracea-q4",
+    "b200-off-p1-m5-a3-tracea-q4",
+    "b200-off-p1-m5-a2-thinking-q4",
+    "b200-off-p1-m5-a3-thinking-q4",
+    "b200-off-p1-m5-a2-coder-q4",
+    "b200-off-p1-m5-a3-coder-q4",
+    "b200-off-p1-m5-a2-traceb-q4",
+    "b200-off-p1-m5-a3-traceb-q4"
+  ],
+  "case_configuration_sha256": {
+    "b200-off-p1-m5-a2-tracea-q4": "a6611897ddf24c4b6ea77d63787e1bec7a451604b081f13ac1bb13a11859d7c1",
+    "b200-off-p1-m5-a3-tracea-q4": "ff99b220d539517335537ba8e843bd35f0bddc421835995432bb3f011bdef656",
+    "b200-off-p1-m5-a2-thinking-q4": "743c3d0128ab58fab9e986178206f78e46f7294e8767b8249dc00bf2f5c1fbb7",
+    "b200-off-p1-m5-a3-thinking-q4": "2d201823d806c13de82aaf632b9b51ebb043a2c633d1517e97dc61900e13e12f",
+    "b200-off-p1-m5-a2-coder-q4": "b8a38d47dc4cf027c6b517c7481588c9b4635d656fd4aafb30b321223db0317a",
+    "b200-off-p1-m5-a3-coder-q4": "d9687cf2464245ea77d7eaa4bad1c28e2a299dcd61b2a7f61d74929c1c558560",
+    "b200-off-p1-m5-a2-traceb-q4": "b933a1ca1be5024b5f41fa7dc08b85e5fff48aa62b0e05355b7e9bee0ee9a2af",
+    "b200-off-p1-m5-a3-traceb-q4": "f516fdfa61076e545fbc0023b8f7679fda38c75c45fe9ad5b6b5b36a5baf6b55"
+  },
+  "approval_id": "cpu_restart_3ad54a29_d7c5e1df",
+  "approved_utc": "2026-09-24T23:40:04.250950+00:00",
+  "review_evidence": [
+    "reviews/M5_CORE_ACCEPTANCE.json",
+    "reviews/M5_INTEGRATED_FOCUSED_TESTS.log",
+    "reviews/M5_ROUTE_CACHE_INTEGRATION_TESTS.log",
+    "reviews/M5_FINAL_BINDING_REVIEW.json",
+    "reviews/M5_FINAL_8CASE_SELF_AUDIT_3ad54a2.json",
+    "reviews/M5_A2_FIRST_FULL_PILOT_AUDIT_3ad54a2.json"
+  ],
+  "scope": "Eight new M5 A2/A3 full-trace prefix-off cases only. Register one immutable batch in existing single dispatcher registry; do not replace/restart any earlier case.",
+  "assumptions": [
+    "Analytical B200/HBF prediction, not measured target-hardware accuracy",
+    "Official text-only mixed FP4/FP8/BF16/FP32/I64 tensor ledger; TP4 DP2 EP1 is explicit research mapping",
+    "FP4 expert storage with conservative W4A8 FP8 compute ceiling; 43-layer sparse/index/compressor modeling",
+    "M5 profile overrides first3 router layers with synthetic block-hash routes; later layers use common uniform baseline",
+    "Causal selected-subset expected union preserves per-query distinct groups; actual indexer scores/token identities unavailable",
+    "2MiB/stack score workspace and executed query subtiles, finite history/state buffers and same-stack cold paths",
+    "A3 tiny engine evidence reused; A2 full original first request passed manager result review",
+    "Prefix off now; complete state snapshots and paired prefix-on128 remain mandatory",
+    "GC/endurance and component energy not modeled"
+  ],
+  "operational_limits": {
+    "single_dispatcher": true,
+    "max_workers": 24,
+    "ram_budget_bytes": 192000000000,
+    "minimum_free_disk_bytes": 21474836480,
+    "archive_completed_results_to_local_before_freeing_server_copies": true,
+    "all_server_task_files_under": "/home/kyb/HBFidea",
+    "never_restart_started_case": true
+  },
+  "review_note": "User authorized low-progress restart. Same frozen source plus reviewed CPU-only writer/checker/progress and sparse index where applicable. Source-normalized case equality and all bound asset hashes verified.",
+  "source_code_commit": "3ad54a292b27639e9cc0f0b843db0a919cc04d84",
+  "source_manifest_sha256": "24a860e44f7aa45bb2eed36f63377701d80a1588939864f866a607d08c1bdb2b"
+}

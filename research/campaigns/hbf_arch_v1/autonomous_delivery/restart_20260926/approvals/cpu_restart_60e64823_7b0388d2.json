@@ -1,0 +1,71 @@
+{
+  "schema_version": "hbf-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "campaign_id": "hbf_arch_v1",
+  "phase": "b200_prefix_off_v1",
+  "configuration_schema_version": "hbf-campaign-v1",
+  "manifest_file_sha256": "6acc93f58c69a6ff4086a97d66c1d9aca9467facdd5d1fe5c2657e8ef7ddf423",
+  "code_commit": "7b0388d25615bbee791bbe83f6fb3009367b1788",
+  "allowed_case_ids": [
+    "b200-off-p1-m6-a2-tracea-q4",
+    "b200-off-p1-m6-a3-tracea-q4",
+    "b200-off-p1-m6-a2-thinking-q4",
+    "b200-off-p1-m6-a3-thinking-q4",
+    "b200-off-p1-m6-a2-coder-q4",
+    "b200-off-p1-m6-a3-coder-q4",
+    "b200-off-p1-m6-a2-traceb-q4",
+    "b200-off-p1-m6-a3-traceb-q4"
+  ],
+  "case_configuration_sha256": {
+    "b200-off-p1-m6-a2-tracea-q4": "c2a00497bfad271d6fe4a1b1319a3a43f167f0bd89be226c613a7f1e19dd70f9",
+    "b200-off-p1-m6-a3-tracea-q4": "a562e54248fe7edc4e9a0028bd4f2cb50aecb2fa6cb3366a05ee317f7ed166ff",
+    "b200-off-p1-m6-a2-thinking-q4": "75eafca3c220539a99ef3ae5cf32357fc8550539ec84a1d3606f5ac16c88aee8",
+    "b200-off-p1-m6-a3-thinking-q4": "80f13e798801078f043dc6bf3c559f86739bd5b9fc265b917414693d4a33948d",
+    "b200-off-p1-m6-a2-coder-q4": "f550bc56c55ac3829e5451ff1f9215c248d4b8334f14128ea71857510896071f",
+    "b200-off-p1-m6-a3-coder-q4": "5d5cd18a641bb9e607a17f164ac2ab7a8fc280a092f884aa7779a8423b4bbd6e",
+    "b200-off-p1-m6-a2-traceb-q4": "6da4aea5f66a438e686702b274fe8af11a61439c6e8f1e93f46d4f7bd33ef929",
+    "b200-off-p1-m6-a3-traceb-q4": "e0e64d9afd90af61aa64e681b9425c96913164064caa6b46e5880cb58118b135"
+  },
+  "approval_id": "cpu_restart_60e64823_7b0388d2",
+  "approved_utc": "2026-09-25T03:29:20.211828+00:00",
+  "priority": 1,
+  "supersedes_only_unstarted_approval_id": "m6-prefix-off-792e72a-20260925-01",
+  "review_evidence": [
+    "reviews/SPARSE_PHYSICAL_STAGING_FIX_REVIEW.json",
+    "reviews/SPARSE_PHYSICAL_STAGING_FIX_TESTS.log",
+    "reviews/M6_REPLACEMENT_BINDING_REVIEW.json",
+    "reviews/M6_288B_PHYSICAL_WAVE_MICROFIXTURE_60e6482.json",
+    "reviews/M6_PILOT_TIME_ORIGIN_REVIEW.json"
+  ],
+  "scope": "Replace only the eight old held never-started M6 cases with distinct corrected runkeys. Science parameters/data unchanged; only formerly overflowing sparse physical waves split.",
+  "replacement_conditions": {
+    "old_code_commit": "792e72ae69694bd62028df2f66d83919b56e4103",
+    "old_manifest_file_sha256": "4e3f61e56e811e19bbcb60162961897d4967bd1623f1a7b51b3e3b3c5dbb9681",
+    "old_keys_must_be_held_pending_attempt0_pidnull_outputnull": true,
+    "old_held_rows_may_retire_to_superseded_unstarted_after_new_batch_registration": true,
+    "retirement_requires_exact8key_guard_in_SQL_transaction": true,
+    "keep_holds_until_old_rows_retired": true,
+    "never_stop_or_restart_running_workers": true,
+    "do_not_overwrite_old_manifests_approvals_or_results": true
+  },
+  "assumptions": [
+    "Prior M6 source/precision/TP/4QPS/fulltrace assumptions unchanged",
+    "Physical page padding from new split waves is charged explicitly",
+    "Fitting old-wave path unchanged; complete prior functional pilot reused with original time-origin caveat",
+    "Prefix-on128 remains mandatory; not enabled here"
+  ],
+  "operational_limits": {
+    "single_dispatcher": true,
+    "max_workers": 40,
+    "initial_reservation_bytes": 4000000000,
+    "ram_budget_bytes": 192000000000,
+    "host_free_floor_bytes": 48000000000,
+    "minimum_free_disk_bytes": 21474836480,
+    "all_server_task_files_under": "/home/kyb/HBFidea",
+    "never_restart_started_case": true
+  },
+  "review_note": "User authorized low-progress restart. Same frozen source plus reviewed CPU-only writer/checker/progress and sparse index where applicable. Source-normalized case equality and all bound asset hashes verified.",
+  "source_code_commit": "60e648234c9ab90ae925ec58e22775108e5ce158",
+  "source_manifest_sha256": "cbc0e0dbf034a39d7c2c11516d5fa98d6cf18d662fc84880772cac59b1e28c36"
+}
