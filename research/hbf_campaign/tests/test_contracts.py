@@ -149,6 +149,31 @@ class ContractTests(unittest.TestCase):
         self.assertTrue(any("memory system profile" in e
                             for e in validate_case(case, formal=True)))
 
+    def test_a1_selected_curve_uses_finite_analytical_ssd_path(self):
+        catalog = (Path(__file__).resolve().parents[1] / "profiles"
+                   / "b200_architectures_v1_a1_cm7v.json")
+        matrix = build_manifest(
+            plans_dir=Path(self.temp.name), code_root=Path.cwd(),
+            bindings={"architecture_catalog_file": str(catalog), "code_dirty": False},
+            code_commit="a" * 40,
+        )
+        case = next(c for c in matrix["cases"] if c["architecture"]["id"] == "A1")
+        spec = case["architecture"]["spec"]
+        self.assertEqual(spec["hbm_capacity_bytes_per_gpu"], 193273528320)
+        self.assertEqual(spec["ssd_count_per_gpu"], 4)
+        self.assertEqual(spec["ssd_small_io_curve_status"],
+                         "derived_reference_not_direct_lookup")
+        self.assertEqual(spec["ssd_small_io_evidence_grade"], "D")
+        self.assertTrue(spec["hbm_no_host_dram_cache"])
+        self.assertEqual(case["runtime"]["latency_backend"], "analytical")
+        self.assertEqual(case["runtime"]["latency_fallback"], "analytical_only")
+        self.assertIsNone(case["runtime"]["operator_backend"])
+        case["runtime"]["memory_system_profile_file"] = "/a1-hbm-ssd.json"
+        argv = case_argv(case, Path("/tmp/results"))
+        self.assertEqual(argv[argv.index("--memory_system_profile") + 1],
+                         "/a1-hbm-ssd.json")
+        self.assertNotIn("--operator_backend", argv)
+
     def test_full_length_and_parent_root_survive_plan(self):
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder) / "source.jsonl"

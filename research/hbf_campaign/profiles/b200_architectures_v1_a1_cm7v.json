@@ -1,0 +1,126 @@
+{
+  "schema_version": "hbf-memory-architecture-profile-v1.1-A1-CM7V",
+  "source": "research/campaigns/hbf_arch_v1/PLAN.md v1.3 plus manager A1 analytical acceptance96f437e",
+  "capacity_units": "GiB/TiB research mapping to exact powers of two bytes",
+  "bandwidth_units": "decimal GB/s and TB/s",
+  "device_count": 8,
+  "platform": "B200 compute research configuration",
+  "architectures": {
+    "A0": {
+      "name": "HBM-only",
+      "hbm_capacity_bytes_per_gpu": 193273528320,
+      "hbf_capacity_bytes_per_gpu": 0,
+      "controller_sram_bytes_per_gpu": 0,
+      "native_hbm_read_Bps_per_gpu": 8000000000000,
+      "native_hbm_write_Bps_per_gpu": 8000000000000,
+      "placement_policy": "all weights in HBM; remaining capacity for request state and workspace"
+    },
+    "A1": {
+      "name": "HBM plus PCIe SSD",
+      "hbm_capacity_bytes_per_gpu": 193273528320,
+      "ssd_count_per_gpu": 4,
+      "ssd_nominal_capacity_bytes_each": 3200000000000,
+      "ssd_total_nominal_capacity_bytes_per_gpu": 12800000000000,
+      "ssd_aggregate_read_upper_Bps_per_gpu": 56000000000,
+      "ssd_aggregate_write_upper_Bps_per_gpu": 27000000000,
+      "host_link": "PCIe 5.0 x16 aggregate; four x4 SSD",
+      "ssd_small_io_curve": [
+        {
+          "size_bytes": 4096,
+          "qd1_read_latency_us_candidate": 80.37,
+          "qd1_write_latency_us_candidate": 41.667,
+          "grade": "D"
+        },
+        {
+          "size_bytes": 16384,
+          "qd1_read_latency_us_candidate": 81.17,
+          "qd1_write_latency_us_candidate": 42.427,
+          "grade": "D"
+        },
+        {
+          "size_bytes": 65536,
+          "qd1_read_latency_us_candidate": 84.681,
+          "qd1_write_latency_us_candidate": 49.709,
+          "grade": "D"
+        },
+        {
+          "size_bytes": 131072,
+          "qd1_read_latency_us_candidate": 89.362,
+          "qd1_write_latency_us_candidate": 59.418,
+          "grade": "D"
+        },
+        {
+          "size_bytes": 1048576,
+          "qd1_read_latency_us_candidate": 154.898,
+          "qd1_write_latency_us_candidate": 195.345,
+          "grade": "D"
+        }
+      ],
+      "ssd_small_io_status": "required_before_formal_A1_execution",
+      "host_dram_cache": false,
+      "placement_policy": "SSD backing; causal HBM tile/KV/state caching with DMA cost",
+      "ssd_small_io_curve_status": "derived_reference_not_direct_lookup",
+      "ssd_small_io_evidence_grade": "D",
+      "ssd_small_io_source_id": "a1-cm7v-source-assumptions",
+      "ssd_intrinsic_qd1_read_latency_s": 8e-05,
+      "ssd_intrinsic_qd1_write_latency_s": 4e-05,
+      "ssd_read_iops_per_drive": 2700000,
+      "ssd_write_iops_per_drive": 600000,
+      "ssd_mixed_iops_per_drive": 1049000,
+      "ssd_controller_slots_per_drive": 256,
+      "ssd_io_coalesce_bytes": 131072,
+      "hbm_no_host_dram_cache": true
+    },
+    "A2": {
+      "name": "HBF plus finite controller SRAM, no HBM",
+      "hbm_capacity_bytes_per_gpu": 0,
+      "hbf_stacks_per_gpu": 8,
+      "hbf_capacity_bytes_per_stack": 549755813888,
+      "hbf_capacity_bytes_per_gpu": 4398046511104,
+      "controller_sram_bytes_per_stack": 41943040,
+      "controller_sram_bytes_per_gpu": 335544320,
+      "nand_page_bytes": 4096,
+      "nand_read_Bps_per_stack": 488000000000,
+      "nand_write_Bps_per_stack": 27200000000,
+      "nand_read_latency_s": 4e-06,
+      "nand_program_latency_s": 7.5e-05,
+      "h2f_nominal_Bps_per_stack_per_direction": 512000000000,
+      "h2f_efficiency": 0.9,
+      "h2f_traversal_s": 1e-07,
+      "shared_gpu_entry_Bps_per_direction": 8000000000000,
+      "gc_extra_write_multiplier": 1.0,
+      "gc_status": "not_modeled_conditional_lower_bound",
+      "placement_policy": "HBF backing; finite per-stack SRAM tiles, state spill and dirty writeback"
+    },
+    "A3": {
+      "name": "H3 HBM plus HBF",
+      "hbm_stacks_per_gpu": 8,
+      "hbm_capacity_bytes_per_stack": 25769803776,
+      "hbm_capacity_bytes_per_gpu": 206158430208,
+      "hbm_array_read_Bps_per_gpu": 8000000000000,
+      "hbm_array_write_Bps_per_gpu": 8000000000000,
+      "hbm_array_shared_read_write_Bps_per_gpu": 8000000000000,
+      "hbm_array_bus_semantics": "shared_read_write_total_cap",
+      "hbm_array_bandwidth_status": "research_assumption_grade_D_not_measured_H3",
+      "hbf_stacks_per_gpu": 8,
+      "hbf_capacity_bytes_per_stack": 549755813888,
+      "hbf_capacity_bytes_per_gpu": 4398046511104,
+      "controller_sram_bytes_per_stack": 41943040,
+      "controller_sram_bytes_per_gpu": 335544320,
+      "nand_page_bytes": 4096,
+      "nand_read_Bps_per_stack": 488000000000,
+      "nand_write_Bps_per_stack": 27200000000,
+      "nand_read_latency_s": 4e-06,
+      "nand_program_latency_s": 7.5e-05,
+      "h2f_nominal_Bps_per_stack_per_direction": 512000000000,
+      "h2f_efficiency": 0.9,
+      "h2f_traversal_s": 1e-07,
+      "shared_gpu_entry_Bps_per_direction": 8000000000000,
+      "shared_gpu_entry_shared_read_write_Bps": 8000000000000,
+      "shared_gpu_entry_bus_semantics": "shared_read_write_total_cap_distinct_from_HBM_array",
+      "gc_extra_write_multiplier": 1.0,
+      "gc_status": "not_modeled_conditional_lower_bound",
+      "placement_policy": "HBM near cache plus HBF backing via shared entrance and H2F; controller SRAM finite"
+    }
+  }
+}
