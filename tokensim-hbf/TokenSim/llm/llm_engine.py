@@ -896,6 +896,10 @@ class LLMEngine(Worker):
                 memory = worker.memory_system
                 if memory is None:
                     continue
+                ssd_backing = (
+                    getattr(getattr(memory, "profile", None), "mode", None) == "hbm_ssd"
+                    and getattr(memory, "backing_tier", None) == "ssd"
+                )
                 capabilities = (
                     ("hbm_resident_model_state" if isinstance(memory, HBMResidentMemorySystem)
                      else "dense_gqa_full_kv" if isinstance(memory, DenseAttentionMemorySystem)
@@ -910,8 +914,12 @@ class LLMEngine(Worker):
                      "deterministic synthetic rows from block hashes and token positions; no cross-step embedding cache"),
                     ("embedding_real_token_ids", "not_modeled",
                      "anonymous length trace has no actual token IDs or measured embedding locality"),
-                    ("hbf_gc", "not_modeled", "FTL garbage collection and endurance are outside this service model"),
-                    ("hbf_component_energy", "not_modeled", "dynamic/static component energy parameters unavailable"),
+                    ("ssd_gc" if ssd_backing else "hbf_gc", "not_modeled",
+                     "SSD garbage collection and endurance are outside this service model"
+                     if ssd_backing else "FTL garbage collection and endurance are outside this service model"),
+                    ("ssd_component_energy" if ssd_backing else "hbf_component_energy", "not_modeled",
+                     "dynamic/static SSD/HBM/PCIe component energy parameters unavailable"
+                     if ssd_backing else "dynamic/static component energy parameters unavailable"),
                     ("prefix_state_snapshot", "not_modeled", "first-round prefix cache is disabled"),
                 )
                 if isinstance(memory, HBMResidentMemorySystem):
