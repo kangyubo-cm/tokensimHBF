@@ -1,0 +1,16 @@
+{
+  "status": "accepted_local_module_transport_fixture_passed_not_production_deployed",
+  "commit": "2190b643019baf797bc974adbf6f7c182d6a8ef2",
+  "tests": {
+    "unit_tests": 4,
+    "transport_fixture": "realSSH/rsync/remoteprepare/localSHAverify/remote4table release, non-scientific isolatedroot; noformalqueue mutation",
+    "verified_files": 8,
+    "verified_bytes": 1480149,
+    "receipt": "/home/kyb/HBFidea/session2/results/autonomous_archive_fixture_2190b64/h100-off-nonscientific-archive-fixture/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee/server_archive_receipt.json"
+  },
+  "client_destination": "/home/kyb/HBFidea/session2/results/autonomous_archive",
+  "requires_local_computer_awake_and_WSL_network": true,
+  "server_simulation_does_not_require_client_until_disk_floor_blocks_admission": true,
+  "local_disk_free_before_fixture_bytes": 533365092352,
+  "next": "include archive module inautonomous control release; installlocal noLLM background service afterS1/S2interface verification; receipts immutable"
+}
