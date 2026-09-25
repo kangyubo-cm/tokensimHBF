@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from research.hbf_campaign.queue import DispatchQueue, _process_identity
+from research.hbf_campaign.queue import AdmissionHeld, DispatchQueue, _process_identity
 
 
 class QueueTests(unittest.TestCase):
@@ -80,7 +80,24 @@ class QueueTests(unittest.TestCase):
                     "SELECT attempt FROM tasks_v2 WHERE run_key=?",
                     (held,)).fetchone()[0], 0)
                 hold_file.unlink()
-                self.assertEqual(queue._dispatchable_pending()[0], held)
+                selected_before_late_hold = queue._dispatchable_pending()
+                self.assertEqual(selected_before_late_hold[0], held)
+                hold_file.write_text(json.dumps({
+                    "schema_version": "hbf-admission-holds-v1",
+                    "hold_run_keys": [held],
+                }))
+                with self.assertRaises(AdmissionHeld):
+                    queue._start(selected_before_late_hold[0], 1_000_000_000)
+                self.assertEqual(queue.db.execute(
+                    "SELECT state,attempt FROM tasks_v2 WHERE run_key=?",
+                    (held,)).fetchone()[:], ("pending", 0))
+                with (patch.object(queue, "_dispatchable_pending", return_value=[held]),
+                      patch.object(queue, "_pending", return_value=[]),
+                      patch.object(queue, "_monitor"),
+                      patch.object(queue, "_refresh_batch_registry"),
+                      patch.object(queue, "_heartbeat"),
+                      patch.object(queue, "_can_start", return_value=(True, 1_000_000_000))):
+                    queue.run()  # The late hold is skipped, not a controller crash.
                 hold_file.write_text("{broken json")
                 self.assertEqual(queue._dispatchable_pending(), [])
                 self.assertTrue(queue.admission_holds_error)

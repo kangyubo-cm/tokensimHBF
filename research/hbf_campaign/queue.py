@@ -78,6 +78,10 @@ def _pidfd_for_identity(pid: int, start_ticks: int, uid: int) -> int | None:
     return fd
 
 
+class AdmissionHeld(RuntimeError):
+    """A pending run key became held before process launch."""
+
+
 @dataclass
 class Active:
     run_key: str
@@ -383,8 +387,12 @@ class DispatchQueue:
         return True, reservation
 
     def _start(self, key: str, reservation: int) -> None:
-        if key in self._load_admission_holds():
-            raise RuntimeError(f"run key {key} has an admission hold")
+        try:
+            held = self._load_admission_holds()
+        except (OSError, ValueError, TypeError) as exc:
+            raise AdmissionHeld(f"admission hold file invalid before launch: {exc}") from exc
+        if key in held:
+            raise AdmissionHeld(f"run key {key} has an admission hold")
         spec = self.entries[key]
         cid = spec["case_id"]
         row = self.db.execute("SELECT attempt FROM tasks_v2 WHERE run_key=?", (key,)).fetchone()
@@ -621,7 +629,12 @@ class DispatchQueue:
                     continue
                 can_start, reservation = self._can_start(key)
                 if can_start:
-                    self._start(key, reservation)
+                    try:
+                        self._start(key, reservation)
+                    except AdmissionHeld:
+                        # A hold changed after pending selection. Keep monitoring
+                        # existing workers and their leases; retry next poll.
+                        continue
                 # A high-RSS case waiting for space does not block a later
                 # eligible case; priority still governs selection among fits.
             self._heartbeat()
