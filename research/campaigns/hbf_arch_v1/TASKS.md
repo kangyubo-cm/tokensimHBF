@@ -4,7 +4,7 @@
 
 ## 当前分工
 - session1：M8修正已通过；A0 HBM候选db09898已交付待审核，继续A1与完整prefix-on恢复，不等服务器结果。CPU0,2、单线程小测试。
-- session2：40worker扩容已完成；M7已登记；M8基于2fbb327进行一次带明确时间原点的完整原请求A2 pilot与P3八格绑定，并行实现prefix-on128配对manifest/结果比较接口，默认能力pending，不提前执行。CPU4,6、单线程小测试。维护唯一服务器队列、完成case自查与归档。
+- session2：40worker扩容已完成；M7已登记；M8改用TP-local workspace修正049b81a进行一次替代完整原请求A2 pilot与P3八格绑定，原2f/row59保留历史不批准，并行实现prefix-on128配对manifest/结果比较接口，默认能力pending，不提前执行。CPU4,6、单线程小测试。维护唯一服务器队列、完成case自查与归档。
 - manager：只审完整新批或明确缺陷修复；复用已过且未变的证据。独立复核每个完成case，之后才纳入正式比较。
 
 ## 已完成的进入实验条件
@@ -45,3 +45,5 @@ M6八格已准确绑定792e72a和manifest4e3f61e5获得审批；首批P1六模�
 最新用户提速要求已经同步AGENTS第28节及自动监看：服务器目标40，本机两个session各2CPU位；M7另8格P3已获批，总获批56，但应在24→40接管结束后登记，不能与接管同时修改registry。
 
 A0 db09898集中审核要求：HBM resident状态须与scheduler抢占/重算/释放一致；可知KV/state按真实结构计量，无法确定方向的总traffic明确total-only/null，不机械对半或虚构dummy KV。保留整步HBM下界近似，见A0_CONCENTRATED_REVIEW.json。
+
+监看模板持久化修复：同一主任务的新heartbeat tokensimhbf-40已核实包含40worker/本机4CPU规则；旧tokensimhbf已暂停，仅新版启用。

@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-25T01:50:55.915195+00:00",
+  "updated_at": "2026-09-25T02:08:22.018697+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -41,8 +41,8 @@
     "notify": "milestone_failure_decision_only"
   },
   "thread_cursors": {
-    "session1": "778fba5b-f0a0-4fb3-90a0-b742c1c7eb4c:12",
-    "session2": "5d6adbca-1c9d-412d-8ce7-bc7dc0443a7a:8"
+    "session1": "778fba5b-f0a0-4fb3-90a0-b742c1c7eb4c:13",
+    "session2": "5d6adbca-1c9d-412d-8ce7-bc7dc0443a7a:9"
   },
   "last_review": "reviews/M4_RESTART_PREFIX_RECEIPT.json",
   "last_review_disposition": "Repair production-prefix passed; scientific configurations unchanged; restart approved",
@@ -545,13 +545,18 @@
     "models": [
       "M8"
     ],
-    "source_commit": "2fbb3273f4ca42f192389ce9591e7d21aef30e2d",
+    "source_commit": "049b81a5d58aecc5cd185f4fbd0732e4bd51f316",
     "worktree": "/home/kyb/HBFidea/manager/code",
-    "review_state": "core_accepted_pilot_and_final_bindings_pending",
+    "review_state": "TP_workspace_corrected_replacement_pilot_authorized",
     "follow_up_owner": "session2",
     "checkpoint": "/home/kyb/HBFidea/session1/reports/M8_RUNTIME_CANDIDATE.md",
-    "review": "reviews/M8_CORE_ACCEPTANCE.json",
-    "next_action": "one shortest original-request A2 functional pilot with declared time origin and8P3final bindings"
+    "review": "reviews/M8_TP_WORKSPACE_REVIEW.json",
+    "next_action": "session2 replaces only unapprovedM8 candidate with one new complete-row pilot and8bindings; preserve2f/d61/row59 history",
+    "superseded_unapproved_candidate": {
+      "code_commit": "2fbb3273f4ca42f192389ce9591e7d21aef30e2d",
+      "manifest_sha256": "d61e9f6195ab1acd94c7bb4668d718b54b78d0f9f6e7df63539cc2333d234cf6",
+      "never_approved_or_run_formally": true
+    }
   },
   "parallel_work": {
     "session1": "M8 dependency correction then A0/A1 and full prefix state restoration",
@@ -571,16 +576,26 @@
   },
   "next_storage_batch": {
     "architecture": "A0",
-    "source_commit": "db09898",
-    "review_state": "changes_requested_lifecycle_and_truthful_traffic_contract",
+    "source_commit": "c40d993",
+    "review_state": "correction_batch_delivered_pending_review",
     "report": "/home/kyb/HBFidea/session1/reports/A0_HBM_CANDIDATE.md",
     "review": "reviews/A0_CONCENTRATED_REVIEW.json",
-    "follow_up_owner": "session1",
+    "follow_up_owner": "manager",
     "next_action": "correct allocator/preempt/recompute lifecycle and truthful memory traffic classification, then one batch review"
   },
   "runtime_deadline_check": {
     "status": "closed_no_change_needed",
     "controller": "4052321",
     "finding": "timeout86400 is age threshold before stale checking, not a hard deadline; continued progress prevents termination. Preserve current monitoring and avoid another handoff."
+  },
+  "monitor_automation": {
+    "active_id": "tokensimhbf-40",
+    "old_id": "tokensimhbf",
+    "old_status": "PAUSED",
+    "active_status": "ACTIVE",
+    "target_thread": "01a0ce52-38c7-7830-b63d-df63ab4545fb",
+    "interval_minutes": 60,
+    "new_prompt_verified_on_disk": true,
+    "reason": "Existing heartbeat update changed timestamp/status but did not persist new prompt. Created same-thread replacement, verified40/local4 rules and paused old; exactlyone active monitor."
   }
 }
