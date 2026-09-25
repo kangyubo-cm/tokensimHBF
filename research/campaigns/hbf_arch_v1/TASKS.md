@@ -3,8 +3,8 @@
 权威运行状态见 MANAGER_STATE.json。当前逻辑矩阵为128个B200 prefix-off case；已批准40个P1实验组，其中M4/M1/M2共24个运行，M3和M5各8个排队，尚无完整case通过最终验收。唯一dispatcher PID3782894，24个单线程worker上限，192GB RAM预算；服务器本任务全部文件在/home/kyb/HBFidea。此前版本与失败证据保留，不重跑或覆盖冻结输出。
 
 ## 当前分工
-- session1：M6候选b5a57aa集中审阅需修正W4A8、压缩latent→index key依赖、Engram反量化/通信与配对页存活、固定prime bucket布局及有界共享topk/candidates；见M6_CONCENTRATED_REVIEW.json，整批修正后交付。M5当前发布保持3ad54a2。
-- session2：M5批准8案已热加载唯一dispatcher，24running/16pending；下一步并行准备M6八格非执行配置，待最终核心通过才pilot与绑定。维护自然完成case的自查/原始证据/归档，旧case不重启。
+- session1：M6核心在经理792e72a通过42项检查；继续独立实现M7 mixed-INT4/scale、全MLA+MoE有限HBF路径，复用固定来源，不污染M6待pilot版本。
+- session2：M6从792e72a精确核心执行一次必要的原始完整请求A2短pilot（允许前64条traceA中选择跨内部token tile且至少2输出的最短完整行；不得改行），然后8case最终绑定待经理审批。A3 tiny engine证据复用，不重跑长pilot。旧40案由唯一队列继续运行，完成后自查与经理复核。
 - manager：只审完整新批或明确缺陷修复；复用已过且未变的证据。独立复核每个完成case，之后才纳入正式比较。
 
 ## 已完成的进入实验条件

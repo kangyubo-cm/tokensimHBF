@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-24T23:50:44.100151+00:00",
+  "updated_at": "2026-09-25T00:26:48.056068+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -349,7 +349,7 @@
     },
     "M7": {
       "owner": "session2",
-      "state": "source_preparation_complete_forwarded_to_session1_no_runtime_approval",
+      "state": "source preparation reused; session1 begins separate full mixed-INT4/MLA MoE runtime from accepted M6 core, not approved",
       "report": "/home/kyb/HBFidea/session2/reports/M7_KIMI_K27_CODE_SOURCE_GAPS.md",
       "seed": "/home/kyb/HBFidea/session2/reports/M7_KIMI_K27_CODE_SOURCE_SEED.json",
       "revision": "74797c9c62378b951a1f6fcf5c4631024e9b8bef",
@@ -445,13 +445,20 @@
     "models": [
       "M6"
     ],
-    "worktree": "/home/kyb/HBFidea/session1/m6_integrated",
-    "review_state": "concentrated_source_semantics_changes_requested",
-    "follow_up_owner": "session1",
+    "worktree": "/home/kyb/HBFidea/manager/code",
+    "review_state": "core_accepted_one_original_request_pilot_authorized_no_formal_approval",
+    "follow_up_owner": "session2",
     "base_core_commit": "3ad54a292b27639e9cc0f0b843db0a919cc04d84",
     "checkpoint": "/home/kyb/HBFidea/session1/reports/M6_SOURCE_CHECKPOINT.md",
-    "next_action": "session1 fixes5 concrete source/phase/storage findings as one batch; session2 prepares8 non-executable M6 bindings",
-    "source_commit": "b5a57aa67c87b273cbce805488bef1a4843a6d7a",
-    "review": "reviews/M6_CONCENTRATED_REVIEW.json"
+    "next_action": "session2 chooses one unchanged original traceA row with tiled prefill and >=2output tokens for shortest necessary pilot, then8 final bindings; session1 develops M7 independently",
+    "source_commit": "792e72ae69694bd62028df2f66d83919b56e4103",
+    "review": "reviews/M6_CORE_ACCEPTANCE.json",
+    "preliminary_configuration": {
+      "status": "historical_unapproved_preparation_only",
+      "report": "/home/kyb/HBFidea/session2/reports/M6_PRELIM_CONFIG_CHECKPOINT.md",
+      "candidate_commit": "b5a57aa",
+      "manifest_sha256": "87a84de9b8e309e1422621c08b7bbfdf44baa7f8f3f9a046a20bd83e86ae1627",
+      "formal_ready": 0
+    }
   }
 }
