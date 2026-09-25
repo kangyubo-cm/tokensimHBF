@@ -26,6 +26,7 @@ class PrefixSnapshotLayout:
     compressor_partial_bytes: int
     compressed_history_delta_bytes: int
     engram_ngram_context_bytes: int
+    allocated_bytes: int | None = None
 
     @property
     def checkpoint_bytes(self) -> int:
@@ -36,6 +37,10 @@ class PrefixSnapshotLayout:
     @property
     def stored_bytes(self) -> int:
         return self.checkpoint_bytes + self.compressed_history_delta_bytes
+
+    @property
+    def quota_bytes(self) -> int:
+        return self.stored_bytes if self.allocated_bytes is None else self.allocated_bytes
 
 
 @dataclass(frozen=True)
@@ -183,6 +188,7 @@ class PrefixSnapshotStore:
         self.capacity_bytes = capacity_bytes
         self.used_bytes = 0
         self.entries: OrderedDict[Hashable, PrefixSnapshotLayout] = OrderedDict()
+        self.pins: dict[Hashable, int] = {}
         self.evictions = 0
 
     def has(self, key: Hashable) -> bool:
@@ -196,22 +202,57 @@ class PrefixSnapshotStore:
 
     def publish(self, key: Hashable,
                 layout: PrefixSnapshotLayout) -> tuple[bool, tuple[Hashable, ...]]:
-        if layout.stored_bytes > self.capacity_bytes:
+        if layout.quota_bytes < layout.stored_bytes:
+            raise ValueError("prefix allocation cannot be smaller than its payload")
+        if layout.quota_bytes > self.capacity_bytes:
             return False, ()
-        previous = self.entries.pop(key, None)
+        previous = self.entries.get(key)
         if previous is not None:
-            self.used_bytes -= previous.stored_bytes
-        evicted = []
-        while self.used_bytes + layout.stored_bytes > self.capacity_bytes:
-            old_key, old = self.entries.popitem(last=False)
-            self.used_bytes -= old.stored_bytes
+            if previous != layout:
+                raise ValueError("one prefix key cannot change its checkpoint geometry")
+            self.entries.move_to_end(key)
+            return True, ()
+        needed = max(0, self.used_bytes + layout.quota_bytes - self.capacity_bytes)
+        evicted: list[Hashable] = []
+        freed = 0
+        if needed:
+            for old_key, old in self.entries.items():
+                if self.pins.get(old_key, 0):
+                    continue
+                evicted.append(old_key)
+                freed += old.quota_bytes
+                if freed >= needed:
+                    break
+        if freed < needed:
+            return False, ()
+        for old_key in evicted:
+            old = self.entries.pop(old_key)
+            self.used_bytes -= old.quota_bytes
             self.evictions += 1
-            evicted.append(old_key)
         self.entries[key] = layout
-        self.used_bytes += layout.stored_bytes
+        self.used_bytes += layout.quota_bytes
         return True, tuple(evicted)
 
-    def drop(self, key: Hashable) -> None:
+    def pin(self, key: Hashable) -> bool:
+        if key not in self.entries:
+            return False
+        self.pins[key] = self.pins.get(key, 0) + 1
+        self.entries.move_to_end(key)
+        return True
+
+    def unpin(self, key: Hashable) -> None:
+        count = self.pins.get(key, 0)
+        if count <= 0:
+            raise ValueError("prefix snapshot is not pinned")
+        if count == 1:
+            del self.pins[key]
+        else:
+            self.pins[key] = count - 1
+
+    def drop(self, key: Hashable) -> bool:
+        if self.pins.get(key, 0):
+            return False
         previous = self.entries.pop(key, None)
         if previous is not None:
-            self.used_bytes -= previous.stored_bytes
+            self.used_bytes -= previous.quota_bytes
+        return previous is not None

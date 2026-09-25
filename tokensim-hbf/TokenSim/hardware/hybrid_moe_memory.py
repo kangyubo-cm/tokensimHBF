@@ -553,8 +553,9 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             for layer, mixer in enumerate(self.model.layer_mixers) if mixer == FULL
         )
 
-    def drop_prefix_snapshot(self, key) -> None:
-        super().drop_prefix_snapshot(key)
+    def drop_prefix_snapshot(self, key) -> bool:
+        if not super().drop_prefix_snapshot(key):
+            return False
         for layer, mixer in enumerate(self.model.layer_mixers):
             if mixer != FULL:
                 continue
@@ -565,10 +566,16 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             self.caches[stack].remove(identity)
             self.kv_valid_tokens.pop(identity, None)
             self.initialized_kv.discard(identity)
+        return True
 
     def publish_prefix_step(self, boundaries: list[tuple],
                             ready_s: float) -> tuple[float, list[dict]]:
+        finish, events = super().publish_prefix_step(boundaries, ready_s)
         for key, tokens, _, request_id in boundaries:
+            if self.prefix_snapshot_required and not self.prefix_store.has(key):
+                # Keep the request-private KV object when its matching state
+                # checkpoint could not fit. No later request may alias it.
+                continue
             tile = tokens // self.kv_tile_tokens - 1
             for layer, mixer in enumerate(self.model.layer_mixers):
                 if mixer != FULL:
@@ -598,7 +605,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                     self.initialized_kv.add(shared)
                 self.kv_keys_by_request[request_id].discard((stack, private))
                 self.prefix_tile_aliases[(request_id, layer, tile)] = (canonical, shared)
-        return super().publish_prefix_step(boundaries, ready_s)
+        return finish, events
 
     def restore_prefix(self, req, key, tokens: int, *, keys=(),
                        ready_s: float = 0.0) -> tuple[float, list[dict]]:

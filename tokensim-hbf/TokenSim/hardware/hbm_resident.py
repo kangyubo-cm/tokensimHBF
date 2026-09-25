@@ -73,6 +73,7 @@ class HBMResidentMemorySystem:
             raise ConfigurationError("A0 prefix-on needs a finite non-KV state snapshot quota")
         self.prefix_store = PrefixSnapshotStore(quota)
         self.prefix_active_requests: set[int] = set()
+        self.prefix_pins_by_request: dict[int, tuple] = {}
         self.capacity_bytes = profile.capacity_bytes - device.memory_reserved_bytes.value
         self.weight_bytes = math.ceil(cache_config.model_param_size)
         if self.weight_bytes >= self.capacity_bytes:
@@ -85,6 +86,7 @@ class HBMResidentMemorySystem:
                       "kv_persistent_write_bytes": 0,
                       "prefix_snapshot_write_bytes": 0,
                       "prefix_snapshot_restores": 0,
+                      "prefix_snapshot_publish_rejected": 0,
                       "peak_resident_bytes": self.weight_bytes,
                       "exposed_stall_s": 0.0}
         c = cache_config
@@ -139,8 +141,8 @@ class HBMResidentMemorySystem:
     def has_prefix_snapshot(self, key) -> bool:
         return not self.prefix_snapshot_required or self.prefix_store.has(key)
 
-    def drop_prefix_snapshot(self, key) -> None:
-        self.prefix_store.drop(key)
+    def drop_prefix_snapshot(self, key) -> bool:
+        return self.prefix_store.drop(key)
 
     def restore_prefix(self, req, key, tokens: int, *, keys=(),
                        ready_s: float = 0.0) -> tuple[float, list[dict]]:
@@ -150,6 +152,16 @@ class HBMResidentMemorySystem:
             record = self.prefix_store.get(key)
             if record is None or record.tokens != tokens:
                 raise ConfigurationError("A0 prefix hit lacks matching state snapshot")
+            if not keys or keys[-1] != key or req.id in self.prefix_pins_by_request:
+                raise ConfigurationError("A0 prefix restore requires a new complete block lineage")
+            pinned = []
+            for ancestor in keys:
+                if not self.prefix_store.pin(ancestor):
+                    for earlier in pinned:
+                        self.prefix_store.unpin(earlier)
+                    raise ConfigurationError("A0 prefix lineage lost its backing snapshot")
+                pinned.append(ancestor)
+            self.prefix_pins_by_request[req.id] = tuple(pinned)
         # The A0 snapshot resides in HBM. The analytical next-step state
         # read already traverses the shared HBM array; a separate preload
         # would charge those same bytes twice.
@@ -173,6 +185,7 @@ class HBMResidentMemorySystem:
                                      tokens, previous_tokens)
             accepted, _ = self.prefix_store.publish(key, layout)
             if not accepted:
+                self.stats["prefix_snapshot_publish_rejected"] += 1
                 continue
             reservation = self.array.reserve(
                 cursor, logical_bytes=layout.stored_bytes, direction="write"
@@ -394,6 +407,8 @@ class HBMResidentMemorySystem:
     def release_request(self, request_id: int) -> None:
         self.request_tokens.pop(request_id, None)
         self.prefix_active_requests.discard(request_id)
+        for key in self.prefix_pins_by_request.pop(request_id, ()):
+            self.prefix_store.unpin(key)
 
     def snapshot(self) -> dict[str, Any]:
         """Cumulative, JSON-safe A0 rank state for final result export."""

@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import hashlib
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -326,8 +326,10 @@ class HbfSramMemorySystem:
             "internal_token_tiles": 0, "steps": 0,
             "synthetic_embedding_unique_rows": 0,
             "prefix_snapshot_write_bytes": 0,
+            "prefix_snapshot_padding_write_bytes": 0,
             "prefix_snapshot_read_bytes": 0,
             "prefix_snapshot_restores": 0,
+            "prefix_snapshot_publish_rejected": 0,
         }
         self.prefix_store = PrefixSnapshotStore(
             profile.prefix_snapshot_capacity_bytes_per_rank
@@ -336,6 +338,7 @@ class HbfSramMemorySystem:
         self.prefix_snapshot_required = False
         self.prefix_active_requests: set[int] = set()
         self.prefix_restored_state_keys: set[tuple] = set()
+        self.prefix_pins_by_request: dict[int, tuple] = {}
         self.prefix_restore_origin: dict[tuple, tuple[object, int]] = {}
         self.prefix_request_root: dict[int, object] = {}
         self.prefix_request_owner: dict[tuple[int, int], int] = {}
@@ -399,9 +402,14 @@ class HbfSramMemorySystem:
                     and all((key, layer) in self.prefix_snapshot_owner
                             for layer in self.prefix_cache_config.stage_layers)))
 
-    def drop_prefix_snapshot(self, key) -> None:
+    def drop_prefix_snapshot(self, key) -> bool:
+        if not self.prefix_snapshot_required:
+            return True
+        if self.prefix_store.pins.get(key, 0):
+            return False
         self.prefix_store.drop(key)
         self._drop_prefix_metadata(key)
+        return True
 
     def restore_prefix(self, req, key, tokens: int, *, keys=(),
                        ready_s: float = 0.0) -> tuple[float, list[dict]]:
@@ -418,16 +426,17 @@ class HbfSramMemorySystem:
             # the normal per-layer path. Preloading the whole checkpoint here
             # would charge the same backing read twice. The tiny Engram hash
             # lookback has no per-layer _fetch path, so restore it now.
-            lookback_by_stack: dict[int, int] = {}
+            lookback_reads: list[tuple] = []
             for kind, layer in self.prefix_snapshot_piece_index.get(key, ()):
                 if kind == "engram_context":
                     location = self.prefix_snapshot_piece_locations[(key, kind, layer)]
-                    stack, _, size, _, _ = location
-                    lookback_by_stack[stack] = lookback_by_stack.get(stack, 0) + size
-            transfers = self.fabric.transfer_many([
-                (stack, "read", size, cursor)
-                for stack, size in sorted(lookback_by_stack.items())
-            ], aggregate=True) if lookback_by_stack else []
+                    stack, offset, size, _, _ = location
+                    if offset % self.profile.page_bytes:
+                        raise ConfigurationError("Engram snapshot piece is not page-aligned")
+                    lookback_reads.append((stack, "read", size, cursor))
+            transfers = self.fabric.transfer_many(
+                lookback_reads, aggregate=True,
+            ) if lookback_reads else []
             if transfers:
                 cursor = max(transfer.completion_s for transfer in transfers)
             for transfer in transfers:
@@ -475,6 +484,17 @@ class HbfSramMemorySystem:
                     self.initialized_states.add(identity)
                     self.prefix_restored_state_keys.add(identity)
                     self.prefix_restore_origin[identity] = (key, location[0])
+        if self.prefix_snapshot_required:
+            if not keys or keys[-1] != key or req.id in self.prefix_pins_by_request:
+                raise ConfigurationError("prefix restore requires one new complete block lineage")
+            pinned = []
+            for ancestor in keys:
+                if not self.has_prefix_snapshot(ancestor) or not self.prefix_store.pin(ancestor):
+                    for earlier in pinned:
+                        self.prefix_store.unpin(earlier)
+                    raise ConfigurationError("prefix restore lineage lost its backing snapshot")
+                pinned.append(ancestor)
+            self.prefix_pins_by_request[req.id] = tuple(pinned)
         self.prefix_active_requests.add(req.id)
         self.stats["prefix_snapshot_restores"] += 1
         return cursor, events
@@ -495,8 +515,26 @@ class HbfSramMemorySystem:
                                      tokens, previous_tokens)
             pieces = snapshot_pieces(self.model, self.prefix_cache_config,
                                      tokens, previous_tokens)
+            bytes_by_stack: dict[int, int] = {}
+            placements: dict[tuple[str, int], tuple] = {}
+            for piece in pieces:
+                stack = self._state_stack(request_id, piece.layer)
+                offset = bytes_by_stack.get(stack, 0)
+                if offset % self.profile.page_bytes:
+                    raise ConfigurationError("prefix snapshot piece offset is not page-aligned")
+                allocated = math.ceil(piece.stored_bytes / self.profile.page_bytes) * self.profile.page_bytes
+                bytes_by_stack[stack] = offset + allocated
+                placements[(piece.kind, piece.layer)] = (
+                    stack, offset, piece.stored_bytes,
+                    piece.start_group, piece.end_group,
+                )
+            if sum(piece.stored_bytes for piece in pieces) != layout.stored_bytes:
+                raise ConfigurationError("prefix snapshot pieces do not conserve payload bytes")
+            allocated_total = sum(bytes_by_stack.values())
+            layout = replace(layout, allocated_bytes=allocated_total)
             accepted, evicted = self.prefix_store.publish(key, layout)
             if not accepted:
+                self.stats["prefix_snapshot_publish_rejected"] += 1
                 continue
             for old_key in evicted:
                 self._drop_prefix_metadata(old_key)
@@ -507,21 +545,13 @@ class HbfSramMemorySystem:
             self.prefix_snapshot_piece_index[key] = tuple(
                 (piece.kind, piece.layer) for piece in pieces
             )
-            bytes_by_stack: dict[int, int] = {}
             for piece in pieces:
-                stack = self._state_stack(request_id, piece.layer)
-                offset = bytes_by_stack.get(stack, 0)
-                bytes_by_stack[stack] = offset + piece.stored_bytes
-                self.prefix_snapshot_piece_locations[(key, piece.kind, piece.layer)] = (
-                    stack, offset, piece.stored_bytes,
-                    piece.start_group, piece.end_group,
-                )
+                location = placements[(piece.kind, piece.layer)]
+                self.prefix_snapshot_piece_locations[(key, piece.kind, piece.layer)] = location
                 if piece.start_group is not None:
                     self.prefix_history_delta[(key, piece.kind, piece.layer)] = (
-                        stack, piece.start_group, piece.end_group,
+                        location[0], piece.start_group, piece.end_group,
                     )
-            if sum(bytes_by_stack.values()) != layout.stored_bytes:
-                raise ConfigurationError("per-stack prefix snapshot bytes do not conserve layout")
             transfers = self.fabric.transfer_many([
                 (stack, "write", size, cursor)
                 for stack, size in sorted(bytes_by_stack.items()) if size
@@ -529,6 +559,9 @@ class HbfSramMemorySystem:
             if transfers:
                 cursor = max(transfer.completion_s for transfer in transfers)
             self.stats["prefix_snapshot_write_bytes"] += layout.stored_bytes
+            self.stats["prefix_snapshot_padding_write_bytes"] += (
+                allocated_total - layout.stored_bytes
+            )
             for transfer in transfers:
                 self.stats["physical_page_write_bytes"] += transfer.physical_media_bytes
                 self.stats["h2f_write_bytes"] += transfer.logical_bytes
@@ -785,7 +818,8 @@ class HbfSramMemorySystem:
                 (origin[0], key[0], key[2])
             ) if origin is not None else None)
             if (origin is None or origin[1] != stack or location is None
-                    or location[0] != stack or location[2] != bytes_):
+                    or location[0] != stack or location[2] != bytes_
+                    or location[1] % self.profile.page_bytes):
                 raise ConfigurationError("restored state read lacks its original backing stack")
             self.stats["prefix_snapshot_read_bytes"] += bytes_
         return self._transfer(
@@ -1077,6 +1111,8 @@ class HbfSramMemorySystem:
         for identity in tuple(self.prefix_restore_origin):
             if identity[1] == request_id:
                 del self.prefix_restore_origin[identity]
+        for key in self.prefix_pins_by_request.pop(request_id, ()):
+            self.prefix_store.unpin(key)
         for identity in tuple(self.prefix_request_owner):
             if identity[0] == request_id:
                 del self.prefix_request_owner[identity]
