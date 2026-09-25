@@ -142,9 +142,9 @@ def build_manifest(*, plans_dir: Path, code_root: Path, source_dir: Path | None 
                             "memory_system_profile_file": memory_file,
                             "memory_system_profile_sha256": memory_sha,
                             "data_root": str((code_root / "tokensim-hbf" / "data").resolve()),
-                            "latency_backend": "analytical" if aid in {"A2", "A3"} else "operator_table",
-                            "latency_fallback": "analytical_only" if aid in {"A2", "A3"} else "table_first",
-                            "operator_backend": None if aid in {"A2", "A3"} else "vllm",
+                            "latency_backend": "analytical" if aid in {"A0", "A2", "A3"} else "operator_table",
+                            "latency_fallback": "analytical_only" if aid in {"A0", "A2", "A3"} else "table_first",
+                            "operator_backend": None if aid in {"A0", "A2", "A3"} else "vllm",
                             "decode_attention_grouping": "ragged",
                         },
                         "recording": {

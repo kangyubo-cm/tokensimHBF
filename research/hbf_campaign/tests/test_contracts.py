@@ -109,6 +109,46 @@ class ContractTests(unittest.TestCase):
         self.assertNotIn("--operator_backend", argv)
         self.assertEqual(argv[argv.index("--prefix_cache") + 1], "off")
 
+    def test_a0_uses_analytical_resident_profile_and_requires_its_hash(self):
+        case = copy.deepcopy(next(c for c in self.manifest["cases"]
+                                  if c["architecture"]["id"] == "A0"))
+        runtime = case["runtime"]
+        self.assertEqual(runtime["latency_backend"], "analytical")
+        self.assertEqual(runtime["latency_fallback"], "analytical_only")
+        self.assertIsNone(runtime["operator_backend"])
+        runtime["memory_system_profile_file"] = "/a0-hbm.json"
+        argv = case_argv(case, Path("/tmp/results"))
+        self.assertEqual(argv[argv.index("--memory_system_profile") + 1],
+                         "/a0-hbm.json")
+        self.assertEqual(argv[argv.index("--latency_backend") + 1],
+                         "analytical")
+        self.assertNotIn("--operator_backend", argv)
+        case["code"]["dirty"] = False
+        for item in (case["model"], case["architecture"], case["fabric"]):
+            item["profile_sha256"] = "b" * 64
+        case["model"]["revision"] = "source-revision"
+        runtime["model_psla_sha256"] = "b" * 64
+        runtime["cluster_sha256"] = "b" * 64
+        runtime["memory_system_profile_sha256"] = "b" * 64
+        case["tensor_residency_ledger"]["sha256"] = "b" * 64
+        case["required_observability"] = {
+            "schema_version": "hbf-observability-v1", "status": "frozen",
+            "event_types": ["operator", "resource", "counter", "capability"],
+            "operator_phases": ["prefill", "decode"],
+            "resource_kinds": ["hbm_array"], "tensor_classes": ["weights"],
+            "counter_names": ["hbm_resident_bytes"],
+            "required_capabilities": ["hbm_resident_model_state"],
+        }
+        case["capability"]["state"] = "supported"
+        case["configuration_sha256"] = digest({k: v for k, v in case.items()
+                                                if k != "configuration_sha256"})
+        self.assertEqual(validate_case(case, formal=True), [])
+        runtime["memory_system_profile_sha256"] = None
+        case["configuration_sha256"] = digest({k: v for k, v in case.items()
+                                                if k != "configuration_sha256"})
+        self.assertTrue(any("memory system profile" in e
+                            for e in validate_case(case, formal=True)))
+
     def test_full_length_and_parent_root_survive_plan(self):
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder) / "source.jsonl"

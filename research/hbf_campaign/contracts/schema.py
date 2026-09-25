@@ -132,11 +132,11 @@ def validate_case(case: dict[str, Any], *, formal: bool = False) -> list[str]:
         for key in ("model_psla_sha256", "cluster_sha256"):
             if not _sha(runtime.get(key)):
                 errors.append(f"formal runtime lacks {key}")
-        if aid in {"A2", "A3"}:
+        if aid in {"A0", "A2", "A3"}:
             if not _sha(runtime.get("memory_system_profile_sha256")):
-                errors.append("formal HBF case lacks memory system profile SHA256")
+                errors.append("formal finite memory case lacks memory system profile SHA256")
             if runtime.get("latency_backend") != "analytical":
-                errors.append("formal finite HBF path requires analytical kernel backend")
+                errors.append("formal finite memory path requires analytical kernel backend")
         if not _sha((case.get("tensor_residency_ledger") or {}).get("sha256")):
             errors.append("formal case lacks tensor residency ledger SHA256")
         if case.get("capability", {}).get("state") != "supported":
