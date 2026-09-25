@@ -21,7 +21,7 @@
 
 - 八模型及四架构实现已通过分批模型/精度/容量/时序复核；A0/A1各32原配置批准并登记。
 - Prefix完整recurrent/conv/window/compressor/history/Engram状态快照、容量/物理页/恢复/lifetime修正已实现。15核心测试、独立history生命周期反例通过；原M6A2真实请求对off/on都136输入/10输出，on有效prefill88、复用48token，8rank恢复和write-padding守恒。不再重跑该pair。
-- Prefix执行schema、流式producer/checker/aggregate/comparator、off优先队列阶段、准确外部配对证据接口已通过集中复核；A0 snapshot_read为null/not_modeled，不能改成伪零。B200 on128已最终签发科学批准979/b01，远端登记等50worker新controller接管；旧fe2候选是历史草稿。
+- Prefix执行schema、流式producer/checker/aggregate/comparator、off优先队列阶段、准确外部配对证据接口已通过集中复核；A0 snapshot_read为null/not_modeled，不能改成伪零。B200 on128已最终签发科学批准979/b01并全部登记，50个原worker保持；旧fe2候选是历史草稿。
 - H100四架构×八模型32套核心配置和W4A16执行路径已实现/复核；原生HBM80GiB、H3研究HBM192GiB、共同fabric不变。尚未正式运行H100。
 - 旧weight-wave归类变量遮蔽已在41d修复，旧受影响版本dirtywriteback后按tensor_class拆分read/busy/queue不用于跨版本比较；原始数据不覆写，总量和独立logical计数保留。旧低精度energy差异也作指标资格限制，不重跑所有case。
 
@@ -46,3 +46,5 @@
 B200 on128最终批准：approvals/b200_prefix_on_128_979784e.json，science979784e，manifest b01e64246fc19914921d2b5c0d03ad32ba27de4ef148d129d63fc7e6b7d85fb1，formal-ready128。准确profile/code桥均在approvals；不得在旧f128 controller上登记on。配置完成256/512（B200两prefix），H100256继续补齐。
 
 50worker操作已完成并独立核查：reviews/CONTROLLER50_HANDOFF_LIVE_REVIEW.json；不是只配置上限。M6的8格已实际启动。H100 M7 A0 traceA在off/on两格各有4条请求超过单请求容量上界，按capacity-infeasible结果明确记录，不删请求或改QPS；其余H100配置继续。
+
+B200 off/on256格已实际登记并经理现场复核：registry44644a65...，13批，50个off运行、78个off与128个on待运行，完整结果验收0。后续主要配置工作只剩H100 off/on256；不再反复检查已冻结B200输入。
