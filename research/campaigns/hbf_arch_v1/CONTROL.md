@@ -52,3 +52,8 @@ B200 prefix-off的所有可运行pending优先于新B200 prefix-on；各阶段�
 
 ## 最新QPS与并行推进约束
 QPS_STRATEGY.md规定原十档保留候选、当前4不变、后续先粗筛再补拐点；同model/trace四架构两GPU使用相同绝对负载。尚未启动额外负载扫描。服务器运行时两session继续代码/配置并独立自查修复，经理集中核对完整模块；不扩展无关审批或保护层。
+
+## 最新用户决定：固定4 QPS、512格、最多50并发（覆盖旧范围）
+
+本轮最终范围为8模型×4存储×4trace×B200/H100×prefix-off/on×1个节点总4QPS=512格。完成、双重结果检查与分析交付后收尾；不再将QPS十档、96粗筛或缓冲敏感性列作本轮必做。B200 off/on各128、H100 off/on各128。QPS_STRATEGY.md仅保留历史参考，不能自动据其扩展队列。
+用户授权最多50单线程worker，52逻辑线程留2；仍保留RAM192GB、hostfree48GB、home20GiB底线和唯一dispatcher。新worker初始4GB预算；运行成熟后按真实RSS高水位+25%余量计占位，需准确实现/操作审核，不把永久4GB floor误当实际内存。原worker不重启。本机仍4核，两个sol/max任务不增员。

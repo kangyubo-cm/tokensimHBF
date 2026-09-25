@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Session2 finalize128 prefix-on manifests/profile-delta/code-bridge proposals against approved correctedoff128 selection; prepare exact controller phasehandoff preservingworkers. Session1 QPS analysis/config module. Manager review complete newmodules and actual completedresults only.",
+  "next_action": "Session2 deliver reviewed50worker matureRSS controller/handoff; preserve old40 then verify+register alreadyapproved B200on128 exact979/b01. Session1 H100 off/on32 core ledger combinations, session2 H100256 manifest support. Fixed4QPS512 scope, no scans.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -34,16 +34,17 @@
     "last_observed_worker_rss_bytes": 116980174848,
     "cpu_busy_pct_logical52": 77.20545838939074
   },
-  "updated_at": "2026-09-25T06:56:10.927567+00:00",
+  "updated_at": "2026-09-25T07:19:37.031148+00:00",
   "automation": {
     "id": "tokensimhbf-40",
     "interval_minutes": 60,
     "status": "ACTIVE",
-    "notify": "milestone_failure_decision_only"
+    "notify": "milestone_failure_decision_only",
+    "scope": "512 fixed4QPS twoGPU twoPrefix; newestprompt50 updated"
   },
   "thread_cursors": {
-    "session1": "778fba5b-f0a0-4fb3-90a0-b742c1c7eb4c:18",
-    "session2": "5d6adbca-1c9d-412d-8ce7-bc7dc0443a7a:13"
+    "session1": "778fba5b-f0a0-4fb3-90a0-b742c1c7eb4c:20",
+    "session2": "5d6adbca-1c9d-412d-8ce7-bc7dc0443a7a:15"
   },
   "last_review": "reviews/PREFIX_OFF_SELECTION_REVIEW_M7_540.json",
   "last_review_disposition": "CorrectedM7 cutover independently verified, actualoff128 selection approved; finalon binding may proceed",
@@ -76,9 +77,11 @@
   "draft_manifest_file": "/home/kyb/HBFidea/session2/reports/b200_prefix_off_draft_v1_1_manifest.json",
   "heartbeat_observation": "2026-09-25 00:02 CST: both tasks active, no formal queue, M4/core and pipeline in progress; writer per-ID conservation/output-overwrite requirements sent",
   "pending_issues": [
-    "Prefix-on fullmodule accepted; final128 manifest/profile-delta/code-bridge proposals now unblocked by correctedoff128 selection",
-    "H100 core prepared; full128 formalbindings next",
-    "All384 base cases plus adaptiveQPS still uncompleted; latest currentformal complete0; keep monitoring"
+    "B200 on128 formally approved; remote registration awaits controller prefix-schema/50worker handoff",
+    "50worker controller/mature RSS reservation/handoff pending, actual current40",
+    "H100 off/on256 configuration completion, owned jointly by sessions with separate core/manifest files",
+    "Very slow MoE CPU simulation; sampled40 all advancing; future equivalent CPU optimization needed",
+    "512 fixed4QPS formal cases not completed; no QPS scan obligation remains"
   ],
   "integrated_code_commit": "2aa6beeb524aadbe78aeffa11aad6f85550559a9",
   "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
@@ -869,17 +872,8 @@
     "live_review": "reviews/M7_REPLACEMENT_LIVE_INDEPENDENT_REVIEW.json"
   },
   "latest_user_qps_discussion": {
-    "plan": "QPS_STRATEGY.md",
-    "current_qps_node": 4,
-    "original_ten_rates_retained_as_candidates": true,
-    "next_coarse_rates": [
-      1,
-      4,
-      16
-    ],
-    "formal_sweep_started": false,
-    "base_case_count": 384,
-    "continuous_self_audited_parallel_development": true
+    "superseded": true,
+    "current_scope": "fixed4QPS512; no QPS scan/96coarse in this run"
   },
   "latest_compact_live_snapshot": {
     "captured_epoch_s": 1790319242.2632527,
@@ -908,5 +902,48 @@
     "current_count": 128,
     "historical_superseded_count": 32
   },
-  "M7_corrected_code_bridge": "reviews/M7_CORRECTED_VERSION_BRIDGE_REVIEW.json"
+  "M7_corrected_code_bridge": "reviews/M7_CORRECTED_VERSION_BRIDGE_REVIEW.json",
+  "scope_revision": {
+    "source": "latest_direct_user_20260925_fixed_qps_and_two_gpu_prefix_pairs",
+    "total_cases": 512,
+    "model_count": 8,
+    "architecture_count": 4,
+    "trace_count": 4,
+    "platforms": [
+      "B200",
+      "H100"
+    ],
+    "prefix_modes": [
+      "off",
+      "on"
+    ],
+    "qps_node": [
+      4
+    ],
+    "qps_scan_required": false,
+    "buffer_sensitivity_required": false,
+    "finish_after_results_review_and_delivery": true
+  },
+  "resource_authorization": {
+    "target_max_workers": 50,
+    "server_logical_threads": 52,
+    "logical_threads_reserved": 2,
+    "old40_limit_superseded": true,
+    "new_worker_reservation_bytes": 4000000000,
+    "mature_worker_peak_margin": 1.25,
+    "ram_budget_bytes": 192000000000,
+    "host_free_floor_bytes": 48000000000,
+    "home_disk_floor_bytes": 21474836480,
+    "controller_change_pending": true
+  },
+  "B200_prefix_on_final": {
+    "status": "scientifically_approved_wait_controller50_and_remote_registration",
+    "approval": "approvals/b200_prefix_on_128_979784e.json",
+    "approval_id": "b200-prefix-on-128-979784e-20260925-01",
+    "manifest": "manifests/b200_prefix_on_128_979784e.json",
+    "manifest_sha256": "b01e64246fc19914921d2b5c0d03ad32ba27de4ef148d129d63fc7e6b7d85fb1",
+    "science_code_commit": "979784ec1c3be4ea573c020aba77d35c03713ff4",
+    "formal_ready_cases": 128,
+    "independent_review": "reviews/PREFIX_979_COMPLETE_INDEPENDENT_REVIEW.json"
+  }
 }
