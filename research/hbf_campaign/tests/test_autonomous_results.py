@@ -11,7 +11,9 @@ from unittest.mock import patch
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from research.hbf_campaign.autonomous_results import WAVES, _paired_progress, run_once
+from research.hbf_campaign.autonomous_results import (
+    REVIEWER_REVISION, WAVES, _paired_progress, run_once,
+)
 from research.hbf_campaign.contracts.schema import digest, task_run_key
 from research.hbf_campaign.trace_plan import sha256_file
 
@@ -101,6 +103,7 @@ class AutonomousResultTests(unittest.TestCase):
             manifest_sha = sha256_file(manifest_file)
             approval = {"schema_version": "hbf-approval-v1", "status": "approved",
                         "reviewer": "manager", "campaign_id": "hbf_arch_v1",
+                        "approval_id": f"{phase}-fixture-approved",
                         "phase": phase, "configuration_schema_version": "fixture-v1",
                         "manifest_file_sha256": manifest_sha,
                         "code_commit": "a" * 40, "allowed_case_ids": [case_id]}
@@ -170,7 +173,8 @@ class AutonomousResultTests(unittest.TestCase):
         attempt.mkdir(parents=True)
         identity = {"manifest_file_sha256": row["manifest_sha256"],
                     "approval_file_sha256": row["approval_sha256"],
-                    "code_commit": row["code_commit"]}
+                    "approval_id": f"{row['phase']}-fixture-approved",
+                    "lease_id": "fixture-lease"}
         write(attempt / "manifest.json", {"mode": "formal", "identity": {**identity, "case": case},
                                           "case": case})
         write(attempt / "status.json", {"mode": "formal", "case_id": row["case_id"],
@@ -259,6 +263,39 @@ class AutonomousResultTests(unittest.TestCase):
                            "case_results.json").read_text())["cases"]
         self.assertTrue(next(row for row in rows if row["case_id"] == self.rows[0]["case_id"])
                         ["archived_large_tables"])
+
+    def test_old_rejection_without_reviewer_revision_is_rechecked(self):
+        self._successful_attempt()  # formal identity has case and no top-level code_commit
+        self.assertEqual(self._run()["totals"]["review_passed"], 1)
+        receipt_file = self.root / "autonomous" / "reviews" / f"{self.rows[0]['run_key']}.json"
+        old = json.loads(receipt_file.read_text())
+        old.update(state="rejected", errors=["old redundant code field required"],
+                   metrics=None)
+        old.pop("reviewer_revision")
+        write(receipt_file, old)
+        self.assertEqual(self._run()["totals"]["review_passed"], 1)
+        updated = json.loads(receipt_file.read_text())
+        self.assertEqual(updated["state"], "accepted")
+        self.assertEqual(updated["reviewer_revision"], REVIEWER_REVISION)
+        unchanged = receipt_file.read_bytes()
+        self._run()
+        self.assertEqual(receipt_file.read_bytes(), unchanged)
+
+    def test_present_wrong_redundant_code_field_still_rejects(self):
+        attempt = self._successful_attempt()
+        manifest_file = attempt / "manifest.json"
+        status_file = attempt / "status.json"
+        manifest = json.loads(manifest_file.read_text())
+        status = json.loads(status_file.read_text())
+        manifest["identity"]["code_commit"] = "d" * 40
+        status["identity"]["code_commit"] = "d" * 40
+        write(manifest_file, manifest)
+        write(status_file, status)
+        self.assertEqual(self._run()["totals"]["failed"], 1)
+        receipt = json.loads((self.root / "autonomous" / "reviews" /
+                              f"{self.rows[0]['run_key']}.json").read_text())
+        self.assertEqual(receipt["state"], "rejected")
+        self.assertIn("identity", " ".join(receipt["errors"]))
 
     def test_valid_session_check_cannot_hide_wrong_event_or_request(self):
         attempt = self._successful_attempt()
@@ -357,10 +394,12 @@ class AutonomousResultTests(unittest.TestCase):
         attempt.mkdir(parents=True)
         identity = {"manifest_file_sha256": row["manifest_sha256"],
                     "approval_file_sha256": row["approval_sha256"],
-                    "code_commit": row["code_commit"]}
+                    "approval_id": f"{row['phase']}-fixture-approved",
+                    "lease_id": "fixture-lease"}
         write(attempt / "manifest.json", {"mode": "formal", "identity": {**identity, "case": case},
                                           "case": case})
-        write(attempt / "status.json", {"state": "capacity_limited",
+        write(attempt / "status.json", {"mode": "formal", "case_id": row["case_id"],
+                                        "identity": identity, "state": "capacity_limited",
                                         "session_check_valid": True})
         write(attempt / "session_check.json", {"valid": True,
                                                 "terminal_status": "capacity_limited",

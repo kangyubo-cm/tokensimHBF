@@ -30,6 +30,7 @@ from .run_case import approval_errors
 from .trace_plan import sha256_file
 
 SCHEMA = "hbf-autonomous-results-v1"
+REVIEWER_REVISION = "hbf-autonomous-reviewer-v2"
 INVENTORY_SCHEMA = "hbf-campaign-512-registration-inventory-v1"
 WAVES = (
     ("h100_prefix_off_v1", "H100 prefix off"),
@@ -333,12 +334,14 @@ def _review_success(attempt: Path, selected: dict[str, Any],
     expected_identity = {
         "manifest_file_sha256": selected["manifest_sha"],
         "approval_file_sha256": selected["approval_sha"],
-        "approval_id": selected["approval_id"],
-        "code_commit": case["code"]["commit"],
     }
     if (attempt_manifest.get("mode") != "formal" or attempt_manifest.get("case") != case
             or identity.get("case") != case
             or any(identity.get(key) != value for key, value in expected_identity.items())
+            or ("approval_id" in identity
+                and identity["approval_id"] != selected["approval_id"])
+            or ("code_commit" in identity
+                and identity["code_commit"] != case["code"]["commit"])
             or status.get("mode") != "formal" or status.get("case_id") != case["case_id"]
             or status.get("identity") != {key: value for key, value in identity.items()
                                            if key != "case"}):
@@ -462,16 +465,20 @@ def _review_capacity(attempt: Path, selected: dict[str, Any]) -> list[str]:
     except (OSError, ValueError) as exc:
         return [f"missing/invalid capacity metadata: {type(exc).__name__}: {exc}"]
     errors = []
+    identity = attempt_manifest.get("identity") or {}
     if (attempt_manifest.get("mode") != "formal" or attempt_manifest.get("case") != case
-            or (attempt_manifest.get("identity") or {}).get("case") != case
-            or (attempt_manifest.get("identity") or {}).get("manifest_file_sha256")
+            or identity.get("case") != case
+            or identity.get("manifest_file_sha256")
                != selected["manifest_sha"]
-            or (attempt_manifest.get("identity") or {}).get("approval_file_sha256")
+            or identity.get("approval_file_sha256")
                != selected["approval_sha"]
-            or (attempt_manifest.get("identity") or {}).get("approval_id")
-               != selected["approval_id"]
-            or (attempt_manifest.get("identity") or {}).get("code_commit")
-               != case["code"]["commit"]
+            or ("approval_id" in identity
+                and identity["approval_id"] != selected["approval_id"])
+            or ("code_commit" in identity
+                and identity["code_commit"] != case["code"]["commit"])
+            or status.get("mode") != "formal" or status.get("case_id") != case["case_id"]
+            or status.get("identity") != {key: value for key, value in identity.items()
+                                           if key != "case"}
             or status.get("state") != "capacity_limited"
             or status.get("session_check_valid") is not True
             or check.get("valid") is not True or check.get("terminal_status") != "capacity_limited"
@@ -515,6 +522,7 @@ def _review_receipt(*, selected: dict[str, Any], attempt: Path,
                 and old.get("queue_terminal_state") == terminal
                 and old.get("fingerprint") == fingerprint
                 and old.get("reviewer") == "automated"
+                and old.get("reviewer_revision") == REVIEWER_REVISION
                 and old.get("review_scope") == "automated_independent_review"):
             return old
     metrics: dict[str, Any] | None = None
@@ -531,6 +539,7 @@ def _review_receipt(*, selected: dict[str, Any], attempt: Path,
         errors = [f"terminal state {terminal} is not a successful full result"]
         state = "rejected"
     receipt = {"schema_version": SCHEMA, "reviewer": "automated",
+               "reviewer_revision": REVIEWER_REVISION,
                "review_scope": "automated_independent_review",
                "reviewed_utc": _utc(), **identity,
                "attempt_path": str(attempt), "queue_terminal_state": terminal,
