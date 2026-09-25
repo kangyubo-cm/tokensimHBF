@@ -166,11 +166,14 @@ def parsed_error_matches(case: dict[str, Any], parsed: dict[str, Any] | None) ->
 
 def classify_expected_preflight(
     *, case: dict[str, Any] | None, plan_file: Path, exception: Exception,
-    event_count: int, result_file: Path | None,
+    event_count: int, event_type_counts: dict[str, int],
+    result_file: Path | None,
 ) -> dict[str, Any] | None:
     if case is None or case.get("expected_capacity_preflight") is None:
         return None
-    if event_count != 0 or result_file is not None:
+    if (result_file is not None
+            or event_count != sum(event_type_counts.values())
+            or any(kind != "capability" for kind in event_type_counts)):
         return None
     try:
         if verify_declared_inputs(case, plan_file):
@@ -205,6 +208,8 @@ def classify_expected_preflight(
         "origin_file": str(origin),
         "origin_function": frames[-1].name,
         "engine_event_count": event_count,
+        "preflight_event_type_counts": dict(event_type_counts),
+        "inference_event_count": 0,
         "engine_result_file": None,
         "parsed_error": parsed,
         "oversized_requests": decl["oversized_requests"],
@@ -226,7 +231,13 @@ def receipt_errors(case: dict[str, Any], plan_file: Path, output_dir: Path) -> l
             or receipt.get("plan_sha256") != decl["plan_sha256"]
             or receipt.get("review_sha256") != decl["review_sha256"]
             or receipt.get("oversized_requests") != decl["oversized_requests"]
-            or receipt.get("engine_event_count") != 0
+            or not isinstance(receipt.get("engine_event_count"), int)
+            or receipt["engine_event_count"] < 0
+            or receipt.get("engine_event_count")
+               != sum((receipt.get("preflight_event_type_counts") or {}).values())
+            or any(kind != "capability" for kind in
+                   (receipt.get("preflight_event_type_counts") or {}))
+            or receipt.get("inference_event_count") != 0
             or receipt.get("engine_result_file") is not None
             or receipt.get("original_exception_type") != "TokenSim.errors.ConfigurationError"
             or receipt.get("origin_function") != "validate_request_capacity"
@@ -236,6 +247,13 @@ def receipt_errors(case: dict[str, Any], plan_file: Path, output_dir: Path) -> l
                 receipt.get("original_exception_message", ""))
             or not parsed_error_matches(case, receipt.get("parsed_error"))):
         errors.append("capacity preflight receipt identity/error differs")
+    event_file = Path(output_dir) / "event_counts.json"
+    if event_file.exists():
+        actual_counts = json.loads(event_file.read_text()).get("event_counts")
+        if actual_counts != receipt.get("preflight_event_type_counts"):
+            errors.append("capacity preflight capability event counts differ from writer")
+    else:
+        errors.append("capacity preflight event counts missing")
     if (Path(output_dir) / "engine" / "result_4.0.json").exists():
         errors.append("capacity preflight cannot have engine performance result")
     return errors

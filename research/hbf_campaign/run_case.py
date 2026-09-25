@@ -302,12 +302,15 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
     last_event_s = 0.0
     last_progress_wall = wall_start
     event_count = 0
+    event_type_counts: dict[str, int] = {}
 
     def sink(event: dict[str, Any]) -> None:
         nonlocal last_event_s, last_progress_wall, event_count
         writer(event)
         last_event_s = max(last_event_s, float(event["sim_time_s"]))
         event_count += 1
+        kind = event["event_type"]
+        event_type_counts[kind] = event_type_counts.get(kind, 0) + 1
         now = time.perf_counter()
         if now - last_progress_wall >= 30.0:
             _atomic_json(output / "progress.json", {
@@ -344,7 +347,8 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
                 except Exception as exc:
                     capacity_receipt = classify_expected_preflight(
                         case=identity.get("case"), plan_file=plan_file,
-                        exception=exc, event_count=event_count, result_file=result_file,
+                        exception=exc, event_count=event_count,
+                        event_type_counts=event_type_counts, result_file=result_file,
                     )
                     if capacity_receipt is not None:
                         terminal = "capacity_limited"

@@ -256,30 +256,57 @@ def _summarize_attempt(attempt: Path, case: dict[str, Any]) -> dict[str, Any]:
 
 
 def _reviewed(attempt: Path, case: dict[str, Any], manifest_sha: str,
-              review_file: Path) -> bool:
+              review_file: Path, *, terminal: str = "succeeded") -> bool:
     if not review_file.is_file():
         return False
     review = _read(review_file)
     check_file = attempt / "session_check.json"
     attempt_manifest_file = attempt / "manifest.json"
-    if not check_file.is_file() or not attempt_manifest_file.is_file():
+    status_file = attempt / "status.json"
+    if not all(path.is_file() for path in (check_file, attempt_manifest_file, status_file)):
         return False
     check = _read(check_file)
     attempt_manifest = _read(attempt_manifest_file)
+    status = _read(status_file)
     identity = attempt_manifest.get("identity") or {}
-    return (review.get("state") == "approved" and review.get("reviewer") == "manager"
-            and review.get("manifest_file_sha256") == manifest_sha
-            and review.get("configuration_sha256") == case["configuration_sha256"]
-            and review.get("code_commit") == case["code"]["commit"]
-            and review.get("selected_attempt") == attempt.name
-            and review.get("session_check_sha256") == sha256_file(check_file)
-            and attempt_manifest.get("mode") == "formal"
-            and identity.get("manifest_file_sha256") == manifest_sha
-            and (identity.get("case") or {}).get("configuration_sha256") == case["configuration_sha256"]
-            and check.get("valid") is True
-            and check.get("planned_requests") == case["trace"]["request_count"]
-            and check.get("arrived_input_tokens") == case["trace"]["input_tokens"]
-            and check.get("produced_output_tokens") == case["trace"]["output_tokens"])
+    common = (
+        review.get("state") == "approved" and review.get("reviewer") == "manager"
+        and review.get("manifest_file_sha256") == manifest_sha
+        and review.get("configuration_sha256") == case["configuration_sha256"]
+        and review.get("code_commit") == case["code"]["commit"]
+        and review.get("selected_attempt") == attempt.name
+        and review.get("session_check_sha256") == sha256_file(check_file)
+        and attempt_manifest.get("mode") == "formal"
+        and identity.get("manifest_file_sha256") == manifest_sha
+        and (identity.get("case") or {}).get("configuration_sha256")
+            == case["configuration_sha256"]
+        and status.get("state") == terminal
+        and status.get("session_check_valid") is True
+        and check.get("valid") is True
+        and check.get("terminal_status") == terminal
+        and check.get("planned_requests") == case["trace"]["request_count"]
+    )
+    if not common:
+        return False
+    if terminal == "succeeded":
+        return (check.get("arrived_input_tokens") == case["trace"]["input_tokens"]
+                and check.get("produced_output_tokens") == case["trace"]["output_tokens"])
+    if terminal == "capacity_limited":
+        receipt = attempt / "capacity_preflight.json"
+        return (
+            case.get("expected_capacity_preflight") is not None
+            and receipt.is_file()
+            and review.get("capacity_preflight_sha256") == sha256_file(receipt)
+            and check.get("arrived_requests") == 0
+            and check.get("final_requests") == 0
+            and check.get("unreached_requests") == case["trace"]["request_count"]
+            and check.get("arrived_input_tokens") == 0
+            and check.get("arrived_output_tokens") == 0
+            and check.get("produced_output_tokens") == 0
+            and check.get("step_count") == 0
+            and check.get("visible_output_tokens_total") == 0
+        )
+    return False
 
 
 def summarize_campaign(*, manifest_file: Path, results_root: Path,
@@ -331,20 +358,27 @@ def summarize_campaign(*, manifest_file: Path, results_root: Path,
             check = _read(check_file) if check_file.exists() else {}
             entry["attempt_state"] = status.get("state", "missing_status")
             entry["attempt_reason"] = status.get("reason")
-            if status.get("state") != "succeeded":
+            if status.get("state") == "capacity_limited":
+                receipt = attempt / "capacity_preflight.json"
+                if receipt.is_file():
+                    capacity = _read(receipt)
+                    entry["capacity_preflight"] = {
+                        "receipt_sha256": sha256_file(receipt),
+                        "oversized_request_ids": [
+                            row["request_id"] for row in
+                            capacity.get("oversized_requests", ())
+                        ],
+                        "engine_event_count": capacity.get("engine_event_count"),
+                    }
+                if check.get("valid") is not True:
+                    entry["state"] = "failed_session_check"
+                elif not _reviewed(attempt, case, manifest_sha, review_file,
+                                   terminal="capacity_limited"):
+                    entry["state"] = "awaiting_manager_review"
+                else:
+                    entry["state"] = "reviewed_capacity_limited"
+            elif status.get("state") != "succeeded":
                 entry["state"] = status.get("state", "failed")
-                if entry["state"] == "capacity_limited":
-                    receipt = attempt / "capacity_preflight.json"
-                    if receipt.is_file():
-                        capacity = _read(receipt)
-                        entry["capacity_preflight"] = {
-                            "receipt_sha256": sha256_file(receipt),
-                            "oversized_request_ids": [
-                                row["request_id"] for row in
-                                capacity.get("oversized_requests", ())
-                            ],
-                            "engine_event_count": capacity.get("engine_event_count"),
-                        }
             elif check.get("valid") is not True:
                 entry["state"] = "failed_session_check"
             elif not _reviewed(attempt, case, manifest_sha, review_file):
@@ -380,6 +414,9 @@ def summarize_campaign(*, manifest_file: Path, results_root: Path,
     return {"schema_version": "hbf-campaign-aggregate-v1",
             "manifest_file_sha256": manifest_sha, "case_count": len(cells),
             "status_counts": dict(Counter(item["state"] for item in cells)),
+            "capacity_limited_attempt_count": sum(
+                item.get("attempt_state") == "capacity_limited" for item in cells
+            ),
             "cells": cells, "comparisons": comparisons,
             "evidence_scope": "reviewed simulation predictions; no transfer of A6000 real-hardware accuracy"}
 

@@ -85,12 +85,15 @@ class CapacityOutcomeTests(unittest.TestCase):
                    "decode_len=828, block_size=16")
         receipt = classify_expected_preflight(
             case=self.case, plan_file=self.plan,
-            exception=raised_capacity_error(message), event_count=0, result_file=None,
+            exception=raised_capacity_error(message), event_count=64,
+            event_type_counts={"capability": 64}, result_file=None,
         )
         self.assertIsNotNone(receipt)
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder)
             (output / "capacity_preflight.json").write_text(json.dumps(receipt))
+            (output / "event_counts.json").write_text(
+                json.dumps({"event_counts": {"capability": 64}}))
             self.assertEqual(receipt_errors(self.case, self.plan, output), [])
 
     def test_other_capacity_or_progress_cannot_be_reclassified(self):
@@ -100,12 +103,14 @@ class CapacityOutcomeTests(unittest.TestCase):
                    "decode_len=828, block_size=16")
         self.assertIsNone(classify_expected_preflight(
             case=self.case, plan_file=self.plan,
-            exception=raised_capacity_error(message), event_count=0, result_file=None,
+            exception=raised_capacity_error(message), event_count=0,
+            event_type_counts={}, result_file=None,
         ))
         good = message.replace("available_blocks=4931", "available_blocks=4932")
         self.assertIsNone(classify_expected_preflight(
             case=self.case, plan_file=self.plan,
-            exception=raised_capacity_error(good), event_count=1, result_file=None,
+            exception=raised_capacity_error(good), event_count=1,
+            event_type_counts={"step": 1}, result_file=None,
         ))
 
 

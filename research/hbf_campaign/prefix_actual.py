@@ -392,7 +392,7 @@ def compare_actual_paired_results(
                 case["configuration_sha256"], case["code"]["commit"],
             )
             if (off_result and on_result
-                    and off_result.get("state") == on_result.get("state") == "capacity_limited"):
+                    and off_result.get("state") == on_result.get("state") == "reviewed_capacity_limited"):
                 if (off_result.get("manifest_file_sha256") != old_sha
                         or on_result.get("manifest_file_sha256") != on_sha
                         or off_result.get("run_key") != selected["run_key"]
