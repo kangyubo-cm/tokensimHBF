@@ -951,35 +951,51 @@
     "current_scope": "fixed4QPS512; no QPS scan/96coarse in this run"
   },
   "latest_compact_live_snapshot": {
-    "checked_epoch_s": 1790326866.3245518,
+    "checked_epoch_s": 1790337009.2524042,
     "states": {
       "running": 50,
       "pending": 462
     },
     "phase_states": {
-      "b200_off": {
+      "b200-off": {
         "running": 50,
         "pending": 78
       },
-      "b200_on": {
+      "b200-on": {
         "pending": 128
       },
-      "h100_off": {
+      "h100-off": {
         "pending": 128
       },
-      "h100_on": {
+      "h100-on": {
         "pending": 128
       }
     },
+    "running_stages": {
+      "simulating": 49,
+      "validating": 1
+    },
+    "progress_older_than_30min": [
+      {
+        "case_id": "b200-off-p1-m4-a3-traceb-q4",
+        "age_s": 2578,
+        "stage": "validating"
+      },
+      {
+        "case_id": "b200-off-p1-m6-a3-thinking-q4",
+        "age_s": 2109,
+        "stage": "simulating"
+      }
+    ],
+    "terminal_cases": [],
     "controller_pid": 520164,
     "controller_commit": "5708ce080d2b319aa7a23573e2dee62574d4e151",
     "registry_sha256": "b02e0e884b57893ba0d9748b7da477afbd72410ccee7129e1295975892346fae",
-    "batch_count": 15,
-    "rss_bytes": 144606801920,
-    "committed_bytes": 185185797120,
-    "memory_available_bytes": 100058476544,
-    "home_free_bytes": 97739317248,
-    "terminal_cases": []
+    "rss_bytes": 152140840960,
+    "committed_bytes": 196808289280,
+    "memory_available_bytes": 93693153280,
+    "home_free_bytes": 93070684160,
+    "admission_note": "Reserved196.808GB exceeds192GB gate; actualRSS152.141GB andhostfree93.693GB. Built-in gate must pause new admissions; preserve50workers andbudget. No actual host memory crisis or resource override."
   },
   "prefix_off_selection": {
     "review": "reviews/PREFIX_OFF_SELECTION_REVIEW_M7_540.json",
