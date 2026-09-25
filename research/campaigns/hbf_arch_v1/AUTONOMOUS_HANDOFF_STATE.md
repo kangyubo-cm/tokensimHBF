@@ -8,3 +8,8 @@
 两个Codex heartbeat tokensimhbf、tokensimhbf-40均保持PAUSED；两个工作会话停止，无需任何GPT继续逐case推进。实验结束/失败/容量受限由机器报告，不能把未完成或容量失败当性能成功。不得因为还有460待跑就擅自恢复GPT定时监管。以后用户问进度可运行已有无LLM查看脚本，不重新造审批/调度链。
 
 Acceptance: reviews/AUTONOMOUS_FINAL_LIVE_ACCEPTANCE.json. Exact configuration and metadata under autonomous_delivery/. No GPT follow-ups required.
+
+## 38. 2026-09-26最新纠正：原第三波改为第一波，其他波自动接续
+用户明确“只是调整一下顺序，不是让你停下来其他的波”，即原第三波B200 prefix-off提到最前，全部512格继续。当前顺序：B200 off128 → H100 off128 → H100 on128 → B200 on128。每波待运行和运行/校验任务全部结束后自动进入下一波；此前已启动1格H100继续运行，不杀、不暂停、不重启。禁止恢复上轮误解的其他384格长期hold或完成后等用户再放行。
+误解期间临时384个新增hold已全部撤销；暂停进程代码未部署，未发送任何worker信号。当前控制与收集版本54bee8a64790fefa0e64822a2afb917630b9fa77，唯一dispatcher PID1208123，supervisor PID1208104，服务active、准入open、hold0，50原worker身份/attempt/output/科学版本保持。25项调度/自动结果/监督检查通过，现场复核见manager/code/research/campaigns/hbf_arch_v1/reviews/WAVE_REORDER_20260926_LIVE.json。
+已核对全部459个尚未启动的case均绑定已批准的6种CPU提速版本；当前B200 off排队76格同样全部使用提速版。已运行50格保留当前版本及进度，不把它们描述成全部已加速。科学registry和512格配置未改。进度页已改显示顺序与波次编号（原第三波现标第一波），自动归档与无GPT推进继续，两个GPT heartbeat保持停止。现场快照3复核通过、50运行、459待运行；B200 off为3/49/76，H100 off为0/1/127。

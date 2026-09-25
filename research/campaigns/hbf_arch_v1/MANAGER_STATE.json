@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "AwaitboundedA3/core andrealpipeline diagnostics; resolve concrete pathologicaloverhead, validate semanticequivalence and representative hostthroughput against72h budget. Existing512queue continues; nohotpatch/restart/truncation. Escalate incompatibility promptly iffullscope notfeasible.",
+  "next_action": "No GPT monitoring needed. Autonomous program finishes B200off, then H100off, H100on, B200on. Respond only to user requests or actual reported issues.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -36,7 +36,7 @@
     "last_committed_bytes_total": 188119413760,
     "commitment_note": "Conservative active commitment may rise after admission; no further admission over192GB. Actual RSS139.2GB at this snapshot, no active worker stop."
   },
-  "updated_at": "2026-09-25T11:01:44.458616+00:00",
+  "updated_at": "2026-09-25T16:56:33.701960+00:00",
   "automation": {
     "id": "tokensimhbf-40",
     "interval_minutes": 60,
@@ -105,17 +105,7 @@
     "reported_file_sha256": "cbfcc6eca2eab13c981a255ddfe0f6bddbe0f8d18423b8fdae8ef056cff7dfa6",
     "state": "session_self_checked; wait_runtime_binding_before_manager_formal_review"
   },
-  "latest_user_correction": {
-    "server_project_root": "/home/kyb/HBFidea",
-    "server_campaign_root": "/home/kyb/HBFidea/campaigns/hbf_arch_v1",
-    "all_task_files_under_home_kyb": true,
-    "old_mnt_rule_superseded": true,
-    "migration_owner": "session2",
-    "migration_status": "manager independently verified current home root/env, correct owner, and absence of both old current-task entry and archived duplicate",
-    "speed_policy": "runnable batch delivery, single focused review, reuse passed evidence, defer clearly labeled nonessential metrics",
-    "first_target_subset": "M4:A2/A3 x four traces, 8 cases; ready subset may run before all eight ready",
-    "first_ready_candidate": "8 M4 A2/A3 cases, self-checked home candidate 1c9e7b3...; wait consolidated final code/binding"
-  },
+  "latest_user_correction": "Reorder only: original third wave becomes first; automatically continue every other wave. No indefinite holds. All not-yet-started tasks use approved acceleration releases.",
   "a3_bandwidth_design": {
     "B200": {
       "hbm_array_shared_read_write_Bps": 8000000000000.0,
@@ -938,7 +928,7 @@
     "integrated_review": "reviews/PREFIX_FE2_INTEGRATED_MODULE_REVIEW.json",
     "formal_ready": 0
   },
-  "prefix_dispatch_order": "B200off pending first byP1/P2/P3; thenB200on; do not idle free slots waiting for alreadyrunning off longtails; H100later",
+  "prefix_dispatch_order": "B200off -> H100off -> H100on -> B200on; finish each wave before admitting next; retain already-running H100.",
   "performance_next": {
     "owner": "session1",
     "completed": "shared idle templates9526102 integrated918f5f9; futureversions only",
@@ -1288,12 +1278,12 @@
     "manager_review_complete": false
   },
   "active_controller": {
-    "commit": "1bd329d83564d65005388d1fc2fea43448521de6",
-    "pid": 977882,
+    "commit": "54bee8a64790fefa0e64822a2afb917630b9fa77",
+    "pid": 1208123,
     "start_ticks": 115255607,
     "stale_worker_policy": "alert_only",
     "admission_control_state": "open",
-    "review": "reviews/AUTONOMOUS_CONTROLLER_PAUSED_LIVE_REVIEW.json"
+    "review": "reviews/WAVE_REORDER_20260926_LIVE.json"
   },
   "autonomous_transition": {
     "status": "deployed_and_live_verified",
@@ -1347,7 +1337,7 @@
     "server_controller_switched": true,
     "new_science_admission_paused_for_binding": false,
     "current_running": 50,
-    "current_pending": 460,
+    "current_pending": 459,
     "current_first_check_successes": 2,
     "started_science_identities_to_preserve": 52,
     "off_pending_now": 204,
@@ -1356,13 +1346,13 @@
     "local_archive_scheduled_task": "tokensimHBF-LocalArchive; login plus5minute recovery",
     "local_archive_first_poll": "idle_ready0_no_unreviewed_cases_copied",
     "scope512_fully_bound": true,
-    "runtime_commit": "2d6c23ce2b6f2443209a5c05671a9c0f4d84c587",
-    "supervisor_pid": 1040446,
+    "runtime_commit": "54bee8a64790fefa0e64822a2afb917630b9fa77",
+    "supervisor_pid": 1208104,
     "supervisor_service": "active_enabled_linger_yes",
     "holds": 0,
     "registry_sha256": "b684a4eadf8dd04847ffa50f710f460f3e1889493df8e511ed5809f583a2aa6b",
     "inventory_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/reports/approved_512_inventory_b684a4eadf8dd04847ffa50f710f460f3e1889493df8e511ed5809f583a2aa6b.json",
-    "review_passed": 2,
+    "review_passed": 3,
     "final_acceptance": "reviews/AUTONOMOUS_FINAL_LIVE_ACCEPTANCE.json",
     "date_cutoff": null
   },
@@ -1374,5 +1364,78 @@
     ],
     "work_sessions_stopped": true,
     "continuous_gpt_coordination_required": false
+  },
+  "wave_reorder_20260926": {
+    "verified_epoch_s": 1790355338.288039,
+    "controller_commit": "54bee8a64790fefa0e64822a2afb917630b9fa77",
+    "controller_pid": 1208123,
+    "supervisor_pid": 1208104,
+    "new_order": [
+      "b200_prefix_off_v1",
+      "h100_prefix_off_v1",
+      "h100_prefix_on_v1",
+      "b200_prefix_on_v1"
+    ],
+    "holds": 0,
+    "admission_state": "open",
+    "preserved_still_running_workers": 50,
+    "pending_all_accelerated_at_cutover": 459,
+    "science_registry_unchanged": true,
+    "waves": [
+      {
+        "capacity_limited": 0,
+        "failed": 0,
+        "phase": "b200_prefix_off_v1",
+        "review_passed": 3,
+        "running": 49,
+        "title": "B200 prefix off",
+        "total": 128,
+        "validating": 0,
+        "waiting": 76
+      },
+      {
+        "capacity_limited": 0,
+        "failed": 0,
+        "phase": "h100_prefix_off_v1",
+        "review_passed": 0,
+        "running": 1,
+        "title": "H100 prefix off",
+        "total": 128,
+        "validating": 0,
+        "waiting": 127
+      },
+      {
+        "capacity_limited": 0,
+        "failed": 0,
+        "phase": "h100_prefix_on_v1",
+        "review_passed": 0,
+        "running": 0,
+        "title": "H100 prefix on",
+        "total": 128,
+        "validating": 0,
+        "waiting": 128
+      },
+      {
+        "capacity_limited": 0,
+        "failed": 0,
+        "phase": "b200_prefix_on_v1",
+        "review_passed": 0,
+        "running": 0,
+        "title": "B200 prefix on",
+        "total": 128,
+        "validating": 0,
+        "waiting": 128
+      }
+    ],
+    "totals": {
+      "capacity_limited": 0,
+      "failed": 0,
+      "review_passed": 3,
+      "running": 50,
+      "validating": 0,
+      "waiting": 459
+    },
+    "alerts": [],
+    "test_count": 25
   }
 }
