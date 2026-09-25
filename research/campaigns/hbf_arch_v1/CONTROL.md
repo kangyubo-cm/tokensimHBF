@@ -85,3 +85,6 @@ H100 A0所有需要非KV快照的模型统一8GiB/rank；B200 A0为16GiB/rank。
 ## 正式结果校验的超时误判已修复并上线
 唯一controller已从5708/PID520164受控替换为a1ff9f6b97ac20966b8799f28326dbc1941c63b2/PID838963/start114617985。只改监管：正式worker总龄超过24h且事件progress过旧时发布stale_worker_alerts交manager核查，不再自动TERM/KILL；pilot时限行为保持。不能把CPU活跃等同成功，告警仍需按实际阶段处理。session2执行后manager独立核对，原50worker的PID/start/UID/attempt/output/code/lease全部保留，0信号/0重启，registry b02e0...不变；证据reviews/FORMAL_WATCHDOG_HANDOFF_LIVE_REVIEW.json。
 这不是CPU科学候选23f272c的部署，也没有迁移462待启动格或缩短trace。M4完整engine结果继续旧校验流程。预留约197GB超过192GB准入预算时继续暂停新增，实际可用RAM约92GB，不能抬预算或杀现有进程。
+
+## 用户追问加速是否已生效后的继续执行
+实际50running/462pending，1格engine完成仍校验；只上线watchdog，CPU加速尚未部署。必要技术修复已有授权，不能把抽样尚未答复当作全部加速工作的阻塞。session1对pending适用411/979/5708作索引最小回补；session2对六个pending科学来源作writer/checker/progress最小回补并组合，整批给出新精确manifest、配对引用和操作脚本供manager集中审阅。避免共同最新C带入其他科学变化，复用已过证据，不新增可选优化或长pilot。仅staging允许，队列替换仍待manager确切科学与操作批准；现有50不重启，完整trace不改。

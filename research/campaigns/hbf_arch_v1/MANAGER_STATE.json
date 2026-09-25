@@ -1263,16 +1263,16 @@
     "user_scope_question_pending": "retain512 combinations using common representative windows vs fulltrace extendeddeadline vs deliver only complete fulltrace cases by72h; no answer yet and no scopechange applied"
   },
   "urgent_workstreams": {
-    "session1": "core fix and batch shapes delivered; idle unless concrete issue",
-    "session2": "watchdogcontrollerdeployed; pending-onlymigrationproposal reviewednotexecutionapproved; idle unlessnewresult orfailure",
-    "manager": "accepted four CPU-only modules; request scope clarification because full512 by72h is not supported by measured throughput; preserve activeworkers"
+    "session1": "Active: minimal index backports onto pending411/979/5708 frozen science bases; reuse accepted evidence, no new optimization research.",
+    "session2": "Active: six frozen-source writer/checker/progress minimal backports, integrate3corepatches, prepare exact pending-only manifests andguarded migration forone manager review; staging allowed, queue mutation requires manager exactapproval.",
+    "manager": "Technical fix deployment remains authorized independent ofunanswered sampling question. Review complete delivery once, approve onlyunstartedreplacements. Existing50workers andfulltrace kept."
   },
   "urgent_cpu_candidate": {
-    "status": "accepted_local_cpu_only_candidate_not_deployed",
+    "status": "minimal_frozen_source_backports_in_progress",
     "commit": "23f272cc8cd2b1f53ab4a856eab14d257be2283f",
     "review": "reviews/URGENT_CPU_ONLY_INTEGRATED_REVIEW.json",
     "deployed": false,
-    "remaining": "session2 pending-only version/manifest/pair migration proposal; user scope decision if deadline requires trace sampling; no server hotpatch/restart permitted by this review"
+    "remaining": "Source-specific CPU-only backports andpending migration implementation inprogress; originalshared23f acceptedmodule evidence reused. No formaldeployment yet."
   },
   "first_current_full_engine_result": {
     "case_id": "b200-off-p1-m4-a3-traceb-q4",
