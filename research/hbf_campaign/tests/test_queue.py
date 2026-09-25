@@ -181,6 +181,64 @@ class QueueTests(unittest.TestCase):
                              (1_625_000_000, True))
             self.assertEqual(queue._can_start("next"), (False, 1_000_000_000))
 
+    def test_stale_formal_validation_alerts_without_signals_and_pilot_timeout_remains(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            configs = self._fixture(root)
+            queue = DispatchQueue(mode="pilot", root=root, repo=Path.cwd(),
+                                  pilot_config_dir=configs, max_workers=1,
+                                  timeout_s=86400, stale_progress_s=900)
+            try:
+                key = next(iter(queue.entries))
+                output = root / "completed_engine"
+                (output / "engine").mkdir(parents=True)
+                (output / "engine" / "result_4.0.json").write_text("{}")
+                (output / "event_counts.json").write_text("{}")
+                progress = output / "progress.json"
+                progress.write_text(json.dumps({"events": 10, "peak_rss_kib": 1}))
+                os.utime(progress, (time.time() - 3600,) * 2)
+                active = Active(key, "fixture", os.getpid(), 1, os.getuid(), None,
+                                output, root / "absent_lease.json", 1_000_000_000,
+                                time.time() - 90000)
+                queue.active[key] = active
+                with queue.db:
+                    queue.db.execute(
+                        "UPDATE tasks_v2 SET state='running',attempt=1,pid=?,output_dir=? WHERE run_key=?",
+                        (active.pid, str(output), key))
+                with (patch.object(queue, "_matches_task", return_value=True),
+                      patch("research.hbf_campaign.queue._alive", return_value=True),
+                      patch.object(queue, "_signal_verified", return_value=True) as send):
+                    queue.mode = "formal"
+                    queue._monitor()
+                    send.assert_not_called()
+                    self.assertEqual(queue.stale_worker_alerts[key]["stage_hint"], "output_validation")
+                    self.assertEqual(queue.db.execute(
+                        "SELECT state,attempt,pid,output_dir FROM tasks_v2 WHERE run_key=?", (key,)
+                    ).fetchone()[:], ("running", 1, active.pid, str(output)))
+                    queue._heartbeat()
+                    heartbeat = json.loads((root / "queue" / "dispatcher_status.json").read_text())
+                    self.assertEqual(heartbeat["stale_worker_policy"], "alert_only")
+                    self.assertEqual(heartbeat["stale_worker_alerts"][key]["action"],
+                                     "preserve_worker_manager_review_required")
+                    # Also do not mistake a long CPU simulation for a dead job.
+                    (output / "event_counts.json").unlink()
+                    queue._monitor()
+                    send.assert_not_called()
+                    self.assertEqual(queue.stale_worker_alerts[key]["stage_hint"],
+                                     "simulation_or_finalization")
+                    os.utime(progress, None)
+                    queue._monitor()
+                    self.assertEqual(queue.stale_worker_alerts, {})
+                    os.utime(progress, (time.time() - 3600,) * 2)
+                    queue.mode = "pilot"
+                    queue._monitor()
+                    self.assertEqual(send.call_args.args[1], signal.SIGTERM)
+                    active.termination_sent_epoch_s = time.time() - 121
+                    queue._monitor()
+                    self.assertEqual(send.call_args.args[1], signal.SIGKILL)
+            finally:
+                queue.close()
+
     def test_formal_worker_cap_is_50(self):
         with self.assertRaisesRegex(ValueError, "formal <=50"):
             DispatchQueue(mode="formal", root=Path.cwd(), max_workers=51)

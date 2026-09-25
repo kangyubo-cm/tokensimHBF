@@ -205,6 +205,7 @@ class DispatchQueue:
         )""")
         self.db.commit()
         self.active: dict[str, Active] = {}
+        self.stale_worker_alerts: dict[str, dict[str, Any]] = {}
         try:
             self._build_entries()
             self._populate()
@@ -574,6 +575,7 @@ class DispatchQueue:
             _atomic_json(lease, data)
 
     def _monitor(self) -> None:
+        self.stale_worker_alerts = {}
         for key, active in list(self.active.items()):
             process = active.process
             exited = (process.poll() is not None if process is not None else not _alive(active.pid))
@@ -608,6 +610,22 @@ class DispatchQueue:
                 continue
             progress = active.output / "progress.json"
             progress_age = time.time() - progress.stat().st_mtime if progress.exists() else time.time() - active.started_epoch_s
+            if self.mode == "formal":
+                # Old workers do not refresh event progress while validating
+                # large completed outputs. A stale file is not proof of a
+                # stalled process: preserve formal work for manager diagnosis.
+                if progress_age > self.stale_progress_s:
+                    has_closed_events = (active.output / "event_counts.json").exists()
+                    has_engine_result = (active.output / "engine" / "result_4.0.json").exists()
+                    self.stale_worker_alerts[key] = {
+                        "case_id": active.case_id, "pid": active.pid,
+                        "worker_age_s": time.time() - active.started_epoch_s,
+                        "progress_age_s": progress_age,
+                        "stage_hint": ("output_validation" if has_closed_events and has_engine_result
+                                       else "simulation_or_finalization"),
+                        "action": "preserve_worker_manager_review_required",
+                    }
+                continue
             if progress_age > self.stale_progress_s and active.termination_sent_epoch_s is None:
                 if self._signal_verified(active, signal.SIGTERM, row):
                     active.termination_sent_epoch_s = time.time()
@@ -694,6 +712,8 @@ class DispatchQueue:
             "committed_bytes_total": sum(value[0] for value in commitments.values()),
             "mature_worker_count": sum(value[1] for value in commitments.values()),
             "reservation_policy": "initial_reservation_then_saved_peak_RSS_plus_25pct_after_900s_recent_progress",
+            "stale_worker_policy": "alert_only" if self.mode == "formal" else "terminate",
+            "stale_worker_alerts": self.stale_worker_alerts,
         })
 
     def run(self) -> dict[str, int]:
