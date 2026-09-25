@@ -6,7 +6,9 @@ import unittest
 import random
 
 from TokenSim.errors import ConfigurationError
-from TokenSim.hardware.memory_fabric import FiniteLRUCache, MemoryFabric, PagedMedia, SerialResource
+from TokenSim.hardware.memory_fabric import (
+    FiniteLRUCache, IdleWaveTemplatePool, MemoryFabric, PagedMedia, SerialResource,
+)
 
 
 def _fabric(stacks: int = 2, slot_bytes: int | None = None) -> MemoryFabric:
@@ -25,6 +27,97 @@ def _fabric(stacks: int = 2, slot_bytes: int | None = None) -> MemoryFabric:
 
 
 class MemoryFabricTest(unittest.TestCase):
+    def test_shared_idle_templates_keep_rank_state_and_structure_isolated(self):
+        pool = IdleWaveTemplatePool(max_entries=2, max_bytes=1 << 20)
+        first_rank, second_rank = _fabric(), _fabric()
+        first_ref, second_ref = _fabric(), _fabric()
+        first_rank.bind_shared_idle_templates(pool)
+        second_rank.bind_shared_idle_templates(pool)
+        wave = [(0, "read", 8 << 20, 0.0), (1, "read", 8 << 20, 0.0)]
+
+        def compare(actual, reference):
+            self.assertEqual(len(actual), len(reference))
+            for fast, slow in zip(actual, reference):
+                expected = MemoryFabric._aggregate_transfer(slow)
+                self.assertAlmostEqual(fast.completion_s, expected.completion_s, places=11)
+                self.assertEqual((fast.logical_bytes, fast.physical_media_bytes,
+                                  fast.page_count),
+                                 (expected.logical_bytes, expected.physical_media_bytes,
+                                  expected.page_count))
+                self.assertEqual(fast.reservations, expected.reservations)
+
+        compare(first_rank.transfer_many(wave, aggregate=True),
+                first_ref.transfer_many(wave))
+        compare(second_rank.transfer_many(wave, aggregate=True),
+                second_ref.transfer_many(wave))
+        self.assertEqual(first_rank.template_miss_count, 1)
+        self.assertEqual(second_rank.template_hit_count, 1)
+        self.assertIsNot(first_rank.media[0].plane_available_s,
+                         second_rank.media[0].plane_available_s)
+        for actual, expected in ((first_rank, first_ref),
+                                 (second_rank, second_ref)):
+            for name, resource in actual._resources().items():
+                other = expected._resources()[name]
+                self.assertEqual((resource.available_s, resource.last_ready_s,
+                                  resource.busy_s, resource.queue_wait_s,
+                                  resource.logical_bytes, resource.physical_bytes,
+                                  resource.reservations),
+                                 (other.available_s, other.last_ready_s,
+                                  other.busy_s, other.queue_wait_s,
+                                  other.logical_bytes, other.physical_bytes,
+                                  other.reservations))
+            for media, other in zip(actual.media, expected.media):
+                self.assertEqual(media.next_plane, other.next_plane)
+                self.assertTrue((media.plane_available_s == other.plane_available_s).all())
+                self.assertTrue((media.plane_busy_s == other.plane_busy_s).all())
+
+        busy = max(resource.available_s for resource in second_ref._resources().values()) + 0.001
+        second_rank.primary_access(busy, read_bytes=8 << 20)
+        second_ref.primary_access(busy, read_bytes=8 << 20)
+        contested = [(0, "read", 8 << 20, busy), (1, "read", 8 << 20, busy)]
+        compare(second_rank.transfer_many(contested, aggregate=True),
+                second_ref.transfer_many(contested))
+        self.assertGreater(second_rank.template_busy_fallback_count, 0)
+
+        different_input, different_input_ref = _fabric(), _fabric()
+        different_input.bind_shared_idle_templates(pool)
+        short_wave = [(0, "read", 4 << 20, 0.0)]
+        compare(different_input.transfer_many(short_wave, aggregate=True),
+                different_input_ref.transfer_many(short_wave))
+        self.assertEqual((different_input.template_hit_count,
+                          different_input.template_miss_count), (0, 1))
+
+        different = _fabric(slot_bytes=2 << 20)
+        different.bind_shared_idle_templates(pool)
+        different.transfer_many(wave, aggregate=True)
+        self.assertEqual(different.template_hit_count, 0)
+        self.assertEqual(different.template_miss_count, 1)
+        variations = (
+            lambda fabric: setattr(fabric.media[0], "read_page_latency_s", 5e-6),
+            lambda fabric: setattr(fabric.link_read[0], "bandwidth_bytes_per_s", 256e9),
+            lambda fabric: setattr(fabric, "pipeline_chunk_bytes", 512 << 10),
+            lambda fabric: setattr(fabric, "primary_bus", fabric.shared_entry),
+        )
+        for change in variations:
+            alternate, detailed = _fabric(), _fabric()
+            change(alternate)
+            change(detailed)
+            alternate.bind_shared_idle_templates(pool)
+            self.assertNotEqual(alternate._shared_idle_structure_id,
+                                first_rank._shared_idle_structure_id)
+            compare(alternate.transfer_many(wave, aggregate=True),
+                    detailed.transfer_many(wave))
+            self.assertEqual((alternate.template_hit_count,
+                              alternate.template_miss_count), (0, 1))
+        self.assertLessEqual(pool.used_bytes, pool.max_bytes)
+        self.assertLessEqual(len(pool._items), pool.max_entries)
+        tiny_pool = IdleWaveTemplatePool(max_entries=4, max_bytes=1024)
+        tiny = _fabric()
+        tiny.bind_shared_idle_templates(tiny_pool)
+        tiny.transfer_many(wave, aggregate=True)
+        self.assertEqual(tiny_pool.used_bytes, 0)
+        self.assertEqual(len(tiny_pool._items), 0)
+
     def test_vectorized_plane_queue_matches_scalar_recurrence(self):
         medium = PagedMedia("compare", 4096, 64, 488e9, 27.2e9, 4e-6, 75e-6)
         available = [0.0] * 64

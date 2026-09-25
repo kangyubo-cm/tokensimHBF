@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import math
 import heapq
+import sys
 from collections import OrderedDict
 from dataclasses import dataclass, field
 from typing import Hashable
@@ -253,6 +254,80 @@ class Transfer:
         return self.physical_media_bytes / self.logical_bytes
 
 
+class IdleWaveTemplatePool:
+    """Bounded immutable idle-wave schedules shared by ranks in one engine.
+
+    A fabric registers its complete static resource signature once. Its
+    per-rank availability, plane cursor, counters and LRU never enter this
+    pool; replay still checks that rank's resources are idle before use.
+    """
+
+    def __init__(self, *, max_entries: int = 1024,
+                 max_bytes: int = 32 << 20) -> None:
+        if max_entries < 1 or max_bytes < 1:
+            raise ConfigurationError("idle template pool needs positive limits")
+        self.max_entries = max_entries
+        self.max_bytes = max_bytes
+        self.used_bytes = 0
+        self._structure_ids: dict[tuple, int] = {}
+        self._items: OrderedDict[tuple[int, tuple], tuple[dict, int]] = OrderedDict()
+
+    def register(self, signature: tuple) -> int:
+        identifier = self._structure_ids.get(signature)
+        if identifier is None:
+            identifier = len(self._structure_ids) + 1
+            self._structure_ids[signature] = identifier
+        return identifier
+
+    def get(self, structure_id: int, key: tuple) -> dict | None:
+        identity = (structure_id, key)
+        entry = self._items.get(identity)
+        if entry is None:
+            return None
+        self._items.move_to_end(identity)
+        return entry[0]
+
+    @staticmethod
+    def _estimate_bytes(template: dict) -> int:
+        # Count owning NumPy buffers and Python containers once. Shared
+        # interned strings are counted per template, conservatively.
+        seen: set[int] = set()
+
+        def size(value) -> int:
+            identity = id(value)
+            if identity in seen:
+                return 0
+            seen.add(identity)
+            total = sys.getsizeof(value)
+            if isinstance(value, np.ndarray):
+                return total
+            if isinstance(value, dict):
+                return total + sum(size(key) + size(item)
+                                   for key, item in value.items())
+            if isinstance(value, (tuple, list)):
+                return total + sum(size(item) for item in value)
+            if hasattr(value, "__dict__"):
+                return total + size(vars(value))
+            return total
+
+        return size(template)
+
+    def put(self, structure_id: int, key: tuple, template: dict) -> None:
+        size = self._estimate_bytes(template)
+        if size > self.max_bytes:
+            return
+        identity = (structure_id, key)
+        previous = self._items.pop(identity, None)
+        if previous is not None:
+            self.used_bytes -= previous[1]
+        while (len(self._items) >= self.max_entries
+               or self.used_bytes + size > self.max_bytes):
+            _, (_, evicted_size) = self._items.popitem(last=False)
+            self.used_bytes -= evicted_size
+        self._items[identity] = (template, size)
+        self.used_bytes += size
+
+
 class MemoryFabric:
     """A single GPU's remote stacks/drives, directional links and shared entry."""
 
@@ -297,10 +372,45 @@ class MemoryFabric:
             if primary_bus_bytes_per_s is not None else None
         )
         self._idle_wave_templates: dict[tuple, dict] = {}
+        self._shared_idle_template_pool: IdleWaveTemplatePool | None = None
+        self._shared_idle_structure_id: int | None = None
         self.enable_idle_templates = True
         self.template_hit_count = 0
         self.template_miss_count = 0
         self.template_busy_fallback_count = 0
+
+    def _template_structure_signature(self) -> tuple:
+        def resource_signature(resource: SerialResource | None) -> tuple | None:
+            return ((resource.name, resource.bandwidth_bytes_per_s,
+                     resource.latency_s) if resource is not None else None)
+
+        media_signature = tuple((
+            type(item).__module__, type(item).__qualname__, item.name,
+            item.page_bytes, item.planes,
+            item.read_bandwidth_bytes_per_s, item.write_bandwidth_bytes_per_s,
+            item.read_page_latency_s, item.write_page_latency_s,
+            resource_signature(item.shared_read_write_channel),
+            getattr(item, "read_iops", None), getattr(item, "write_iops", None),
+            getattr(item, "mixed_iops", None), getattr(item, "io_coalesce_bytes", None),
+        ) for item in self.media)
+        return (
+            media_signature,
+            tuple(map(resource_signature, self.link_read)),
+            tuple(map(resource_signature, self.link_write)),
+            resource_signature(self.shared_entry),
+            resource_signature(self.primary_bus),
+            self.primary_bus is self.shared_entry,
+            self.link_latency_s, self.pipeline_chunk_bytes,
+            self.staging_slots_per_stack, self.staging_buffer_bytes_per_slot,
+        )
+
+    def bind_shared_idle_templates(self, pool: IdleWaveTemplatePool) -> None:
+        if self._idle_wave_templates:
+            raise ConfigurationError("bind idle template pool before first transfer")
+        self._shared_idle_template_pool = pool
+        self._shared_idle_structure_id = pool.register(
+            self._template_structure_signature()
+        )
 
     def _resources(self) -> dict[str, SerialResource]:
         items = [self.shared_entry, *self.link_read, *self.link_write,
@@ -410,9 +520,17 @@ class MemoryFabric:
                 item.page_count, item.completion_s - ready_s, item.reservations,
             ) for item in transfers),
         }
-        if len(self._idle_wave_templates) >= 256:
-            self._idle_wave_templates.pop(next(iter(self._idle_wave_templates)))
-        self._idle_wave_templates[key] = template
+        if self._shared_idle_template_pool is not None:
+            for _, _, relative, availability, busy, _ in template["media"]:
+                for array in (relative, availability, busy):
+                    array.flags.writeable = False
+            self._shared_idle_template_pool.put(
+                self._shared_idle_structure_id, key, template
+            )
+        else:
+            if len(self._idle_wave_templates) >= 256:
+                self._idle_wave_templates.pop(next(iter(self._idle_wave_templates)))
+            self._idle_wave_templates[key] = template
 
     def _replay_idle_template(self, template: dict, ready_s: float) -> list[Transfer]:
         resources = self._resources()
@@ -474,7 +592,12 @@ class MemoryFabric:
             candidate = self._idle_wave_key(requests)
             if candidate is not None:
                 template_ready, template_key = candidate
-                template = self._idle_wave_templates.get(template_key)
+                template = (
+                    self._shared_idle_template_pool.get(
+                        self._shared_idle_structure_id, template_key
+                    ) if self._shared_idle_template_pool is not None
+                    else self._idle_wave_templates.get(template_key)
+                )
                 if template is not None and self._idle_at(template_ready):
                     return self._replay_idle_template(template, template_ready)
                 if template is not None:

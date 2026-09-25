@@ -31,6 +31,7 @@ from TokenSim.kv_transfer import (
 from TokenSim.config.serving import ServingOverheads
 from TokenSim.hardware import HardwareContext
 from TokenSim.hardware.campaign_memory import HbfSramMemorySystem, MemorySystemProfile
+from TokenSim.hardware.memory_fabric import IdleWaveTemplatePool
 from TokenSim.hardware.hbm_resident import HBMResidentMemorySystem, HBMResidentProfile
 from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
 from TokenSim.hardware.dense_attention_memory import DenseAttentionMemorySystem
@@ -987,6 +988,18 @@ class LLMEngine(Worker):
                 for peer in self.memory_peers(worker):
                     if isinstance(peer.memory_system, HBMResidentMemorySystem):
                         peer.memory_system.bind_block_manager(manager)
+
+        idle_fabrics = []
+        for worker in self.workers:
+            fabric = getattr(getattr(worker, "memory_system", None), "fabric", None)
+            if fabric is not None and fabric.enable_idle_templates:
+                idle_fabrics.append(fabric)
+        self.idle_wave_template_pool = (
+            IdleWaveTemplatePool() if len(idle_fabrics) > 1 else None
+        )
+        if self.idle_wave_template_pool is not None:
+            for fabric in idle_fabrics:
+                fabric.bind_shared_idle_templates(self.idle_wave_template_pool)
 
         self.prefill_workers = self._build_worker_pool(
             [
