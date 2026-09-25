@@ -105,7 +105,7 @@ def approval_errors(manifest: dict[str, Any], case: dict[str, Any],
     required = {
         "schema_version": "hbf-approval-v1", "status": "approved",
         "campaign_id": manifest["campaign_id"], "phase": manifest["phase"],
-        "configuration_schema_version": SCHEMA_VERSION,
+        "configuration_schema_version": manifest["schema_version"],
         "manifest_file_sha256": manifest_file_sha256,
         "code_commit": case["code"]["commit"], "reviewer": "manager",
     }
@@ -128,14 +128,22 @@ def verify_formal(*, manifest_file: Path, case_id: str, approval_file: Path,
         raise ValueError("formal approval must reside in manager-staged approvals directory")
     manifest_file_sha256 = sha256_file(manifest_file)
     manifest = _read(manifest_file)
-    errors = validate_manifest(manifest)
+    from .prefix_formal import (PREFIX_ON_SCHEMA_VERSION,
+                                validate_prefix_on_case,
+                                validate_prefix_on_manifest)
+    is_prefix_on = manifest.get("schema_version") == PREFIX_ON_SCHEMA_VERSION
+    errors = (validate_prefix_on_manifest(manifest) if is_prefix_on
+              else validate_manifest(manifest))
     if errors:
         raise ValueError("manifest structural error: " + "; ".join(errors[:10]))
     cases = [item for item in manifest["cases"] if item["case_id"] == case_id]
     if len(cases) != 1:
         raise ValueError("case id absent or repeated in manifest")
     case = cases[0]
-    errors = validate_case(case, formal=True)
+    errors = (validate_prefix_on_case(case, formal=True) if is_prefix_on
+              else validate_case(case, formal=True))
+    if is_prefix_on and case_id not in manifest.get("formal_ready_case_ids", ()):
+        errors.append("prefix-on case absent from frozen formal-ready set")
     if errors:
         raise ValueError("case formal error: " + "; ".join(errors))
     approval = _read(approval_path)
@@ -200,7 +208,7 @@ def case_argv(case: dict[str, Any], result_dir: Path) -> list[str]:
         "--data_parallel_size", str(model["dp"]),
         "--no-enable_expert_parallel",
         "--random_seed", str(serving["seed"]),
-        "--prefix_cache", "off",
+        "--prefix_cache", "on" if serving["prefix_cache"] else "off",
         "--dp_affinity_policy", "stable_hash",
         "--verbose", "none", "--data_root", runtime["data_root"],
         "--latency_backend", runtime["latency_backend"],

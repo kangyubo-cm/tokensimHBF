@@ -19,6 +19,8 @@ from typing import Any
 
 from .contracts.schema import TERMINAL_STATUSES, task_run_key, validate_case, validate_manifest
 from .run_case import _atomic_json, _git, _read, approval_errors
+from .prefix_formal import (PREFIX_ON_SCHEMA_VERSION, validate_prefix_on_case,
+                            validate_prefix_on_manifest)
 from .trace_plan import sha256_file
 
 INITIAL_RESERVATION_BYTES = 8_000_000_000
@@ -203,7 +205,9 @@ class DispatchQueue:
             raise ValueError("formal approval must be manager-staged inside approvals/")
         manifest_sha = sha256_file(manifest_file)
         manifest = _read(manifest_file)
-        errors = validate_manifest(manifest)
+        is_prefix_on = manifest.get("schema_version") == PREFIX_ON_SCHEMA_VERSION
+        errors = (validate_prefix_on_manifest(manifest) if is_prefix_on
+                  else validate_manifest(manifest))
         if errors:
             raise ValueError("invalid manifest: " + "; ".join(errors[:10]))
         approval = _read(approval_file)
@@ -215,8 +219,11 @@ class DispatchQueue:
             if cid not in case_by_id:
                 raise ValueError(f"approved case {cid} absent from manifest")
             case = case_by_id[cid]
-            problems = approval_errors(manifest, case, approval,
-                                       manifest_sha) + validate_case(case, formal=True)
+            problems = approval_errors(manifest, case, approval, manifest_sha)
+            problems += (validate_prefix_on_case(case, formal=True) if is_prefix_on
+                         else validate_case(case, formal=True))
+            if is_prefix_on and cid not in manifest.get("formal_ready_case_ids", ()):
+                problems.append("prefix-on case absent from formal-ready set")
             if problems:
                 raise ValueError(f"approved case {cid} invalid: " + "; ".join(problems))
         commits = {case_by_id[cid]["code"]["commit"] for cid in allowed}

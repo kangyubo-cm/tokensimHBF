@@ -98,6 +98,33 @@ def _summarize_attempt(attempt: Path, case: dict[str, Any]) -> dict[str, Any]:
         "energy": engine.get("energy"),
         "operator_match_type_counts": engine.get("operator_match_type_counts"),
     }
+    if case.get("serving", {}).get("prefix_cache") is True:
+        ranks = engine.get("campaign_memory_per_rank")
+        def total(field: str) -> int | float | None:
+            if not isinstance(ranks, list) or not ranks:
+                return None
+            values = [row.get(field) for row in ranks]
+            if any(not isinstance(value, (int, float)) or isinstance(value, bool)
+                   or not math.isfinite(value) for value in values):
+                return None
+            return sum(values)
+        metrics["prefix_policy_metrics"] = {
+            "comparison_interpretation":
+                "whole_prefix_serving_strategy_on_vs_off_not_isolated_prefix_hit",
+            "reuse_hit_blocks": engine.get("reuse_hit_blocks"),
+            "reuse_hit_tokens": engine.get("reuse_hit_tokens"),
+            "reuse_miss_blocks": engine.get("reuse_miss_blocks"),
+            "prefix_cache_hit_rate": engine.get("prefix_cache_hit_rate"),
+            "snapshot_write_bytes_all_ranks": total("prefix_snapshot_write_bytes"),
+            "snapshot_padding_write_bytes_all_ranks":
+                total("prefix_snapshot_padding_write_bytes"),
+            "snapshot_read_bytes_all_ranks": total("prefix_snapshot_read_bytes"),
+            "snapshot_restores_all_ranks": total("prefix_snapshot_restores"),
+            "snapshot_used_bytes_at_end_all_ranks": total("prefix_snapshot_used_bytes"),
+            "snapshot_capacity_bytes_all_ranks": total("prefix_snapshot_capacity_bytes"),
+            "snapshot_component_energy_status":
+                "not_modeled_without_measured_component_parameters",
+        }
     operators = attempt / "operators.parquet"
     if operators.exists():
         sources = Counter()
@@ -191,6 +218,30 @@ def _summarize_attempt(attempt: Path, case: dict[str, Any]) -> dict[str, Any]:
              "unit": row["unit"], "source_id": row["source_id"]}
             for key, row in sorted(final_snapshots.items(), key=lambda item: str(item[0]))
         ]
+    snapshots = metrics.get("counter_final_by_rank") or []
+    dirty_values = [row.get("value") for row in snapshots
+                    if row.get("name") == "dirty_writebacks"]
+    dirty_total = (
+        sum(dirty_values)
+        if dirty_values and all(isinstance(value, (int, float))
+                                and math.isfinite(value) and value >= 0
+                                for value in dirty_values)
+        else None
+    )
+    metrics["metric_qualification"] = {
+        "dirty_writebacks_final_sum_across_ranks": dirty_total,
+        "tensor_class_read_busy_queue": (
+            "not_compared_without_off_version_attribution_review_when_dirty"
+            if dirty_total is not None and dirty_total > 0
+            else "no_dirty_writeback_observed" if dirty_total == 0
+            else "not_modeled_missing_dirty_writeback_counter"
+        ),
+        "cross_version_energy": (
+            "not_comparable_without_scale_byte_utilization_review"
+        ),
+        "component_energy": "not_modeled_without_measured_component_parameters",
+        "raw_resource_events_preserved": True,
+    }
     return metrics
 
 

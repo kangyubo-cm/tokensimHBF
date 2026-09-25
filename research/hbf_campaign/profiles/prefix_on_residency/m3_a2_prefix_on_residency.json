@@ -1,0 +1,165 @@
+{
+  "schema_version": "hbf-prefix-on-residency-overlay-v1",
+  "status": "candidate_pending_manager_prefix_case_review",
+  "model_id": "M3",
+  "architecture_id": "A2",
+  "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "model_profile_file": "tokensim-hbf/data/models/kimi-linear-48b-a3b-bf16.yaml",
+  "model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+  "device_profile_file": "tokensim-hbf/data/devices/b200_hbf_sram_v1.yaml",
+  "device_profile_sha256": "879f9ab532893f93f5c939dc27e23d1d5f6f7d96b38e6f5d7df5f6d3ea84bc8e",
+  "cluster_profile_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m3_a2_b200_tp2_dp4.json",
+  "cluster_profile_sha256": "d10756dc880235c7866b47c15c41871da5ae6130247db0249626c0635edc46d7",
+  "prefix_memory_profile_file": "tokensim-hbf/data/memory_systems/hbf_arch_v1/a2_b200_hbf_sram_prefix_on_v1.json",
+  "prefix_memory_profile_sha256": "dc0146c508eff84b39dc966a103b6b1e516992d61e32a41e88b5f4bf8145650e",
+  "base_off_ledger_sha256": "2226e589cf6f7c1f2d465615318d0422e934a66b899e40db54d1e8c4f002c1cc",
+  "base_off_manifest_file_sha256s": [
+    "1a01ecfb0475f916ac996931cfa5858ea20134a78f876b1cc53ab8dcf4da6719"
+  ],
+  "comparison_interpretation": "whole_prefix_serving_strategy_on_vs_off_not_isolated_prefix_hit",
+  "prefix_policy_differences": [
+    "full_KV_block_and_internal_token_tile_16",
+    "content_based_state_placement",
+    "finite_non_KV_snapshot_quota",
+    "active_ancestor_pin_retention_until_release_or_preemption",
+    "snapshot_read_write_and_page_padding_charge"
+  ],
+  "required_state_classes_provisional": [
+    "prefix_block_mapping",
+    "reuse_token_boundary",
+    "compressed_mla_kv",
+    "kda_recurrent_state",
+    "convolution_state"
+  ],
+  "profile_snapshot_quota_bytes_per_rank": 137438953472,
+  "effective_snapshot_quota_bytes_per_rank": 137438953472,
+  "non_kv_snapshot_required": true,
+  "snapshot_piece_page_bytes": 4096,
+  "snapshot_layout_samples": [
+    {
+      "previous_tokens": 0,
+      "boundary_tokens": 16,
+      "layout": {
+        "tokens": 16,
+        "linear_state_bytes": 21708800,
+        "window_bytes": 0,
+        "compressor_partial_bytes": 0,
+        "compressed_history_delta_bytes": 0,
+        "engram_ngram_context_bytes": 0,
+        "allocated_bytes": null
+      },
+      "checkpoint_bytes": 21708800,
+      "stored_bytes": 21708800,
+      "piece_count": 40,
+      "piece_payload_bytes": 21708800,
+      "page_aligned_charge_bytes": 21708800,
+      "page_padding_bytes": 0,
+      "piece_kinds": [
+        "convolution_state",
+        "linear_state"
+      ]
+    },
+    {
+      "previous_tokens": 16,
+      "boundary_tokens": 32,
+      "layout": {
+        "tokens": 32,
+        "linear_state_bytes": 21708800,
+        "window_bytes": 0,
+        "compressor_partial_bytes": 0,
+        "compressed_history_delta_bytes": 0,
+        "engram_ngram_context_bytes": 0,
+        "allocated_bytes": null
+      },
+      "checkpoint_bytes": 21708800,
+      "stored_bytes": 21708800,
+      "piece_count": 40,
+      "piece_payload_bytes": 21708800,
+      "page_aligned_charge_bytes": 21708800,
+      "page_padding_bytes": 0,
+      "piece_kinds": [
+        "convolution_state",
+        "linear_state"
+      ]
+    }
+  ],
+  "tp": 2,
+  "dp": 4,
+  "pp": 1,
+  "ep": 1,
+  "ranks": [
+    {
+      "rank_id": 0,
+      "tp_rank": 0,
+      "dp_rank": 0,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 137438953472,
+      "snapshot_backing_tier": "hbf",
+      "snapshot_piece_page_bytes": 4096
+    },
+    {
+      "rank_id": 1,
+      "tp_rank": 1,
+      "dp_rank": 0,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 137438953472,
+      "snapshot_backing_tier": "hbf",
+      "snapshot_piece_page_bytes": 4096
+    },
+    {
+      "rank_id": 2,
+      "tp_rank": 0,
+      "dp_rank": 1,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 137438953472,
+      "snapshot_backing_tier": "hbf",
+      "snapshot_piece_page_bytes": 4096
+    },
+    {
+      "rank_id": 3,
+      "tp_rank": 1,
+      "dp_rank": 1,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 137438953472,
+      "snapshot_backing_tier": "hbf",
+      "snapshot_piece_page_bytes": 4096
+    },
+    {
+      "rank_id": 4,
+      "tp_rank": 0,
+      "dp_rank": 2,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 137438953472,
+      "snapshot_backing_tier": "hbf",
+      "snapshot_piece_page_bytes": 4096
+    },
+    {
+      "rank_id": 5,
+      "tp_rank": 1,
+      "dp_rank": 2,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 137438953472,
+      "snapshot_backing_tier": "hbf",
+      "snapshot_piece_page_bytes": 4096
+    },
+    {
+      "rank_id": 6,
+      "tp_rank": 0,
+      "dp_rank": 3,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 137438953472,
+      "snapshot_backing_tier": "hbf",
+      "snapshot_piece_page_bytes": 4096
+    },
+    {
+      "rank_id": 7,
+      "tp_rank": 1,
+      "dp_rank": 3,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 137438953472,
+      "snapshot_backing_tier": "hbf",
+      "snapshot_piece_page_bytes": 4096
+    }
+  ],
+  "evidence_grade": "D_analytical_state_geometry_and_quota_not_measured"
+}

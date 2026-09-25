@@ -35,7 +35,7 @@ def compare_effective_config(case: dict[str, Any], result: dict[str, Any]) -> li
         "batching": "paged-attn",
         "max_num_batched_tokens": serving["max_step_tokens"],
         "effective_max_context_tokens": serving["max_context_tokens"],
-        "prefix_cache_setting": "off",
+        "prefix_cache_setting": "on" if serving["prefix_cache"] else "off",
         "dp_affinity_policy": "stable_hash",
         "latency_backend": runtime["latency_backend"],
         "latency_fallback": runtime["latency_fallback"],
@@ -61,12 +61,52 @@ def compare_effective_config(case: dict[str, Any], result: dict[str, Any]) -> li
     if len(workers) != serving["total_gpus"]:
         errors.append("effective worker count differs from eight GPUs")
     for worker in workers:
-        if worker.get("prefix_cache_effective") is not False:
-            errors.append(f"worker {worker.get('worker')} has prefix caching enabled/unknown")
+        if worker.get("prefix_cache_effective") is not serving["prefix_cache"]:
+            errors.append(f"worker {worker.get('worker')} prefix caching differs from case")
         if worker.get("max_parallem_sum") != serving["max_active_per_replica"]:
             errors.append(f"worker {worker.get('worker')} active-request cap mismatch")
         if worker.get("kv_allocation_mode") != serving["kv_allocation_mode"]:
             errors.append(f"worker {worker.get('worker')} KV allocation mode mismatch")
+    return errors
+
+
+def validate_prefix_result_fields(case: dict[str, Any], result: dict[str, Any]) -> list[str]:
+    """Check prefix hit and finite snapshot counters in a completed on attempt."""
+    if case.get("serving", {}).get("prefix_cache") is not True:
+        return []
+    errors = []
+    hit_blocks, hit_tokens = result.get("reuse_hit_blocks"), result.get("reuse_hit_tokens")
+    rate = result.get("prefix_cache_hit_rate")
+    if (not isinstance(hit_blocks, int) or hit_blocks < 0
+            or not isinstance(hit_tokens, int) or hit_tokens < 0
+            or not isinstance(rate, (int, float)) or not math.isfinite(rate)
+            or not 0 <= rate <= 1):
+        errors.append("prefix hit counts/rate absent or invalid")
+    snapshots = result.get("campaign_memory_per_rank")
+    if not isinstance(snapshots, list) or len(snapshots) != case["serving"]["total_gpus"]:
+        return errors + ["prefix attempt lacks one memory snapshot per GPU rank"]
+    restored = 0
+    for row in snapshots:
+        rank = row.get("rank")
+        values = {}
+        for field in ("prefix_snapshot_write_bytes", "prefix_snapshot_padding_write_bytes",
+                      "prefix_snapshot_read_bytes", "prefix_snapshot_restores",
+                      "prefix_snapshot_used_bytes", "prefix_snapshot_capacity_bytes",
+                      "prefix_snapshot_publish_rejected"):
+            value = row.get(field)
+            if (not isinstance(value, (int, float)) or isinstance(value, bool)
+                    or not math.isfinite(value) or value < 0):
+                errors.append(f"rank {rank} lacks nonnegative {field}")
+            else:
+                values[field] = value
+        if (values.get("prefix_snapshot_used_bytes", 0)
+                > values.get("prefix_snapshot_capacity_bytes", -1)):
+            errors.append(f"rank {rank} prefix snapshot quota exceeded")
+        restored += values.get("prefix_snapshot_restores", 0)
+    if (isinstance(hit_tokens, int) and hit_tokens > 0
+            and case["model"]["id"] in {"M1", "M2", "M3", "M4", "M5", "M6"}
+            and restored <= 0):
+        errors.append("non-KV prefix hit lacks any state restore")
     return errors
 
 
@@ -201,8 +241,12 @@ def validate_result(*, output_dir: Path, plan_file: Path, expected_requests: int
             issue("case token totals differ from trace manifest")
         engine_result = output_dir / "engine" / "result_4.0.json"
         if engine_result.exists():
-            for mismatch in compare_effective_config(case, json.loads(engine_result.read_text())):
+            parsed_engine_result = json.loads(engine_result.read_text())
+            for mismatch in compare_effective_config(case, parsed_engine_result):
                 issue(mismatch)
+            if terminal_status == "succeeded":
+                for mismatch in validate_prefix_result_fields(case, parsed_engine_result):
+                    issue(mismatch)
         elif terminal_status == "succeeded":
             issue("successful case has no engine result")
     step_count = 0

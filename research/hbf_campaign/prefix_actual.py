@@ -168,6 +168,7 @@ def build_actual_pending_template(
             ),
             "approval_file_sha256": selected["approval_sha256"],
             "approval_id": selected["approval_id"],
+            "base_off_ledger_sha256": off["tensor_residency_ledger"]["sha256"],
             "batch_index": selected["batch_index"],
             "task_state_at_capture": selected["task_state_at_capture"],
         })
@@ -256,6 +257,8 @@ def validate_actual_template(
                 or pair.get("selection_review_file_sha256") != selection_review_sha
                 or pair.get("approval_file_sha256") != selected["approval_sha256"]
                 or pair.get("approval_id") != selected["approval_id"]
+                or pair.get("base_off_ledger_sha256")
+                   != off["tensor_residency_ledger"]["sha256"]
                 or pair.get("run_key_if_formal") != selected["run_key"]):
             errors.append(f"{on['case_id']}: selected off identity differs")
         if (not allow_bound_on
@@ -323,6 +326,12 @@ def compare_actual_paired_results(
             "model": old["model"]["id"],
             "architecture": old["architecture"]["id"],
             "trace": old["trace"]["id"], "metrics": None,
+            "metric_qualification": {
+                "energy": "not_comparable_without_off_to_on_scale_byte_utilization_review",
+                "tensor_class_resource_read_busy_queue":
+                    "not_compared_without_per_off_version_weight_wave_attribution_review",
+                "comparison_interpretation": POLICY_COMPARISON_SCOPE,
+            },
         }
         if pair["reference_state"] != OFF_REFERENCE_APPROVED:
             item["state"] = "pending_manager_off_selection"
