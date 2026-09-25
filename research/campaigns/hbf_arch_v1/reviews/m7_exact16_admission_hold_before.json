@@ -1,0 +1,196 @@
+{
+  "status": "verified_exact16_pending0_before_hold",
+  "captured_epoch_s": 1790315978.2462127,
+  "registry_sha256": "5db4cc90996cbf353a69253dd3dc5f23bb8dd2011155c6147831544f592080b5",
+  "dispatcher_pid": 10242,
+  "prior_hold_sha256": "074b46dc703eabc4d4f1ae3dce5505849283e45f50149f557f3ef3000c3eb0f6",
+  "prior_hold_run_keys": [],
+  "target_M7_run_keys": [
+    "033ee099b7a678ae0e3152f3c9ee61ad98ed9bac06f36ce72b696a5e6e0cd918",
+    "184595165a0faa5326e952a3af8c5e2694a91cdb28a3b0f54a53ac6250978f28",
+    "4f57cd0645bc6dfef0a1c815e89a85d4430da014d7fb23d266cdecb46e66065a",
+    "6d44fff0896b52814ccdf7452d2800c63a010af2f6176755265a025e25bf6c2a",
+    "8b2678513a9672d36661402055fec06564acb7399ae302d68a3672e678be453d",
+    "911df92464307344f0a5aa431b518307f79222b10db22673993cfd3e7e5a8994",
+    "977a0457dca299b783616647338be334051f431bc312fc448a7397fb174b9078",
+    "af76247206f078a1866eca40a17d1fde00ac2ae36e8a36d0e9997e690263eb41",
+    "b44e7bd8f6fa476c1b0c891cb21910a718fa65a7002e1bb4402caa8c8be3ef0f",
+    "b6ac3ae062a24a88e3539be363ca45e7e911e786149504f2d5f761421f9ee521",
+    "c570d4a8a0a5208347e519b184ad8a0a52087aa1678cc5f42f2b329b43e21bb1",
+    "c737dd1ad4ee8e808c84cefd758830a74ade9df46e8ea6950b1b917e7920ec22",
+    "d1e17f225a40cb25560c27cdaf1b5221d15b0ec504c4ee485ceef9943e3dbe1b",
+    "d4db5371d303adbb26f5a29fb518e5d84702480b0f8d2d391e67734b546404d0",
+    "f4eceef94f8cb0ab64193b5b3eb247e6afd04d27161a3788c700577a863ed36e",
+    "f69c33750f17400fe22b2de9a97ba051dd6b24d77e4371296e573cb884b477e2"
+  ],
+  "target_M7_rows": [
+    {
+      "run_key": "d1e17f225a40cb25560c27cdaf1b5221d15b0ec504c4ee485ceef9943e3dbe1b",
+      "case_id": "b200-off-p3-m7-a2-tracea-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "184595165a0faa5326e952a3af8c5e2694a91cdb28a3b0f54a53ac6250978f28",
+      "case_id": "b200-off-p3-m7-a3-tracea-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "f69c33750f17400fe22b2de9a97ba051dd6b24d77e4371296e573cb884b477e2",
+      "case_id": "b200-off-p3-m7-a2-thinking-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "6d44fff0896b52814ccdf7452d2800c63a010af2f6176755265a025e25bf6c2a",
+      "case_id": "b200-off-p3-m7-a3-thinking-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "c570d4a8a0a5208347e519b184ad8a0a52087aa1678cc5f42f2b329b43e21bb1",
+      "case_id": "b200-off-p3-m7-a2-coder-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "b44e7bd8f6fa476c1b0c891cb21910a718fa65a7002e1bb4402caa8c8be3ef0f",
+      "case_id": "b200-off-p3-m7-a3-coder-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "af76247206f078a1866eca40a17d1fde00ac2ae36e8a36d0e9997e690263eb41",
+      "case_id": "b200-off-p3-m7-a2-traceb-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "033ee099b7a678ae0e3152f3c9ee61ad98ed9bac06f36ce72b696a5e6e0cd918",
+      "case_id": "b200-off-p3-m7-a3-traceb-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "f4eceef94f8cb0ab64193b5b3eb247e6afd04d27161a3788c700577a863ed36e",
+      "case_id": "b200-off-p3-m7-a0-tracea-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "977a0457dca299b783616647338be334051f431bc312fc448a7397fb174b9078",
+      "case_id": "b200-off-p3-m7-a0-thinking-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "b6ac3ae062a24a88e3539be363ca45e7e911e786149504f2d5f761421f9ee521",
+      "case_id": "b200-off-p3-m7-a0-coder-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "4f57cd0645bc6dfef0a1c815e89a85d4430da014d7fb23d266cdecb46e66065a",
+      "case_id": "b200-off-p3-m7-a0-traceb-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "d4db5371d303adbb26f5a29fb518e5d84702480b0f8d2d391e67734b546404d0",
+      "case_id": "b200-off-p3-m7-a1-tracea-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "911df92464307344f0a5aa431b518307f79222b10db22673993cfd3e7e5a8994",
+      "case_id": "b200-off-p3-m7-a1-thinking-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "8b2678513a9672d36661402055fec06564acb7399ae302d68a3672e678be453d",
+      "case_id": "b200-off-p3-m7-a1-coder-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "c737dd1ad4ee8e808c84cefd758830a74ade9df46e8ea6950b1b917e7920ec22",
+      "case_id": "b200-off-p3-m7-a1-traceb-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null
+    }
+  ],
+  "queue_counts": {
+    "blocked": 1264,
+    "running": 40,
+    "superseded_unstarted": 16,
+    "pending": 88
+  },
+  "worker_signal_sent": false,
+  "db_mutation": false
+}

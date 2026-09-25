@@ -59,3 +59,7 @@ H100155模块集中待修：重复token bins的W4A16专家解包不能免费复�
 Prefix正式模块df9集中检查待统一修复：on-schema aggregate/comparator真实入口；16token缓存边界与容量执行tile分开描述；A0 snapshot_read不能独立归因时null+status，padding0，producer/checker/observability/aggregate一致。用微型A0真实导出衔接验证，原M6A2pair不重跑。当前df9不批准正式on。
 
 H100155+7eb已在经理集成1e27b37：M5/M6按bin重复解包、indexer子块复用/非加和归类和A1预算政策已落实。M7的INT4路径仍按整步union解包再按tokenfraction摊，需要补同类跨bin计费和MoE workspace账本；session1交影响范围，不修改任何已冻结case或队列。H100尚未正式放行。
+
+## 最新M7共性修正与完整执行模块
+M7所有16个旧off runkey已核实pending/attempt0/PID/output-null并hot-hold（sha d9e9d7f...），没有DB退休/worker信号；其余112继续。经理通用反例确认跨bin解包漏计，现核心afafe30包含cfc通用2MiB默认和真实bin计费；4个新M7检查通过。M7 A2 tile664→553，A0加2MiBworkspace，A1/A3细小容量变化；由session2仅重绑M7四架构16格，并选一个input>553/短output原请求新功能pilot后经理签发。旧65步pilot不重跑，未签新approval不替换/退休旧key。
+完整prefix执行/结果/aggregate/phase-order/b72证据读取已集成，21campaign+2新增检查通过；既有A0tiny实际producer接口复核通过。先刷新M7 off基线，再一次更新off128选择与on128提案，旧fe2提案保持历史。控制器交接草稿旧空hold条件已过时，当前不执行。

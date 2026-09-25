@@ -1,0 +1,37 @@
+{
+  "status": "accepted_core_for_M7_replacement_binding_not_dispatch",
+  "integrated_commit": "afafe30baebd8e9b07d0914426eb8bf013c87597",
+  "core_source_commits": [
+    "1551e49",
+    "7ebdd8e",
+    "82f96f7",
+    "cfc87c6"
+  ],
+  "pipeline_source": "fe2b42640fa9713610acbf751abc702e922ca44c",
+  "admission_source": "b72bbb995b5436199669ccbb6380f5333e5102e0",
+  "manager_checks": {
+    "M7_new_tests": 4,
+    "M7_test_wall_s": 1.981,
+    "campaign_tests": 21,
+    "campaign_wall_s": 1.873,
+    "changed_admission_tests": 2,
+    "admission_wall_s": 0.334
+  },
+  "M7_semantics": "explicit configurable2MiB decodedfragment onNVIDIA INT4weightonly; charge each actualexecutionbin/activeexpert; nativeB200FP4 unaffected",
+  "M7_workspace_delta": {
+    "A0_fixed_bytes": 2097152,
+    "A1_tile_old_new": [
+      1274520,
+      1274464
+    ],
+    "A2_tile_old_new": [
+      664,
+      553
+    ],
+    "A3_tile_old_new": [
+      1359872,
+      1359761
+    ]
+  },
+  "remaining": "M7 correctedresidency16 bindings +one neworiginalshort request crossing553; manager approval before replacingheld neverstarted keys. Then refresh offcatalog/on128."
+}
