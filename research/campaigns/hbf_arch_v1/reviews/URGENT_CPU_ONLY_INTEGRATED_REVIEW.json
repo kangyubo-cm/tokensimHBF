@@ -1,0 +1,44 @@
+{
+  "schema_version": "hbf-manager-review-v1",
+  "status": "accepted_local_cpu_only_candidate_not_deployed",
+  "candidate_commit": "23f272cc8cd2b1f53ab4a856eab14d257be2283f",
+  "source_commits": {
+    "compressed_cache_index": "48dbf63",
+    "counter_writer": "6f66d2220b333fdefbb519fbe2319491b58a930f",
+    "projected_checker": "75703646834ea4a9ef957a47e669629ad8240c4a",
+    "authoritative_progress": "f75d4054a6224abcec5660da0415980a0ae17d0b"
+  },
+  "independent_review": {
+    "cache_index": "Only compressed_kv tuple entries indexed by request/layer and stack/tile; insert/resize/evict/shrink/remove update it. No changed finite capacity, LRU order or physical service formulas. Cache direct mutation paths inspected.",
+    "writer": "Serialize each original counter snapshot once; same rows/schema/payload bytes. Existing noncounter event paths unchanged.",
+    "checker": "Projects all fields consumed by original checks; all rows still checked. Arrow predicate retains modeled/nonempty source/cumulative/finite/nonnegative semantics. Resource payload retained for A0, step payload retained for visible token checks.",
+    "progress": "Only authoritative step output tokens accumulated; raw step event count matches checker row count. Explicit finalizing/validating stages prevent interpreting engine completion as still simulating."
+  },
+  "manager_verification": {
+    "sparse_core_tests": 10,
+    "prefix_ancestry_eviction_tests": 2,
+    "writer_tests": 7,
+    "checker_pilot_capacity_tests": 6,
+    "actual_two_request_runner": "success; phases simulating/finalizing/validating/terminal; counts2arrived/2succeeded/4steps/4tokens exactly match checker"
+  },
+  "reused_session_evidence": {
+    "frozen_M5_M6_actual_single_request_10decode": "5.59x and15.33x CPU speedup; all20 simulated latencies and final cache counts equal",
+    "batch8_frozen_pair": "M5 4.91->25.57 andM6 0.597->13.81 generated tokens/local CPU-s; same modeledlatency/resource row counts",
+    "writer_exact": "three real counter formats and25200row microbench preserve schema,rows,payload,Parquet SHA",
+    "checker_exact": "seven closed/corrupt scenarios full JSON identical"
+  },
+  "not_proven": [
+    "whole trace speedup",
+    "512 cases within72hours",
+    "safe live worker code replacement"
+  ],
+  "remaining": "session2 pending-only version/manifest/pair migration proposal; user scope decision if deadline requires trace sampling; no server hotpatch/restart permitted by this review",
+  "server_mutation": false,
+  "scientific_scope_unchanged": true,
+  "evidence_paths": [
+    "/home/kyb/HBFidea/session1/reports/A3_COMPRESSED_INDEX_CANDIDATE.md",
+    "/home/kyb/HBFidea/session2/reports/COUNTER_WRITER_EXACT_EQUIVALENCE_6f66d22.md",
+    "/home/kyb/HBFidea/session2/reports/VALIDATOR_PROJECTION_PROGRESS_757_f75.md",
+    "/home/kyb/HBFidea/manager/tmp/urgent_progress_phase_test.log"
+  ]
+}
