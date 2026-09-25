@@ -8,6 +8,11 @@ Render campaign-root/autonomous/supervisor_config.json from the reviewed example
 
 The dispatcher enforces max50, 192 GB aggregate reservation, 48 GB host-available floor, and a 20 GiB home-disk floor. When disk is low it starts no new case, keeps existing workers and raw evidence, and publishes disk_admission=blocked_new_starts_preserve_workers_and_outputs. The supervisor repeats that alert; it does not delete or archive data. Formal stale-event progress only alerts, never auto-kills. Worker failures remain terminal with their original attempts and do not silently retry.
 
+The disk floor does not suppress the lightweight collector: its accepted
+receipt is needed before the local archive client can free verified remote
+large tables. If metadata cannot be written, it reports an error and preserves
+all source data.
+
 The collector interface is:
 
 python -m research.hbf_campaign.autonomous_results --inventory <immutable-inventory> --campaign-root <campaign-root> --report-dir <campaign-root>/reports/autonomous_results --once

@@ -13,6 +13,8 @@ Environment=OPENBLAS_NUM_THREADS=1
 Environment=MKL_NUM_THREADS=1
 Environment=NUMEXPR_NUM_THREADS=1
 Environment=ARROW_NUM_THREADS=1
+Environment=TMPDIR=/home/kyb/HBFidea/campaigns/hbf_arch_v1/tmp
+Environment=XDG_CACHE_HOME=/home/kyb/HBFidea/campaigns/hbf_arch_v1/cache
 ExecStart=__PYTHON__ -m research.hbf_campaign.autonomous_supervisor run --config __CONFIG__
 Restart=on-failure
 RestartSec=30

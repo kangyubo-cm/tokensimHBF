@@ -99,6 +99,18 @@ class AutonomousSupervisorTests(unittest.TestCase):
             self.assertTrue(any("below 20 GiB" in item for item in low["alerts"]))
             self.assertEqual(low["phase_states"][PHASES[0]],
                              {"running": 1, "failed": 1, "pending": 126})
+            # A review receipt can unblock verified local archiving even while
+            # the queue disk floor correctly stops new scientific workers.
+            supervisor.last_collector_epoch_s = 0
+            with (patch.object(supervisor, "_dispatcher", return_value=None),
+                  patch("research.hbf_campaign.autonomous_supervisor.shutil.disk_usage",
+                        return_value=SimpleNamespace(free=1_000_000_000)),
+                  patch("research.hbf_campaign.autonomous_supervisor.subprocess.Popen") as launch):
+                launch.return_value.communicate.return_value = ("reviewed", "")
+                launch.return_value.returncode = 0
+                low_review = supervisor.run_once(manage_dispatcher=False, collect=True)
+            launch.assert_called_once()
+            self.assertTrue(any("below 20 GiB" in item for item in low_review["alerts"]))
 
     def test_user_service_unit_targets_process_only(self):
         template = (Path(__file__).resolve().parents[1]

@@ -307,7 +307,8 @@ class Supervisor:
                 if state in {"failed", "incomplete_timeout", "blocked_resource",
                              "blocked", "superseded_unstarted",
                              "missing_registry_row", "workspace_infeasible",
-                             "weight_infeasible", "unsupported_model_path"}:
+                             "weight_infeasible", "unsupported_model_path",
+                             "overloaded_with_backlog"}:
                     failures.append({
                         "case_id": case["case_id"], "state": state,
                         "reason": row["reason"] if row is not None else None,
@@ -324,8 +325,10 @@ class Supervisor:
         due = (self.last_collector_epoch_s == 0
                or elapsed >= self.cfg.collector_interval_s
                or (terminal != self.last_terminal_count and elapsed >= 300))
-        if not due or not inventory_matches or disk_free < DISK_FREE_FLOOR:
+        if not due or not inventory_matches:
             return
+        # This lightweight review produces the receipt needed for verified
+        # archiving; the disk floor blocks scientific starts, not collection.
         command = [
             str(self.cfg.python), "-m",
             "research.hbf_campaign.autonomous_results",
@@ -340,6 +343,8 @@ class Supervisor:
             "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
             "MKL_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1",
             "ARROW_NUM_THREADS": "1",
+            "TMPDIR": str(self.cfg.root / "tmp"),
+            "XDG_CACHE_HOME": str(self.cfg.root / "cache"),
         })
         try:
             collector = subprocess.Popen(
