@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import math
+
 from TokenSim.config.layers import FULL
+from TokenSim.hardware.device import dtype_bytes
 from TokenSim.errors import ConfigurationError, WorkspaceInfeasibleError
 from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
 
@@ -17,6 +20,15 @@ class DenseAttentionMemorySystem(HybridMoeMemorySystem):
         super().__init__(
             profile, model, device, tensor_parallel_size=tensor_parallel_size,
             tp_rank=tp_rank, _dense_attention_path=True,
+        )
+        # Dense FFN gate/up outputs are column-parallel local tensors, and
+        # the down projection returns one full-hidden output. Keep this
+        # temporary consistent with the local GEMM shapes priced by the
+        # backend; the TP1 GDN base class historically used global FFN width.
+        local_intermediate = math.ceil(model.intermediate_size / tensor_parallel_size)
+        ffn_temporary = model.ffn_projection_count * local_intermediate + model.hidden_size
+        self.activation_workspace_bytes_per_token = math.ceil(
+            (2 * model.hidden_size + ffn_temporary) * dtype_bytes(model.activation_dtype)
         )
         # The source's FP8 gate/up/down scales are stored separately. Reserve
         # one finite near-memory buffer large enough for all scales used by a

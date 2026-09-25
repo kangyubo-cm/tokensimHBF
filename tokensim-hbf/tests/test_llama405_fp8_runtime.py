@@ -116,6 +116,22 @@ class Llama405FP8RuntimeTest(unittest.TestCase):
         self.assertEqual(rows[0]["ffn_dense_us"], rows[125]["ffn_dense_us"])
         self.assertEqual(rows[1]["ffn_dense_us"], rows[124]["ffn_dense_us"])
 
+    def test_tp8_workspace_matches_local_dense_ffn_geometry(self):
+        profile = MemorySystemProfile.from_file(
+            ROOT / "data/memory_systems/hbf_arch_v1/a2_b200_hbf_sram_v1.json"
+        )
+        system = DenseAttentionMemorySystem(
+            profile, self.model, self.ctx.device(profile.device_id),
+            tensor_parallel_size=8, tp_rank=0,
+        )
+        # Global FFN width53248 has local width6656 at TP8. Two persistent
+        # hidden buffers plus local gate/up and the full-hidden down output.
+        self.assertEqual(self.model.intermediate_size // 8, 6656)
+        self.assertEqual(system.activation_workspace_bytes_per_token,
+                         (2 * 16384 + 2 * 6656 + 16384) * 2)
+        self.assertEqual(system.scale_workspace_bytes_per_stack, 118784)
+        self.assertEqual(system._max_token_tile(), 798)
+
     def test_fp8_scale_buffer_precedes_weight_compute_under_cache_pressure(self):
         profile = MemorySystemProfile.from_file(
             ROOT / "data/memory_systems/hbf_arch_v1/a2_b200_hbf_sram_v1.json"

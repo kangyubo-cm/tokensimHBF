@@ -40,5 +40,7 @@
     "Scale tensor shape inference from exact metadata totals, not individual headers",
     "FP8 conversion/TP layout are stated research assumptions",
     "A0/A1 and prefix-on128 remain required later work"
-  ]
+  ],
+  "superseded_for_final_M8_binding_by": "reviews/M8_TP_WORKSPACE_REVIEW.json",
+  "old_pilot_still_preserved_as_historical": true
 }

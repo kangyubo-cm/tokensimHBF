@@ -299,3 +299,8 @@ b032c4e的有限存储路径把top-k选中的位置总数当作有放回抽样�
 ## M6 CED/Engram 源语义与有限存储修正（2026-09-25）
 
 M6初稿的FP4专家计算峰值、压缩latent与index key顺序、Engram权重/scale反量化及TP顺序、hash桶几何和共享candidate/top-k状态不完整。现固定W4A8、按数据依赖执行、weight/scale配对消费与BF16输出缓冲、48个官方不相交prime桶，以及有界候选/索引状态。经理补修两处：投影阶段不能凭seen标志跳过已被驱逐权重；候选未裁剪任何块时沿用同一页流量基线。42项相关检查通过，源text501382611408B和TP8最大rank64818563336B保持。候选值与页占用仍是明确解析假设，不等于真机实测。
+
+
+## M8 TP8前馈工作区分片修正（2026-09-25）
+
+TP1 GDN基础类用全局FFN intermediate_size预留临时张量，Dense TP8路径沿用后，将M8临时容量估成311296B/token、A2 tile320。实际列并行gate/up局部宽6656，两个hidden缓冲加局部gate/up与down输出应为124928B/token，保留118784B/stack尺度缓冲后tile798。仅修Dense子类并重生其账本，7项相关检查通过；M3/M7由更大的MoE scratch主导，实算旧值/tile1611与664不变。原M8 row59/2f回放保留历史，不批准该旧候选；新核心需要一次替代短pilot。
