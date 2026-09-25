@@ -1,6 +1,6 @@
 {
   "campaign": "hbf_arch_v1",
-  "status": "128_off_registered_M7_corrected16_approved_registration_in_progress",
+  "status": "128_off_current_registered_no_holds_40running88pending_prefix_on_binding_next",
   "baseline_commit": "e0f7390a8fce93c75f25be9cb8bd11b20f480558",
   "plan_version": "1.3",
   "prefix_off_first": true,
@@ -20,21 +20,21 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Session2 execute approved540f670 M7 exact16 replacement without worker restart, provide receipt and currentoff128 inventory; then bind prefixon128/H100128. Session1 QPS analysis/config preparation. Manager review new delivery/results only.",
+  "next_action": "Session2 finalize128 prefix-on manifests/profile-delta/code-bridge proposals against approved correctedoff128 selection; prepare exact controller phasehandoff preservingworkers. Session1 QPS analysis/config module. Manager review complete newmodules and actual completedresults only.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
     "logical_threads": 52,
     "memory_total_bytes": 252995837952,
-    "memory_available_bytes": 127852519424,
-    "disk_available_bytes": 102064324608,
+    "memory_available_bytes": 127143968768,
+    "disk_available_bytes": 101309161472,
     "target_workers": 40,
     "memory_budget_bytes": 192000000000,
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
-    "last_observed_worker_rss_bytes": 116261593088,
+    "last_observed_worker_rss_bytes": 116980174848,
     "cpu_busy_pct_logical52": 77.20545838939074
   },
-  "updated_at": "2026-09-25T06:45:22.740087+00:00",
+  "updated_at": "2026-09-25T06:56:10.927567+00:00",
   "automation": {
     "id": "tokensimhbf-40",
     "interval_minutes": 60,
@@ -42,11 +42,11 @@
     "notify": "milestone_failure_decision_only"
   },
   "thread_cursors": {
-    "session1": "e2a50b47-b52d-40e4-8af3-6e5a18f94008:2",
-    "session2": "f27f2d14-4909-439a-9dcb-6b45c282a998:2"
+    "session1": "778fba5b-f0a0-4fb3-90a0-b742c1c7eb4c:18",
+    "session2": "5d6adbca-1c9d-412d-8ce7-bc7dc0443a7a:13"
   },
-  "last_review": "reviews/M7_CORRECTED_16CASE_INDEPENDENT_REVIEW.json",
-  "last_review_disposition": "M7 core and16 correctedcase bindings plus originalcomplete2bin pilot accepted; approved replacement pending receipt",
+  "last_review": "reviews/PREFIX_OFF_SELECTION_REVIEW_M7_540.json",
+  "last_review_disposition": "CorrectedM7 cutover independently verified, actualoff128 selection approved; finalon binding may proceed",
   "draft_manifest_file_sha256": "d4756aeb48d1bc926e2ede74b62a4bd00eb411786f78d080e2ea7e60348cf942",
   "integrated_core_commit": "918f5f96c055ae48d8863d69b140d2f56885d814",
   "accepted_source_commits": [
@@ -76,10 +76,9 @@
   "draft_manifest_file": "/home/kyb/HBFidea/session2/reports/b200_prefix_off_draft_v1_1_manifest.json",
   "heartbeat_observation": "2026-09-25 00:02 CST: both tasks active, no formal queue, M4/core and pipeline in progress; writer per-ID conservation/output-overwrite requirements sent",
   "pending_issues": [
-    "M7 corrected16 approved; pending exact remote replacement receipt and refreshedoff128 selection",
-    "Prefix-on fullmodule accepted; bind128 against correctedM7 off baseline before formal launch",
-    "H100 core prepared; full128 formal bindings next",
-    "All384 base cases plus later adaptiveQPS remain uncompleted; latest snapshot0 fullformal results"
+    "Prefix-on fullmodule accepted; final128 manifest/profile-delta/code-bridge proposals now unblocked by correctedoff128 selection",
+    "H100 core prepared; full128 formalbindings next",
+    "All384 base cases plus adaptiveQPS still uncompleted; latest currentformal complete0; keep monitoring"
   ],
   "integrated_code_commit": "2aa6beeb524aadbe78aeffa11aad6f85550559a9",
   "remote_pilot_review": "reviews/REMOTE_PILOT_INDEPENDENT.json",
@@ -207,21 +206,19 @@
     "pid": 10242,
     "controller_commit": "f12815789b0da5347fadc36d2f57dc2eebe95429",
     "batch_registry": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/queue/batches.json",
-    "batch_count": 11,
+    "batch_count": 12,
     "running_cases": 40,
     "worker_pids_unchanged": true,
     "target_workers": 40,
     "pending_approved_cases": 88,
     "last_handoff_review": "reviews/M6_ADMISSION_HOLD_HANDOFF_REVIEW.json",
-    "registry_sha256": "5db4cc90996cbf353a69253dd3dc5f23bb8dd2011155c6147831544f592080b5",
-    "latest_registration_review": "reviews/A1_REGISTRATION_LIVE_REVIEW.json",
+    "registry_sha256": "b4b7a20d2d2d741e578a74c096f9c55aee63c7e06f70758f13dc2f062a4d636f",
+    "latest_registration_review": "reviews/M7_REPLACEMENT_LIVE_INDEPENDENT_REVIEW.json",
     "initial_reservation_bytes": 4000000000,
-    "admission_hold_runkey_count": 16,
-    "admission_hold_sha256": "d9e9d7f0b3513cd5efde7844cb2f3bfe8e8039ec7b14bb454594bb07e955bdde",
-    "held_models": [
-      "M7"
-    ],
-    "runnable_pending_cases_at_hold": 72
+    "admission_hold_runkey_count": 0,
+    "admission_hold_sha256": "3f1f2393ae3ddcdd69977e92b6b9933e68b310cedbcb0bc60217a0bace8ef68a",
+    "held_models": [],
+    "runnable_pending_cases_at_hold": 88
   },
   "formal_batches": [
     {
@@ -364,7 +361,7 @@
         "b200-off-p3-m7-a2-traceb-q4",
         "b200-off-p3-m7-a3-traceb-q4"
       ],
-      "state": "all8_pending_registered_P3",
+      "state": "superseded_unstarted_all8_by540f670",
       "priority": 3
     },
     {
@@ -460,7 +457,13 @@
       "priority_counts": {
         "P2": 24,
         "P3": 8
-      }
+      },
+      "superseded_only_M7_case_ids": [
+        "b200-off-p3-m7-a0-tracea-q4",
+        "b200-off-p3-m7-a0-thinking-q4",
+        "b200-off-p3-m7-a0-coder-q4",
+        "b200-off-p3-m7-a0-traceb-q4"
+      ]
     },
     {
       "models": [
@@ -515,7 +518,47 @@
       "priority_counts": {
         "P2": 24,
         "P3": 8
-      }
+      },
+      "superseded_only_M7_case_ids": [
+        "b200-off-p3-m7-a1-tracea-q4",
+        "b200-off-p3-m7-a1-thinking-q4",
+        "b200-off-p3-m7-a1-coder-q4",
+        "b200-off-p3-m7-a1-traceb-q4"
+      ]
+    },
+    {
+      "models": [
+        "M7"
+      ],
+      "architectures": [
+        "A0",
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "approval": "approvals/m7_prefix_off_540f670_bin_fix.json",
+      "code_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+      "manifest_file_sha256": "e9af88513f2f8f756c37f6e268c94f906cdcf3a4c0d11dba7f26bb661e9b6e66",
+      "allowed_case_ids": [
+        "b200-off-p3-m7-a0-tracea-q4",
+        "b200-off-p3-m7-a1-tracea-q4",
+        "b200-off-p3-m7-a2-tracea-q4",
+        "b200-off-p3-m7-a3-tracea-q4",
+        "b200-off-p3-m7-a0-thinking-q4",
+        "b200-off-p3-m7-a1-thinking-q4",
+        "b200-off-p3-m7-a2-thinking-q4",
+        "b200-off-p3-m7-a3-thinking-q4",
+        "b200-off-p3-m7-a0-coder-q4",
+        "b200-off-p3-m7-a1-coder-q4",
+        "b200-off-p3-m7-a2-coder-q4",
+        "b200-off-p3-m7-a3-coder-q4",
+        "b200-off-p3-m7-a0-traceb-q4",
+        "b200-off-p3-m7-a1-traceb-q4",
+        "b200-off-p3-m7-a2-traceb-q4",
+        "b200-off-p3-m7-a3-traceb-q4"
+      ],
+      "state": "registered16_pending_corrected",
+      "priority": 3
     }
   ],
   "logical_approved_cases": 128,
@@ -813,16 +856,17 @@
     "next": "QPS workload summary and adaptive selection preparation, no sweep launch"
   },
   "M7_correction": {
-    "status": "corrected16_approved_wait_registration_receipt",
+    "status": "registered_old16_retired_hold_cleared_manager_live_verified",
     "review": "reviews/M7_AND_PREFIX_CORE_INTEGRATED_REVIEW.json",
     "counterexample": "reviews/M7_INT4_BIN_SCOPE_COUNTEREXAMPLE.json",
-    "held_old_cases": 16,
+    "held_old_cases": 0,
     "old_cases_never_started": true,
-    "on_old_selection_requires_replacement": true,
+    "on_old_selection_requires_replacement": false,
     "approval": "approvals/m7_prefix_off_540f670_bin_fix.json",
     "code_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
     "manifest_sha256": "e9af88513f2f8f756c37f6e268c94f906cdcf3a4c0d11dba7f26bb661e9b6e66",
-    "replacement_review": "reviews/M7_CORRECTED_16CASE_INDEPENDENT_REVIEW.json"
+    "replacement_review": "reviews/M7_CORRECTED_16CASE_INDEPENDENT_REVIEW.json",
+    "live_review": "reviews/M7_REPLACEMENT_LIVE_INDEPENDENT_REVIEW.json"
   },
   "latest_user_qps_discussion": {
     "plan": "QPS_STRATEGY.md",
@@ -838,35 +882,31 @@
     "continuous_self_audited_parallel_development": true
   },
   "latest_compact_live_snapshot": {
-    "captured_epoch_s": 1790317738.7980723,
-    "pid": 10242,
-    "registered_current_cases": 128,
+    "captured_epoch_s": 1790319242.2632527,
+    "registry_sha256": "b4b7a20d2d2d741e578a74c096f9c55aee63c7e06f70758f13dc2f062a4d636f",
+    "batch_count": 12,
+    "hold_sha256": "3f1f2393ae3ddcdd69977e92b6b9933e68b310cedbcb0bc60217a0bace8ef68a",
+    "held_count": 0,
     "states": {
       "running": 40,
       "pending": 88
     },
-    "by_model_state": {
-      "M4:running": 8,
-      "M1:running": 8,
-      "M2:running": 8,
-      "M3:running": 8,
-      "M5:running": 8,
-      "M7:pending": 16,
-      "M8:pending": 16,
-      "M6:pending": 16,
-      "M1:pending": 8,
-      "M2:pending": 8,
-      "M3:pending": 8,
-      "M4:pending": 8,
-      "M5:pending": 8
-    },
-    "held_keys": 16,
-    "new_terminal": [],
-    "worker_rss_bytes": 116261593088,
-    "memory_available_bytes": 127852519424,
-    "home_free_bytes": 102064324608,
-    "cpu_busy_pct": 77.20545838939074,
-    "io_wait_pct": 0.0,
-    "max_progress_age_s": 202.8420214653015
-  }
+    "current_case_count": 128,
+    "old_m7_retired_count": 16,
+    "old_worker_identity_preserved_count": 40,
+    "rss_bytes": 116980174848,
+    "memory_available_bytes": 127143968768,
+    "home_free_bytes": 101309161472,
+    "max_progress_age_s": 174.09778928756714,
+    "terminal_current_cases": []
+  },
+  "prefix_off_selection": {
+    "review": "reviews/PREFIX_OFF_SELECTION_REVIEW_M7_540.json",
+    "review_id": "prefix-off-authoritative-selection-20260925-02-m7-corrected",
+    "inventory": "reviews/prefix_off_128_registration_inventory_m7_540.json",
+    "inventory_sha256": "5d0d206102388c426dc87891f0aa8977a76e1f6ed545733069e34fd63e64b56d",
+    "current_count": 128,
+    "historical_superseded_count": 32
+  },
+  "M7_corrected_code_bridge": "reviews/M7_CORRECTED_VERSION_BRIDGE_REVIEW.json"
 }

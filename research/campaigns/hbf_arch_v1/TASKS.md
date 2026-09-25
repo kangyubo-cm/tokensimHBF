@@ -5,7 +5,7 @@
 ## 正式运行
 
 - 首轮B200八卡、节点总4QPS、prefix-off128逻辑格全部曾登记。最新一次实际快照：40运行、88排队、0完整正式成功/新失败；运行的是M1–M5各8个A2/A3。M6已具备配置和批准，但尚未启动；不能把建好配置叫跑到M6。
-- 排队中M7旧16为held/attempt0。共性INT4跨内部bin解包漏计已修，新16 exact540f670已批准，manifest e9af88513f2f8f756c37f6e268c94f906cdcf3a4c0d11dba7f26bb661e9b6e66，approval m7_prefix_off_540f670_bin_fix.json。session2正在远端核验/登记新16，再精确退休旧16；收到收据前不写成已完成替换。
+- M7旧16已全部按未启动历史退休并清除hold，共性INT4跨内部bin解包漏计已修；新16 exact540f670已登记并经经理现场复核，manifest e9af88513f2f8f756c37f6e268c94f906cdcf3a4c0d11dba7f26bb661e9b6e66，approval m7_prefix_off_540f670_bin_fix.json。40原worker身份/attempt/输出保持，未信号或重启；新16正常pending，当前hold0。
 - 原始M7 traceA row24577完整556输入/11输出/11步已双重检查；首prefill两内部bin、60 MoE层每bin正成本、8rank有限2MiB片段，实际near峰41,941,192B<40MiB。不是完整trace结果或新硬件精度证明。
 - 其他112科学版本保持；M3旧7e、M6旧792是未启动退休历史，不重新调度。8个历史M4失败和所有非正式pilot不计入当前128完成数。
 - 唯一dispatcher PID10242/f128157，40单线程worker。所有服务器文件/home/kyb/HBFidea；RAM预算192GB、hostfree48GB、home20GiB底线。无驱动/他人任务/HBFstudy修改。
@@ -13,8 +13,8 @@
 ## 并行分工
 
 - session1：CPU共享模板模块9526102已经理接受并集成918f5f9；3项独立检查通过，整数/文本一致，浮点差<=1e-12s。仅供未来版本；不热改/重启当前case。接着准备QPS trace负载摘要、request batch与token batch分析、候选点选择接口，不启动新扫描。
-- session2：先按已批准条件完成M7 exact16替换并提交一次收据/新off128库存；继而完成prefix-on128准确版本/配置绑定和H100128后续配置，负责唯一队列及完整结果自查。M7 off保留afafe核心，新prefix/H100可使用已接受CPU优化，避免反复重绑M7。
-- manager：集中审阅完整模块、配置批次和新完整结果，复用未变证据；不增设无关审批。M7替换后更新真实off128 selection，再集中签发on配对review/approval；控制器phase-order升级草稿已过时，须绑定新registry/holds且保留worker。
+- session2：M7 exact16替换及实际off128选择已通过经理复核；继续完成prefix-on128准确版本/配置绑定和H100128后续配置，负责唯一队列及完整结果自查。M7 off保留afafe核心，新prefix/H100可使用已接受CPU优化，避免反复重绑M7。
+- manager：集中审阅完整模块、配置批次和新完整结果，复用未变证据；不增设无关审批。真实off128 selection已更新为PREFIX_OFF_SELECTION_REVIEW_M7_540.json，集中签发最终on配对review/approval；控制器phase-order升级草稿已过时，须绑定新registry/holds且保留worker。
 - 本机总4核心：session1 CPU0/2，session2 CPU4/6；manager复用同池。OMP/BLAS单线程。服务器在算时继续后续开发，不空等。
 
 ## 已具备、不要重做的证据
@@ -28,10 +28,12 @@
 ## 必须完成
 
 - [ ] B200 prefix-off128完整运行并session自查+manager复核；先48新模型HBF、再48传统存储、32空白模型。
-- [ ] M7替换收据/真实off128选择更新；其他112不动。
+- [x] M7替换收据/真实off128选择更新；其他112不动。
 - [ ] B200 prefix-on完整状态配对128，绑定实际off版本并声明整体prefix策略变化，不当作纯命中率单因素。
 - [ ] H100 prefix-off单档128，用相同通信与绝对QPS做平台对照。
 - [ ] 原十档QPS保留候选，按照QPS_STRATEGY.md先粗筛后补拐点，不立即全扫；缓冲等必要敏感性仍保留后续。
 - [ ] 所有完整case双重结果复核、异常分析和科研报告，不能把模型通过小fixture视为新硬件已5%校准。
 
 基础范围384格，后续QPS数量随覆盖情况明确记录。tokensimhbf-40每小时监看保持ACTIVE，旧tokensimhbf暂停；全部承诺范围完成或用户明确停止后才能结束监看。
+
+当前配对身份以新inventory SHA5d0d2061...为准；旧9dc清单和旧selection仅历史。M7新off540→当前core四架构cold8/warm1桥4/4通过，复用而不重跑。现场RSS约117.0GB、MemAvailable127.1GB、home101.3GB，40个progress均更新；无完整正式结果。
