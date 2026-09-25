@@ -14,6 +14,7 @@ from .prefix_actual import (ACTUAL_TEMPLATE_VERSION, POLICY_COMPARISON_SCOPE)
 from .prefix_formal import (PREFIX_ON_PHASE, PREFIX_ON_SCHEMA_VERSION,
                             validate_prefix_on_case, validate_prefix_on_manifest)
 from .prefix_pair import SNAPSHOT_SUPPORTED
+from .capacity_outcome import build_declaration
 
 PROFILE_BY_ARCH = {
     "A0": "a0_b200_hbm_resident_prefix_on_v1.json",
@@ -39,12 +40,25 @@ def build_prefix_on_manifest(
     runtime_review_file: Path, ready: bool = False,
     profile_delta_review_file: Path | None = None,
     code_bridge_review_file: Path | None = None,
+    h100_index_sha256: str | None = None,
 ) -> dict[str, Any]:
     code_root = code_root.resolve(strict=True)
     data = code_root / "tokensim-hbf/data"
     template = _read(Path(pending_template_file))
     if template.get("schema_version") != ACTUAL_TEMPLATE_VERSION or len(template.get("cases") or ()) != 128:
         raise ValueError("expected the manager-selected actual-off 128 pending template")
+    platforms = {case.get("architecture", {}).get("platform") for case in template["cases"]}
+    if len(platforms) != 1 or next(iter(platforms)) not in {"B200", "H100"}:
+        raise ValueError("prefix-on template mixes or omits GPU platform")
+    platform = next(iter(platforms))
+    if template.get("phase") != f"{platform.lower()}_prefix_on_pending_actual_off_v1":
+        raise ValueError("prefix-on template phase differs from selected platform")
+    h100_index = None
+    if platform == "H100":
+        index_file = code_root / "research/hbf_campaign/profiles/h100_core_pair_bindings_v1.json"
+        if not h100_index_sha256 or _sha(index_file) != h100_index_sha256:
+            raise ValueError("H100 on needs exact manager-accepted core pair binding index")
+        h100_index = _read(index_file)
     if (template.get("source_off_inventory_file_sha256") != _sha(Path(off_inventory_file))
             or template.get("off_selection_review_file_sha256")
             != _sha(Path(off_selection_review_file))):
@@ -63,6 +77,11 @@ def build_prefix_on_manifest(
     roster = code_root / "research/hbf_campaign/profiles/model_roster_v1_1.json"
     arch_default = code_root / "research/hbf_campaign/profiles/b200_architectures_v1.json"
     arch_a1 = code_root / "research/hbf_campaign/profiles/b200_architectures_v1_a1_cm7v.json"
+    if h100_index is not None:
+        arch_default = code_root / h100_index["architecture_catalog_file"]
+        arch_a1 = arch_default
+        if _sha(arch_default) != h100_index["architecture_catalog_sha256"]:
+            raise ValueError("H100 architecture catalog differs from accepted index")
     fabric_spec = code_root / "research/hbf_campaign/profiles/common_fabric_v1.json"
     fabric_profile = data / "topologies/common_fabric_v1.yaml"
     roster_data = _read(roster)
@@ -99,10 +118,35 @@ def build_prefix_on_manifest(
         device_file = data / "devices" / Path(case["architecture"]["profile_file"]).name
         psla_file = data / "psla/hbf_arch_v1" / Path(case["runtime"]["model_psla_file"]).name
         cluster_file = data / "clusters/hbf_arch_v1" / Path(case["runtime"]["cluster_file"]).name
-        memory_file = data / "memory_systems/hbf_arch_v1" / PROFILE_BY_ARCH[aid]
-        ledger_file = (code_root / "research/hbf_campaign/profiles/prefix_on_residency"
-                       / f"{mid.lower()}_{aid.lower()}_prefix_on_residency.json")
+        if h100_index is None:
+            memory_file = data / "memory_systems/hbf_arch_v1" / PROFILE_BY_ARCH[aid]
+            ledger_file = (code_root / "research/hbf_campaign/profiles/prefix_on_residency"
+                           / f"{mid.lower()}_{aid.lower()}_prefix_on_residency.json")
+        else:
+            pair = h100_index["pairs"][f"{mid}:{aid}"]
+            arch_entry = h100_index["architectures"][aid]
+            memory_file = code_root / arch_entry["prefix_on_memory_profile_file"]
+            ledger_file = code_root / pair["prefix_on_overlay_file"]
+            for path, expected in (
+                (model_file, h100_index["models"][mid]["model_profile_sha256"]),
+                (device_file, arch_entry["device_sha256"]),
+                (psla_file, h100_index["models"][mid]["psla_sha256"]),
+                (cluster_file, pair["cluster_sha256"]),
+                (memory_file, arch_entry["prefix_on_memory_profile_sha256"]),
+                (ledger_file, pair["prefix_on_overlay_sha256"]),
+            ):
+                if _sha(path) != expected:
+                    raise ValueError(f"{mid}:{aid} H100 accepted on asset SHA differs: {path}")
+            if (source["runtime"]["memory_system_profile_sha256"]
+                    != arch_entry["prefix_off_memory_profile_sha256"]
+                    or source["tensor_residency_ledger"]["sha256"]
+                    != pair["prefix_off_ledger_sha256"]):
+                raise ValueError(f"{mid}:{aid} H100 selected off asset differs from accepted index")
         ledger = _read(ledger_file)
+        tile_limits = {rank.get("on_internal_token_tile_limit")
+                       for rank in ledger["ranks"]} if h100_index is not None else set()
+        if h100_index is not None and len(tile_limits) != 1:
+            raise ValueError(f"{mid}:{aid} H100 per-rank on tile limits differ")
         off_catalog_sha = source["architecture"]["approved_spec_sha256"]
         if off_catalog_sha == _sha(arch_a1):
             catalog, approved_arch = arch_a1, arch_data["A1"]
@@ -155,6 +199,14 @@ def build_prefix_on_manifest(
             "file": str(ledger_file), "sha256": _sha(ledger_file)
         }
         case["code"] = {"commit": commit, "dirty": dirty, "root": str(code_root)}
+        if source.get("expected_capacity_preflight"):
+            review_file = code_root / (
+                "research/campaigns/hbf_arch_v1/reviews/"
+                "H100_M7_A0_CAPACITY_INDEPENDENT_REVIEW.json"
+            )
+            case["expected_capacity_preflight"] = build_declaration(
+                case, review_content_file=review_file,
+            )
         if (case["model"]["profile_sha256"] != source["model"]["profile_sha256"]
                 or case["model"]["approved_spec"] != source["model"]["approved_spec"]
                 or case["architecture"]["spec"] != source["architecture"]["spec"]
@@ -231,7 +283,10 @@ def build_prefix_on_manifest(
             "prefix_kv_block_tokens": 16,
             "snapshot_boundary_tokens": 16,
             "internal_token_tile_policy": ledger["internal_token_tile_policy"],
-            "internal_token_tile_limit_tokens": ledger["internal_token_tile_limit_tokens"],
+            "internal_token_tile_limit_tokens": (
+                ledger["internal_token_tile_limit_tokens"] if h100_index is None else
+                next(iter(tile_limits))
+            ),
             "content_based_state_placement": True,
             "snapshot_write_read_cost_status": "analytical_modeled",
             "snapshot_quota_bytes_per_rank": ledger["effective_snapshot_quota_bytes_per_rank"],
@@ -284,7 +339,7 @@ def build_prefix_on_manifest(
     result = {
         "schema_version": PREFIX_ON_SCHEMA_VERSION,
         "campaign_id": "hbf_arch_v1",
-        "phase": PREFIX_ON_PHASE,
+        "phase": (PREFIX_ON_PHASE if platform == "B200" else "h100_prefix_on_v1"),
         "comparison_interpretation": POLICY_COMPARISON_SCOPE,
         "source_off_inventory_file": str(off_inventory_file),
         "source_off_inventory_file_sha256": _sha(Path(off_inventory_file)),
@@ -353,6 +408,7 @@ def main() -> None:
     parser.add_argument("--ready", action="store_true")
     parser.add_argument("--profile-delta-review", type=Path)
     parser.add_argument("--code-bridge-review", type=Path)
+    parser.add_argument("--h100-index-sha256")
     args = parser.parse_args()
     manifest = build_prefix_on_manifest(
         pending_template_file=args.template, code_root=args.code_root,
@@ -361,6 +417,7 @@ def main() -> None:
         runtime_review_file=args.runtime_review,
         ready=args.ready, profile_delta_review_file=args.profile_delta_review,
         code_bridge_review_file=args.code_bridge_review,
+        h100_index_sha256=args.h100_index_sha256,
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
