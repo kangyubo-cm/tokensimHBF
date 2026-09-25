@@ -122,6 +122,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         self.stats.update({
             "logical_kv_read_bytes": 0, "logical_kv_write_bytes": 0,
             "active_expert_union_sum": 0,
+            "int4_w4a16_dequant_fragment_consumptions": 0,
         })
 
     def _weight_tiles(self):
@@ -402,6 +403,17 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         self._step_phase = next(iter(kinds)) if len(kinds) == 1 else "mixed"
         self._step_resources = {}
         bins = self._token_bins(requests, self._max_token_tile())
+        dequant_totals_us = [
+            sum(budget.get("ffn_expert_dequant_us_by_bin", ()))
+            for budget in layer_phase_budget_us
+        ]
+        for layer, budget in enumerate(layer_phase_budget_us):
+            schedule = budget.get("ffn_expert_dequant_us_by_bin", ())
+            if schedule and (len(schedule) != len(bins)
+                             or len(budget.get("ffn_expert_dequant_active_by_bin", ())) != len(bins)
+                             or len(budget.get("ffn_expert_dequant_fragments_by_bin", ())) != len(bins)
+                             or dequant_totals_us[layer] > budget["ffn_expert_us"] + 1e-7):
+                raise ConfigurationError(f"invalid INT4 token-bin dequant schedule at layer {layer}")
         sample_bins = [any(
             not req.is_prefill or position + count >= req.context_len
             for req, count, position in members
@@ -413,8 +425,11 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         before_write = self.stats["physical_page_write_bytes"]
         self.stats["steps"] += 1
         self.stats["internal_token_tiles"] += len(bins)
+        fragments_before = self.stats["int4_w4a16_dequant_fragment_consumptions"]
         observed_experts: dict[int, set[int]] = defaultdict(set)
-        for (members, token_count), samples in zip(bins, sample_bins):
+        for bin_index, ((members, token_count), samples) in enumerate(
+            zip(bins, sample_bins)
+        ):
             token_fraction = token_count / total_tokens
             cursor = self._shrink_for_tile(token_count, cursor)
             cursor, embedding_bytes = self._transfer_embedding_batch(members, cursor)
@@ -476,9 +491,22 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                     active = sorted(histogram)
                     observed_experts[layer].update(active)
                     self.stats["active_expert_union_sum"] += len(active)
+                    dequant_schedule = budget.get("ffn_expert_dequant_us_by_bin", ())
+                    if dequant_schedule:
+                        if len(active) != budget["ffn_expert_dequant_active_by_bin"][bin_index]:
+                            raise ConfigurationError("backend/memory INT4 token-bin expert union differs")
+                        self.stats["int4_w4a16_dequant_fragment_consumptions"] += (
+                            budget["ffn_expert_dequant_fragments_by_bin"][bin_index]
+                        )
+                        expert_budget_s = (
+                            (budget["ffn_expert_us"] - dequant_totals_us[layer])
+                            * token_fraction
+                            + dequant_schedule[bin_index]
+                        ) * 1e-6
+                    else:
+                        expert_budget_s = budget["ffn_expert_us"] * token_fraction * 1e-6
                     cursor = self._run_experts(
-                        layer, active, cursor,
-                        budget["ffn_expert_us"] * token_fraction * 1e-6,
+                        layer, active, cursor, expert_budget_s,
                     )
                 else:
                     cursor = self._run_fixed_stage(
@@ -526,6 +554,9 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             str(layer): len(ids) for layer, ids in observed_experts.items()
         }
         result["kv_cache_tile_tokens"] = self.kv_tile_tokens
+        result["int4_w4a16_dequant_fragment_consumptions"] = (
+            self.stats["int4_w4a16_dequant_fragment_consumptions"] - fragments_before
+        )
         return result
 
     def release_request(self, request_id: int) -> None:
@@ -732,6 +763,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                 "dirty_writeback": "none", "source_id": self.profile.source_id,
                 "evidence_grade": "D",
             })
+        rows.extend(self._dequant_workspace_ledger_rows(rank_id))
         return {
             "schema_version": "hbf-residency-v1",
             "model_id": self.model.model_id,
@@ -743,6 +775,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             "near_cache_capacity_bytes_per_stack": self.near_bytes_per_stack,
             "hbf_controller_sram_capacity_bytes_per_stack": self.profile.controller_sram_bytes_per_stack,
             "hbf_staging_reserved_bytes_per_stack": self.profile.staging_reserved_bytes_per_stack,
+            "w4a16_dequant_workspace_bytes_per_stack": self.dequant_workspace_bytes_per_stack,
             "maximum_internal_token_tile": self._max_token_tile(),
             "routing": {"mode": self.model.moe.routing.synthetic_mode,
                         "seed": self.model.moe.routing.seed,

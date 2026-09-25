@@ -279,6 +279,99 @@ class H100ArchV1Test(unittest.TestCase):
                 self.assertEqual(result["w4a16_dequant_fragment_consumptions"],
                                  active_total * fragment_per)
 
+    def test_m7_int4_reconsumes_repeated_experts_in_bounded_fragments(self):
+        model = self.context.model("kimi-k2.7-code-int4")
+        parallel = ParallelConfig(tensor_parallel_size=8, data_parallel_size=1)
+        profile = self._profile(2)
+        device = self.context.device(profile.device_id)
+        request = Request(0, 16, 1, block_size=16)
+        request.scheduled_tokens = 16
+        single = build_latency_backend(
+            "analytical", device=device, model=model, parallel_config=parallel,
+        )
+        single.internal_token_tile_limit = 16
+        single.estimate_step_latency([request])
+        split = build_latency_backend(
+            "analytical", device=device, model=model, parallel_config=parallel,
+        )
+        split.internal_token_tile_limit = 8
+        baseline = split.estimate_step_latency([request])
+        self.assertEqual(split.last_step["int4_weight_only_dequant_granularity"],
+                         "internal_token_bin_finite_fragment")
+        self.assertGreater(split.last_step["int4_weight_only_dequant_us"],
+                           single.last_step["int4_weight_only_dequant_us"])
+        packed_per = split.expert_packed_bytes_per_instance
+        scale_per = split.expert_scale_bytes_per_instance
+        fragment_per = math.ceil(packed_per * 4 / (2 << 20))
+        active_total = 0
+        repeated = False
+        for layer in split._step_moe_union:
+            first = set(split.expert_routing.synthetic_histogram_range(
+                request.id, 0, 8, layer,
+            ))
+            second = set(split.expert_routing.synthetic_histogram_range(
+                request.id, 8, 8, layer,
+            ))
+            repeated |= bool(first & second)
+            active_total += len(first) + len(second)
+            row = split.last_step["layer_phase_budget_us"][layer]
+            self.assertEqual(row["ffn_expert_dequant_active_by_bin"],
+                             (len(first), len(second)))
+        self.assertTrue(repeated)
+        self.assertAlmostEqual(
+            split.last_step["int4_w4a16_packed_consumed_bytes"],
+            active_total * packed_per, places=4,
+        )
+        self.assertAlmostEqual(
+            split.last_step["int4_w4a16_scale_consumed_bytes"],
+            active_total * scale_per, places=4,
+        )
+        self.assertAlmostEqual(
+            split.last_step["int4_w4a16_unpack_flops"],
+            active_total * packed_per * 4, places=4,
+        )
+        self.assertEqual(split.last_step["int4_w4a16_fragment_consumptions"],
+                         active_total * fragment_per)
+        self.assertAlmostEqual(
+            split.last_step["int4_weight_only_dequant_us"],
+            sum(sum(row["ffn_expert_dequant_us_by_bin"])
+                for row in split.last_step["layer_phase_budget_us"]),
+            places=7,
+        )
+        memory = MLAMoeMemorySystem(
+            profile, model, device, tensor_parallel_size=8, tp_rank=0,
+        )
+        memory._max_token_tile = lambda: 8
+        result = memory.process_step(
+            [request], 0.0, baseline,
+            lm_head_latency_s=split.last_step["lm_head_budget_us"] * 1e-6,
+            expert_ids_by_layer=split.moe_expert_ids_by_layer,
+            layer_phase_budget_us=split.last_step["layer_phase_budget_us"],
+            step_overhead_budget_us=split.last_step["step_overhead_budget_us"],
+        )
+        self.assertEqual(result["int4_w4a16_dequant_fragment_consumptions"],
+                         active_total * fragment_per)
+
+    def test_moe_ledgers_include_the_reserved_dequant_fragment(self):
+        profile = self._profile(2)
+        device = self.context.device(profile.device_id)
+        for model_id, tp, cls in (
+            ("deepseek-v4-flash-fp4", 4, SparseMoeMemorySystem),
+            ("deepseek-v4.1-flash-fp4", 8, CEDEngramMemorySystem),
+            ("kimi-k2.7-code-int4", 8, MLAMoeMemorySystem),
+        ):
+            with self.subTest(model=model_id):
+                system = cls(profile, self.context.model(model_id), device,
+                             tensor_parallel_size=tp, tp_rank=0)
+                ledger = system.residency_ledger(0)
+                rows = [row for row in ledger["rows"]
+                        if row["tensor_class"] == "weight_only_dequant_workspace"]
+                self.assertEqual(len(rows), profile.stacks)
+                self.assertTrue(all(row["rank_reserved_bytes_per_stack"] == 2 << 20
+                                    for row in rows))
+                self.assertEqual(ledger["w4a16_dequant_workspace_bytes_per_stack"],
+                                 2 << 20)
+
     def test_all_model_architecture_rank_residencies_fit_the_declared_tiers(self):
         for _, model_id, tp, dp in MODELS:
             model = self.context.model(model_id)

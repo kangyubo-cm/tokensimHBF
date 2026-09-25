@@ -354,6 +354,9 @@ class LLMWorker(Worker):
         if isinstance(self.memory_system, SparseMoeMemorySystem):
             self.latency_backend.internal_token_tile_limit = self.memory_system._max_token_tile()
             self.latency_backend.score_stack_count = self.memory_system.profile.stacks
+        elif (isinstance(self.memory_system, HybridMoeMemorySystem)
+              and hasattr(self.latency_backend, "internal_token_tile_limit")):
+            self.latency_backend.internal_token_tile_limit = self.memory_system._max_token_tile()
         self.owned_expert_ids = (
             self.expert_placement.experts_for_rank(self.rank_info)
             if self.expert_placement is not None

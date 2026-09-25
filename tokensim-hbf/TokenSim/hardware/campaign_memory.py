@@ -1182,6 +1182,23 @@ class HbfSramMemorySystem:
             "activation_schedule": self.profile.activation_schedule,
         }
 
+    def _dequant_workspace_ledger_rows(self, rank_id: int) -> list[dict[str, Any]]:
+        if not self.dequant_workspace_bytes_per_stack:
+            return []
+        return [{
+            "rank_id": rank_id, "tensor_class": "weight_only_dequant_workspace",
+            "tensor": f"stack_{stack}_fused_W4A16_fragment",
+            "global_stored_bytes": None,
+            "rank_reserved_bytes_per_stack": self.dequant_workspace_bytes_per_stack,
+            "multiplicity": "one_per_backing_device",
+            "tp_rule": "local", "pp_rule": "local",
+            "backing_tier": None,
+            "cache_tier": ("hbm_workspace" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"}
+                           else "controller_sram_stack"),
+            "live_interval": "one_expert_weight_fragment_before_tensor_core_use",
+            "source_id": "w4a16-fragment-research-assumption", "evidence_grade": "D",
+        } for stack in range(self.profile.stacks)]
+
     def residency_ledger(self, rank_id: int) -> dict[str, Any]:
         """Machine-readable tensor placement and minimum live working set."""
         rows: list[dict[str, Any]] = []
@@ -1273,20 +1290,7 @@ class HbfSramMemorySystem:
                 "dirty_writeback": "none",
                 "source_id": self.profile.source_id, "evidence_grade": "D",
             })
-            if self.dequant_workspace_bytes_per_stack:
-                rows.append({
-                    "rank_id": rank_id, "tensor_class": "weight_only_dequant_workspace",
-                    "tensor": f"stack_{stack}_fused_W4A16_fragment",
-                    "global_stored_bytes": None,
-                    "rank_reserved_bytes_per_stack": self.dequant_workspace_bytes_per_stack,
-                    "multiplicity": "one_per_backing_device",
-                    "tp_rule": "local", "pp_rule": "local",
-                    "backing_tier": None,
-                    "cache_tier": ("hbm_workspace" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"}
-                                   else "controller_sram_stack"),
-                    "live_interval": "one_expert_weight_fragment_before_tensor_core_use",
-                    "source_id": "h100-w4a16-research-assumption", "evidence_grade": "D",
-                })
+        rows.extend(self._dequant_workspace_ledger_rows(rank_id))
         return {
             "schema_version": "hbf-residency-v1",
             "model_id": self.model.model_id,
