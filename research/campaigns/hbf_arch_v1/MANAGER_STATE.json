@@ -820,7 +820,7 @@
     }
   },
   "runtime_deadline_check": {
-    "status": "reopened_concrete_validator_false_timeout_confirmed",
+    "status": "controller_code_accepted_operational_handoff_approved_wait_receipt",
     "old_controller": "5708ce080d2b319aa7a23573e2dee62574d4e151",
     "old_pid": 520164,
     "finding": "Old progress event timestamps do not advance during output validation; totalage>86400 plus stale>900 auto-signals an active validator. Prior closed-no-change conclusion did not cover this stage.",
@@ -828,7 +828,8 @@
     "action": "Formal stale workers alert only; retain pilot timeouts. Await exact manager-approved controller-only handoff preserving workers.",
     "tests": 10,
     "science_worker_changes": false,
-    "source_evidence": "/home/kyb/HBFidea/session2/reports/m4_a3_validation_watchdog_preflight_20260925.json"
+    "source_evidence": "/home/kyb/HBFidea/session2/reports/m4_a3_validation_watchdog_preflight_20260925.json",
+    "operational_approval": "approvals/dispatcher_formal_watchdog_alert_only_a1ff.json"
   },
   "monitor_automation": {
     "active_id": "tokensimhbf-40",
