@@ -1,0 +1,27 @@
+{
+  "schema_version": "hbf-manager-review-v1",
+  "status": "accepted_controller_code_wait_operational_handoff",
+  "controller_commit": "a1ff9f6b97ac20966b8799f28326dbc1941c63b2",
+  "base": "5708ce080d2b319aa7a23573e2dee62574d4e151",
+  "changes": [
+    "formal stale event progress becomes alert only, never automatic signal",
+    "structured heartbeat stale_worker_policy andstale_worker_alerts",
+    "pilot TERM/KILL preserved"
+  ],
+  "unchanged": [
+    "science code and bindings",
+    "finite resources andtraffic",
+    "worker processes/attempt/output",
+    "natural dead-worker recovery andPID identity checks",
+    "admission budgets andphaseorder"
+  ],
+  "target_base_tests": {
+    "total": 10,
+    "passed": 10,
+    "evidence": "/home/kyb/HBFidea/manager/tmp/formal_watchdog_exact_base_tests.log"
+  },
+  "new_test": "stale >24h completedengine validation andslow simulation preserveformalworker/DB identity; expose heartbeat alert andclearonfreshprogress; pilot stillTERM thenKILL",
+  "deployment_owner": "session2",
+  "worker_signals_allowed": false,
+  "remaining": "Exact controller identity/approval/script handoff andlive before-after preservation check"
+}
