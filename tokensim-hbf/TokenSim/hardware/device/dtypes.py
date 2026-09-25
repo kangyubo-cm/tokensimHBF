@@ -36,6 +36,9 @@ _DTYPE_ALIASES = {
     # E2M1 packed FP4 weights with FP8 activations: use the FP8 throughput
     # ceiling unless a measured W4A8 kernel is supplied.
     "nvfp4_a8": "nvfp4_a8",
+    # Keep the same packed FP4 checkpoint bytes while dequantizing weight
+    # fragments for 16-bit tensor-core math on GPUs without native FP4.
+    "nvfp4_wo": "nvfp4_wo",
     # 4-bit weights with fp8 activations (TRT-LLM w4a8 AWQ / FP8 kernels).
     "int4_a8": "int4_a8",
     "w4a8": "int4_a8",
@@ -67,13 +70,15 @@ _DTYPE_BYTES = {
     "int4_wo": 0.5,
     "nvfp4": 0.5,
     "nvfp4_a8": 0.5,
+    "nvfp4_wo": 0.5,
     "int4_a8": 0.5,
     "mxfp4": 0.5,
     "mxfp4_wo": 0.5,
 }
 
 # Which peak-compute entry a storage dtype executes on. Weight-only quantized
-# GEMMs dequantize to 16-bit activations and run on the fp16 tensor pipe.
+# GEMMs dequantize fragments for a 16-bit tensor pipe; the FP4 Hopper path
+# uses BF16 activations while the existing INT4 path uses the FP16 peak.
 _COMPUTE_DTYPE = {
     "fp32": "fp32",
     "tf32": "tf32",
@@ -88,6 +93,7 @@ _COMPUTE_DTYPE = {
     "int4_wo": "fp16",
     "nvfp4": "nvfp4",
     "nvfp4_a8": "fp8",
+    "nvfp4_wo": "bf16",
     "int4_a8": "fp8",
     "mxfp4": "nvfp4",
     "mxfp4_wo": "fp16",

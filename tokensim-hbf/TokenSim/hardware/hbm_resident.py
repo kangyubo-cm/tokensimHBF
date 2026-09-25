@@ -111,6 +111,16 @@ class HBMResidentMemorySystem:
             * dtype_bytes(model.activation_dtype)
         )
         self.fixed_workspace_bytes = 0
+        self.dequant_workspace_bytes = (
+            int(device.analytical.get("w4a16_dequant_workspace_bytes_per_stack", 0))
+            if model.module_dtype("routed_expert") in {"nvfp4_a8", "int4_wo"}
+            and ("nvfp4" not in device.peak_compute
+                 or model.module_dtype("routed_expert") == "int4_wo") else 0
+        )
+        self.fixed_workspace_bytes += self.dequant_workspace_bytes
+        self.stats["w4a16_dequant_workspace_reserved_bytes"] = (
+            self.dequant_workspace_bytes
+        )
         if model.sparse_attention is not None:
             sparse = model.sparse_attention
             self.fixed_workspace_bytes += sparse.score_workspace_bytes_per_stack * 8

@@ -67,6 +67,7 @@ class MemorySystemProfile:
     extra_gc_write_amplification: float
     gc_status: str
     hbm_cache_bytes_per_stack: int | None = None
+    hbm_runtime_reserved_bytes_per_stack: int = 0
     hbm_array_read_bytes_per_s: float | None = None
     hbm_array_write_bytes_per_s: float | None = None
     ssd_read_iops_per_stack: float | None = None
@@ -160,6 +161,10 @@ class MemorySystemProfile:
             raise ConfigurationError("staging slot cannot be smaller than a pipeline chunk")
         if self.prefix_snapshot_capacity_bytes_per_rank < 0:
             raise ConfigurationError("prefix snapshot quota cannot be negative")
+        if self.hbm_runtime_reserved_bytes_per_stack < 0:
+            raise ConfigurationError("A1 HBM runtime reserve cannot be negative")
+        if self.hbm_runtime_reserved_bytes_per_stack and self.mode != "hbm_ssd":
+            raise ConfigurationError("A1-only runtime reserve needs the SSD/HBM profile")
         if (self.staging_reserved_bytes_per_stack < 2 * self.weight_tile_bytes
                 + self.staging_slots_per_stack * self.staging_buffer_bytes_per_slot):
             raise ConfigurationError("SRAM reserve must cover double weight tiles and all pipeline chunks")
@@ -167,7 +172,8 @@ class MemorySystemProfile:
                 + self.weight_tile_bytes >= self.controller_sram_bytes_per_stack):
             raise WorkspaceInfeasibleError("no room for even one weight tile beyond staging reserve")
         if (self.mode == "hbm_ssd" and self.staging_reserved_bytes_per_stack
-                + self.weight_tile_bytes >= self.hbm_cache_bytes_per_stack):
+                + self.weight_tile_bytes + self.hbm_runtime_reserved_bytes_per_stack
+                >= self.hbm_cache_bytes_per_stack):
             raise WorkspaceInfeasibleError("A1 HBM has no room beyond DMA and weight staging")
         if self.pipeline_chunk_bytes > self.planes_per_stack * self.page_bytes:
             raise ConfigurationError("pipeline chunk exceeds one plane wave")
@@ -234,7 +240,13 @@ class HbfSramMemorySystem:
         self.model = model
         self.device = device
         self.tp = tensor_parallel_size
-        self.near_bytes_per_stack = near_bytes_per_stack
+        if (profile.mode == "hbm_ssd" and profile.hbm_runtime_reserved_bytes_per_stack
+                and profile.hbm_runtime_reserved_bytes_per_stack * profile.stacks
+                != device.memory_reserved_bytes.value):
+            raise ConfigurationError("A1 HBM runtime reserve differs from the device catalog")
+        self.near_bytes_per_stack = (
+            near_bytes_per_stack - profile.hbm_runtime_reserved_bytes_per_stack
+        )
         media = [
             SSDMedia(
                 f"ssd-drive-{i}", profile.page_bytes, profile.planes_per_stack,
@@ -271,8 +283,8 @@ class HbfSramMemorySystem:
         initial_capacity = (
             profile.controller_sram_bytes_per_stack - profile.staging_reserved_bytes_per_stack
             if profile.mode == "hbf_sram" else
-            profile.hbm_cache_bytes_per_stack - profile.staging_reserved_bytes_per_stack
-            if profile.mode == "hbm_ssd" else profile.hbm_cache_bytes_per_stack
+            self.near_bytes_per_stack - profile.staging_reserved_bytes_per_stack
+            if profile.mode == "hbm_ssd" else self.near_bytes_per_stack
         )
         self.caches = [FiniteLRUCache(initial_capacity) for _ in range(profile.stacks)]
         self.initialized_states: set[tuple[str, int, int]] = set()
@@ -348,7 +360,19 @@ class HbfSramMemorySystem:
         self.prefix_history_delta: dict[tuple[object, str, int], tuple[int, int, int]] = {}
         self._step_resources: dict[tuple[str, str], dict[str, Any]] = {}
         self._step_phase = "unknown"
-        self._current_workspace_bytes_per_stack = profile.staging_reserved_bytes_per_stack
+        self.dequant_workspace_bytes_per_stack = (
+            int(device.analytical.get("w4a16_dequant_workspace_bytes_per_stack", 0))
+            if model.module_dtype("routed_expert") in {"nvfp4_a8", "int4_wo"}
+            and ("nvfp4" not in device.peak_compute
+                 or model.module_dtype("routed_expert") == "int4_wo") else 0
+        )
+        self._current_workspace_bytes_per_stack = (
+            profile.staging_reserved_bytes_per_stack
+            + self.dequant_workspace_bytes_per_stack
+        )
+        self.stats["w4a16_dequant_workspace_reserved_bytes_per_stack"] = (
+            self.dequant_workspace_bytes_per_stack
+        )
         self._extra_workspace_bytes_per_stack = 0
         self.near_occupancy_peak_bytes_per_stack = [0] * profile.stacks
 
@@ -711,10 +735,11 @@ class HbfSramMemorySystem:
         remaining_per_stack = (
             p.controller_sram_bytes_per_stack - p.staging_reserved_bytes_per_stack - p.weight_tile_bytes
             if p.mode == "hbf_sram" else
-            p.hbm_cache_bytes_per_stack - p.staging_reserved_bytes_per_stack - p.weight_tile_bytes
-            if p.mode == "hbm_ssd" else p.hbm_cache_bytes_per_stack - p.weight_tile_bytes
+            self.near_bytes_per_stack - p.staging_reserved_bytes_per_stack - p.weight_tile_bytes
+            if p.mode == "hbm_ssd" else self.near_bytes_per_stack - p.weight_tile_bytes
         )
-        remaining_per_stack -= self._extra_workspace_bytes_per_stack
+        remaining_per_stack -= (self._extra_workspace_bytes_per_stack
+                                + self.dequant_workspace_bytes_per_stack)
         limit = remaining_per_stack * p.stacks // self.activation_workspace_bytes_per_token
         if limit < 1:
             raise WorkspaceInfeasibleError(
@@ -884,7 +909,8 @@ class HbfSramMemorySystem:
             p.staging_reserved_bytes_per_stack + activation_workspace
             if p.mode in {"hbf_sram", "hbm_ssd"} else activation_workspace
         )
-        workspace += self._extra_workspace_bytes_per_stack
+        workspace += (self._extra_workspace_bytes_per_stack
+                      + self.dequant_workspace_bytes_per_stack)
         cache_capacity = self.near_bytes_per_stack - workspace
         if cache_capacity < p.weight_tile_bytes:
             raise WorkspaceInfeasibleError(
@@ -1247,6 +1273,20 @@ class HbfSramMemorySystem:
                 "dirty_writeback": "none",
                 "source_id": self.profile.source_id, "evidence_grade": "D",
             })
+            if self.dequant_workspace_bytes_per_stack:
+                rows.append({
+                    "rank_id": rank_id, "tensor_class": "weight_only_dequant_workspace",
+                    "tensor": f"stack_{stack}_fused_W4A16_fragment",
+                    "global_stored_bytes": None,
+                    "rank_reserved_bytes_per_stack": self.dequant_workspace_bytes_per_stack,
+                    "multiplicity": "one_per_backing_device",
+                    "tp_rule": "local", "pp_rule": "local",
+                    "backing_tier": None,
+                    "cache_tier": ("hbm_workspace" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"}
+                                   else "controller_sram_stack"),
+                    "live_interval": "one_expert_weight_fragment_before_tensor_core_use",
+                    "source_id": "h100-w4a16-research-assumption", "evidence_grade": "D",
+                })
         return {
             "schema_version": "hbf-residency-v1",
             "model_id": self.model.model_id,
@@ -1254,6 +1294,11 @@ class HbfSramMemorySystem:
             "architecture_id": self.profile.architecture_id,
             "rank_id": rank_id,
             "near_capacity_bytes_per_stack": self.near_bytes_per_stack,
+            "raw_near_capacity_bytes_per_stack": (
+                self.profile.controller_sram_bytes_per_stack
+                if self.profile.mode == "hbf_sram" else self.profile.hbm_cache_bytes_per_stack
+            ),
+            "hbm_runtime_reserved_bytes_per_stack": self.profile.hbm_runtime_reserved_bytes_per_stack,
             "controller_sram_capacity_bytes_per_stack": self.profile.controller_sram_bytes_per_stack,
             "near_cache_tier": "hbm" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"} else "controller_sram",
             "backing_tier": self.backing_tier,
@@ -1261,6 +1306,7 @@ class HbfSramMemorySystem:
             "backing_capacity_bytes_per_stack": self.profile.media_capacity_bytes_per_stack,
             "weight_tile_bytes": self.profile.weight_tile_bytes,
             "staging_reserved_bytes_per_stack": self.profile.staging_reserved_bytes_per_stack,
+            "w4a16_dequant_workspace_bytes_per_stack": self.dequant_workspace_bytes_per_stack,
             "minimum_token_tile": 1,
             "maximum_token_tile": self._max_token_tile(),
             "access_assumptions": {

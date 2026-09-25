@@ -1070,10 +1070,19 @@ class LLMEngine(Worker):
                      if worker.cache_config.prefix_caching
                      else "prefix-off configuration"),
                 )
+                if (worker.model_spec.module_dtype("routed_expert") == "nvfp4_a8"
+                        and "nvfp4" not in worker.device.peak_compute):
+                    capabilities += ((
+                        "fp4_weight_only_16bit_execution", "modeled",
+                        "packed FP4 storage is retained; fused grade-D unpack/scale "
+                        "and bounded fragment workspace feed BF16 tensor-core math; "
+                        "the GPU has no native FP4 tensor pipe",
+                    ),)
                 if isinstance(memory, HBMResidentMemorySystem):
                     capabilities += (
                         ("finite_hbm_array", "modeled",
-                         "resident weights, causal request state and activation workspace share one 8 TB/s HBM array and explicit usable capacity"),
+                         f"resident weights, causal request state and activation workspace share one "
+                         f"{memory.profile.array_read_bytes_per_s / 1e12:g} TB/s HBM array and explicit usable capacity"),
                         ("hbm_work_source", "modeled",
                          "analytical per-step operator work bytes provide HBM traffic; memory roof overlaps kernel baseline"),
                     )
@@ -1091,7 +1100,8 @@ class LLMEngine(Worker):
                         ("mla_compressed_latent", "modeled",
                          "576-wide BF16 MLA latent replicated on every TP rank, 70,272 B/token across 61 layers"),
                         ("int4_weight_only_dequant", "modeled",
-                         "grade-D fused unpack/scale cost on FP16 execution path; no measured B200 kernel table"),
+                         f"grade-D fused unpack/scale cost on FP16 execution path; "
+                         f"no measured {worker.device.device_id} kernel table"),
                         ("synthetic_expert_routes", "modeled",
                          "deterministic token-layer uniform top-8; true router choices unavailable"),
                     )

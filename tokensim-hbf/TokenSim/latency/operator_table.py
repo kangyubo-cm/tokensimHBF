@@ -1048,7 +1048,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
                 imbalance = max_load / mean_load
         group_tokens = tokens * self.moe_token_multiplier
         base_key = {
-            "dtype": model.module_dtype("routed_expert"),
+            "dtype": self._routed_expert_execution_dtype(),
             "hidden_size": model.hidden_size,
             "inter_size": model.moe_intermediate_size,
             "top_k": model.moe.num_experts_per_tok,
@@ -1080,6 +1080,9 @@ class OperatorTableLatencyBackend(LatencyBackend):
     def _router_extra_us(self, tokens: int) -> float:
         return 0.0
 
+    def _routed_expert_execution_dtype(self) -> str:
+        return self.model.module_dtype("routed_expert")
+
     def _dense_ffn_extra_us(self, tokens: int, dtype: str, layer_count: int) -> float:
         return 0.0
 
@@ -1105,7 +1108,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
             self._step_moe_union[layer] = active
             self.moe_expert_ids_by_layer[layer] = tuple(sorted(histogram))
             key = {
-                "dtype": model.module_dtype("routed_expert"),
+                "dtype": self._routed_expert_execution_dtype(),
                 "distribution": "uniform",
                 "num_tokens": actual_tokens,
                 "hidden_size": model.hidden_size,

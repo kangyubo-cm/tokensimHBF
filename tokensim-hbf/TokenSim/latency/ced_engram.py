@@ -32,7 +32,7 @@ class CEDEngramLatencyBackend(SparseAttentionLatencyBackend):
                 "pinned_v41_ced_structure_analytical_compact_candidate_selection"
             )
             self.last_step["routed_expert_execution_dtype"] = (
-                self.model.module_dtype("routed_expert")
+                self._routed_expert_execution_dtype()
             )
             self.last_step["engram_bucket_geometry"] = (
                 "official_disjoint_prime_ranges_synthetic_hash_values"

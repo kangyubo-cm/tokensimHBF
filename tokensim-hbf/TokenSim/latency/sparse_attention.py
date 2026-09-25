@@ -39,6 +39,53 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         self.internal_token_tile_limit: int | None = None
         self.score_stack_count = 8  # first-round default; worker sets actual profile stacks
         self.score_comm_schedule: dict[tuple[int, int, int, int, int, int], float] = {}
+        self._w4a16_dequant_us = 0.0
+        self._indexer_fp4_unpack_us = 0.0
+        self._w4a16_packed_per_expert = 0.0
+        self._w4a16_scale_per_expert = 0.0
+        if self._routed_expert_execution_dtype() == "nvfp4_wo":
+            packed = [part for part in self.model.weight_components
+                      if part.access_pattern == "routed_expert"
+                      and part.dtype == "nvfp4" and part.scale_bytes > 0]
+            if len(packed) != 1 or packed[0].tp_partition != "sharded":
+                raise ConfigurationError(
+                    "FP4 weight-only execution needs one packed, TP-sharded expert/scale component"
+                )
+            instances = self.moe_layers_local * self.model.moe.num_experts
+            if instances < 1:
+                raise ConfigurationError("FP4 weight-only execution needs routed experts")
+            scale_rank = packed[0].scale_bytes / self.tp
+            packed_rank = packed[0].rank_stored_bytes(self.tp, 1) - scale_rank
+            self._w4a16_packed_per_expert = packed_rank / instances
+            self._w4a16_scale_per_expert = scale_rank / instances
+
+    def _routed_expert_execution_dtype(self) -> str:
+        source = self.model.module_dtype("routed_expert")
+        if source == "nvfp4_a8" and "nvfp4" not in self.device.peak_compute:
+            return "nvfp4_wo"
+        return source
+
+    def _moe_layers_stratified(self, requests) -> float:
+        baseline_us = super()._moe_layers_stratified(requests)
+        if self._routed_expert_execution_dtype() != "nvfp4_wo":
+            return baseline_us
+        efficiency = max(0.01, float(self.device.analytical.get("memory_efficiency", 0.8)))
+        fp32_peak = self.device.peak_compute_for("fp32").value * efficiency
+        memory_peak = self.device.memory_bandwidth_bytes_per_s.value * efficiency
+        extra_us = 0.0
+        for layer, active in self._step_moe_union.items():
+            packed_bytes = active * self._w4a16_packed_per_expert
+            scale_bytes = active * self._w4a16_scale_per_expert
+            unpack_flops = packed_bytes * 2 * 2  # two 4-bit weights/byte, two scale ops
+            layer_us = max(unpack_flops / fp32_peak,
+                           scale_bytes / memory_peak) * 1e6
+            self._step_moe_cost_us[layer] += layer_us
+            self._step_work["flops"] += unpack_flops
+            extra_us += layer_us
+        self._w4a16_dequant_us = extra_us
+        self.moe_stats.moe_compute_latency += extra_us * 1e-6
+        self.stats.record("fp4_weight_only_dequant", "analytical")
+        return baseline_us + extra_us
 
     def _communication(self, tokens: int, moe_comm_bytes: int) -> float:
         """Source RowParallelLinear/MoE cast their reduction tensors to FP32."""
@@ -150,6 +197,8 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
         self.moe_expert_ids_by_layer = {}
         self._step_moe_cost_us = {}
         self.score_comm_schedule = {}
+        self._w4a16_dequant_us = 0.0
+        self._indexer_fp4_unpack_us = 0.0
         indexer_comm_us_total = 0.0
         engram_comm_us_total = 0.0
         indexer_score_subtiles = 0
@@ -302,15 +351,28 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
                             traffic="state_bytes",
                         )
                     if index_flops:
+                        score_dtype = (
+                            "bf16" if "nvfp4" not in self.device.peak_compute
+                            else "nvfp4"
+                        )
                         indexer_score_us = self._roof_us(
                             flops=index_flops,
                             bytes_=score_cells * (
                                 sparse.indexer_entry_bytes or sparse.indexer_dim * 2
                             ),
-                            dtype="nvfp4", family="sparse_indexer_score",
+                            dtype=score_dtype, family="sparse_indexer_score",
                             launches=len(score_tiles),
                             traffic="kv_bytes",
                         )
+                        if score_dtype == "bf16":
+                            unpack_us = self._roof_us(
+                                flops=index_flops, bytes_=0,
+                                dtype="fp32", family="sparse_indexer_fp4_unpack",
+                                launches=0,
+                            )
+                            indexer_score_us += unpack_us
+                            self._indexer_fp4_unpack_us += unpack_us
+                            category["conversion"] += unpack_us
                     if score_cells:
                         indexer_topk_us = self._roof_us(
                             flops=score_cells * 16,
@@ -415,10 +477,13 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
             category["gemm"] += router_gemm
             category["elementwise"] += router_elem
             ffn_router = router_gemm + router_elem + hc_us / 2
-            expert_quant_us = self._roof_us(
-                flops=padded * self.model.moe.num_experts_per_tok * h * 4,
-                bytes_=padded * self.model.moe.num_experts_per_tok * h * 2,
-                dtype="fp32", family="fp4_activation_pack", launches=1,
+            expert_quant_us = (
+                0.0 if self._routed_expert_execution_dtype() == "nvfp4_wo"
+                else self._roof_us(
+                    flops=padded * self.model.moe.num_experts_per_tok * h * 4,
+                    bytes_=padded * self.model.moe.num_experts_per_tok * h * 2,
+                    dtype="fp32", family="fp4_activation_pack", launches=1,
+                )
             )
             category["conversion"] += expert_quant_us
             shared = (
@@ -536,7 +601,14 @@ class SparseAttentionLatencyBackend(OperatorTableLatencyBackend):
             },
             "sparse_access_source": "pinned_v4_structure_analytical_synthetic_index_and_hash",
             "sparse_selection_policy": sparse.selection_policy,
-            "conversion_status": "grade_D_dynamic_FP8_activation_quant_FP4_pack_BF16_to_FP32_compressor_in_gemm_proxy",
+            "conversion_status": (
+                "grade_D_Hopper_W4A16_fused_FP4_expert_index_unpack_no_expert_FP8_pack"
+                if self._routed_expert_execution_dtype() == "nvfp4_wo" else
+                "grade_D_dynamic_FP8_activation_quant_FP4_pack_BF16_to_FP32_compressor_in_gemm_proxy"
+            ),
+            "routed_expert_execution_dtype": self._routed_expert_execution_dtype(),
+            "fp4_w4a16_dequant_us": self._w4a16_dequant_us,
+            "indexer_fp4_unpack_us": self._indexer_fp4_unpack_us,
             "indexer_score_collective_dtype": "bf16",
             "row_parallel_collective_dtype": "fp32",
             "indexer_score_query_subtiles": indexer_score_subtiles,
