@@ -113,7 +113,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         completed = completed_after - completed_before
         before_live = (ratio if overlap and completed_before else 0) + start % ratio
         after_live = (ratio if overlap and completed_after else 0) + (start + count) % ratio
-        stack = (req_id + layer) % self.profile.stacks
+        stack = self._state_stack(req_id, layer)
         key = (kind, req_id, layer)
         if self.partial_state_live_slots.get(key, 0) != before_live:
             raise ConfigurationError(f"non-causal {kind} partial state for request {req_id} layer {layer}")
@@ -152,7 +152,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
     def _touch_window(self, req_id: int, layer: int, start: int, count: int,
                       cursor: float, budget_s: float) -> float:
         spec = self.sparse
-        stack = (req_id + layer) % self.profile.stacks
+        stack = self._state_stack(req_id, layer)
         key = ("window_kv", req_id, layer)
         before = self.window_valid.get(key, 0)
         expected_before = min(start, spec.window_size)
@@ -193,7 +193,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         if new_groups == old_groups:
             return cursor
         entries_per_tile = self._history_tile_entries(kind, entry_bytes)
-        stack = (req_id + layer) % self.profile.stacks
+        stack = self._state_stack(req_id, layer)
         for tile in range(old_groups // entries_per_tile,
                           (new_groups - 1) // entries_per_tile + 1):
             key = (kind, req_id, layer, tile)
@@ -227,7 +227,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             return self._consume_phase(cursor, score_budget_s, "indexer_score")
         entry_bytes = self.sparse.indexer_entry_bytes or self.sparse.indexer_dim * 2
         per_tile = self._history_tile_entries("indexer_cache", entry_bytes)
-        stack = (req_id + layer) % self.profile.stacks
+        stack = self._state_stack(req_id, layer)
         total_bytes = groups * entry_bytes
         charged_bytes = 0
         charged_budget_s = 0.0
@@ -309,7 +309,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             # owning stack. Random selected reads must use that same stack;
             # spreading them over all eight would invent bandwidth and turn
             # one cold 1 KiB group into eight separate NAND pages.
-            stack = (req_id + layer) % self.profile.stacks
+            stack = self._state_stack(req_id, layer)
             remaining = remote_bytes
             charged_read = 0
             charged_budget_s = 0.0
@@ -724,6 +724,70 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                 "source_id": "compact-selection-research", "evidence_grade": "D",
             })
         return ledger
+
+    def restore_prefix(self, req, key, tokens: int, *, keys=(),
+                       ready_s: float = 0.0) -> tuple[float, list[dict]]:
+        cursor, events = super().restore_prefix(
+            req, key, tokens, keys=keys, ready_s=ready_s,
+        )
+        spec = self.sparse
+        kv_sources = set(spec.actual_kv_source_layers)
+        index_sources = set(spec.actual_index_cache_source_layers)
+
+        def check_history(kind: str, layer: int, ratio: int, owner: int) -> None:
+            covered = 0
+            for block_key in keys:
+                delta = self.prefix_history_delta.get((block_key, kind, layer))
+                if delta is None:
+                    continue
+                source_stack, first, through = delta
+                if source_stack != owner or first != covered or through <= first:
+                    raise ConfigurationError("sparse prefix history moved or has a missing delta")
+                covered = through
+            if covered != tokens // ratio:
+                raise ConfigurationError("sparse prefix history is not fully backed")
+
+        for layer, ratio in enumerate(spec.compress_ratios):
+            stack = self._state_stack(req.id, layer)
+            window = ("window_kv", req.id, layer)
+            self.window_valid[window] = min(tokens, spec.window_size)
+            self._remember(req.id, stack, window)
+            if self.window_valid[window]:
+                location = self.prefix_snapshot_piece_locations.get(
+                    (key, "window_kv", layer)
+                )
+                if location is None or location[0] != stack:
+                    raise ConfigurationError("sparse window lacks its original backing stack")
+                self.prefix_restored_state_keys.add(window)
+                self.prefix_restore_origin[window] = (key, stack)
+            if ratio and layer in kv_sources:
+                check_history("compressed_kv", layer, ratio, stack)
+                self.history_entries[("compressed_kv", req.id, layer)] = tokens // ratio
+            if ratio and layer in index_sources:
+                check_history("indexer_cache", layer, ratio, stack)
+                self.history_entries[("indexer_cache", req.id, layer)] = tokens // ratio
+            if ratio <= 1 or layer not in kv_sources:
+                continue
+            for kind, width, overlap in (
+                ("compressor_state", spec.compressed_dim,
+                 layer in spec.overlap_compressor_layers),
+                ("indexer_compressor_state", spec.indexer_dim, True),
+            ):
+                if kind == "indexer_compressor_state" and layer not in spec.indexer_compressor_layers:
+                    continue
+                live = (ratio if overlap and tokens // ratio else 0) + tokens % ratio
+                if not live:
+                    continue
+                identity = (kind, req.id, layer)
+                location = self.prefix_snapshot_piece_locations.get((key, kind, layer))
+                if location is None or location[0] != stack:
+                    raise ConfigurationError("sparse partial state lacks its backing stack")
+                self.partial_state_live_slots[identity] = live
+                self.sparse_initialized.add(identity)
+                self._remember(req.id, stack, identity)
+                self.prefix_restored_state_keys.add(identity)
+                self.prefix_restore_origin[identity] = (key, stack)
+        return cursor, events
 
     def release_request(self, request_id: int) -> None:
         super().release_request(request_id)

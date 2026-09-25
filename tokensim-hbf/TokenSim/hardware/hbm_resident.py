@@ -12,6 +12,9 @@ from TokenSim.config.cache_config import CacheConfig
 from TokenSim.errors import ConfigurationError, WorkspaceInfeasibleError
 from TokenSim.hardware.device import PRIMARY_TIER, DeviceSpec, dtype_bytes
 from TokenSim.hardware.memory_fabric import SerialResource
+from TokenSim.hardware.prefix_state import (
+    PrefixSnapshotStore, requires_prefix_snapshot, snapshot_layout,
+)
 
 
 @dataclass(frozen=True)
@@ -24,6 +27,7 @@ class HBMResidentProfile:
     array_read_bytes_per_s: float
     array_write_bytes_per_s: float
     initial_weights: str
+    prefix_snapshot_capacity_bytes_per_rank: int = 0
     notes: str = ""
 
     @classmethod
@@ -43,6 +47,8 @@ class HBMResidentProfile:
                 or self.capacity_bytes <= 0 or self.array_read_bytes_per_s <= 0
                 or self.array_write_bytes_per_s <= 0):
             raise ConfigurationError("A0 requires positive resident HBM capacity/read/write service")
+        if self.prefix_snapshot_capacity_bytes_per_rank < 0:
+            raise ConfigurationError("A0 prefix snapshot quota cannot be negative")
         if self.array_read_bytes_per_s != self.array_write_bytes_per_s:
             raise ConfigurationError("A0 first round has one shared HBM read/write array cap")
 
@@ -61,17 +67,24 @@ class HBMResidentMemorySystem:
         self.model = model
         self.device = device
         self.cache_config = cache_config
-        if cache_config.prefix_caching:
-            raise ConfigurationError("A0 prefix-on needs state snapshots before cached tokens can be skipped")
+        self.prefix_snapshot_required = requires_prefix_snapshot(model, cache_config)
+        quota = cache_config.prefix_snapshot_capacity_bytes
+        if cache_config.prefix_caching and self.prefix_snapshot_required and quota <= 0:
+            raise ConfigurationError("A0 prefix-on needs a finite non-KV state snapshot quota")
+        self.prefix_store = PrefixSnapshotStore(quota)
+        self.prefix_active_requests: set[int] = set()
         self.capacity_bytes = profile.capacity_bytes - device.memory_reserved_bytes.value
         self.weight_bytes = math.ceil(cache_config.model_param_size)
         if self.weight_bytes >= self.capacity_bytes:
             raise WorkspaceInfeasibleError("A0 resident weights leave no HBM for request state")
         self.array = SerialResource("hbm-array-shared-bus", profile.array_read_bytes_per_s)
+        self.block_manager = None
         self.request_tokens: dict[int, int] = {}
         self.stats = {"steps": 0, "hbm_logical_read_bytes": 0,
                       "hbm_logical_write_bytes": 0,
                       "kv_persistent_write_bytes": 0,
+                      "prefix_snapshot_write_bytes": 0,
+                      "prefix_snapshot_restores": 0,
                       "peak_resident_bytes": self.weight_bytes,
                       "exposed_stall_s": 0.0}
         c = cache_config
@@ -119,6 +132,70 @@ class HBMResidentMemorySystem:
                 tokens, self.model.kv_cache_dtype, c.stage_layers
             )
         return math.ceil(state)
+
+    def bind_block_manager(self, manager) -> None:
+        self.block_manager = manager
+
+    def has_prefix_snapshot(self, key) -> bool:
+        return not self.prefix_snapshot_required or self.prefix_store.has(key)
+
+    def drop_prefix_snapshot(self, key) -> None:
+        self.prefix_store.drop(key)
+
+    def restore_prefix(self, req, key, tokens: int, *, keys=(),
+                       ready_s: float = 0.0) -> tuple[float, list[dict]]:
+        if req.id in self.request_tokens:
+            raise ConfigurationError("A0 prefix restore must begin a new request residency")
+        if self.prefix_snapshot_required:
+            record = self.prefix_store.get(key)
+            if record is None or record.tokens != tokens:
+                raise ConfigurationError("A0 prefix hit lacks matching state snapshot")
+        # The A0 snapshot resides in HBM. The analytical next-step state
+        # read already traverses the shared HBM array; a separate preload
+        # would charge those same bytes twice.
+        self.request_tokens[req.id] = tokens
+        self.prefix_active_requests.add(req.id)
+        self.stats["prefix_snapshot_restores"] += 1
+        return ready_s, []
+
+    def publish_prefix_step(self, boundaries: list[tuple],
+                            ready_s: float) -> tuple[float, list[dict]]:
+        if not self.prefix_snapshot_required:
+            return ready_s, []
+        cursor = ready_s
+        written = 0
+        busy = wait = 0.0
+        for key, tokens, previous_tokens, _ in boundaries:
+            if self.prefix_store.has(key):
+                self.prefix_store.get(key)
+                continue
+            layout = snapshot_layout(self.model, self.cache_config,
+                                     tokens, previous_tokens)
+            accepted, _ = self.prefix_store.publish(key, layout)
+            if not accepted:
+                continue
+            reservation = self.array.reserve(
+                cursor, logical_bytes=layout.stored_bytes, direction="write"
+            )
+            cursor = reservation.end_s
+            written += layout.stored_bytes
+            busy += reservation.busy_s
+            wait += reservation.queue_wait_s
+        self.stats["prefix_snapshot_write_bytes"] += written
+        if not written:
+            return cursor, []
+        return cursor, [{
+            "resource": self.array.name, "resource_kind": "hbm_array",
+            "tensor_class": "prefix_state_snapshot", "phase": "snapshot_commit",
+            "source_id": self.profile.source_id, "status": "modeled",
+            "evidence_grade": "D", "measurement_semantics": "delta_per_step",
+            "busy_time_semantics": "per_resource",
+            "logical_read_bytes": 0, "logical_write_bytes": written,
+            "physical_read_bytes": 0, "physical_write_bytes": written,
+            "queue_wait_s": wait, "service_busy_s": busy,
+            "exposed_stall_s": None, "occupancy_bytes": self.prefix_store.used_bytes,
+            "capacity_bytes": self.prefix_store.capacity_bytes,
+        }]
 
     def _known_kv_writes(self, transitions: list[tuple[int, int]]) -> dict[str, int]:
         c = self.cache_config
@@ -170,13 +247,25 @@ class HBMResidentMemorySystem:
                 )
             through = int(req.num_computed_tokens) + int(req.step_tokens)
             self.request_tokens[req.id] = through
+            self.prefix_active_requests.add(req.id)
             transitions.append((start, through))
         token_tile = sum(int(req.step_tokens) for req in requests)
-        request_state = sum(self._request_state_bytes(req_id, tokens)
-                            for req_id, tokens in self.request_tokens.items())
+        if self.block_manager is None:
+            kv_resident = sum(tokens * self.cache_config.size_per_token
+                              for tokens in self.request_tokens.values())
+        else:
+            kv_resident = (self.block_manager.unique_resident_kv_blocks()
+                           * self.cache_config.block_size
+                           * self.cache_config.size_per_token)
+        nonblock_state = sum(
+            self._request_state_bytes(req_id, tokens)
+            - tokens * self.cache_config.size_per_token
+            for req_id, tokens in self.request_tokens.items()
+        )
+        request_state = kv_resident + nonblock_state
         workspace = (self.fixed_workspace_bytes
                      + token_tile * self.activation_workspace_bytes_per_token)
-        resident = self.weight_bytes + request_state + workspace
+        resident = self.weight_bytes + request_state + workspace + self.prefix_store.used_bytes
         if resident > self.capacity_bytes:
             raise WorkspaceInfeasibleError(
                 f"A0 resident set {resident} B exceeds usable HBM {self.capacity_bytes} B"
@@ -295,6 +384,7 @@ class HBMResidentMemorySystem:
                             "source_id": self.profile.source_id,
                             "measurement_semantics": "cumulative_snapshot",
                             "counters": {**self.stats,
+                                         "unique_full_kv_resident_bytes": kv_resident,
                                          "hbm_resident_bytes": resident,
                                          "hbm_capacity_bytes": self.capacity_bytes}},
                 "kv_structural_write_bytes": writes,
@@ -303,12 +393,20 @@ class HBMResidentMemorySystem:
 
     def release_request(self, request_id: int) -> None:
         self.request_tokens.pop(request_id, None)
+        self.prefix_active_requests.discard(request_id)
 
     def snapshot(self) -> dict[str, Any]:
         """Cumulative, JSON-safe A0 rank state for final result export."""
         active_state = sum(
             self._request_state_bytes(req_id, tokens)
+            - (tokens * self.cache_config.size_per_token
+               if self.block_manager is not None else 0)
             for req_id, tokens in self.request_tokens.items()
+        )
+        cached_or_active_kv = (
+            self.block_manager.unique_resident_kv_blocks()
+            * self.cache_config.block_size * self.cache_config.size_per_token
+            if self.block_manager is not None else 0
         )
         return {
             **self.stats,
@@ -319,7 +417,13 @@ class HBMResidentMemorySystem:
             "hbm_capacity_bytes": self.capacity_bytes,
             "hbm_resident_weight_bytes": self.weight_bytes,
             "hbm_active_request_state_bytes": active_state,
-            "hbm_current_resident_bytes": self.weight_bytes + active_state,
+            "hbm_cached_or_active_full_kv_bytes": cached_or_active_kv,
+            "prefix_snapshot_used_bytes": self.prefix_store.used_bytes,
+            "prefix_snapshot_capacity_bytes": self.prefix_store.capacity_bytes,
+            "hbm_current_resident_bytes": (
+                self.weight_bytes + active_state + cached_or_active_kv
+                + self.prefix_store.used_bytes
+            ),
             "hbm_array_busy_s": self.array.busy_s,
             "hbm_array_queue_wait_s": self.array.queue_wait_s,
             "hbm_array_total_service_bytes": self.array.logical_bytes,

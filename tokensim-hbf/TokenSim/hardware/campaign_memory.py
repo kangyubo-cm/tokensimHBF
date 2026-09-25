@@ -23,6 +23,9 @@ from TokenSim.errors import ConfigurationError, WorkspaceInfeasibleError
 from TokenSim.hardware.device import DeviceSpec, dtype_bytes
 from TokenSim.hardware.memory_fabric import CacheEntry, FiniteLRUCache, MemoryFabric, PagedMedia
 from TokenSim.hardware.ssd_media import SSDMedia
+from TokenSim.hardware.prefix_state import (
+    PrefixSnapshotStore, requires_prefix_snapshot, snapshot_layout, snapshot_pieces,
+)
 
 
 @dataclass(frozen=True)
@@ -72,6 +75,7 @@ class MemorySystemProfile:
     ssd_io_coalesce_bytes: int | None = None
     ssd_small_io_curve: tuple[dict[str, Any], ...] | None = None
     ssd_small_io_curve_status: str | None = None
+    prefix_snapshot_capacity_bytes_per_rank: int = 0
     notes: str = ""
 
     @classmethod
@@ -154,6 +158,8 @@ class MemorySystemProfile:
             raise ConfigurationError("memory system stacks and tile bytes must be positive")
         if self.staging_buffer_bytes_per_slot < self.pipeline_chunk_bytes:
             raise ConfigurationError("staging slot cannot be smaller than a pipeline chunk")
+        if self.prefix_snapshot_capacity_bytes_per_rank < 0:
+            raise ConfigurationError("prefix snapshot quota cannot be negative")
         if (self.staging_reserved_bytes_per_stack < 2 * self.weight_tile_bytes
                 + self.staging_slots_per_stack * self.staging_buffer_bytes_per_slot):
             raise ConfigurationError("SRAM reserve must cover double weight tiles and all pipeline chunks")
@@ -319,7 +325,24 @@ class HbfSramMemorySystem:
             "exposed_stall_s": 0.0, "workspace_peak_bytes_per_stack": 0,
             "internal_token_tiles": 0, "steps": 0,
             "synthetic_embedding_unique_rows": 0,
+            "prefix_snapshot_write_bytes": 0,
+            "prefix_snapshot_read_bytes": 0,
+            "prefix_snapshot_restores": 0,
         }
+        self.prefix_store = PrefixSnapshotStore(
+            profile.prefix_snapshot_capacity_bytes_per_rank
+        )
+        self.prefix_cache_config = None
+        self.prefix_snapshot_required = False
+        self.prefix_active_requests: set[int] = set()
+        self.prefix_restored_state_keys: set[tuple] = set()
+        self.prefix_restore_origin: dict[tuple, tuple[object, int]] = {}
+        self.prefix_request_root: dict[int, object] = {}
+        self.prefix_request_owner: dict[tuple[int, int], int] = {}
+        self.prefix_snapshot_owner: dict[tuple[object, int], int] = {}
+        self.prefix_snapshot_piece_locations: dict[tuple[object, str, int], tuple] = {}
+        self.prefix_snapshot_piece_index: dict[object, tuple[tuple[str, int], ...]] = {}
+        self.prefix_history_delta: dict[tuple[object, str, int], tuple[int, int, int]] = {}
         self._step_resources: dict[tuple[str, str], dict[str, Any]] = {}
         self._step_phase = "unknown"
         self._current_workspace_bytes_per_stack = profile.staging_reserved_bytes_per_stack
@@ -336,6 +359,197 @@ class HbfSramMemorySystem:
             self.near_occupancy_peak_bytes_per_stack[stack] = max(
                 self.near_occupancy_peak_bytes_per_stack[stack], occupied
             )
+
+    def configure_prefix(self, cache_config) -> None:
+        self.prefix_cache_config = cache_config
+        self.prefix_snapshot_required = requires_prefix_snapshot(self.model, cache_config)
+        if (cache_config.prefix_caching and self.prefix_snapshot_required
+                and self.prefix_store.capacity_bytes <= 0):
+            raise ConfigurationError("finite prefix-on needs a non-KV snapshot quota")
+
+    def bind_prefix_request(self, req, root_key) -> None:
+        """Content-shard non-KV state before its first step, including cold work."""
+        previous = self.prefix_request_root.get(req.id)
+        if previous is not None and previous != root_key:
+            raise ConfigurationError("request prefix root changed after state placement")
+        self.prefix_request_root[req.id] = root_key
+        for layer in self.prefix_cache_config.stage_layers:
+            digest = hashlib.sha256(repr((root_key, layer)).encode()).digest()
+            self.prefix_request_owner[(req.id, layer)] = (
+                int.from_bytes(digest[:8], "big") % self.profile.stacks
+            )
+
+    def _state_stack(self, request_id: int, layer: int) -> int:
+        return self.prefix_request_owner.get(
+            (request_id, layer), (request_id + layer) % self.profile.stacks,
+        )
+
+    def _drop_prefix_metadata(self, key) -> None:
+        if self.prefix_cache_config is not None:
+            for layer in self.prefix_cache_config.stage_layers:
+                self.prefix_snapshot_owner.pop((key, layer), None)
+        for kind, layer in self.prefix_snapshot_piece_index.pop(key, ()):
+            identity = (key, kind, layer)
+            self.prefix_snapshot_piece_locations.pop(identity, None)
+            self.prefix_history_delta.pop(identity, None)
+
+    def has_prefix_snapshot(self, key) -> bool:
+        return (not self.prefix_snapshot_required
+                or (self.prefix_store.has(key) and self.prefix_cache_config is not None
+                    and all((key, layer) in self.prefix_snapshot_owner
+                            for layer in self.prefix_cache_config.stage_layers)))
+
+    def drop_prefix_snapshot(self, key) -> None:
+        self.prefix_store.drop(key)
+        self._drop_prefix_metadata(key)
+
+    def restore_prefix(self, req, key, tokens: int, *, keys=(),
+                       ready_s: float = 0.0) -> tuple[float, list[dict]]:
+        cursor = ready_s
+        events: list[dict] = []
+        if self.prefix_snapshot_required:
+            record = self.prefix_store.get(key)
+            if record is None or record.tokens != tokens or not self.has_prefix_snapshot(key):
+                raise ConfigurationError("finite prefix hit lacks matching non-KV state snapshot")
+            for layer in self.prefix_cache_config.stage_layers:
+                if self.prefix_snapshot_owner[(key, layer)] != self._state_stack(req.id, layer):
+                    raise ConfigurationError("prefix state backing owner differs from request placement")
+            # Recurrent, window, and compressor objects are fetched lazily by
+            # the normal per-layer path. Preloading the whole checkpoint here
+            # would charge the same backing read twice. The tiny Engram hash
+            # lookback has no per-layer _fetch path, so restore it now.
+            lookback_by_stack: dict[int, int] = {}
+            for kind, layer in self.prefix_snapshot_piece_index.get(key, ()):
+                if kind == "engram_context":
+                    location = self.prefix_snapshot_piece_locations[(key, kind, layer)]
+                    stack, _, size, _, _ = location
+                    lookback_by_stack[stack] = lookback_by_stack.get(stack, 0) + size
+            transfers = self.fabric.transfer_many([
+                (stack, "read", size, cursor)
+                for stack, size in sorted(lookback_by_stack.items())
+            ], aggregate=True) if lookback_by_stack else []
+            if transfers:
+                cursor = max(transfer.completion_s for transfer in transfers)
+            for transfer in transfers:
+                self.stats["prefix_snapshot_read_bytes"] += transfer.logical_bytes
+                self.stats["physical_page_read_bytes"] += transfer.physical_media_bytes
+                self.stats["h2f_read_bytes"] += transfer.logical_bytes
+                for reservation in transfer.reservations:
+                    events.append({
+                        "resource": reservation.resource,
+                        "resource_kind": self._resource_kind(reservation.resource),
+                        "tensor_class": "prefix_state_snapshot",
+                        "phase": "snapshot_restore", "source_id": self.profile.source_id,
+                        "status": "modeled", "evidence_grade": "D",
+                        "measurement_semantics": "delta_per_step",
+                        "busy_time_semantics": "per_resource",
+                        "logical_read_bytes": reservation.logical_bytes,
+                        "logical_write_bytes": 0,
+                        "physical_read_bytes": reservation.physical_bytes,
+                        "physical_write_bytes": 0,
+                        "queue_wait_s": reservation.queue_wait_s,
+                        "service_busy_s": reservation.busy_s,
+                        "exposed_stall_s": None, "occupancy_bytes": None,
+                    })
+        if self.model.linear_attention is not None:
+            for layer, mixer in enumerate(self.model.layer_mixers):
+                if mixer != LINEAR:
+                    continue
+                if self.matrix_state_bytes_per_layer:
+                    identity = ("linear_state", req.id, layer)
+                    location = self.prefix_snapshot_piece_locations.get(
+                        (key, "linear_state", layer)
+                    )
+                    if location is None or location[0] != self._state_stack(req.id, layer):
+                        raise ConfigurationError("linear prefix state lacks matching backing piece")
+                    self.initialized_states.add(identity)
+                    self.prefix_restored_state_keys.add(identity)
+                    self.prefix_restore_origin[identity] = (key, location[0])
+                if self.conv_state_bytes_per_layer:
+                    identity = ("convolution_state", req.id, layer)
+                    location = self.prefix_snapshot_piece_locations.get(
+                        (key, "convolution_state", layer)
+                    )
+                    if location is None or location[0] != self._state_stack(req.id, layer):
+                        raise ConfigurationError("convolution prefix state lacks matching backing piece")
+                    self.initialized_states.add(identity)
+                    self.prefix_restored_state_keys.add(identity)
+                    self.prefix_restore_origin[identity] = (key, location[0])
+        self.prefix_active_requests.add(req.id)
+        self.stats["prefix_snapshot_restores"] += 1
+        return cursor, events
+
+    def publish_prefix_step(self, boundaries: list[tuple],
+                            ready_s: float) -> tuple[float, list[dict]]:
+        if not self.prefix_snapshot_required:
+            return ready_s, []
+        if self.prefix_cache_config is None:
+            raise ConfigurationError("finite prefix store was not bound to CacheConfig")
+        cursor = ready_s
+        grouped: dict[str, dict] = {}
+        for key, tokens, previous_tokens, request_id in boundaries:
+            if self.prefix_store.has(key):
+                self.prefix_store.get(key)
+                continue
+            layout = snapshot_layout(self.model, self.prefix_cache_config,
+                                     tokens, previous_tokens)
+            pieces = snapshot_pieces(self.model, self.prefix_cache_config,
+                                     tokens, previous_tokens)
+            accepted, evicted = self.prefix_store.publish(key, layout)
+            if not accepted:
+                continue
+            for old_key in evicted:
+                self._drop_prefix_metadata(old_key)
+            for layer in self.prefix_cache_config.stage_layers:
+                self.prefix_snapshot_owner[(key, layer)] = self._state_stack(
+                    request_id, layer
+                )
+            self.prefix_snapshot_piece_index[key] = tuple(
+                (piece.kind, piece.layer) for piece in pieces
+            )
+            bytes_by_stack: dict[int, int] = {}
+            for piece in pieces:
+                stack = self._state_stack(request_id, piece.layer)
+                offset = bytes_by_stack.get(stack, 0)
+                bytes_by_stack[stack] = offset + piece.stored_bytes
+                self.prefix_snapshot_piece_locations[(key, piece.kind, piece.layer)] = (
+                    stack, offset, piece.stored_bytes,
+                    piece.start_group, piece.end_group,
+                )
+                if piece.start_group is not None:
+                    self.prefix_history_delta[(key, piece.kind, piece.layer)] = (
+                        stack, piece.start_group, piece.end_group,
+                    )
+            if sum(bytes_by_stack.values()) != layout.stored_bytes:
+                raise ConfigurationError("per-stack prefix snapshot bytes do not conserve layout")
+            transfers = self.fabric.transfer_many([
+                (stack, "write", size, cursor)
+                for stack, size in sorted(bytes_by_stack.items()) if size
+            ], aggregate=True)
+            if transfers:
+                cursor = max(transfer.completion_s for transfer in transfers)
+            self.stats["prefix_snapshot_write_bytes"] += layout.stored_bytes
+            for transfer in transfers:
+                self.stats["physical_page_write_bytes"] += transfer.physical_media_bytes
+                self.stats["h2f_write_bytes"] += transfer.logical_bytes
+                for reservation in transfer.reservations:
+                    kind = self._resource_kind(reservation.resource)
+                    row = grouped.setdefault(reservation.resource, {
+                        "resource": reservation.resource, "resource_kind": kind,
+                        "tensor_class": "prefix_state_snapshot", "phase": "snapshot_commit",
+                        "source_id": self.profile.source_id, "status": "modeled",
+                        "evidence_grade": "D", "measurement_semantics": "delta_per_step",
+                        "busy_time_semantics": "per_resource",
+                        "logical_read_bytes": 0, "logical_write_bytes": 0,
+                        "physical_read_bytes": 0, "physical_write_bytes": 0,
+                        "queue_wait_s": 0.0, "service_busy_s": 0.0,
+                        "exposed_stall_s": None, "occupancy_bytes": None,
+                    })
+                    row["logical_write_bytes"] += reservation.logical_bytes
+                    row["physical_write_bytes"] += reservation.physical_bytes
+                    row["queue_wait_s"] += reservation.queue_wait_s
+                    row["service_busy_s"] += reservation.busy_s
+        return cursor, list(grouped.values())
 
     def _resource_kind(self, resource: str) -> str:
         if self.profile.mode == "hbm_ssd":
@@ -542,6 +756,8 @@ class HbfSramMemorySystem:
                *, zero_fill: bool = False) -> float:
         cache = self.caches[stack]
         if cache.touch(key):
+            self.prefix_restored_state_keys.discard(key)
+            self.prefix_restore_origin.pop(key, None)
             self.stats["cache_hits"] += 1
             return ready_s
         self.stats["cache_misses"] += 1
@@ -557,7 +773,25 @@ class HbfSramMemorySystem:
             }
             else "weights"
         )
-        return cursor if zero_fill else self._transfer(stack, "read", bytes_, cursor, tensor_class)
+        if zero_fill:
+            if key in self.prefix_restored_state_keys:
+                raise ConfigurationError("restored prefix state cannot be zero-filled")
+            return cursor
+        restored = key in self.prefix_restored_state_keys
+        self.prefix_restored_state_keys.discard(key)
+        if restored:
+            origin = self.prefix_restore_origin.pop(key, None)
+            location = (self.prefix_snapshot_piece_locations.get(
+                (origin[0], key[0], key[2])
+            ) if origin is not None else None)
+            if (origin is None or origin[1] != stack or location is None
+                    or location[0] != stack or location[2] != bytes_):
+                raise ConfigurationError("restored state read lacks its original backing stack")
+            self.stats["prefix_snapshot_read_bytes"] += bytes_
+        return self._transfer(
+            stack, "read", bytes_, cursor,
+            "prefix_state_snapshot" if restored else tensor_class,
+        )
 
     def _fetch_weight_wave(
         self, tiles: tuple[tuple[int, tuple, int], ...], ready_s: float,
@@ -675,7 +909,7 @@ class HbfSramMemorySystem:
                     cursor = self._fetch_weight_wave(wave, cursor)
                     local_read_bytes += sum(bytes_ for _, _, bytes_ in wave)
                 for req, _, _ in members:
-                    stack = (req.id + layer) % self.profile.stacks
+                    stack = self._state_stack(req.id, layer)
                     for tensor_class, size, counter_prefix in (
                         ("linear_state", self.matrix_state_bytes_per_layer, "state"),
                         ("convolution_state", self.conv_state_bytes_per_layer, "conv_state"),
@@ -830,15 +1064,36 @@ class HbfSramMemorySystem:
         # state can be discarded on completion; only intermediate spills paid
         # HBF writeback.
         for layer in range(self.model.num_layers):
-            stack = (request_id + layer) % self.profile.stacks
+            stack = self._state_stack(request_id, layer)
             for tensor_class in ("linear_state", "convolution_state"):
                 key = (tensor_class, request_id, layer)
                 self.caches[stack].remove(key)
                 self.initialized_states.discard(key)
+        self.prefix_active_requests.discard(request_id)
+        self.prefix_restored_state_keys = {
+            key for key in self.prefix_restored_state_keys
+            if len(key) < 2 or key[1] != request_id
+        }
+        for identity in tuple(self.prefix_restore_origin):
+            if identity[1] == request_id:
+                del self.prefix_restore_origin[identity]
+        for identity in tuple(self.prefix_request_owner):
+            if identity[0] == request_id:
+                del self.prefix_request_owner[identity]
+        self.prefix_request_root.pop(request_id, None)
 
     def snapshot(self) -> dict[str, Any]:
         return {
             **self.stats,
+            "prefix_snapshot_used_bytes": self.prefix_store.used_bytes,
+            "prefix_snapshot_capacity_bytes": self.prefix_store.capacity_bytes,
+            "prefix_snapshot_evictions": self.prefix_store.evictions,
+            "prefix_snapshot_status": (
+                "disabled" if self.prefix_cache_config is None
+                or not self.prefix_cache_config.prefix_caching
+                else "finite_non_kv_state" if self.prefix_snapshot_required
+                else "ordinary_full_kv_only"
+            ),
             "cache_occupancy_bytes_per_stack": [cache.occupancy_bytes for cache in self.caches],
             "cache_peak_bytes_per_stack": [cache.peak_bytes for cache in self.caches],
             "near_occupancy_peak_bytes_per_stack": list(self.near_occupancy_peak_bytes_per_stack),

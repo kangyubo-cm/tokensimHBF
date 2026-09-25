@@ -219,6 +219,14 @@ class LLMWorker(Worker):
             rank_info=self.rank_info,
             expert_placement=self.expert_placement,
             prefix_cache_enabled=prefix_cache_enabled,
+            prefix_state_snapshots_enabled=bool(
+                memory_system_profile is not None
+                and memory_system_profile.prefix_snapshot_capacity_bytes_per_rank > 0
+            ),
+            prefix_snapshot_capacity_bytes=(
+                memory_system_profile.prefix_snapshot_capacity_bytes_per_rank
+                if memory_system_profile is not None else 0
+            ),
         )
         if isinstance(memory_system_profile, HBMResidentProfile):
             self.memory_system = HBMResidentMemorySystem(
@@ -382,6 +390,8 @@ class LLMWorker(Worker):
                 max_parallem_sum=max_parallem_sum,
                 connector=self.connector,
             )
+        if self.memory_system is not None and hasattr(self.memory_system, "configure_prefix"):
+            self.memory_system.configure_prefix(self.cache_config)
 
         self.status = WorkerStatus.WAITING
         self.action = self.env.process(self.run())
@@ -526,25 +536,34 @@ class LLMWorker(Worker):
                 raise
 
     def dynamic_batch(self, requests: list[Request]) -> float:
+        restore_s, restore_events = self._prepare_prefix_state(requests)
+        ready_s = self.env.now + restore_s
         if isinstance(self.memory_system, HBMResidentMemorySystem):
             baseline = self.latency_backend.estimate_step_latency(requests)
             per_rank = []
             for worker in self.engine.memory_peers(self):
                 memory = worker.memory_system.process_step(
-                    requests, self.env.now, baseline,
+                    requests, ready_s, baseline,
                     step_report=self.latency_backend.last_step,
                 )
-                worker._pending_resource_events = memory.pop("resource_events")
+                worker._pending_resource_events = (
+                    restore_events.get(worker.global_rank, [])
+                    + memory.pop("resource_events")
+                )
                 worker._pending_memory_counter = memory.pop("counter")
                 per_rank.append((worker.global_rank, memory))
             critical = max(per_rank, key=lambda item: item[1]["exposed_stall_s"])[1]
             self.latency_backend.last_step["campaign_memory"] = {
                 **critical,
                 "tp_rank_exposed_stall_s": {
-                    str(rank): result["exposed_stall_s"] for rank, result in per_rank
+                    str(rank): restore_s + result["exposed_stall_s"]
+                    for rank, result in per_rank
                 },
+                "prefix_snapshot_restore_s": restore_s,
             }
-            return baseline + critical["exposed_stall_s"]
+            self.latency_backend.last_step["campaign_memory"]["exposed_stall_s"] += restore_s
+            latency = restore_s + baseline + critical["exposed_stall_s"]
+            return latency + self._publish_prefix_state(requests, self.env.now + latency)
         if isinstance(self.memory_system, HybridMoeMemorySystem):
             peers = self.engine.memory_peers(self)
             routing_instances = [self.latency_backend.expert_routing]
@@ -560,23 +579,30 @@ class LLMWorker(Worker):
                          if isinstance(self.memory_system, SparseMoeMemorySystem) else {})
                 for worker in peers:
                     memory = worker.memory_system.process_step(
-                        requests, self.env.now, baseline, lm_head_latency_s=head_us * 1e-6,
+                        requests, ready_s, baseline, lm_head_latency_s=head_us * 1e-6,
                         expert_ids_by_layer=self.latency_backend.moe_expert_ids_by_layer,
                         layer_phase_budget_us=self.latency_backend.last_step["layer_phase_budget_us"],
                         step_overhead_budget_us=self.latency_backend.last_step["step_overhead_budget_us"],
                         **extra,
                     )
-                    worker._pending_resource_events = memory.pop("resource_events")
+                    worker._pending_resource_events = (
+                        restore_events.get(worker.global_rank, [])
+                        + memory.pop("resource_events")
+                    )
                     worker._pending_memory_counter = memory.pop("counter")
                     per_rank.append((worker.global_rank, memory))
                 critical_memory = max(per_rank, key=lambda item: item[1]["exposed_stall_s"])[1]
                 self.latency_backend.last_step["campaign_memory"] = {
                     **critical_memory,
-                    "tp_rank_exposed_stall_s": {
-                        str(rank): data["exposed_stall_s"] for rank, data in per_rank
-                    },
-                }
-                return baseline + critical_memory["exposed_stall_s"]
+                        "tp_rank_exposed_stall_s": {
+                            str(rank): restore_s + data["exposed_stall_s"]
+                            for rank, data in per_rank
+                        },
+                        "prefix_snapshot_restore_s": restore_s,
+                    }
+                self.latency_backend.last_step["campaign_memory"]["exposed_stall_s"] += restore_s
+                latency = restore_s + baseline + critical_memory["exposed_stall_s"]
+                return latency + self._publish_prefix_state(requests, self.env.now + latency)
             finally:
                 for router in routing_instances:
                     router.step_cache = None
@@ -586,12 +612,104 @@ class LLMWorker(Worker):
             return baseline
         head_us = getattr(self.latency_backend, "last_step", {}).get("components_us", {}).get("lm_head", 0.0)
         memory = self.memory_system.process_step(
-            requests, self.env.now, baseline, lm_head_latency_s=head_us * 1e-6
+            requests, ready_s, baseline, lm_head_latency_s=head_us * 1e-6
         )
-        self._pending_resource_events = memory.pop("resource_events")
+        self._pending_resource_events = (
+            restore_events.get(self.global_rank, []) + memory.pop("resource_events")
+        )
         self._pending_memory_counter = memory.pop("counter")
         self.latency_backend.last_step["campaign_memory"] = memory
-        return baseline + memory["exposed_stall_s"]
+        memory["prefix_snapshot_restore_s"] = restore_s
+        memory["exposed_stall_s"] += restore_s
+        latency = baseline + memory["exposed_stall_s"]
+        return latency + self._publish_prefix_state(requests, self.env.now + latency)
+
+    def _prepare_prefix_state(self, requests: list[Request]) -> tuple[float, dict[int, list[dict]]]:
+        if (not self.cache_config.prefix_caching or self.memory_system is None
+                or not isinstance(self.scheduler, LLMPagedAttnScheduler)):
+            return 0.0, {}
+        manager = self.scheduler.block_manager.kv_cache_manager
+        peers = self.engine.memory_peers(self)
+        rank_ready = {peer.global_rank: self.env.now for peer in peers}
+        rank_events: dict[int, list[dict]] = {peer.global_rank: [] for peer in peers}
+        for req in requests:
+            root_key = manager.context_keys(req, 1)[0]
+            for peer in peers:
+                if hasattr(peer.memory_system, "bind_prefix_request"):
+                    peer.memory_system.bind_prefix_request(req, root_key)
+            start = int(req.num_computed_tokens)
+            missing = [peer for peer in peers
+                       if req.id not in peer.memory_system.prefix_active_requests]
+            if not start or not missing:
+                continue
+            if start % self.block_size:
+                raise ConfigurationError("prefix restore requires a committed full-block boundary")
+            keys = manager.context_keys(req, start // self.block_size)
+            key = keys[-1]
+            for peer in missing:
+                memory = peer.memory_system
+                if not memory.has_prefix_snapshot(key):
+                    raise ConfigurationError("allocator prefix hit lacks finite state snapshot")
+                rank = peer.global_rank
+                rank_ready[rank], events = memory.restore_prefix(
+                    req, key, start, keys=keys, ready_s=rank_ready[rank],
+                )
+                rank_events[rank].extend(events)
+        restore_s = max(rank_ready.values(), default=self.env.now) - self.env.now
+        for peer in peers:
+            peer.memory_system.stats["exposed_stall_s"] += restore_s
+        return restore_s, rank_events
+
+    def _publish_prefix_state(self, requests: list[Request], ready_s: float) -> float:
+        if self.memory_system is None:
+            return 0.0
+        peers = self.engine.memory_peers(self)
+        for peer in peers:
+            peer.memory_system.prefix_active_requests.update(req.id for req in requests)
+        if (not self.cache_config.prefix_caching
+                or not isinstance(self.scheduler, LLMPagedAttnScheduler)):
+            return 0.0
+        manager = self.scheduler.block_manager.kv_cache_manager
+        boundaries = []
+        for req in requests:
+            start = int(req.num_computed_tokens)
+            end = start + int(req.step_tokens)
+            first = start // self.block_size + 1
+            last = end // self.block_size
+            if first > last:
+                continue
+            keys = manager.context_keys(req, last)
+            boundaries.extend((keys[index - 1], index * self.block_size,
+                               (index - 1) * self.block_size, req.id)
+                              for index in range(first, last + 1))
+        if not boundaries:
+            return 0.0
+        completed = ready_s
+        rank_commit_s = {}
+        for peer in peers:
+            finish, events = peer.memory_system.publish_prefix_step(boundaries, ready_s)
+            completed = max(completed, finish)
+            rank_commit_s[str(peer.global_rank)] = finish - ready_s
+            peer.memory_system.stats["exposed_stall_s"] += finish - ready_s
+            peer._pending_resource_events.extend(events)
+            counter = peer._pending_memory_counter
+            if counter is not None and "counters" in counter:
+                counter["counters"].update({
+                    key: value for key, value in peer.memory_system.stats.items()
+                    if isinstance(value, (int, float)) and not isinstance(value, bool)
+                })
+                counter["counters"]["prefix_snapshot_used_bytes"] = (
+                    peer.memory_system.prefix_store.used_bytes
+                )
+        extra = completed - ready_s
+        campaign = self.latency_backend.last_step.get("campaign_memory")
+        if campaign is not None:
+            campaign["prefix_snapshot_commit_s"] = extra
+            campaign["exposed_stall_s"] += extra
+            if "tp_rank_exposed_stall_s" in campaign:
+                for rank, commit_s in rank_commit_s.items():
+                    campaign["tp_rank_exposed_stall_s"][rank] += commit_s
+        return extra
 
     def _release_pending_admissions(self) -> None:
         if not self._pending_admission:
@@ -842,6 +960,30 @@ class LLMEngine(Worker):
         ]
         for worker in self.workers:
             worker.parallel_communicator.workers = self.workers
+            if (worker.cache_config.prefix_caching
+                    and isinstance(worker.scheduler, LLMPagedAttnScheduler)
+                    and worker.memory_system is not None):
+                manager = worker.scheduler.block_manager.kv_cache_manager
+                manager.snapshot_available = (
+                    lambda key, owner=worker: all(
+                        peer.memory_system.has_prefix_snapshot(key)
+                        for peer in self.memory_peers(owner)
+                    )
+                )
+                manager.snapshot_evicted = (
+                    lambda key, owner=worker: [
+                        peer.memory_system.drop_prefix_snapshot(key)
+                        for peer in self.memory_peers(owner)
+                    ]
+                )
+        for worker in self.workers:
+            if (worker.cache_config.prefix_caching
+                    and self._is_schedulable_worker(worker)
+                    and isinstance(worker.scheduler, LLMPagedAttnScheduler)):
+                manager = worker.scheduler.block_manager
+                for peer in self.memory_peers(worker):
+                    if isinstance(peer.memory_system, HBMResidentMemorySystem):
+                        peer.memory_system.bind_block_manager(manager)
 
         self.prefill_workers = self._build_worker_pool(
             [
@@ -920,7 +1062,13 @@ class LLMEngine(Worker):
                     ("ssd_component_energy" if ssd_backing else "hbf_component_energy", "not_modeled",
                      "dynamic/static SSD/HBM/PCIe component energy parameters unavailable"
                      if ssd_backing else "dynamic/static component energy parameters unavailable"),
-                    ("prefix_state_snapshot", "not_modeled", "first-round prefix cache is disabled"),
+                    ("prefix_state_snapshot",
+                     "modeled" if worker.cache_config.prefix_caching else "not_modeled",
+                     ("finite non-KV block-boundary snapshots with a declared backing quota"
+                      if memory.prefix_snapshot_required
+                      else "ordinary full-attention KV blocks supply the prefix state")
+                     if worker.cache_config.prefix_caching
+                     else "prefix-off configuration"),
                 )
                 if isinstance(memory, HBMResidentMemorySystem):
                     capabilities += (

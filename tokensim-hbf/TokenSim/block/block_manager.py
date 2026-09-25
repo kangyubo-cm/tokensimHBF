@@ -202,6 +202,28 @@ class BlockManager:
         free, used, total = self.gpu_allocator.get_status()
         return free - self._state_blocks_total, used + self._state_blocks_total, total
 
+    def unique_resident_kv_blocks(self) -> int:
+        """Physical full-KV blocks, counting shared prefix copies only once.
+
+        Fixed request state reservations and the permanent null block are
+        separate from these actual KV objects. Zero-ref cached blocks still
+        contain a reusable prefix until the allocator evicts them.
+        """
+        identities = {
+            block.block_number
+            for blocks in self.block_table._request_blocks.values()
+            for block in blocks if block.device == Device.GPU
+        }
+        cache = self.kv_cache_manager
+        if cache.cache_computed_context:
+            copies = (block for group in cache._cache_copies.values()
+                      for block in group.values())
+        else:
+            copies = cache._cache.values()
+        identities.update(block.block_number for block in copies
+                          if block.cached and block.device == Device.GPU)
+        return len(identities)
+
     def get_num_blocks(self, req: Request) -> int:
         return self._num_blocks(req)
 

@@ -88,6 +88,8 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         self.initialized_kv: set[tuple] = set()
         self.kv_valid_tokens: dict[tuple, int] = {}
         self.kv_keys_by_request: dict[int, set[tuple[int, tuple]]] = defaultdict(set)
+        self.prefix_block_location: dict[tuple[object, int], int] = {}
+        self.prefix_tile_aliases: dict[tuple[int, int, int], tuple[int, tuple]] = {}
         routed_components = tuple(
             component for component in model.weight_components
             if component.access_pattern == "routed_expert"
@@ -269,7 +271,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         return cursor
 
     def _touch_linear_state(self, req: Any, layer: int, cursor: float):
-        stack = (req.id + layer) % self.profile.stacks
+        stack = self._state_stack(req.id, layer)
         reads: dict[str, int] = {}
         writes: dict[str, int] = {}
         for tensor_class, size, counter_prefix in (
@@ -318,14 +320,18 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             charged_budget_s += tile_budget_s
 
         for tile in range(math.ceil(first_token / self.kv_tile_tokens)):
-            key = ("kv_cache", req.id, layer, tile)
+            alias = self.prefix_tile_aliases.get((req.id, layer, tile))
+            tile_stack, key = alias if alias is not None else (
+                stack, ("kv_cache", req.id, layer, tile)
+            )
             valid = self.kv_valid_tokens.get(key, 0)
             expected_valid = min(self.kv_tile_tokens, first_token - tile * self.kv_tile_tokens)
             if valid != expected_valid:
                 raise ConfigurationError(f"missing prior KV for request {req.id} layer {layer} tile {tile}")
             tile_bytes = int(valid * self.kv_bytes_per_token_layer)
-            cursor = self._fetch(stack, key, tile_bytes, cursor)
-            self.kv_keys_by_request[req.id].add((stack, key))
+            cursor = self._fetch(tile_stack, key, tile_bytes, cursor)
+            if alias is None:
+                self.kv_keys_by_request[req.id].add((tile_stack, key))
             consume_tile(read=tile_bytes)
         first_new = first_token // self.kv_tile_tokens
         last_new = (first_token + token_count - 1) // self.kv_tile_tokens
@@ -528,6 +534,94 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             self.caches[stack].remove(key)
             self.initialized_kv.discard(key)
             self.kv_valid_tokens.pop(key, None)
+        for identity in tuple(self.prefix_tile_aliases):
+            if identity[0] == request_id:
+                del self.prefix_tile_aliases[identity]
+
+    def configure_prefix(self, cache_config) -> None:
+        super().configure_prefix(cache_config)
+        if cache_config.prefix_caching:
+            # One physical KV object per BlockManager prefix block: a cached
+            # full block can be shared without copying a partly reused 1024-
+            # token tile. Prefix-off keeps the prior larger streaming tile.
+            self.kv_tile_tokens = cache_config.block_size
+            self.kv_tile_bytes = int(self.kv_tile_tokens * self.kv_bytes_per_token_layer)
+
+    def has_prefix_snapshot(self, key) -> bool:
+        return super().has_prefix_snapshot(key) and all(
+            (key, layer) in self.prefix_block_location
+            for layer, mixer in enumerate(self.model.layer_mixers) if mixer == FULL
+        )
+
+    def drop_prefix_snapshot(self, key) -> None:
+        super().drop_prefix_snapshot(key)
+        for layer, mixer in enumerate(self.model.layer_mixers):
+            if mixer != FULL:
+                continue
+            stack = self.prefix_block_location.pop((key, layer), None)
+            if stack is None:
+                continue
+            identity = ("prefix_kv", key, layer)
+            self.caches[stack].remove(identity)
+            self.kv_valid_tokens.pop(identity, None)
+            self.initialized_kv.discard(identity)
+
+    def publish_prefix_step(self, boundaries: list[tuple],
+                            ready_s: float) -> tuple[float, list[dict]]:
+        for key, tokens, _, request_id in boundaries:
+            tile = tokens // self.kv_tile_tokens - 1
+            for layer, mixer in enumerate(self.model.layer_mixers):
+                if mixer != FULL:
+                    continue
+                stack = (request_id + layer) % self.profile.stacks
+                private = ("kv_cache", request_id, layer, tile)
+                shared = ("prefix_kv", key, layer)
+                valid = self.kv_valid_tokens.pop(private, self.kv_tile_tokens)
+                self.initialized_kv.discard(private)
+                entry = self.caches[stack].remove(private)
+                canonical = self.prefix_block_location.get((key, layer))
+                if canonical is None:
+                    canonical = stack
+                    self.prefix_block_location[(key, layer)] = canonical
+                    self.kv_valid_tokens[shared] = valid
+                    self.initialized_kv.add(shared)
+                    if entry is not None:
+                        evicted = self.caches[canonical].insert(
+                            shared, entry.bytes, dirty=entry.dirty,
+                        )
+                        if evicted:
+                            raise ConfigurationError("prefix KV rename unexpectedly evicted a near-cache object")
+                elif self.kv_valid_tokens.get(shared, valid) != valid:
+                    raise ConfigurationError("same prefix key has inconsistent KV block length")
+                else:
+                    self.kv_valid_tokens.setdefault(shared, valid)
+                    self.initialized_kv.add(shared)
+                self.kv_keys_by_request[request_id].discard((stack, private))
+                self.prefix_tile_aliases[(request_id, layer, tile)] = (canonical, shared)
+        return super().publish_prefix_step(boundaries, ready_s)
+
+    def restore_prefix(self, req, key, tokens: int, *, keys=(),
+                       ready_s: float = 0.0) -> tuple[float, list[dict]]:
+        cursor, events = super().restore_prefix(
+            req, key, tokens, keys=keys, ready_s=ready_s,
+        )
+        for layer, mixer in enumerate(self.model.layer_mixers):
+            if mixer != FULL:
+                continue
+            for tile in range(math.ceil(tokens / self.kv_tile_tokens)):
+                if tile >= len(keys):
+                    raise ConfigurationError("prefix KV restore lacks one chained block key")
+                prefix_key = keys[tile]
+                stack = self.prefix_block_location.get((prefix_key, layer))
+                if stack is None:
+                    raise ConfigurationError("prefix KV block lacks a near/backing identity")
+                valid = min(self.kv_tile_tokens,
+                            tokens - tile * self.kv_tile_tokens)
+                identity = ("prefix_kv", prefix_key, layer)
+                self.kv_valid_tokens[identity] = valid
+                self.initialized_kv.add(identity)
+                self.prefix_tile_aliases[(req.id, layer, tile)] = (stack, identity)
+        return cursor, events
 
     def residency_ledger(self, rank_id: int) -> dict[str, Any]:
         rows = []

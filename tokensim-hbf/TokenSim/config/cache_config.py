@@ -29,6 +29,8 @@ class CacheConfig:
         expert_placement: ExpertPlacement | None = None,
         usable_memory_fraction: float = 1.0,
         prefix_cache_enabled: bool | None = None,
+        prefix_state_snapshots_enabled: bool = False,
+        prefix_snapshot_capacity_bytes: int = 0,
     ):
         self.block_size: int = block_size
         self.device = device
@@ -106,30 +108,45 @@ class CacheConfig:
         self.block_token_bytes = max(self.size_per_token, 1)
         # Prefix-cache hits cannot restore a linear-attention state unless the
         # model says its serving stack caches states at block boundaries.
+        needs_snapshot = bool(model.has_linear_attention or model.sparse_attention is not None
+                              or model.engram is not None or self.sliding_layers_per_rank)
+        if prefix_snapshot_capacity_bytes < 0:
+            raise ConfigurationError("prefix snapshot capacity cannot be negative")
+        snapshots_ready = bool(prefix_state_snapshots_enabled
+                               and prefix_snapshot_capacity_bytes > 0)
         model_prefix_capable = (
-            self.full_layers_per_rank + self.sliding_layers_per_rank > 0
-            and not (model.has_linear_attention and not model.linear_attention.prefix_caching)
-            and model.sparse_attention is None
-            and model.engram is None
+            (self.full_layers_per_rank + self.sliding_layers_per_rank > 0
+             or (model.has_linear_attention and snapshots_ready))
+            and (not needs_snapshot or snapshots_ready)
         )
-        if prefix_cache_enabled is True and model.has_linear_attention:
+        if prefix_cache_enabled is True and model.has_linear_attention and not snapshots_ready:
             raise ConfigurationError(
                 f"model {model.model_id!r}: explicit prefix-on requires recurrent and convolution "
                 "state snapshots, which are not implemented"
             )
-        if prefix_cache_enabled is True and model.sparse_attention is not None:
+        if prefix_cache_enabled is True and model.sparse_attention is not None and not snapshots_ready:
             raise ConfigurationError(
                 f"model {model.model_id!r}: explicit prefix-on requires window, compressed KV, "
                 "indexer and compressor-state snapshots, which are not implemented"
             )
-        if prefix_cache_enabled is True and model.engram is not None:
+        if prefix_cache_enabled is True and model.engram is not None and not snapshots_ready:
             raise ConfigurationError(
                 f"model {model.model_id!r}: explicit prefix-on requires Engram n-gram "
                 "state and row-lookup snapshot semantics, which are not implemented"
             )
-        if prefix_cache_enabled is True and self.full_layers_per_rank + self.sliding_layers_per_rank == 0:
+        if (prefix_cache_enabled is True
+                and self.full_layers_per_rank + self.sliding_layers_per_rank == 0
+                and not (model.has_linear_attention and snapshots_ready)):
             raise ConfigurationError("explicit prefix-on requires attention KV on this pipeline stage")
         self.prefix_caching = model_prefix_capable if prefix_cache_enabled is None else bool(prefix_cache_enabled)
+        self.prefix_snapshot_capacity_bytes = (
+            prefix_snapshot_capacity_bytes if self.prefix_caching and needs_snapshot else 0
+        )
+        self.prefix_state_snapshots_enabled = bool(self.prefix_snapshot_capacity_bytes)
+        if self.prefix_caching and self.zero_token_kv and self.prefix_state_snapshots_enabled:
+            # Virtual block identities are required to index a pure recurrent
+            # state snapshot. Their 1-byte allocator unit is not real KV.
+            self.zero_token_kv = False
 
         if model.weight_components:
             self.model_param_size_unsharded = sum(
@@ -159,7 +176,11 @@ class CacheConfig:
         # Runtime reserves (NCCL buffers, CUDA context, framework workspace)
         # come off the top before the optional usable fraction is applied.
         self.reserved_bytes = device.memory_reserved_bytes.value
-        capacity = max(0.0, device.memory_capacity_bytes.value - self.reserved_bytes) * usable_memory_fraction
+        snapshot_tier = device.tier_for("kv_cache")
+        primary_snapshot_reserve = (self.prefix_snapshot_capacity_bytes
+                                    if snapshot_tier == PRIMARY_TIER else 0)
+        capacity = max(0.0, device.memory_capacity_bytes.value - self.reserved_bytes
+                       - primary_snapshot_reserve) * usable_memory_fraction
         self.usable_memory_bytes = capacity
         # Weights and KV cache live in the memory tier the device places them
         # in (both in device memory unless ``placement`` says otherwise).
@@ -178,7 +199,9 @@ class CacheConfig:
         def tier_usable(tier: str) -> float:
             if tier == PRIMARY_TIER:
                 return capacity
-            return device.tier_capacity(tier) * usable_memory_fraction
+            reserved = (self.prefix_snapshot_capacity_bytes
+                        if tier == snapshot_tier else 0)
+            return max(0.0, device.tier_capacity(tier) - reserved) * usable_memory_fraction
 
         if self.weight_tier == self.kv_tier:
             kv_room = tier_usable(self.kv_tier)
@@ -274,6 +297,7 @@ class CacheConfig:
                 ) if self.model_spec.sparse_attention is not None else 0
             ),
             "prefix_caching": self.prefix_caching,
+            "prefix_snapshot_capacity_bytes": self.prefix_snapshot_capacity_bytes,
             "num_layers_per_rank": self.num_layers_per_rank,
         }
 
