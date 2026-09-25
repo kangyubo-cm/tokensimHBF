@@ -352,6 +352,81 @@ class H100ArchV1Test(unittest.TestCase):
         self.assertEqual(result["int4_w4a16_dequant_fragment_consumptions"],
                          active_total * fragment_per)
 
+    def test_b200_m7_uses_the_same_finite_int4_bin_contract(self):
+        model = self.context.model("kimi-k2.7-code-int4")
+        parallel = ParallelConfig(tensor_parallel_size=8, data_parallel_size=1)
+        profile = MemorySystemProfile.from_file(PROFILES / B200_PROFILE[2])
+        device = self.context.device(profile.device_id)
+        self.assertEqual(device.analytical[
+            "w4a16_dequant_workspace_bytes_per_stack"], 2 << 20)
+        req = Request(0, 16, 1, block_size=16)
+        req.scheduled_tokens = 16
+        one = build_latency_backend("analytical", device=device,
+                                    model=model, parallel_config=parallel)
+        one.internal_token_tile_limit = 16
+        one.estimate_step_latency([req])
+        split = build_latency_backend("analytical", device=device,
+                                      model=model, parallel_config=parallel)
+        split.internal_token_tile_limit = 8
+        baseline = split.estimate_step_latency([req])
+        self.assertGreater(split.last_step["int4_weight_only_dequant_us"],
+                           one.last_step["int4_weight_only_dequant_us"])
+        self.assertEqual(split.last_step["int4_weight_only_dequant_granularity"],
+                         "internal_token_bin_finite_fragment")
+        self.assertEqual(len(split.last_step["layer_phase_budget_us"][1][
+            "ffn_expert_dequant_us_by_bin"]), 2)
+        active_total = sum(sum(row["ffn_expert_dequant_active_by_bin"])
+                           for row in split.last_step["layer_phase_budget_us"])
+        fragment_per = math.ceil(
+            split.expert_packed_bytes_per_instance * 4 / (2 << 20)
+        )
+        self.assertEqual(split.last_step["int4_w4a16_fragment_consumptions"],
+                         active_total * fragment_per)
+        memory = MLAMoeMemorySystem(profile, model, device,
+                                    tensor_parallel_size=8, tp_rank=0)
+        memory._max_token_tile = lambda: 8
+        result = memory.process_step(
+            [req], 0.0, baseline,
+            lm_head_latency_s=split.last_step["lm_head_budget_us"] * 1e-6,
+            expert_ids_by_layer=split.moe_expert_ids_by_layer,
+            layer_phase_budget_us=split.last_step["layer_phase_budget_us"],
+            step_overhead_budget_us=split.last_step["step_overhead_budget_us"],
+        )
+        self.assertEqual(result["int4_w4a16_dequant_fragment_consumptions"],
+                         active_total * fragment_per)
+
+    def test_b200_m7_workspace_is_explicit_on_all_four_architectures(self):
+        model = self.context.model("kimi-k2.7-code-int4")
+        parallel = ParallelConfig(tensor_parallel_size=8, data_parallel_size=1)
+        for arch in range(4):
+            with self.subTest(architecture=arch):
+                path = PROFILES / B200_PROFILE[arch]
+                profile = (HBMResidentProfile.from_file(path) if arch == 0
+                           else MemorySystemProfile.from_file(path))
+                device = self.context.device(profile.device_id)
+                cache = CacheConfig(16, device, model,
+                                    parallel_config=parallel,
+                                    prefix_cache_enabled=False)
+                if arch == 0:
+                    system = HBMResidentMemorySystem(profile, model, device, cache)
+                    self.assertEqual(system.dequant_workspace_bytes, 2 << 20)
+                    self.assertGreater(system.capacity_bytes - system.weight_bytes
+                                       - system.fixed_workspace_bytes, 0)
+                else:
+                    system = MLAMoeMemorySystem(
+                        profile, model, device,
+                        tensor_parallel_size=8, tp_rank=0,
+                    )
+                    self.assertEqual(system.dequant_workspace_bytes_per_stack,
+                                     2 << 20)
+                    self.assertGreater(system._max_token_tile(), 0)
+                    ledger = system.residency_ledger(0)
+                    self.assertEqual(sum(row["rank_reserved_bytes_per_stack"]
+                                         for row in ledger["rows"]
+                                         if row["tensor_class"]
+                                         == "weight_only_dequant_workspace"),
+                                     profile.stacks * (2 << 20))
+
     def test_moe_ledgers_include_the_reserved_dequant_fragment(self):
         profile = self._profile(2)
         device = self.context.device(profile.device_id)

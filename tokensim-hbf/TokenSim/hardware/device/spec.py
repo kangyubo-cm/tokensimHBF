@@ -25,6 +25,10 @@ DEFAULT_ANALYTICAL_PARAMETERS: dict[str, dict[str, float]] = {
         "kernel_launch_us": 4.0,
         "collective_launch_us": 8.0,
         "gemm_small_m_knee": 64.0,
+        # Grade-D fused W4A16 fragment workspace. Device YAML may override
+        # it; INT4 weight-only paths consume a fresh fragment in every
+        # internal token tile instead of retaining decoded experts forever.
+        "w4a16_dequant_workspace_bytes_per_stack": float(2 << 20),
     },
     "groq_tsp": {
         "gemm_mfu": 0.80,
