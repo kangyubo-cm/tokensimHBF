@@ -1264,7 +1264,7 @@
     "latest_user_strategy": "Prioritize H100off/on thenB200off/on four128 waves; useful completedwork within timebudget; no sampling authorized andno claim full512 by72h."
   },
   "urgent_workstreams": {
-    "session1": "autonomous_results.py independent machine secondreview/collector/fourwave reports; index3backports accepted",
+    "session1": "collector9540and3corebackports accepted; idle afterSTATUS, no repeatedwork",
     "session2": "six frozen-source CPU patches/bindings plusfourwave autonomous queue/supervisor; finalbatchdelivery forone managerapproval",
     "manager": "one concentrated science/config/control review andlivehandoff; pauseGPTmonitoronlyafterstandaloneprogramworks"
   },
@@ -1302,7 +1302,7 @@
     "gpt_heartbeat_stopped": false,
     "archive_module": {
       "status": "accepted_local_module_transport_fixture_passed_not_production_deployed",
-      "commit": "2190b643019baf797bc974adbf6f7c182d6a8ef2",
+      "commit": "dcfdf3604c0e9f00f10efb5e4976e80d4f7ebc10",
       "tests": {
         "unit_tests": 4,
         "transport_fixture": "realSSH/rsync/remoteprepare/localSHAverify/remote4table release, non-scientific isolatedroot; noformalqueue mutation",
@@ -1314,8 +1314,19 @@
       "requires_local_computer_awake_and_WSL_network": true,
       "server_simulation_does_not_require_client_until_disk_floor_blocks_admission": true,
       "local_disk_free_before_fixture_bytes": 533365092352,
-      "next": "include archive module inautonomous control release; installlocal noLLM background service afterS1/S2interface verification; receipts immutable"
+      "next": "include archive module inautonomous control release; installlocal noLLM background service afterS1/S2interface verification; receipts immutable",
+      "base_module_commit": "2190b643019baf797bc974adbf6f7c182d6a8ef2",
+      "unit_tests_after_backing_disk_fix": 5,
+      "local_client_release": "/home/kyb/HBFidea/manager/autonomous_client/releases/dcfdf3604c0e9f00f10efb5e4976e80d4f7ebc10",
+      "windows_backing_disk_free_bytes": 75021963264,
+      "windows_vhd_drive": "D",
+      "production_enabled": false
     },
-    "core_backports_review": "reviews/THREE_FROZEN_INDEX_BACKPORT_REVIEW.json"
+    "core_backports_review": "reviews/THREE_FROZEN_INDEX_BACKPORT_REVIEW.json",
+    "collector_module": {
+      "source_commit": "9540fa484bf629d4eb97ea5368fceda9f9715543",
+      "review": "reviews/AUTONOMOUS_RESULTS_INTEGRATED_REVIEW.json",
+      "status": "accepted_not_deployed"
+    }
   }
 }
