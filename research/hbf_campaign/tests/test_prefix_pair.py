@@ -76,6 +76,61 @@ class PrefixPairTests(unittest.TestCase):
                                                if k != "configuration_sha256"})
         self.assertTrue(any("architecture" in e for e in validate_pair_identity(new, old, self.off_sha)))
 
+    def test_only_manager_recorded_prefix_profile_deltas_are_allowed(self):
+        old = self.off["cases"][0]
+        on = build_pending_template(self.off_file)["cases"][0]
+        changes = {
+            "architecture.profile_sha256": (old["architecture"]["profile_sha256"], "c" * 64),
+            "runtime.cluster_sha256": (old["runtime"]["cluster_sha256"], "d" * 64),
+            "runtime.memory_system_profile_sha256": (
+                old["runtime"]["memory_system_profile_sha256"], "e" * 64),
+            "tensor_residency_ledger.sha256": (
+                old["tensor_residency_ledger"]["sha256"], "f" * 64),
+        }
+        on["architecture"]["profile_sha256"] = "c" * 64
+        on["runtime"]["cluster_sha256"] = "d" * 64
+        on["runtime"]["memory_system_profile_sha256"] = "e" * 64
+        on["tensor_residency_ledger"]["sha256"] = "f" * 64
+        on["configuration_sha256"] = digest({k: v for k, v in on.items()
+                                              if k != "configuration_sha256"})
+        on_sha = "1" * 64
+        self.assertTrue(validate_pair_identity(on, old, self.off_sha,
+                                                on_manifest_sha=on_sha))
+        review = {
+            "status": "approved", "reviewer": "manager",
+            "scope": "prefix_specific_profile_or_ledger_only",
+            "off_manifest_file_sha256": self.off_sha,
+            "on_manifest_file_sha256": on_sha,
+            "on_case_id": on["case_id"],
+            "unchanged_architecture_spec_sha256": digest(old["architecture"]["spec"]),
+            "approved_differences": {
+                key: {"off": before, "on": after}
+                for key, (before, after) in changes.items()
+            },
+        }
+        self.assertEqual(validate_pair_identity(
+            on, old, self.off_sha, profile_review=review,
+            on_manifest_sha=on_sha), [])
+        wrong = copy.deepcopy(review)
+        wrong["approved_differences"]["runtime.cluster_sha256"]["on"] = "0" * 64
+        self.assertTrue(validate_pair_identity(
+            on, old, self.off_sha, profile_review=wrong,
+            on_manifest_sha=on_sha))
+        physical = copy.deepcopy(on)
+        physical["architecture"]["spec"]["hbf_capacity_bytes_per_gpu"] += 1
+        physical["configuration_sha256"] = digest({
+            k: v for k, v in physical.items() if k != "configuration_sha256"})
+        self.assertTrue(any("physical capacity" in e for e in validate_pair_identity(
+            physical, old, self.off_sha, profile_review=review,
+            on_manifest_sha=on_sha)))
+        precision = copy.deepcopy(on)
+        precision["model"]["precision"] = "changed"
+        precision["configuration_sha256"] = digest({
+            k: v for k, v in precision.items() if k != "configuration_sha256"})
+        self.assertTrue(any("model structure/precision" in e for e in validate_pair_identity(
+            precision, old, self.off_sha, profile_review=review,
+            on_manifest_sha=on_sha)))
+
     def test_comparator_requires_snapshot_review_run_identity_and_explicit_code_equivalence(self):
         on = build_pending_template(self.off_file)
         pending_file = self.root / "pending_on.json"

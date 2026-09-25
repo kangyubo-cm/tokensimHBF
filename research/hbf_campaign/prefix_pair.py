@@ -22,6 +22,7 @@ TEMPLATE_VERSION = "hbf-prefix-on-paired-template-v1"
 COMPARISON_VERSION = "hbf-prefix-pair-comparison-v1"
 OFF_REFERENCE_PENDING = "reference_only_pending_authoritative_off_selection"
 OFF_REFERENCE_APPROVED = "manager_selected_approved_off"
+OFF_APPROVED_SELECTION_PENDING = "approved_batch_version_pending_manager_prefix_selection"
 SNAPSHOT_PENDING = "pending_full_state_snapshot"
 SNAPSHOT_SUPPORTED = "supported_full_state_snapshot"
 
@@ -157,7 +158,32 @@ def build_pending_template(off_manifest_file: Path) -> dict[str, Any]:
     return result
 
 
-def validate_pair_identity(on: dict[str, Any], off: dict[str, Any], off_sha: str) -> list[str]:
+def _approved_prefix_profile_difference(
+    review: dict[str, Any] | None, *, field: str,
+    old: Any, new: Any, on_id: str, off_sha: str,
+    on_sha: str | None, architecture_spec_sha: str,
+) -> bool:
+    """Permit only an exact manager-recorded prefix-specific SHA change."""
+    if old == new:
+        return True
+    if not isinstance(review, dict) or not on_sha:
+        return False
+    pair = (review.get("approved_differences") or {}).get(field)
+    return (
+        review.get("status") == "approved"
+        and review.get("reviewer") == "manager"
+        and review.get("off_manifest_file_sha256") == off_sha
+        and review.get("on_manifest_file_sha256") == on_sha
+        and review.get("on_case_id") == on_id
+        and review.get("unchanged_architecture_spec_sha256") == architecture_spec_sha
+        and pair == {"off": old, "on": new}
+        and review.get("scope") == "prefix_specific_profile_or_ledger_only"
+    )
+
+
+def validate_pair_identity(on: dict[str, Any], off: dict[str, Any], off_sha: str,
+                           *, profile_review: dict[str, Any] | None = None,
+                           on_manifest_sha: str | None = None) -> list[str]:
     """Check science controls and exact off provenance for one pair."""
     errors = []
     if on.get("case_id") != _on_id(off["case_id"]):
@@ -167,18 +193,38 @@ def validate_pair_identity(on: dict[str, Any], off: dict[str, Any], off_sha: str
     for field in ("trace",):
         if on.get(field) != off.get(field):
             errors.append(f"{field} differs from paired prefix-off case")
-    # Future on releases may relocate identical profiles. Their reviewed
-    # content hashes/specs must stay paired even when absolute paths change.
-    for field in ("model", "architecture", "fabric"):
+    # Physical/model controls remain exact. A prefix-specific profile or
+    # ledger SHA may change only under a review bound to both manifests/case.
+    architecture_spec_sha = digest((off.get("architecture") or {}).get("spec"))
+    for field in ("model", "fabric"):
         old_item = {k: v for k, v in (off.get(field) or {}).items()
                     if k not in {"profile_file", "approved_spec_file"}}
         new_item = {k: v for k, v in (on.get(field) or {}).items()
                     if k not in {"profile_file", "approved_spec_file"}}
         if new_item != old_item:
             errors.append(f"{field} structure/precision/profile SHA differs")
-    if ((on.get("tensor_residency_ledger") or {}).get("sha256")
-            != (off.get("tensor_residency_ledger") or {}).get("sha256")):
-        errors.append("tensor residency ledger SHA differs")
+    old_arch = {k: v for k, v in (off.get("architecture") or {}).items()
+                if k not in {"profile_file", "approved_spec_file", "profile_sha256"}}
+    new_arch = {k: v for k, v in (on.get("architecture") or {}).items()
+                if k not in {"profile_file", "approved_spec_file", "profile_sha256"}}
+    if old_arch != new_arch:
+        errors.append("architecture physical capacity/bandwidth/spec differs")
+    elif not _approved_prefix_profile_difference(
+        profile_review, field="architecture.profile_sha256",
+        old=(off.get("architecture") or {}).get("profile_sha256"),
+        new=(on.get("architecture") or {}).get("profile_sha256"),
+        on_id=on["case_id"], off_sha=off_sha, on_sha=on_manifest_sha,
+        architecture_spec_sha=architecture_spec_sha,
+    ):
+        errors.append("architecture profile SHA differs without exact prefix review")
+    if not _approved_prefix_profile_difference(
+        profile_review, field="tensor_residency_ledger.sha256",
+        old=(off.get("tensor_residency_ledger") or {}).get("sha256"),
+        new=(on.get("tensor_residency_ledger") or {}).get("sha256"),
+        on_id=on["case_id"], off_sha=off_sha, on_sha=on_manifest_sha,
+        architecture_spec_sha=architecture_spec_sha,
+    ):
+        errors.append("tensor residency ledger SHA differs without exact prefix review")
     if any((on.get("recording") or {}).get(k) != value
            for k, value in (off.get("recording") or {}).items()):
         errors.append("stable recording controls differ")
@@ -186,14 +232,23 @@ def validate_pair_identity(on: dict[str, Any], off: dict[str, Any], off_sha: str
     serving["prefix_cache"] = True
     if on.get("serving") != serving:
         errors.append("serving controls other than prefix_cache differ")
+    relocated = {"model_psla_file", "cluster_file", "memory_system_profile_file",
+                 "data_root", "binding_state"}
+    reviewable = {"cluster_sha256", "memory_system_profile_sha256"}
     old_runtime = {k: v for k, v in off["runtime"].items()
-                   if k not in {"model_psla_file", "cluster_file",
-                                "memory_system_profile_file", "data_root", "binding_state"}}
+                   if k not in relocated | reviewable}
     new_runtime = {k: v for k, v in (on.get("runtime") or {}).items()
-                   if k not in {"model_psla_file", "cluster_file",
-                                "memory_system_profile_file", "data_root", "binding_state"}}
+                   if k not in relocated | reviewable}
     if new_runtime != old_runtime:
-        errors.append("runtime settings/profile SHAs differ from reference")
+        errors.append("runtime settings/model-PSLA SHA differ from reference")
+    for key in sorted(reviewable):
+        if not _approved_prefix_profile_difference(
+            profile_review, field=f"runtime.{key}",
+            old=off["runtime"].get(key), new=(on.get("runtime") or {}).get(key),
+            on_id=on["case_id"], off_sha=off_sha, on_sha=on_manifest_sha,
+            architecture_spec_sha=architecture_spec_sha,
+        ):
+            errors.append(f"runtime.{key} differs without exact prefix review")
     pair = on.get("paired_off") or {}
     expected = _off_pair_identity(off, off_sha)
     for field in ("manifest_file_sha256", "case_id", "configuration_sha256",
@@ -201,7 +256,8 @@ def validate_pair_identity(on: dict[str, Any], off: dict[str, Any], off_sha: str
                   "run_key_if_formal"):
         if pair.get(field) != expected[field]:
             errors.append(f"paired_off.{field} identity differs")
-    if pair.get("reference_state") not in {OFF_REFERENCE_PENDING, OFF_REFERENCE_APPROVED}:
+    if pair.get("reference_state") not in {OFF_REFERENCE_PENDING, OFF_REFERENCE_APPROVED,
+                                             OFF_APPROVED_SELECTION_PENDING}:
         errors.append("paired_off.reference_state unknown")
     if on.get("configuration_sha256") != digest({k: v for k, v in on.items()
                                                   if k != "configuration_sha256"}):
@@ -294,7 +350,8 @@ def _snapshot_ready(case: dict[str, Any]) -> bool:
 def compare_paired_results(*, off_manifest_file: Path, on_manifest_file: Path,
                            off_inventory: dict[str, Any] | None = None,
                            on_inventory: dict[str, Any] | None = None,
-                           code_equivalence_review: dict[str, Any] | None = None) -> dict[str, Any]:
+                           code_equivalence_review: dict[str, Any] | None = None,
+                           prefix_profile_reviews: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
     """Compare reviewed identical metrics only after state and code gates pass."""
     off_file, on_file = Path(off_manifest_file), Path(on_manifest_file)
     off, on = _read(off_file), _read(on_file)
@@ -305,7 +362,11 @@ def compare_paired_results(*, off_manifest_file: Path, on_manifest_file: Path,
     if on.get("source_off_manifest_file_sha256") != off_sha:
         raise ValueError("on manifest names a different off manifest")
     for old, new in zip(off["cases"], on["cases"]):
-        problems = validate_pair_identity(new, old, off_sha)
+        problems = validate_pair_identity(
+            new, old, off_sha,
+            profile_review=(prefix_profile_reviews or {}).get(new["case_id"]),
+            on_manifest_sha=on_sha,
+        )
         if problems:
             raise ValueError(f"{new.get('case_id')}: " + "; ".join(problems[:5]))
     for inventory, expected in ((off_inventory, off_sha), (on_inventory, on_sha)):
