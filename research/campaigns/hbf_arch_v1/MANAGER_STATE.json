@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-25T02:08:22.018697+00:00",
+  "updated_at": "2026-09-25T02:20:35.997683+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -576,12 +576,13 @@
   },
   "next_storage_batch": {
     "architecture": "A0",
-    "source_commit": "c40d993",
-    "review_state": "correction_batch_delivered_pending_review",
+    "source_commit": "0923eedb7f9753b64f73c38fbc89aab7a7b45eab",
+    "review_state": "A0_core_accepted_32case_bindings_and_short_pilots_pending",
     "report": "/home/kyb/HBFidea/session1/reports/A0_HBM_CANDIDATE.md",
-    "review": "reviews/A0_CONCENTRATED_REVIEW.json",
-    "follow_up_owner": "manager",
-    "next_action": "correct allocator/preempt/recompute lifecycle and truthful memory traffic classification, then one batch review"
+    "review": "reviews/A0_CORE_ACCEPTANCE.json",
+    "follow_up_owner": "session2",
+    "next_action": "After M8replacement binding, prepare32A0cases and bounded original-request dense/sparse pilots; priority24P2+8P3; no formal dispatch without exact binding approval",
+    "worktree": "/home/kyb/HBFidea/manager/code"
   },
   "runtime_deadline_check": {
     "status": "closed_no_change_needed",
@@ -597,5 +598,18 @@
     "interval_minutes": 60,
     "new_prompt_verified_on_disk": true,
     "reason": "Existing heartbeat update changed timestamp/status but did not persist new prompt. Created same-thread replacement, verified40/local4 rules and paused old; exactlyone active monitor."
+  },
+  "A1_candidate": {
+    "source_commit": "13bd74a",
+    "report": "/home/kyb/HBFidea/session1/reports/A1_SSD_CANDIDATE.md",
+    "status": "delivered_pending_manager_review_not_integrated"
+  },
+  "prefix_pair_interface_candidate": {
+    "source_commit": "17c2fd765e66ff0c4c5e96babbc7b87fbba5ed51",
+    "report": "/home/kyb/HBFidea/session2/reports/PREFIX_ON_PENDING_INTERFACE_CHECKPOINT.md",
+    "status": "pending_schema_and_comparison_interface_delivered_review_pending",
+    "formal_ready": 0,
+    "reference_template_sha256": "e0f89577d0c901dddb8c59e8c4a362dc7ffec3dd8666c88838848bc7f07feb3c",
+    "reference_only_not_authoritative_all128_baseline": true
   }
 }
