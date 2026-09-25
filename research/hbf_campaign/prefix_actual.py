@@ -297,13 +297,48 @@ def compare_actual_paired_results(
         raise ValueError("manager off selection review differs from actual 128 off sources")
     on_file = Path(on_manifest_file)
     on, on_sha = _read(on_file), _sha(on_file)
-    problems = validate_actual_template(
-        on, sources, inventory_sha, selection_review=selection,
-        selection_review_sha=selection_sha, allow_bound_on=True,
-        on_manifest_sha=on_sha, profile_reviews=profile_reviews,
-    )
+    from .prefix_formal import PREFIX_ON_SCHEMA_VERSION, validate_prefix_on_manifest
+    formal_on = on.get("schema_version") == PREFIX_ON_SCHEMA_VERSION
+    profile_pending: set[str] = set()
+    if formal_on:
+        problems = validate_prefix_on_manifest(on)
+        if (on.get("source_off_inventory_file_sha256") != inventory_sha
+                or on.get("off_selection_review_file_sha256") != selection_sha
+                or len(on.get("cases") or ()) != 128):
+            problems.append("formal on manifest names a different off selection")
+        for case in on.get("cases") or ():
+            pair = case.get("paired_off") or {}
+            selected = sources.get(pair.get("case_id"))
+            if selected is None:
+                problems.append(f"{case.get('case_id')}: actual off source absent")
+                continue
+            if (pair.get("selection_review_id") != selection.get("review_id")
+                    or pair.get("selection_review_file_sha256") != selection_sha
+                    or pair.get("approval_file_sha256") != selected["approval_sha256"]
+                    or pair.get("base_off_ledger_sha256")
+                       != selected["case"]["tensor_residency_ledger"]["sha256"]):
+                problems.append(f"{case.get('case_id')}: selected off approval/ledger differs")
+            identity_errors = validate_pair_identity(
+                case, selected["case"], selected["manifest_sha256"],
+                profile_review=(profile_reviews or {}).get(case["case_id"]),
+                on_manifest_sha=on_sha,
+            )
+            if identity_errors and profile_reviews is None and all(
+                "without exact prefix review" in message for message in identity_errors
+            ):
+                profile_pending.add(case["case_id"])
+            else:
+                problems.extend(f"{case['case_id']}: {message}"
+                                for message in identity_errors)
+    else:
+        problems = validate_actual_template(
+            on, sources, inventory_sha, selection_review=selection,
+            selection_review_sha=selection_sha, allow_bound_on=True,
+            on_manifest_sha=on_sha, profile_reviews=profile_reviews,
+        )
     if problems:
         raise ValueError("actual off/on pair identity invalid: " + "; ".join(problems[:5]))
+    ready_ids = set(on.get("formal_ready_case_ids") or ()) if formal_on else None
 
     def rows_by_id(inventory_result: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
         rows = (inventory_result or {}).get("cells") or []
@@ -335,6 +370,10 @@ def compare_actual_paired_results(
         }
         if pair["reference_state"] != OFF_REFERENCE_APPROVED:
             item["state"] = "pending_manager_off_selection"
+        elif formal_on and on_id not in ready_ids:
+            item["state"] = "pending_manager_on_case_approval"
+        elif on_id in profile_pending:
+            item["state"] = "pending_manager_profile_delta_review"
         elif not _snapshot_ready(case):
             item["state"] = SNAPSHOT_PENDING
         elif not case.get("code", {}).get("commit"):
