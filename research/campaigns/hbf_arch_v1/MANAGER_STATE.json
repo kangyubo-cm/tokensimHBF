@@ -33,7 +33,7 @@
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 60582326272
   },
-  "updated_at": "2026-09-25T00:47:12.949373+00:00",
+  "updated_at": "2026-09-25T00:52:20.374509+00:00",
   "automation": {
     "id": "tokensimhbf",
     "interval_minutes": 30,
@@ -378,6 +378,11 @@
       "latest_source_only_commit": "f6ef180",
       "source_worktree": "/home/kyb/HBFidea/session1/m7_source",
       "reported_research_tp8_rank_stored_bytes": 76183146496
+    },
+    "M8": {
+      "owner": "session2",
+      "state": "source preparation assigned after M6 registration; session1 may proceed to model implementation using existing evidence",
+      "scope": "Pinned selected Llama-3.1-405B-FP8, actual mixed modules/scales, TP8 GQA KV; no weights download"
     }
   },
   "cpu_optimization_investigation": {
@@ -488,11 +493,12 @@
     "models": [
       "M7"
     ],
-    "worktree": "/home/kyb/HBFidea/session1/m7_source",
-    "source_commit": "f6ef180",
-    "review_state": "source_only_delivered_complete_runtime_in_progress",
-    "follow_up_owner": "session1",
+    "worktree": "/home/kyb/HBFidea/manager/code",
+    "source_commit": "d2c839a04146f7b8f0af1ef77188d918a5895ae0",
+    "review_state": "core_accepted_pilot_and_final_bindings_pending",
+    "follow_up_owner": "session2",
     "base_core_commit": "792e72ae69694bd62028df2f66d83919b56e4103",
-    "next_action": "complete mixed-INT4/scales all-MLA MoE finite HBF module; do not approve source-only state"
+    "next_action": "session2 does one shortest necessary original-row M7 A2 pilot and8P3bindings; add explicit pilot-only time-origin metadata/check so prior artifact mismatch cannot recur; no change to existing formal release",
+    "review": "reviews/M7_CORE_ACCEPTANCE.json"
   }
 }

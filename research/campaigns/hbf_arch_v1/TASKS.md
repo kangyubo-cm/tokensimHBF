@@ -3,8 +3,8 @@
 权威运行状态见 MANAGER_STATE.json。当前逻辑矩阵为128个B200 prefix-off case；首批48个P1实验组已全部获批，其中M4/M1/M2共24个运行，M3和M5各8个排队，M6八个待登记，尚无完整case通过最终验收。唯一dispatcher PID3782894，24个单线程worker上限，192GB RAM预算；服务器本任务全部文件在/home/kyb/HBFidea。此前版本与失败证据保留，不重跑或覆盖冻结输出。
 
 ## 当前分工
-- session1：M6核心在经理792e72a通过42项检查；继续独立实现M7 mixed-INT4/scale、全MLA+MoE有限HBF路径，复用固定来源，不污染M6待pilot版本。
-- session2：M6八案已签发m6-prefix-off-792e72a-20260925-01，将冻结配置追加唯一队列，原始pilot失败与解释均保留。正式完整case按原有严格规则自查，再由经理复核。登记完成后可为M8复用既有官方混合FP8/BF16来源做有界只读准备。
+- session1：M7核心d2c839a通过集中审核及19项检查；继续M8精确mixed-FP8/BF16 Dense/GQA有限HBF实现，复用session2来源，保持独立版本。
+- session2：先完成已批准M6登记；随后M7基于d2c839a做一次最短必要完整原请求A2 pilot和八格P3最终绑定。提取请求必须在pilot元数据明确时间原点并按loader同样映射核验，正式validator仍严格不变。旧48案按唯一队列和完成后双重复核流程执行。
 - manager：只审完整新批或明确缺陷修复；复用已过且未变的证据。独立复核每个完成case，之后才纳入正式比较。
 
 ## 已完成的进入实验条件

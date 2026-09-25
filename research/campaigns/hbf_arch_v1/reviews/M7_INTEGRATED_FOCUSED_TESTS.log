@@ -1,0 +1,26 @@
+/home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+test_exact_text_only_bytes_and_tp8_research_placement (tests.test_kimi_k27_code_source_ledger.KimiK27CodeSourceLedgerTest.test_exact_text_only_bytes_and_tp8_research_placement) ... ok
+test_int4_expert_group32_scales_and_shape_metadata_are_separate (tests.test_kimi_k27_code_source_ledger.KimiK27CodeSourceLedgerTest.test_int4_expert_group32_scales_and_shape_metadata_are_separate) ... ok
+test_text_only_source_boundary_and_dense_first_layer (tests.test_kimi_k27_code_source_ledger.KimiK27CodeSourceLedgerTest.test_text_only_source_boundary_and_dense_first_layer) ... ok
+test_a2_a3_one_request_engine_resource_events (tests.test_kimi_k27_code_runtime.KimiK27CodeRuntimeTest.test_a2_a3_one_request_engine_resource_events) ... ok
+test_a2_a3_rank_ledgers_keep_expert_scales_and_mla_copy (tests.test_kimi_k27_code_runtime.KimiK27CodeRuntimeTest.test_a2_a3_rank_ledgers_keep_expert_scales_and_mla_copy) ... ok
+test_active_experts_and_compressed_mla_kv_cross_decode (tests.test_kimi_k27_code_runtime.KimiK27CodeRuntimeTest.test_active_experts_and_compressed_mla_kv_cross_decode) ... ok
+test_source_locked_mixed_components_and_replicated_mla_latent (tests.test_kimi_k27_code_runtime.KimiK27CodeRuntimeTest.test_source_locked_mixed_components_and_replicated_mla_latent) ... ok
+test_a2_expert_wave_is_consumed_before_eviction (tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_a2_expert_wave_is_consumed_before_eviction) ... ok
+test_a2_full_kv_streams_beyond_one_stack_capacity (tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_a2_full_kv_streams_beyond_one_stack_capacity) ... ok
+test_a2_long_prefill_tiles_then_decode (tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_a2_long_prefill_tiles_then_decode) ... ok
+test_m1_a2_runs_both_tp_ranks (tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_m1_a2_runs_both_tp_ranks) ... ok
+test_m2_a3_runs_all_eight_tp_ranks (tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_m2_a3_runs_all_eight_tp_ranks) ... ok
+test_one_token_kv_uses_valid_bytes_not_whole_megabyte (tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_one_token_kv_uses_valid_bytes_not_whole_megabyte) ... ok
+test_remaining_m1_a3_and_m2_a2_architecture_pairs (tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_remaining_m1_a3_and_m2_a2_architecture_pairs) ... ok
+test_engine_unbinds_shared_cache_after_memory_failure (tests.test_step_route_cache.StepRouteCacheTest.test_engine_unbinds_shared_cache_after_memory_failure) ... ok
+test_shared_result_is_immutable_and_keys_keep_bin_and_model_identity (tests.test_step_route_cache.StepRouteCacheTest.test_shared_result_is_immutable_and_keys_keep_bin_and_model_identity) ... ok
+test_a2_a3_engine_fixture_covers_all_tp_ranks (tests.test_kimi_linear_bf16_profile.KimiLinearBF16ProfileTest.test_a2_a3_engine_fixture_covers_all_tp_ranks) ... ok
+test_a2_a3_small_engine_fixture_has_sparse_resource_events (tests.test_deepseek_v4_flash_profile.DeepSeekV4FlashProfileTest.test_a2_a3_small_engine_fixture_has_sparse_resource_events) ... ok
+test_a2_a3_single_request_through_engine (tests.test_ced_engram_runtime.CEDEngramRuntimeTest.test_a2_a3_single_request_through_engine) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 20.991s
+
+OK
