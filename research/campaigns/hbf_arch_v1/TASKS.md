@@ -34,3 +34,6 @@ manager通过现有tokensimhbf-40每2小时一次紧凑检查，新完整结果�
 - Prefix对比是完整prefix服务策略（状态恢复、配额、物理页、写入/恢复时序、内容放置），不单独归因于命中率。H100 A0 stateful快照8GiB，B20016GiB；跨平台on须注明该预算差异。M7/M8有效非KV quota0。
 - 旧部分B200代码dirty-writeback后的按tensor_class读/服务/排队拆分不用于跨版比较；独立总量保留。跨版低精度GPU能耗未经认证，组件能耗缺参为null。全部新硬件结果是标注假设的分析式预测，不继承A6000真机误差保证。
 - 剩余任务：全部512运行/容量结果；逐case双重结果核对；异常归因；完整结果归档及研究分析交付。仅入队完成不能结束项目监看。
+
+## 最新用户每小时巡检要求
+每1小时由manager采样一次共享快照manager/tmp/hourly_status_latest.json，再唤醒session1/session2各做一次有界检查（仍sol/max）。session1看模型/数值异常及新结果内容；session2看队列、资源和结果收集，保持唯一dispatcher。共享快照避免重复SSH/测试，无变化简短记录后结束本轮，不能恢复持续轮询或可选CPU/QPS支线。覆盖旧2小时、仅异常才唤醒的安排。

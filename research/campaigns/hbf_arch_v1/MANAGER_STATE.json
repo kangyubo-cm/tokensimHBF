@@ -20,26 +20,26 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Leave512casequeueautonomous. At2hourheartbeat read onecompactstate andnewcompleted/failedcaseevidence; independentlybatchreview everynewfullresult beforeaggregation, fixonlyrealblockers. Do notwakeidleS1/S2 exceptconcreteissue. Archive completedoutputswithverification ifdisknear20GiB. Completeprojectonlyafterall512 outcomes andanalysisdelivery.",
+  "next_action": "Hourlymanager onecompactsnapshot thenwakeboth existingtasks once, reusefreshsnapshot forboundedprogress/error/resultchecks. Batchindependentreview ofnewcompletecases; otherwiseidle. Keepautonomous512queue/50cap.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
     "logical_threads": 52,
     "memory_total_bytes": 252995837952,
-    "memory_available_bytes": 100058476544,
-    "disk_available_bytes": 97739317248,
+    "memory_available_bytes": 97763938304,
+    "disk_available_bytes": 95969644544,
     "target_workers": 50,
     "memory_budget_bytes": 192000000000,
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
-    "last_observed_worker_rss_bytes": 144606801920,
+    "last_observed_worker_rss_bytes": 146808483840,
     "cpu_busy_pct_logical52": 77.20545838939074,
-    "last_committed_bytes_total": 185185797120,
+    "last_committed_bytes_total": 188119413760,
     "commitment_note": "Conservative active commitment may rise after admission; no further admission over192GB. Actual RSS139.2GB at this snapshot, no active worker stop."
   },
-  "updated_at": "2026-09-25T09:03:24.711832+00:00",
+  "updated_at": "2026-09-25T10:17:47.564200+00:00",
   "automation": {
     "id": "tokensimhbf-40",
-    "interval_minutes": 120,
+    "interval_minutes": 60,
     "status": "ACTIVE",
     "notify": "milestone_failure_decision_only",
     "scope": "512fixed4QPS automaticqueue; session1waitspecificissues; nooptionalCPU/repeatedpolls"
@@ -1170,9 +1170,45 @@
     }
   },
   "worker_task_policy": {
-    "session1": "idle_after_completed_core_handoff; wakeonlyconcretecoreissue",
-    "session2": "idle_after_completed512registration_handoff; wakeonlyconcretepipeline/queueissue",
+    "session1": "hourly single pass on sharedsnapshot: model/numerical issue andnewresult audit; thenidle",
+    "session2": "hourly single pass on sharedsnapshot: queue/resources/newresultcollection; sole dispatcher owner; thenidle",
     "models": "gpt-6-sol/max retained",
-    "manager_heartbeat_minutes": 120
+    "manager_heartbeat_minutes": 60,
+    "shared_snapshot": "/home/kyb/HBFidea/manager/tmp/hourly_status_latest.json",
+    "no_redundant_ssh_or_tests": true
+  },
+  "latest_status_request_snapshot": {
+    "captured_epoch_s": 1790331371.7255206,
+    "controller_pid": 520164,
+    "max_workers": 50,
+    "registry_sha256": "b02e0e884b57893ba0d9748b7da477afbd72410ccee7129e1295975892346fae",
+    "states": {
+      "running": 50,
+      "pending": 462
+    },
+    "phase_states": {
+      "b200_off": {
+        "running": 50,
+        "pending": 78
+      },
+      "b200_on": {
+        "pending": 128
+      },
+      "h100_off": {
+        "pending": 128
+      },
+      "h100_on": {
+        "pending": 128
+      }
+    },
+    "cpu_busy_pct": 96.67371659296289,
+    "io_wait_pct": 0.03845414343395501,
+    "rss_bytes": 146808483840,
+    "committed_bytes": 188119413760,
+    "memory_available_bytes": 97763938304,
+    "home_free_bytes": 95969644544,
+    "registry_error": null,
+    "holds_error": null,
+    "terminal": []
   }
 }

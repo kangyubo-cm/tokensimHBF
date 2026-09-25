@@ -67,3 +67,6 @@ H100 A0所有需要非KV快照的模型统一8GiB/rank；B200 A0为16GiB/rank。
 
 ## 最新提速与节省token要求
 优先将全部512格准确配置、绑定、排入唯一服务器队列，自动调度/写结果/session自查。可选CPU优化e6fe978封存，不为其重绑B200或拖延H100。session1完成已授权核心交付后等待真实问题，session2整批收尾H100管线，不每个字段向manager询问。全部入队后两工作任务不持续轮询，manager约2小时一次检查新完成/失败/资源压力并批量独立复核；无变化安静。现有dispatcher的资源控制和失败保留/继续其他case能力继续工作，不能以减少模型轮询代替结果双重核查。
+
+## 最新用户每小时巡检要求
+每1小时由manager采样一次共享快照manager/tmp/hourly_status_latest.json，再唤醒session1/session2各做一次有界检查（仍sol/max）。session1看模型/数值异常及新结果内容；session2看队列、资源和结果收集，保持唯一dispatcher。共享快照避免重复SSH/测试，无变化简短记录后结束本轮，不能恢复持续轮询或可选CPU/QPS支线。覆盖旧2小时、仅异常才唤醒的安排。
