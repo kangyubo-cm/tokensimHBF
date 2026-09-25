@@ -103,8 +103,13 @@ def build_prefix_on_manifest(
         ledger_file = (code_root / "research/hbf_campaign/profiles/prefix_on_residency"
                        / f"{mid.lower()}_{aid.lower()}_prefix_on_residency.json")
         ledger = _read(ledger_file)
-        catalog = arch_a1 if aid == "A1" else arch_default
-        approved_arch = arch_data["A1" if aid == "A1" else "default"]
+        off_catalog_sha = source["architecture"]["approved_spec_sha256"]
+        if off_catalog_sha == _sha(arch_a1):
+            catalog, approved_arch = arch_a1, arch_data["A1"]
+        elif off_catalog_sha == _sha(arch_default):
+            catalog, approved_arch = arch_default, arch_data["default"]
+        else:
+            raise ValueError(f"{mid}:{aid} selected off architecture catalog unknown")
         if (case["model"]["approved_spec"] != roster_data["models"][mid]
                 or case["architecture"]["spec"] != approved_arch["architectures"][aid]
                 or case["fabric"]["spec"] != fabric_data

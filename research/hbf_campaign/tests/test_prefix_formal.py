@@ -186,6 +186,19 @@ class PrefixFormalTests(unittest.TestCase):
                 "cases":cases,
             }
             self.assertEqual(validate_prefix_on_manifest(on),[])
+            mixed=copy.deepcopy(on)
+            catalog_case=next(c for c in mixed["cases"]
+                              if c["model"]["id"]=="M7"
+                              and c["architecture"]["id"]=="A2")
+            catalog_case["architecture"]["approved_spec_sha256"]="7"*64
+            catalog_case["architecture"]["approved_spec_file"]="/other-approved-catalog.json"
+            catalog_case["configuration_sha256"]=digest({
+                k:v for k,v in catalog_case.items() if k!="configuration_sha256"})
+            self.assertEqual(validate_prefix_on_manifest(mixed),[])
+            catalog_case["architecture"]["spec"]["hbf_capacity_bytes_per_gpu"]+=1
+            catalog_case["configuration_sha256"]=digest({
+                k:v for k,v in catalog_case.items() if k!="configuration_sha256"})
+            self.assertTrue(validate_prefix_on_manifest(mixed))
             first=cases[0]
             argv=case_argv(first,root/"result")
             self.assertEqual(argv[argv.index("--prefix_cache")+1],"on")
