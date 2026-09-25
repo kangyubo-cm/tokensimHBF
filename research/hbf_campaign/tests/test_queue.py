@@ -133,8 +133,8 @@ class QueueTests(unittest.TestCase):
                     queue.entries[by_name[name]]["phase_order"] = phase
                 self.assertEqual(
                     tuple(sorted(PHASE_ORDER, key=PHASE_ORDER.get)),
-                    ("h100_prefix_off_v1", "h100_prefix_on_v1",
-                     "b200_prefix_off_v1", "b200_prefix_on_v1"),
+                    ("b200_prefix_off_v1", "h100_prefix_off_v1",
+                     "h100_prefix_on_v1", "b200_prefix_on_v1"),
                 )
                 self.assertEqual(
                     [queue.entries[key]["case_id"] for key in queue._pending()],
@@ -150,6 +150,47 @@ class QueueTests(unittest.TestCase):
                     [queue.entries[key]["case_id"] for key in queue._pending()],
                     list(names[2:]),
                 )
+            finally:
+                queue.close()
+
+    def test_formal_wave_finishes_before_next_wave_admission(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            configs = root / "pilot_configs"
+            configs.mkdir()
+            for name in ("b200_off_a", "b200_off_b", "h100_off", "h100_on", "b200_on"):
+                (configs / f"{name}.json").write_text(json.dumps({
+                    "non_scientific": True, "expected_requests": 1,
+                    "plan_file": "/unused", "argv": [], "label": name,
+                }))
+            queue = DispatchQueue(mode="pilot", root=root, repo=Path.cwd(),
+                                  pilot_config_dir=configs, max_workers=1)
+            try:
+                keys = {v["case_id"]: k for k, v in queue.entries.items()}
+                for name, phase in (("b200_off_a", 0), ("b200_off_b", 0),
+                                    ("h100_off", 1), ("h100_on", 2), ("b200_on", 3)):
+                    queue.entries[keys[name]]["phase_order"] = phase
+                queue.mode = "formal"
+                with queue.db:
+                    queue.db.execute("UPDATE tasks_v2 SET mode='formal'")
+                    queue.db.execute("UPDATE tasks_v2 SET state='running' WHERE run_key=?",
+                                     (keys["b200_off_a"],))
+                self.assertEqual(queue._dispatchable_pending(), [keys["b200_off_b"]])
+                with queue.db:
+                    queue.db.execute("UPDATE tasks_v2 SET state='running' WHERE run_key=?",
+                                     (keys["b200_off_b"],))
+                self.assertEqual(queue._dispatchable_pending(), [])
+                for name, terminal in (("b200_off_a", "succeeded"), ("b200_off_b", "failed")):
+                    with queue.db:
+                        queue.db.execute("UPDATE tasks_v2 SET state=? WHERE run_key=?",
+                                         (terminal, keys[name]))
+                # A failure remains reported, but does not require GPT to unblock later waves.
+                self.assertEqual(queue._dispatchable_pending(), [keys["h100_off"]])
+                for name, following in (("h100_off", "h100_on"), ("h100_on", "b200_on")):
+                    with queue.db:
+                        queue.db.execute("UPDATE tasks_v2 SET state='succeeded' WHERE run_key=?",
+                                         (keys[name],))
+                    self.assertEqual(queue._dispatchable_pending(), [keys[following]])
             finally:
                 queue.close()
 

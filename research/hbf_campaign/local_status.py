@@ -8,9 +8,9 @@ import subprocess
 from pathlib import Path
 
 LABELS = {
-    "h100_prefix_off_v1": "第一波：H100，prefix关闭",
-    "h100_prefix_on_v1": "第二波：H100，prefix开启",
-    "b200_prefix_off_v1": "第三波：B200，prefix关闭",
+    "b200_prefix_off_v1": "第一波：B200，prefix关闭（原第三波）",
+    "h100_prefix_off_v1": "第二波：H100，prefix关闭",
+    "h100_prefix_on_v1": "第三波：H100，prefix开启",
     "b200_prefix_on_v1": "第四波：B200，prefix开启",
 }
 REPORTS = ("four_wave_progress.json", "four_wave_progress.csv", "four_wave_progress.md",
@@ -81,7 +81,7 @@ section{margin:24px 0;padding:20px;background:#fff;border-radius:10px}a{display:
 <small>读取服务器时间：STAMP。再次双击“查看实验进度”即可刷新，无需GPT。</small>
 <section><table><thead><tr><th>波次</th><th>总数</th><th>等待</th><th>运行</th><th>校验中</th><th>复核通过</th><th>容量受限</th><th>失败</th></tr></thead>
 <tbody>ROWS</tbody></table>
-<p>已有B200任务保留；空位优先按H100两波、B200两波的顺序派发。容量受限与失败不算性能成功。</p></section>
+<p>按B200关闭 → H100关闭 → H100开启 → B200开启逐波自动推进；本波全部结束后自动进入下一波。已启动任务保留，后续未启动任务均使用已验证的提速版本。容量受限与失败不算性能成功。</p></section>
 <section><h2>运行提示</h2><ul>ALERTS</ul>
 <p>服务器独立运行实验。自动归档需要本电脑保持开机、登录并联网；电脑离线不会直接停止服务器实验，但磁盘不足时会暂停新增任务。</p>
 <p>本机归档：\\wsl.localhost\\Ubuntu-22.04\\home\\kyb\\HBFidea\\session2\\results\\autonomous_archive</p></section>

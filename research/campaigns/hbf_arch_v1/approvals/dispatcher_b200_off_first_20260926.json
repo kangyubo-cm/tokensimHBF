@@ -1,0 +1,27 @@
+{
+  "operation": "reorder_all512_b200_off_first",
+  "user_correction": "Only change wave order; all other waves must continue automatically. All not-yet-started cases use approved CPU acceleration versions.",
+  "order": [
+    "b200_prefix_off_v1",
+    "h100_prefix_off_v1",
+    "h100_prefix_on_v1",
+    "b200_prefix_on_v1"
+  ],
+  "admission_rule": "finish pending and running work in current wave before admitting next; retain previously running H100 exception",
+  "worker_signals": 0,
+  "worker_restarts": 0,
+  "scientific_identity_changes": 0,
+  "no_indefinite_holds": true,
+  "validation": {
+    "focused_tests_passed": 25,
+    "science_or_manifest_modified": false
+  },
+  "approved_cpu_commits": [
+    "84532dbebc5049e60bdbde9d23d13755a698c2f5",
+    "93a967329e624e8b9e2977b3302ff2ebb4bfa53b",
+    "e716c7ce2a05ac7d6c2306d958b675f9b0662f9f",
+    "8a27e150ff15e768ff34e27e229ac1f37972a432",
+    "733fd5a58a72ce00918d41bc4af348fb5fc3ecb0",
+    "ce25cacba97eb51ee5f9595835aa438f82d49f43"
+  ]
+}

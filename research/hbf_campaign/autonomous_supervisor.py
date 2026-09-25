@@ -17,8 +17,8 @@ from pathlib import Path
 from typing import Any
 
 PHASES = (
-    "h100_prefix_off_v1", "h100_prefix_on_v1",
-    "b200_prefix_off_v1", "b200_prefix_on_v1",
+    "b200_prefix_off_v1", "h100_prefix_off_v1",
+    "h100_prefix_on_v1", "b200_prefix_on_v1",
 )
 RAM_BUDGET = 192_000_000_000
 INITIAL_RESERVATION = 4_000_000_000

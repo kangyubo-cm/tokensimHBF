@@ -33,9 +33,9 @@ SCHEMA = "hbf-autonomous-results-v1"
 REVIEWER_REVISION = "hbf-autonomous-reviewer-v2"
 INVENTORY_SCHEMA = "hbf-campaign-512-registration-inventory-v1"
 WAVES = (
+    ("b200_prefix_off_v1", "B200 prefix off"),
     ("h100_prefix_off_v1", "H100 prefix off"),
     ("h100_prefix_on_v1", "H100 prefix on"),
-    ("b200_prefix_off_v1", "B200 prefix off"),
     ("b200_prefix_on_v1", "B200 prefix on"),
 )
 STATES = ("waiting", "running", "validating", "review_passed",

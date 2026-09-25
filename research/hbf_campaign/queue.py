@@ -31,9 +31,9 @@ HOST_FREE_FLOOR_BYTES = 48_000_000_000
 MIN_FREE_DISK_BYTES = 20 * 1024**3
 MATURE_AFTER_S = 900.0
 PHASE_ORDER = {
-    "h100_prefix_off_v1": 0,
-    "h100_prefix_on_v1": 1,
-    "b200_prefix_off_v1": 2,
+    "b200_prefix_off_v1": 0,
+    "h100_prefix_off_v1": 1,
+    "h100_prefix_on_v1": 2,
     "b200_prefix_on_v1": 3,
 }
 
@@ -720,7 +720,20 @@ class DispatchQueue:
             return []
         if self.admission_control_state != "open":
             return []
-        return [key for key in self._pending() if key not in holds]
+        pending = [key for key in self._pending() if key not in holds]
+        if self.mode == "formal":
+            # Finish the entire current wave, including its running checks,
+            # before admitting the next. Existing workers are never interrupted.
+            unfinished = [self.entries[row["run_key"]]["phase_order"]
+                          for row in self.db.execute(
+                              "SELECT run_key FROM tasks_v2 WHERE mode='formal' "
+                              "AND state IN ('pending','running')")
+                          if row["run_key"] in self.entries]
+            if unfinished:
+                phase = min(unfinished)
+                pending = [key for key in pending
+                           if self.entries[key]["phase_order"] == phase]
+        return pending
 
     def _counts(self) -> dict[str, int]:
         counts: dict[str, int] = {}
