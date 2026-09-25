@@ -130,6 +130,7 @@ def verify_formal(*, manifest_file: Path, case_id: str, approval_file: Path,
     manifest = _read(manifest_file)
     from .prefix_formal import (PREFIX_ON_SCHEMA_VERSION,
                                 validate_prefix_on_case,
+                                validate_prefix_on_external_evidence,
                                 validate_prefix_on_manifest)
     is_prefix_on = manifest.get("schema_version") == PREFIX_ON_SCHEMA_VERSION
     errors = (validate_prefix_on_manifest(manifest) if is_prefix_on
@@ -144,6 +145,10 @@ def verify_formal(*, manifest_file: Path, case_id: str, approval_file: Path,
               else validate_case(case, formal=True))
     if is_prefix_on and case_id not in manifest.get("formal_ready_case_ids", ()):
         errors.append("prefix-on case absent from frozen formal-ready set")
+    if is_prefix_on and not errors:
+        errors += validate_prefix_on_external_evidence(
+            manifest, case, campaign_root
+        )
     if errors:
         raise ValueError("case formal error: " + "; ".join(errors))
     approval = _read(approval_path)

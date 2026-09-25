@@ -20,6 +20,7 @@ from typing import Any
 from .contracts.schema import TERMINAL_STATUSES, task_run_key, validate_case, validate_manifest
 from .run_case import _atomic_json, _git, _read, approval_errors
 from .prefix_formal import (PREFIX_ON_SCHEMA_VERSION, validate_prefix_on_case,
+                            validate_prefix_on_external_evidence,
                             validate_prefix_on_manifest)
 from .trace_plan import sha256_file
 
@@ -224,6 +225,10 @@ class DispatchQueue:
                          else validate_case(case, formal=True))
             if is_prefix_on and cid not in manifest.get("formal_ready_case_ids", ()):
                 problems.append("prefix-on case absent from formal-ready set")
+            if is_prefix_on and not problems:
+                problems += validate_prefix_on_external_evidence(
+                    manifest, case, self.root
+                )
             if problems:
                 raise ValueError(f"approved case {cid} invalid: " + "; ".join(problems))
         commits = {case_by_id[cid]["code"]["commit"] for cid in allowed}

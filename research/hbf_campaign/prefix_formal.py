@@ -6,7 +6,10 @@ whose exact selected off identities are carried per cell.
 from __future__ import annotations
 
 import copy
+import hashlib
+import json
 import re
+from pathlib import Path
 from typing import Any
 
 from .contracts.schema import (SCHEMA_VERSION, digest, validate_case,
@@ -148,4 +151,108 @@ def validate_prefix_on_manifest(manifest: dict[str, Any], *, formal: bool = Fals
     if (not isinstance(ready, list) or len(ready) != len(set(ready))
             or not set(ready) <= on_ids):
         errors.append("formal-ready on case IDs absent, repeated or outside full matrix")
+    if ready:
+        for label in ("profile_delta_review", "code_bridge_review"):
+            if (not manifest.get(f"{label}_file")
+                    or not HEX64.fullmatch(str(manifest.get(f"{label}_file_sha256") or ""))):
+                errors.append(f"formal-ready on manifest lacks {label} file/hash")
+    return errors
+
+
+
+def validate_prefix_on_external_evidence(
+    manifest: dict[str, Any], case: dict[str, Any], campaign_root: Path,
+) -> list[str]:
+    """Read exact manager review bytes before a formal on case is admitted.
+
+    The review paths are rooted in the campaign approvals directory; the
+    selected off inventory is rooted in reports. No file is mutated.
+    """
+    errors = []
+    root = Path(campaign_root).resolve(strict=True)
+    on_id = case.get("case_id")
+    pair = case.get("paired_off") or {}
+    locations = (
+        ("source_off_inventory", root / "reports"),
+        ("off_selection_review", root / "approvals"),
+        ("profile_delta_review", root / "approvals"),
+        ("code_bridge_review", root / "approvals"),
+    )
+    loaded: dict[str, dict[str, Any]] = {}
+    for label, directory in locations:
+        name = manifest.get(f"{label}_file")
+        expected = manifest.get(f"{label}_file_sha256")
+        try:
+            path = Path(name).resolve(strict=True)
+            if path.parent != directory.resolve(strict=True):
+                errors.append(f"{label} outside campaign {directory.name}")
+                continue
+            raw = path.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != expected:
+                errors.append(f"{label} raw SHA differs")
+                continue
+            loaded[label] = json.loads(raw)
+        except (TypeError, OSError, ValueError) as exc:
+            errors.append(f"{label} unreadable: {type(exc).__name__}: {exc}")
+    if errors:
+        return errors
+    inventory = loaded["source_off_inventory"]
+    selection = loaded["off_selection_review"]
+    profile = loaded["profile_delta_review"]
+    bridge = loaded["code_bridge_review"]
+    off_id = pair.get("case_id")
+    entries = [row for row in inventory.get("current_cases") or ()
+               if row.get("case_id") == off_id]
+    if (len(entries) != 1
+            or inventory.get("batch_registry_sha256")
+               != selection.get("registry_sha256")
+            or selection.get("status") != "approved"
+            or selection.get("reviewer") != "manager"
+            or selection.get("inventory_file_sha256")
+               != manifest.get("source_off_inventory_file_sha256")
+            or selection.get("review_id") != pair.get("selection_review_id")
+            or off_id not in (selection.get("allowed_case_ids") or ())):
+        errors.append("manager selected off inventory/review differs")
+    else:
+        entry = entries[0]
+        for field, counterpart in (
+            ("manifest_file_sha256", "manifest_file_sha256"),
+            ("configuration_sha256", "configuration_sha256"),
+            ("code_commit", "code_commit"),
+            ("run_key", "run_key_if_formal"),
+            ("approval_file_sha256", "approval_file_sha256"),
+            ("approval_id", "approval_id"),
+        ):
+            if entry.get(field) != pair.get(counterpart):
+                errors.append(f"selected off {field} differs")
+        if entry.get("task_state") in {"blocked", "superseded_unstarted"}:
+            errors.append("selected off task was not current at inventory capture")
+    proposed_profile = (manifest.get("profile_delta_proposal") or {}
+                        ).get("case_differences", {}).get(on_id)
+    policy = case.get("prefix_policy") or {}
+    if (profile.get("status") != "approved"
+            or profile.get("reviewer") != "manager"
+            or profile.get("code_commit") != case.get("code", {}).get("commit")
+            or profile.get("source_off_inventory_file_sha256")
+               != manifest.get("source_off_inventory_file_sha256")
+            or on_id not in (profile.get("approved_on_case_ids") or ())
+            or profile.get("case_differences", {}).get(on_id) != proposed_profile
+            or profile.get("review_id") != policy.get("profile_delta_review_id")
+            or manifest.get("profile_delta_review_file_sha256")
+               != policy.get("profile_delta_review_file_sha256")):
+        errors.append("manager prefix profile/ledger delta review differs")
+    proposed_bridge = (manifest.get("code_bridge_proposal") or {}
+                       ).get("case_code_pairs", {}).get(on_id)
+    if (bridge.get("status") != "approved"
+            or bridge.get("reviewer") != "manager"
+            or bridge.get("on_code_commit") != case.get("code", {}).get("commit")
+            or bridge.get("source_off_inventory_file_sha256")
+               != manifest.get("source_off_inventory_file_sha256")
+            or on_id not in (bridge.get("approved_on_case_ids") or ())
+            or bridge.get("case_code_pairs", {}).get(on_id) != proposed_bridge
+            or bridge.get("review_id")
+               != policy.get("non_prefix_numeric_bridge_review_id")
+            or manifest.get("code_bridge_review_file_sha256")
+               != policy.get("non_prefix_numeric_bridge_review_file_sha256")):
+        errors.append("manager off-to-on code bridge review differs")
     return errors

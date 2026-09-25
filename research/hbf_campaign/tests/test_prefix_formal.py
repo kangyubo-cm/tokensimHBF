@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import tempfile
 import unittest
@@ -11,7 +12,8 @@ from research.hbf_campaign.contracts.schema import TRACE_EXPECTED, digest
 from research.hbf_campaign.matrix import build_manifest
 from research.hbf_campaign.prefix_formal import (
     PREFIX_ON_PHASE, PREFIX_ON_SCHEMA_VERSION,
-    validate_prefix_on_case, validate_prefix_on_manifest,
+    validate_prefix_on_case, validate_prefix_on_external_evidence,
+    validate_prefix_on_manifest,
 )
 from research.hbf_campaign.prefix_actual import POLICY_COMPARISON_SCOPE
 from research.hbf_campaign.prefix_pair import (
@@ -22,6 +24,90 @@ from research.hbf_campaign.validate_result import validate_prefix_result_fields
 
 
 class PrefixFormalTests(unittest.TestCase):
+    def test_external_reviews_bind_exact_off_and_on_case_bytes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            (root/"reports").mkdir();(root/"approvals").mkdir()
+            def save(path,value):
+                path.write_text(json.dumps(value)+"\n")
+                return hashlib.sha256(path.read_bytes()).hexdigest()
+            off_id="b200-off-p1-m1-a2-tracea-q4"
+            on_id=off_id.replace("-off-","-on-")
+            inventory_file=root/"reports/off.json"
+            inventory={
+                "batch_registry_sha256":"a"*64,
+                "current_cases":[{
+                    "case_id":off_id,"manifest_file_sha256":"b"*64,
+                    "configuration_sha256":"c"*64,
+                    "code_commit":"1"*40,"run_key":"d"*64,
+                    "approval_file_sha256":"e"*64,
+                    "approval_id":"off-approval","task_state":"pending",
+                }],
+            }
+            inventory_sha=save(inventory_file,inventory)
+            selection_file=root/"approvals/selection.json"
+            selection={
+                "status":"approved","reviewer":"manager",
+                "inventory_file_sha256":inventory_sha,
+                "registry_sha256":"a"*64,
+                "review_id":"off-selection","allowed_case_ids":[off_id],
+            }
+            selection_sha=save(selection_file,selection)
+            difference={"runtime.memory_system_profile_sha256":{
+                "off":"f"*64,"on":"0"*64}}
+            profile_case={"approved_differences":difference}
+            profile_file=root/"approvals/profile.json"
+            profile={
+                "status":"approved","reviewer":"manager","review_id":"profile-review",
+                "code_commit":"2"*40,"source_off_inventory_file_sha256":inventory_sha,
+                "approved_on_case_ids":[on_id],
+                "case_differences":{on_id:profile_case},
+            }
+            profile_sha=save(profile_file,profile)
+            bridge_case={"off_code_commit":"1"*40,"on_code_commit":"2"*40}
+            bridge_file=root/"approvals/bridge.json"
+            bridge={
+                "status":"approved","reviewer":"manager","review_id":"bridge-review",
+                "on_code_commit":"2"*40,
+                "source_off_inventory_file_sha256":inventory_sha,
+                "approved_on_case_ids":[on_id],
+                "case_code_pairs":{on_id:bridge_case},
+            }
+            bridge_sha=save(bridge_file,bridge)
+            manifest={
+                "source_off_inventory_file":str(inventory_file),
+                "source_off_inventory_file_sha256":inventory_sha,
+                "off_selection_review_file":str(selection_file),
+                "off_selection_review_file_sha256":selection_sha,
+                "profile_delta_review_file":str(profile_file),
+                "profile_delta_review_file_sha256":profile_sha,
+                "code_bridge_review_file":str(bridge_file),
+                "code_bridge_review_file_sha256":bridge_sha,
+                "profile_delta_proposal":{"case_differences":{on_id:profile_case}},
+                "code_bridge_proposal":{"case_code_pairs":{on_id:bridge_case}},
+            }
+            case={
+                "case_id":on_id,"code":{"commit":"2"*40},
+                "paired_off":{
+                    "case_id":off_id,"manifest_file_sha256":"b"*64,
+                    "configuration_sha256":"c"*64,"code_commit":"1"*40,
+                    "run_key_if_formal":"d"*64,"approval_file_sha256":"e"*64,
+                    "approval_id":"off-approval","selection_review_id":"off-selection",
+                },
+                "prefix_policy":{
+                    "profile_delta_review_id":"profile-review",
+                    "profile_delta_review_file_sha256":profile_sha,
+                    "non_prefix_numeric_bridge_review_id":"bridge-review",
+                    "non_prefix_numeric_bridge_review_file_sha256":bridge_sha,
+                },
+            }
+            self.assertEqual(
+                validate_prefix_on_external_evidence(manifest,case,root),[])
+            profile["case_differences"][on_id]["approved_differences"]={}
+            save(profile_file,profile)
+            self.assertTrue(any("raw SHA differs" in problem for problem in
+                                validate_prefix_on_external_evidence(manifest,case,root)))
+
     def test_full_on_matrix_and_prefix_runner_keep_off_gate(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

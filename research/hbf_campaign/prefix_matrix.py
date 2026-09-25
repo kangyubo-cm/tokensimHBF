@@ -287,6 +287,18 @@ def build_prefix_on_manifest(
         "off_selection_review_file_sha256": _sha(Path(off_selection_review_file)),
         "off_selection_review_id": template["off_selection_review_id"],
         "runtime_review_file_sha256": _sha(Path(runtime_review_file)),
+        "profile_delta_review_file": (
+            str(profile_delta_review_file) if profile_delta_review_file else None
+        ),
+        "profile_delta_review_file_sha256": (
+            _sha(Path(profile_delta_review_file)) if profile_delta_review_file else None
+        ),
+        "code_bridge_review_file": (
+            str(code_bridge_review_file) if code_bridge_review_file else None
+        ),
+        "code_bridge_review_file_sha256": (
+            _sha(Path(code_bridge_review_file)) if code_bridge_review_file else None
+        ),
         "prefix_followup": {"state": "current_on_phase", "paired_case_count": 128},
         "generation": {
             "method": "actual_approved_off_128_plus_exact_prefix_policy_overlays",
