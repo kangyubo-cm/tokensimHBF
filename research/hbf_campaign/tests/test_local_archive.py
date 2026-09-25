@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from research.hbf_campaign.local_archive import (
-    LARGE_TABLES, atomic, list_ready, prepare, release, verify_copy,
+    LARGE_TABLES, atomic, list_ready, prepare, release, verify_copy, usable_local_space,
 )
 
 
@@ -98,6 +98,18 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(len(list_ready(self.root)["ready"]), 1)
         verify_copy(prepared["manifest"], local)
         self.assertEqual(release(self.root, self.key, ack)["state"], "archived_verified")
+
+    def test_virtual_wsl_free_space_does_not_hide_smaller_windows_backing_drive(self):
+        from types import SimpleNamespace
+        with (patch("research.hbf_campaign.local_archive.shutil.disk_usage",
+                    return_value=SimpleNamespace(free=533_000_000_000)),
+              patch("research.hbf_campaign.local_archive.subprocess.check_output",
+                    return_value="75000000000") as probe):
+            self.assertEqual(usable_local_space({"windows_vhd_drive": "D"}, self.root),
+                             75_000_000_000)
+            self.assertIn("Get-PSDrive -Name D", probe.call_args.args[0][-1])
+            with self.assertRaises(ValueError):
+                usable_local_space({"windows_vhd_drive": "D;invalid"}, self.root)
 
     def test_symlink_and_wrong_review_identity_are_rejected_before_copy(self):
         (self.attempt / "outside").symlink_to(Path(self.temp.name))

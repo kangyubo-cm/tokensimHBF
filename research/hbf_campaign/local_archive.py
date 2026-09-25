@@ -246,6 +246,20 @@ def remote(config, action, key=None, payload=None):
     return json.loads(result.stdout)
 
 
+def usable_local_space(config, destination):
+    available = shutil.disk_usage(destination).free
+    drive = config.get("windows_vhd_drive")
+    if drive is not None:
+        if not re.fullmatch(r"[A-Z]", drive):
+            raise ValueError("Windows backing drive must be one uppercase letter")
+        value = subprocess.check_output([
+            "powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+            f"[Console]::Write((Get-PSDrive -Name {drive}).Free)",
+        ], text=True, timeout=15)
+        available = min(available, int(value.strip()))
+    return available
+
+
 def client_once(config):
     destination_root = Path(config["destination_root"]).resolve()
     required_root = Path("/home/kyb/HBFidea/session2/results").resolve()
@@ -268,9 +282,12 @@ def client_once(config):
             incoming = destination_root / ".incoming" / case / key / attempt_name
             final.parent.mkdir(parents=True, exist_ok=True)
             if not final.exists():
-                if shutil.disk_usage(destination_root).free < manifest["total_bytes"] + FLOOR:
-                    results.append({"run_key": key, "state": "waiting_for_local_space"})
-                    break
+                available = usable_local_space(config, destination_root)
+                if available < manifest["total_bytes"] + FLOOR:
+                    results.append({"run_key": key, "state": "waiting_for_local_space",
+                                    "available_bytes": available,
+                                    "required_bytes_with_floor": manifest["total_bytes"] + FLOOR})
+                    continue
                 incoming.mkdir(parents=True, exist_ok=True)
                 ssh = "ssh -p %s -i %s -o BatchMode=yes -o ConnectTimeout=15" % (
                     int(config.get("port", 13222)), config["identity_file"])
@@ -298,7 +315,7 @@ def client_once(config):
         except Exception as exc:
             results.append({"run_key": entry["run_key"], "state": "attention_required",
                             "error": f"{type(exc).__name__}: {exc}"})
-    result = {"state": "waiting_for_local_space" if results and results[-1]["state"] == "waiting_for_local_space" else "attention_required" if any(item["state"] == "attention_required" for item in results) else "idle",
+    result = {"state": "waiting_for_local_space" if any(item["state"] == "waiting_for_local_space" for item in results) else "attention_required" if any(item["state"] == "attention_required" for item in results) else "idle",
               "results": results, "ready_count": len(ready), "updated_epoch_s": time.time()}
     atomic(status_path, result)
     return result
