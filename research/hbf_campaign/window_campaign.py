@@ -103,9 +103,25 @@ def prepare(args: argparse.Namespace) -> None:
     if _git(release, "status", "--porcelain", "--untracked-files=no"):
         raise SystemExit("release checkout is dirty")
     manifest = _read(args.template_manifest)
-    cases = [case for case in manifest["cases"] if case["case_id"].startswith("b200-off-")]
-    if len(cases) != 128:
-        raise SystemExit(f"template has {len(cases)} B200 prefix-off cases, need 128")
+    template = [case for case in manifest["cases"] if case["case_id"].startswith("b200-off-")]
+    # One reviewed configuration per model/architecture (the majority code
+    # commit of its live cases); the four traces differ only in the plan.
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    trace_sources: dict[str, dict[str, Any]] = {}
+    for case in template:
+        groups.setdefault((case["model"]["id"], case["architecture"]["id"]), []).append(case)
+        trace_sources.setdefault(case["trace"]["id"], case["trace"])
+    if len(groups) != 32 or set(trace_sources) != set(TRACES):
+        raise SystemExit(f"template covers {len(groups)} model/architecture pairs, need 32")
+    cases = []
+    for key, members in sorted(groups.items()):
+        commits = [member["code"]["commit"] for member in members]
+        majority = max(set(commits), key=lambda commit: (commits.count(commit), commit))
+        base = sorted((member for member in members if member["code"]["commit"] == majority),
+                      key=lambda member: member["trace"]["id"] != "traceA")[0]
+        for trace_id in TRACES:
+            cases.append({**base, "trace": trace_sources[trace_id],
+                          "case_id": f"{base['case_id']}#{trace_id}"})
     root = campaign / args.name
     (root / "cases").mkdir(parents=True, exist_ok=True)
     plans = {}
@@ -131,7 +147,7 @@ def prepare(args: argparse.Namespace) -> None:
         window_case = {
             "schema_version": "hbf-window-case-v1",
             "case_id": case_id,
-            "source_formal_case_id": case["case_id"],
+            "source_formal_case_id": case["case_id"].split("#")[0],
             "source_formal_configuration_sha256": case.get("configuration_sha256"),
             "model": case["model"], "architecture": case["architecture"],
             "fabric": case["fabric"],
