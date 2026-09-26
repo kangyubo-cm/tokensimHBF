@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "No GPT monitoring needed. Autonomous program finishes B200off, then H100off, H100on, B200on. Respond only to user requests or actual reported issues.",
+  "next_action": "Discuss QPS adjustment with user. Candidate3e9 prepared and verified; current q4 autonomous campaign continues. No additional sweep/restarts until the rollout/QPS decision is settled.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -1741,5 +1741,44 @@
     "inventory_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/reports/approved_512_inventory_04d602e4ccd388d67c2751c2371aa4d4c197e7aab6e2d50af0187d93b92143a2.json",
     "inventory_sha256": "31cd6258d20f3d2c7443852e59079ea13acd2c661407e0b06b4565e58c42a05b",
     "home_free_bytes": 100128952320
+  },
+  "route_reuse_candidate": {
+    "status": "code_accepted_stage_only_current_workers_unchanged",
+    "source_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+    "fixed_commit": "3e9b3cfb073a4cdbd3df0b617a0dd3da901fc7fa",
+    "focused_tests_passed": 9,
+    "matched_science_captures": 3,
+    "cases": [
+      {
+        "model": "M1",
+        "architecture": "a2",
+        "batch": 8,
+        "science_equal": true,
+        "science_sha256": "3598fdb423f80191e20041879bce82a792ffaaf64909e69c575888ec9d22cebc",
+        "prefill_cpu_speedup": 1.2232128423840793,
+        "three_decode_cpu_speedup": 1.16983463684857
+      },
+      {
+        "model": "M2",
+        "architecture": "a2",
+        "batch": 8,
+        "science_equal": true,
+        "science_sha256": "8d4cc2655e162685ce2951f9d3e81341d49353f4a9ccad9c7e443bf09ee5ef74",
+        "prefill_cpu_speedup": 1.1180400761273908,
+        "three_decode_cpu_speedup": 1.2259408677945753
+      },
+      {
+        "model": "M2",
+        "architecture": "a3",
+        "batch": 32,
+        "science_equal": true,
+        "science_sha256": "6c0848d7bac5e3134e7851cc62bfa1e6c6e8273742ccbee5a896a70ff3d7a844",
+        "prefill_cpu_speedup": 1.672940346214101,
+        "three_decode_cpu_speedup": 3.4939205084125713
+      }
+    ],
+    "scope": "One prefill plus three consecutive decode steps per shape. Local CPU4/6, one thread. Not full-trace speedups.",
+    "qps": "unchanged 4; user requests discussion of adjustment, no new QPS run authorized",
+    "rollout": "Prepare exact release; do not hotpatch current workers or repeat restart before QPS discussion is resolved."
   }
 }

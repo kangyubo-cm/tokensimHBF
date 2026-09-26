@@ -81,3 +81,8 @@ session1做独立autonomous_results.py复核/收集/报告模块；session2完�
 45格以各自冻结科学版本为基础做CPU最小回补，包含writer/checker/progress；M5/M6另回补已验证压缩KV索引。新增5种版本9968a4d2/50131c7c/45eae0e6/d7c5e1df/7b0388d2，A0复用84532dbe；5组共50项写入/校验测试通过，已过原冻结源数值等价证据复用。每格完整物理/流量字段及绑定文件SHA保持；只换代码与准确身份，不缩trace。
 B200 on128配对身份同步重绑，保持原已加速on代码733fd5a5及prefix科学策略。新当前512 inventory registry=04d602e4ccd388d67c2751c2371aa4d4c197e7aab6e2d50af0187d93b92143a2，raw SHA=31cd6258d20f3d2c7443852e59079ea13acd2c661407e0b06b4565e58c42a05b。服务重新接管，dispatcher PID1361485/start117100223，supervisor PID1359931；控制代码仍54bee8a，旧顺序B200off→H100off→H100on→B200on保持。现场首轮39运行/470排队/3完成，45替换中34运行11等待内存名额；自动collector exit0，告警和当前失败均0，4个B200+1个H100保持。后续自动补位，不需要GPT轮询。
 完整逐项报告在D:\HBFidea\自动实验\运行实验进度与切换记录-20260926.md及同名CSV；经理证据reviews/low_progress_restart_20260926；服务器报告reports/cpu_restart_20260926。现有自主归档和两个GPT heartbeat停止状态不变。
+
+## 40. 2026-09-26路由复用已补齐，QPS先讨论
+用户明确要求补齐路由复用，随后澄清希望讨论调整QPS。M1/M2冻结源50131c7c已精确回补既有5f6464b单步不可变路由共享实现，候选3e9b3cfb073a4cdbd3df0b617a0dd3da901fc7fa；9项针对性测试通过。实际engine动态步对照：M1/A2 prefill1.22倍、decode1.17倍；M2/A2 1.12/1.23倍；M2/A3 1.67/3.49倍。三组各prefill+连续3decode的模拟延迟、资源事件、计数、缓存状态序列化SHA完全一致。单步形状测量，不代表整trace加速。
+候选已提交私有分支research/hbf-route-reuse-501，并在服务器releases中准备干净版本；未更改manifest/队列/运行worker，没有热改或再次重启。当前QPS继续4，既有自动程序继续。用户正在讨论是否调整QPS，先定方案，再集中安排必要的准确版本/配对绑定和切换，避免因版本与QPS连续重跑。不能把已准备版本写成运行中已生效。
+证据research/campaigns/hbf_arch_v1/reviews/route_reuse_20260926；用户报告D:\HBFidea\自动实验\路由复用修复与QPS讨论.md。QPS短段比较仅是讨论建议，未获批准新增扫描；不自动恢复旧十档QPS范围或GPT监看。
