@@ -551,7 +551,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         head_per_bin = head_budget / sum(samples_by_bin) if head_budget else 0.0
         kinds = {"prefill" if req.is_prefill else "decode" for req in requests}
         self._step_phase = next(iter(kinds)) if len(kinds) == 1 else "mixed"
-        self._step_resources = {}
+        self._reset_step_resources()
         before_read = self.stats["physical_page_read_bytes"]
         before_write = self.stats["physical_page_write_bytes"]
         self.stats["steps"] += 1
@@ -637,12 +637,17 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                     layer, "router", cursor, budget["ffn_router_us"] * fraction * 1e-6
                 )
                 cursor = self._lookup_hash_table(members, layer, cursor)
-                histogram: dict[int, int] = {}
-                for req, count, position in members:
-                    routed = self.router.synthetic_histogram_for_range(req, position, count, layer)
-                    for expert, routes in routed.items():
-                        histogram[expert] = histogram.get(expert, 0) + routes
-                active = sorted(histogram)
+                if layer >= self.router.routing_config.hash_router_layers:
+                    active = self.router.synthetic_union(
+                        [(req.id, position, count) for req, count, position in members], layer
+                    )
+                else:
+                    histogram: dict[int, int] = {}
+                    for req, count, position in members:
+                        routed = self.router.synthetic_histogram_for_range(req, position, count, layer)
+                        for expert, routes in routed.items():
+                            histogram[expert] = histogram.get(expert, 0) + routes
+                    active = sorted(histogram)
                 observed_experts[layer].update(active)
                 self.stats["active_expert_union_sum"] += len(active)
                 dequant_schedule = budget.get("ffn_expert_dequant_us_by_bin", ())
@@ -674,16 +679,16 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                 total_output = sum(size for _, _, size in self.output_tiles)
                 consumed = 0
                 charged_s = 0.0
+                units = []
                 for offset in range(0, len(self.output_tiles), self.profile.stacks):
                     wave = self.output_tiles[offset:offset + self.profile.stacks]
-                    cursor = self._fetch_weight_wave(wave, cursor)
                     amount = sum(size for _, _, size in wave)
                     consumed += amount
                     wave_budget_s = (head_per_bin - charged_s if consumed == total_output
                                      else head_per_bin * amount / total_output)
-                    cursor = self._consume_phase(cursor, wave_budget_s, "weights",
-                                                 read_bytes=amount)
+                    units.append((wave, "weights", (wave_budget_s, "weights", amount)))
                     charged_s += wave_budget_s
+                cursor = self._run_wave_units(units, cursor)
                 if not total_output:
                     cursor = self._consume_phase(cursor, head_per_bin, "lm_head")
             self._after_token_bin()

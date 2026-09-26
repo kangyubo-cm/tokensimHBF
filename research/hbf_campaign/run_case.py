@@ -196,6 +196,27 @@ def verify_formal(*, manifest_file: Path, case_id: str, approval_file: Path,
             "approval_file_sha256": sha256_file(approval_path), "lease_id": lease.get("lease_id")}
 
 
+def verify_window(*, case_file: Path, repo: Path) -> dict[str, Any]:
+    """Identity of one windowed-trace case: exact files, clean release, commit."""
+    case_file_sha256 = sha256_file(case_file)
+    case = _read(case_file)
+    if case.get("schema_version") != "hbf-window-case-v1":
+        raise ValueError("window case needs schema_version hbf-window-case-v1")
+    if _git(repo, "rev-parse", "HEAD") != case["code"]["commit"]:
+        raise ValueError("running checkout commit differs from window case")
+    if _git(repo, "status", "--porcelain", "--untracked-files=no"):
+        raise ValueError("window release checkout is dirty")
+    trace = case["trace"]
+    _verify_file(trace.get("plan_file"), trace.get("plan_sha256"), "window trace plan")
+    for key_file, key_sha, label in (("model_psla_file", "model_psla_sha256", "model PSLA"),
+                                     ("cluster_file", "cluster_sha256", "cluster"),
+                                     ("memory_system_profile_file", "memory_system_profile_sha256",
+                                      "memory system")):
+        _verify_file(case["runtime"].get(key_file), case["runtime"].get(key_sha), label)
+    return {"case": case, "case_file": str(case_file), "case_file_sha256": case_file_sha256,
+            "code_commit": case["code"]["commit"]}
+
+
 def case_argv(case: dict[str, Any], result_dir: Path) -> list[str]:
     runtime, serving, model, trace = (case[k] for k in ("runtime", "serving", "model", "trace"))
     argv = [
@@ -265,6 +286,15 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
         expected = case["trace"]["request_count"]
         plan_file = Path(case["trace"]["plan_file"])
         argv_factory = lambda result_dir: case_argv(case, result_dir)
+    elif mode == "window":
+        if pilot_config is None:
+            raise ValueError("window mode requires the case configuration file")
+        identity = verify_window(case_file=pilot_config, repo=repo)
+        case = identity["case"]
+        case_id = case["case_id"]
+        expected = case["trace"]["request_count"]
+        plan_file = Path(case["trace"]["plan_file"])
+        argv_factory = lambda result_dir: case_argv(case, result_dir)
     elif mode in {"pilot", "exploration"}:
         if pilot_config is None:
             raise ValueError("pilot mode requires pilot_config")
@@ -292,8 +322,12 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
         raise ValueError("mode must be formal, pilot or exploration")
     output.mkdir(parents=True)
     _atomic_json(output / "manifest.json", {"mode": mode, "identity": identity,
-                                                   "case": identity.get("case") if mode == "formal" else pilot})
-    writer = CampaignWriter(output, expected_requests=expected)
+                                                   "case": identity.get("case") if mode in {"formal", "window"} else pilot})
+    writer = CampaignWriter(
+        output, expected_requests=expected,
+        counter_min_interval_s=(float(identity["case"]["recording"].get("counter_min_interval_s", 0.0))
+                                if mode == "window" else 0.0),
+    )
     status = {"state": "running", "mode": mode, "case_id": case_id,
               "started_utc": _utc(), "identity": {k: v for k, v in identity.items() if k != "case"}}
     _atomic_json(output / "status.json", status)
@@ -464,7 +498,7 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("formal", "pilot", "exploration"), required=True)
+    parser.add_argument("--mode", choices=("formal", "pilot", "exploration", "window"), required=True)
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--manifest", type=Path)
@@ -472,7 +506,8 @@ def main() -> None:
     parser.add_argument("--approval", type=Path)
     parser.add_argument("--campaign-root", type=Path)
     parser.add_argument("--lease", type=Path)
-    parser.add_argument("--pilot-config", type=Path)
+    parser.add_argument("--pilot-config", type=Path,
+                        help="pilot/exploration configuration, or the window case file")
     args = parser.parse_args()
     status = run(mode=args.mode, repo=args.repo, output=args.output,
                  manifest_file=args.manifest, case_id=args.case_id,

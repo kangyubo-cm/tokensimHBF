@@ -36,7 +36,7 @@ from TokenSim.hardware.hbm_resident import HBMResidentMemorySystem, HBMResidentP
 from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
 from TokenSim.hardware.dense_attention_memory import DenseAttentionMemorySystem
 from TokenSim.hardware.mla_moe_memory import MLAMoeMemorySystem
-from TokenSim.moe.routing import StepRouteHistogramCache
+from TokenSim.moe.routing import StepRouteHistogramCache, StepRouteTable
 from TokenSim.hardware.sparse_moe_memory import SparseMoeMemorySystem
 from TokenSim.hardware.ced_engram_memory import CEDEngramMemorySystem
 from TokenSim.hardware.placement import build_topology_placement
@@ -539,7 +539,57 @@ class LLMWorker(Worker):
                 # the engine still retains its worker id and original cause.
                 raise
 
+    def _step_route_table(self, requests: list[Request]) -> StepRouteTable | None:
+        """One vectorized evaluation of this step's synthetic uniform routes."""
+        model = getattr(self.latency_backend, "model", None)
+        moe = getattr(model, "moe", None)
+        if moe is None or not getattr(moe, "enabled", False) or not requests:
+            return None
+        routing = moe.routing
+        mode = getattr(routing, "synthetic_mode", None)
+        if mode == "token_layer_uniform":
+            first = 0
+        elif mode == "token_hash_then_uniform":
+            first = int(routing.hash_router_layers)
+        else:
+            return None
+        if any(getattr(req, key, None) is not None for req in requests for key in (
+            "prefill_expert_histogram", "decode_expert_histogram", "expert_histogram",
+        )):
+            return None
+        layers = [layer for layer in moe.moe_layer_indices(model.num_layers) if layer >= first]
+        if not layers:
+            return None
+        segments = [(req.id, int(req.num_computed_tokens), int(req.step_tokens))
+                    for req in requests]
+        return StepRouteTable(
+            seed=routing.seed, experts=moe.num_experts, top_k=moe.num_experts_per_tok,
+            segments=segments, layers=layers,
+        )
+
     def dynamic_batch(self, requests: list[Request]) -> float:
+        router = getattr(self.latency_backend, "expert_routing", None)
+        table = self._step_route_table(requests) if router is not None else None
+        if table is None:
+            return self._dynamic_batch(requests)
+        peers = self.engine.memory_peers(self) if self.memory_system is not None else [self]
+        routers = [router, *(
+            worker.memory_system.router for worker in peers
+            if getattr(worker.memory_system, "router", None) is not None
+        )]
+        route_cache = StepRouteHistogramCache()
+        route_cache.install_table(table)
+        previous = [instance.step_cache for instance in routers]
+        for instance in routers:
+            instance.step_cache = route_cache
+        try:
+            return self._dynamic_batch(requests, route_cache=route_cache)
+        finally:
+            for instance, cache in zip(routers, previous):
+                instance.step_cache = cache
+            route_cache.clear()
+
+    def _dynamic_batch(self, requests: list[Request], route_cache=None) -> float:
         restore_s, restore_events = self._prepare_prefix_state(requests)
         ready_s = self.env.now + restore_s
         if isinstance(self.memory_system, HBMResidentMemorySystem):
@@ -572,7 +622,9 @@ class LLMWorker(Worker):
             peers = self.engine.memory_peers(self)
             routing_instances = [self.latency_backend.expert_routing]
             routing_instances.extend(worker.memory_system.router for worker in peers)
-            route_cache = StepRouteHistogramCache()
+            owns_route_cache = route_cache is None
+            if owns_route_cache:
+                route_cache = StepRouteHistogramCache()
             for router in routing_instances:
                 router.step_cache = route_cache
             try:
@@ -608,9 +660,10 @@ class LLMWorker(Worker):
                 latency = restore_s + baseline + critical_memory["exposed_stall_s"]
                 return latency + self._publish_prefix_state(requests, self.env.now + latency)
             finally:
-                for router in routing_instances:
-                    router.step_cache = None
-                route_cache.clear()
+                if owns_route_cache:
+                    for router in routing_instances:
+                        router.step_cache = None
+                    route_cache.clear()
         baseline = self.latency_backend.estimate_step_latency(requests)
         if self.memory_system is None:
             return baseline

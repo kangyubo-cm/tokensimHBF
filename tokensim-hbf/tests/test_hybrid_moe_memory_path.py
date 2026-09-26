@@ -76,6 +76,9 @@ class HybridMoeMemoryPathTest(unittest.TestCase):
         )
         system = HybridMoeMemorySystem(profile, model, self.ctx.device(profile.device_id),
                                        tensor_parallel_size=2, tp_rank=0)
+        # Call order is observable only on the unit-by-unit reference path;
+        # test_periodic_units proves the aggregated path is equivalent.
+        system._periodic_enabled = False
         original_fetch = system._fetch_weight_wave
         original_consume = system._consume_phase
         original_touch = system._touch_linear_state
@@ -151,6 +154,7 @@ class HybridMoeMemoryPathTest(unittest.TestCase):
         req = Request(0, 2049, 2, block_size=16)
         req.scheduled_tokens = 2049
         baseline = backend.estimate_step_latency([req])
+        prefill_end = baseline
         prefill = system.process_step(
             [req], 0.0, baseline,
             lm_head_latency_s=backend.last_step["lm_head_budget_us"] * 1e-6,
@@ -170,8 +174,9 @@ class HybridMoeMemoryPathTest(unittest.TestCase):
         req.num_computed_tokens = 2049
         req.scheduled_tokens = 1
         baseline = backend.estimate_step_latency([req])
+        # The decode step starts when the prefill step has finished.
         decode = system.process_step(
-            [req], baseline + prefill["exposed_stall_s"], baseline,
+            [req], prefill_end + prefill["exposed_stall_s"], baseline,
             lm_head_latency_s=backend.last_step["lm_head_budget_us"] * 1e-6,
             expert_ids_by_layer=backend.moe_expert_ids_by_layer,
             layer_phase_budget_us=backend.last_step["layer_phase_budget_us"],

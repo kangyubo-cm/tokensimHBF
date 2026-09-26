@@ -230,21 +230,19 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             return self._consume_phase(cursor, budget_s, stage)
         charged_s = 0.0
         consumed_bytes = 0
+        units = []
         for tensor_class, tiles in groups:
             for offset in range(0, len(tiles), self.profile.stacks):
                 wave = tiles[offset: offset + self.profile.stacks]
                 wave_bytes = sum(size for _, _, size in wave)
-                cursor = self._fetch_weight_wave(wave, cursor, tensor_class=tensor_class)
                 consumed_bytes += wave_bytes
                 wave_budget_s = (
                     budget_s - charged_s if consumed_bytes == total_bytes
                     else budget_s * wave_bytes / total_bytes
                 )
-                cursor = self._consume_phase(
-                    cursor, wave_budget_s, tensor_class, read_bytes=wave_bytes
-                )
+                units.append((wave, tensor_class, (wave_budget_s, tensor_class, wave_bytes)))
                 charged_s += wave_budget_s
-        return cursor
+        return self._run_wave_units(units, cursor)
 
     def _run_experts(self, layer: int, active: list[int], cursor: float, budget_s: float) -> float:
         total_bytes = sum(
@@ -257,19 +255,18 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             return self._consume_phase(cursor, budget_s, "expert_weights")
         charged_s = 0.0
         consumed_bytes = 0
+        units = []
         for wave in self._expert_waves(layer, active):
             wave_bytes = sum(size for _, _, size in wave)
-            cursor = self._fetch_weight_wave(wave, cursor, tensor_class="expert_weights")
             consumed_bytes += wave_bytes
             wave_budget_s = (
                 budget_s - charged_s if consumed_bytes == total_bytes
                 else budget_s * wave_bytes / total_bytes
             )
-            cursor = self._consume_phase(
-                cursor, wave_budget_s, "expert_weights", read_bytes=wave_bytes
-            )
+            units.append((wave, "expert_weights",
+                          (wave_budget_s, "expert_weights", wave_bytes)))
             charged_s += wave_budget_s
-        return cursor
+        return self._run_wave_units(units, cursor)
 
     def _touch_linear_state(self, req: Any, layer: int, cursor: float):
         stack = self._state_stack(req.id, layer)
@@ -401,7 +398,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         total_tokens = sum(int(req.step_tokens) for req in requests)
         kinds = {"prefill" if req.is_prefill else "decode" for req in requests}
         self._step_phase = next(iter(kinds)) if len(kinds) == 1 else "mixed"
-        self._step_resources = {}
+        self._reset_step_resources()
         bins = self._token_bins(requests, self._max_token_tile())
         dequant_totals_us = [
             sum(budget.get("ffn_expert_dequant_us_by_bin", ()))
@@ -483,12 +480,9 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                     layer, "router", cursor, budget["ffn_router_us"] * token_fraction * 1e-6
                 )
                 if self.model.layer_ffns[layer] == "moe":
-                    histogram: dict[int, int] = {}
-                    for req, count, position in members:
-                        routed = self.router.synthetic_histogram_range(req.id, position, count, layer)
-                        for expert, routes in routed.items():
-                            histogram[expert] = histogram.get(expert, 0) + routes
-                    active = sorted(histogram)
+                    active = self.router.synthetic_union(
+                        [(req.id, position, count) for req, count, position in members], layer
+                    )
                     observed_experts[layer].update(active)
                     self.stats["active_expert_union_sum"] += len(active)
                     dequant_schedule = budget.get("ffn_expert_dequant_us_by_bin", ())
@@ -523,9 +517,9 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                 total_output_bytes = sum(size for _, _, size in self.output_tiles)
                 consumed_output_bytes = 0
                 charged_head_s = 0.0
+                units = []
                 for offset in range(0, len(self.output_tiles), self.profile.stacks):
                     wave = self.output_tiles[offset: offset + self.profile.stacks]
-                    cursor = self._fetch_weight_wave(wave, cursor)
                     wave_bytes = sum(size for _, _, size in wave)
                     consumed_output_bytes += wave_bytes
                     wave_budget_s = (
@@ -533,10 +527,9 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                         if consumed_output_bytes == total_output_bytes
                         else head_per_bin * wave_bytes / total_output_bytes
                     )
-                    cursor = self._consume_phase(
-                        cursor, wave_budget_s, "weights", read_bytes=wave_bytes
-                    )
+                    units.append((wave, "weights", (wave_budget_s, "weights", wave_bytes)))
                     charged_head_s += wave_budget_s
+                cursor = self._run_wave_units(units, cursor)
                 if not total_output_bytes:
                     cursor = self._consume_phase(cursor, head_per_bin, "lm_head")
         cursor = self._consume_phase(cursor, step_overhead_budget_us * 1e-6, "step_overhead")

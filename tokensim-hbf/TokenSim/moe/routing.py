@@ -57,6 +57,129 @@ def normalize_expert_histogram(
     return histogram
 
 
+_MASK64 = (1 << 64) - 1
+_REQUEST_SALT = 0xD1B54A32D192ED03
+_LAYER_SALT = 0xABC98388FB8FAC03
+_POSITION_SALT = 0x8CB92BA72F3D8DD7
+_CHOICE_SALT = 0x9E3779B97F4A7C15
+_ATTEMPT_SALT = 0xBF58476D1CE4E5B9
+
+
+def _mix64_array(value: np.ndarray) -> np.ndarray:
+    mask = np.uint64(_MASK64)
+    value = (value + np.uint64(0x9E3779B97F4A7C15)) & mask
+    value = ((value ^ (value >> np.uint64(30))) * np.uint64(0xBF58476D1CE4E5B9)) & mask
+    value = ((value ^ (value >> np.uint64(27))) * np.uint64(0x94D049BB133111EB)) & mask
+    return value ^ (value >> np.uint64(31))
+
+
+def _uniform_topk_picks(base: np.ndarray, experts: int, top_k: int) -> list[np.ndarray]:
+    """Per-element top-k without replacement; the one definition of the stream.
+
+    Every element is independent: its picks depend only on its own base value,
+    so evaluating more tokens/layers in one array never changes any token.
+    """
+    picks: list[np.ndarray] = []
+    for choice in range(top_k):
+        attempt = np.zeros(base.shape, dtype=np.uint64)
+        choice_salt = np.uint64(choice * _CHOICE_SALT & _MASK64)
+        candidate = _mix64_array(base ^ choice_salt ^ attempt) % experts
+        collision = np.zeros(base.shape, dtype=bool)
+        for previous in picks:
+            collision |= candidate == previous
+        while bool(collision.any()):
+            attempt[collision] += np.uint64(1)
+            candidate[collision] = (
+                _mix64_array(
+                    base[collision] ^ choice_salt
+                    ^ attempt[collision] * np.uint64(_ATTEMPT_SALT)
+                ) % experts
+            )
+            collision[:] = False
+            for previous in picks:
+                collision |= candidate == previous
+        picks.append(candidate)
+    return picks
+
+
+class StepRouteTable:
+    """All synthetic uniform top-k routes of one scheduler step, computed once.
+
+    The route of a token is keyed only by (seed, request, position, layer),
+    so one vectorized evaluation over every scheduled token and every uniform
+    MoE layer answers any sub-range query (whole-step backend histogram or an
+    internal memory token bin) with exactly the per-call result.
+    """
+
+    def __init__(self, *, seed: int, experts: int, top_k: int,
+                 segments: list[tuple[int, int, int]], layers: list[int]) -> None:
+        self.identity = (int(seed), int(experts), int(top_k))
+        self.experts = int(experts)
+        self.top_k = int(top_k)
+        self.layer_column = {int(layer): column for column, layer in enumerate(layers)}
+        self.rows: dict[int, tuple[int, int, int]] = {}
+        rid_terms = []
+        positions = []
+        offset = 0
+        for request_id, start, count in segments:
+            if count <= 0 or request_id in self.rows:
+                continue
+            self.rows[int(request_id)] = (int(start), int(count), offset)
+            rid_terms.append(np.full(count, int(request_id) * _REQUEST_SALT & _MASK64,
+                                     dtype=np.uint64))
+            positions.append(np.arange(start, start + count, dtype=np.uint64))
+            offset += count
+        self.token_count = offset
+        if not offset or not layers:
+            self.picks = np.zeros((offset, len(layers), top_k), dtype=np.int64)
+            return
+        rid = np.concatenate(rid_terms)
+        position_terms = np.concatenate(positions) * np.uint64(_POSITION_SALT)
+        layer_terms = np.array([int(layer) * _LAYER_SALT & _MASK64 for layer in layers],
+                               dtype=np.uint64)
+        base = (np.uint64(int(seed) & _MASK64)
+                ^ rid[:, None] ^ layer_terms[None, :] ^ position_terms[:, None])
+        self.picks = np.stack(
+            _uniform_topk_picks(base, self.experts, self.top_k), axis=-1
+        ).astype(np.int64)
+
+    def _slice(self, request_id: int, start: int, count: int, layer: int):
+        column = self.layer_column.get(int(layer))
+        row = self.rows.get(int(request_id))
+        if column is None or row is None:
+            return None
+        first, length, offset = row
+        if start < first or start + count > first + length:
+            return None
+        begin = offset + start - first
+        return self.picks[begin:begin + count, column, :]
+
+    def histogram(self, request_id: int, start: int, count: int,
+                  layer: int) -> dict[int, int] | None:
+        picks = self._slice(request_id, start, count, layer)
+        if picks is None:
+            return None
+        if count == 1:
+            return dict.fromkeys(sorted(picks[0].tolist()), 1)
+        counts = np.bincount(picks.ravel(), minlength=self.experts)
+        experts = np.flatnonzero(counts)
+        return dict(zip(experts.tolist(), counts[experts].tolist()))
+
+    def union(self, segments: list[tuple[int, int, int]], layer: int) -> list[int] | None:
+        """Sorted distinct experts of several (request, start, count) ranges."""
+        parts = []
+        for request_id, start, count in segments:
+            if count <= 0:
+                continue
+            picks = self._slice(request_id, start, count, layer)
+            if picks is None:
+                return None
+            parts.append(picks.ravel())
+        if not parts:
+            return []
+        return np.unique(np.concatenate(parts) if len(parts) > 1 else parts[0]).tolist()
+
+
 class StepRouteHistogramCache:
     """Immutable synthetic routes shared only during one scheduler step.
 
@@ -67,8 +190,13 @@ class StepRouteHistogramCache:
 
     def __init__(self) -> None:
         self._items: dict[tuple, Mapping[int, int]] = {}
+        self._unions: dict[tuple, list[int]] = {}
+        self.table: StepRouteTable | None = None
         self.hits = 0
         self.misses = 0
+
+    def install_table(self, table: StepRouteTable) -> None:
+        self.table = table
 
     def get(self, key: tuple) -> Mapping[int, int] | None:
         value = self._items.get(key)
@@ -84,6 +212,8 @@ class StepRouteHistogramCache:
 
     def clear(self) -> None:
         self._items.clear()
+        self._unions.clear()
+        self.table = None
 
 
 class ExpertRouting:
@@ -140,11 +270,7 @@ class ExpertRouting:
 
     @staticmethod
     def _mix64_array(value: np.ndarray) -> np.ndarray:
-        mask = np.uint64((1 << 64) - 1)
-        value = (value + np.uint64(0x9E3779B97F4A7C15)) & mask
-        value = ((value ^ (value >> np.uint64(30))) * np.uint64(0xBF58476D1CE4E5B9)) & mask
-        value = ((value ^ (value >> np.uint64(27))) * np.uint64(0x94D049BB133111EB)) & mask
-        return value ^ (value >> np.uint64(31))
+        return _mix64_array(value)
 
     def _uniform_request_histogram(self, request: Request, layer_index: int) -> Mapping[int, int]:
         """Counter-based independent uniform top-k, without replacement per token."""
@@ -172,40 +298,62 @@ class ExpertRouting:
             cached = cache.get(key)
             if cached is not None:
                 return cached
-        mask = (1 << 64) - 1
+            table = cache.table
+            if table is not None and table.identity == (
+                int(config.seed), int(experts), int(top_k)
+            ):
+                histogram = table.histogram(request_id, start, count, layer_index)
+                if histogram is not None:
+                    return cache.put(key, histogram)
         positions = np.arange(
             start, start + count,
             dtype=np.uint64,
         )
         base = (
-            np.uint64(self.routing_config.seed & mask)
-            ^ np.uint64(request_id * 0xD1B54A32D192ED03 & mask)
-            ^ np.uint64(layer_index * 0xABC98388FB8FAC03 & mask)
-            ^ positions * np.uint64(0x8CB92BA72F3D8DD7)
+            np.uint64(self.routing_config.seed & _MASK64)
+            ^ np.uint64(request_id * _REQUEST_SALT & _MASK64)
+            ^ np.uint64(layer_index * _LAYER_SALT & _MASK64)
+            ^ positions * np.uint64(_POSITION_SALT)
         )
-        picks: list[np.ndarray] = []
-        for choice in range(top_k):
-            attempt = np.zeros(count, dtype=np.uint64)
-            choice_salt = np.uint64(choice * 0x9E3779B97F4A7C15 & mask)
-            candidate = self._mix64_array(base ^ choice_salt ^ attempt) % experts
-            collision = np.zeros(count, dtype=bool)
-            for previous in picks:
-                collision |= candidate == previous
-            while bool(collision.any()):
-                attempt[collision] += np.uint64(1)
-                candidate[collision] = (
-                    self._mix64_array(
-                        base[collision] ^ choice_salt
-                        ^ attempt[collision] * np.uint64(0xBF58476D1CE4E5B9)
-                    ) % experts
-                )
-                collision[:] = False
-                for previous in picks:
-                    collision |= candidate == previous
-            picks.append(candidate)
+        picks = _uniform_topk_picks(base, experts, top_k)
         counts = np.bincount(np.concatenate(picks).astype(np.int64), minlength=experts)
         histogram = {int(expert): int(value) for expert, value in enumerate(counts) if value}
         return cache.put(key, histogram) if cache is not None else histogram
+
+    def synthetic_union(
+        self, segments: list[tuple[int, int, int]], layer_index: int,
+    ) -> list[int]:
+        """Sorted distinct uniform-route experts of several token ranges.
+
+        Equal to the sorted union of synthetic_histogram_range over the same
+        ranges; TP peers sharing one step cache evaluate each union once.
+        """
+        cache = self.step_cache
+        key = None
+        if cache is not None:
+            config = self.routing_config
+            key = (config.seed, self.moe_config.num_experts,
+                   self.moe_config.num_experts_per_tok, int(layer_index), tuple(segments))
+            cached = cache._unions.get(key)
+            if cached is not None:
+                cache.hits += 1
+                return cached
+            table = cache.table
+            if table is not None and table.identity == (
+                int(config.seed), int(self.moe_config.num_experts),
+                int(self.moe_config.num_experts_per_tok),
+            ):
+                union = table.union(list(segments), layer_index)
+                if union is not None:
+                    cache._unions[key] = union
+                    return union
+        experts: set[int] = set()
+        for request_id, start, count in segments:
+            experts.update(self.synthetic_histogram_range(request_id, start, count, layer_index))
+        union = sorted(experts)
+        if cache is not None:
+            cache._unions[key] = union
+        return union
 
     def synthetic_histogram_for_range(
         self, request: Request, start: int, count: int, layer_index: int,

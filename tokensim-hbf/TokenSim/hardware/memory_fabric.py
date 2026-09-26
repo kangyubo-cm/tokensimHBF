@@ -166,6 +166,10 @@ class PagedMedia:
         # payloads then share one finite media data channel.
         self.plane_available_s = np.zeros(self.planes, dtype=np.float64)
         self.plane_busy_s = np.zeros(self.planes, dtype=np.float64)
+        # max(plane_available_s); plane availability never decreases.
+        self.plane_horizon_s = 0.0
+        # Plane busy added by lazy fabric effects (reported only as a sum).
+        self.lazy_plane_busy_s = 0.0
         self.shared_read_write_channel = SerialResource(
             f"{self.name}:bus",
             max(self.read_bandwidth_bytes_per_s, self.write_bandwidth_bytes_per_s),
@@ -214,6 +218,8 @@ class PagedMedia:
             self.plane_busy_s[indices] += services
             earliest_start = float(starts.min())
             latest_end = float(ends.max())
+            if latest_end > self.plane_horizon_s:
+                self.plane_horizon_s = latest_end
         else:
             earliest_start = ready_s
             latest_end = ready_s
@@ -237,6 +243,17 @@ class PagedMedia:
             ready_s, duration_s=physical / bandwidth,
             logical_bytes=logical_bytes, physical_bytes=physical, direction=direction,
         )
+
+@dataclass(frozen=True)
+class _FabricEffect:
+    completions: tuple
+    transfers: tuple
+    reservations: tuple
+    float_delta: np.ndarray
+    int_delta: np.ndarray
+    horizon: float
+    ssd: tuple
+
 
 @dataclass(frozen=True)
 class Transfer:
@@ -372,6 +389,15 @@ class MemoryFabric:
             else SerialResource("primary-shared-bus", primary_bus_bytes_per_s)
             if primary_bus_bytes_per_s is not None else None
         )
+        items = [self.shared_entry, *self.link_read, *self.link_write,
+                 *(medium.shared_read_write_channel for medium in self.media)]
+        if self.primary_bus is not None:
+            items.append(self.primary_bus)
+        self._resource_map = {resource.name: resource for resource in items}
+        self._resource_list = tuple(self._resource_map.values())
+        self.periodic_unit_count = 0
+        self.lazy = False
+        self._horizon = 0.0
         self._idle_wave_templates: dict[tuple, dict] = {}
         self._shared_idle_template_pool: IdleWaveTemplatePool | None = None
         self._shared_idle_structure_id: int | None = None
@@ -414,20 +440,168 @@ class MemoryFabric:
         )
 
     def _resources(self) -> dict[str, SerialResource]:
-        items = [self.shared_entry, *self.link_read, *self.link_write,
-                 *(medium.shared_read_write_channel for medium in self.media)]
-        if self.primary_bus is not None:
-            items.append(self.primary_bus)
-        return {resource.name: resource for resource in items}
+        # Resources are fixed at construction; callers only read this map.
+        return self._resource_map
 
     def _idle_at(self, ready_s: float) -> bool:
-        tolerance = 1e-15
-        return (
-            all(resource.available_s <= ready_s + tolerance
-                for resource in self._resources().values())
-            and all(float(medium.plane_available_s.max()) <= ready_s + tolerance
-                    for medium in self.media)
+        limit = ready_s + 1e-15
+        if self.lazy:
+            return self._horizon <= limit
+        for resource in self._resource_list:
+            if resource.available_s > limit:
+                return False
+        for medium in self.media:
+            if medium.plane_horizon_s > limit:
+                return False
+        return True
+
+    idle_at = _idle_at
+
+    # Lazy effect mode ---------------------------------------------------
+    # Memory systems issue every fabric operation after the previous one has
+    # completed (measured: no operation of any campaign model/architecture
+    # starts on a busy fabric). From an idle start an operation's result is a
+    # pure function of its request signature: completion offsets, aggregated
+    # reservations, counter increments and plane-cursor rotation. Lazy mode
+    # evaluates each signature once on the exact path and afterwards adds its
+    # counters to dense accumulators, written back by materialize(). Busy,
+    # queue, byte, reservation totals and cursors stay exact; availability
+    # times are written as the latest completion, which is equivalent for
+    # all later idle-start operations. A non-idle start raises instead of
+    # being approximated.
+
+    _SSD_TIME_FIELDS = ("pending_read_until_s", "pending_write_until_s")
+
+    def enable_lazy(self) -> None:
+        self.materialize()
+        count = len(self._resource_list)
+        self._float_width = 2 * count + len(self.media)
+        self._int_width = 3 * count + len(self.media)
+        self._acc_f = np.zeros(self._float_width, dtype=np.float64)
+        self._acc_i = np.zeros(self._int_width, dtype=np.int64)
+        self._lazy_dirty = False
+        self._lazy_ssd: dict[int, tuple] = {}
+        self._effects: dict[tuple, _FabricEffect] = {}
+        self._journal: list | None = None
+        self._horizon = max(
+            max(resource.available_s for resource in self._resource_list),
+            max(medium.plane_horizon_s for medium in self.media),
         )
+        self.lazy = True
+
+    def disable_lazy(self) -> None:
+        """Return to per-operation evaluation (for reference comparisons)."""
+        if self.lazy:
+            self.materialize()
+            self.lazy = False
+
+    def _counter_state(self) -> tuple:
+        return (
+            tuple((resource.busy_s, resource.queue_wait_s, resource.logical_bytes,
+                   resource.physical_bytes, resource.reservations, resource.available_s)
+                  for resource in self._resource_list),
+            tuple((medium.next_plane, float(medium.plane_busy_s.sum()) + medium.lazy_plane_busy_s,
+                   medium.plane_horizon_s, getattr(medium, "last_direction", None),
+                   tuple(getattr(medium, name, 0.0) for name in self._SSD_TIME_FIELDS))
+                  for medium in self.media),
+        )
+
+    def _make_effect(self, before: tuple, after: tuple, ready_s: float,
+                     transfers, reservations) -> "_FabricEffect":
+        count = len(self._resource_list)
+        float_delta = np.zeros(self._float_width, dtype=np.float64)
+        int_delta = np.zeros(self._int_width, dtype=np.int64)
+        horizon = ready_s
+        for index, (old, new) in enumerate(zip(before[0], after[0])):
+            if new[4] == old[4]:
+                continue
+            float_delta[2 * index] = new[0] - old[0]
+            float_delta[2 * index + 1] = new[1] - old[1]
+            int_delta[3 * index] = new[2] - old[2]
+            int_delta[3 * index + 1] = new[3] - old[3]
+            int_delta[3 * index + 2] = new[4] - old[4]
+            horizon = max(horizon, new[5])
+        ssd = []
+        for index, (old, new) in enumerate(zip(before[1], after[1])):
+            medium = self.media[index]
+            float_delta[2 * count + index] = new[1] - old[1]
+            int_delta[3 * count + index] = (new[0] - old[0]) % medium.planes
+            if new[2] != old[2]:
+                horizon = max(horizon, new[2])
+            if new[3] != old[3] or new[4] != old[4]:
+                ssd.append((index, new[3], tuple(
+                    name for name, value, previous
+                    in zip(self._SSD_TIME_FIELDS, new[4], old[4]) if value != previous
+                )))
+        return _FabricEffect(
+            completions=tuple(item.completion_s - ready_s for item in transfers),
+            transfers=tuple((item.direction, item.logical_bytes, item.physical_media_bytes,
+                             item.page_count, item.reservations) for item in transfers),
+            reservations=tuple((item.resource, item.start_s - ready_s, item.end_s - ready_s,
+                                item.logical_bytes, item.physical_bytes, item.direction)
+                               for item in reservations),
+            float_delta=float_delta, int_delta=int_delta,
+            horizon=horizon - ready_s, ssd=tuple(ssd),
+        )
+
+    def _apply_effect(self, effect: "_FabricEffect", ready_s: float, count: int = 1) -> None:
+        if count == 1:
+            self._acc_f += effect.float_delta
+            self._acc_i += effect.int_delta
+        else:
+            self._acc_f += count * effect.float_delta
+            self._acc_i += count * effect.int_delta
+        for index, direction, fields in effect.ssd:
+            self._lazy_ssd[index] = (direction, fields)
+        horizon = ready_s + effect.horizon
+        if horizon > self._horizon:
+            self._horizon = horizon
+        self._lazy_dirty = True
+
+    def materialize(self) -> None:
+        if not self.lazy or not self._lazy_dirty:
+            return
+        horizon = self._horizon
+        floats = self._acc_f.tolist()
+        ints = self._acc_i.tolist()
+        count = len(self._resource_list)
+        for index, resource in enumerate(self._resource_list):
+            reservations = ints[3 * index + 2]
+            if not reservations:
+                continue
+            resource.busy_s += floats[2 * index]
+            resource.queue_wait_s += floats[2 * index + 1]
+            resource.logical_bytes += ints[3 * index]
+            resource.physical_bytes += ints[3 * index + 1]
+            resource.reservations += reservations
+            if resource.available_s < horizon:
+                resource.available_s = horizon
+            if resource.last_ready_s < horizon:
+                resource.last_ready_s = horizon
+        for index, medium in enumerate(self.media):
+            steps = ints[3 * count + index]
+            busy = floats[2 * count + index]
+            if steps or busy:
+                medium.next_plane = (medium.next_plane + steps) % medium.planes
+                medium.lazy_plane_busy_s += busy
+                if medium.plane_horizon_s < horizon:
+                    medium.plane_horizon_s = horizon
+        for index, (direction, fields) in self._lazy_ssd.items():
+            medium = self.media[index]
+            medium.last_direction = direction
+            for name in fields:
+                if getattr(medium, name) < horizon:
+                    setattr(medium, name, horizon)
+        self._acc_f.fill(0.0)
+        self._acc_i.fill(0)
+        self._lazy_ssd = {}
+        self._lazy_dirty = False
+
+    def repeat_journal(self, journal: list, ready_s: float, count: int) -> None:
+        """Add ``count`` more copies of a journaled idle-start unit at ready_s."""
+        for effect, offset in journal:
+            self._apply_effect(effect, ready_s + offset, count)
+        self.periodic_unit_count += count
 
     @staticmethod
     def _idle_wave_key(requests: list[tuple]) -> tuple[float, tuple] | None:
@@ -509,9 +683,11 @@ class MemoryFabric:
             availability_offset = np.roll(new_avail - ready_s, -old_cursor)
             # A wave cannot change another stack's planes. Keep only the
             # participating stacks and precompute the relative active indices.
+            active = np.flatnonzero(used)
             media_deltas.append((
                 index, (new_cursor - old_cursor) % medium.planes,
-                np.flatnonzero(used), availability_offset, busy_delta, bool(used.all()),
+                active, availability_offset, busy_delta, bool(used.all()),
+                float(availability_offset[active].max()) if len(active) else None,
             ))
         template = {
             "resources": resource_deltas,
@@ -522,7 +698,7 @@ class MemoryFabric:
             ) for item in transfers),
         }
         if self._shared_idle_template_pool is not None:
-            for _, _, relative, availability, busy, _ in template["media"]:
+            for _, _, relative, availability, busy, _, _ in template["media"]:
                 for array in (relative, availability, busy):
                     array.flags.writeable = False
             self._shared_idle_template_pool.put(
@@ -544,7 +720,8 @@ class MemoryFabric:
             resource.logical_bytes += delta[4]
             resource.physical_bytes += delta[5]
             resource.reservations += delta[6]
-        for index, cursor_delta, relative, availability, busy, all_used in template["media"]:
+        for (index, cursor_delta, relative, availability, busy, all_used,
+             horizon) in template["media"]:
             medium = self.media[index]
             cursor = medium.next_plane
             if all_used:
@@ -558,6 +735,8 @@ class MemoryFabric:
                 medium.plane_available_s[indices] = ready_s + availability[relative]
                 medium.plane_busy_s[indices] += busy[relative]
             medium.next_plane = (cursor + cursor_delta) % medium.planes
+            if horizon is not None and ready_s + horizon > medium.plane_horizon_s:
+                medium.plane_horizon_s = ready_s + horizon
         self.template_hit_count += 1
         return [Transfer(
             direction=direction, logical_bytes=logical, physical_media_bytes=physical,
@@ -579,6 +758,39 @@ class MemoryFabric:
     def transfer_many(
         self, requests: list[tuple], *, aggregate: bool = False,
     ) -> list[Transfer]:
+        if not self.lazy or not aggregate or not requests:
+            return self._exact_transfer_many(requests, aggregate=aggregate)
+        ready = min(item[3] for item in requests)
+        if ready + 1e-15 < self._horizon:
+            raise ConfigurationError(
+                f"lazy fabric operation at {ready} starts before idle horizon {self._horizon}"
+            )
+        key = ("transfer", tuple((*item[:3], item[3] - ready, *item[4:]) for item in requests))
+        effect = self._effects.get(key)
+        if effect is None:
+            self.materialize()
+            before = self._counter_state()
+            transfers = self._exact_transfer_many(requests, aggregate=True)
+            effect = self._make_effect(before, self._counter_state(), ready, transfers, ())
+            if len(self._effects) >= 65536:
+                self._effects.clear()
+            self._effects[key] = effect
+            self._horizon = max(self._horizon, ready + effect.horizon)
+            if self._journal is not None:
+                self._journal.append((effect, ready))
+            return transfers
+        self._apply_effect(effect, ready)
+        if self._journal is not None:
+            self._journal.append((effect, ready))
+        return [
+            Transfer(direction, logical, physical, pages, ready + completion, reservations)
+            for (direction, logical, physical, pages, reservations), completion
+            in zip(effect.transfers, effect.completions)
+        ]
+
+    def _exact_transfer_many(
+        self, requests: list[tuple], *, aggregate: bool = False,
+    ) -> list[Transfer]:
         """Schedule concurrent requests by actual stage readiness.
 
         Each bounded chunk is store-and-forward across four stages. Different
@@ -586,6 +798,7 @@ class MemoryFabric:
         chunks *per stack* may occupy intermediate buffers. A downstream
         stage cannot claim bytes before its complete upstream chunk arrives.
         """
+        self.materialize()
         template_key = None
         template_before = None
         template_ready = 0.0
@@ -798,6 +1011,36 @@ class MemoryFabric:
         """One read/write bus. No free doubling from separate nominal directions."""
         if self.primary_bus is None:
             raise ConfigurationError("primary bus is not configured")
+        if self.lazy:
+            if ready_s + 1e-15 < self._horizon:
+                raise ConfigurationError(
+                    f"lazy primary access at {ready_s} starts before idle horizon {self._horizon}"
+                )
+            key = ("primary", read_bytes, write_bytes)
+            effect = self._effects.get(key)
+            if effect is None:
+                self.materialize()
+                before = self._counter_state()
+                result = self._exact_primary_access(
+                    ready_s, read_bytes=read_bytes, write_bytes=write_bytes
+                )
+                effect = self._make_effect(before, self._counter_state(), ready_s, (), result)
+                self._effects[key] = effect
+                self._horizon = max(self._horizon, ready_s + effect.horizon)
+            else:
+                self._apply_effect(effect, ready_s)
+                result = tuple(
+                    Reservation(resource, ready_s, ready_s + start, ready_s + end,
+                                logical, physical, direction)
+                    for resource, start, end, logical, physical, direction in effect.reservations
+                )
+            if self._journal is not None:
+                self._journal.append((effect, ready_s))
+            return result
+        return self._exact_primary_access(ready_s, read_bytes=read_bytes, write_bytes=write_bytes)
+
+    def _exact_primary_access(self, ready_s: float, *, read_bytes: int = 0,
+                              write_bytes: int = 0) -> tuple[Reservation, ...]:
         result = []
         if read_bytes:
             result.append(self.primary_bus.reserve(ready_s, logical_bytes=read_bytes, direction="read"))
