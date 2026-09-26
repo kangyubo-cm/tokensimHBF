@@ -673,18 +673,38 @@ class MemoryFabric:
                     after = extra_pages * consumed // logical_bytes
                     expanded.append((chunk, base_pages + after - before))
                 chunks = expanded
-            for chunk, pages in chunks:
-                chunk_physical = pages * self.media[stack].page_bytes
-                if chunk_physical > self.staging_buffer_bytes_per_slot:
-                    raise ConfigurationError(
-                        f"physical chunk {chunk_physical} B exceeds finite staging slot "
-                        f"{self.staging_buffer_bytes_per_slot} B"
-                    )
-            chunks = [(chunk, pages * self.media[stack].page_bytes) for chunk, pages in chunks]
+            page = self.media[stack].page_bytes
+            physical_page_limit = self.staging_buffer_bytes_per_slot // page
+            repartitioned = any(pages > physical_page_limit for _, pages in chunks)
+            if repartitioned:
+                if physical_page_limit < 1:
+                    raise ConfigurationError("finite staging slot cannot hold one media page")
+                bounded = []
+                for chunk, pages in chunks:
+                    done_pages = done_logical = 0
+                    while done_pages < pages:
+                        take = min(physical_page_limit, pages - done_pages)
+                        done_pages += take
+                        logical_end = (chunk * done_pages + pages - 1) // pages
+                        logical_part = logical_end - done_logical
+                        if not 0 < logical_part <= take * page:
+                            raise ConfigurationError("physical chunks need nonempty logical payloads")
+                        bounded.append((logical_part, take))
+                        done_logical = logical_end
+                    assert done_logical == chunk
+                chunks = bounded
+            plane_offsets = None
+            if repartitioned:
+                plane_offsets = []
+                consumed_pages = 0
+                for _, pages in chunks:
+                    plane_offsets.append(consumed_pages)
+                    consumed_pages += pages
+            chunks = [(chunk, pages * page) for chunk, pages in chunks]
             states.append({
                 "stack": stack, "direction": direction, "logical": logical_bytes,
                 "ready": ready_s, "chunks": chunks, "plane_start": plane_start,
-                "io_mode": io_mode,
+                "io_mode": io_mode, "plane_offsets": plane_offsets,
                 "reservations": [], "physical": 0, "completion": ready_s,
             })
             for chunk_id in range(len(chunks)):
@@ -703,7 +723,9 @@ class MemoryFabric:
                            if hasattr(medium, "io_commands") else None)
             plane_start = state["plane_start"]
             if plane_start is not None:
-                plane_start += chunk_id * (self.pipeline_chunk_bytes // medium.page_bytes)
+                offsets = state["plane_offsets"]
+                plane_start += (offsets[chunk_id] if offsets is not None else
+                                chunk_id * (self.pipeline_chunk_bytes // medium.page_bytes))
             if direction == "read":
                 if stage == 0:
                     reservation = medium.reserve_plane(

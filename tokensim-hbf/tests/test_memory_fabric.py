@@ -172,9 +172,26 @@ class MemoryFabricTest(unittest.TestCase):
         self.assertEqual(transfer.page_count, 2)
         self.assertEqual([r.physical_bytes for r in transfer.reservations],
                          [8192, 8192, 64, 64])
-        with self.assertRaisesRegex(ConfigurationError, "finite staging slot"):
-            _fabric(1).transfer(stack=0, direction="read", logical_bytes=1 << 20,
-                                physical_media_bytes=2 << 20, ready_s=0)
+        split = _fabric(1).transfer(stack=0, direction="read", logical_bytes=1 << 20,
+                                   physical_media_bytes=2 << 20, ready_s=0)
+        self.assertEqual((split.logical_bytes, split.physical_media_bytes),
+                         (1 << 20, 2 << 20))
+        self.assertEqual([r.physical_bytes for r in split.reservations
+                          if r.resource.endswith(":planes")], [1 << 20, 1 << 20])
+
+    def test_real_oversize_physical_chunks_split_without_losing_bytes(self):
+        for physical in (1056768, 1232896, 1302528, 1835008):
+            for direction in ("read", "write"):
+                fabric = _fabric(1, slot_bytes=1 << 20)
+                transfer = fabric.transfer_many([
+                    (0, direction, 1 << 20, 0.0, 0, physical, "scatter_pages")
+                ])[0]
+                self.assertEqual(transfer.logical_bytes, 1 << 20)
+                self.assertEqual(transfer.physical_media_bytes, physical)
+                media = [x for x in transfer.reservations if x.resource.endswith(":planes")]
+                self.assertEqual(sum(x.physical_bytes for x in media), physical)
+                self.assertTrue(all(0 < x.physical_bytes <= 1 << 20 for x in media))
+                self.assertTrue(all(x.end_s >= x.start_s for x in transfer.reservations))
 
     def test_tail_chunk_keeps_its_required_page(self):
         # Proportional rounding used to give the first 1MiB chunk the last

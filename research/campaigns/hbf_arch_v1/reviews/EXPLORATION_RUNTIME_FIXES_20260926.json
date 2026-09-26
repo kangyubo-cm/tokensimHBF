@@ -1,0 +1,9 @@
+{
+  "status": "locally_verified_not_deployed",
+  "large_integer_failure": "M4 A3 coder original run2b3c... failed at Arrow conversion of9007199915269248; explicit float projection preserves exact original integers in payload_json",
+  "writer_tests_passed": 11,
+  "finite_slot_failure": "Four A1 cases rejected physical chunks larger than1MiB. Oversize transfers now partition by physical page capacity; total logical/physical bytes and resource stages conserved. Previously valid transfers retain original partition.",
+  "memory_tests_passed": 35,
+  "stage_limits_unchanged": true,
+  "no_live_worker_mutation": true
+}

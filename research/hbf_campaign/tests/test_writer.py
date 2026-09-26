@@ -136,6 +136,26 @@ class WriterTests(unittest.TestCase):
             self.assertEqual(groups[("decode", "table-A")]["calls"], 1)
             self.assertEqual(groups[("decode", "fallback-B")]["calls"], 1)
 
+    def test_large_integer_counter_keeps_exact_json_and_float_summary(self):
+        values = {"logical_weight_read_bytes": 9007199915269248,
+                  "odd_integer_count": 2**53 + 1,
+                  "media_queue_wait_s": 0.25}
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder)
+            writer = CampaignWriter(output, expected_requests=0, batch_rows=2)
+            writer({"schema_version": "hbf-event-v1", "event_type": "counter",
+                    "sequence": 1, "sim_time_s": 0.5, "replica_id": 0, "rank_id": 0,
+                    "payload": {"status": "modeled", "source_id": "fixture",
+                                "measurement_semantics": "cumulative_snapshot",
+                                "counters": values}})
+            writer.close(terminal_status="diagnostic")
+            rows = pq.read_table(output / "counters.parquet").to_pylist()
+            self.assertEqual(len(rows), 3)
+            for row in rows:
+                self.assertEqual(row["value"], float(values[row["name"]]))
+                self.assertEqual(json.loads(row["payload_json"])["counters"], values)
+            self.assertEqual(values["odd_integer_count"], 9007199254740993)
+
     def test_cumulative_snapshot_expands_to_named_counter_rows(self):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder)

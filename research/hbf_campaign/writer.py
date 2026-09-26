@@ -276,6 +276,16 @@ class CampaignWriter:
             partial = self.output_dir / (FILENAMES[kind] + ".partial")
             writer = pq.ParquetWriter(partial, SCHEMAS[kind], compression="zstd")
             self.writers[kind] = writer
+        # Arrow rejects Python integers above 2**53 when a summary column is
+        # float64, even when a particular value is exactly representable.
+        # Keep the original integer unchanged in payload_json; explicitly
+        # convert only the already-floating summary projection.
+        for field in SCHEMAS[kind]:
+            if pa.types.is_floating(field.type):
+                for row in rows:
+                    value = row.get(field.name)
+                    if isinstance(value, int):
+                        row[field.name] = float(value)
         table = pa.Table.from_pylist(rows, schema=SCHEMAS[kind])
         writer.write_table(table)
         rows.clear()
