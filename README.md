@@ -1,5 +1,7 @@
 # tokensimHBF
 
+2026-09-27 新研究入口：[HBF × Hybrid Attention 分层基础 hbf_micro](hbf_micro/README.md)。独立小规模器件原型、逻辑内存接口、Phase A/B设计与33项不变量测试；tokensimHBF继续负责系统层。此阶段不启动旧大实验。
+
 **私有研究仓库 · 完整模拟器、实验代码与结果 · 2026-09-24研究快照**
 
 tokensimHBF基于[TokenSim](https://github.com/pku-lemonade/TokenSim)，面向LLM推理、KV管理和HBF/多级内存的体系结构研究。保留TokenSim命名空间和tokensim-hbf目录，增加模型结构与状态表达、可配置内存层次、推理成本来源和真机验证工具。

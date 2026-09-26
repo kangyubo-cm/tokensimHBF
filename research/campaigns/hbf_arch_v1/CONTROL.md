@@ -1,3 +1,11 @@
+## 2026-09-27 当前任务覆盖说明：HBF micro foundation
+
+最新用户要求先拆清HBF内部与Kimi K3/Qwen3.8数据流，交付独立`hbf_micro`分层基础。**不要启动旧128/512正式矩阵、windowed/exploration矩阵，不发明新机制，不做full detailed co-simulation。** 以下旧campaign计划保留为历史，不能作为继续派发依据。
+
+本轮已通过原有admission_control暂停服务器新增准入；当时49个旧worker保留，未杀进程、未重启、未改冻结结果。GPT heartbeat和两个工作任务保持停止。当前代码分支`research/hbf-micro-foundation`，审计基线`9f937b9517d8f877f84d4bf3210dc4fc350b29f0`。新交付见`hbf_micro/README.md`与`research/hbf_micro_v1/STATE.md`；只做本机小型测试，33项通过。完整FA/HBFlex策略、checkpoint适配、service model校准与系统接入仍为后续，不能宣称完成或真机校准。
+
+---
+
 # 实验管理约束（用户已授权执行）
 
 优先级：最新用户指令 > 本CONTROL/已批准PLAN > 旧交接记录。prefix-off首轮和prefix-on后续均是必做。两个GPT任务使用gpt-6-sol、thinking=max；不再自行创建子会话。
