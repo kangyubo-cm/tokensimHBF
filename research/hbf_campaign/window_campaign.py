@@ -42,6 +42,7 @@ def window_plan(source: Path, window_s: float, target: Path) -> dict[str, Any]:
     source_meta = _read(source.with_name(source.name + ".meta.json"))
     kept = 0
     input_tokens = output_tokens = 0
+    max_input = max_output = max_total = 0
     last = 0.0
     roots: set[Any] = set()
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -62,6 +63,9 @@ def window_plan(source: Path, window_s: float, target: Path) -> dict[str, Any]:
             kept += 1
             input_tokens += int(row["input_length"])
             output_tokens += int(row["output_length"])
+            max_input = max(max_input, int(row["input_length"]))
+            max_output = max(max_output, int(row["output_length"]))
+            max_total = max(max_total, int(row["input_length"]) + int(row["output_length"]))
             last = timestamp
             roots.add(row.get("session_root_id"))
     os.replace(temporary, target)
@@ -79,6 +83,10 @@ def window_plan(source: Path, window_s: float, target: Path) -> dict[str, Any]:
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
         "last_arrival_s": last,
+        "arrival_window_s": window_s,
+        "max_input_tokens": max_input,
+        "max_output_tokens": max_output,
+        "max_total_tokens": max_total,
         "session_root_count": len(roots),
         "target_qps_node": source_meta["target_qps_node"],
         "open_loop": True, "order_preserved": True, "lengths_preserved": True,
@@ -155,7 +163,11 @@ def prepare(args: argparse.Namespace) -> None:
                 "id": trace_id, "plan_file": plan["plan_file"], "plan_sha256": plan["plan_sha256"],
                 "request_count": plan["request_count"], "input_tokens": plan["input_tokens"],
                 "output_tokens": plan["output_tokens"], "window_s": plan["window_s"],
+                "arrival_window_s": plan["arrival_window_s"],
                 "last_arrival_s": plan["last_arrival_s"],
+                "max_input_tokens": plan["max_input_tokens"],
+                "max_output_tokens": plan["max_output_tokens"],
+                "max_total_tokens": plan["max_total_tokens"],
                 "source_plan_file": plan["source_plan_file"],
                 "source_plan_sha256": plan["source_plan_sha256"],
                 "source_trace_file": case["trace"].get("source_file"),
