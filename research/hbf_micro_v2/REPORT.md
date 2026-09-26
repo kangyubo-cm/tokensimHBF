@@ -82,3 +82,5 @@
 用户新提供的HBFSim论文与固定版本源码已核对。[详细参考评估](docs/HBFSim参考评估.md)给出可复用的MQSim媒体层、fast/detailed校准、issue/consume区分、字节/几何边界及热—可靠性闭环。该论文没有把注入误差当成真实HBF测量；我们也不继承其0.152%数值。
 
 完整源码和原始证据均在WSL项目；Windows目录是审阅副本。当前代码与性能冻结快照分别保存，标准导出补丁不改变剖析中的模拟时序路径。
+
+实现与配置提交：`bacbf0c53302dd5623e690d48d727c8d2147ccd5`。manifest另保存该code commit、各profile/cluster/model/trace/table身份；这是一份未放行候选绑定，不是正式approval。

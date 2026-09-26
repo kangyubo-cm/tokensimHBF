@@ -1135,5 +1135,6 @@
   "recommended_workers": 32,
   "release_decision": "not_released_pending_locality_and_long_run_GC_validation",
   "diagnostic_only_full_case_runs": 2,
-  "formal_case_runs": 0
+  "formal_case_runs": 0,
+  "code_commit": "bacbf0c53302dd5623e690d48d727c8d2147ccd5"
 }
