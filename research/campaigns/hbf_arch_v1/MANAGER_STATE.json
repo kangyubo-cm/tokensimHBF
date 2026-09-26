@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Discuss QPS adjustment with user. Candidate3e9 prepared and verified; current q4 autonomous campaign continues. No additional sweep/restarts until the rollout/QPS decision is settled.",
+  "next_action": "Report completed six QPS diagnostics and recommendation to retain4. Formal autonomous512 continues unchanged; route3e9 candidate ready, running-worker rollout not performed.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -1780,5 +1780,25 @@
     "scope": "One prefill plus three consecutive decode steps per shape. Local CPU4/6, one thread. Not full-trace speedups.",
     "qps": "unchanged 4; user requests discussion of adjustment, no new QPS run authorized",
     "rollout": "Prepare exact release; do not hotpatch current workers or repeat restart before QPS discussion is resolved."
+  },
+  "qps_short_diagnostic": {
+    "scope": "non_scientific_QPS_short_segment_diagnostic_not_part_of_formal512",
+    "case_count": 6,
+    "code_commit": "3e9b3cfb073a4cdbd3df0b617a0dd3da901fc7fa",
+    "source_trace": "traceB fixed first8 requests at source_timestamp>=3600",
+    "requests_per_case": 8,
+    "input_tokens_per_case": 3791,
+    "output_tokens_per_case": 634,
+    "qps_values": [
+      1,
+      4,
+      8
+    ],
+    "all_cases_completed_and_token_conserved": true,
+    "arrival_order_lengths_hashes_and_sessions_identical": true,
+    "timing_scaling": "prepared q4 timestamp differences multiplied by4/q; original burst intervals preserved",
+    "measurement": "single cold-start run each, local two CPUs4/6, one thread each, lightweight sink excluding formal Parquet recording",
+    "formal_queue_changed": false,
+    "recommendation": "retain formal4QPS for now; evidence too small and benefit modest to justify global change"
   }
 }
