@@ -1,5 +1,7 @@
 # hbf_micro：HBF × Hybrid Attention 分层研究基础 v0.1
 
+当前第二阶段新增policy、service table、系统接入与性能结果见[第二阶段报告](../research/hbf_micro_v2/REPORT.md)。本页后文保留第一阶段v0.1的基础说明与当时边界。
+
 本轮交付是**独立、可运行的小规模器件原型＋分层实验设计**。它不替换tokensimHBF，不是完整NAND产品模型，不宣称复现FlashAccel/HBFlex，也没有启动正式大实验。阅读与代码审计基线为本项目`9f937b9517d8f877f84d4bf3210dc4fc350b29f0`，不是上游TokenSim的hbf分支。
 
 ## 交付导航

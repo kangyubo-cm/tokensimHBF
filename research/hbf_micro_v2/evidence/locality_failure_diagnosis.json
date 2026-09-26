@@ -1,0 +1,50 @@
+{
+  "question": "mixed queue scalar skew canonicalization changes background hot-set and repeated-write dependencies",
+  "raw": [
+    {
+      "policy": "flashaccel_like",
+      "operation": "read",
+      "size_pages": 129,
+      "active_planes": 512,
+      "load_skew": 1.2,
+      "write_fraction": 0.8,
+      "queue": 4,
+      "latency_s": 8.780399999999999e-05,
+      "layout_wave_amplification": 2.0,
+      "read_start_epochs": 8,
+      "physical_read_bytes": 532480,
+      "physical_program_bytes": 12288,
+      "gc_waf": 1.0,
+      "erase_operations": 0,
+      "wear_max": 0,
+      "policy_stats": {
+        "combined_writes": 0,
+        "peak_dirty_buffer_bytes": 0
+      }
+    },
+    {
+      "policy": "flashaccel_like",
+      "operation": "read",
+      "size_pages": 129,
+      "active_planes": 512,
+      "load_skew": 2,
+      "write_fraction": 0.8,
+      "queue": 4,
+      "latency_s": 0.00015895599999999995,
+      "layout_wave_amplification": 2.0,
+      "read_start_epochs": 6,
+      "physical_read_bytes": 532480,
+      "physical_program_bytes": 12288,
+      "gc_waf": 1.0,
+      "erase_operations": 0,
+      "wear_max": 0,
+      "policy_stats": {
+        "combined_writes": 0,
+        "peak_dirty_buffer_bytes": 0
+      }
+    }
+  ],
+  "difference_s": 7.115199999999996e-05,
+  "reference_program_s": 7.5e-05,
+  "interpretation": "Separating locality/alias patterns is necessary; one scalar skew currently controls both foreground load and background hot-page set. Do not present these queued interpolations as validated."
+}

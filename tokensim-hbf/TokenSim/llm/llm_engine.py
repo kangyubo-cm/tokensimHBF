@@ -351,6 +351,7 @@ class LLMWorker(Worker):
             cuda_graph_sizes=cuda_graph_sizes,
             random_seed=random_seed + id,
             missing_report=self.missing_report,
+            service_profile=getattr(self.engine, "hbf_service_profile", None),
         )
         if isinstance(self.memory_system, SparseMoeMemorySystem):
             self.latency_backend.internal_token_tile_limit = self.memory_system._max_token_tile()
@@ -394,6 +395,9 @@ class LLMWorker(Worker):
                 max_parallem_sum=max_parallem_sum,
                 connector=self.connector,
             )
+        if latency_backend_type == "hbf_service" and not self.cache_config.prefix_caching and isinstance(self.scheduler, LLMPagedAttnScheduler):
+            self.scheduler.block_manager.gpu_allocator.pool.prefer_recycled = True
+            self.scheduler.block_manager.cpu_allocator.pool.prefer_recycled = True
         if self.memory_system is not None and hasattr(self.memory_system, "configure_prefix"):
             self.memory_system.configure_prefix(self.cache_config)
 
@@ -888,7 +892,7 @@ class LLMWorker(Worker):
         for worker in self.engine.memory_peers(self):
             worker._pending_resource_events = []
             worker._pending_memory_counter = None
-        if self.engine.campaign_event_sink is None or self.engine.retain_step_log:
+        if self.engine.retain_step_log:
             self.step_log.append(row)
 
 
@@ -920,6 +924,7 @@ class LLMEngine(Worker):
         prefix_cache_enabled: bool | None = None,
         dp_affinity_policy: str = "round_robin",
         memory_system_profile_path: str | None = None,
+        hbf_service_profile: str | None = None,
         effective_max_context_tokens: int | None = None,
     ):
         super().__init__(env, -1)
@@ -944,6 +949,8 @@ class LLMEngine(Worker):
             psla_config.moe_config
         )
         self.moe_config = self.model_spec.moe
+        if self.model_spec.required_latency_backend is not None and self.model_spec.required_latency_backend != latency_backend_type:
+            raise ConfigurationError("model capability contract requires backend " + self.model_spec.required_latency_backend)
         self.expert_placement = build_expert_placement(
             self.moe_config,
             self.parallel_config,
@@ -957,6 +964,11 @@ class LLMEngine(Worker):
             raise ConfigurationError("dp_affinity_policy must be round_robin or stable_hash")
         self.dp_affinity_policy = dp_affinity_policy
         self.memory_system_profile_path = memory_system_profile_path
+        self.hbf_service_profile = hbf_service_profile
+        if latency_backend_type == "hbf_service" and memory_system_profile_path:
+            raise ConfigurationError("fast HBF service replaces the old memory path; both cannot be enabled")
+        if latency_backend_type == "hbf_service" and prefix_cache_enabled is not False:
+            raise ConfigurationError("phase2 fast backend requires explicit prefix-off until complete state reuse is validated")
         if effective_max_context_tokens is not None and effective_max_context_tokens < 1:
             raise ConfigurationError("effective_max_context_tokens must be positive")
         self.effective_max_context_tokens = effective_max_context_tokens

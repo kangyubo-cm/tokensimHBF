@@ -1,0 +1,172 @@
+{
+  "operations": [
+    {
+      "timestamp": 0.0,
+      "request_id": "r0",
+      "phase": "prefill",
+      "layer_id": 0,
+      "layer_type": "kda",
+      "object_type": "weight",
+      "operation": "read",
+      "logical_object_id": "model/L0/kda/weights",
+      "offset": 0,
+      "size": 97257273,
+      "precision": "bf16",
+      "priority": 0,
+      "op_id": "r/r0/L0:weights",
+      "depends_on": [],
+      "object_version": null,
+      "token_boundary": null,
+      "access_group_id": null,
+      "metadata": {
+        "shape_source": "official_config:f831ab66814297da540d832a5235f8e904f29d06"
+      },
+      "schema_version": "hbf-memory-op/0.1"
+    },
+    {
+      "timestamp": 0.0,
+      "request_id": "r0",
+      "phase": "prefill",
+      "layer_id": 0,
+      "layer_type": "kda",
+      "object_type": "activation",
+      "operation": "read",
+      "logical_object_id": "r/r0/L0/input",
+      "offset": 0,
+      "size": 917504,
+      "precision": "bf16",
+      "priority": 0,
+      "op_id": "r/r0/L0:chunk:0",
+      "depends_on": [
+        "r/r0/L0:weights"
+      ],
+      "object_version": null,
+      "token_boundary": null,
+      "access_group_id": null,
+      "metadata": {
+        "shape_source": "official_config:f831ab66814297da540d832a5235f8e904f29d06",
+        "chunk_recurrence": true,
+        "no_token_KV_materialization": true,
+        "state_residency_assumption": "resident_across_chunks"
+      },
+      "schema_version": "hbf-memory-op/0.1"
+    },
+    {
+      "timestamp": 0.0,
+      "request_id": "r0",
+      "phase": "prefill",
+      "layer_id": 0,
+      "layer_type": "kda",
+      "object_type": "recurrent_state",
+      "operation": "write",
+      "logical_object_id": "r/r0/L0/state",
+      "offset": 0,
+      "size": 786432,
+      "precision": "fp32",
+      "priority": 0,
+      "op_id": "r/r0/L0:final:recurrent_state",
+      "depends_on": [
+        "r/r0/L0:chunk:0"
+      ],
+      "object_version": 64,
+      "token_boundary": 64,
+      "access_group_id": null,
+      "metadata": {
+        "shape_source": "official_config:f831ab66814297da540d832a5235f8e904f29d06"
+      },
+      "schema_version": "hbf-memory-op/0.1"
+    },
+    {
+      "timestamp": 0.0,
+      "request_id": "r0",
+      "phase": "prefill",
+      "layer_id": 0,
+      "layer_type": "kda",
+      "object_type": "convolution_state",
+      "operation": "write",
+      "logical_object_id": "r/r0/L0/conv",
+      "offset": 0,
+      "size": 36864,
+      "precision": "bf16",
+      "priority": 0,
+      "op_id": "r/r0/L0:final:convolution_state",
+      "depends_on": [
+        "r/r0/L0:chunk:0"
+      ],
+      "object_version": 64,
+      "token_boundary": 64,
+      "access_group_id": null,
+      "metadata": {
+        "shape_source": "official_config:f831ab66814297da540d832a5235f8e904f29d06"
+      },
+      "schema_version": "hbf-memory-op/0.1"
+    },
+    {
+      "timestamp": 0.0,
+      "request_id": "r0",
+      "phase": "prefill",
+      "layer_id": 0,
+      "layer_type": "kda",
+      "object_type": "activation",
+      "operation": "write",
+      "logical_object_id": "r/r0/L0/output",
+      "offset": 0,
+      "size": 917504,
+      "precision": "bf16",
+      "priority": 0,
+      "op_id": "r/r0/L0:output",
+      "depends_on": [
+        "r/r0/L0:chunk:0"
+      ],
+      "object_version": null,
+      "token_boundary": 64,
+      "access_group_id": null,
+      "metadata": {
+        "shape_source": "official_config:f831ab66814297da540d832a5235f8e904f29d06"
+      },
+      "schema_version": "hbf-memory-op/0.1"
+    }
+  ],
+  "initial_objects": {
+    "model/L0/kda/weights": 97257273,
+    "r/r0/L0/input": 917504
+  },
+  "state_refs": [
+    {
+      "object_id": "r/r0/L0/state",
+      "version": 64,
+      "token_boundary": 64,
+      "size_bytes": 786432,
+      "precision": "fp32",
+      "producer_op": "r/r0/L0:final:recurrent_state",
+      "role": "recurrent_state",
+      "layout_id": "head_contiguous"
+    },
+    {
+      "object_id": "r/r0/L0/conv",
+      "version": 64,
+      "token_boundary": 64,
+      "size_bytes": 36864,
+      "precision": "bf16",
+      "producer_op": "r/r0/L0:final:convolution_state",
+      "role": "convolution_state",
+      "layout_id": "head_contiguous"
+    }
+  ],
+  "not_modeled": [
+    "GPU_compute_timing",
+    "kernel_scratch_materialization",
+    "tier_placement"
+  ],
+  "scope": "semantic_traffic_fixture_not_full_model_prediction",
+  "initial_versions": {},
+  "compute_formulation": {
+    "kind": "chunkwise_parallel_delta_rule",
+    "intra_chunk": "parallel_QK_WY_triangular_solve",
+    "inter_chunk": "state_propagation",
+    "chunk_tokens": 64,
+    "chunk_count": 1,
+    "decode_recurrence_unrolled": false,
+    "GPU_kernel_timing": "not_modeled_in_memory_trace"
+  }
+}

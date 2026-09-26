@@ -22,9 +22,12 @@ class BlockPool:
         self.num_blocks = int(num_blocks)
         self._materialized: dict[int, PhysicalTokenBlock] = {}
         self._next_fresh = 0
+        self.prefer_recycled = False  # opt-in only when cached block identity is irrelevant
         self.free_blocks: FreeBlockQueue = FreeBlockQueue()
 
     def pop_free_block(self) -> PhysicalTokenBlock:
+        if self.prefer_recycled and self.free_blocks:
+            return self.free_blocks.popleft()
         if self._next_fresh < self.num_blocks:
             block = PhysicalTokenBlock(self.device, self._next_fresh, self.block_size)
             self._materialized[block.block_number] = block

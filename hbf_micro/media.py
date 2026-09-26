@@ -64,6 +64,7 @@ class DeviceConfig:
     page_buffers_per_plane: int = 1
     cache_buffers_per_plane: int = 1
     read_cache_pipeline_enabled: bool = True
+    gc_copy_buffer_scope: str = "global"
     array_busy_domain: str = "plane"  # die only when that restriction is explicitly chosen
     peripheral_organization: str = "per_die"
     peripheral_lanes_per_scope: int | None = None
@@ -73,6 +74,8 @@ class DeviceConfig:
     def __post_init__(self):
         if self.page_buffers_per_plane < 1 or self.cache_buffers_per_plane < 0:
             raise ValueError("invalid finite page/cache buffer count")
+        if self.gc_copy_buffer_scope not in {"global","stack"}:
+            raise ValueError("unknown copy-buffer sharing scope")
         if self.array_busy_domain not in {"plane", "die"}:
             raise ValueError("unknown NAND busy domain")
         if self.peripheral_organization not in {"per_die", "base_die"}:
@@ -101,13 +104,17 @@ class MediaEngine:
             if config.peripheral_lanes_per_scope is not None:
                 capacities[self._periphery_name(plane)] = config.peripheral_lanes_per_scope
         self.arrays = ResourceSet(self.loop, capacities, self.events)
-        self.gc_buffer = self._pool("base/copy_merge_buffer", 1)
+        self.gc_buffer = self._pool("base/copy_merge_buffer", 1) if config.gc_copy_buffer_scope=="global" else None
+        self.stack_gc_buffers = ({s:self._pool(f"s{s}/base/copy_merge_buffer",1) for s in range(self.geometry.stacks)}
+                                 if config.gc_copy_buffer_scope=="stack" else {})
         self.gc_leases = {}
         self.path_bytes = {}
         self.completed = {}
         self.eligible = {}
         self.started = set()
         self.waiters = {}
+        self.remaining_dependencies = {}
+        self.arrived = set()
         self.commands = {}
 
     @staticmethod
@@ -190,7 +197,8 @@ class MediaEngine:
             self.stats.erase_operations += 1
             self.stats.erase_bytes += self.geometry.pages_per_block * page
         self.completed[command.command_id] = self.loop.now
-        for follow in self.waiters.pop(command.command_id, []):
+        for follow in self.waiters.pop(command.command_id, {}).values():
+            self.remaining_dependencies[follow.command_id] -= 1
             self._try_start(follow)
 
     def _execute(self, command):
@@ -226,7 +234,7 @@ class MediaEngine:
                 def hold_copy_buffer(release):
                     self.gc_leases[command.copy_id] = release
                     begin()
-                self.gc_buffer.acquire(command.command_id, hold_copy_buffer)
+                (self.stack_gc_buffers[addr.stack] if self.stack_gc_buffers else self.gc_buffer).acquire(command.command_id, hold_copy_buffer)
             else: begin()
         else:
             # Normal program: page register held from ingress through tPROG.
@@ -241,10 +249,7 @@ class MediaEngine:
     def _try_start(self, command):
         if command.command_id in self.started:
             return
-        missing = [x for x in command.depends_on if x not in self.completed]
-        if missing:
-            for dep in missing:
-                self.waiters.setdefault(dep, []).append(command)
+        if command.command_id not in self.arrived or self.remaining_dependencies[command.command_id]:
             return
         self.started.add(command.command_id)
         self.eligible[command.command_id] = self.loop.now
@@ -269,13 +274,18 @@ class MediaEngine:
                     raise TypeError("read/program address must identify one page")
                 self.geometry.validate(command.address)
             self.commands[command.command_id] = command
+            deps=set(command.depends_on)
+            self.remaining_dependencies[command.command_id]=len(deps)
+            for dep in deps:self.waiters.setdefault(dep,{})[command.command_id]=command
             seen.add(command.command_id)
         for page in preloaded:
             self.geometry.validate(page)
             self.written.add(page)
         for command in commands:
             # Eligibility cannot precede its timestamp even if predecessors finish earlier.
-            def arrive(command=command): self._try_start(command)
+            def arrive(command=command):
+                self.arrived.add(command.command_id)
+                self._try_start(command)
             self.loop.at(command.timestamp, arrive)
         self.loop.run()
         if len(self.completed) != len(commands):

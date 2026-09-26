@@ -1,0 +1,40 @@
+{
+  "kimi_k3": {
+    "model": "kimi_k3",
+    "source_revision": "f831ab66814297da540d832a5235f8e904f29d06",
+    "tp": 8,
+    "stored_weights_per_rank": 196023066624.0,
+    "recurrent_state_per_request_per_rank": 54263808,
+    "conv_per_request_per_rank": 2543616,
+    "global_cache_per_token_per_rank": 27648,
+    "index_per_token_per_rank": 0,
+    "precision": "K3 routed MXFP4+1 scale byte/32; non-expert BF16",
+    "not_modeled": [
+      "vision",
+      "MTP",
+      "exact_small_norm_and_bias_parameter_ledger",
+      "device_calibrated_kernel_latency"
+    ],
+    "router_placement": "replicated_per_TP_rank_reference",
+    "ngram_table_placement": "not_applicable"
+  },
+  "qwen38_flash_next": {
+    "model": "qwen38_flash_next",
+    "source_revision": "de4b8e4d43b917e7706784d8bb445c9af86a3540",
+    "tp": 8,
+    "stored_weights_per_rank": 31377244160.0,
+    "recurrent_state_per_request_per_rank": 14155776,
+    "conv_per_request_per_rank": 368640,
+    "global_cache_per_token_per_rank": 12288,
+    "index_per_token_per_rank": 768.0,
+    "precision": "Qwen official BF16 checkpoint",
+    "not_modeled": [
+      "vision",
+      "MTP",
+      "exact_small_norm_and_bias_parameter_ledger",
+      "device_calibrated_kernel_latency"
+    ],
+    "router_placement": "replicated_per_TP_rank_reference",
+    "ngram_table_placement": "host_DRAM"
+  }
+}

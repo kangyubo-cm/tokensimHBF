@@ -1,6 +1,6 @@
 # tokensimHBF
 
-2026-09-27 新研究入口：[HBF × Hybrid Attention 分层基础 hbf_micro](hbf_micro/README.md)。独立小规模器件原型、逻辑内存接口、Phase A/B设计与33项不变量测试；tokensimHBF继续负责系统层。此阶段不启动旧大实验。
+2026-09-27 当前研究入口：[第二阶段 hbf_micro 快速服务模型与验证](research/hbf_micro_v2/README.md)。正式32格未放行；第一阶段见[hbf_micro基础](hbf_micro/README.md)。下文2026-09-24发布验收及其哈希属于冻结发布快照，新研究分支请使用第二阶段验证入口。
 
 **私有研究仓库 · 完整模拟器、实验代码与结果 · 2026-09-24研究快照**
 

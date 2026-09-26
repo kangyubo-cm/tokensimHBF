@@ -117,6 +117,17 @@ def get_latency_stats(engine: LLMEngine) -> dict[str, Any]:
     """Provenance of the latency estimates: backend, datasets, match types, missing shapes."""
     from TokenSim.latency.operator_table import OperatorStats
 
+    if getattr(engine, "latency_backend_type", None) == "hbf_service":
+        workers=getattr(engine,"workers",[])
+        reports=[w.latency_backend.stats_dict() for w in workers]
+        components={}
+        for report in reports:
+            for key,value in report["component_seconds"].items():components[key]=components.get(key,0.0)+value
+        return {"latency_backends":{w.device.device_id:w.latency_backend.describe() for w in workers},
+                "operator_component_seconds":components,"operator_query_count":sum(x["table"]["queries"] for x in reports),
+                "operator_match_type_counts":{"micro_service_table":sum(x["table"]["queries"] for x in reports)},
+                "hbf_service_stats":reports,"operator_missing_shapes":[],
+                "not_modeled":["per_kernel_latency_breakdown","real_hardware_calibration"]}
     aggregate = OperatorStats()
     descriptions: dict[str, dict[str, Any]] = {}
     devices: dict[str, dict[str, Any]] = {}
@@ -181,6 +192,13 @@ def analytical_share_by_table(latency_stats: dict[str, Any]) -> dict[str, float]
 
 
 def get_moe_stats(engine: LLMEngine) -> dict[str, Any]:
+    if getattr(engine, "latency_backend_type", None)=="hbf_service":
+        config=engine.model_spec.moe
+        return {"effective_moe_config":config.to_dict(),"moe_ep_rank_count":1,
+                "moe_expert_load_imbalance_ratio":None,"moe_max_expert_load":None,
+                "moe_mean_expert_load":None,"moe_compute_latency":None,
+                "moe_all2all_latency":None,"moe_straggler_latency":None,
+                "moe_all2all_event_count":None,"moe_routed_token_count":None}
     aggregate: MoEStats | None = None
     placement = getattr(engine, "expert_placement", None)
     moe_config = getattr(engine, "moe_config", None)

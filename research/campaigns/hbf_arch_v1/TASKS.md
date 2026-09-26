@@ -1,3 +1,10 @@
+## 2026-09-27 当前阶段：hbf_micro第二阶段已交付，正式32未放行
+
+已交付3个参考policy、32,400微场景service table、native Kimi K3/Qwen3.8原语、fast backend、留出分析、完整traceA性能诊断与13/20/26/32/40/52 worker测试。最终建议32单线程workers；不是已启动正式队列。正式32只保留候选配置，混合局部性失败域和粗GC/工作区假设仍需研究复核。报告`research/hbf_micro_v2/REPORT.md`，HBFSim参考评估见同目录docs。
+用户已明确允许停止旧任务并保留输出：旧window/arch自动服务禁用，19旧worker已停止；不得根据下面历史记录恢复旧128/512。新性能诊断程序也已正常结束。GPT heartbeat与两工作会话保持停止；后续等待用户新指令，不自动运行正式32。
+
+---
+
 ## 2026-09-27 当前任务覆盖说明：HBF micro foundation
 
 最新用户要求先拆清HBF内部与Kimi K3/Qwen3.8数据流，交付独立`hbf_micro`分层基础。**不要启动旧128/512正式矩阵、windowed/exploration矩阵，不发明新机制，不做full detailed co-simulation。** 以下旧campaign计划保留为历史，不能作为继续派发依据。

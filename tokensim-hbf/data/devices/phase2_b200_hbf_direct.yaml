@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "device_id": "phase2_b200_hbf_direct",
+  "base_device": "b200_sxm",
+  "display_name": "Phase2 B200 compute hbf_direct",
+  "sources": {
+    "phase2-assumption": {
+      "grade": "D",
+      "reference": "research/hbf_micro_v2",
+      "notes": "Hypothetical storage arrangement, not manufactured hardware"
+    }
+  },
+  "memory": {
+    "kind": "research_fast_buffer",
+    "capacity_bytes": 335544320,
+    "bandwidth_bytes_per_s": 1500000000000.0,
+    "reserved_bytes": 67108864
+  },
+  "interconnect": {
+    "scale_up_link": "common_fabric_v1",
+    "scale_up_ports": 1
+  },
+  "memory_tiers": {
+    "hbf": {
+      "kind": "nand_hbf",
+      "capacity_bytes": 4398046511104,
+      "bandwidth_bytes_per_s": 512000000000.0,
+      "access_latency_us": 4
+    }
+  },
+  "placement": {
+    "weights": "hbf",
+    "kv_cache": "hbf",
+    "linear_state": "hbf"
+  }
+}

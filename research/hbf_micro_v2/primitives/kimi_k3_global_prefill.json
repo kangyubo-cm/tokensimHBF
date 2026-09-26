@@ -1,0 +1,80 @@
+{
+  "operations": [
+    {
+      "timestamp": 0.0,
+      "request_id": "r0",
+      "phase": "prefill",
+      "layer_id": 3,
+      "layer_type": "gated_mla_nope",
+      "object_type": "latent_cache",
+      "operation": "write",
+      "logical_object_id": "r/r0/L3/mla_latent",
+      "offset": 0,
+      "size": 73728,
+      "precision": "bf16",
+      "priority": 0,
+      "op_id": "r/r0/L3/mla_latent:prefill-write",
+      "depends_on": [],
+      "object_version": 64,
+      "token_boundary": 64,
+      "access_group_id": null,
+      "metadata": {
+        "shape_source": "official_config:f831ab66814297da540d832a5235f8e904f29d06",
+        "position_encoding": "NoPE",
+        "cache_format": "compressed_latent",
+        "head_gating_and_projection_weights": "separate_weight_primitives"
+      },
+      "schema_version": "hbf-memory-op/0.1"
+    },
+    {
+      "timestamp": 0.0,
+      "request_id": "r0",
+      "phase": "prefill",
+      "layer_id": 3,
+      "layer_type": "gated_mla_nope",
+      "object_type": "latent_cache",
+      "operation": "read",
+      "logical_object_id": "r/r0/L3/mla_latent",
+      "offset": 0,
+      "size": 73728,
+      "precision": "bf16",
+      "priority": 0,
+      "op_id": "r/r0/L3/mla_latent:prefill-write:querytile:0",
+      "depends_on": [
+        "r/r0/L3/mla_latent:prefill-write"
+      ],
+      "object_version": null,
+      "token_boundary": 64,
+      "access_group_id": null,
+      "metadata": {
+        "causal_mask_within_query_tile": true,
+        "query_begin": 0,
+        "query_end": 64,
+        "query_tile_assumption": 64
+      },
+      "schema_version": "hbf-memory-op/0.1"
+    }
+  ],
+  "initial_objects": {},
+  "state_refs": [
+    {
+      "object_id": "r/r0/L3/mla_latent",
+      "version": 64,
+      "token_boundary": 64,
+      "size_bytes": 73728,
+      "precision": "bf16",
+      "producer_op": "r/r0/L3/mla_latent:prefill-write",
+      "role": "latent_cache",
+      "layout_id": "token_latent_contiguous"
+    }
+  ],
+  "not_modeled": [
+    "exact_fused_kernel_tile_reuse",
+    "GPU_compute_timing",
+    "projection_and_gate_weight_bytes",
+    "tier_placement"
+  ],
+  "scope": "semantic_traffic_fixture_not_full_model_prediction",
+  "initial_versions": {},
+  "compute_formulation": {}
+}

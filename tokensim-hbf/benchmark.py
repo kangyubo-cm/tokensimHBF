@@ -174,9 +174,12 @@ def main(args: argparse.Namespace, campaign_event_sink=None):
         ],
         dp_affinity_policy=getattr(args, "dp_affinity_policy", "round_robin"),
         memory_system_profile_path=getattr(args, "memory_system_profile", None),
+        hbf_service_profile=getattr(args, "hbf_service_profile", None),
         effective_max_context_tokens=getattr(args, "effective_max_context_tokens", None),
     )
     engine.export_steps = bool(getattr(args, "export_steps", False))
+    if latency_backend_type == "hbf_service":
+        engine.retain_step_log = False
     if campaign_event_sink is not None:
         engine.set_campaign_event_sink(campaign_event_sink)
     engine.serving = ServingOverheads(
@@ -222,7 +225,7 @@ def main(args: argparse.Namespace, campaign_event_sink=None):
     )
 
 
-LATENCY_BACKEND_KEYWORDS = ("operator_table", "analytical")
+LATENCY_BACKEND_KEYWORDS = ("operator_table", "analytical", "hbf_service")
 
 
 def max_num_batched_tokens(args: argparse.Namespace) -> int | None:
@@ -443,6 +446,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--dp_affinity_policy", choices=["round_robin", "stable_hash"], default="round_robin",
         help="DP dispatch; stable_hash uses session_root_id, then chat_id, then request ID.",
     )
+    parser.add_argument("--hbf_service_profile", type=str, default=None, help="Source-bound fast HBF table/profile; mutually exclusive with old memory path")
     parser.add_argument(
         "--memory_system_profile", type=str, default=None,
         help="Optional finite HBF memory-system profile; capability-gated research execution.",

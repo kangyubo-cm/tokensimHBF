@@ -56,6 +56,7 @@ class LinearAttentionSpec:
     num_v_heads: int
     head_v_dim: int
     conv_kernel: int = 4
+    conv_state_slots: int | None = None
     state_dtype: str = "fp32"
     chunk_size: int = 64
     # Optional explicit projection widths (0 = derived from ``kind``).
@@ -73,6 +74,8 @@ class LinearAttentionSpec:
                 raise ConfigurationError(f"linear_attention.{name} must be positive")
         if self.num_v_heads % self.num_k_heads:
             raise ConfigurationError("linear_attention.num_v_heads must be a multiple of num_k_heads")
+        if self.conv_state_slots is not None and self.conv_state_slots < 0:
+            raise ConfigurationError("conv_state_slots must be nonnegative when specified")
         if self.conv_kernel < 0:
             raise ConfigurationError("linear_attention.conv_kernel must be non-negative")
 
@@ -150,7 +153,7 @@ class LinearAttentionSpec:
         """Recurrent plus convolution state of one layer for one request on one rank."""
         _, nv = self.local(tp)
         recurrent = nv * self.head_k_dim * self.head_v_dim * state_bytes_per_elem
-        conv = self.conv_channel_count(tp) * max(0, self.conv_kernel - 1) * act_bytes
+        conv = self.conv_channel_count(tp) * (self.conv_state_slots if self.conv_state_slots is not None else max(0, self.conv_kernel - 1)) * act_bytes
         return recurrent + conv
 
     def params(self, hidden_size: int) -> int:

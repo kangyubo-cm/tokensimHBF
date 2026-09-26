@@ -83,6 +83,8 @@ class CacheConfig:
         self.size_per_token = int(
             self.local_kv_heads * self.head_dim * tensors * kv_bytes * self.full_layers_per_rank
         )
+        self.size_per_token += model.attention_aux_cache_bytes_per_token * self.full_layers_per_rank
+        self.size_per_token_unsharded += model.attention_aux_cache_bytes_per_token * all_mixers[FULL]
         self.sliding_window = int(model.sliding_window)
         self.sliding_bytes_per_token = (
             self.local_kv_heads * self.head_dim * tensors * kv_bytes * self.sliding_layers_per_rank
@@ -234,7 +236,7 @@ class CacheConfig:
         Linear-attention state is fixed per request; sliding-window KV grows to
         at most the window (plus one partial block) over the request's life.
         """
-        state = self.linear_state_bytes
+        state = self.linear_state_bytes + self.model_spec.attention_aux_state_bytes_per_layer * self.full_layers_per_rank
         state += self.sparse_compressor_state_bytes
         if self.model_spec.sparse_attention is not None:
             tokens = int(getattr(req, "prefill_len", 0)) + int(getattr(req, "decode_len", 0))

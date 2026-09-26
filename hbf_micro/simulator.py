@@ -1,10 +1,11 @@
 """Bounded offline semantic replay with explicit physical commands and GC costs."""
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass, asdict
 import hashlib,json,math
 from .interfaces import MemoryOp, Operation, HBFMicroResult
 from .mapping import MappingStore, CapacityError
 from .gc import choose_victim
+from .policies import POLICIES, PolicyMappingStore
 from .media import MediaCommand, MediaOperation, MediaEngine
 
 @dataclass
@@ -28,7 +29,8 @@ class HBFMicroSimulator:
     def __init__(self, config, *, mapping="naive_object_local", gc_enabled=False,
                  reserve_blocks=1, max_physical_commands=20000):
         self.config = config
-        self.store = MappingStore(config.geometry, mapping)
+        self.store = (PolicyMappingStore(config.geometry,mapping,config.timing.read_s,config.timing.program_s)
+                      if mapping in POLICIES else MappingStore(config.geometry, mapping))
         self.gc_enabled = gc_enabled
         if gc_enabled and config.timing.erase_s is None:
             raise ValueError("GC requires a modeled erase service time")
@@ -98,6 +100,7 @@ class HBFMicroSimulator:
     def _compile(self, ops):
         page_bytes = self.config.geometry.page_bytes
         for op in ops:
+            if hasattr(self.store,"begin_operation"):self.store.begin_operation(op)
             if op.op_id in self.done_ids:
                 raise ValueError("semantic op IDs must be unique")
             if any(dep not in self.done_ids for dep in op.depends_on):
@@ -135,6 +138,7 @@ class HBFMicroSimulator:
                     self.store.require_span(key, start, end)
                     child = self._add(cid, MediaOperation.READ, self.store.logical[key],
                                       op.timestamp, deps, op.op_id, logical=end-start)
+                    if hasattr(self.store,"note_access"):self.store.note_access(self.store.logical[key])
                     children.append(child)
                 elif op.operation == Operation.WRITE:
                     self._space(key, op.timestamp, op.op_id)
@@ -148,7 +152,9 @@ class HBFMicroSimulator:
                                         op.timestamp, deps, op.op_id, "rmw", copy_id=copy_id)
                         deps = [rmw]
                     child = self._add(cid, MediaOperation.PROGRAM, address,
-                                      op.timestamp, deps, op.op_id, logical=end-start, copy_id=copy_id)
+                                      op.timestamp, deps, op.op_id,
+                                      logical=(op.metadata.get("host_ingress_bytes",op.size) if len(keys)==1 else end-start), copy_id=copy_id)
+                    if hasattr(self.store,"note_access"):self.store.note_access(address,write=True)
                     self.store.bind(key, address)
                     self.store.add_span(key, start, end)
                     children.append(child)
@@ -179,18 +185,24 @@ class HBFMicroSimulator:
         self._compile(operations)
         engine = MediaEngine(self.config).run(self.commands, preloaded=self.initial_pages)
         results = []
+        by_parent=defaultdict(list)
+        command_parents={}
+        for c in self.commands:
+            by_parent[c.parent_op_id].append(c)
+            command_parents[c.command_id]=c.parent_op_id
+        queue_wait=Counter()
+        for e in engine.events:queue_wait[command_parents[e.command_id]]+=e.started_s-e.requested_s
         waves = {}
         group_loads = {}
         for op in operations:
-            related = [c for c in self.commands if c.parent_op_id == op.op_id]
+            related = by_parent[op.op_id]
             foreground_reads = [c for c in related if c.operation == MediaOperation.READ and c.cause == "host"]
             group_id = "group:" + op.access_group_id if op.access_group_id else op.op_id
             counts = group_loads.setdefault(group_id, Counter())
             counts.update(c.address.plane_key for c in foreground_reads)
             eligible = engine.completed[op.op_id + ":eligible"]
             completed = engine.completed[self.done_ids[op.op_id]]
-            ids = {c.command_id for c in related}
-            wait = sum(e.started_s - e.requested_s for e in engine.events if e.command_id in ids)
+            wait = queue_wait[op.op_id]
             results.append(HBFMicroResult(op.op_id, "completed", op.timestamp, eligible, completed,
                 completed - eligible, eligible - op.timestamp,
                 op.size if op.operation == Operation.READ else 0,

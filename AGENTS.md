@@ -15,3 +15,6 @@
 
 ## 已授权的新架构实验（2026-09-24）
 先读research/campaigns/hbf_arch_v1/CONTROL.md与PLAN.md。首轮prefix-off，后续prefix-on必须做。按session所有权、主会话双重审查、唯一远端队列管理；不能把旧发布验收与新实验混合。
+
+## 当前研究阶段（2026-09-27）
+第二阶段交付与放行状态以research/hbf_micro_v2/REPORT.md、STATE.md和manifest32.json为准。旧128/512队列停止且不恢复；新正式32格未放行、未执行。HBFSim仅作为已阅读参考。CPU性能诊断已结束，推荐32单线程worker但没有启动正式调度。结果与参数假设不可混作真实HBF校准；任何未来运行需保持精确代码/表/profile/trace绑定。

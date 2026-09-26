@@ -1,0 +1,28 @@
+{
+  "test_suites": [
+    {
+      "command": "python3 -m unittest discover -s hbf_micro/tests -q",
+      "tests": 46,
+      "status": "passed"
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_hbf_service_backend.py -q",
+      "tests": 5,
+      "status": "passed"
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_hybrid_models.py -q",
+      "tests": 10,
+      "status": "passed"
+    }
+  ],
+  "total_targeted_tests": 61,
+  "standard_cli_export_smoke": {
+    "requests": 4,
+    "status": "passed",
+    "hbf_service_stats_preserved": true,
+    "unmodeled_moe_latency_null": true
+  },
+  "full_case_equivalence": "evidence/profile_comparison.json",
+  "scope": "targeted correctness checks; not full repository suite or real hardware validation"
+}
