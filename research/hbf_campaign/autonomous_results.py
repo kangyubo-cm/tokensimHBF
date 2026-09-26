@@ -576,7 +576,9 @@ def _current_row(*, selected: dict[str, Any], queue: dict[str, Any] | None,
             return row
     queue_state = queue.get("state")
     row["queue_state"] = queue_state
-    if queue_state in {"pending", "blocked", "blocked_resource"}:
+    if queue_state in {"pending", "blocked", "blocked_resource", "deferred_for_exploration"}:
+        if queue_state == "deferred_for_exploration":
+            row["reason"] = queue.get("reason")
         return row
     output = queue.get("output_dir")
     attempt_number = queue.get("attempt")
@@ -771,8 +773,11 @@ def run_once(*, inventory_file: Path, campaign_root: Path,
         rows.append(current)
     order = {phase: position for position, (phase, _) in enumerate(WAVES)}
     rows.sort(key=lambda row: (order[row["phase"]], row["case_id"]))
-    return _report(rows=rows, inventory_sha=sha256_file(inventory_file),
-                   report_dir=report_dir)
+    summary = _report(rows=rows, inventory_sha=sha256_file(inventory_file),
+                      report_dir=report_dir)
+    from .exploration import collect_results
+    collect_results(campaign_root, report_dir)
+    return summary
 
 
 def main() -> None:

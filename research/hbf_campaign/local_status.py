@@ -14,7 +14,7 @@ LABELS = {
     "b200_prefix_on_v1": "第四波：B200，prefix开启",
 }
 REPORTS = ("four_wave_progress.json", "four_wave_progress.csv", "four_wave_progress.md",
-           "case_results.json", "case_results.csv", "prefix_pair_progress.json")
+           "case_results.json", "case_results.csv", "prefix_pair_progress.json", "exploration_summary.json", "exploration_case_results.csv")
 
 
 def fetch(config):
@@ -71,12 +71,17 @@ def render(snapshot, archive_status):
     links = "".join('<a href="' + name + '">' + title + "</a>" for name, title in (
         ("case_results.csv", "下载结果表 CSV"), ("case_results.json", "完整汇总 JSON"),
         ("prefix_pair_progress.json", "prefix配对状态"), ("server_status.json", "详细运行状态")))
+    exploration = json.loads(snapshot["reports"].get("exploration_summary.json", "{}"))
+    extra = ""
+    if exploration:
+        counts = exploration.get("counts", {})
+        extra = '<section><h2>先行机制实验（独立于完整trace）</h2><p>总数 ' + str(exploration.get("case_count",0)) + '；已复核 ' + str(counts.get("reviewed",0)) + '；运行 ' + str(counts.get("running",0)) + '。</p><p>固定上下文与并发、有限decode观测；这些结果不代表完整trace的端到端性能。</p><a href="exploration_case_results.csv">机制实验结果 CSV</a></section>'
     body = """<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <title>tokensimHBF 自动实验进度</title>
 <style>body{font:16px system-ui,sans-serif;max-width:1180px;margin:40px auto;padding:0 20px;color:#162335;background:#f5f7fa}
 h1{font-size:28px}table{border-collapse:collapse;width:100%;background:white}td,th{padding:13px;text-align:right;border-bottom:1px solid #dce2e9}td:first-child,th:first-child{text-align:left}
 section{margin:24px 0;padding:20px;background:#fff;border-radius:10px}a{display:inline-block;margin:8px 18px 8px 0;color:#174eac}small{color:#536172}</style>
-<h1>tokensimHBF 自动实验进度</h1>
+<h1>tokensimHBF 自动实验进度</h1>EXPLORATION
 <p>八模型 × 四存储架构 × 四完整trace × 两GPU平台 × prefix开/关，共512格。</p>
 <small>读取服务器时间：STAMP。再次双击“查看实验进度”即可刷新，无需GPT。</small>
 <section><table><thead><tr><th>波次</th><th>总数</th><th>等待</th><th>运行</th><th>校验中</th><th>复核通过</th><th>容量受限</th><th>失败</th></tr></thead>
@@ -87,7 +92,7 @@ section{margin:24px 0;padding:20px;background:#fff;border-radius:10px}a{display:
 <p>本机归档：\\wsl.localhost\\Ubuntu-22.04\\home\\kyb\\HBFidea\\session2\\results\\autonomous_archive</p></section>
 <section><h2>供后续分析的数据</h2>LINKS
 <p>自动复核已标明为机器检查；跨版本配对可能仍需分析时核对适用范围。原始大表保存在经校验的归档中。</p></section></html>"""
-    return body.replace("STAMP", html.escape(snapshot["captured_utc"])).replace("ROWS", "".join(rows)).replace("ALERTS", alerts).replace("LINKS", links)
+    return body.replace("EXPLORATION", extra).replace("STAMP", html.escape(snapshot["captured_utc"])).replace("ROWS", "".join(rows)).replace("ALERTS", alerts).replace("LINKS", links)
 
 
 def main():

@@ -265,12 +265,15 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
         expected = case["trace"]["request_count"]
         plan_file = Path(case["trace"]["plan_file"])
         argv_factory = lambda result_dir: case_argv(case, result_dir)
-    elif mode == "pilot":
+    elif mode in {"pilot", "exploration"}:
         if pilot_config is None:
             raise ValueError("pilot mode requires pilot_config")
         pilot = _read(pilot_config)
-        if pilot.get("non_scientific") is not True:
+        if mode == "pilot" and pilot.get("non_scientific") is not True:
             raise ValueError("pilot config must explicitly mark non_scientific=true")
+        if mode == "exploration":
+            from .exploration import validate_config
+            validate_config(pilot, repo)
         expected = int(pilot["expected_requests"])
         if not (1 <= expected <= 2000):
             raise ValueError("pilot request count must be 1..2000")
@@ -278,12 +281,15 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
         pilot_loader_time_origin_s = _pilot_loader_time_origin(pilot, plan_file, expected)
         identity = {"pilot_config_sha256": sha256_file(pilot_config),
                     "code_commit": _git(repo, "rev-parse", "HEAD")}
+        if mode == "exploration":
+            identity["experiment_scope"] = pilot["experiment_scope"]
+            identity["source_configuration_sha256"] = pilot["source_configuration_sha256"]
         if pilot_loader_time_origin_s is not None:
             identity["pilot_loader_time_origin_s"] = pilot_loader_time_origin_s
             identity["pilot_loader_time_origin_source"] = "input_plan_min_timestamp_preflight"
         argv_factory = lambda result_dir: [*pilot["argv"], "--results_path", str(result_dir)]
     else:
-        raise ValueError("mode must be formal or pilot")
+        raise ValueError("mode must be formal, pilot or exploration")
     output.mkdir(parents=True)
     _atomic_json(output / "manifest.json", {"mode": mode, "identity": identity,
                                                    "case": identity.get("case") if mode == "formal" else pilot})
@@ -458,7 +464,7 @@ def run(*, mode: str, repo: Path, output: Path, manifest_file: Path | None = Non
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("formal", "pilot"), required=True)
+    parser.add_argument("--mode", choices=("formal", "pilot", "exploration"), required=True)
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--manifest", type=Path)

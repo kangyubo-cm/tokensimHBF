@@ -305,7 +305,7 @@ class Supervisor:
                 phase = case["phase"]
                 bucket = states[phase]
                 bucket[state] = bucket.get(state, 0) + 1
-                if state not in {"pending", "running", "blocked"}:
+                if state not in {"pending", "running", "blocked", "deferred_for_exploration"}:
                     terminal += 1
                 if state in {"failed", "incomplete_timeout", "blocked_resource",
                              "blocked", "superseded_unstarted",

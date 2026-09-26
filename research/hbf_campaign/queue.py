@@ -176,6 +176,8 @@ class DispatchQueue:
         self.admission_control_state = "open"
         self.admission_control_sha256: str | None = None
         self.admission_control_error: str | None = None
+        self.exploration_registry_sha256 = None
+        self.exploration_registry_error = None
         self.formal_batches: list[dict[str, Any]] = []
         self._registered_descriptors: set[tuple[str, str, str]] = set()
         if mode == "formal":
@@ -217,6 +219,7 @@ class DispatchQueue:
         self.stale_worker_alerts: dict[str, dict[str, Any]] = {}
         try:
             self._build_entries()
+            self._load_exploration_registry()
             self._populate()
             self._recover()
         except Exception:
@@ -324,6 +327,40 @@ class DispatchQueue:
         self._build_entries()
         self._populate()
 
+    def _load_exploration_registry(self) -> bool | None:
+        if self.mode != "formal":
+            return
+        path = self.root / "queue/exploration_batches.json"
+        if not path.exists():
+            return
+        digest = sha256_file(path)
+        if digest == self.exploration_registry_sha256:
+            return
+        data = _read(path)
+        if data.get("schema_version") != "hbf-exploration-registry-v1":
+            raise ValueError("invalid exploration registry")
+        entries = {}
+        for ordinal, descriptor in enumerate(data["cases"]):
+            config = Path(descriptor["config"])
+            if not config.resolve().is_relative_to(self.root / "exploration"):
+                raise ValueError("exploration config outside experiment namespace")
+            if sha256_file(config) != descriptor["config_sha256"]:
+                raise ValueError("exploration config hash differs")
+            cfg = _read(config)
+            from .exploration import validate_config
+            repo = Path(descriptor["repo"])
+            validate_config(cfg, repo)
+            key = task_run_key("exploration", cfg["case_id"], descriptor["config_sha256"], cfg["code_commit"])
+            entries[key] = {"case_id":cfg["case_id"], "priority":cfg.get("priority",0),
+                "ordinal":ordinal,"batch_order":0,"phase_order":-1,"state":"pending",
+                "model_id":cfg["model_id"],"manifest_sha":None,"config_sha":descriptor["config_sha256"],
+                "commit":cfg["code_commit"],"repo":repo,"manifest_file":None,"approval_file":None,
+                "mode":"exploration","pilot_config":config,"timeout_s":cfg["timeout_s"]}
+        self.entries.update(entries)
+        self.exploration_registry_sha256 = digest
+        self.exploration_registry_error = None
+        return True
+
     def _preflight_pilot(self, config_dir: Path | None) -> None:
         if config_dir is None:
             raise ValueError("pilot queue requires pilot_config_dir")
@@ -381,7 +418,7 @@ class DispatchQueue:
                     (run_key,case_id,mode,manifest_file_sha256,configuration_sha256,
                      code_commit,model_id,priority,ordinal,state)
                     VALUES (?,?,?,?,?,?,?,?,?,?)""",
-                    (key, spec["case_id"], self.mode, spec["manifest_sha"],
+                    (key, spec["case_id"], spec.get("mode", self.mode), spec["manifest_sha"],
                      spec["config_sha"], spec["commit"], spec["model_id"],
                      spec["priority"], spec["ordinal"], spec["state"]))
                 if spec["state"] == "pending":
@@ -425,8 +462,8 @@ class DispatchQueue:
     def _reservation(self, key: str) -> int:
         model_id = self.entries[key]["model_id"]
         samples = sorted(int(row[0]) for row in self.db.execute(
-            "SELECT peak_rss_bytes FROM tasks_v2 WHERE peak_rss_bytes IS NOT NULL AND model_id=?",
-            (model_id,)))
+            "SELECT peak_rss_bytes FROM tasks_v2 WHERE peak_rss_bytes IS NOT NULL AND model_id=? AND mode=?",
+            (model_id, self.entries[key].get("mode", self.mode))))
         if not samples:
             return self.initial_reservation_bytes
         p95 = samples[min(len(samples)-1, math.ceil(0.95 * len(samples))-1)]
@@ -479,7 +516,8 @@ class DispatchQueue:
         cid = spec["case_id"]
         row = self.db.execute("SELECT attempt FROM tasks_v2 WHERE run_key=?", (key,)).fetchone()
         attempt = int(row[0]) + 1
-        base = (self.root / "results" / cid if self.mode == "formal"
+        base = (self.root / "exploration/results" / cid if spec.get("mode") == "exploration"
+                else self.root / "results" / cid if self.mode == "formal"
                 else self.root / "tmp" / "pilots" / cid) / key
         base.mkdir(parents=True, exist_ok=True)
         output = base / f"attempt-{attempt:04d}"
@@ -494,15 +532,17 @@ class DispatchQueue:
                              "configuration_sha256": spec["config_sha"],
                              "expires_epoch_s": time.time() + max(600, self.poll_s * 10),
                              "dispatcher_pid": os.getpid()})
+        worker_mode = spec.get("mode", self.mode)
         command = [sys.executable, "-m", "research.hbf_campaign.run_case",
-                   "--mode", self.mode, "--repo", str(spec["repo"]),
+                   "--mode", worker_mode, "--repo", str(spec["repo"]),
                    "--output", str(output)]
-        if self.mode == "formal":
+        if worker_mode == "formal":
             command += ["--manifest", str(spec["manifest_file"]), "--case-id", cid,
                         "--approval", str(spec["approval_file"]),
                         "--campaign-root", str(self.root), "--lease", str(lease)]
         else:
-            command += ["--pilot-config", str(self.pilot_configs[cid])]
+            command += ["--case-id", cid, "--pilot-config", str(
+                spec["pilot_config"] if worker_mode == "exploration" else self.pilot_configs[cid])]
         env = os.environ.copy()
         for variable in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
                          "NUMEXPR_NUM_THREADS", "ARROW_NUM_THREADS"):
@@ -622,7 +662,15 @@ class DispatchQueue:
                 lease = _read(active.lease)
                 lease["expires_epoch_s"] = time.time() + max(600, self.poll_s * 10)
                 _atomic_json(active.lease, lease)
-            if time.time() - active.started_epoch_s <= self.timeout_s:
+            limit = self.entries[key].get("timeout_s", self.timeout_s)
+            if time.time() - active.started_epoch_s <= limit:
+                continue
+            if row["mode"] == "exploration":
+                if active.termination_sent_epoch_s is None:
+                    if self._signal_verified(active, signal.SIGTERM, row):
+                        active.termination_sent_epoch_s = time.time()
+                elif time.time() - active.termination_sent_epoch_s > 120:
+                    self._signal_verified(active, signal.SIGKILL, row)
                 continue
             progress = active.output / "progress.json"
             progress_age = time.time() - progress.stat().st_mtime if progress.exists() else time.time() - active.started_epoch_s
@@ -679,8 +727,8 @@ class DispatchQueue:
 
     def _pending(self) -> list[str]:
         keys = [row["run_key"] for row in self.db.execute(
-            "SELECT run_key FROM tasks_v2 WHERE state='pending' AND mode=?",
-            (self.mode,)) if row["run_key"] in self.entries]
+            "SELECT run_key FROM tasks_v2 WHERE state='pending' AND (mode=? OR (mode='exploration' AND ?='formal'))",
+            (self.mode, self.mode)) if row["run_key"] in self.entries]
         return sorted(keys, key=lambda key: (
             self.entries[key]["phase_order"],
             self.entries[key]["priority"], self.entries[key]["batch_order"],
@@ -726,8 +774,8 @@ class DispatchQueue:
             # before admitting the next. Existing workers are never interrupted.
             unfinished = [self.entries[row["run_key"]]["phase_order"]
                           for row in self.db.execute(
-                              "SELECT run_key FROM tasks_v2 WHERE mode='formal' "
-                              "AND state IN ('pending','running')")
+                              "SELECT run_key FROM tasks_v2 WHERE mode IN ('formal','exploration') "
+                              "AND state IN ('pending','running','deferred_for_exploration')")
                           if row["run_key"] in self.entries]
             if unfinished:
                 phase = min(unfinished)
@@ -759,6 +807,8 @@ class DispatchQueue:
             "batch_manifest_file_sha256s": [batch["manifest_sha"] for batch in self.formal_batches],
             "batch_registry_sha256": self.batch_registry_sha256,
             "batch_registry_error": self.batch_registry_error,
+            "exploration_registry_sha256": self.exploration_registry_sha256,
+            "exploration_registry_error": self.exploration_registry_error,
             "admission_holds_sha256": self.admission_holds_sha256,
             "admission_holds_error": self.admission_holds_error,
             "admission_hold_run_keys": sorted(self.admission_hold_keys),
@@ -789,7 +839,12 @@ class DispatchQueue:
         while True:
             self._monitor()
             self._refresh_batch_registry()
-            pending = self._dispatchable_pending()
+            try:
+                if self._load_exploration_registry():
+                    self._populate()
+            except Exception as exc:
+                self.exploration_registry_error = str(exc)
+            pending = [] if self.exploration_registry_error else self._dispatchable_pending()
             for key in pending:
                 reservation = self._reservation(key)
                 if reservation > self.ram_budget_bytes:
