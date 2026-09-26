@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import hashlib
 import math
+import os
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Iterable
@@ -358,7 +359,11 @@ class HbfSramMemorySystem:
         self.prefix_snapshot_piece_locations: dict[tuple[object, str, int], tuple] = {}
         self.prefix_snapshot_piece_index: dict[object, tuple[tuple[str, int], ...]] = {}
         self.prefix_history_delta: dict[tuple[object, str, int], tuple[int, int, int]] = {}
+        # One output row per (resource kind, tensor class), accumulated in
+        # first-touch order; member resource ids keep first-touch order too.
         self._step_resources: dict[tuple[str, str], dict[str, Any]] = {}
+        self._step_resource_seen: dict[tuple[str, str], set[str]] = {}
+        self._resource_kind_cache: dict[str, str] = {}
         self._step_phase = "unknown"
         self.dequant_workspace_bytes_per_stack = (
             int(device.analytical.get("w4a16_dequant_workspace_bytes_per_stack", 0))
@@ -375,6 +380,15 @@ class HbfSramMemorySystem:
         )
         self._extra_workspace_bytes_per_stack = 0
         self.near_occupancy_peak_bytes_per_stack = [0] * profile.stacks
+        # Lazy fabric effects and closed-form repetition of identical
+        # idle-start wave units (see MemoryFabric lazy mode). Either can be
+        # disabled for equivalence checks with TOKENSIM_LAZY_FABRIC=0 or
+        # TOKENSIM_PERIODIC_UNITS=0.
+        if os.environ.get("TOKENSIM_LAZY_FABRIC", "1") != "0":
+            self.fabric.enable_lazy()
+        self._periodic_enabled = (
+            self.fabric.lazy and os.environ.get("TOKENSIM_PERIODIC_UNITS", "1") != "0"
+        )
 
     def _record_near_occupancy(self, changed_stack: int | None = None) -> None:
         stacks = range(len(self.caches)) if changed_stack is None else (changed_stack,)
@@ -634,30 +648,49 @@ class HbfSramMemorySystem:
             return "h2f_write"
         return "gpu_shared_entry" if resource == "gpu-shared-entry" else resource
 
+    def _new_resource_row(self, kind: str, tensor_class: str) -> dict[str, Any]:
+        return {
+            "resource": f"{kind}:all_stacks",
+            "resource_kind": kind,
+            "tensor_class": tensor_class,
+            "phase": self._step_phase,
+            "source_id": self.profile.source_id,
+            "status": "modeled",
+            "measurement_semantics": "delta_per_step",
+            "evidence_grade": "D",
+            "logical_read_bytes": 0,
+            "logical_write_bytes": 0,
+            "physical_read_bytes": 0,
+            "physical_write_bytes": 0,
+            "queue_wait_s": 0.0,
+            "service_busy_s": 0.0,
+            "exposed_stall_s": None,
+            "occupancy_bytes": None,
+            "resource_ids": [],
+            "busy_time_semantics": "sum_across_resources",
+        }
+
+    def _reset_step_resources(self) -> None:
+        self._step_resources = {}
+        self._step_resource_seen = {}
+
     def _record_reservations(self, reservations, tensor_class: str) -> None:
+        rows = self._step_resources
         for reservation in reservations:
-            key = reservation.resource, tensor_class
-            row = self._step_resources.get(key)
+            resource = reservation.resource
+            kind = self._resource_kind_cache.get(resource)
+            if kind is None:
+                kind = self._resource_kind_cache[resource] = self._resource_kind(resource)
+            key = kind, tensor_class
+            row = rows.get(key)
             if row is None:
-                row = {
-                    "resource": reservation.resource,
-                    "resource_kind": self._resource_kind(reservation.resource),
-                    "tensor_class": tensor_class,
-                    "phase": self._step_phase,
-                    "source_id": self.profile.source_id,
-                    "status": "modeled",
-                    "measurement_semantics": "delta_per_step",
-                    "evidence_grade": "D",
-                    "logical_read_bytes": 0,
-                    "logical_write_bytes": 0,
-                    "physical_read_bytes": 0,
-                    "physical_write_bytes": 0,
-                    "queue_wait_s": 0.0,
-                    "service_busy_s": 0.0,
-                    "exposed_stall_s": None,
-                    "occupancy_bytes": None,
-                }
-                self._step_resources[key] = row
+                row = rows[key] = self._new_resource_row(kind, tensor_class)
+                seen = self._step_resource_seen[key] = set()
+            else:
+                seen = self._step_resource_seen[key]
+            if resource not in seen:
+                seen.add(resource)
+                row["resource_ids"].append(resource)
             if reservation.direction == "read":
                 row["logical_read_bytes"] += reservation.logical_bytes
                 row["physical_read_bytes"] += reservation.physical_bytes
@@ -861,38 +894,47 @@ class HbfSramMemorySystem:
             "prefix_state_snapshot" if restored else tensor_class,
         )
 
-    def _fetch_weight_wave(
-        self, tiles: tuple[tuple[int, tuple, int], ...], ready_s: float,
-        *, tensor_class: str = "weights",
+    def _wave_cache_phase(
+        self, tiles: tuple[tuple[int, tuple, int], ...], tensor_class: str,
+    ) -> tuple[list[tuple[int, str, int]], list[tuple[int, str, int]], list[str]]:
+        """Cache admission and logical counters of one weight wave."""
+        writes: list[tuple[int, str, int]] = []
+        write_classes: list[str] = []
+        reads: list[tuple[int, str, int]] = []
+        stats = self.stats
+        for stack, key, bytes_ in tiles:
+            stats["logical_weight_read_bytes"] += bytes_
+            if tensor_class == "expert_weights":
+                stats["logical_expert_weight_read_bytes"] += bytes_
+            cache = self.caches[stack]
+            if cache.touch(key):
+                stats["cache_hits"] += 1
+                continue
+            stats["cache_misses"] += 1
+            evicted = cache.insert(key, bytes_)
+            self._record_near_occupancy(stack)
+            for entry in evicted:
+                if entry.dirty:
+                    writes.append((stack, "write", entry.bytes))
+                    write_classes.append(str(entry.key[0]))
+                    stats["dirty_writebacks"] += 1
+            reads.append((stack, "read", bytes_))
+        return reads, writes, write_classes
+
+    def _wave_fabric_phase(
+        self, reads, writes, write_classes, ready_s: float, tensor_class: str,
     ) -> float:
         """Read one tile per stack concurrently through independent HBF media.
 
         The shared GPU entry remains one resource in transfer_many, so eight
         media stacks cannot each claim an independent 8 TB/s GPU feed.
         """
-        writes: list[tuple[int, str, int, float]] = []
-        write_classes: list[str] = []
-        reads: list[tuple[int, str, int, float]] = []
-        for stack, key, bytes_ in tiles:
-            self.stats["logical_weight_read_bytes"] += bytes_
-            if tensor_class == "expert_weights":
-                self.stats["logical_expert_weight_read_bytes"] += bytes_
-            cache = self.caches[stack]
-            if cache.touch(key):
-                self.stats["cache_hits"] += 1
-                continue
-            self.stats["cache_misses"] += 1
-            evicted = cache.insert(key, bytes_)
-            self._record_near_occupancy(stack)
-            for entry in evicted:
-                if entry.dirty:
-                    writes.append((stack, "write", entry.bytes, ready_s))
-                    write_classes.append(str(entry.key[0]))
-                    self.stats["dirty_writebacks"] += 1
-            reads.append((stack, "read", bytes_, ready_s))
         cursor = ready_s
         if writes:
-            transfers = self.fabric.transfer_many(writes, aggregate=True)
+            transfers = self.fabric.transfer_many(
+                [(stack, direction, amount, ready_s) for stack, direction, amount in writes],
+                aggregate=True,
+            )
             for transfer, write_class in zip(transfers, write_classes):
                 self._record_reservations(transfer.reservations, write_class)
                 self.stats["physical_page_write_bytes"] += transfer.physical_media_bytes
@@ -900,7 +942,7 @@ class HbfSramMemorySystem:
             cursor = max(cursor, *(transfer.completion_s for transfer in transfers))
         if reads:
             transfers = self.fabric.transfer_many([
-                (stack, direction, amount, cursor) for stack, direction, amount, _ in reads
+                (stack, direction, amount, cursor) for stack, direction, amount in reads
             ], aggregate=True)
             for transfer in transfers:
                 self._record_reservations(transfer.reservations, tensor_class)
@@ -908,6 +950,140 @@ class HbfSramMemorySystem:
                 self.stats["h2f_read_bytes"] += transfer.logical_bytes
             cursor = max(cursor, *(transfer.completion_s for transfer in transfers))
         return cursor
+
+    def _fetch_weight_wave(
+        self, tiles: tuple[tuple[int, tuple, int], ...], ready_s: float,
+        *, tensor_class: str = "weights",
+    ) -> float:
+        reads, writes, write_classes = self._wave_cache_phase(tiles, tensor_class)
+        return self._wave_fabric_phase(reads, writes, write_classes, ready_s, tensor_class)
+
+    def _consume_phase(
+        self, cursor: float, budget_s: float, tensor_class: str,
+        *, read_bytes: int = 0, write_bytes: int = 0,
+    ) -> float:
+        """Consume a resident wave before the next wave may evict its tiles."""
+        bus = self.fabric.primary_access(
+            cursor, read_bytes=int(read_bytes), write_bytes=int(write_bytes)
+        ) if read_bytes or write_bytes else ()
+        self._record_reservations(bus, tensor_class)
+        return max(cursor + budget_s, max((reservation.end_s for reservation in bus), default=cursor))
+
+    def _execute_wave_unit(self, reads, tensor_class: str, consume, cursor: float) -> float:
+        cursor = self._wave_fabric_phase(reads, (), (), cursor, tensor_class)
+        if consume is not None:
+            budget_s, consume_class, read_bytes = consume
+            cursor = self._consume_phase(cursor, budget_s, consume_class, read_bytes=read_bytes)
+        return cursor
+
+    _UNIT_ROW_FIELDS = ("logical_read_bytes", "logical_write_bytes", "physical_read_bytes",
+                        "physical_write_bytes", "queue_wait_s", "service_busy_s")
+
+    def _merge_unit_row(self, key, ids, deltas, count: int) -> None:
+        row = self._step_resources.get(key)
+        if row is None:
+            row = self._step_resources[key] = self._new_resource_row(*key)
+            seen = self._step_resource_seen[key] = set()
+        else:
+            seen = self._step_resource_seen[key]
+        for resource in ids:
+            if resource not in seen:
+                seen.add(resource)
+                row["resource_ids"].append(resource)
+        for field, value in zip(self._UNIT_ROW_FIELDS, deltas):
+            row[field] += count * value
+
+    def _flush_wave_run(self, signature, unit, count: int, cursor: float) -> float:
+        """Evaluate ``count`` identical units; repeat the first in closed form.
+
+        The first unit runs through the (lazy) fabric while its fabric
+        effects, rows and counters are journaled. It starts and ends on an
+        idle fabric, so every repetition has the same duration and adds the
+        same counters; only the start time advances by one period.
+        """
+        if not count:
+            return cursor
+        reads, tensor_class, consume = unit
+        if count == 1 or not self._periodic_enabled:
+            for _ in range(count):
+                cursor = self._execute_wave_unit(reads, tensor_class, consume, cursor)
+            return cursor
+        fabric = self.fabric
+        start = cursor
+        stats_before = dict(self.stats)
+        step_rows, step_seen = self._step_resources, self._step_resource_seen
+        self._reset_step_resources()
+        fabric._journal = []
+        try:
+            end = self._execute_wave_unit(reads, tensor_class, consume, cursor)
+        finally:
+            journal = fabric._journal
+            fabric._journal = None
+            unit_rows = self._step_resources
+            self._step_resources, self._step_resource_seen = step_rows, step_seen
+        rows = []
+        for key, row in unit_rows.items():
+            deltas = tuple(row[field] for field in self._UNIT_ROW_FIELDS)
+            ids = tuple(row["resource_ids"])
+            self._merge_unit_row(key, ids, deltas, 1)
+            rows.append((key, ids, deltas))
+        rest = count - 1
+        period = end - start
+        if not fabric.idle_at(end) or period < 0:
+            for _ in range(rest):
+                end = self._execute_wave_unit(reads, tensor_class, consume, end)
+            return end
+        last_start = end + (rest - 1) * period
+        fabric.repeat_journal([(effect, ready - start) for effect, ready in journal],
+                              last_start, rest)
+        for key, ids, deltas in rows:
+            self._merge_unit_row(key, ids, deltas, rest)
+        stats = self.stats
+        for name, value in tuple(stats.items()):
+            if (isinstance(value, (int, float)) and not isinstance(value, bool)
+                    and name in stats_before and value != stats_before[name]):
+                stats[name] = value + rest * (value - stats_before[name])
+        return end + rest * period
+
+    def _run_wave_units(self, units, cursor: float) -> float:
+        """Fetch-and-consume weight waves in order.
+
+        Each unit is (tiles, fetch tensor class, consume) with consume either
+        None or (compute budget, consume class, near-memory read bytes). The
+        LRU and all logical counters are updated tile by tile exactly as the
+        per-wave path. Only the fabric work of consecutive identical,
+        writeback-free units starting on an idle fabric is aggregated.
+        """
+        if not self._periodic_enabled:
+            for tiles, tensor_class, consume in units:
+                cursor = self._fetch_weight_wave(tiles, cursor, tensor_class=tensor_class)
+                if consume is not None:
+                    budget_s, consume_class, read_bytes = consume
+                    cursor = self._consume_phase(
+                        cursor, budget_s, consume_class, read_bytes=read_bytes
+                    )
+            return cursor
+        run_signature = None
+        run_unit = None
+        run_count = 0
+        for tiles, tensor_class, consume in units:
+            reads, writes, write_classes = self._wave_cache_phase(tiles, tensor_class)
+            if not writes:
+                signature = (tuple((stack, amount) for stack, _, amount in reads),
+                             tensor_class, consume)
+                if run_count and signature == run_signature:
+                    run_count += 1
+                    continue
+                cursor = self._flush_wave_run(run_signature, run_unit, run_count, cursor)
+                run_signature, run_unit, run_count = signature, (reads, tensor_class, consume), 1
+                continue
+            cursor = self._flush_wave_run(run_signature, run_unit, run_count, cursor)
+            run_signature, run_unit, run_count = None, None, 0
+            cursor = self._wave_fabric_phase(reads, writes, write_classes, cursor, tensor_class)
+            if consume is not None:
+                budget_s, consume_class, read_bytes = consume
+                cursor = self._consume_phase(cursor, budget_s, consume_class, read_bytes=read_bytes)
+        return self._flush_wave_run(run_signature, run_unit, run_count, cursor)
 
     def _shrink_for_tile(self, token_count: int, ready_s: float) -> float:
         p = self.profile
@@ -948,7 +1124,7 @@ class HbfSramMemorySystem:
         total_tokens = sum(int(req.step_tokens) for req in requests)
         kinds = {"prefill" if req.is_prefill else "decode" for req in requests}
         self._step_phase = next(iter(kinds)) if len(kinds) == 1 else "mixed"
-        self._step_resources = {}
+        self._reset_step_resources()
         bins = self._token_bins(requests, self._max_token_tile())
         sample_bins = [any(
             not req.is_prefill or position + count >= req.context_len
@@ -973,10 +1149,11 @@ class HbfSramMemorySystem:
             local_read_bytes += embedding_bytes
             for layer, weight_tiles in enumerate(self.weight_tiles):
                 cursor = self._shrink_for_tile(token_count, cursor)
-                for offset in range(0, len(weight_tiles), self.profile.stacks):
-                    wave = weight_tiles[offset: offset + self.profile.stacks]
-                    cursor = self._fetch_weight_wave(wave, cursor)
-                    local_read_bytes += sum(bytes_ for _, _, bytes_ in wave)
+                cursor = self._run_wave_units([
+                    (weight_tiles[offset: offset + self.profile.stacks], "weights", None)
+                    for offset in range(0, len(weight_tiles), self.profile.stacks)
+                ], cursor)
+                local_read_bytes += sum(bytes_ for _, _, bytes_ in weight_tiles)
                 for req, _, _ in members:
                     stack = self._state_stack(req.id, layer)
                     for tensor_class, size, counter_prefix in (
@@ -1007,11 +1184,11 @@ class HbfSramMemorySystem:
                 local_read_bytes = 0
                 local_write_bytes = 0
             if samples:
-                output_read = 0
-                for offset in range(0, len(self.output_tiles), self.profile.stacks):
-                    wave = self.output_tiles[offset: offset + self.profile.stacks]
-                    cursor = self._fetch_weight_wave(wave, cursor)
-                    output_read += sum(bytes_ for _, _, bytes_ in wave)
+                cursor = self._run_wave_units([
+                    (self.output_tiles[offset: offset + self.profile.stacks], "weights", None)
+                    for offset in range(0, len(self.output_tiles), self.profile.stacks)
+                ], cursor)
+                output_read = sum(bytes_ for _, _, bytes_ in self.output_tiles)
                 bus = self.fabric.primary_access(cursor, read_bytes=output_read)
                 self._record_reservations(bus, "weights")
                 cursor = max(
@@ -1028,28 +1205,13 @@ class HbfSramMemorySystem:
         head_budget: float, tile_count: int,
         step_remote_read_before: int, step_remote_write_before: int,
     ) -> dict[str, Any]:
+        self.fabric.materialize()
         exposed = max(0.0, cursor - start_s - baseline_latency_s)
         self.stats["exposed_stall_s"] += exposed
         # Full cumulative per-stack counters remain in snapshot(); the regular
         # event stream keeps one row per resource kind and tensor class, so
         # million-step traces do not emit one row for every stack and page.
-        grouped: dict[tuple[str, str], dict[str, Any]] = {}
-        for source_row in self._step_resources.values():
-            key = source_row["resource_kind"], source_row["tensor_class"]
-            if key not in grouped:
-                grouped[key] = {
-                    **source_row,
-                    "resource": f"{source_row['resource_kind']}:all_stacks",
-                    "resource_ids": [source_row["resource"]],
-                    "busy_time_semantics": "sum_across_resources",
-                }
-                continue
-            row = grouped[key]
-            row["resource_ids"].append(source_row["resource"])
-            for field in ("logical_read_bytes", "logical_write_bytes", "physical_read_bytes",
-                          "physical_write_bytes", "queue_wait_s", "service_busy_s"):
-                row[field] += source_row[field]
-        resource_events = list(grouped.values())
+        resource_events = list(self._step_resources.values())
         if self.profile.mode != "hbm_ssd":
             sram_occupancy = sum(
                 cache.occupancy_bytes + self._current_workspace_bytes_per_stack
@@ -1154,6 +1316,7 @@ class HbfSramMemorySystem:
         self.prefix_request_root.pop(request_id, None)
 
     def snapshot(self) -> dict[str, Any]:
+        self.fabric.materialize()
         return {
             **self.stats,
             "prefix_snapshot_used_bytes": self.prefix_store.used_bytes,
@@ -1179,7 +1342,9 @@ class HbfSramMemorySystem:
             ),
             "backing_tier": self.backing_tier,
             "media_bus_busy_s_per_stack": [item.shared_read_write_channel.busy_s for item in self.fabric.media],
-            "media_plane_busy_s_per_stack": [sum(item.plane_busy_s) for item in self.fabric.media],
+            "media_plane_busy_s_per_stack": [
+                float(sum(item.plane_busy_s)) + item.lazy_plane_busy_s for item in self.fabric.media
+            ],
             "gpu_shared_entry_busy_s": self.fabric.shared_entry.busy_s,
             "resource_wave_template_hits": self.fabric.template_hit_count,
             "resource_wave_template_misses": self.fabric.template_miss_count,

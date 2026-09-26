@@ -111,6 +111,11 @@ class CampaignMemoryPathTest(unittest.TestCase):
     def test_idle_template_matches_detailed_three_step_path(self):
         fast = HbfSramMemorySystem(self.profile, self.model, self.device)
         slow = HbfSramMemorySystem(self.profile, self.model, self.device)
+        # Idle templates are the per-operation path; lazy effects are checked
+        # separately in test_lazy_fabric_matches_per_operation_path.
+        for system in (fast, slow):
+            system.fabric.disable_lazy()
+            system._periodic_enabled = False
         slow.fabric.enable_idle_templates = False
 
         def simulate(system):

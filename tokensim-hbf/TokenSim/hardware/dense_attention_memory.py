@@ -70,14 +70,12 @@ class DenseAttentionMemorySystem(HybridMoeMemorySystem):
         # Populate the finite scale buffer before consuming any weight wave.
         # Actual cache hits/misses are delegated to FiniteLRUCache on every
         # stage invocation; there is no cross-step 'seen' shortcut.
+        units = []
         for _, tiles in scale_groups:
             for offset in range(0, len(tiles), self.profile.stacks):
                 wave = tiles[offset:offset + self.profile.stacks]
-                cursor = self._fetch_weight_wave(wave, cursor, tensor_class="quant_scale")
                 amount = sum(size for _, _, size in wave)
-                cursor = self._consume_phase(
-                    cursor, 0.0, "quant_scale_buffer", read_bytes=amount,
-                )
+                units.append((wave, "quant_scale", (0.0, "quant_scale_buffer", amount)))
                 self.stats["logical_fp8_scale_buffer_fill_bytes"] += amount
         total_weight = sum(size for _, tiles in weight_groups
                            for _, _, size in tiles)
@@ -86,16 +84,13 @@ class DenseAttentionMemorySystem(HybridMoeMemorySystem):
         for kind, tiles in weight_groups:
             for offset in range(0, len(tiles), self.profile.stacks):
                 wave = tiles[offset:offset + self.profile.stacks]
-                cursor = self._fetch_weight_wave(wave, cursor, tensor_class=kind)
                 amount = sum(size for _, _, size in wave)
                 consumed += amount
                 share = (budget_s - charged_s if consumed == total_weight
                          else budget_s * amount / total_weight)
-                cursor = self._consume_phase(
-                    cursor, share, kind, read_bytes=amount,
-                )
+                units.append((wave, kind, (share, kind, amount)))
                 charged_s += share
-        return cursor
+        return self._run_wave_units(units, cursor)
 
     def residency_ledger(self, rank_id: int) -> dict:
         ledger = super().residency_ledger(rank_id)

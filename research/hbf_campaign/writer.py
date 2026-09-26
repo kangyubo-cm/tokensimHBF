@@ -96,7 +96,7 @@ OPERATOR_ADDITIVE = (
 
 class CampaignWriter:
     def __init__(self, output_dir: Path, *, expected_requests: int,
-                 batch_rows: int = 2048) -> None:
+                 batch_rows: int = 2048, counter_min_interval_s: float = 0.0) -> None:
         if batch_rows <= 0:
             raise ValueError("batch_rows must be positive")
         self.output_dir = Path(output_dir)
@@ -118,6 +118,16 @@ class CampaignWriter:
         self.completed_output_tokens = 0
         self.last_sequence = -1
         self.closed = False
+        # Counter snapshots are cumulative. With a positive interval only one
+        # snapshot per (replica, rank) is kept per interval of simulated time,
+        # plus each rank's last snapshot at close; differences between kept
+        # snapshots stay exact, per-step deltas remain in the resource stream.
+        if counter_min_interval_s < 0:
+            raise ValueError("counter_min_interval_s must be nonnegative")
+        self.counter_min_interval_s = float(counter_min_interval_s)
+        self.counter_last_kept_s: dict[tuple[Any, Any], float] = {}
+        self.counter_pending: dict[tuple[Any, Any], dict[str, Any]] = {}
+        self.counter_snapshots_skipped = 0
 
     def __call__(self, event: dict[str, Any]) -> None:
         if self.closed:
@@ -170,7 +180,31 @@ class CampaignWriter:
             self._aggregate_operator(event)
             self.counts[kind] += 1
             return
+        if (kind == "counter" and self.counter_min_interval_s > 0
+                and isinstance(payload.get("counters"), dict)):
+            owner = (event.get("replica_id"), event.get("rank_id"))
+            last = self.counter_last_kept_s.get(owner)
+            if last is not None and event["sim_time_s"] - last < self.counter_min_interval_s:
+                self.counter_pending[owner] = event
+                self.counter_snapshots_skipped += 1
+                self.counts[kind] += 1
+                return
+            self.counter_last_kept_s[owner] = event["sim_time_s"]
+            self.counter_pending.pop(owner, None)
         if kind == "counter" and isinstance(payload.get("counters"), dict):
+            self._expand_counter(event)
+            self.counts[kind] += 1
+            return
+        row = self._row(kind, event)
+        self.buffers[kind].append(row)
+        self.counts[kind] += 1
+        if len(self.buffers[kind]) >= self.batch_rows:
+            self._flush(kind)
+
+    def _expand_counter(self, event: dict[str, Any]) -> None:
+        kind = "counter"
+        payload = event["payload"]
+        if True:
             snapshot_json = json.dumps(payload, ensure_ascii=False,
                                        separators=(",", ":"), allow_nan=False)
             for name, value in payload["counters"].items():
@@ -183,13 +217,6 @@ class CampaignWriter:
                 self.buffers[kind].append(row)
                 if len(self.buffers[kind]) >= self.batch_rows:
                     self._flush(kind)
-            self.counts[kind] += 1
-            return
-        row = self._row(kind, event)
-        self.buffers[kind].append(row)
-        self.counts[kind] += 1
-        if len(self.buffers[kind]) >= self.batch_rows:
-            self._flush(kind)
 
     def _aggregate_operator(self, event: dict[str, Any]) -> None:
         payload = event["payload"]
@@ -314,6 +341,10 @@ class CampaignWriter:
                               "completion_s": None, "ttft_s": None, "tpot_s": None,
                               "e2e_s": None}})
         self._flush_operator_groups()
+        # Each rank's latest cumulative snapshot is always kept.
+        for event in sorted(self.counter_pending.values(), key=lambda item: item["sequence"]):
+            self._expand_counter(event)
+        self.counter_pending.clear()
         for kind in SCHEMAS:
             self._flush(kind)
         for kind, writer in self.writers.items():
@@ -330,7 +361,9 @@ class CampaignWriter:
                    "arrived_input_tokens": self.arrived_input_tokens,
                    "arrived_output_tokens": self.arrived_output_tokens,
                    "completed_output_tokens": self.completed_output_tokens,
-                   "reason": reason, "last_sequence": self.last_sequence}
+                   "reason": reason, "last_sequence": self.last_sequence,
+                   "counter_min_interval_s": self.counter_min_interval_s,
+                   "counter_snapshots_skipped": self.counter_snapshots_skipped}
         if summary["not_arrived"] < 0:
             raise ValueError("observed more arrivals than planned")
         if plan_file is not None:
