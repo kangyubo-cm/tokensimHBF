@@ -87,11 +87,16 @@ class ModelSpec:
     explicit_shared_expert_runtime: bool = False
     shared_expert_output_gate: bool = True
     shared_expert_tp_partition: str = "sharded"
+    # Replicated per-global-attention-layer auxiliary cache bytes/token
+    # (e.g. compressed QSA index keys); separate from core K/V.
+    attention_aux_cache_bytes_per_token: int = 0
+    attention_aux_state_bytes_per_layer: int = 0
     kv_cache_tile_tokens: int = 1024
     aliases: tuple[str, ...] = ()
     moe: MoEModelConfig = field(default_factory=MoEModelConfig)
     sources: Mapping[str, Mapping[str, Any]] = field(default_factory=dict)
     display_name: str = ""
+    required_latency_backend: str | None = None
 
     def __post_init__(self) -> None:
         for name in (
@@ -123,6 +128,8 @@ class ModelSpec:
             raise ConfigurationError("shared_expert_intermediate_size must be non-negative")
         if self.shared_expert_tp_partition not in {"sharded", "replicated"}:
             raise ConfigurationError("shared_expert_tp_partition must be sharded or replicated")
+        if min(self.attention_aux_cache_bytes_per_token,self.attention_aux_state_bytes_per_layer) < 0:
+            raise ConfigurationError("auxiliary attention cache bytes must be nonnegative")
         if self.kv_cache_tile_tokens < 1:
             raise ConfigurationError("kv_cache_tile_tokens must be positive")
         object.__setattr__(self, "dtype", normalize_dtype(self.dtype))
@@ -478,7 +485,10 @@ class ModelSpec:
             explicit_shared_expert_runtime=bool(raw.get("explicit_shared_expert_runtime", False)),
             shared_expert_output_gate=bool(raw.get("shared_expert_output_gate", True)),
             shared_expert_tp_partition=str(raw.get("shared_expert_tp_partition", "sharded")),
+            attention_aux_cache_bytes_per_token=int(raw.get("attention_aux_cache_bytes_per_token", 0)),
+            attention_aux_state_bytes_per_layer=int(raw.get("attention_aux_state_bytes_per_layer", 0)),
             kv_cache_tile_tokens=int(raw.get("kv_cache_tile_tokens", 1024)),
+            required_latency_backend=raw.get("required_latency_backend"),
             aliases=tuple(str(alias) for alias in raw.get("aliases", [])),
             moe=moe,
             sources={str(k): dict(v) for k, v in (raw.get("sources") or {}).items()},
@@ -554,7 +564,10 @@ class ModelSpec:
             "explicit_shared_expert_runtime": self.explicit_shared_expert_runtime,
             "shared_expert_output_gate": self.shared_expert_output_gate,
             "shared_expert_tp_partition": self.shared_expert_tp_partition,
+            "attention_aux_cache_bytes_per_token": self.attention_aux_cache_bytes_per_token,
+            "attention_aux_state_bytes_per_layer": self.attention_aux_state_bytes_per_layer,
             "kv_cache_tile_tokens": self.kv_cache_tile_tokens,
+            "required_latency_backend": self.required_latency_backend,
         }
 
 

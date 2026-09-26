@@ -1,0 +1,116 @@
+{
+  "operations": [
+    {
+      "timestamp": 0.0,
+      "request_id": "r0",
+      "phase": "decode",
+      "layer_id": 0,
+      "layer_type": "gdn",
+      "object_type": "recurrent_state",
+      "operation": "read",
+      "logical_object_id": "r/r0/L0/state",
+      "offset": 0,
+      "size": 393216,
+      "precision": "fp32",
+      "priority": 0,
+      "op_id": "r/r0/L0:decode:65:read:recurrent_state",
+      "depends_on": [],
+      "object_version": 64,
+      "token_boundary": 64,
+      "access_group_id": null,
+      "metadata": {
+        "shape_source": "official_config:de4b8e4d43b917e7706784d8bb445c9af86a3540"
+      },
+      "schema_version": "hbf-memory-op/0.1"
+    },
+    {
+      "timestamp": 0.0,
+      "request_id": "r0",
+      "phase": "decode",
+      "layer_id": 0,
+      "layer_type": "gdn",
+      "object_type": "recurrent_state",
+      "operation": "write",
+      "logical_object_id": "r/r0/L0/state",
+      "offset": 0,
+      "size": 393216,
+      "precision": "fp32",
+      "priority": 0,
+      "op_id": "r/r0/L0:decode:65:write:recurrent_state",
+      "depends_on": [
+        "r/r0/L0:decode:65:read:recurrent_state"
+      ],
+      "object_version": 65,
+      "token_boundary": 65,
+      "access_group_id": null,
+      "metadata": {
+        "shape_source": "official_config:de4b8e4d43b917e7706784d8bb445c9af86a3540"
+      },
+      "schema_version": "hbf-memory-op/0.1"
+    },
+    {
+      "timestamp": 0.0,
+      "request_id": "r0",
+      "phase": "decode",
+      "layer_id": 0,
+      "layer_type": "gdn",
+      "object_type": "convolution_state",
+      "operation": "read",
+      "logical_object_id": "r/r0/L0/conv",
+      "offset": 0,
+      "size": 10240,
+      "precision": "bf16",
+      "priority": 0,
+      "op_id": "r/r0/L0:decode:65:read:convolution_state",
+      "depends_on": [],
+      "object_version": 64,
+      "token_boundary": 64,
+      "access_group_id": null,
+      "metadata": {
+        "shape_source": "official_config:de4b8e4d43b917e7706784d8bb445c9af86a3540"
+      },
+      "schema_version": "hbf-memory-op/0.1"
+    },
+    {
+      "timestamp": 0.0,
+      "request_id": "r0",
+      "phase": "decode",
+      "layer_id": 0,
+      "layer_type": "gdn",
+      "object_type": "convolution_state",
+      "operation": "write",
+      "logical_object_id": "r/r0/L0/conv",
+      "offset": 0,
+      "size": 10240,
+      "precision": "bf16",
+      "priority": 0,
+      "op_id": "r/r0/L0:decode:65:write:convolution_state",
+      "depends_on": [
+        "r/r0/L0:decode:65:read:convolution_state"
+      ],
+      "object_version": 65,
+      "token_boundary": 65,
+      "access_group_id": null,
+      "metadata": {
+        "shape_source": "official_config:de4b8e4d43b917e7706784d8bb445c9af86a3540"
+      },
+      "schema_version": "hbf-memory-op/0.1"
+    }
+  ],
+  "initial_objects": {
+    "r/r0/L0/state": 393216,
+    "r/r0/L0/conv": 10240
+  },
+  "state_refs": [],
+  "not_modeled": [
+    "GPU_compute_timing",
+    "kernel_scratch_materialization",
+    "tier_placement"
+  ],
+  "scope": "semantic_traffic_fixture_not_full_model_prediction",
+  "initial_versions": {
+    "r/r0/L0/state": 64,
+    "r/r0/L0/conv": 64
+  },
+  "compute_formulation": {}
+}

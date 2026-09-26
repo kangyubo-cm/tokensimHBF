@@ -19,7 +19,7 @@ from TokenSim.operator_data.coverage import MissingShapeReport
 from TokenSim.operator_data.package import OperatorDataPackage
 from TokenSim.parallel import ParallelCommunicator
 
-BACKEND_TYPES = ("operator_table", "analytical")
+BACKEND_TYPES = ("operator_table", "analytical", "hbf_service")
 
 
 def build_latency_backend(
@@ -39,6 +39,7 @@ def build_latency_backend(
     cuda_graph_sizes: tuple[int, ...] = (),
     random_seed: int = 0,
     missing_report: MissingShapeReport | None = None,
+    service_profile: str | None = None,
 ) -> LatencyBackend:
     """Create the latency backend for one worker.
 
@@ -48,6 +49,11 @@ def build_latency_backend(
     ``missing_report`` lets the worker share one missing-shape checklist between
     this backend and its collective model.
     """
+    if backend_type == "hbf_service":
+        if service_profile is None:
+            raise ConfigurationError("hbf_service requires an explicit source-bound service profile")
+        from hbf_micro.system_backend import FastHybridBackend
+        return FastHybridBackend(service_profile, communicator=communicator, model=model)
     if backend_type == "analytical":
         backend_type, fallback = "operator_table", "analytical_only"
     if backend_type not in BACKEND_TYPES:
@@ -87,7 +93,7 @@ def build_latency_backend(
 
 def effective_fallback(backend_type: str, fallback: str) -> str:
     """The table policy a worker actually runs under (``analytical`` forces formulas)."""
-    return "analytical_only" if backend_type == "analytical" else fallback
+    return "analytical_only" if backend_type in {"analytical", "hbf_service"} else fallback
 
 
 __all__ = [

@@ -27,6 +27,8 @@ class PrimitiveShape:
     index_precision: str = "bf16"
     weight_precision: str = "bf16"
     kv_value_dim: int | None = None
+    state_key_heads: int | None = None
+    conv_storage_slots: int | None = None
 
     def __post_init__(self):
         if any(type(v) is not int or v <= 0 for k,v in self.__dict__.items()
@@ -39,7 +41,7 @@ class PrimitiveShape:
 
     @property
     def conv_bytes(self):
-        return self.state_heads * (2*self.key_dim+self.value_dim) * (self.conv_width-1) * self.activation_bytes
+        return (2*(self.state_key_heads or self.state_heads)*self.key_dim+self.state_heads*self.value_dim) * (self.conv_storage_slots if self.conv_storage_slots is not None else self.conv_width-1) * self.activation_bytes
 
     @property
     def qsa_kv_bytes_per_token(self):
@@ -53,6 +55,7 @@ class PrimitiveTrace:
     not_modeled: tuple[str,...] = ("GPU_compute_timing", "kernel_scratch_materialization", "tier_placement")
     scope: str = "semantic_traffic_fixture_not_full_model_prediction"
     initial_versions: dict[str,int] = field(default_factory=dict)
+    compute_formulation: dict = field(default_factory=dict)
 
 
 def _op(cid, req, phase, layer, kind, objtype, obj, action, size, *, offset=0,
@@ -88,7 +91,9 @@ def recurrent_prefill(shape, *, request_id="r0", layer_id=0, kind="kda", tokens=
             cid=base+":final:"+role;ops.append(_op(cid,request_id,"prefill",layer_id,kind,role,name,Operation.WRITE,size,deps=deps,version=boundary,boundary=boundary))
             refs.append(StateRef(name,boundary,boundary,size,"FP32_state_or_explicit_conv_dtype",cid,role,"head_contiguous"))
     out=base+"/output";ops.append(_op(base+":output",request_id,"prefill",layer_id,kind,"activation",out,Operation.WRITE,tokens*shape.hidden*shape.activation_bytes,deps=deps,boundary=boundary))
-    return PrimitiveTrace(ops,initial,refs,initial_versions={k:resume_boundary for k in (state,conv) if k in initial})
+    trace=PrimitiveTrace(ops,initial,refs,initial_versions={k:resume_boundary for k in (state,conv) if k in initial})
+    trace.compute_formulation={"kind":"chunkwise_parallel_delta_rule","intra_chunk":"parallel_QK_WY_triangular_solve", "inter_chunk":"state_propagation", "chunk_tokens":chunk_tokens,"chunk_count":(tokens+chunk_tokens-1)//chunk_tokens,"decode_recurrence_unrolled":False,"GPU_kernel_timing":"not_modeled_in_memory_trace"}
+    return trace
 
 
 def recurrent_decode(shape, *, request_id="r0", layer_id=0, kind="kda", boundary=8,
@@ -254,3 +259,16 @@ def _with_precisions(function):
 for _name in ("recurrent_prefill","recurrent_decode","mla_prefill","mla_decode",
               "qsa_prefill","qsa_decode_reads","qsa_decode","qsa_prefill_with_reads"):
     globals()[_name]=_with_precisions(globals()[_name])
+
+
+def mla_prefill_with_reads(shape, *, request_id="r0", layer_id=3, tokens=128, query_tile=64):
+    """Causal query-tile reference, not measured FlashAttention tiling."""
+    if query_tile<1:raise ValueError("positive query tile required")
+    trace=mla_prefill(shape,request_id=request_id,layer_id=layer_id,tokens=tokens)
+    publish=trace.operations[0];bpt=shape.latent_dim*shape.kv_element_bytes
+    from dataclasses import replace
+    for begin in range(0,tokens,query_tile):
+        end=min(tokens,begin+query_tile)
+        trace.operations.append(replace(_op(publish.op_id+f":querytile:{begin}",request_id,"prefill",layer_id,"gated_mla_nope","latent_cache",publish.logical_object_id,Operation.READ,end*bpt,deps=[publish.op_id],boundary=tokens,metadata={"causal_mask_within_query_tile":True,"query_begin":begin,"query_end":end,"query_tile_assumption":query_tile}),precision=shape.kv_precision))
+    trace.not_modeled=("exact_fused_kernel_tile_reuse","GPU_compute_timing","projection_and_gate_weight_bytes","tier_placement")
+    return trace

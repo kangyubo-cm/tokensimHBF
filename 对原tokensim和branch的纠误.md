@@ -321,3 +321,15 @@ TP1 GDN基础类用全局FFN intermediate_size预留临时张量，Dense TP8路�
 - **证据与影响**：M6 原始 traceA 的 776-token 首步中，递归估算调用约 499 万次、累计 8.75 秒；8-stack、8项读取波的旧收费 21,208 B，三类数组的有效载荷已有 98,304 B。缓存的 32 MiB 上限因此被低估，且重复 Python 遍历显著拖慢模拟。
 - **修复**：按固定模板结构计容器与数组有效载荷，对每个冻结预留采用保守常数收费；资源事件直接累加预留字段，不再为每次预留建立临时字典；单一栈插入只复核该栈容量与峰值，工作区整体变化仍检查所有栈。LRU 容量/条目上限、物理队列、路由、token 与 trace 均未改。
 - **验证与限制**：1/8/64项实际波的收费均覆盖逐对象加数组有效载荷的参考计数；34项相关测试通过。M5原始791-token首步科学输出逐项一致；M6原始776-token首步除模板命中/未命中诊断外，最大数值差 2.78e-17 秒。单次本机 CPU 耗时分别为 M5 2.60→1.76 秒、M6 16.11→13.19 秒；这是局部提速，不证明长 trace 或全 campaign 获得同样倍率。此修复只供未启动的未来版本，已运行 worker 不热改。
+
+
+## 2026-09-27 第二阶段补充：本项目新代码与接入边界（不是上游原版缺陷）
+
+- hbf_micro多依赖等待者重复登记，128-page汇合可造成回调/内存指数增长。修为唯一依赖边、剩余计数和arrival gate；增加大fan-in不变量测试。旧异常sweep作废保留，未用于表拟合。
+- Phase1对K3 NoPE的推断需要纠正：官方checkpoint代码仍保存64维unrotated shared key，压缩布局为512+64=576；不能因NoPE直接删64维。新source锁与实现见research/hbf_micro_v2/sources。
+- 新fast backend使用自己的模型能力合同，避免把Qwen3.8/K3误送旧generic算子路径；QSA index/tail容量与显式4-slot conv状态独立记账，coreKV不按index压缩率缩小。
+- retain_step_log=False此前在无event sink时仍append，现按该开关执行；默认True的旧行为保持。新backend prefix-off才启用freed-block复用，默认旧分配顺序保持；完整traceA数值/步数/请求token数量完全一致，峰值RSS下降59.9%。
+- 标准导出需要保留hbf_service_stats；不支持的MoE时延/负载细分用null，扩展了结果字段及可空类型，4请求实际导出检查通过。
+- 快表混合队列仍有局部性失败区域，最大81.0%；不能把总体平均误差或大传输子集的低误差说成全部达标。FastGC是显式victim假设下的粗模型，正式32格未放行。
+
+证据与完整限定：research/hbf_micro_v2/README.md、tables/heldout_final.json、evidence/profile_comparison.json。
