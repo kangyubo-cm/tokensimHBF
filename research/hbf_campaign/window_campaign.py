@@ -37,53 +37,120 @@ def _utc() -> str:
     return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
-def window_plan(source: Path, window_s: float, target: Path) -> dict[str, Any]:
-    """Keep plan rows whose scaled arrival is in [0, window_s); rows unchanged."""
+def _read_plan(source: Path) -> list[dict[str, Any]]:
+    rows = []
+    with source.open("r", encoding="utf-8") as reader:
+        for line in reader:
+            if line.strip():
+                rows.append(json.loads(line))
+    for before, after in zip(rows, rows[1:]):
+        if float(after["timestamp"]) < float(before["timestamp"]):
+            raise ValueError("source plan timestamps are not ordered")
+    return rows
+
+
+def _ks(sample: list[int], population: list[int]) -> float:
+    import numpy as np
+    a, b = np.sort(np.asarray(sample)), np.sort(np.asarray(population))
+    grid = np.concatenate([a, b])
+    return float(np.max(np.abs(np.searchsorted(a, grid, side="right") / len(a)
+                                - np.searchsorted(b, grid, side="right") / len(b))))
+
+
+def select_window(rows: list[dict[str, Any]], window_s: float, selection: str,
+                  grid_s: float = 60.0) -> dict[str, Any]:
+    """Pick the window start by a fixed, pre-declared rule.
+
+    ``representative``: among starts on a ``grid_s`` grid, minimise the largest
+    relative deviation of request, input-token and output-token arrival rates
+    from the whole prepared plan's means (earliest start on ties).
+    ``first``: start at 0.
+    """
+    import numpy as np
+    ts = np.array([float(row["timestamp"]) for row in rows])
+    inp = np.array([int(row["input_length"]) for row in rows])
+    out = np.array([int(row["output_length"]) for row in rows])
+    span = float(ts[-1])
+    full = (len(ts) / span, inp.sum() / span, out.sum() / span)
+    in_cum = np.concatenate([[0], np.cumsum(inp)])
+    out_cum = np.concatenate([[0], np.cumsum(out)])
+    candidates = [0.0] if selection == "first" else list(np.arange(0.0, span - window_s + 1e-9, grid_s))
+    if selection not in {"first", "representative"}:
+        raise ValueError("selection must be first or representative")
+    best = None
+    for start in candidates:
+        lo, hi = int(np.searchsorted(ts, start)), int(np.searchsorted(ts, start + window_s))
+        if hi <= lo:
+            continue
+        rates = ((hi - lo) / window_s, (in_cum[hi] - in_cum[lo]) / window_s,
+                 (out_cum[hi] - out_cum[lo]) / window_s)
+        deviation = max(abs(rate / mean - 1.0) for rate, mean in zip(rates, full))
+        if best is None or deviation < best["max_rate_deviation"] - 1e-15:
+            best = {"start_s": float(start), "lo": lo, "hi": hi, "max_rate_deviation": deviation,
+                    "window_rates": {"requests_per_s": rates[0], "input_tokens_per_s": rates[1],
+                                     "output_tokens_per_s": rates[2]}}
+    best["plan_means"] = {"requests_per_s": full[0], "input_tokens_per_s": full[1],
+                          "output_tokens_per_s": full[2]}
+    best["ks_input_length"] = _ks(inp[best["lo"]:best["hi"]], inp)
+    best["ks_output_length"] = _ks(out[best["lo"]:best["hi"]], out)
+    best["grid_s"] = grid_s
+    best["selection"] = selection
+    return best
+
+
+def window_plan(source: Path, window_s: float, target: Path,
+                selection: str = "representative") -> dict[str, Any]:
+    """Cut one window of a prepared 4-QPS plan.
+
+    Rows are unchanged except that ``timestamp`` is shifted so the first kept
+    arrival is 0 (inter-arrival gaps exact, no rescaling); the prepared-plan
+    time is kept as ``window_plan_timestamp``.
+    """
     source_meta = _read(source.with_name(source.name + ".meta.json"))
-    kept = 0
-    input_tokens = output_tokens = 0
-    max_input = max_output = max_total = 0
-    last = 0.0
-    roots: set[Any] = set()
+    rows = _read_plan(source)
+    chosen = select_window(rows, window_s, selection)
+    kept = rows[chosen["lo"]:chosen["hi"]]
+    origin = float(kept[0]["timestamp"])
     target.parent.mkdir(parents=True, exist_ok=True)
     temporary = target.with_suffix(".tmp")
-    with source.open("r", encoding="utf-8") as reader, temporary.open("w", encoding="utf-8") as out:
-        previous = -1.0
-        for line in reader:
-            if not line.strip():
-                continue
-            row = json.loads(line)
-            timestamp = float(row["timestamp"])
-            if timestamp < previous:
-                raise ValueError("source plan timestamps are not ordered")
-            previous = timestamp
-            if timestamp >= window_s:
-                break
-            out.write(line if line.endswith("\n") else line + "\n")
-            kept += 1
+    input_tokens = output_tokens = 0
+    max_input = max_output = max_total = 0
+    roots: set[Any] = set()
+    with temporary.open("w", encoding="utf-8") as out:
+        for row in kept:
+            shifted = dict(row)
+            shifted["window_plan_timestamp"] = row["timestamp"]
+            shifted["timestamp"] = float(row["timestamp"]) - origin
+            out.write(json.dumps(shifted, ensure_ascii=False, separators=(",", ":")) + "\n")
             input_tokens += int(row["input_length"])
             output_tokens += int(row["output_length"])
             max_input = max(max_input, int(row["input_length"]))
             max_output = max(max_output, int(row["output_length"]))
             max_total = max(max_total, int(row["input_length"]) + int(row["output_length"]))
-            last = timestamp
             roots.add(row.get("session_root_id"))
     os.replace(temporary, target)
     meta = {
-        "schema_version": "hbf-trace-window-v1",
+        "schema_version": "hbf-trace-window-v2",
         "trace_id": source_meta["trace_id"],
-        "selection": "first arrivals with prepared 4-QPS timestamp < window_s; rows byte-identical",
+        "selection_rule": (
+            "representative: window start on a 60 s grid of the prepared 4-QPS plan minimising the "
+            "largest relative deviation of request/input-token/output-token rates from the plan means; "
+            "first: start 0"),
+        "selection": {key: value for key, value in chosen.items() if key not in {"lo", "hi"}},
         "window_s": window_s,
+        "window_start_plan_s": chosen["start_s"],
+        "timestamp_origin_plan_s": origin,
+        "timestamp_transform": "timestamp = prepared_plan_timestamp - timestamp_origin_plan_s (shift only)",
         "source_plan_file": str(source),
         "source_plan_sha256": sha256_file(source),
         "source_plan_meta": source_meta,
         "plan_file": str(target),
         "plan_sha256": sha256_file(target),
-        "request_count": kept,
+        "request_count": len(kept),
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
-        "last_arrival_s": last,
-        "arrival_window_s": window_s,
+        "last_arrival_s": float(kept[-1]["timestamp"]) - origin,
+        "arrival_window_s": chosen["start_s"] + window_s - origin,
         "max_input_tokens": max_input,
         "max_output_tokens": max_output,
         "max_total_tokens": max_total,
@@ -135,10 +202,15 @@ def prepare(args: argparse.Namespace) -> None:
     plans = {}
     for trace in TRACES:
         source = campaign / "inputs" / "traces" / f"{TRACE_FILES[trace]}_q4_root_v1.jsonl"
-        target = campaign / "inputs" / "traces" / "windows" / f"{trace}_q4_w{int(args.window_s)}_v1.jsonl"
-        plans[trace] = window_plan(source, args.window_s, target)
-        print(f"{trace}: {plans[trace]['request_count']} requests, "
-              f"{plans[trace]['input_tokens']} in / {plans[trace]['output_tokens']} out tokens")
+        tag = "r" if args.selection == "representative" else "f"
+        target = (campaign / "inputs" / "traces" / "windows"
+                  / f"{trace}_q4_w{int(args.window_s)}{tag}_v2.jsonl")
+        plans[trace] = window_plan(source, args.window_s, target, args.selection)
+        chosen = plans[trace]["selection"]
+        print(f"{trace}: start {chosen['start_s']:.0f}s, {plans[trace]['request_count']} requests, "
+              f"{plans[trace]['input_tokens']} in / {plans[trace]['output_tokens']} out tokens, "
+              f"rate dev {chosen['max_rate_deviation'] * 100:.1f}%, KS in/out "
+              f"{chosen['ks_input_length']:.3f}/{chosen['ks_output_length']:.3f}")
     index = []
     for case in cases:
         old_root = case["code"]["root"]
@@ -165,6 +237,9 @@ def prepare(args: argparse.Namespace) -> None:
                 "output_tokens": plan["output_tokens"], "window_s": plan["window_s"],
                 "arrival_window_s": plan["arrival_window_s"],
                 "last_arrival_s": plan["last_arrival_s"],
+                "window_start_plan_s": plan["window_start_plan_s"],
+                "timestamp_origin_plan_s": plan["timestamp_origin_plan_s"],
+                "selection": plan["selection"],
                 "max_input_tokens": plan["max_input_tokens"],
                 "max_output_tokens": plan["max_output_tokens"],
                 "max_total_tokens": plan["max_total_tokens"],
@@ -231,6 +306,28 @@ def _free_disk(path: Path) -> int:
     return stat.f_bavail * stat.f_frsize
 
 
+def _physical_cores() -> list[tuple[int, ...]]:
+    """Logical CPUs grouped by physical core (SMT siblings together)."""
+    cores: dict[tuple[int, ...], None] = {}
+    allowed = os.sched_getaffinity(0)
+    for cpu_dir in sorted(Path("/sys/devices/system/cpu").glob("cpu[0-9]*"),
+                          key=lambda path: int(path.name[3:])):
+        siblings_file = cpu_dir / "topology" / "thread_siblings_list"
+        if not siblings_file.exists():
+            continue
+        siblings: list[int] = []
+        for part in siblings_file.read_text().strip().split(","):
+            if "-" in part:
+                low, high = part.split("-")
+                siblings.extend(range(int(low), int(high) + 1))
+            else:
+                siblings.append(int(part))
+        group = tuple(sorted(cpu for cpu in siblings if cpu in allowed))
+        if group:
+            cores[group] = None
+    return list(cores)
+
+
 class Dispatcher:
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args
@@ -245,6 +342,12 @@ class Dispatcher:
         self.results = self.root / "results"
         self.results.mkdir(exist_ok=True)
         self.children: dict[str, subprocess.Popen] = {}
+        self.cores = _physical_cores()
+        self.order = {item["case_id"]: index for index, item in enumerate(self.index["cases"])}
+        self.totals = {}
+        for item in self.index["cases"]:
+            plan = self.index["plans"][item["trace"]]
+            self.totals[item["case_id"]] = (plan["request_count"], plan["output_tokens"])
 
     def save(self) -> None:
         self.state["updated_utc"] = _utc()
@@ -262,6 +365,7 @@ class Dispatcher:
             if alive:
                 item["rss_bytes"] = _rss(pid)
                 item["peak_rss_bytes"] = max(item.get("peak_rss_bytes", 0), item["rss_bytes"])
+                item["eta_s"] = self.eta_s(cid, item)
                 continue
             self.children.pop(cid, None)
             status_file = Path(item["output"]) / "status.json"
@@ -269,15 +373,89 @@ class Dispatcher:
             item["state"] = status.get("state") or "lost"
             item["reason"] = status.get("reason")
             item["finished_utc"] = _utc()
-            if item["state"] not in {"succeeded", "overloaded_with_backlog", "capacity_limited",
-                                     "workspace_infeasible", "weight_infeasible",
-                                     "unsupported_model_path"} and item["attempts"] < self.args.max_attempts:
+            runtime_file = Path(item["output"]) / "runtime.json"
+            engine_finished = False
+            if runtime_file.exists():
+                try:
+                    engine_finished = bool(_read(runtime_file).get("engine_result_file"))
+                except (OSError, ValueError):
+                    engine_finished = False
+            # Retry only a crash before the engine produced its result; a run
+            # that finished but failed checks keeps its evidence for review.
+            if (item["state"] in {"failed", "lost"} and not engine_finished
+                    and item["attempts"] < self.args.max_attempts):
                 item["state"] = "pending"
                 item["previous_failure"] = status.get("reason") or "process exited without status"
 
+    def eta_s(self, case_id: str, item: dict[str, Any]) -> float | None:
+        """Remaining wall time from request/output-token completion (rough)."""
+        path = Path(item["output"]) / "progress.json"
+        try:
+            progress = _read(path)
+        except (OSError, ValueError):
+            return None
+        wall = float(progress.get("wall_elapsed_s") or 0.0)
+        requests, output_tokens = self.totals[case_id]
+        fraction = max(progress.get("succeeded_requests", 0) / max(requests, 1),
+                       progress.get("produced_output_tokens", 0) / max(output_tokens, 1))
+        if wall < self.args.eta_min_wall_s or fraction < 0.005:
+            return None
+        return wall * (1.0 - min(fraction, 0.999)) / fraction
+
+    def place(self) -> None:
+        """Dedicate whole physical cores to the longest-running workers.
+
+        The top ``exclusive_cores`` running cases (measured ETA, else the
+        heaviness order) each get one SMT thread of their own core with the
+        sibling left idle; every other worker shares the remaining logical
+        CPUs. Placement is re-evaluated every tick with sched_setaffinity.
+        """
+        running = self.running()
+
+        def rank(cid: str) -> tuple:
+            eta = running[cid].get("eta_s")
+            if eta is not None and eta > self.args.exclusive_min_eta_s:
+                return (0, -eta, self.order[cid])
+            if eta is None:
+                return (1, 0.0, self.order[cid])
+            return (2, -eta, self.order[cid])
+
+        ranked = sorted(running, key=rank)
+        exclusive = ranked[:self.args.exclusive_cores]
+        previous = {cid: tuple(running[cid].get("core") or ()) for cid in exclusive}
+        free_cores = [core for core in self.cores if core not in previous.values()]
+        assignment: dict[str, tuple[int, ...]] = {}
+        for cid in exclusive:
+            core = previous[cid]
+            if core and core in self.cores:
+                assignment[cid] = core
+            elif free_cores:
+                assignment[cid] = free_cores.pop()
+        taken = set(assignment.values())
+        shared_cpus = sorted(cpu for core in self.cores if core not in taken for cpu in core)
+        self.shared_capacity = max(len(shared_cpus) - self.args.reserve_threads, 1)
+        for cid, item in running.items():
+            if cid in assignment:
+                cpus = {assignment[cid][0]}
+                item["core"] = list(assignment[cid])
+                item["placement"] = "exclusive_core"
+            else:
+                cpus = set(shared_cpus)
+                item["core"] = None
+                item["placement"] = "shared"
+            try:
+                if os.sched_getaffinity(item["pid"]) != cpus:
+                    os.sched_setaffinity(item["pid"], cpus)
+            except (ProcessLookupError, PermissionError, OSError):
+                pass
+        self.state["placement"] = {"exclusive": {cid: list(core) for cid, core in assignment.items()},
+                                   "shared_cpus": len(shared_cpus),
+                                   "shared_capacity": self.shared_capacity}
+
     def admit(self) -> None:
         running = self.running()
-        if len(running) >= self.args.max_workers:
+        shared = sum(1 for item in running.values() if item.get("placement") != "exclusive_core")
+        if len(running) >= self.args.max_workers or shared >= getattr(self, "shared_capacity", 1 << 30):
             return
         if _free_disk(self.root) < self.args.min_free_disk_gib * GIB:
             self.state["admission_hold"] = "low disk"
@@ -289,6 +467,7 @@ class Dispatcher:
             self.state["admission_hold"] = "memory"
             return
         self.state["admission_hold"] = None
+        admitted = 0
         for entry in self.index["cases"]:
             item = self.state["cases"][entry["case_id"]]
             if item["state"] != "pending" or item.get("held"):
@@ -313,13 +492,18 @@ class Dispatcher:
                          "case_file": entry["file"], "started_utc": _utc(),
                          "rss_bytes": 0, "peak_rss_bytes": 0})
             print(f"{_utc()} start {entry['case_id']} pid={child.pid}", flush=True)
-            return  # one admission per tick lets RSS evidence accumulate
+            admitted += 1
+            shared += 1
+            # A few admissions per tick; RSS evidence accumulates between ticks.
+            if (admitted >= self.args.admit_per_tick or len(running) + admitted >= self.args.max_workers
+                    or shared >= getattr(self, "shared_capacity", 1 << 30)):
+                return
 
     def summary(self) -> None:
         counts: dict[str, int] = {}
         lines = [f"# {self.args.name} — updated {_utc()}", "",
-                 "| case | state | attempt | sim_s | arrived | done | steps | wall_h | rss_gb |",
-                 "|---|---|---|---:|---:|---:|---:|---:|---:|"]
+                 "| case | state | attempt | sim_s | arrived | done | steps | wall_h | eta_h | cpu | rss_gb |",
+                 "|---|---|---|---:|---:|---:|---:|---:|---:|---|---:|"]
         for entry in self.index["cases"]:
             item = self.state["cases"][entry["case_id"]]
             counts[item["state"]] = counts.get(item["state"], 0) + 1
@@ -336,6 +520,8 @@ class Dispatcher:
                 f"{progress.get('sim_time_s', 0):.1f} | {progress.get('arrived_requests', 0)} | "
                 f"{progress.get('succeeded_requests', 0)} | {progress.get('step_count', 0)} | "
                 f"{progress.get('wall_elapsed_s', 0) / 3600:.2f} | "
+                f"{(item['eta_s'] / 3600) if item.get('eta_s') is not None else float('nan'):.1f} | "
+                f"{item.get('placement') or '-'} | "
                 f"{item.get('peak_rss_bytes', 0) / GIB:.1f} |")
         header = (f"states: {json.dumps(counts, sort_keys=True)}; "
                   f"mem_available={_mem_available() / GIB:.0f} GiB; "
@@ -360,7 +546,9 @@ class Dispatcher:
                     self.reap()
                 else:
                     self.reap()
+                    self.place()
                     self.admit()
+                    self.place()
                 self.summary()
                 self.save()
                 if not self.running() and all(
@@ -383,18 +571,25 @@ def main() -> None:
     prep.add_argument("--template-manifest", type=Path, required=True)
     prep.add_argument("--name", required=True)
     prep.add_argument("--window-s", type=float, required=True)
+    prep.add_argument("--selection", choices=("representative", "first"), default="representative")
     prep.add_argument("--counter-interval-s", type=float, default=0.5)
     run = sub.add_parser("run")
     run.add_argument("--campaign-root", type=Path, required=True)
     run.add_argument("--name", required=True)
     run.add_argument("--python", default=sys.executable)
-    run.add_argument("--max-workers", type=int, default=44)
+    run.add_argument("--max-workers", type=int, default=50)
+    run.add_argument("--admit-per-tick", type=int, default=4)
     run.add_argument("--max-attempts", type=int, default=2)
     run.add_argument("--min-free-disk-gib", type=float, default=25)
     run.add_argument("--min-available-gib", type=float, default=36)
     run.add_argument("--initial-reservation-gib", type=float, default=4)
     run.add_argument("--nice", type=int, default=5)
     run.add_argument("--tick-s", type=float, default=20)
+    run.add_argument("--exclusive-cores", type=int, default=12,
+                     help="physical cores dedicated to the longest-running cases")
+    run.add_argument("--exclusive-min-eta-s", type=float, default=3 * 3600)
+    run.add_argument("--eta-min-wall-s", type=float, default=900)
+    run.add_argument("--reserve-threads", type=int, default=2)
     args = parser.parse_args()
     if args.command == "prepare":
         prepare(args)
