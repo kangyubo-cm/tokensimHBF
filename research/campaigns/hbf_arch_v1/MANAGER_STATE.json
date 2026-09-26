@@ -1817,6 +1817,8 @@
     "heldout_large_mape": 0.009471817769912363,
     "full_traceA_loop_wall_s": 214.6109911170788,
     "full_traceA_peak_rss_GiB": 1.7190742492675781,
-    "release_approved": false
+    "release_approved": false,
+    "code_commit": "bacbf0c53302dd5623e690d48d727c8d2147ccd5",
+    "final_binding": "research/hbf_micro_v2/evidence/final_binding.json"
   }
 }
