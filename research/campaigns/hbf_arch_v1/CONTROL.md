@@ -1,3 +1,9 @@
+## 2026-09-27 最新授权：原P1静态32+16立即执行
+
+最新用户覆盖下方第二阶段“正式32未放行”：本轮正式32是**原M1–M4×A2/A3×四trace**，不是K3/Qwen3.8的候选32。8个128-request smoke全过后自动启动，无需额外人工批准；随后无系统性错误追加M5/M6的16。禁止related-work mechanism、GC latency、HBM/SSD及新模型改造。当前8个smoke已启动，00:31UTC为M4/A2、M4/A3两项复核通过，其余6项运行；正式尚待自动门禁。唯一入口和进度见../hbf_p1_static_v1/STATE.md及服务器同名campaign。旧服务保持禁用，两个GPT任务和heartbeat保持停止。
+
+---
+
 ## 2026-09-27 当前阶段：hbf_micro第二阶段已交付，正式32未放行
 
 已交付3个参考policy、32,400微场景service table、native Kimi K3/Qwen3.8原语、fast backend、留出分析、完整traceA性能诊断与13/20/26/32/40/52 worker测试。最终建议32单线程workers；不是已启动正式队列。正式32只保留候选配置，混合局部性失败域和粗GC/工作区假设仍需研究复核。报告`research/hbf_micro_v2/REPORT.md`，HBFSim参考评估见同目录docs。
