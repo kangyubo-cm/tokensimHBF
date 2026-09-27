@@ -1,0 +1,9 @@
+# Raw diagnostic science/profiles retained locally; compact receipts are tracked.
+*_long/
+M?_A?_b*_p*_s*_v?/
+*.log
+reference/
+direct_primary/*/
+direct_primary/*.log
+parallel_dp/*.log
+parallel_dp/M*.json
