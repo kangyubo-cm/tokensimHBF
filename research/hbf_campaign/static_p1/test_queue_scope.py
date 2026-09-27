@@ -1,6 +1,6 @@
 import unittest,tempfile,json,hashlib
 from pathlib import Path
-from .queue import selected_cases,case_phase,selected_entries,add_manifests
+from .queue import selected_cases,case_phase,selected_entries,add_manifests,initial_reservation_bytes,sync_external
 class ScopeTests(unittest.TestCase):
     def setUp(self):
         self.cases=[{'case_id':model+'-'+str(i),'model':model,'batch':1 if model in ['M1','M2','M3','M4'] else 2} for model in ['M1','M2','M3','M4','M5','M6'] for i in range(8)]
@@ -41,4 +41,16 @@ class ScopeTests(unittest.TestCase):
             self.assertEqual(case_phase(self.cases[0],'formal_active'),'formal32')
             p.write_text('{}')
             with self.assertRaises(ValueError):add_manifests(self.manifest,self.amend)
+    def test_local_ownership_is_separate_and_preserves_case_identity(self):
+        c=self.cases[-1];state={'entries':{}};amend={'execution_hosts':{c['case_id']:'local_wsl'}}
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);self.assertTrue(sync_external(root,{'cases':[c]},amend,state))
+            entry=state['entries']['followup16:'+c['case_id']]
+            self.assertEqual(entry['state'],'assigned_local');self.assertNotIn('pid',entry)
+            (root/'external_heartbeat.json').write_text(json.dumps({'cases':{c['case_id']:{'state':'running','pid':123,'updated_utc':'now','progress':{'steps':7}}}}))
+            self.assertTrue(sync_external(root,{'cases':[c]},amend,state))
+            self.assertEqual(entry['state'],'running_external');self.assertEqual(entry['external_progress']['steps'],7)
+            self.assertEqual(entry['executor_pid'],123);self.assertNotIn('pid',entry)
+        self.assertEqual(initial_reservation_bytes({'initial_reservation_gib':12}),12*(1<<30))
+        self.assertGreater(2*initial_reservation_bytes({'initial_reservation_gib':12}),16*(1<<30))
 if __name__=='__main__':unittest.main()

@@ -69,6 +69,41 @@ def add_manifests(manifest, amendment):
             known.add(c['case_id']);merged['cases'].append(c)
     return merged
 
+def initial_reservation_bytes(case):
+    return float(case.get('initial_reservation_gib',3))*(1<<30)
+
+def sync_external(root,manifest,amendment,state):
+    """The server alone owns global state; external hosts publish mailboxes."""
+    heartbeat=root/'external_heartbeat.json'
+    updates=read(heartbeat).get('cases',{}) if heartbeat.exists() else {}
+    changed=False
+    for c in manifest['cases']:
+        if (amendment or {}).get('execution_hosts',{}).get(c['case_id'])!='local_wsl':continue
+        phase=case_phase(c,'formal_active');key=phase+':'+c['case_id'];out=root/'external_results'/c['case_id']
+        e=state['entries'].get(key)
+        if e is None:
+            e={'case_id':c['case_id'],'phase':phase,'smoke':False,'host':'local_wsl','output':str(out),'state':'assigned_local','started_utc':None}
+            state['entries'][key]=e;changed=True
+        if e['state'] in ['reviewed','failed']:continue
+        update=updates.get(c['case_id'],{})
+        if update:
+            if e.get('external_updated_utc')!=update.get('updated_utc'):changed=True
+            status='running_external' if update.get('state')=='running' else 'collecting_external' if update.get('state') in ['reviewed','failed'] else 'assigned_local'
+            if e['state']!=status:e['state']=status;changed=True
+            e['external_progress']=update.get('progress',{});e['executor_pid']=update.get('pid');e['started_utc']=update.get('started_utc');e['external_updated_utc']=update.get('updated_utc')
+        receipt=out/'receipt.json'
+        if receipt.exists():
+            try:
+                received=read(receipt)
+                if received['source_case_sha256']!=c['sha256']:raise ValueError('external source-case binding differs')
+                if read(out/'case.json')!=read(c['file']):raise ValueError('external case content differs')
+                summary=read(out/'summary.json')
+                if summary['state']!='succeeded':raise ValueError(summary.get('reason','external worker failure'))
+                postcheck(e);e['state']='reviewed';e['reason']=None
+            except Exception as exc:e['state']='failed';e['reason']='external postcheck: '+str(exc)
+            e['finished_utc']=utc();changed=True
+    return changed
+
 def main(root):
     root=Path(root).resolve();manifest=read(root/'manifest.json');repo=Path(manifest['repo'])
     lock=(root/'dispatcher.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -88,6 +123,7 @@ def main(root):
         atomic(root/'progress.json',{'stage':state['stage'],'counts':counts,'updated_utc':utc(),'resource':state.get('resource'),'warnings':state.get('warnings',[]),'formal_first_batch_size':sum(c['batch']==1 for c in selected_cases(manifest,'formal_active',amendment)) if amendment else 32,'followup_size':16,'ssd_case_count':sum(c['batch']==3 for c in manifest['cases']),'active_case_count':len(amendment['active_case_ids']) if amendment else 48,'excluded_models':amendment['excluded_models'] if amendment else []})
     while True:
         state['warnings']=[]
+        if sync_external(root,manifest,amendment,state):persist()
         for key,e in list(state['entries'].items()):
             if e['state'] not in ['running','starting']:continue
             p=children.get(key)
@@ -113,7 +149,7 @@ def main(root):
             persist();report();continue
         running=[e for e in state['entries'].values() if e['state']=='running']
         avail=int(next(x.split()[1] for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')))*1024
-        disk=shutil.disk_usage(root).free;reserved=sum(max(3*(1<<30),rss(e['pid'])*1.25) for e in running)
+        disk=shutil.disk_usage(root).free;reserved=sum(max(float(e.get('initial_reservation_gib',3))*(1<<30),rss(e['pid'])*1.25) for e in running)
         state['resource']={'running':len(running),'mem_available_gib':avail/(1<<30),'disk_free_gib':disk/(1<<30),'worker_reserved_gib':reserved/(1<<30)}
         limit=8 if stage=='smoke' else (amendment or {}).get('target_workers',manifest['workers'])
         for c in selected:
@@ -122,18 +158,19 @@ def main(root):
             if key in state['entries']:continue
             if (amendment or {}).get('execution_hosts',{}).get(c['case_id'],'server')!='server':continue
             if len(running)>=limit:break
-            if reserved+3*(1<<30)>manifest['ram_budget_gib']*(1<<30) or avail-3*(1<<30)<manifest['hostfree_gib']*(1<<30) or disk<manifest['disk_floor_gib']*(1<<30):
+            reservation=initial_reservation_bytes(c)
+            if reserved+reservation>manifest['ram_budget_gib']*(1<<30) or avail-reservation<manifest['hostfree_gib']*(1<<30) or disk<manifest['disk_floor_gib']*(1<<30):
                 state['warnings'].append('resource admission paused; existing workers preserved');break
             if sha(c['file'])!=c['sha256']:raise ValueError('case mutated '+c['case_id'])
             worker_repo=Path(read(c['file'])['code']['root'])
             worker_env=env.copy();worker_env['PYTHONPATH']=str(worker_repo)
-            out=root/'results'/phase/c['case_id'];e={'case_id':c['case_id'],'phase':phase,'smoke':stage=='smoke','output':str(out),'state':'starting','started_utc':utc()}
+            out=root/'results'/phase/c['case_id'];e={'case_id':c['case_id'],'phase':phase,'smoke':stage=='smoke','output':str(out),'state':'starting','started_utc':utc(),'initial_reservation_gib':c.get('initial_reservation_gib',3)}
             if out.exists():raise FileExistsError('unregistered output exists: '+str(out))
             state['entries'][key]=e;persist()
             cmd=[sys.executable,'-m','research.hbf_campaign.static_p1.run','--case',c['file'],'--output',str(out),'--repo',str(worker_repo)]+(['--smoke'] if stage=='smoke' else [])
             logs=root/'launcher_logs';logs.mkdir(exist_ok=True)
             with (logs/(phase+'-'+c['case_id']+'.log')).open('a') as log:p=subprocess.Popen(cmd,cwd=worker_repo,env=worker_env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
-            children[key]=p;e.update(pid=p.pid,state='running');running.append(e);reserved+=3*(1<<30);avail-=3*(1<<30);persist()
+            children[key]=p;e.update(pid=p.pid,state='running');running.append(e);reserved+=reservation;avail-=reservation;persist()
         report();time.sleep(15)
     return 0
 if __name__=='__main__':
