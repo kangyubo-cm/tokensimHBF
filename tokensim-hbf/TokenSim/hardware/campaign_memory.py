@@ -1298,6 +1298,8 @@ class HbfSramMemorySystem:
             stack = self._state_stack(request_id, layer)
             for tensor_class in ("linear_state", "convolution_state"):
                 key = (tensor_class, request_id, layer)
+                if key in self.initialized_states:
+                    self.stats["logical_state_objects_invalidated"] = self.stats.get("logical_state_objects_invalidated", 0) + 1
                 self.caches[stack].remove(key)
                 self.initialized_states.discard(key)
         self.prefix_active_requests.discard(request_id)
