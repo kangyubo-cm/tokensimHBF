@@ -115,11 +115,12 @@ def main(root):
         avail=int(next(x.split()[1] for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')))*1024
         disk=shutil.disk_usage(root).free;reserved=sum(max(3*(1<<30),rss(e['pid'])*1.25) for e in running)
         state['resource']={'running':len(running),'mem_available_gib':avail/(1<<30),'disk_free_gib':disk/(1<<30),'worker_reserved_gib':reserved/(1<<30)}
-        limit=8 if stage=='smoke' else manifest['workers']
+        limit=8 if stage=='smoke' else (amendment or {}).get('target_workers',manifest['workers'])
         for c in selected:
             phase=case_phase(c,stage)
             key=phase+':'+c['case_id']
             if key in state['entries']:continue
+            if (amendment or {}).get('execution_hosts',{}).get(c['case_id'],'server')!='server':continue
             if len(running)>=limit:break
             if reserved+3*(1<<30)>manifest['ram_budget_gib']*(1<<30) or avail-3*(1<<30)<manifest['hostfree_gib']*(1<<30) or disk<manifest['disk_floor_gib']*(1<<30):
                 state['warnings'].append('resource admission paused; existing workers preserved');break
