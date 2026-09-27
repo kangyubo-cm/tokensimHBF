@@ -38,7 +38,8 @@ def prepare(repo,root,plans):
         ledger['current_metadata_sha256']=current
         if current!=ledger['sha256']:
             if item['model'] not in ['M1','M2']:raise ValueError('unexpected ledger change')
-            original=subprocess.check_output(['git','show',old['code']['commit']+':'+str(Path(ledger['file']).relative_to(repo))],cwd=repo)
+            original=(repo/'research/campaigns/hbf_p1_static_v1/reference_ledgers'/Path(ledger['file']).name).read_bytes()
+            if hashlib.sha256(original).hexdigest()!=ledger['sha256']:raise ValueError('original ledger identity')
             original_json=json.loads(original);current_json=read(ledger['file'])
             for rank in current_json['ranks']:
                 rank['rows'][0]['cache_object_bytes_max']+=1
