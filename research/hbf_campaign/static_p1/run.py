@@ -16,7 +16,7 @@ def run(case_file,output,repo,smoke=False):
     try:
         if subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()!=case['code']['commit']:raise ValueError('code commit mismatch')
         if sha(case['trace']['plan_file'])!=case['trace']['plan_sha256']:raise ValueError('plan mismatch')
-        if case['model']['id'] not in ['M1','M2','M3','M4','M5','M6'] or case['architecture']['id'] not in ['A2','A3']:raise ValueError('case outside authorized P1')
+        if case['model']['id'] not in ['M1','M2','M3','M4','M5','M6'] or case['architecture']['id'] not in ['A1','A2','A3']:raise ValueError('case outside authorized P1')
         if case['serving']['prefix_cache'] or case['serving']['target_qps_node']!=4:raise ValueError('incorrect prefix/QPS')
         if case['runtime']['latency_backend']!='analytical':raise ValueError('original GPU backend required')
         for key in ['model_psla','cluster','memory_system_profile']:
@@ -47,6 +47,9 @@ def run(case_file,output,repo,smoke=False):
                 snap=mem.snapshot();fabric=mem.fabric
                 if not fabric.static_queue0 or not fabric.lazy:raise RuntimeError('static fast fabric not enabled')
                 if mem.profile.gc_status!='not_modeled':raise RuntimeError('GC entered model')
+                if case['architecture']['id']=='A1':
+                    if mem.profile.mode!='hbm_ssd' or mem.backing_tier!='ssd' or mem.profile.share_primary_entry:raise RuntimeError('incorrect A1 SSD/PCIe/HBM path')
+                    if w.cache_config.weight_tier!='ssd':raise RuntimeError('A1 backing weights not on SSD')
                 cap=(mem.profile.controller_sram_bytes_per_stack if mem.profile.mode=='hbf_sram' else mem.profile.hbm_cache_bytes_per_stack)
                 peaks=list(mem.near_occupancy_peak_bytes_per_stack)
                 if any(x>cap+1 for x in peaks):raise RuntimeError('near-memory capacity invariant failed')
@@ -74,9 +77,13 @@ def run(case_file,output,repo,smoke=False):
             result.update(requests=request_count,input_tokens=sum(prefill_lens),output_tokens=sum(decode_lens),virtual_duration_s=duration,
                           simulation_wall_s=simulator_wall_time,workers=workers,node_counter_sum=totals,
                           gc={'latency':None,'reclamation':'not_modeled/accounting_only','gc_waf':None,'wear_lifetime':None,'physical_NAND_invalidations':None},
-                          policy={'name':'existing_static_round_robin_plane_striped','runtime_rebalance':False,'hot_plane_offload':False,'lifetime_packing':False},
+                          storage={'backing':'ssd' if case['architecture']['id']=='A1' else 'hbf','physical_page_counter_scope':'page-rounded SSD interface IO; NAND internals not_modeled' if case['architecture']['id']=='A1' else 'HBF page accounting'},
+                          policy={'name':'existing_finite_hbm_lru_ssd_backing' if case['architecture']['id']=='A1' else 'existing_static_round_robin_plane_striped','runtime_rebalance':False,'hot_plane_offload':False,'lifetime_packing':False},
                           related_work_modules_loaded=forbidden,worker_threads=threads,retained_step_rows=sum(len(w.step_log) for w in engine.workers))
             if result['retained_step_rows']:raise RuntimeError('unbounded step logging enabled')
+            if case['architecture']['id']=='A1':
+                if not {'ssd_controller_ops','ssd_media_bus','pcie5_x16_upstream','hbm_array','hbm_cache'}<=writer.resource_kinds:raise RuntimeError('missing SSD/PCIe/HBM telemetry')
+                if 'hbf_media_bus' in writer.resource_kinds:raise RuntimeError('A1 incorrectly used HBF media')
         benchmark.check_results=collect
         try:
             with (output/'run.log').open('w') as log,contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):benchmark.main(args,campaign_event_sink=writer)

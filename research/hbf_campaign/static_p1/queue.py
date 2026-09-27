@@ -36,7 +36,7 @@ def postcheck(entry):
         'postcheck':'passed','postchecked_utc':utc(),'counts':dict(totals),'latency_s':{k:quantiles(v) for k,v in lat.items()},
         'virtual_duration_s':summary['virtual_duration_s'],'output_tokens_per_simulated_s':totals['output_tokens']/summary['virtual_duration_s'],
         'wall_s':summary['wall_s'],'peak_rss_kib':summary['peak_rss_kib'],'counter_sum_across_8_ranks':summary['node_counter_sum'],
-        'gc':summary['gc'],'policy':summary['policy'],'configuration_sha256':case['configuration_sha256'],'code_commit':case['code']['commit'],
+        'gc':summary['gc'],'policy':summary['policy'],'storage':summary.get('storage'),'configuration_sha256':case['configuration_sha256'],'code_commit':case['code']['commit'],
         'windows':{name:str(out/(name+'.jsonl')) for name in ['dynamic_batch_windows','operator_windows','memory_link_windows','counter_windows']}}
     atomic(out/'postcheck.json',aggregate);return aggregate
 
@@ -52,11 +52,22 @@ def selected_cases(manifest, stage, amendment=None):
     return [c for c in manifest['cases'] if c['case_id'] in manifest['smoke_ids']] if stage=='smoke' else [c for c in manifest['cases'] if c['batch']==(1 if stage=='formal32' else 2)]
 
 def case_phase(case, stage):
-    return ('formal32' if case['batch']==1 else 'followup16') if stage=='formal_active' else stage
+    return {1:'formal32',2:'followup16',3:'ssd20'}[case['batch']] if stage=='formal_active' else stage
 
 def selected_entries(state, selected, stage):
     keys={case_phase(c,stage)+':'+c['case_id'] for c in selected}
     return [e for k,e in state['entries'].items() if k in keys]
+
+def add_manifests(manifest, amendment):
+    """Append frozen additions without changing the historical base manifest."""
+    merged=dict(manifest);merged['cases']=list(manifest['cases']);known={c['case_id'] for c in merged['cases']}
+    for extra in (amendment or {}).get('additional_manifests',[]):
+        if sha(extra['file'])!=extra['sha256']:raise ValueError('additional manifest identity mismatch')
+        addition=read(extra['file'])
+        for c in addition['cases']:
+            if c['case_id'] in known:raise ValueError('duplicate appended case')
+            known.add(c['case_id']);merged['cases'].append(c)
+    return merged
 
 def main(root):
     root=Path(root).resolve();manifest=read(root/'manifest.json');repo=Path(manifest['repo'])
@@ -64,6 +75,7 @@ def main(root):
     amendment=read(root/'queue_override.json') if (root/'queue_override.json').exists() else None
     if amendment is not None:
         if amendment['source_manifest_sha256']!=sha(root/'manifest.json'):raise ValueError('scope amendment manifest mismatch')
+        manifest=add_manifests(manifest,amendment)
         selected_cases(manifest,'formal_active',amendment)
     statepath=root/'queue_state.json';state=read(statepath) if statepath.exists() else {'stage':'smoke','entries':{},'created_utc':utc()}
     children={};env=os.environ.copy();env.update(ENV)
@@ -72,8 +84,8 @@ def main(root):
     env['PYTHONPATH']=str(repo)
     def persist():state['updated_utc']=utc();atomic(statepath,state)
     def report():
-        counts={phase:dict(Counter(e['state'] for e in state['entries'].values() if e['phase']==phase)) for phase in ['smoke','formal32','followup16']}
-        atomic(root/'progress.json',{'stage':state['stage'],'counts':counts,'updated_utc':utc(),'resource':state.get('resource'),'warnings':state.get('warnings',[]),'formal_first_batch_size':sum(c['batch']==1 for c in selected_cases(manifest,'formal_active',amendment)) if amendment else 32,'followup_size':16,'active_case_count':len(amendment['active_case_ids']) if amendment else 48,'excluded_models':amendment['excluded_models'] if amendment else []})
+        counts={phase:dict(Counter(e['state'] for e in state['entries'].values() if e['phase']==phase)) for phase in ['smoke','formal32','followup16','ssd20']}
+        atomic(root/'progress.json',{'stage':state['stage'],'counts':counts,'updated_utc':utc(),'resource':state.get('resource'),'warnings':state.get('warnings',[]),'formal_first_batch_size':sum(c['batch']==1 for c in selected_cases(manifest,'formal_active',amendment)) if amendment else 32,'followup_size':16,'ssd_case_count':sum(c['batch']==3 for c in manifest['cases']),'active_case_count':len(amendment['active_case_ids']) if amendment else 48,'excluded_models':amendment['excluded_models'] if amendment else []})
     while True:
         state['warnings']=[]
         for key,e in list(state['entries'].items()):
@@ -112,12 +124,14 @@ def main(root):
             if reserved+3*(1<<30)>manifest['ram_budget_gib']*(1<<30) or avail-3*(1<<30)<manifest['hostfree_gib']*(1<<30) or disk<manifest['disk_floor_gib']*(1<<30):
                 state['warnings'].append('resource admission paused; existing workers preserved');break
             if sha(c['file'])!=c['sha256']:raise ValueError('case mutated '+c['case_id'])
+            worker_repo=Path(read(c['file'])['code']['root'])
+            worker_env=env.copy();worker_env['PYTHONPATH']=str(worker_repo)
             out=root/'results'/phase/c['case_id'];e={'case_id':c['case_id'],'phase':phase,'smoke':stage=='smoke','output':str(out),'state':'starting','started_utc':utc()}
             if out.exists():raise FileExistsError('unregistered output exists: '+str(out))
             state['entries'][key]=e;persist()
-            cmd=[sys.executable,'-m','research.hbf_campaign.static_p1.run','--case',c['file'],'--output',str(out),'--repo',str(repo)]+(['--smoke'] if stage=='smoke' else [])
+            cmd=[sys.executable,'-m','research.hbf_campaign.static_p1.run','--case',c['file'],'--output',str(out),'--repo',str(worker_repo)]+(['--smoke'] if stage=='smoke' else [])
             logs=root/'launcher_logs';logs.mkdir(exist_ok=True)
-            with (logs/(phase+'-'+c['case_id']+'.log')).open('a') as log:p=subprocess.Popen(cmd,cwd=repo,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+            with (logs/(phase+'-'+c['case_id']+'.log')).open('a') as log:p=subprocess.Popen(cmd,cwd=worker_repo,env=worker_env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
             children[key]=p;e.update(pid=p.pid,state='running');running.append(e);reserved+=3*(1<<30);avail-=3*(1<<30);persist()
         report();time.sleep(15)
     return 0
