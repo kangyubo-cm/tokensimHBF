@@ -34,7 +34,7 @@
 
 已准备22项不可变native替代case，并保留旧部分输出为superseded_for_cpu_upgrade。新版本从完整trace起点重跑，不拼接旧数据、不缩短输入输出。M1/A2/thinking和M3/A2/thinking两项继续原进程：其已完成请求比例约7.3%/9.2%，A2实测短回放增益约10–12%，保守筛选认为重跑收益不足。筛选仅作调度启发式，不把token/request完成比例冒充精确剩余CPU工时。
 
-旧case与manifest保持，新manifest位于server additions/cpu_native_76ad286；queue_override.exclude_case_ids将旧版本从有效60项中移出，旧结果仍可追溯。08:55UTC实查21项native运行并映射正确.so，另1项因初始内存预留等待；其余26个server worker及local4保持。服务器不突破192GiB预算；运行900秒且有新鲜进度后自动按VmHWM×1.25更新预留，为等待项自动补位。本机16GiB政策不变。正式任务仍未全部完成。
+旧case与manifest保持，新manifest位于server additions/cpu_native_76ad286；queue_override.exclude_case_ids将旧版本从有效60项中移出，旧结果仍可追溯。08:55UTC实查21项native运行并映射正确.so，另1项因初始内存预留等待；其余26个server worker及local4保持。服务器不突破192GiB预算；运行900秒且有新鲜进度后自动按VmHWM×1.25更新预留，为等待项自动补位。本机16GiB政策不变。09:05UTC成熟内存计量已自动放行最后1项：22native全部运行，server48/local4，8个M6等待，无资源告警/错误；正式完整case仍0。
 
 ## EPYC7K62建议
 
