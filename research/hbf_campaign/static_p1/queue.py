@@ -1,4 +1,4 @@
-"""One persistent queue: smoke8 -> formal32 -> conditional follow-up16."""
+"""Persistent campaign queue, including explicit user scope amendments."""
 import argparse,fcntl,json,os,subprocess,sys,time,shutil,statistics
 from collections import Counter
 from pathlib import Path
@@ -40,9 +40,31 @@ def postcheck(entry):
         'windows':{name:str(out/(name+'.jsonl')) for name in ['dynamic_batch_windows','operator_windows','memory_link_windows','counter_windows']}}
     atomic(out/'postcheck.json',aggregate);return aggregate
 
+def selected_cases(manifest, stage, amendment=None):
+    if amendment is not None:
+        if amendment['mode']!='merged_formal':raise ValueError('unknown scope amendment')
+        by_id={c['case_id']:c for c in manifest['cases']}
+        active=amendment['active_case_ids'];priority=amendment['priority_case_ids']
+        expected={c['case_id'] for c in manifest['cases'] if c['model'] not in amendment['excluded_models']}
+        if len(active)!=len(set(active)) or set(active)!=expected:raise ValueError('invalid amended case set')
+        if len(priority)!=len(active) or set(priority)!=set(active):raise ValueError('invalid amended priority')
+        return [by_id[cid] for cid in priority]
+    return [c for c in manifest['cases'] if c['case_id'] in manifest['smoke_ids']] if stage=='smoke' else [c for c in manifest['cases'] if c['batch']==(1 if stage=='formal32' else 2)]
+
+def case_phase(case, stage):
+    return ('formal32' if case['batch']==1 else 'followup16') if stage=='formal_active' else stage
+
+def selected_entries(state, selected, stage):
+    keys={case_phase(c,stage)+':'+c['case_id'] for c in selected}
+    return [e for k,e in state['entries'].items() if k in keys]
+
 def main(root):
     root=Path(root).resolve();manifest=read(root/'manifest.json');repo=Path(manifest['repo'])
     lock=(root/'dispatcher.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    amendment=read(root/'queue_override.json') if (root/'queue_override.json').exists() else None
+    if amendment is not None:
+        if amendment['source_manifest_sha256']!=sha(root/'manifest.json'):raise ValueError('scope amendment manifest mismatch')
+        selected_cases(manifest,'formal_active',amendment)
     statepath=root/'queue_state.json';state=read(statepath) if statepath.exists() else {'stage':'smoke','entries':{},'created_utc':utc()}
     children={};env=os.environ.copy();env.update(ENV)
     for name,sub in [('TMPDIR','tmp'),('XDG_CACHE_HOME','cache'),('PYTHONPYCACHEPREFIX','pycache')]:
@@ -51,7 +73,7 @@ def main(root):
     def persist():state['updated_utc']=utc();atomic(statepath,state)
     def report():
         counts={phase:dict(Counter(e['state'] for e in state['entries'].values() if e['phase']==phase)) for phase in ['smoke','formal32','followup16']}
-        atomic(root/'progress.json',{'stage':state['stage'],'counts':counts,'updated_utc':utc(),'resource':state.get('resource'),'warnings':state.get('warnings',[]),'formal_first_batch_size':32,'followup_size':16})
+        atomic(root/'progress.json',{'stage':state['stage'],'counts':counts,'updated_utc':utc(),'resource':state.get('resource'),'warnings':state.get('warnings',[]),'formal_first_batch_size':sum(c['batch']==1 for c in selected_cases(manifest,'formal_active',amendment)) if amendment else 32,'followup_size':16,'active_case_count':len(amendment['active_case_ids']) if amendment else 48,'excluded_models':amendment['excluded_models'] if amendment else []})
     while True:
         state['warnings']=[]
         for key,e in list(state['entries'].items()):
@@ -69,9 +91,9 @@ def main(root):
             elif e.get('pid') and alive(e['pid'],e['case_id']):pass
             else:e['state']='failed';e['reason']='worker exited without final status; output preserved';persist()
         stage=state['stage']
-        selected=[c for c in manifest['cases'] if c['case_id'] in manifest['smoke_ids']] if stage=='smoke' else [c for c in manifest['cases'] if c['batch']==(1 if stage=='formal32' else 2)]
+        selected=selected_cases(manifest,stage,amendment)
         if stage in ['complete','blocked_smoke','blocked_followup']:report();break
-        phaseentries=[e for e in state['entries'].values() if e['phase']==stage]
+        phaseentries=selected_entries(state,selected,stage)
         if len(phaseentries)==len(selected) and all(e['state'] in ['reviewed','failed'] for e in phaseentries):
             failures=[e for e in phaseentries if e['state']=='failed']
             atomic(root/(stage+'_gate.json'),{'phase':stage,'passed':not failures,'case_count':len(phaseentries),'failed_ids':[e['case_id'] for e in failures],'utc':utc()})
@@ -83,18 +105,19 @@ def main(root):
         state['resource']={'running':len(running),'mem_available_gib':avail/(1<<30),'disk_free_gib':disk/(1<<30),'worker_reserved_gib':reserved/(1<<30)}
         limit=8 if stage=='smoke' else manifest['workers']
         for c in selected:
-            key=stage+':'+c['case_id']
+            phase=case_phase(c,stage)
+            key=phase+':'+c['case_id']
             if key in state['entries']:continue
             if len(running)>=limit:break
             if reserved+3*(1<<30)>manifest['ram_budget_gib']*(1<<30) or avail-3*(1<<30)<manifest['hostfree_gib']*(1<<30) or disk<manifest['disk_floor_gib']*(1<<30):
                 state['warnings'].append('resource admission paused; existing workers preserved');break
             if sha(c['file'])!=c['sha256']:raise ValueError('case mutated '+c['case_id'])
-            out=root/'results'/stage/c['case_id'];e={'case_id':c['case_id'],'phase':stage,'smoke':stage=='smoke','output':str(out),'state':'starting','started_utc':utc()}
+            out=root/'results'/phase/c['case_id'];e={'case_id':c['case_id'],'phase':phase,'smoke':stage=='smoke','output':str(out),'state':'starting','started_utc':utc()}
             if out.exists():raise FileExistsError('unregistered output exists: '+str(out))
             state['entries'][key]=e;persist()
             cmd=[sys.executable,'-m','research.hbf_campaign.static_p1.run','--case',c['file'],'--output',str(out),'--repo',str(repo)]+(['--smoke'] if stage=='smoke' else [])
             logs=root/'launcher_logs';logs.mkdir(exist_ok=True)
-            with (logs/(stage+'-'+c['case_id']+'.log')).open('a') as log:p=subprocess.Popen(cmd,cwd=repo,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+            with (logs/(phase+'-'+c['case_id']+'.log')).open('a') as log:p=subprocess.Popen(cmd,cwd=repo,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
             children[key]=p;e.update(pid=p.pid,state='running');running.append(e);reserved+=3*(1<<30);avail-=3*(1<<30);persist()
         report();time.sleep(15)
     return 0
