@@ -1,0 +1,21 @@
+{
+  "stage": "smoke",
+  "counts": {
+    "smoke": {
+      "running": 6,
+      "reviewed": 2
+    },
+    "formal32": {},
+    "followup16": {}
+  },
+  "updated_utc": "2026-09-27T00:34:09.743219+00:00",
+  "resource": {
+    "running": 6,
+    "mem_available_gib": 226.78681564331055,
+    "disk_free_gib": 83.37059020996094,
+    "worker_reserved_gib": 18.0
+  },
+  "warnings": [],
+  "formal_first_batch_size": 32,
+  "followup_size": 16
+}
