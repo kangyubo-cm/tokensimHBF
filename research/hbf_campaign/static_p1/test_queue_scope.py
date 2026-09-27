@@ -1,6 +1,6 @@
 import unittest,tempfile,json,hashlib
 from pathlib import Path
-from .queue import selected_cases,case_phase,selected_entries,add_manifests,initial_reservation_bytes,sync_external
+from .queue import selected_cases,case_phase,selected_entries,add_manifests,initial_reservation_bytes,sync_external,priority_cpu_plan
 class ScopeTests(unittest.TestCase):
     def setUp(self):
         self.cases=[{'case_id':model+'-'+str(i),'model':model,'batch':1 if model in ['M1','M2','M3','M4'] else 2} for model in ['M1','M2','M3','M4','M5','M6'] for i in range(8)]
@@ -53,4 +53,13 @@ class ScopeTests(unittest.TestCase):
             self.assertEqual(entry['executor_pid'],123);self.assertNotIn('pid',entry)
         self.assertEqual(initial_reservation_bytes({'initial_reservation_gib':12}),12*(1<<30))
         self.assertGreater(2*initial_reservation_bytes({'initial_reservation_gib':12}),16*(1<<30))
+    def test_physical_cpu_pools_are_disjoint_and_release_finished_capacity(self):
+        manifest={'cases':[{'case_id':'m1','model':'M1'},{'case_id':'m3','model':'M3'},{'case_id':'m5','model':'M5'}]}
+        state={'entries':{str(i):{'case_id':cid,'state':'running','pid':i+10} for i,cid in enumerate(['m1','m3','m5'])}}
+        policy={'priority_models':['M1','M3'],'max_priority_physical_cores':2,'physical_core_groups':[[0,3],[1,4],[2,5]]}
+        plan=priority_cpu_plan(manifest,state,policy)
+        self.assertEqual(plan[10],{0,1,3,4});self.assertEqual(plan[11],{0,1,3,4});self.assertEqual(plan[12],{2,5})
+        self.assertFalse(plan[10]&plan[12])
+        state['entries']['0']['state']='reviewed';state['entries']['1']['state']='reviewed'
+        self.assertEqual(priority_cpu_plan(manifest,state,policy),{12:{0,1,2,3,4,5}})
 if __name__=='__main__':unittest.main()

@@ -104,6 +104,28 @@ def sync_external(root,manifest,amendment,state):
             e['finished_utc']=utc();changed=True
     return changed
 
+def priority_cpu_plan(manifest,state,policy):
+    if not policy:return {}
+    cases={c['case_id']:c for c in manifest['cases']}
+    running=[e for e in state['entries'].values() if e['state']=='running' and e.get('pid')]
+    primary=[e for e in running if cases.get(e['case_id'],{}).get('model') in policy['priority_models']]
+    groups=policy['physical_core_groups'];count=min(len(primary),int(policy['max_priority_physical_cores']))
+    if count<0 or count>=len(groups):raise ValueError('invalid priority CPU pool')
+    first={cpu for group in groups[:count] for cpu in group};rest={cpu for group in groups[count:] for cpu in group}
+    priority_ids={e['case_id'] for e in primary}
+    return {e['pid']:first if e['case_id'] in priority_ids else rest for e in running}
+
+def apply_priority_cpu_plan(manifest,state,amendment):
+    policy=(amendment or {}).get('host_cpu_priority')
+    if not policy:return
+    plan=priority_cpu_plan(manifest,state,policy);applied=0
+    for pid,mask in plan.items():
+        try:
+            if os.sched_getaffinity(pid)!=mask:os.sched_setaffinity(pid,mask)
+            applied+=1
+        except ProcessLookupError:pass
+    state['host_cpu_priority']={'priority_models':policy['priority_models'],'max_priority_physical_cores':policy['max_priority_physical_cores'],'applied_running_workers':applied,'rule':'disjoint physical-core pools; unused priority cores return to other cases'}
+
 def main(root):
     root=Path(root).resolve();manifest=read(root/'manifest.json');repo=Path(manifest['repo'])
     lock=(root/'dispatcher.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -120,9 +142,10 @@ def main(root):
     def persist():state['updated_utc']=utc();atomic(statepath,state)
     def report():
         counts={phase:dict(Counter(e['state'] for e in state['entries'].values() if e['phase']==phase)) for phase in ['smoke','formal32','followup16','ssd20']}
-        atomic(root/'progress.json',{'stage':state['stage'],'counts':counts,'updated_utc':utc(),'resource':state.get('resource'),'warnings':state.get('warnings',[]),'formal_first_batch_size':sum(c['batch']==1 for c in selected_cases(manifest,'formal_active',amendment)) if amendment else 32,'followup_size':16,'ssd_case_count':sum(c['batch']==3 for c in manifest['cases']),'active_case_count':len(amendment['active_case_ids']) if amendment else 48,'excluded_models':amendment['excluded_models'] if amendment else []})
+        atomic(root/'progress.json',{'stage':state['stage'],'counts':counts,'updated_utc':utc(),'resource':state.get('resource'),'warnings':state.get('warnings',[]),'host_cpu_priority':state.get('host_cpu_priority'),'formal_first_batch_size':sum(c['batch']==1 for c in selected_cases(manifest,'formal_active',amendment)) if amendment else 32,'followup_size':16,'ssd_case_count':sum(c['batch']==3 for c in manifest['cases']),'active_case_count':len(amendment['active_case_ids']) if amendment else 48,'excluded_models':amendment['excluded_models'] if amendment else []})
     while True:
         state['warnings']=[]
+        apply_priority_cpu_plan(manifest,state,amendment)
         if sync_external(root,manifest,amendment,state):persist()
         for key,e in list(state['entries'].items()):
             if e['state'] not in ['running','starting']:continue
