@@ -1,6 +1,6 @@
 {
   "campaign": "hbf_arch_v1",
-  "status": "static_p1_server48_local4_running",
+  "status": "native_m1m3_rollout_active",
   "baseline_commit": "e0f7390a8fce93c75f25be9cb8bd11b20f480558",
   "plan_version": "1.3",
   "prefix_off_first": true,
@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "M1/M3 highest priority CPU pools active; maintain automatic execution. New52-core server CPU model and physical/logical count pending. Diagnose evidence preserved; no formal core-code switch performed.",
+  "next_action": "Let native rollout and automatic mature memory admission continue; preserve all history. No newserver deployment; original two A2-thinking and other workers continue.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -1832,7 +1832,7 @@
   "excluded_models": [
     "M2"
   ],
-  "controller_commit": "e5a2a17b10b328109379659fe9e4c12577b9548f",
+  "controller_commit": "20c2163fdd189b09bb366204684a81bcca5c4e63",
   "current_execution_snapshot": {
     "utc": "2026-09-27T06:00:11.113221+00:00",
     "active_scope": 60,
@@ -1854,5 +1854,11 @@
     "priority_physical_cores": 20,
     "background_physical_cores": 6,
     "workers_retained": 48
-  }
+  },
+  "native_worker_commit": "76ad286f42b6fb27a80105d2521a89c75df63c22",
+  "native_replacement_cases": 22,
+  "native_preserved_old_cases": [
+    "M1/A2/thinking",
+    "M3/A2/thinking"
+  ]
 }
