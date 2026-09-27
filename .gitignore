@@ -6508,3 +6508,8 @@ outputs/
 # Optional host-specific CPU accelerator build products
 tokensim-hbf/TokenSim/hardware/_cpu_kernels*.so
 tokensim-hbf/TokenSim/hardware/cpu_kernel_build.json
+
+# Host-specific optional compiled-wave artifacts (rebuild per Python ABI).
+tokensim-hbf/TokenSim/hardware/_wave_executor*.so
+tokensim-hbf/TokenSim/hardware/_wave_executor*.so.build-*
+tokensim-hbf/TokenSim/hardware/wave_executor_build.json

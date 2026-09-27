@@ -1,0 +1,42 @@
+[
+  {
+    "model": "m1",
+    "arch": "a2",
+    "requests": 32,
+    "cpu_s": [
+      202.379075344,
+      131.763234482
+    ],
+    "wall_s": [
+      251.5211800399993,
+      159.59252593302517
+    ],
+    "speedup": 1.5359297769185132,
+    "science_pass": true,
+    "window_pass": false,
+    "errors": [],
+    "window_errors": [
+      [
+        "memory_link_windows435.service_busy_s",
+        0.0004438425669524269,
+        0.00044384256826118676
+      ],
+      [
+        "memory_link_windows447.service_busy_s",
+        0.00413700095734253,
+        0.004137000963202571
+      ],
+      [
+        "memory_link_windows543.service_busy_s",
+        0.0004438425669524269,
+        0.00044384256826118676
+      ],
+      [
+        "memory_link_windows555.service_busy_s",
+        0.00413700095734253,
+        0.004137000963202591
+      ]
+    ],
+    "output_tokens": 3705
+  }
+]

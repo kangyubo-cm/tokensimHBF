@@ -400,6 +400,16 @@ class HbfSramMemorySystem:
         self._cpu_cache_batches = 0
         self._cpu_kv_batches = 0
         self._cpu_record_calls = 0
+        self._compiled_waves = None
+        self._compiled_frame = None
+        self._compiled_defer_rows = False
+        self._compiled_wave_plans = {}
+        self._compiled_wave_hits = self._compiled_wave_misses = 0
+        if self._cpu_kernels is not None and os.environ.get("TOKENSIM_COMPILED_WAVES", "0") == "1":
+            from TokenSim.hardware import _wave_executor
+            self._compiled_waves = _wave_executor
+            from TokenSim.hardware.compiled_waves import configure
+            configure(self)
         self._service_packets = None
         if self._cpu_kernels is not None and os.environ.get("TOKENSIM_CPU_SERVICE_PACKETS", "0") == "1":
             from TokenSim.hardware.cpu_service_packets import ServicePackets
@@ -687,6 +697,8 @@ class HbfSramMemorySystem:
         }
 
     def _reset_step_resources(self) -> None:
+        if getattr(self, "_compiled_waves", None) is not None:
+            self._compiled_waves.flush(self, True)
         packets = getattr(self, "_service_packets", None)
         if packets is not None:
             packets.flush()
@@ -1101,7 +1113,8 @@ class HbfSramMemorySystem:
                 stats[name] = value + rest * (value - stats_before[name])
         return end + rest * period
 
-    def _run_wave_units(self, units, cursor: float, *, count_weights: bool = True) -> float:
+    def _run_wave_units(self, units, cursor: float, *, count_weights: bool = True,
+                        serial_writebacks: bool = False) -> float:
         """Fetch-and-consume weight waves in order.
 
         Each unit is (tiles, fetch tensor class, consume) with consume either
@@ -1110,9 +1123,22 @@ class HbfSramMemorySystem:
         per-wave path. Only the fabric work of consecutive identical,
         writeback-free units starting on an idle fabric is aggregated.
         """
+        if (self._compiled_waves is not None and self._service_packets is None and self._periodic_enabled
+                and self.fabric.lazy and self.fabric.static_queue0
+                and self.fabric._journal is None and self.fabric.idle_at(cursor)
+                and all(cache.on_entry_change is None for cache in self.caches)):
+            return self._compiled_waves.execute(self, units, cursor, count_weights, serial_writebacks)
+        if self._compiled_frame is not None:
+            # A reference fallback may journal/reset rows; publish preceding
+            # compiled deltas before that observation boundary.
+            self._compiled_waves.flush(self, True)
         if not self._periodic_enabled:
             for tiles, tensor_class, consume in units:
                 reads, writes, classes = self._wave_cache_phase(tiles, tensor_class, count_weights=count_weights)
+                if serial_writebacks:
+                    for item, cls in zip(writes, classes):
+                        cursor = self._wave_fabric_phase((), (item,), (cls,), cursor, tensor_class)
+                    writes = ()
                 cursor = self._wave_fabric_phase(reads, writes, classes, cursor, tensor_class)
                 if consume is not None:
                     budget_s, consume_class, read_bytes = consume
@@ -1142,6 +1168,10 @@ class HbfSramMemorySystem:
                 continue
             cursor = self._flush_wave_run(run_signature, run_unit, run_count, cursor)
             run_signature, run_unit, run_count = None, None, 0
+            if serial_writebacks:
+                for item, cls in zip(writes, write_classes):
+                    cursor = self._wave_fabric_phase((), (item,), (cls,), cursor, tensor_class)
+                writes = ()
             cursor = self._wave_fabric_phase(reads, writes, write_classes, cursor, tensor_class)
             if consume is not None:
                 budget_s, consume_class, read_bytes = consume
@@ -1268,6 +1298,8 @@ class HbfSramMemorySystem:
         head_budget: float, tile_count: int,
         step_remote_read_before: int, step_remote_write_before: int,
     ) -> dict[str, Any]:
+        if self._compiled_waves is not None:
+            self._compiled_waves.flush(self, True)
         if self._service_packets is not None:
             self._service_packets.flush()
 
@@ -1384,6 +1416,8 @@ class HbfSramMemorySystem:
         self.prefix_request_root.pop(request_id, None)
 
     def snapshot(self) -> dict[str, Any]:
+        if self._compiled_waves is not None:
+            self._compiled_waves.flush(self)
         self.fabric.materialize()
         return {
             **self.stats,
