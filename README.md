@@ -2,6 +2,8 @@
 
 2026-09-27 当前实验入口：[原批准模型 A1/A2/A3 自动实验（有效60项）](research/campaigns/hbf_p1_static_v1/README.md)：M2已取消，新增SSD20排队，服务器48单线程并发，并由本机最多4核承接原HBF待跑8项。此前[第二阶段 hbf_micro 交付](research/hbf_micro_v2/README.md)及其K3/Qwen候选矩阵保留为历史，未作为本轮正式实验；第一阶段见[hbf_micro基础](hbf_micro/README.md)。下文2026-09-24发布验收及其哈希属于冻结发布快照。
 
+当前 M1/M3 CPU 原生优化的实现、等价验证与版本切换见[优化报告](research/campaigns/hbf_p1_static_v1/diagnostics/cpu_optimization_v1/REPORT.md)。旧部分结果与新版本严格分开保存。
+
 **私有研究仓库 · 完整模拟器、实验代码与结果 · 2026-09-24研究快照**
 
 tokensimHBF基于[TokenSim](https://github.com/pku-lemonade/TokenSim)，面向LLM推理、KV管理和HBF/多级内存的体系结构研究。保留TokenSim命名空间和tokensim-hbf目录，增加模型结构与状态表达、可配置内存层次、推理成本来源和真机验证工具。

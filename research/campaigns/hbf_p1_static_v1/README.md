@@ -1,3 +1,5 @@
+当前M1/M3 CPU优化已实现并验证：22项使用76ad原生C版本从完整trace起点重跑，旧partial保留为历史；M1/M3的A2-thinking两项继续旧版，避免重跑损失。实际数据比较与编译/部署证据见diagnostics/cpu_optimization_v1/REPORT.md。有效60不变，页面排除历史版本，CPU实现加速不等于新的真实HBF精度验证。
+
 当前优先级：全部M1/M3首要，24项使用20物理核心CPU池，其余24个server任务使用6物理核心池；仍保留48进程，本机分工不变。优先任务结束后自动释放核心给其他任务。宿主CPU亲和变化不修改被模拟GPU硬件或科学配置。诊断与短段测量见diagnostics/cpu_priority_20260927/REPORT.md。
 
 # 当前：服务器48并发＋本机最多4核，总范围60
