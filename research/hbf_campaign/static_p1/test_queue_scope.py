@@ -62,4 +62,11 @@ class ScopeTests(unittest.TestCase):
         self.assertFalse(plan[10]&plan[12])
         state['entries']['0']['state']='reviewed';state['entries']['1']['state']='reviewed'
         self.assertEqual(priority_cpu_plan(manifest,state,policy),{12:{0,1,2,3,4,5}})
+    def test_version_replacement_keeps_original_evidence_outside_active_scope(self):
+        old=self.cases[0];replacement=dict(old,case_id=old['case_id']+'-cpu-native-v1')
+        manifest=dict(self.manifest,cases=self.cases+[replacement])
+        active=[x for x in self.active if x!=old['case_id']]+[replacement['case_id']]
+        amended={**self.amend,'excluded_case_ids':[old['case_id']],'active_case_ids':active,'priority_case_ids':active}
+        selected=selected_cases(manifest,'formal_active',amended)
+        self.assertEqual(len(selected),40);self.assertNotIn(old['case_id'],{c['case_id'] for c in selected});self.assertIn(replacement,selected)
 if __name__=='__main__':unittest.main()

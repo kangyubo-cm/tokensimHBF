@@ -45,7 +45,7 @@ def selected_cases(manifest, stage, amendment=None):
         if amendment['mode']!='merged_formal':raise ValueError('unknown scope amendment')
         by_id={c['case_id']:c for c in manifest['cases']}
         active=amendment['active_case_ids'];priority=amendment['priority_case_ids']
-        expected={c['case_id'] for c in manifest['cases'] if c['model'] not in amendment['excluded_models']}
+        expected={c['case_id'] for c in manifest['cases'] if c['model'] not in amendment['excluded_models'] and c['case_id'] not in set(amendment.get('excluded_case_ids',[]))}
         if len(active)!=len(set(active)) or set(active)!=expected:raise ValueError('invalid amended case set')
         if len(priority)!=len(active) or set(priority)!=set(active):raise ValueError('invalid amended priority')
         return [by_id[cid] for cid in priority]
