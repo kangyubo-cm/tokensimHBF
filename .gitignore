@@ -6504,3 +6504,7 @@ outputs/
 /verification/smoke/ssd/missing_shapes_1.0.json
 /verification/smoke/ssd/requests_1.0.jsonl
 /verification/smoke/ssd/result_1.0.json
+
+# Optional host-specific CPU accelerator build products
+tokensim-hbf/TokenSim/hardware/_cpu_kernels*.so
+tokensim-hbf/TokenSim/hardware/cpu_kernel_build.json

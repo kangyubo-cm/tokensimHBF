@@ -124,6 +124,17 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             "active_expert_union_sum": 0,
             "int4_w4a16_dequant_fragment_consumptions": 0,
         })
+        self._fixed_cpu_layout = None
+        self._expert_cpu_layout = None
+        if self._cpu_layouts_enabled:
+            from TokenSim.hardware.cpu_layouts import fixed_layout, expert_layout
+            signature = tuple(tuple(groups.items()) for groups in self.fixed_weight_groups)
+            self._fixed_cpu_layout = fixed_layout(signature, self.profile.stacks)
+            self._expert_cpu_layout = expert_layout(
+                tuple(self.expert_layer_ordinals.items()), self.model.moe.num_experts,
+                self.expert_base_bytes, self.expert_extra_bytes, self.profile.stacks,
+            )
+
 
     def _weight_tiles(self):
         groups: list[dict[str, list[tuple[str, tuple[tuple[int, tuple, int], ...]]]]] = [
@@ -217,6 +228,12 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         *, read_bytes: int = 0, write_bytes: int = 0,
     ) -> float:
         """Consume a resident wave before the next wave may evict its tiles."""
+        if self._cpu_kernels is not None:
+            fast = self._cpu_kernels.consume_primary(
+                self, cursor, budget_s, tensor_class, int(read_bytes), int(write_bytes)
+            )
+            if fast is not None:
+                return fast
         bus = self.fabric.primary_access(
             cursor, read_bytes=int(read_bytes), write_bytes=int(write_bytes)
         ) if read_bytes or write_bytes else ()
@@ -224,6 +241,19 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         return max(cursor + budget_s, max((reservation.end_s for reservation in bus), default=cursor))
 
     def _run_fixed_stage(self, layer: int, stage: str, cursor: float, budget_s: float) -> float:
+        if self._fixed_cpu_layout is not None:
+            total, waves = self._fixed_cpu_layout[layer].get(stage, (0, ()))
+            if not total:
+                return self._consume_phase(cursor, budget_s, stage)
+            charged = 0.0
+            consumed = 0
+            units = []
+            for tensor_class, wave, amount in waves:
+                consumed += amount
+                part = budget_s - charged if consumed == total else budget_s * amount / total
+                units.append((wave, tensor_class, (part, tensor_class, amount)))
+                charged += part
+            return self._run_wave_units(units, cursor)
         groups = self.fixed_weight_groups[layer].get(stage, ())
         total_bytes = sum(size for _, tiles in groups for _, _, size in tiles)
         if not total_bytes:
@@ -245,6 +275,39 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         return self._run_wave_units(units, cursor)
 
     def _run_experts(self, layer: int, active: list[int], cursor: float, budget_s: float) -> float:
+        if self._expert_cpu_layout is not None:
+            layout = self._expert_cpu_layout.get(layer)
+            if layout is None:
+                raise ConfigurationError(f"layer {layer} has no routed experts")
+            if self._cpu_kernels is not None:
+                try:
+                    total, waves = self._cpu_kernels.expert_waves(layout, active, self.profile.stacks)
+                except (ValueError, IndexError) as exc:
+                    raise ConfigurationError("expert route outside model expert range") from exc
+            else:
+                groups = [deque() for _ in range(self.profile.stacks)]
+                total = 0
+                for expert in active:
+                    if expert < 0 or expert >= len(layout):
+                        raise ConfigurationError("expert route outside model expert range")
+                    tile = layout[expert]
+                    groups[tile[0]].append(tile)
+                    total += tile[2]
+                waves = []
+                while any(groups):
+                    wave = tuple(group.popleft() for group in groups if group)
+                    waves.append((wave, sum(tile[2] for tile in wave)))
+            if not total:
+                return self._consume_phase(cursor, budget_s, "expert_weights")
+            charged = 0.0
+            consumed = 0
+            units = []
+            for wave, amount in waves:
+                consumed += amount
+                part = budget_s - charged if consumed == total else budget_s * amount / total
+                units.append((wave, "expert_weights", (part, "expert_weights", amount)))
+                charged += part
+            return self._run_wave_units(units, cursor)
         total_bytes = sum(
             self.expert_base_bytes
             + int(self.expert_layer_ordinals[layer] * self.model.moe.num_experts
@@ -317,7 +380,18 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             )
             charged_budget_s += tile_budget_s
 
-        for tile in range(math.ceil(first_token / self.kv_tile_tokens)):
+        native_reads = None
+        if (self._cpu_kernels is not None and first_token > self.kv_tile_tokens
+                and not self.prefix_tile_aliases
+                and not (self.prefix_cache_config and self.prefix_cache_config.prefix_caching)):
+            native_reads = self._cpu_kernels.resident_kv_reads(
+                self, req.id, layer, stack, first_token, self.kv_tile_tokens,
+                float(self.kv_bytes_per_token_layer), cursor, core_budget_s, float(total_io_bytes),
+            )
+            if native_reads is not None:
+                cursor, consumed_io_bytes, charged_budget_s = native_reads
+                self._cpu_kv_batches += 1
+        for tile in range(0 if native_reads is not None else math.ceil(first_token / self.kv_tile_tokens)):
             alias = self.prefix_tile_aliases.get((req.id, layer, tile))
             tile_stack, key = alias if alias is not None else (
                 stack, ("kv_cache", req.id, layer, tile)

@@ -1051,6 +1051,8 @@ class MemoryFabric:
                     ready_s, read_bytes=read_bytes, write_bytes=write_bytes
                 )
                 effect = self._make_effect(before, self._counter_state(), ready_s, (), result)
+                if len(self._effects) >= self._effect_limit:
+                    self._effects.popitem(last=False)
                 self._effects[key] = effect
                 self._horizon = max(self._horizon, ready_s + effect.horizon)
             else:
