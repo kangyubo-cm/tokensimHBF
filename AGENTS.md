@@ -27,3 +27,6 @@
 
 ## 最新追加：A1 SSD对照20项（2026-09-27）
 用户授权M1/M3/M4/M5/M6×A1×四trace20项加入自动队列，当前有效60，原40优先，M2仍取消，最大32worker。冻结A1原配置；新增manifest与case独立版本，运行中的40使用旧科学代码不热改。详见根AGENTS46和当前STATE。
+
+## 最新资源与主机分工（2026-09-27）
+服务器44并发：原32＋M1/M3/M4 SSD12。本机仅承接原HBF M5/M6 A2/A3 coder/thinking8，最多4核affinity0,2,4,6，按实际RAM限制补位；SSD M5/M6另8留服务器。原case/commit/trace字节身份保持，结果自动回传主队列复核；详见根AGENTS47，不能恢复旧server32或把两组8混淆。

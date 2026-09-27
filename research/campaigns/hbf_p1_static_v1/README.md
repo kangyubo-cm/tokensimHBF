@@ -1,3 +1,13 @@
+# 当前执行：服务器44项＋本机最多4项，总范围60
+
+新增SSD中的M1/M3/M4四trace共12已优先启动，服务器原32全部保留，共44并发。**本机只承接原HBF组M5/M6×A2/A3×coder/thinking8项**；新增SSD中M5/M6的8项仍在server排队。有效范围始终60，不恢复M2。
+
+本机执行目录`/home/kyb/HBFidea/session2/results/local_hbf8_v1`，最多4单线程worker，CPU仅0,2,4,6。先运行4项M5，M6按内存自动接续：本机WSL约23GiB，RAM预算16GiB，M6单项按12GiB预留，不能保证M6四项同时跑。电脑需要保持开机、不休眠、WSL运行。
+
+本机与server原HBF使用完全相同的commit99a65e23、case文件和完整plan；运行位置由主队列独占分配避免重复。科学代码不改；本机环境单独记录，host wall时间不用于跨host比较。进度每60秒回传，完成结果自动压缩、校验并上传server external_results，再由主队列独立复核纳入60项结果。可用本目录既有查看进度入口查看两端，无需GPT唤醒。
+
+--- 下方为此前范围与统计口径，资源与主机分工以上述为准 ---
+
 # 当前有效实验：60项，新增SSD20对照
 
 2026-09-27最新授权：M1/M3/M4/M5/M6 × A1/A2/A3 × 四完整官方trace = 60。原HBF40优先，新增GPU-HBM-SSD20排在其后等待空位，最多32单线程worker，失败保留并继续其他case；M2仍取消。模型TP/DP/精度、B200八卡、节点4QPS、prefix-off、完整请求和common fabric保持原批准方案。
