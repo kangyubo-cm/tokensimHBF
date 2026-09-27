@@ -162,8 +162,11 @@ def main(root):
     env['PYTHONPATH']=str(repo)
     def persist():state['updated_utc']=utc();atomic(statepath,state)
     def report():
-        counts={phase:dict(Counter(e['state'] for e in state['entries'].values() if e['phase']==phase)) for phase in ['smoke','formal32','followup16','ssd20']}
-        atomic(root/'progress.json',{'stage':state['stage'],'counts':counts,'updated_utc':utc(),'resource':state.get('resource'),'warnings':state.get('warnings',[]),'host_cpu_priority':state.get('host_cpu_priority'),'formal_first_batch_size':sum(c['batch']==1 for c in selected_cases(manifest,'formal_active',amendment)) if amendment else 32,'followup_size':16,'ssd_case_count':sum(c['batch']==3 for c in manifest['cases']),'active_case_count':len(amendment['active_case_ids']) if amendment else 48,'excluded_models':amendment['excluded_models'] if amendment else []})
+        effective=selected_cases(manifest,state['stage'],amendment) if amendment else manifest['cases']
+        active={c['case_id'] for c in effective}
+        counts={phase:dict(Counter(e['state'] for e in state['entries'].values() if e['phase']==phase and (e.get('smoke') or e['case_id'] in active))) for phase in ['smoke','formal32','followup16','ssd20']}
+        historical=dict(Counter(e['state'] for e in state['entries'].values() if not e.get('smoke') and e['case_id'] not in active))
+        atomic(root/'progress.json',{'stage':state['stage'],'counts':counts,'historical_counts':historical,'updated_utc':utc(),'resource':state.get('resource'),'warnings':state.get('warnings',[]),'host_cpu_priority':state.get('host_cpu_priority'),'formal_first_batch_size':sum(c['batch']==1 for c in effective),'followup_size':sum(c['batch']==2 for c in effective),'ssd_case_count':sum(c['batch']==3 for c in effective),'active_case_count':len(active),'excluded_models':amendment['excluded_models'] if amendment else []})
     while True:
         state['warnings']=[]
         if mature_reservations(state,(amendment or {}).get('mature_reservations')):persist()
