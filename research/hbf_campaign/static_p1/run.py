@@ -29,7 +29,7 @@ def run(case_file,output,repo,smoke=False):
         from tqdm import tqdm
         tqdm.monitor_interval=0
         import benchmark
-        from research.hbf_campaign.run_case import case_argv
+        from .argv import case_argv
         args=benchmark.build_parser().parse_args(case_argv(case,output/'unused_engine_output'))
         if smoke:args.request_count=128
         os.chdir(repo/'tokensim-hbf')
