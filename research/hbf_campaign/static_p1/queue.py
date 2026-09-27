@@ -1,0 +1,102 @@
+"""One persistent queue: smoke8 -> formal32 -> conditional follow-up16."""
+import argparse,fcntl,json,os,subprocess,sys,time,shutil,statistics
+from collections import Counter
+from pathlib import Path
+from .common import read,atomic,sha,utc
+ENV={k:'1' for k in ['OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','NUMEXPR_NUM_THREADS','ARROW_NUM_THREADS']}
+def alive(pid,case_id):
+    try:return case_id in Path(f'/proc/{pid}/cmdline').read_text().replace('\0',' ') and Path(f'/proc/{pid}/stat').read_text().split()[2]!='Z'
+    except (OSError,IndexError):return False
+def rss(pid):
+    try:return int(next(x.split()[1] for x in Path(f'/proc/{pid}/status').read_text().splitlines() if x.startswith('VmRSS:')))*1024
+    except (OSError,StopIteration):return 0
+def quantiles(values):
+    if not values:return None
+    values.sort()
+    def q(p):
+        x=(len(values)-1)*p;i=int(x);return values[i]+(values[min(i+1,len(values)-1)]-values[i])*(x-i)
+    return {'mean':statistics.fmean(values),'p50':q(.5),'p90':q(.9),'p99':q(.99),'max':values[-1]}
+def postcheck(entry):
+    out=Path(entry['output']);summary=read(out/'summary.json');case=read(out/'case.json')
+    if summary['state']!='succeeded':raise ValueError(summary.get('reason'))
+    expected=case['smoke_expected'] if entry['smoke'] else case['trace']
+    totals=Counter();lat={k:[] for k in ['ttft_s','tpot_s','e2e_s']};ids=set()
+    with (out/'requests.jsonl').open() as f:
+        for line in f:
+            row=json.loads(line)
+            if row['id'] in ids or row['status']!='succeeded' or row['produced_output_tokens']!=row['requested_output_tokens']:raise ValueError('request final inconsistent')
+            ids.add(row['id']);totals['requests']+=1;totals['input_tokens']+=row['requested_input_tokens'];totals['output_tokens']+=row['produced_output_tokens']
+            for k in lat:
+                if row.get(k) is not None:lat[k].append(row[k])
+    for name,key in [('requests','request_count'),('input_tokens','input_tokens'),('output_tokens','output_tokens')]:
+        if totals[name]!=expected[key] or totals[name]!=summary[name]:raise ValueError('postcheck total '+name)
+    if len(summary['workers'])!=8 or summary['worker_threads']!=1:raise ValueError('rank/thread count')
+    if summary['related_work_modules_loaded'] or summary['gc']['latency'] is not None:raise ValueError('forbidden mechanism/GC')
+    aggregate={'case_id':summary['case_id'],'model':case['model']['id'],'architecture':case['architecture']['id'],'trace':case['trace']['id'],'scope':summary['scope'],
+        'postcheck':'passed','postchecked_utc':utc(),'counts':dict(totals),'latency_s':{k:quantiles(v) for k,v in lat.items()},
+        'virtual_duration_s':summary['virtual_duration_s'],'output_tokens_per_simulated_s':totals['output_tokens']/summary['virtual_duration_s'],
+        'wall_s':summary['wall_s'],'peak_rss_kib':summary['peak_rss_kib'],'counter_sum_across_8_ranks':summary['node_counter_sum'],
+        'gc':summary['gc'],'policy':summary['policy'],'configuration_sha256':case['configuration_sha256'],'code_commit':case['code']['commit'],
+        'windows':{name:str(out/(name+'.jsonl')) for name in ['dynamic_batch_windows','operator_windows','memory_link_windows','counter_windows']}}
+    atomic(out/'postcheck.json',aggregate);return aggregate
+
+def main(root):
+    root=Path(root).resolve();manifest=read(root/'manifest.json');repo=Path(manifest['repo'])
+    lock=(root/'dispatcher.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    statepath=root/'queue_state.json';state=read(statepath) if statepath.exists() else {'stage':'smoke','entries':{},'created_utc':utc()}
+    children={};env=os.environ.copy();env.update(ENV)
+    for name,sub in [('TMPDIR','tmp'),('XDG_CACHE_HOME','cache'),('PYTHONPYCACHEPREFIX','pycache')]:
+        path=root/sub;path.mkdir(exist_ok=True);env[name]=str(path)
+    env['PYTHONPATH']=str(repo)
+    def persist():state['updated_utc']=utc();atomic(statepath,state)
+    def report():
+        counts={phase:dict(Counter(e['state'] for e in state['entries'].values() if e['phase']==phase)) for phase in ['smoke','formal32','followup16']}
+        atomic(root/'progress.json',{'stage':state['stage'],'counts':counts,'updated_utc':utc(),'resource':state.get('resource'),'warnings':state.get('warnings',[]),'formal_first_batch_size':32,'followup_size':16})
+    while True:
+        state['warnings']=[]
+        for key,e in list(state['entries'].items()):
+            if e['state'] not in ['running','starting']:continue
+            p=children.get(key)
+            if p is not None:p.poll()
+            status=Path(e['output'])/'status.json'
+            s=read(status) if status.exists() else {}
+            if s.get('state') in ['succeeded','failed']:
+                e['state']=s['state'];e['finished_utc']=utc();e['reason']=s.get('reason')
+                if e['state']=='succeeded':
+                    try:postcheck(e);e['state']='reviewed'
+                    except Exception as exc:e['state']='failed';e['reason']='postcheck: '+str(exc)
+                persist()
+            elif e.get('pid') and alive(e['pid'],e['case_id']):pass
+            else:e['state']='failed';e['reason']='worker exited without final status; output preserved';persist()
+        stage=state['stage']
+        selected=[c for c in manifest['cases'] if c['case_id'] in manifest['smoke_ids']] if stage=='smoke' else [c for c in manifest['cases'] if c['batch']==(1 if stage=='formal32' else 2)]
+        if stage in ['complete','blocked_smoke','blocked_followup']:report();break
+        phaseentries=[e for e in state['entries'].values() if e['phase']==stage]
+        if len(phaseentries)==len(selected) and all(e['state'] in ['reviewed','failed'] for e in phaseentries):
+            failures=[e for e in phaseentries if e['state']=='failed']
+            atomic(root/(stage+'_gate.json'),{'phase':stage,'passed':not failures,'case_count':len(phaseentries),'failed_ids':[e['case_id'] for e in failures],'utc':utc()})
+            state['stage']=('blocked_smoke' if failures else 'formal32') if stage=='smoke' else ('blocked_followup' if failures else 'followup16') if stage=='formal32' else 'complete'
+            persist();report();continue
+        running=[e for e in state['entries'].values() if e['state']=='running']
+        avail=int(next(x.split()[1] for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')))*1024
+        disk=shutil.disk_usage(root).free;reserved=sum(max(3*(1<<30),rss(e['pid'])*1.25) for e in running)
+        state['resource']={'running':len(running),'mem_available_gib':avail/(1<<30),'disk_free_gib':disk/(1<<30),'worker_reserved_gib':reserved/(1<<30)}
+        limit=8 if stage=='smoke' else manifest['workers']
+        for c in selected:
+            key=stage+':'+c['case_id']
+            if key in state['entries']:continue
+            if len(running)>=limit:break
+            if reserved+3*(1<<30)>manifest['ram_budget_gib']*(1<<30) or avail-3*(1<<30)<manifest['hostfree_gib']*(1<<30) or disk<manifest['disk_floor_gib']*(1<<30):
+                state['warnings'].append('resource admission paused; existing workers preserved');break
+            if sha(c['file'])!=c['sha256']:raise ValueError('case mutated '+c['case_id'])
+            out=root/'results'/stage/c['case_id'];e={'case_id':c['case_id'],'phase':stage,'smoke':stage=='smoke','output':str(out),'state':'starting','started_utc':utc()}
+            if out.exists():raise FileExistsError('unregistered output exists: '+str(out))
+            state['entries'][key]=e;persist()
+            cmd=[sys.executable,'-m','research.hbf_campaign.static_p1.run','--case',c['file'],'--output',str(out),'--repo',str(repo)]+(['--smoke'] if stage=='smoke' else [])
+            logs=root/'launcher_logs';logs.mkdir(exist_ok=True)
+            with (logs/(stage+'-'+c['case_id']+'.log')).open('a') as log:p=subprocess.Popen(cmd,cwd=repo,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+            children[key]=p;e.update(pid=p.pid,state='running');running.append(e);reserved+=3*(1<<30);avail-=3*(1<<30);persist()
+        report();time.sleep(15)
+    return 0
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--root',required=True);a=p.parse_args();raise SystemExit(main(a.root))

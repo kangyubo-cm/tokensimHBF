@@ -555,6 +555,8 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
     def release_request(self, request_id: int) -> None:
         super().release_request(request_id)
         for stack, key in self.kv_keys_by_request.pop(request_id, set()):
+            if key in self.initialized_kv:
+                self.stats["logical_kv_objects_invalidated"] = self.stats.get("logical_kv_objects_invalidated", 0) + 1
             self.caches[stack].remove(key)
             self.initialized_kv.discard(key)
             self.kv_valid_tokens.pop(key, None)

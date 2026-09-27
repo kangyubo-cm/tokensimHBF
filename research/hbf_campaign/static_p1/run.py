@@ -1,0 +1,99 @@
+"""Run an original-model static-P1 case with compact output and explicit checks."""
+import os
+for key in ['OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','NUMEXPR_NUM_THREADS']:os.environ[key]='1'
+os.environ.update(TOKENSIM_STATIC_QUEUE0='1',TOKENSIM_LAZY_FABRIC='1',TOKENSIM_PERIODIC_UNITS='1',TOKENSIM_EFFECT_CACHE_ENTRIES='2048')
+import sys,json,time,resource,traceback,argparse,contextlib,math,subprocess
+from pathlib import Path
+from .common import read,atomic,sha,utc
+from .writer import CompactWriter
+
+def run(case_file,output,repo,smoke=False):
+    repo=Path(repo).resolve();case=read(case_file);output=Path(output)
+    if output.exists():raise FileExistsError('frozen attempt already exists')
+    output.mkdir(parents=True);writer=CompactWriter(output,window_s=case['recording']['window_s'])
+    start=time.perf_counter();state='failed';reason=None;result={}
+    atomic(output/'case.json',case);atomic(output/'status.json',{'state':'running','started_utc':utc(),'pid':os.getpid(),'case_id':case['case_id']})
+    try:
+        if subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()!=case['code']['commit']:raise ValueError('code commit mismatch')
+        if sha(case['trace']['plan_file'])!=case['trace']['plan_sha256']:raise ValueError('plan mismatch')
+        if case['model']['id'] not in ['M1','M2','M3','M4','M5','M6'] or case['architecture']['id'] not in ['A2','A3']:raise ValueError('case outside authorized P1')
+        if case['serving']['prefix_cache'] or case['serving']['target_qps_node']!=4:raise ValueError('incorrect prefix/QPS')
+        if case['runtime']['latency_backend']!='analytical':raise ValueError('original GPU backend required')
+        for key in ['model_psla','cluster','memory_system_profile']:
+            if sha(case['runtime'][key+'_file'])!=case['runtime'][key+'_sha256']:raise ValueError(key+' identity mismatch')
+        if sha(case['model']['profile_file'])!=case['model']['profile_sha256']:raise ValueError('model YAML mismatch')
+        profile=read(case['runtime']['memory_system_profile_file'])
+        for key,value in [('gc_status','not_modeled'),('extra_gc_write_amplification',1.0),('prefetch_policy','none'),('plane_mapping','synthetic_round_robin')]:
+            if profile[key]!=value:raise ValueError('disallowed memory policy '+key)
+        sys.path[:0]=[str(repo),str(repo/'tokensim-hbf')]
+        from tqdm import tqdm
+        tqdm.monitor_interval=0
+        import benchmark
+        from research.hbf_campaign.run_case import case_argv
+        args=benchmark.build_parser().parse_args(case_argv(case,output/'unused_engine_output'))
+        if smoke:args.request_count=128
+        os.chdir(repo/'tokensim-hbf')
+        args.verbose='none';expected=case['smoke_expected'] if smoke else case['trace']
+        old=benchmark.check_results
+        def collect(args,requests,engine,model_config,cluster,duration,request_count,prefill_lens,decode_lens,simulator_wall_time):
+            if any(not q.is_done for q in requests):raise RuntimeError('unfinished requests')
+            if any(q.generation_idx!=q.decode_len for q in requests):raise RuntimeError('output length mismatch')
+            if sum(q.prefill_len for q in requests)!=expected['input_tokens'] or sum(q.decode_len for q in requests)!=expected['output_tokens']:raise RuntimeError('trace totals mismatch')
+            if request_count!=expected['request_count']:raise RuntimeError('request count mismatch')
+            workers=[]
+            for w in engine.workers:
+                mem=w.memory_system
+                if mem is None:raise RuntimeError('original finite memory model not attached')
+                snap=mem.snapshot();fabric=mem.fabric
+                if not fabric.static_queue0 or not fabric.lazy:raise RuntimeError('static fast fabric not enabled')
+                if mem.profile.gc_status!='not_modeled':raise RuntimeError('GC entered model')
+                cap=(mem.profile.controller_sram_bytes_per_stack if mem.profile.mode=='hbf_sram' else mem.profile.hbm_cache_bytes_per_stack)
+                peaks=list(mem.near_occupancy_peak_bytes_per_stack)
+                if any(x>cap+1 for x in peaks):raise RuntimeError('near-memory capacity invariant failed')
+                if w.cache_config.prefix_caching:raise RuntimeError('prefix enabled')
+                workers.append({'rank':w.global_rank,'replica':w.dp_rank,'model_id':w.model_spec.model_id,
+                    'cache_config':w.cache_config.to_dict(),'residency_ledger':mem.residency_ledger(w.global_rank),
+                    'memory_counters':snap,'near_occupancy_peak_bytes_per_stack':peaks,
+                    'fabric':{'mode':'original_exact_bulk_idle_memo_static_queue0','queue0_calls':fabric.static_queue0_calls,
+                        'barrier_wait_s':fabric.static_queue0_barrier_wait_s,'memo_entries':len(fabric._effects),'memo_limit':fabric._effect_limit,
+                        'idle_template_hits':fabric.template_hit_count,'idle_template_misses':fabric.template_miss_count,'periodic_units':fabric.periodic_unit_count},
+                    'cache_removals':sum(c.removed_entries for c in mem.caches),'cache_removed_bytes':sum(c.removed_bytes for c in mem.caches)})
+            totals={}
+            for w in workers:
+                for k,v in w['memory_counters'].items():
+                    if isinstance(v,(int,float)) and not isinstance(v,bool):totals[k]=totals.get(k,0)+v
+            if case['model']['id']=='M4' and any(totals.get(k,0)!=0 for k in ['logical_kv_read_bytes','logical_kv_write_bytes']):raise RuntimeError('GDN2 acquired KV traffic')
+            if case['model']['id'] in ['M1','M2','M3']:
+                for key in ['logical_state_read_bytes','logical_state_write_bytes','logical_kv_read_bytes','logical_expert_weight_read_bytes']:
+                    if totals.get(key,0)<=0:raise RuntimeError('missing '+key)
+            if case['architecture']['id']=='A2' and any(w['cache_config'].get('weight_tier')=='primary' for w in workers):raise RuntimeError('A2 weights incorrectly primary')
+            forbidden=[name for name in sys.modules if name in ['hbf_micro.policies','hbf_micro.gc_service','hbf_micro.system_backend','hbf_micro.service']]
+            if forbidden:raise RuntimeError('phase2 modules imported:'+str(forbidden))
+            threads=int(next(x.split()[1] for x in Path('/proc/self/status').read_text().splitlines() if x.startswith('Threads:')))
+            if threads!=1:raise RuntimeError(f'worker has {threads} threads')
+            result.update(requests=request_count,input_tokens=sum(prefill_lens),output_tokens=sum(decode_lens),virtual_duration_s=duration,
+                          simulation_wall_s=simulator_wall_time,workers=workers,node_counter_sum=totals,
+                          gc={'latency':None,'reclamation':'not_modeled/accounting_only','gc_waf':None,'wear_lifetime':None,'physical_NAND_invalidations':None},
+                          policy={'name':'existing_static_round_robin_plane_striped','runtime_rebalance':False,'hot_plane_offload':False,'lifetime_packing':False},
+                          related_work_modules_loaded=forbidden,worker_threads=threads,retained_step_rows=sum(len(w.step_log) for w in engine.workers))
+            if result['retained_step_rows']:raise RuntimeError('unbounded step logging enabled')
+        benchmark.check_results=collect
+        try:
+            with (output/'run.log').open('w') as log,contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):benchmark.main(args,campaign_event_sink=writer)
+        finally:benchmark.check_results=old
+        state='succeeded'
+    except BaseException as e:
+        reason=type(e).__name__+': '+str(e)
+        (output/'error.txt').write_text(traceback.format_exc())
+    finally:
+        streams=writer.close();result['stream_checks']=streams
+        if state=='succeeded' and (streams['arrived']!=result['requests'] or streams['finalized']!=result['requests'] or streams['produced_output_tokens']!=result['output_tokens'] or streams['failures']):
+            state='failed';reason='stream request/token consistency failure'
+        result.update(case_id=case['case_id'],scope='smoke128_full_lengths' if smoke else 'formal_full_official_trace',state=state,reason=reason,
+                      wall_s=time.perf_counter()-start,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,completed_utc=utc())
+        atomic(output/'summary.json',result)
+        atomic(output/'status.json',{'state':state,'reason':reason,'case_id':case['case_id'],'completed_utc':utc()})
+    return 0 if state=='succeeded' else 1
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--case',required=True);p.add_argument('--output',required=True);p.add_argument('--repo',required=True);p.add_argument('--smoke',action='store_true');a=p.parse_args();raise SystemExit(run(a.case,a.output,a.repo,a.smoke))

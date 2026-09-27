@@ -1,3 +1,4 @@
+import os
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
@@ -395,7 +396,7 @@ class LLMWorker(Worker):
                 max_parallem_sum=max_parallem_sum,
                 connector=self.connector,
             )
-        if latency_backend_type == "hbf_service" and not self.cache_config.prefix_caching and isinstance(self.scheduler, LLMPagedAttnScheduler):
+        if (latency_backend_type == "hbf_service" or os.environ.get("TOKENSIM_STATIC_QUEUE0") == "1") and not self.cache_config.prefix_caching and isinstance(self.scheduler, LLMPagedAttnScheduler):
             self.scheduler.block_manager.gpu_allocator.pool.prefer_recycled = True
             self.scheduler.block_manager.cpu_allocator.pool.prefer_recycled = True
         if self.memory_system is not None and hasattr(self.memory_system, "configure_prefix"):

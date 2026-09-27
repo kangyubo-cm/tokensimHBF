@@ -10,6 +10,7 @@ HBM read and write use one bus, so their nominal directions cannot double it.
 from __future__ import annotations
 
 import math
+import os
 import heapq
 import sys
 from collections import OrderedDict
@@ -405,6 +406,9 @@ class MemoryFabric:
         self.template_hit_count = 0
         self.template_miss_count = 0
         self.template_busy_fallback_count = 0
+        self.static_queue0 = os.environ.get("TOKENSIM_STATIC_QUEUE0", "0") == "1"
+        self.static_queue0_calls = 0
+        self.static_queue0_barrier_wait_s = 0.0
 
     def _template_structure_signature(self) -> tuple:
         def resource_signature(resource: SerialResource | None) -> tuple | None:
@@ -481,7 +485,9 @@ class MemoryFabric:
         self._acc_i = np.zeros(self._int_width, dtype=np.int64)
         self._lazy_dirty = False
         self._lazy_ssd: dict[int, tuple] = {}
-        self._effects: dict[tuple, _FabricEffect] = {}
+        self._effects: dict[tuple, _FabricEffect] = OrderedDict()
+        self._effect_limit = int(os.environ.get("TOKENSIM_EFFECT_CACHE_ENTRIES", "65536"))
+        if self._effect_limit < 1:raise ConfigurationError("effect cache bound must be positive")
         self._journal: list | None = None
         self._horizon = max(
             max(resource.available_s for resource in self._resource_list),
@@ -758,6 +764,25 @@ class MemoryFabric:
     def transfer_many(
         self, requests: list[tuple], *, aggregate: bool = False,
     ) -> list[Transfer]:
+        if self.static_queue0 and requests:
+            # Opt-in restored P1 reference: no unknown mixed-locality table,
+            # no background read/program mixture, no placement adaptation.
+            if len({item[1] for item in requests}) > 1:
+                result = []
+                group = []
+                for item in requests:
+                    if group and item[1] != group[0][1]:
+                        result.extend(self.transfer_many(group, aggregate=aggregate)); group = []
+                    group.append(item)
+                result.extend(self.transfer_many(group, aggregate=aggregate))
+                return result
+            ready = max(max(item[3] for item in requests), self._horizon)
+            if not self.lazy:
+                ready = max(ready, *(resource.available_s for resource in self._resource_list),
+                            *(medium.plane_horizon_s for medium in self.media))
+            self.static_queue0_barrier_wait_s += max(0.0,ready-min(item[3] for item in requests))
+            self.static_queue0_calls += 1
+            requests = [(*item[:3], ready, *item[4:]) for item in requests]
         if not self.lazy or not aggregate or not requests:
             return self._exact_transfer_many(requests, aggregate=aggregate)
         ready = min(item[3] for item in requests)
@@ -772,13 +797,14 @@ class MemoryFabric:
             before = self._counter_state()
             transfers = self._exact_transfer_many(requests, aggregate=True)
             effect = self._make_effect(before, self._counter_state(), ready, transfers, ())
-            if len(self._effects) >= 65536:
-                self._effects.clear()
+            if len(self._effects) >= self._effect_limit:
+                self._effects.popitem(last=False)
             self._effects[key] = effect
             self._horizon = max(self._horizon, ready + effect.horizon)
             if self._journal is not None:
                 self._journal.append((effect, ready))
             return transfers
+        self._effects.move_to_end(key)
         self._apply_effect(effect, ready)
         if self._journal is not None:
             self._journal.append((effect, ready))
@@ -1028,6 +1054,7 @@ class MemoryFabric:
                 self._effects[key] = effect
                 self._horizon = max(self._horizon, ready_s + effect.horizon)
             else:
+                self._effects.move_to_end(key)
                 self._apply_effect(effect, ready_s)
                 result = tuple(
                     Reservation(resource, ready_s, ready_s + start, ready_s + end,
@@ -1063,6 +1090,8 @@ class FiniteLRUCache:
         if capacity_bytes < 0:
             raise ConfigurationError("cache capacity must be non-negative")
         self.capacity_bytes = capacity_bytes
+        self.removed_entries = 0
+        self.removed_bytes = 0
         self.occupancy_bytes = 0
         self.peak_bytes = 0
         self.entries: OrderedDict[Hashable, CacheEntry] = OrderedDict()
@@ -1118,6 +1147,8 @@ class FiniteLRUCache:
         entry = self.entries.pop(key, None)
         if entry is not None:
             self.occupancy_bytes -= entry.bytes
+            self.removed_entries += 1
+            self.removed_bytes += entry.bytes
             if self.on_entry_change is not None:
                 self.on_entry_change(entry, False)
         return entry
