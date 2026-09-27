@@ -30,3 +30,6 @@
 
 ## 最新资源与主机分工（2026-09-27）
 服务器44并发：原32＋M1/M3/M4 SSD12。本机仅承接原HBF M5/M6 A2/A3 coder/thinking8，最多4核affinity0,2,4,6，按实际RAM限制补位；SSD M5/M6另8留服务器。原case/commit/trace字节身份保持，结果自动回传主队列复核；详见根AGENTS47，不能恢复旧server32或把两组8混淆。
+
+## 最新服务器上限48（2026-09-27）
+用户新增4个server worker运行M5 SSD四trace，原44保持。local原HBF8/4核分工不变，SSD M6四项等待。总60，科学版本不变，资源底线不变；按成熟worker峰值RSS+25%占位释放未使用预留。详见根AGENTS48。
