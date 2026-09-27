@@ -1,0 +1,852 @@
+{
+  "utc": "2026-09-27T07:22:29.830629+00:00",
+  "counts": {
+    "priority": 24,
+    "background": 24
+  },
+  "priority_cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "background_cpus": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "worker_count": 48,
+  "policy": {
+    "enabled": true,
+    "priority_models": [
+      "M1",
+      "M3"
+    ],
+    "max_priority_physical_cores": 20,
+    "physical_core_groups": [
+      [
+        0,
+        26
+      ],
+      [
+        1,
+        27
+      ],
+      [
+        2,
+        28
+      ],
+      [
+        3,
+        29
+      ],
+      [
+        4,
+        30
+      ],
+      [
+        5,
+        31
+      ],
+      [
+        6,
+        32
+      ],
+      [
+        7,
+        33
+      ],
+      [
+        8,
+        34
+      ],
+      [
+        9,
+        35
+      ],
+      [
+        10,
+        36
+      ],
+      [
+        11,
+        37
+      ],
+      [
+        12,
+        38
+      ],
+      [
+        13,
+        39
+      ],
+      [
+        14,
+        40
+      ],
+      [
+        15,
+        41
+      ],
+      [
+        16,
+        42
+      ],
+      [
+        17,
+        43
+      ],
+      [
+        18,
+        44
+      ],
+      [
+        19,
+        45
+      ],
+      [
+        20,
+        46
+      ],
+      [
+        21,
+        47
+      ],
+      [
+        22,
+        48
+      ],
+      [
+        23,
+        49
+      ],
+      [
+        24,
+        50
+      ],
+      [
+        25,
+        51
+      ]
+    ],
+    "reason": "User explicitly prioritizes all M1/M3 experiments; measured sibling contention; keep all workers and scientific state",
+    "created_utc": "2026-09-27T07:20:14.599014+00:00"
+  },
+  "progress": {
+    "stage": "formal_active",
+    "counts": {
+      "smoke": {
+        "reviewed": 8
+      },
+      "formal32": {
+        "running": 24,
+        "cancelled_by_user": 8
+      },
+      "followup16": {
+        "running": 8,
+        "running_external": 4,
+        "assigned_local": 4
+      },
+      "ssd20": {
+        "running": 16
+      }
+    },
+    "updated_utc": "2026-09-27T07:22:15.190218+00:00",
+    "resource": {
+      "running": 48,
+      "mem_available_gib": 78.34364318847656,
+      "disk_free_gib": 80.04817581176758,
+      "worker_reserved_gib": 190.57593250274658
+    },
+    "warnings": [],
+    "host_cpu_priority": {
+      "priority_models": [
+        "M1",
+        "M3"
+      ],
+      "max_priority_physical_cores": 20,
+      "applied_running_workers": 48,
+      "rule": "disjoint physical-core pools; unused priority cores return to other cases"
+    },
+    "formal_first_batch_size": 24,
+    "followup_size": 16,
+    "ssd_case_count": 20,
+    "active_case_count": 60,
+    "excluded_models": [
+      "M2"
+    ]
+  },
+  "profiles": [
+    {
+      "model": "M1",
+      "arch": "A1",
+      "calls": 2081957,
+      "wall_profile_s": 2.5392536141443998,
+      "memory_core_pct_of_profiled_window": 86.05952756461177,
+      "operator_estimate_pct": 12.444815919125034,
+      "top_self": [
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+          "line": 677,
+          "function": "_record_reservations",
+          "calls": 24433,
+          "self_s": 0.133782385,
+          "cumulative_s": 0.176125368
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+          "line": 897,
+          "function": "_wave_cache_phase",
+          "calls": 23290,
+          "self_s": 0.130538717,
+          "cumulative_s": 0.38310288000000003
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'get' of 'dict' objects>",
+          "calls": 462025,
+          "self_s": 0.11780794900000001,
+          "cumulative_s": 0.11780794900000001
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 553,
+          "function": "_apply_effect",
+          "calls": 23302,
+          "self_s": 0.11321305400000001,
+          "cumulative_s": 0.11321305400000001
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.py",
+          "line": 200,
+          "function": "_expert_waves",
+          "calls": 17242,
+          "self_s": 0.11233696300000001,
+          "cumulative_s": 0.170946745
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 1105,
+          "function": "touch",
+          "calls": 87046,
+          "self_s": 0.10190283,
+          "cumulative_s": 0.17402202600000002
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.py",
+          "line": 370,
+          "function": "process_step",
+          "calls": 18,
+          "self_s": 0.092138255,
+          "cumulative_s": 2.1852696640000002
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 1036,
+          "function": "primary_access",
+          "calls": 20758,
+          "self_s": 0.088280197,
+          "cumulative_s": 0.311443274
+        }
+      ]
+    },
+    {
+      "model": "M1",
+      "arch": "A2",
+      "calls": 5057051,
+      "wall_profile_s": 7.912595159839839,
+      "memory_core_pct_of_profiled_window": 95.88228851270543,
+      "operator_estimate_pct": 3.6260507735341734,
+      "top_self": [
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+          "line": 677,
+          "function": "_record_reservations",
+          "calls": 92191,
+          "self_s": 0.88311441,
+          "cumulative_s": 1.054221925
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 1116,
+          "function": "insert",
+          "calls": 76966,
+          "self_s": 0.398289233,
+          "cumulative_s": 0.585861209
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 764,
+          "function": "transfer_many",
+          "calls": 27642,
+          "self_s": 0.380273829,
+          "cumulative_s": 3.4062617420000003
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+          "line": 897,
+          "function": "_wave_cache_phase",
+          "calls": 16044,
+          "self_s": 0.27864737100000003,
+          "cumulative_s": 0.9983937940000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'get' of 'dict' objects>",
+          "calls": 1014871,
+          "self_s": 0.265967871,
+          "cumulative_s": 0.265967871
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 553,
+          "function": "_apply_effect",
+          "calls": 51700,
+          "self_s": 0.26476313700000004,
+          "cumulative_s": 0.26476313700000004
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.max>",
+          "calls": 376556,
+          "self_s": 0.215360936,
+          "cumulative_s": 0.26001944600000004
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'reduce' of 'numpy.ufunc' objects>",
+          "calls": 47137,
+          "self_s": 0.19882697900000001,
+          "cumulative_s": 0.19882697900000001
+        }
+      ]
+    },
+    {
+      "model": "M1",
+      "arch": "A3",
+      "calls": 2054177,
+      "wall_profile_s": 2.5418612360954285,
+      "memory_core_pct_of_profiled_window": 87.71086290393782,
+      "operator_estimate_pct": 10.741086300186607,
+      "top_self": [
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+          "line": 677,
+          "function": "_record_reservations",
+          "calls": 26193,
+          "self_s": 0.142713527,
+          "cumulative_s": 0.186913832
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+          "line": 897,
+          "function": "_wave_cache_phase",
+          "calls": 16044,
+          "self_s": 0.126873488,
+          "cumulative_s": 0.37938566300000004
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'get' of 'dict' objects>",
+          "calls": 470371,
+          "self_s": 0.118199149,
+          "cumulative_s": 0.118199149
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 553,
+          "function": "_apply_effect",
+          "calls": 24290,
+          "self_s": 0.115848635,
+          "cumulative_s": 0.115848635
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.py",
+          "line": 200,
+          "function": "_expert_waves",
+          "calls": 10140,
+          "self_s": 0.104319664,
+          "cumulative_s": 0.156991969
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 1105,
+          "function": "touch",
+          "calls": 87046,
+          "self_s": 0.10346054900000001,
+          "cumulative_s": 0.17467787
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 1036,
+          "function": "primary_access",
+          "calls": 21844,
+          "self_s": 0.09453876200000001,
+          "cumulative_s": 0.339026417
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.py",
+          "line": 370,
+          "function": "process_step",
+          "calls": 18,
+          "self_s": 0.09244466300000001,
+          "cumulative_s": 2.2294884240000004
+        }
+      ]
+    },
+    {
+      "model": "M3",
+      "arch": "A1",
+      "calls": 1430750,
+      "wall_profile_s": 1.8204364972189069,
+      "memory_core_pct_of_profiled_window": 86.2027743564458,
+      "operator_estimate_pct": 12.147183455057316,
+      "top_self": [
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+          "line": 677,
+          "function": "_record_reservations",
+          "calls": 17321,
+          "self_s": 0.09424937600000001,
+          "cumulative_s": 0.12356072900000001
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+          "line": 897,
+          "function": "_wave_cache_phase",
+          "calls": 15920,
+          "self_s": 0.08886775000000001,
+          "cumulative_s": 0.259289103
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 553,
+          "function": "_apply_effect",
+          "calls": 16237,
+          "self_s": 0.079966565,
+          "cumulative_s": 0.079966565
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'get' of 'dict' objects>",
+          "calls": 311037,
+          "self_s": 0.079160492,
+          "cumulative_s": 0.079160492
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.py",
+          "line": 200,
+          "function": "_expert_waves",
+          "calls": 11204,
+          "self_s": 0.074030622,
+          "cumulative_s": 0.110241322
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 1105,
+          "function": "touch",
+          "calls": 59468,
+          "self_s": 0.07232313600000001,
+          "cumulative_s": 0.11936183400000001
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 1036,
+          "function": "primary_access",
+          "calls": 14554,
+          "self_s": 0.06317056,
+          "cumulative_s": 0.228442566
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.py",
+          "line": 370,
+          "function": "process_step",
+          "calls": 18,
+          "self_s": 0.062892102,
+          "cumulative_s": 1.5692667660000001
+        }
+      ]
+    },
+    {
+      "model": "M3",
+      "arch": "A2",
+      "calls": 3434020,
+      "wall_profile_s": 5.327469105133787,
+      "memory_core_pct_of_profiled_window": 95.98414459264305,
+      "operator_estimate_pct": 3.451549532644024,
+      "top_self": [
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+          "line": 677,
+          "function": "_record_reservations",
+          "calls": 59365,
+          "self_s": 0.5707029570000001,
+          "cumulative_s": 0.687123184
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 179,
+          "function": "reserve_plane",
+          "calls": 7174,
+          "self_s": 0.259742915,
+          "cumulative_s": 0.372552496
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 1116,
+          "function": "insert",
+          "calls": 52700,
+          "self_s": 0.253063816,
+          "cumulative_s": 0.37464238
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 764,
+          "function": "transfer_many",
+          "calls": 15832,
+          "self_s": 0.22017661500000002,
+          "cumulative_s": 2.3255356270000003
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 817,
+          "function": "_exact_transfer_many",
+          "calls": 768,
+          "self_s": 0.20523971900000001,
+          "cumulative_s": 1.356315616
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+          "line": 897,
+          "function": "_wave_cache_phase",
+          "calls": 11172,
+          "self_s": 0.176039733,
+          "cumulative_s": 0.647837459
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 553,
+          "function": "_apply_effect",
+          "calls": 32943,
+          "self_s": 0.17240570200000002,
+          "cumulative_s": 0.17240570200000002
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'get' of 'dict' objects>",
+          "calls": 657269,
+          "self_s": 0.165083641,
+          "cumulative_s": 0.165083641
+        }
+      ]
+    },
+    {
+      "model": "M3",
+      "arch": "A3",
+      "calls": 1446519,
+      "wall_profile_s": 1.8669583925511688,
+      "memory_core_pct_of_profiled_window": 88.45860360836814,
+      "operator_estimate_pct": 9.959000304550392,
+      "top_self": [
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+          "line": 677,
+          "function": "_record_reservations",
+          "calls": 18485,
+          "self_s": 0.10500134400000001,
+          "cumulative_s": 0.136366755
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+          "line": 897,
+          "function": "_wave_cache_phase",
+          "calls": 11172,
+          "self_s": 0.08955512700000001,
+          "cumulative_s": 0.265581655
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 553,
+          "function": "_apply_effect",
+          "calls": 16877,
+          "self_s": 0.083390843,
+          "cumulative_s": 0.083390843
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'get' of 'dict' objects>",
+          "calls": 316691,
+          "self_s": 0.08291095600000001,
+          "cumulative_s": 0.08291095600000001
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 1105,
+          "function": "touch",
+          "calls": 59468,
+          "self_s": 0.07148604700000001,
+          "cumulative_s": 0.12163969200000001
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.py",
+          "line": 200,
+          "function": "_expert_waves",
+          "calls": 6582,
+          "self_s": 0.069252274,
+          "cumulative_s": 0.10535203200000001
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+          "line": 1036,
+          "function": "primary_access",
+          "calls": 15254,
+          "self_s": 0.06679254200000001,
+          "cumulative_s": 0.25124688500000003
+        },
+        {
+          "file": "/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.py",
+          "line": 370,
+          "function": "process_step",
+          "calls": 18,
+          "self_s": 0.06395012700000001,
+          "cumulative_s": 1.651485324
+        }
+      ]
+    }
+  ],
+  "smt_comparison": [
+    {
+      "model": "M1",
+      "solo_median_s": 2.581647217972204,
+      "shared_median_s": 4.3093350967392325,
+      "speed_ratio": 1.6692191972395316,
+      "relative_wall_reduction": 0.4009175058292235,
+      "identical_science_hash": true
+    },
+    {
+      "model": "M3",
+      "solo_median_s": 0.5363719158340245,
+      "shared_median_s": 0.9346116266679019,
+      "speed_ratio": 1.742469355828669,
+      "relative_wall_reduction": 0.42610181541790826,
+      "identical_science_hash": true
+    }
+  ],
+  "smt_raw": {
+    "scope": "fixed core probe with sibling integer workload; not full-trace speedup",
+    "results": [
+      {
+        "rep": 0,
+        "mode": "solo",
+        "model": "M1",
+        "arch": "A2",
+        "cpu_s": 2.585586374,
+        "wall_s": 2.5859814351424575,
+        "science_sha256": "eba76ef8368225ca0f487b12774352975bc002fcd6407d024a73ed76a0224689"
+      },
+      {
+        "rep": 0,
+        "mode": "solo",
+        "model": "M3",
+        "arch": "A3",
+        "cpu_s": 0.5384951110000007,
+        "wall_s": 0.5386111959815025,
+        "science_sha256": "9adb623a0547b4df9c1f17a767a4f47eadd9490fe8a7e5d93ac46f2a3336452c"
+      },
+      {
+        "rep": 0,
+        "mode": "shared",
+        "model": "M1",
+        "arch": "A2",
+        "cpu_s": 4.282475821,
+        "wall_s": 4.301338615361601,
+        "science_sha256": "eba76ef8368225ca0f487b12774352975bc002fcd6407d024a73ed76a0224689"
+      },
+      {
+        "rep": 0,
+        "mode": "shared",
+        "model": "M3",
+        "arch": "A3",
+        "cpu_s": 0.9391626380000009,
+        "wall_s": 0.9408176585566252,
+        "science_sha256": "9adb623a0547b4df9c1f17a767a4f47eadd9490fe8a7e5d93ac46f2a3336452c"
+      },
+      {
+        "rep": 1,
+        "mode": "shared",
+        "model": "M1",
+        "arch": "A2",
+        "cpu_s": 4.302009317000001,
+        "wall_s": 4.3093350967392325,
+        "science_sha256": "eba76ef8368225ca0f487b12774352975bc002fcd6407d024a73ed76a0224689"
+      },
+      {
+        "rep": 1,
+        "mode": "shared",
+        "model": "M3",
+        "arch": "A3",
+        "cpu_s": 0.9319878860000004,
+        "wall_s": 0.932169142877683,
+        "science_sha256": "9adb623a0547b4df9c1f17a767a4f47eadd9490fe8a7e5d93ac46f2a3336452c"
+      },
+      {
+        "rep": 1,
+        "mode": "solo",
+        "model": "M1",
+        "arch": "A2",
+        "cpu_s": 2.561427918,
+        "wall_s": 2.5644731803331524,
+        "science_sha256": "eba76ef8368225ca0f487b12774352975bc002fcd6407d024a73ed76a0224689"
+      },
+      {
+        "rep": 1,
+        "mode": "solo",
+        "model": "M3",
+        "arch": "A3",
+        "cpu_s": 0.5362388159999998,
+        "wall_s": 0.5363719158340245,
+        "science_sha256": "9adb623a0547b4df9c1f17a767a4f47eadd9490fe8a7e5d93ac46f2a3336452c"
+      },
+      {
+        "rep": 2,
+        "mode": "solo",
+        "model": "M1",
+        "arch": "A2",
+        "cpu_s": 2.5811548899999996,
+        "wall_s": 2.581647217972204,
+        "science_sha256": "eba76ef8368225ca0f487b12774352975bc002fcd6407d024a73ed76a0224689"
+      },
+      {
+        "rep": 2,
+        "mode": "solo",
+        "model": "M3",
+        "arch": "A3",
+        "cpu_s": 0.5325012520000003,
+        "wall_s": 0.532479067100212,
+        "science_sha256": "9adb623a0547b4df9c1f17a767a4f47eadd9490fe8a7e5d93ac46f2a3336452c"
+      },
+      {
+        "rep": 2,
+        "mode": "shared",
+        "model": "M1",
+        "arch": "A2",
+        "cpu_s": 4.328787157,
+        "wall_s": 4.344913388369605,
+        "science_sha256": "eba76ef8368225ca0f487b12774352975bc002fcd6407d024a73ed76a0224689"
+      },
+      {
+        "rep": 2,
+        "mode": "shared",
+        "model": "M3",
+        "arch": "A3",
+        "cpu_s": 0.9341487499999999,
+        "wall_s": 0.9346116266679019,
+        "science_sha256": "9adb623a0547b4df9c1f17a767a4f47eadd9490fe8a7e5d93ac46f2a3336452c"
+      }
+    ],
+    "production_affinities_restored": [
+      3662993,
+      3662994,
+      3662995,
+      3662996,
+      3662997,
+      3662998,
+      3662999,
+      3663000,
+      3663010,
+      3663012,
+      3663014,
+      3663016,
+      3663018,
+      3663020,
+      3663023,
+      3663025,
+      3663027,
+      3663028,
+      3663029,
+      3663031,
+      3663033,
+      3663035,
+      3663037,
+      3663038,
+      3921541,
+      3921542,
+      3921543,
+      3921544,
+      3921545,
+      3921546,
+      3921547,
+      3921548,
+      4006464,
+      4006465,
+      4006466,
+      4006467,
+      4006468,
+      4006469,
+      4006470,
+      4006471,
+      4006472,
+      4006479,
+      4006481,
+      4006482,
+      4033379,
+      4033380,
+      4033381,
+      4033382
+    ],
+    "utc": "2026-09-27T07:16:55.211388+00:00"
+  }
+}
