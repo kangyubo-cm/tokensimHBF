@@ -1,11 +1,11 @@
 {
   "campaign": "hbf_arch_v1",
-  "status": "phase2_delivered_formal32_not_released",
+  "status": "original_static_p1_smoke_running",
   "baseline_commit": "e0f7390a8fce93c75f25be9cb8bd11b20f480558",
   "plan_version": "1.3",
   "prefix_off_first": true,
   "prefix_on_followup_required": true,
-  "formal_execution_approved": false,
+  "formal_execution_approved": true,
   "threads": {
     "session1": {
       "thread_id": "01a0d409-6df6-76b1-af81-c3e2baa32fcf",
@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "User reviews phase2 and HBFSim assessment; do not resume old campaigns or execute formal32. Locality and long-run GC/workspace scope require review.",
+  "next_action": "Automatic smoke8 -> formal32 -> conditional16. Only failures require intervention; do not restart old campaigns or GPT sessions.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -28,7 +28,7 @@
     "memory_total_bytes": 252995837952,
     "memory_available_bytes": 97763938304,
     "disk_available_bytes": 95969644544,
-    "target_workers": 50,
+    "target_workers": 32,
     "memory_budget_bytes": 192000000000,
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 146808483840,
@@ -1820,5 +1820,14 @@
     "release_approved": false,
     "code_commit": "bacbf0c53302dd5623e690d48d727c8d2147ccd5",
     "final_binding": "research/hbf_micro_v2/evidence/final_binding.json"
+  },
+  "current_campaign": "hbf_p1_static_v1",
+  "current_server_root": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1",
+  "current_code_commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6",
+  "current_smoke_snapshot": {
+    "utc": "2026-09-27T00:31:39Z",
+    "reviewed": 2,
+    "running": 6,
+    "formal_started": 0
   }
 }

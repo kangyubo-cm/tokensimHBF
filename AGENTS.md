@@ -18,3 +18,6 @@
 
 ## 当前研究阶段（2026-09-27）
 第二阶段交付与放行状态以research/hbf_micro_v2/REPORT.md、STATE.md和manifest32.json为准。旧128/512队列停止且不恢复；新正式32格未放行、未执行。HBFSim仅作为已阅读参考。CPU性能诊断已结束，推荐32单线程worker但没有启动正式调度。结果与参数假设不可混作真实HBF校准；任何未来运行需保持精确代码/表/profile/trace绑定。
+
+## 最新授权覆盖（2026-09-27，优先于上述第二阶段暂不放行）
+原P1 M1–M4×A2/A3×四完整trace32，经8smoke通过后立即自动运行；其后M5/M6追加16。禁止related-work机制、粗GC critical path、旧128/512恢复。详细规则见根AGENTS第44节，当前代码/状态见research/campaigns/hbf_p1_static_v1/STATE.md，唯一服务器hbf-static-p1.service，32单线程。
