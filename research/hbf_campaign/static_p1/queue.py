@@ -108,7 +108,7 @@ def priority_cpu_plan(manifest,state,policy):
     if not policy:return {}
     cases={c['case_id']:c for c in manifest['cases']}
     running=[e for e in state['entries'].values() if e['state']=='running' and e.get('pid')]
-    primary=[e for e in running if cases.get(e['case_id'],{}).get('model') in policy['priority_models']]
+    primary=[e for e in running if policy.get('enabled',True) and cases.get(e['case_id'],{}).get('model') in policy['priority_models']]
     groups=policy['physical_core_groups'];count=min(len(primary),int(policy['max_priority_physical_cores']))
     if count<0 or count>=len(groups):raise ValueError('invalid priority CPU pool')
     first={cpu for group in groups[:count] for cpu in group};rest={cpu for group in groups[count:] for cpu in group}
@@ -119,11 +119,14 @@ def apply_priority_cpu_plan(manifest,state,amendment):
     policy=(amendment or {}).get('host_cpu_priority')
     if not policy:return
     plan=priority_cpu_plan(manifest,state,policy);applied=0
+    identities={e.get('pid'):e['case_id'] for e in state['entries'].values() if e['state']=='running'}
     for pid,mask in plan.items():
         try:
+            command=Path('/proc/'+str(pid)+'/cmdline').read_text().replace('\0',' ')
+            if identities[pid] not in command or 'static_p1.run' not in command:continue
             if os.sched_getaffinity(pid)!=mask:os.sched_setaffinity(pid,mask)
             applied+=1
-        except ProcessLookupError:pass
+        except (ProcessLookupError,FileNotFoundError):pass
     state['host_cpu_priority']={'priority_models':policy['priority_models'],'max_priority_physical_cores':policy['max_priority_physical_cores'],'applied_running_workers':applied,'rule':'disjoint physical-core pools; unused priority cores return to other cases'}
 
 def main(root):
