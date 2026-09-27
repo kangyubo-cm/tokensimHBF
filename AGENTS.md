@@ -21,3 +21,6 @@
 
 ## 最新授权覆盖（2026-09-27，优先于上述第二阶段暂不放行）
 原P1 M1–M4×A2/A3×四完整trace32，经8smoke通过后立即自动运行；其后M5/M6追加16。禁止related-work机制、粗GC critical path、旧128/512恢复。详细规则见根AGENTS第44节，当前代码/状态见research/campaigns/hbf_p1_static_v1/STATE.md，唯一服务器hbf-static-p1.service，32单线程。
+
+## 最新范围调整：取消M2（2026-09-27）
+用户取消M2八项并要求用后续实验补位。当前有效正式范围40：M1/M3/M4/M5/M6×A2/A3×四trace。原24worker保持，M5/M6提前补位，最大并发32。原manifest保持，queue_override.json排除M2并合并正式队列；详见根AGENTS45及当前STATE。

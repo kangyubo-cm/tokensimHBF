@@ -1,6 +1,6 @@
 {
   "campaign": "hbf_arch_v1",
-  "status": "original_static_p1_smoke_running",
+  "status": "static_p1_m2_cancelled_merged_formal40",
   "baseline_commit": "e0f7390a8fce93c75f25be9cb8bd11b20f480558",
   "plan_version": "1.3",
   "prefix_off_first": true,
@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Automatic smoke8 -> formal32 -> conditional16. Only failures require intervention; do not restart old campaigns or GPT sessions.",
+  "next_action": "Automatic merged queue40; retain24 running workers, immediately admit M5/M6 into8 freed slots, then remaining8 on availability. Do not restart M2.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -1825,9 +1825,22 @@
   "current_server_root": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1",
   "current_code_commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6",
   "current_smoke_snapshot": {
-    "utc": "2026-09-27T00:31:39Z",
-    "reviewed": 2,
-    "running": 6,
-    "formal_started": 0
+    "reviewed": 8,
+    "note": "historical acceptance;includes now-excluded M2"
+  },
+  "active_formal_case_count": 40,
+  "excluded_models": [
+    "M2"
+  ],
+  "controller_commit": "57108bfe1268c96f6b681f4cdf24329763f509fa",
+  "current_execution_snapshot": {
+    "utc": "2026-09-27T04:42:21.566805+00:00",
+    "active_scope": 40,
+    "running": 32,
+    "cancelled_M2": 8,
+    "pending": 8,
+    "preserved_worker_pids": 24,
+    "new_M5": 4,
+    "new_M6": 4
   }
 }

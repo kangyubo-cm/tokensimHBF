@@ -1,3 +1,10 @@
+# 当前有效实验：40项，M2已取消
+
+2026-09-27最新用户指令覆盖下方旧计划：保留M1/M3/M4的24项，取消M2的8项，立即让M5/M6补位；共5模型×2架构×4trace=40。当前并发上限32，M5/M6先各4项（A2/A3×traceA/traceB），后各4项（coder/thinking）随空位自动加入。
+原manifest48及M2部分输出保留作历史；queue_override.json定义有效40项，原formal32/followup16目录名保持。M2状态cancelled_by_user，不能算正式成功。原24个worker和科学代码99a65e23不变，仅控制器57108bfe实现取消及提前补位。
+
+--- 以下为原计划及统计口径，范围以本段为准 ---
+
 # 原批准 P1：静态 HBF，32 + 16 项
 
 本轮复用原模型和硬件，正式范围为 **M1–M4 × A2/A3 × traceA/traceB/coder/thinking = 32**，完成且结果检查全部通过后自动追加M5/M6的16。八卡B200，节点总4QPS，prefix-off，完整请求和输出；不执行旧128/512，也不执行K3/Qwen3.8候选矩阵。
