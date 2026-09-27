@@ -228,6 +228,12 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         *, read_bytes: int = 0, write_bytes: int = 0,
     ) -> float:
         """Consume a resident wave before the next wave may evict its tiles."""
+        if self._service_packets is not None and self.fabric.lazy:
+            fast = self._cpu_kernels.direct_primary(
+                self, self._service_packets.primary_spec, cursor, budget_s,
+                tensor_class, int(read_bytes), int(write_bytes))
+            if fast is not None:
+                return fast
         if self._cpu_kernels is not None:
             fast = self._cpu_kernels.consume_primary(
                 self, cursor, budget_s, tensor_class, int(read_bytes), int(write_bytes)
@@ -381,7 +387,30 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             charged_budget_s += tile_budget_s
 
         native_reads = None
-        if (self._cpu_kernels is not None and first_token > self.kv_tile_tokens
+        if (self._service_packets is not None and self.fabric.lazy and first_token > 0
+                and not self.prefix_tile_aliases
+                and not (self.prefix_cache_config and self.prefix_cache_config.prefix_caching)):
+            # Stream existing KV with the same ordered cache transitions as
+            # _fetch, including misses and dirty victims. Only batch host work.
+            units = []
+            for tile in range(math.ceil(first_token / self.kv_tile_tokens)):
+                key = ("kv_cache", req.id, layer, tile)
+                valid = self.kv_valid_tokens.get(key, 0)
+                expected = min(self.kv_tile_tokens, first_token - tile * self.kv_tile_tokens)
+                if valid != expected:
+                    raise ConfigurationError(f"missing prior KV for request {req.id} layer {layer} tile {tile}")
+                amount = int(valid * self.kv_bytes_per_token_layer)
+                part = core_budget_s * amount / total_io_bytes
+                units.append((((stack, key, amount),), "kv_cache", (part, "kv_cache", amount)))
+                self.kv_keys_by_request[req.id].add((stack, key))
+                self.prefix_restored_state_keys.discard(key)
+                self.prefix_restore_origin.pop(key, None)
+                consumed_io_bytes += amount
+                charged_budget_s += part
+            cursor = self._run_wave_units(units, cursor, count_weights=False)
+            native_reads = cursor, consumed_io_bytes, charged_budget_s
+            self._cpu_kv_batches += 1
+        if (native_reads is None and self._cpu_kernels is not None and first_token > self.kv_tile_tokens
                 and not self.prefix_tile_aliases
                 and not (self.prefix_cache_config and self.prefix_cache_config.prefix_caching)):
             native_reads = self._cpu_kernels.resident_kv_reads(

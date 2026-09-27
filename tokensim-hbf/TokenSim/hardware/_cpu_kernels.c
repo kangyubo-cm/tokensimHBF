@@ -93,7 +93,7 @@ static PyObject *insert_weight(PyObject *cache,PyObject *entries,PyObject *pop,P
 }
 
 static PyObject *cache_phases(PyObject *self,PyObject *args){
- PyObject *m,*units;if(!PyArg_ParseTuple(args,"OO",&m,&units))return NULL;
+ PyObject *m,*units;int count_weights=1;if(!PyArg_ParseTuple(args,"OO|p",&m,&units,&count_weights))return NULL;
  PyObject *caches=GET(m,CACHES),*stats=GET(m,STATS),*near=PyObject_GetAttrString(m,"_record_near_occupancy"),*seq=PySequence_Fast(units,"units must be sequence"),*out=NULL;
  PyObject **entries=NULL,**moves=NULL,**inserts=NULL,**pops=NULL;unsigned long long *hits=NULL,*misses=NULL;Py_ssize_t count=0;unsigned long long logical=0,expert=0,nhit=0,nmiss=0,ndirty=0;
  if(!caches||!stats||!near||!seq)goto error;count=PySequence_Size(caches);if(count<=0)goto error;
@@ -111,7 +111,7 @@ static PyObject *cache_phases(PyObject *self,PyObject *args){
   for(Py_ssize_t t=0;t<PyTuple_GET_SIZE(tiles);t++){
    PyObject *tile=PyTuple_GET_ITEM(tiles,t),*stackobj=PyTuple_GET_ITEM(tile,0),*key=PyTuple_GET_ITEM(tile,1),*size=PyTuple_GET_ITEM(tile,2);Py_ssize_t stack=PyLong_AsSsize_t(stackobj);unsigned long long bytes=PyLong_AsUnsignedLongLong(size);
    if(PyErr_Occurred()||stack<0||stack>=count)goto unit_error;
-   logical+=bytes;if(isexpert)expert+=bytes;
+   if(count_weights)logical+=bytes;if(count_weights&&isexpert)expert+=bytes;
    PyObject *found=PyDict_GetItemWithError(entries[stack],key);
    if(found&&found!=Py_None){PyObject *ret=PyObject_CallOneArg(moves[stack],key);if(!ret)goto unit_error;Py_DECREF(ret);hits[stack]++;nhit++;continue;}
    if(PyErr_Occurred())goto unit_error;misses[stack]++;nmiss++;
@@ -233,6 +233,104 @@ static PyObject *uniform_topk(PyObject *self,PyObject *args){
  PyBuffer_Release(&out);PyBuffer_Release(&input);Py_RETURN_NONE;
 }
 
-static PyMethodDef methods[]={{"uniform_topk",uniform_topk,METH_VARARGS,"Bit-identical counter-based top-k without temporary per-choice arrays."},{"consume_primary",consume_primary,METH_VARARGS,"Cached exact primary service and counters without per-access Python objects."},{"record_reservations",record,METH_VARARGS,"Ordered exact counter updates."},{"expert_waves",expert_waves,METH_VARARGS,"Select immutable expert descriptors."},{"cache_phases",cache_phases,METH_VARARGS,"Bulk ordered cache phases; timing is processed by reference fabric."},{"resident_kv_reads",kv_reads,METH_VARARGS,"Resident-only read scan; miss returns None before mutation."},{NULL,NULL,0,NULL}};
+
+/* One compiled service packet replaces all Transfer/Reservation wrappers for
+ * an already evaluated idle-start wave. Cache/eviction logic stays outside. */
+static PyObject *replay_service_packet(PyObject *self, PyObject *args) {
+ PyObject *m,*packet;double ready;long long count=1;int deferred=0;
+ if(!PyArg_ParseTuple(args,"OOd|Lp",&m,&packet,&ready,&count,&deferred))return NULL;
+ if(count<1){PyErr_SetString(PyExc_ValueError,"packet repetitions must be positive");return NULL;}
+ PyObject *effect=PyTuple_GET_ITEM(packet,0),*recipes=PyTuple_GET_ITEM(packet,1),*deltas=PyTuple_GET_ITEM(packet,2);
+ PyObject *f=PyObject_GetAttrString(m,"fabric"),*af=NULL,*ai=NULL,*df=NULL,*di=NULL,*rows=NULL,*seen=NULL,*stats=NULL,*journal=NULL,*ssd=NULL,*lazyssd=NULL,*rowfn=NULL,*v=NULL,*ret=NULL;
+ Py_buffer a={0},b={0},c={0},d={0};int buffers=0;
+ if(!f)goto done;
+ af=PyObject_GetAttrString(f,"_acc_f");ai=PyObject_GetAttrString(f,"_acc_i");df=PyObject_GetAttrString(effect,"float_delta");di=PyObject_GetAttrString(effect,"int_delta");
+ rows=GET(m,ROWS);seen=GET(m,SEEN);stats=GET(m,STATS);journal=PyObject_GetAttrString(f,"_journal");ssd=PyObject_GetAttrString(effect,"ssd");lazyssd=PyObject_GetAttrString(f,"_lazy_ssd");rowfn=PyObject_GetAttrString(m,"_new_resource_row");
+ if(!af||!ai||!df||!di||!rows||!seen||!stats||!journal||!ssd||!lazyssd||!rowfn)goto done;
+ if(PyObject_GetBuffer(af,&a,PyBUF_C_CONTIGUOUS|PyBUF_WRITABLE)<0)goto done;buffers=1;
+ if(PyObject_GetBuffer(ai,&b,PyBUF_C_CONTIGUOUS|PyBUF_WRITABLE)<0)goto done;buffers=2;
+ if(PyObject_GetBuffer(df,&c,PyBUF_C_CONTIGUOUS)<0)goto done;buffers=3;
+ if(PyObject_GetBuffer(di,&d,PyBUF_C_CONTIGUOUS)<0)goto done;buffers=4;
+ if(a.itemsize!=8||b.itemsize!=8||a.len!=c.len||b.len!=d.len){PyErr_SetString(PyExc_TypeError,"invalid packet counter arrays");goto done;}
+ for(Py_ssize_t i=0;i<a.len/8;i++)((double*)a.buf)[i]+=count*((double*)c.buf)[i];
+ for(Py_ssize_t i=0;i<b.len/8;i++)((uint64_t*)b.buf)[i]+=(uint64_t)count*((uint64_t*)d.buf)[i];
+ for(Py_ssize_t i=0;!deferred&&i<PyTuple_GET_SIZE(ssd);i++){
+  PyObject *row=PyTuple_GET_ITEM(ssd,i);v=PyTuple_Pack(2,PyTuple_GET_ITEM(row,1),PyTuple_GET_ITEM(row,2));
+  if(!v||PyDict_SetItem(lazyssd,PyTuple_GET_ITEM(row,0),v)<0)goto done;Py_CLEAR(v);
+ }
+ v=PyObject_GetAttrString(effect,"horizon");if(!v)goto done;double horizon=ready+PyFloat_AsDouble(v);Py_CLEAR(v);if(PyErr_Occurred())goto done;
+ v=PyObject_GetAttrString(f,"_horizon");if(!v)goto done;double old_horizon=PyFloat_AsDouble(v);Py_CLEAR(v);if(PyErr_Occurred())goto done;
+ if(horizon>old_horizon){v=PyFloat_FromDouble(horizon);if(!v||PyObject_SetAttrString(f,"_horizon",v)<0)goto done;Py_CLEAR(v);}
+ if(PyObject_SetAttrString(f,"_lazy_dirty",Py_True)<0)goto done;
+ if(!deferred){
+ v=PyObject_GetAttrString(f,"static_queue0_calls");if(!v)goto done;long long calls=PyLong_AsLongLong(v);Py_CLEAR(v);if(PyErr_Occurred())goto done;
+ v=PyLong_FromLongLong(calls+1);if(!v||PyObject_SetAttrString(f,"static_queue0_calls",v)<0)goto done;Py_CLEAR(v);
+ if(journal!=Py_None){v=Py_BuildValue("(Od)",effect,ready);if(!v||PyList_Append(journal,v)<0)goto done;Py_CLEAR(v);}
+ }
+ const int fields[]={LREAD,LWRITE,PREAD,PWRITE,WAIT,SERVICE};
+ for(Py_ssize_t i=0;i<PyTuple_GET_SIZE(recipes);i++){
+  PyObject *recipe=PyTuple_GET_ITEM(recipes,i),*key=PyTuple_GET_ITEM(recipe,0),*ids=PyTuple_GET_ITEM(recipe,1),*amounts=PyTuple_GET_ITEM(recipe,2);
+  PyObject *row=PyDict_GetItemWithError(rows,key),*members=PyDict_GetItemWithError(seen,key);
+  if(!row){
+   v=PyObject_CallFunctionObjArgs(rowfn,PyTuple_GET_ITEM(key,0),PyTuple_GET_ITEM(key,1),NULL);
+   if(!v||PyDict_SetItem(rows,key,v)<0)goto done;Py_CLEAR(v);row=PyDict_GetItemWithError(rows,key);
+   v=PySet_New(NULL);if(!v||PyDict_SetItem(seen,key,v)<0)goto done;Py_CLEAR(v);members=PyDict_GetItemWithError(seen,key);
+  }
+  if(!row||!members)goto done;
+  PyObject *outids=PyDict_GetItemWithError(row,nm[RIDS]);if(!outids)goto done;
+  for(Py_ssize_t j=0;j<PyTuple_GET_SIZE(ids);j++){
+   PyObject *id=PyTuple_GET_ITEM(ids,j);int has=PySet_Contains(members,id);if(has<0)goto done;
+   if(!has&&(PySet_Add(members,id)<0||PyList_Append(outids,id)<0))goto done;
+  }
+  for(int j=0;j<6;j++){
+   PyObject *amount=PyTuple_GET_ITEM(amounts,j),*n=PyLong_FromLongLong(count);if(!n)goto done;
+   v=PyNumber_Multiply(amount,n);Py_DECREF(n);if(!v||add_value(row,fields[j],v)<0)goto done;Py_CLEAR(v);
+  }
+ }
+ for(Py_ssize_t i=0;i<PyTuple_GET_SIZE(deltas);i++){
+  PyObject *pair=PyTuple_GET_ITEM(deltas,i),*key=PyTuple_GET_ITEM(pair,0),*amount=PyTuple_GET_ITEM(pair,1),*old=PyDict_GetItemWithError(stats,key);
+  if(!old)goto done;PyObject *n=PyLong_FromLongLong(count);if(!n)goto done;PyObject *scaled=PyNumber_Multiply(amount,n);Py_DECREF(n);if(!scaled)goto done;v=PyNumber_Add(old,scaled);Py_DECREF(scaled);if(!v||PyDict_SetItem(stats,key,v)<0)goto done;Py_CLEAR(v);
+ }
+ ret=PyFloat_FromDouble(ready+PyFloat_AsDouble(PyTuple_GET_ITEM(packet,3)));
+ done:
+ if(buffers>=4)PyBuffer_Release(&d);if(buffers>=3)PyBuffer_Release(&c);if(buffers>=2)PyBuffer_Release(&b);if(buffers>=1)PyBuffer_Release(&a);
+ Py_XDECREF(f);Py_XDECREF(af);Py_XDECREF(ai);Py_XDECREF(df);Py_XDECREF(di);Py_XDECREF(rows);Py_XDECREF(seen);Py_XDECREF(stats);Py_XDECREF(journal);Py_XDECREF(ssd);Py_XDECREF(lazyssd);Py_XDECREF(rowfn);Py_XDECREF(v);return ret;
+}
+
+
+static PyObject *direct_primary(PyObject *self, PyObject *args){
+ PyObject *m,*spec,*tensor;double ready,budget;unsigned long long rb,wb;
+ if(!PyArg_ParseTuple(args,"OOddOKK",&m,&spec,&ready,&budget,&tensor,&rb,&wb))return NULL;
+ if(!rb&&!wb)return PyFloat_FromDouble(ready+budget);
+ PyObject *f=PyObject_GetAttrString(m,"fabric"),*journal=NULL,*h=NULL,*af=NULL,*ai=NULL,*rows=NULL,*key=NULL,*row=NULL,*seen=NULL,*set=NULL,*v=NULL,*ret=NULL;
+ Py_buffer a={0},b={0};int buffers=0;
+ if(!f)goto done;
+ journal=PyObject_GetAttrString(f,"_journal");h=PyObject_GetAttrString(f,"_horizon");if(!journal||!h)goto done;
+ if(journal!=Py_None||ready<PyFloat_AsDouble(h)){Py_INCREF(Py_None);ret=Py_None;goto done;}
+ Py_ssize_t index=PyLong_AsSsize_t(PyTuple_GET_ITEM(spec,0));double bw=PyFloat_AsDouble(PyTuple_GET_ITEM(spec,1)),lat=PyFloat_AsDouble(PyTuple_GET_ITEM(spec,2));if(PyErr_Occurred())goto done;
+ double rd=rb?rb/bw+lat:0.,wd=wb?wb/bw+lat:0.;double end=(ready+rd)+wd;
+ af=PyObject_GetAttrString(f,"_acc_f");ai=PyObject_GetAttrString(f,"_acc_i");if(!af||!ai)goto done;
+ if(PyObject_GetBuffer(af,&a,PyBUF_C_CONTIGUOUS|PyBUF_WRITABLE)<0)goto done;buffers=1;
+ if(PyObject_GetBuffer(ai,&b,PyBUF_C_CONTIGUOUS|PyBUF_WRITABLE)<0)goto done;buffers=2;
+ if(index<0||a.itemsize!=8||b.itemsize!=8||2*index+1>=a.len/8||3*index+2>=b.len/8||bw<=0||lat<0){PyErr_SetString(PyExc_ValueError,"invalid primary resource geometry");goto done;}
+ ((double*)a.buf)[2*index]+=rd+wd;((double*)a.buf)[2*index+1]+=wb?rd:0.;
+ ((uint64_t*)b.buf)[3*index]+=rb+wb;((uint64_t*)b.buf)[3*index+1]+=rb+wb;((uint64_t*)b.buf)[3*index+2]+=(rb>0)+(wb>0);
+ v=PyFloat_FromDouble(end);if(!v||PyObject_SetAttrString(f,"_horizon",v)<0)goto done;Py_CLEAR(v);if(PyObject_SetAttrString(f,"_lazy_dirty",Py_True)<0)goto done;
+ rows=GET(m,ROWS);seen=GET(m,SEEN);key=PyTuple_Pack(2,PyTuple_GET_ITEM(spec,4),tensor);if(!rows||!seen||!key)goto done;
+ row=PyDict_GetItemWithError(rows,key);Py_XINCREF(row);set=PyDict_GetItemWithError(seen,key);Py_XINCREF(set);
+ if(!row){
+  PyObject *fn=PyObject_GetAttrString(m,"_new_resource_row");if(!fn)goto done;row=PyObject_CallFunctionObjArgs(fn,PyTuple_GET_ITEM(spec,4),tensor,NULL);Py_DECREF(fn);set=PySet_New(NULL);
+  if(!row||!set||PyDict_SetItem(rows,key,row)<0||PyDict_SetItem(seen,key,set)<0)goto done;
+ }
+ if(!set)goto done;
+ PyObject *resource=PyTuple_GET_ITEM(spec,3);int found=PySet_Contains(set,resource);if(found<0)goto done;
+ if(!found){PyObject *ids=PyDict_GetItemWithError(row,nm[RIDS]);if(!ids||PySet_Add(set,resource)<0||PyList_Append(ids,resource)<0)goto done;}
+ if(add_count(row,LREAD,rb)<0||add_count(row,PREAD,rb)<0||add_count(row,LWRITE,wb)<0||add_count(row,PWRITE,wb)<0)goto done;
+ v=PyFloat_FromDouble(wb?rd:0.);if(!v||add_value(row,WAIT,v)<0)goto done;Py_CLEAR(v);v=PyFloat_FromDouble(rd+wd);if(!v||add_value(row,SERVICE,v)<0)goto done;Py_CLEAR(v);
+ ret=PyFloat_FromDouble(end>ready+budget?end:ready+budget);
+ done:if(buffers>=2)PyBuffer_Release(&b);if(buffers>=1)PyBuffer_Release(&a);Py_XDECREF(f);Py_XDECREF(journal);Py_XDECREF(h);Py_XDECREF(af);Py_XDECREF(ai);Py_XDECREF(rows);Py_XDECREF(key);Py_XDECREF(row);Py_XDECREF(seen);Py_XDECREF(set);Py_XDECREF(v);return ret;
+}
+
+static PyMethodDef methods[]={{"direct_primary",direct_primary,METH_VARARGS,"Exact idle one-bus read/write service, no shape memo needed."},{"replay_service_packet",replay_service_packet,METH_VARARGS,"Replay an exact idle transfer and its merged counters."},{"uniform_topk",uniform_topk,METH_VARARGS,"Bit-identical counter-based top-k without temporary per-choice arrays."},{"consume_primary",consume_primary,METH_VARARGS,"Cached exact primary service and counters without per-access Python objects."},{"record_reservations",record,METH_VARARGS,"Ordered exact counter updates."},{"expert_waves",expert_waves,METH_VARARGS,"Select immutable expert descriptors."},{"cache_phases",cache_phases,METH_VARARGS,"Bulk ordered cache phases; timing is processed by reference fabric."},{"resident_kv_reads",kv_reads,METH_VARARGS,"Resident-only read scan; miss returns None before mutation."},{NULL,NULL,0,NULL}};
 static struct PyModuleDef module={PyModuleDef_HEAD_INIT,"_cpu_kernels",NULL,-1,methods};
 PyMODINIT_FUNC PyInit__cpu_kernels(void){for(int i=0;i<NAMES;i++){nm[i]=PyUnicode_InternFromString(ns[i]);if(!nm[i])return NULL;}read_s=PyUnicode_InternFromString("read");write_s=PyUnicode_InternFromString("write");expert_s=PyUnicode_InternFromString("expert_weights");kv_s=PyUnicode_InternFromString("kv_cache");if(!read_s||!write_s||!expert_s||!kv_s)return NULL;return PyModule_Create(&module);}

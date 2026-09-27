@@ -400,6 +400,10 @@ class HbfSramMemorySystem:
         self._cpu_cache_batches = 0
         self._cpu_kv_batches = 0
         self._cpu_record_calls = 0
+        self._service_packets = None
+        if self._cpu_kernels is not None and os.environ.get("TOKENSIM_CPU_SERVICE_PACKETS", "0") == "1":
+            from TokenSim.hardware.cpu_service_packets import ServicePackets
+            self._service_packets = ServicePackets(self)
 
 
     def _record_near_occupancy(self, changed_stack: int | None = None) -> None:
@@ -683,6 +687,9 @@ class HbfSramMemorySystem:
         }
 
     def _reset_step_resources(self) -> None:
+        packets = getattr(self, "_service_packets", None)
+        if packets is not None:
+            packets.flush()
         self._step_resources = {}
         self._step_resource_seen = {}
 
@@ -841,6 +848,11 @@ class HbfSramMemorySystem:
                   tensor_class: str, physical_media_bytes: int | None = None) -> float:
         if bytes_ == 0:
             return ready_s
+        if self._service_packets is not None:
+            end = self._service_packets.replay(
+                ((stack, direction, bytes_, None, physical_media_bytes),), (tensor_class,), ready_s)
+            if end is not None:
+                return end
         transfer = self.fabric.transfer(stack=stack, direction=direction,
                                         logical_bytes=bytes_, ready_s=ready_s,
                                         physical_media_bytes=physical_media_bytes,
@@ -920,6 +932,7 @@ class HbfSramMemorySystem:
 
     def _wave_cache_phase(
         self, tiles: tuple[tuple[int, tuple, int], ...], tensor_class: str,
+        *, count_weights: bool = True,
     ) -> tuple[list[tuple[int, str, int]], list[tuple[int, str, int]], list[str]]:
         """Cache admission and logical counters of one weight wave."""
         writes: list[tuple[int, str, int]] = []
@@ -927,8 +940,9 @@ class HbfSramMemorySystem:
         reads: list[tuple[int, str, int]] = []
         stats = self.stats
         for stack, key, bytes_ in tiles:
-            stats["logical_weight_read_bytes"] += bytes_
-            if tensor_class == "expert_weights":
+            if count_weights:
+                stats["logical_weight_read_bytes"] += bytes_
+            if count_weights and tensor_class == "expert_weights":
                 stats["logical_expert_weight_read_bytes"] += bytes_
             cache = self.caches[stack]
             if cache.touch(key):
@@ -954,6 +968,16 @@ class HbfSramMemorySystem:
         media stacks cannot each claim an independent 8 TB/s GPU feed.
         """
         cursor = ready_s
+        if self._service_packets is not None:
+            if writes:
+                end = self._service_packets.replay(writes, write_classes, cursor)
+                if end is not None:
+                    cursor = end
+                    writes = ()
+            if not writes and reads:
+                end = self._service_packets.replay(reads, (tensor_class,) * len(reads), cursor)
+                if end is not None:
+                    return end
         if writes:
             transfers = self.fabric.transfer_many(
                 [(stack, direction, amount, ready_s) for stack, direction, amount in writes],
@@ -965,6 +989,10 @@ class HbfSramMemorySystem:
                 self.stats["h2f_write_bytes"] += transfer.logical_bytes
             cursor = max(cursor, *(transfer.completion_s for transfer in transfers))
         if reads:
+            if self._service_packets is not None:
+                end = self._service_packets.replay(reads, (tensor_class,) * len(reads), cursor)
+                if end is not None:
+                    return end
             transfers = self.fabric.transfer_many([
                 (stack, direction, amount, cursor) for stack, direction, amount in reads
             ], aggregate=True)
@@ -1033,6 +1061,8 @@ class HbfSramMemorySystem:
                 cursor = self._execute_wave_unit(reads, tensor_class, consume, cursor)
             return cursor
         fabric = self.fabric
+        if self._service_packets is not None:
+            self._service_packets.flush()
         start = cursor
         stats_before = dict(self.stats)
         step_rows, step_seen = self._step_resources, self._step_resource_seen
@@ -1041,6 +1071,8 @@ class HbfSramMemorySystem:
         try:
             end = self._execute_wave_unit(reads, tensor_class, consume, cursor)
         finally:
+            if self._service_packets is not None:
+                self._service_packets.flush()
             journal = fabric._journal
             fabric._journal = None
             unit_rows = self._step_resources
@@ -1069,7 +1101,7 @@ class HbfSramMemorySystem:
                 stats[name] = value + rest * (value - stats_before[name])
         return end + rest * period
 
-    def _run_wave_units(self, units, cursor: float) -> float:
+    def _run_wave_units(self, units, cursor: float, *, count_weights: bool = True) -> float:
         """Fetch-and-consume weight waves in order.
 
         Each unit is (tiles, fetch tensor class, consume) with consume either
@@ -1080,7 +1112,8 @@ class HbfSramMemorySystem:
         """
         if not self._periodic_enabled:
             for tiles, tensor_class, consume in units:
-                cursor = self._fetch_weight_wave(tiles, cursor, tensor_class=tensor_class)
+                reads, writes, classes = self._wave_cache_phase(tiles, tensor_class, count_weights=count_weights)
+                cursor = self._wave_fabric_phase(reads, writes, classes, cursor, tensor_class)
                 if consume is not None:
                     budget_s, consume_class, read_bytes = consume
                     cursor = self._consume_phase(
@@ -1090,14 +1123,14 @@ class HbfSramMemorySystem:
         phases = None
         if (self._cpu_kernels is not None and len(units) >= 4
                 and all(cache.on_entry_change is None for cache in self.caches)):
-            phases = self._cpu_kernels.cache_phases(self, units)
+            phases = self._cpu_kernels.cache_phases(self, units, count_weights)
             self._cpu_cache_batches += 1
         run_signature = None
         run_unit = None
         run_count = 0
         for unit_index, (tiles, tensor_class, consume) in enumerate(units):
             reads, writes, write_classes = (phases[unit_index] if phases is not None
-                                           else self._wave_cache_phase(tiles, tensor_class))
+                                           else self._wave_cache_phase(tiles, tensor_class, count_weights=count_weights))
             if not writes:
                 signature = (tuple((stack, amount) for stack, _, amount in reads),
                              tensor_class, consume)
@@ -1235,6 +1268,9 @@ class HbfSramMemorySystem:
         head_budget: float, tile_count: int,
         step_remote_read_before: int, step_remote_write_before: int,
     ) -> dict[str, Any]:
+        if self._service_packets is not None:
+            self._service_packets.flush()
+
         self.fabric.materialize()
         exposed = max(0.0, cursor - start_s - baseline_latency_s)
         self.stats["exposed_stall_s"] += exposed

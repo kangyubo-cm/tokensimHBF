@@ -1,0 +1,26 @@
+[
+  {
+    "model": "M1",
+    "arch": "A2",
+    "requests": 12,
+    "serial_wall_s": 30.433391948987264,
+    "parallel_wall_s": 16.9598713570158,
+    "wall_speedup": 1.7944353060436313,
+    "science_pass": true,
+    "errors": [],
+    "host": "local WSL CPUs 0,2,4,6 with existing background simulations; initialization included",
+    "scope": "non-formal 12 complete synthetic requests; not full trace speed guarantee"
+  },
+  {
+    "model": "M3",
+    "arch": "A3",
+    "requests": 12,
+    "serial_wall_s": 7.277525142999366,
+    "parallel_wall_s": 5.876466192974476,
+    "wall_speedup": 1.2384186182675407,
+    "science_pass": true,
+    "errors": [],
+    "host": "local WSL CPUs 0,2,4,6 with existing background simulations; initialization included",
+    "scope": "non-formal 12 complete synthetic requests; not full trace speed guarantee"
+  }
+]

@@ -565,6 +565,9 @@ class MemoryFabric:
         self._lazy_dirty = True
 
     def materialize(self) -> None:
+        callback = getattr(self, "_before_materialize", None)
+        if callback is not None:
+            callback()
         if not self.lazy or not self._lazy_dirty:
             return
         horizon = self._horizon
