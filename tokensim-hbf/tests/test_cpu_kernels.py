@@ -79,4 +79,18 @@ class NativeCPUEquivalence(unittest.TestCase):
         m=self.make(True);layer=m.model.layer_mixers.index(FULL);before=self.state(m)
         result=native.resident_kv_reads(m,4,layer,0,2048,m.kv_tile_tokens,float(m.kv_bytes_per_token_layer),0.,.1,float(2049*m.kv_bytes_per_token_layer))
         self.assertIsNone(result);self.compare(before,self.state(m))
+    def test_native_routing_is_bit_identical_including_collisions(self):
+        import numpy as np
+        from TokenSim.moe.routing import _uniform_topk_picks
+        rng=np.random.default_rng(42)
+        for shape in [(0,5),(3,7),(257,4)]:
+            base=rng.integers(0,2**64-1,size=shape,dtype=np.uint64)
+            for experts,top in [(7,6),(16,8),(256,8),(64,1)]:
+                out=np.empty((*shape,top),dtype=np.int64);native.uniform_topk(base,experts,top,out)
+                expected=np.stack(_uniform_topk_picks(base,experts,top),axis=-1).astype(np.int64)
+                np.testing.assert_array_equal(out,expected)
+    def test_embedding_seed_cache_keeps_prompt_and_decode_identity(self):
+        a=self.make(False);b=self.make(True);req=Request(17,80,96,block_size=16)
+        req.hash_ids=[1,4,9,16,25];req.output_hash_ids=[1,4,9,16,25,36]
+        for position in range(176):self.assertEqual(a._synthetic_embedding_row(req,position),b._synthetic_embedding_row(req,position))
 if __name__=='__main__':unittest.main()

@@ -742,7 +742,16 @@ class HbfSramMemorySystem:
             block_identity = f"output:{req.output_hash_ids[out_index]}"
         else:
             block_identity = f"request:{req.id}:block:{block_index}"
-        seed = int.from_bytes(hashlib.sha256(block_identity.encode()).digest()[:8], "big")
+        if self._cpu_layouts_enabled:
+            from TokenSim.hardware.cpu_layouts import embedding_seed
+            if block_identity.startswith("prompt:"):
+                seed = embedding_seed("prompt", block_identity[7:])
+            elif block_identity.startswith("output:"):
+                seed = embedding_seed("output", block_identity[7:])
+            else:
+                seed = embedding_seed("request", str(req.id), block_index)
+        else:
+            seed = int.from_bytes(hashlib.sha256(block_identity.encode()).digest()[:8], "big")
         return self._splitmix64(seed ^ offset ^ self.profile.embedding_seed) % self.model.vocab_size
 
     def _embedding_accesses(

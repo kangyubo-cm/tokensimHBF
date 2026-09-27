@@ -15,6 +15,15 @@ def run(case_file,output,repo,smoke=False):
     atomic(output/'case.json',case);atomic(output/'status.json',{'state':'running','started_utc':utc(),'pid':os.getpid(),'case_id':case['case_id']})
     try:
         if subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()!=case['code']['commit']:raise ValueError('code commit mismatch')
+        acceleration=case['runtime'].get('cpu_acceleration',{})
+        enabled=bool(acceleration.get('enabled',False))
+        os.environ['TOKENSIM_CPU_LAYOUTS']='1' if enabled else '0'
+        os.environ['TOKENSIM_CPU_KERNELS']='1' if enabled else '0'
+        if enabled:
+            if case['model']['id'] not in ['M1','M3']:raise ValueError('native campaign scope is M1/M3')
+            if sha(acceleration['binary_file'])!=acceleration['binary_sha256']:raise ValueError('native CPU binary mismatch')
+            if sha(repo/'tokensim-hbf/TokenSim/hardware/_cpu_kernels.c')!=acceleration['source_sha256']:raise ValueError('native CPU source mismatch')
+
         if sha(case['trace']['plan_file'])!=case['trace']['plan_sha256']:raise ValueError('plan mismatch')
         if case['model']['id'] not in ['M1','M2','M3','M4','M5','M6'] or case['architecture']['id'] not in ['A1','A2','A3']:raise ValueError('case outside authorized P1')
         if case['serving']['prefix_cache'] or case['serving']['target_qps_node']!=4:raise ValueError('incorrect prefix/QPS')
@@ -60,6 +69,7 @@ def run(case_file,output,repo,smoke=False):
                     'fabric':{'mode':'original_exact_bulk_idle_memo_static_queue0','queue0_calls':fabric.static_queue0_calls,
                         'barrier_wait_s':fabric.static_queue0_barrier_wait_s,'memo_entries':len(fabric._effects),'memo_limit':fabric._effect_limit,
                         'idle_template_hits':fabric.template_hit_count,'idle_template_misses':fabric.template_miss_count,'periodic_units':fabric.periodic_unit_count},
+                    'cpu_implementation':{'native_enabled':mem._cpu_kernels is not None,'layout_enabled':mem._cpu_layouts_enabled,'cache_batches':mem._cpu_cache_batches,'resident_kv_batches':mem._cpu_kv_batches},
                     'cache_removals':sum(c.removed_entries for c in mem.caches),'cache_removed_bytes':sum(c.removed_bytes for c in mem.caches)})
             totals={}
             for w in workers:
@@ -74,7 +84,8 @@ def run(case_file,output,repo,smoke=False):
             if forbidden:raise RuntimeError('phase2 modules imported:'+str(forbidden))
             threads=int(next(x.split()[1] for x in Path('/proc/self/status').read_text().splitlines() if x.startswith('Threads:')))
             if threads!=1:raise RuntimeError(f'worker has {threads} threads')
-            result.update(requests=request_count,input_tokens=sum(prefill_lens),output_tokens=sum(decode_lens),virtual_duration_s=duration,
+            if enabled and not all(w['cpu_implementation']['native_enabled'] and w['cpu_implementation']['layout_enabled'] for w in workers):raise RuntimeError('requested native acceleration not active')
+            result.update(cpu_acceleration=acceleration,requests=request_count,input_tokens=sum(prefill_lens),output_tokens=sum(decode_lens),virtual_duration_s=duration,
                           simulation_wall_s=simulator_wall_time,workers=workers,node_counter_sum=totals,
                           gc={'latency':None,'reclamation':'not_modeled/accounting_only','gc_waf':None,'wear_lifetime':None,'physical_NAND_invalidations':None},
                           storage={'backing':'ssd' if case['architecture']['id']=='A1' else 'hbf','physical_page_counter_scope':'page-rounded SSD interface IO; NAND internals not_modeled' if case['architecture']['id']=='A1' else 'HBF page accounting'},
