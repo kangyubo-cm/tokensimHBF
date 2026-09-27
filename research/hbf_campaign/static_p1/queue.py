@@ -1,5 +1,5 @@
 """Persistent campaign queue, including explicit user scope amendments."""
-import argparse,fcntl,json,os,subprocess,sys,time,shutil,statistics
+import argparse,fcntl,json,os,subprocess,sys,time,shutil,statistics,datetime
 from collections import Counter
 from pathlib import Path
 from .common import read,atomic,sha,utc
@@ -129,6 +129,24 @@ def apply_priority_cpu_plan(manifest,state,amendment):
         except (ProcessLookupError,FileNotFoundError):pass
     state['host_cpu_priority']={'priority_models':policy['priority_models'],'max_priority_physical_cores':policy['max_priority_physical_cores'],'applied_running_workers':applied,'rule':'disjoint physical-core pools; unused priority cores return to other cases'}
 
+def mature_reservations(state,policy):
+    if not policy:return False
+    now=datetime.datetime.now(datetime.timezone.utc);changed=False
+    for e in state['entries'].values():
+        if e['state']!='running' or not e.get('pid') or not e.get('started_utc'):continue
+        age=(now-datetime.datetime.fromisoformat(e['started_utc'])).total_seconds()
+        progress=Path(e['output'])/'progress.json'
+        if age<policy.get('min_age_s',900) or not progress.exists() or time.time()-progress.stat().st_mtime>policy.get('progress_max_age_s',90):continue
+        try:
+            process=Path('/proc')/str(e['pid'])
+            if e['case_id'] not in (process/'cmdline').read_text():continue
+            peak=int(next(x.split()[1] for x in (process/'status').read_text().splitlines() if x.startswith('VmHWM:')))/(1<<20)
+        except (OSError,StopIteration):continue
+        reserve=max(policy.get('min_gib',1),peak*policy.get('factor',1.25))
+        if abs(reserve-float(e.get('initial_reservation_gib',3)))>1e-6:
+            e['initial_reservation_gib']=reserve;e['reservation_measurement']={'utc':now.isoformat(),'peak_rss_gib':peak,'basis':'mature VmHWM plus headroom; current RSS also enforced'};changed=True
+    return changed
+
 def main(root):
     root=Path(root).resolve();manifest=read(root/'manifest.json');repo=Path(manifest['repo'])
     lock=(root/'dispatcher.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -148,6 +166,7 @@ def main(root):
         atomic(root/'progress.json',{'stage':state['stage'],'counts':counts,'updated_utc':utc(),'resource':state.get('resource'),'warnings':state.get('warnings',[]),'host_cpu_priority':state.get('host_cpu_priority'),'formal_first_batch_size':sum(c['batch']==1 for c in selected_cases(manifest,'formal_active',amendment)) if amendment else 32,'followup_size':16,'ssd_case_count':sum(c['batch']==3 for c in manifest['cases']),'active_case_count':len(amendment['active_case_ids']) if amendment else 48,'excluded_models':amendment['excluded_models'] if amendment else []})
     while True:
         state['warnings']=[]
+        if mature_reservations(state,(amendment or {}).get('mature_reservations')):persist()
         apply_priority_cpu_plan(manifest,state,amendment)
         if sync_external(root,manifest,amendment,state):persist()
         for key,e in list(state['entries'].items()):

@@ -1,6 +1,6 @@
 import unittest,tempfile,json,hashlib
 from pathlib import Path
-from .queue import selected_cases,case_phase,selected_entries,add_manifests,initial_reservation_bytes,sync_external,priority_cpu_plan
+from .queue import selected_cases,case_phase,selected_entries,add_manifests,initial_reservation_bytes,sync_external,priority_cpu_plan,mature_reservations
 class ScopeTests(unittest.TestCase):
     def setUp(self):
         self.cases=[{'case_id':model+'-'+str(i),'model':model,'batch':1 if model in ['M1','M2','M3','M4'] else 2} for model in ['M1','M2','M3','M4','M5','M6'] for i in range(8)]
@@ -69,4 +69,8 @@ class ScopeTests(unittest.TestCase):
         amended={**self.amend,'excluded_case_ids':[old['case_id']],'active_case_ids':active,'priority_case_ids':active}
         selected=selected_cases(manifest,'formal_active',amended)
         self.assertEqual(len(selected),40);self.assertNotIn(old['case_id'],{c['case_id'] for c in selected});self.assertIn(replacement,selected)
+    def test_mature_reservation_never_reduces_an_unobserved_worker(self):
+        state={'entries':{'x':{'state':'running','pid':999999999,'started_utc':'2026-01-01T00:00:00+00:00','output':'/nonexistent','initial_reservation_gib':3}}}
+        self.assertFalse(mature_reservations(state,{'min_age_s':900}))
+        self.assertEqual(state['entries']['x']['initial_reservation_gib'],3)
 if __name__=='__main__':unittest.main()
