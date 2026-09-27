@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import random
+import os
 import math
 import hashlib
 import numpy as np
@@ -139,9 +140,14 @@ class StepRouteTable:
                                dtype=np.uint64)
         base = (np.uint64(int(seed) & _MASK64)
                 ^ rid[:, None] ^ layer_terms[None, :] ^ position_terms[:, None])
-        self.picks = np.stack(
-            _uniform_topk_picks(base, self.experts, self.top_k), axis=-1
-        ).astype(np.int64)
+        if os.environ.get("TOKENSIM_CPU_KERNELS", "0") == "1":
+            from TokenSim.hardware import _cpu_kernels
+            self.picks = np.empty((*base.shape, self.top_k), dtype=np.int64)
+            _cpu_kernels.uniform_topk(base, self.experts, self.top_k, self.picks)
+        else:
+            self.picks = np.stack(
+                _uniform_topk_picks(base, self.experts, self.top_k), axis=-1
+            ).astype(np.int64)
 
     def _slice(self, request_id: int, start: int, count: int, layer: int):
         column = self.layer_column.get(int(layer))

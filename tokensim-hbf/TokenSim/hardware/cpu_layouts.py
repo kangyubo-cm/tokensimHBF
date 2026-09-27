@@ -19,3 +19,9 @@ def fixed_layout(signature,stacks):
             stages[stage]=(total,tuple(waves))
         result.append(MappingProxyType(stages))
     return tuple(result)
+
+@lru_cache(maxsize=16384)
+def embedding_seed(kind, identity, block=0):
+    import hashlib
+    text = f"request:{identity}:block:{block}" if kind == "request" else f"{kind}:{identity}"
+    return int.from_bytes(hashlib.sha256(text.encode()).digest()[:8], "big")

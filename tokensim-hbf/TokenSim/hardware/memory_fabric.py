@@ -1078,7 +1078,7 @@ class MemoryFabric:
         return tuple(result)
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class CacheEntry:
     key: Hashable
     bytes: int
