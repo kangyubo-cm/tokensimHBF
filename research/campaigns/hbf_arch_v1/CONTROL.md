@@ -1,3 +1,9 @@
+## 2026-09-27 最新：server48，新增M5 SSD四项
+
+用户明确server再加4线程运行M5 SSD四trace，target_workers=48。原44 PID/输出保持，本机4核和原HBF8任务分工不变。SSD M6四项继续等待，有效范围60。成熟worker依据VmHWM+25%更新占位，RAM192GiB/hostfree48GiB/disk20GiB不变。
+
+---
+
 ## 2026-09-27 最新：server44＋本机4核，仅原HBF待跑8交本机
 
 原32仍运行。已增加M1/M3/M4的SSD12，服务器现44；用户明确本机只承接原HBF M5/M6×A2/A3×coder/thinking8。新增SSD中M5/M6的8仍在server排队。全局60范围不变，execution_hosts防重复派发。local_hbf8_v1本机队列现4个M5运行、4个M6按RAM等待；affinity0,2,4,6，预算16GiB，M6按12GiB初始占位。结果自动上传server独立复核，无GPT轮询。controllercf3552d，科学worker99a65e23/SSD4db0102不变。

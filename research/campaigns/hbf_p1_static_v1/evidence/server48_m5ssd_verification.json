@@ -1,0 +1,86 @@
+{
+  "utc": "2026-09-27T06:00:11.113221+00:00",
+  "progress": {
+    "stage": "formal_active",
+    "counts": {
+      "smoke": {
+        "reviewed": 8
+      },
+      "formal32": {
+        "running": 24,
+        "cancelled_by_user": 8
+      },
+      "followup16": {
+        "running": 8,
+        "running_external": 4,
+        "assigned_local": 4
+      },
+      "ssd20": {
+        "running": 16
+      }
+    },
+    "updated_utc": "2026-09-27T06:00:09.575057+00:00",
+    "resource": {
+      "running": 48,
+      "mem_available_gib": 93.04875183105469,
+      "disk_free_gib": 80.41710662841797,
+      "worker_reserved_gib": 173.11879062652588
+    },
+    "warnings": [],
+    "formal_first_batch_size": 24,
+    "followup_size": 16,
+    "ssd_case_count": 20,
+    "active_case_count": 60,
+    "excluded_models": [
+      "M2"
+    ]
+  },
+  "preserved_original_pids": 44,
+  "M5_SSD": [
+    {
+      "case_id": "static-p1-m5-a1-tracea-b200-off-q4",
+      "pid": 4033379,
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "threads": "1",
+      "rss_gib": 1.4491081237792969,
+      "steps": 71,
+      "tokens": 261
+    },
+    {
+      "case_id": "static-p1-m5-a1-traceb-b200-off-q4",
+      "pid": 4033380,
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "threads": "1",
+      "rss_gib": 2.2715530395507812,
+      "steps": 0,
+      "tokens": 0
+    },
+    {
+      "case_id": "static-p1-m5-a1-coder-b200-off-q4",
+      "pid": 4033381,
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "threads": "1",
+      "rss_gib": 3.4513816833496094,
+      "steps": 48,
+      "tokens": 139
+    },
+    {
+      "case_id": "static-p1-m5-a1-thinking-b200-off-q4",
+      "pid": 4033382,
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "threads": "1",
+      "rss_gib": 0.8519363403320312,
+      "steps": 16,
+      "tokens": 180
+    }
+  ],
+  "service": "active"
+}

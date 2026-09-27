@@ -1,6 +1,6 @@
 {
   "campaign": "hbf_arch_v1",
-  "status": "static_p1_server44_local4_running",
+  "status": "static_p1_server48_local4_running",
   "baseline_commit": "e0f7390a8fce93c75f25be9cb8bd11b20f480558",
   "plan_version": "1.3",
   "prefix_off_first": true,
@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Automatic global60: server44, local only original HBF M5/M6 pending8, local max4 CPUs with RAM admission; SSD M5/M6 eight remain server. Do not duplicate or restart running cases.",
+  "next_action": "Automatic global60: server48 includes M5 SSD4 newly admitted; local original HBF8 with max4 CPUs; M6 SSD4 remain server queued. Preserve running cases.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -28,7 +28,7 @@
     "memory_total_bytes": 252995837952,
     "memory_available_bytes": 97763938304,
     "disk_available_bytes": 95969644544,
-    "target_workers": 44,
+    "target_workers": 48,
     "memory_budget_bytes": 192000000000,
     "disk_note": "Current /home free disk from session2 restart receipt; unlike historical /mnt free space",
     "last_observed_worker_rss_bytes": 146808483840,
@@ -1834,12 +1834,12 @@
   ],
   "controller_commit": "cf3552dbe71fb5e18df6513a53773fcbe0a27799",
   "current_execution_snapshot": {
-    "utc": "2026-09-27T05:49:28Z",
+    "utc": "2026-09-27T06:00:11.113221+00:00",
     "active_scope": 60,
-    "server_running": 44,
+    "server_running": 48,
     "local_running": 4,
     "local_waiting": 4,
-    "server_waiting": 8,
+    "server_waiting": 4,
     "cancelled_M2": 8,
     "failures": 0
   },

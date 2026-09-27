@@ -1,3 +1,8 @@
+# Current: server48 + local max4 (2026-09-27)
+Latest user explicitly adds4serverthreads forM5 SSDfourtraces. target48; original44PIDs/outputspreserved, M5A1traceA/traceB/coder/thinking admittedahead ofM6SSD4. LocalONLYoriginalHBF M5/M6 A2/A3coder/thinking8 remains, max4CPU. Global60 unchanged. No code/scientific changes; controllercf3552d, worker99a/4db. RAM192/hostfree48/disk20 unchanged; mature>=900s withfresh<90s progress reserves measuredVmHWM*1.25, dynamicRSS*1.25 stillenforced. Fournewreserve3GiBeach. Afterreservationupdate171.74GiB,hostavailable101GiB. Backupserver amendments/server48_m5ssd_20260927T055839Z. Nextverifyactual48 andfourM5SSD1thread/unchanged44, thenprogramcontinueswithoutGPTpolling.
+
+--- Prior checkpoint history ---
+
 # Current: server44 + local4 contribution (2026-09-27)
 Latest user: run new SSD M1/M3/M4×fourtrace12 alongside original32 (44server workers). Original32stillrunning. Clarification answered explicitly: local4cores ONLY originalHBF M5/M6 A2/A3 coder/thinking8; NOT the newSSD M5/M6eight. Global60 unchanged; server44running,local4M5running+4M6waiting,server8SSD(M5/M6)waiting.
 Servercontrollercf3552d,exclusiveexecution_hosts assignments prevent duplicates. Localroot/home/kyb/HBFidea/session2/results/local_hbf8_v1, hbf-local-hbf8.service and hbf-local-export.service; max4singlethread CPUaffinity0,2,4,6. Localbudget16GiB/hostfree4GiB; M5reserve4GiB, M6reserve12GiB because observedserverM6uses6–8GiB, so M6 concurrency mayfallto1. No WSLglobalchanges.
@@ -33,3 +38,5 @@ Local user entry D:/HBFidea/自动实验/原P1静态32加16/查看进度.cmd. Fi
 2026-09-27 04:42UTC verification:32 running = original24 exact PIDs retained +8 new M5/M6(each4);8M2 cancelled_by_user;8 further M5/M6 queued. Allnewworkers1OSthread, no failure/resource warning. Queue formal_active effective40, no M2 restart; scientific workercommit99a65e23 retained. Evidence drop_m2_replace_verification.json. Scope switch complete; next only genuine failure or requested progress check, do not repeat verification.
 
 2026-09-27 04:58UTC verified:serviceactive,scope60,32originalPIDs/outputspreserved,20SSDqueued,8priorHBFstillqueued,totalpending28,0failures,0resourcewarnings. All20configurationchecks passed. Controller/scientificversion4db0102forSSD; existing99a65e23workersunchanged. Verificationevidence ssd20_append_verification.json. Thisappendtaskiscomplete; programcontinueswithoutGPTpolling.
+
+2026-09-27 06:00UTC verified: server48actualrunning, newM5SSD4all1OSthread/noerrors, original44exactPIDs/outputspreserved; local4running unchanged. Serveravailable93GiB,reserved173.12GiB,nowarnings. This4workeradditioncomplete; retainautomaticqueue, noextraGPTheartbeat.
