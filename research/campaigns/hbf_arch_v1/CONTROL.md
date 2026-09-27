@@ -1,3 +1,9 @@
+## 2026-09-27 最新：server44＋本机4核，仅原HBF待跑8交本机
+
+原32仍运行。已增加M1/M3/M4的SSD12，服务器现44；用户明确本机只承接原HBF M5/M6×A2/A3×coder/thinking8。新增SSD中M5/M6的8仍在server排队。全局60范围不变，execution_hosts防重复派发。local_hbf8_v1本机队列现4个M5运行、4个M6按RAM等待；affinity0,2,4,6，预算16GiB，M6按12GiB初始占位。结果自动上传server独立复核，无GPT轮询。controllercf3552d，科学worker99a65e23/SSD4db0102不变。
+
+---
+
 ## 2026-09-27 最新：追加A1 SSD20项，有效60
 
 用户授权M1/M3/M4/M5/M6×GPU-HBM-PCIe SSD×四完整trace，共20个对照。原40优先，新增20排队等待空位；总并发32。原worker99a65e23继续，新增SSD与控制器4db0102，模拟核心一致，只有A1运行入口/记录和追加队列改动。原manifest48冻结，queue_override引用独立SSD20 manifest；M2仍排除。配置20项核对、8项SSD测试、5项队列测试通过。
