@@ -1,0 +1,460 @@
+{
+  "utc": "2026-09-27T04:58:44.669690+00:00",
+  "service": "active",
+  "progress": {
+    "stage": "formal_active",
+    "counts": {
+      "smoke": {
+        "reviewed": 8
+      },
+      "formal32": {
+        "running": 24,
+        "cancelled_by_user": 8
+      },
+      "followup16": {
+        "running": 8
+      },
+      "ssd20": {}
+    },
+    "updated_utc": "2026-09-27T04:58:40.383957+00:00",
+    "resource": {
+      "running": 32,
+      "mem_available_gib": 145.07802963256836,
+      "disk_free_gib": 80.52247619628906,
+      "worker_reserved_gib": 117.53516674041748
+    },
+    "warnings": [],
+    "formal_first_batch_size": 24,
+    "followup_size": 16,
+    "ssd_case_count": 20,
+    "active_case_count": 60,
+    "excluded_models": [
+      "M2"
+    ]
+  },
+  "preserved_running_pids": 32,
+  "ssd_pending": 20,
+  "pending_ids": [
+    "static-p1-m1-a1-tracea-b200-off-q4",
+    "static-p1-m1-a1-traceb-b200-off-q4",
+    "static-p1-m1-a1-coder-b200-off-q4",
+    "static-p1-m1-a1-thinking-b200-off-q4",
+    "static-p1-m3-a1-tracea-b200-off-q4",
+    "static-p1-m3-a1-traceb-b200-off-q4",
+    "static-p1-m3-a1-coder-b200-off-q4",
+    "static-p1-m3-a1-thinking-b200-off-q4",
+    "static-p1-m4-a1-tracea-b200-off-q4",
+    "static-p1-m4-a1-traceb-b200-off-q4",
+    "static-p1-m4-a1-coder-b200-off-q4",
+    "static-p1-m4-a1-thinking-b200-off-q4",
+    "static-p1-m5-a1-tracea-b200-off-q4",
+    "static-p1-m5-a1-traceb-b200-off-q4",
+    "static-p1-m5-a1-coder-b200-off-q4",
+    "static-p1-m5-a1-thinking-b200-off-q4",
+    "static-p1-m6-a1-tracea-b200-off-q4",
+    "static-p1-m6-a1-traceb-b200-off-q4",
+    "static-p1-m6-a1-coder-b200-off-q4",
+    "static-p1-m6-a1-thinking-b200-off-q4"
+  ],
+  "configuration_checks": {
+    "passed": true,
+    "case_count": 20,
+    "checks": [
+      {
+        "case_id": "static-p1-m1-a1-tracea-b200-off-q4",
+        "paired_case_id": "static-p1-m1-a3-tracea-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3"
+      },
+      {
+        "case_id": "static-p1-m1-a1-traceb-b200-off-q4",
+        "paired_case_id": "static-p1-m1-a3-traceb-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c"
+      },
+      {
+        "case_id": "static-p1-m1-a1-coder-b200-off-q4",
+        "paired_case_id": "static-p1-m1-a3-coder-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b"
+      },
+      {
+        "case_id": "static-p1-m1-a1-thinking-b200-off-q4",
+        "paired_case_id": "static-p1-m1-a3-thinking-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593"
+      },
+      {
+        "case_id": "static-p1-m3-a1-tracea-b200-off-q4",
+        "paired_case_id": "static-p1-m3-a3-tracea-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3"
+      },
+      {
+        "case_id": "static-p1-m3-a1-traceb-b200-off-q4",
+        "paired_case_id": "static-p1-m3-a3-traceb-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c"
+      },
+      {
+        "case_id": "static-p1-m3-a1-coder-b200-off-q4",
+        "paired_case_id": "static-p1-m3-a3-coder-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b"
+      },
+      {
+        "case_id": "static-p1-m3-a1-thinking-b200-off-q4",
+        "paired_case_id": "static-p1-m3-a3-thinking-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593"
+      },
+      {
+        "case_id": "static-p1-m4-a1-tracea-b200-off-q4",
+        "paired_case_id": "static-p1-m4-a3-tracea-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3"
+      },
+      {
+        "case_id": "static-p1-m4-a1-traceb-b200-off-q4",
+        "paired_case_id": "static-p1-m4-a3-traceb-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c"
+      },
+      {
+        "case_id": "static-p1-m4-a1-coder-b200-off-q4",
+        "paired_case_id": "static-p1-m4-a3-coder-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b"
+      },
+      {
+        "case_id": "static-p1-m4-a1-thinking-b200-off-q4",
+        "paired_case_id": "static-p1-m4-a3-thinking-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593"
+      },
+      {
+        "case_id": "static-p1-m5-a1-tracea-b200-off-q4",
+        "paired_case_id": "static-p1-m5-a3-tracea-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3"
+      },
+      {
+        "case_id": "static-p1-m5-a1-traceb-b200-off-q4",
+        "paired_case_id": "static-p1-m5-a3-traceb-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c"
+      },
+      {
+        "case_id": "static-p1-m5-a1-coder-b200-off-q4",
+        "paired_case_id": "static-p1-m5-a3-coder-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b"
+      },
+      {
+        "case_id": "static-p1-m5-a1-thinking-b200-off-q4",
+        "paired_case_id": "static-p1-m5-a3-thinking-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593"
+      },
+      {
+        "case_id": "static-p1-m6-a1-tracea-b200-off-q4",
+        "paired_case_id": "static-p1-m6-a3-tracea-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3"
+      },
+      {
+        "case_id": "static-p1-m6-a1-traceb-b200-off-q4",
+        "paired_case_id": "static-p1-m6-a3-traceb-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c"
+      },
+      {
+        "case_id": "static-p1-m6-a1-coder-b200-off-q4",
+        "paired_case_id": "static-p1-m6-a3-coder-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b"
+      },
+      {
+        "case_id": "static-p1-m6-a1-thinking-b200-off-q4",
+        "paired_case_id": "static-p1-m6-a3-thinking-b200-off-q4",
+        "source_profiles_match": true,
+        "model_precision_parallelism_match": true,
+        "serving_match": true,
+        "fabric_match": true,
+        "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593"
+      }
+    ]
+  },
+  "addition_manifest": {
+    "schema": "static-p1-addition-v1",
+    "created_utc": "2026-09-27T04:55:15.598112+00:00",
+    "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068",
+    "repo": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/4db010287e4f24ecf4c99fdd4ca759577a2b6068",
+    "cases": [
+      {
+        "case_id": "static-p1-m1-a1-tracea-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m1-a1-tracea-b200-off-q4.json",
+        "sha256": "70977f2b9151ee521a50b91b616e737550db009ffcf3463f3c2d4a258238ca63",
+        "batch": 3,
+        "model": "M1",
+        "architecture": "A1",
+        "trace": "traceA",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m1-a1-traceb-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m1-a1-traceb-b200-off-q4.json",
+        "sha256": "0dfe10ad665e14818474cc9e81c0dc91d14c9e2eace1cb75c44b190fa4c83205",
+        "batch": 3,
+        "model": "M1",
+        "architecture": "A1",
+        "trace": "traceB",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m1-a1-coder-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m1-a1-coder-b200-off-q4.json",
+        "sha256": "b3bcc347fd2ad398676cd153c05e965219fd2de9a880294715f55c82d7dfc3fb",
+        "batch": 3,
+        "model": "M1",
+        "architecture": "A1",
+        "trace": "coder",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m1-a1-thinking-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m1-a1-thinking-b200-off-q4.json",
+        "sha256": "9cd1567d21f467798d1d6e055ac00e58df73a6ac194bb6c1dbe90bb1f2bdab49",
+        "batch": 3,
+        "model": "M1",
+        "architecture": "A1",
+        "trace": "thinking",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m3-a1-tracea-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m3-a1-tracea-b200-off-q4.json",
+        "sha256": "9c72955cbb8a0c917d03673389379c0257d2e93511bd84183dcd99a5109df1fd",
+        "batch": 3,
+        "model": "M3",
+        "architecture": "A1",
+        "trace": "traceA",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m3-a1-traceb-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m3-a1-traceb-b200-off-q4.json",
+        "sha256": "755b85699c22ffb762536dc4e89c3108c5e3fb18ec47e0d20f965558d865dd75",
+        "batch": 3,
+        "model": "M3",
+        "architecture": "A1",
+        "trace": "traceB",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m3-a1-coder-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m3-a1-coder-b200-off-q4.json",
+        "sha256": "d30939f6c7f4dc845279953f618d886af56ade5e6b39cbc981f7f26880a22905",
+        "batch": 3,
+        "model": "M3",
+        "architecture": "A1",
+        "trace": "coder",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m3-a1-thinking-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m3-a1-thinking-b200-off-q4.json",
+        "sha256": "552b2f42a25971f724c9fc270f87afd4538dae95029672dcd0f20ba9dc7570d8",
+        "batch": 3,
+        "model": "M3",
+        "architecture": "A1",
+        "trace": "thinking",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m4-a1-tracea-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m4-a1-tracea-b200-off-q4.json",
+        "sha256": "e4e1cfc9b87eda70652193a14837ae58fddb3833adf13985a24c61a1d28e2be7",
+        "batch": 3,
+        "model": "M4",
+        "architecture": "A1",
+        "trace": "traceA",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m4-a1-traceb-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m4-a1-traceb-b200-off-q4.json",
+        "sha256": "c46d0490507d5962df780f15fa050aba47ca3adc68a7bacf3529946573ede6a1",
+        "batch": 3,
+        "model": "M4",
+        "architecture": "A1",
+        "trace": "traceB",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m4-a1-coder-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m4-a1-coder-b200-off-q4.json",
+        "sha256": "c54a85f961f43d81860f00dc7b6ee3238bdd8f741b3156513d6c88fee5c615db",
+        "batch": 3,
+        "model": "M4",
+        "architecture": "A1",
+        "trace": "coder",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m4-a1-thinking-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m4-a1-thinking-b200-off-q4.json",
+        "sha256": "068497a1aa3249585143e48a4cf71cbcd194c103f663f239caa580954d57377b",
+        "batch": 3,
+        "model": "M4",
+        "architecture": "A1",
+        "trace": "thinking",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m5-a1-tracea-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m5-a1-tracea-b200-off-q4.json",
+        "sha256": "7e62637e66355ee6cdd8da9b5dade23e6586aeb26448db229b70e71940585014",
+        "batch": 3,
+        "model": "M5",
+        "architecture": "A1",
+        "trace": "traceA",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m5-a1-traceb-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m5-a1-traceb-b200-off-q4.json",
+        "sha256": "71912c4ad81a448368d48891a29b798f1dbf407df4b347c5085f7bd120b32e9a",
+        "batch": 3,
+        "model": "M5",
+        "architecture": "A1",
+        "trace": "traceB",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m5-a1-coder-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m5-a1-coder-b200-off-q4.json",
+        "sha256": "c4d0030f5f73c613b4eb09c101334d45ba235e473fdca93974f57083d46082e3",
+        "batch": 3,
+        "model": "M5",
+        "architecture": "A1",
+        "trace": "coder",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m5-a1-thinking-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m5-a1-thinking-b200-off-q4.json",
+        "sha256": "fd3f7a20eff9031a5504030b3b2bc54fedf376b1704bdef0261c8e14eceded36",
+        "batch": 3,
+        "model": "M5",
+        "architecture": "A1",
+        "trace": "thinking",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m6-a1-tracea-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m6-a1-tracea-b200-off-q4.json",
+        "sha256": "a636d6c189c89603fc8aebb7b32e6408927b85f407666e532fa0ddd128974855",
+        "batch": 3,
+        "model": "M6",
+        "architecture": "A1",
+        "trace": "traceA",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m6-a1-traceb-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m6-a1-traceb-b200-off-q4.json",
+        "sha256": "09c75945ee98247da1fb5cba5bc648248604e1e8215b1ac46cb47664c46a7246",
+        "batch": 3,
+        "model": "M6",
+        "architecture": "A1",
+        "trace": "traceB",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m6-a1-coder-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m6-a1-coder-b200-off-q4.json",
+        "sha256": "c174d921f1055c5c086a4314004a6124fb15e3c4e62e3f30cab26c072e91250c",
+        "batch": 3,
+        "model": "M6",
+        "architecture": "A1",
+        "trace": "coder",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      },
+      {
+        "case_id": "static-p1-m6-a1-thinking-b200-off-q4",
+        "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/cases/static-p1-m6-a1-thinking-b200-off-q4.json",
+        "sha256": "bb765d4851acc69c69ec48e7ec03c430a3ffe0c2b60ff31453e09de76d3eae1b",
+        "batch": 3,
+        "model": "M6",
+        "architecture": "A1",
+        "trace": "thinking",
+        "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+      }
+    ],
+    "scope": "five retained models A1 SSD four full traces; append after current40",
+    "source_manifest_sha256": "722416c7f08edc2f2af22b5a621ab5886c28fa843cf7a661f40633a117b95117"
+  },
+  "amendment_sha_binding": {
+    "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/manifest.json",
+    "sha256": "5aa08ab55ad815fd80b4a5cb1f85dacb4ea8c8354d6aa2578096b7f172be3ff8"
+  },
+  "errors": []
+}

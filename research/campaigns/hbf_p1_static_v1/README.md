@@ -1,3 +1,13 @@
+# 当前有效实验：60项，新增SSD20对照
+
+2026-09-27最新授权：M1/M3/M4/M5/M6 × A1/A2/A3 × 四完整官方trace = 60。原HBF40优先，新增GPU-HBM-SSD20排在其后等待空位，最多32单线程worker，失败保留并继续其他case；M2仍取消。模型TP/DP/精度、B200八卡、节点4QPS、prefix-off、完整请求和common fabric保持原批准方案。
+
+A1每GPU保留180GiB HBM，4块3.2TBSSD经共享PCIe5x16，合计12.8TB标称容量；56/27GB/s为四盘顺序上限，并受PCIe/IOPS/小IO服务时间限制。无hostDRAM免费缓存。SSD内在延迟与小IO曲线属于D级研究假设，未实测校准；SSD内部NAND/GC/WAF/寿命不建模，页计数是SSD接口IO记账。A3原研究配置192GiB HBM，与A1原生180GiB不同；架构比较不是纯链路单因素消融。
+
+新增case固定commit4db0102，原40继续99a65e23，模拟核心文件相同；新版本只允许A1入口并明确SSD计数口径、按case选择冻结release。原manifest48和取消记录保留，独立SSD20 manifest通过queue_override追加，结果目录results/ssd20。完成后自动输出与A2/A3同格式的request、dynamic-batch、operator、memory-link、counter和postcheck记录。
+
+--- 以下保留历史范围及详细口径，范围以本段为准 ---
+
 # 当前有效实验：40项，M2已取消
 
 2026-09-27最新用户指令覆盖下方旧计划：保留M1/M3/M4的24项，取消M2的8项，立即让M5/M6补位；共5模型×2架构×4trace=40。当前并发上限32，M5/M6先各4项（A2/A3×traceA/traceB），后各4项（coder/thinking）随空位自动加入。

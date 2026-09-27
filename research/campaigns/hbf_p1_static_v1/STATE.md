@@ -1,3 +1,10 @@
+# Latest scope — add SSD20, effective60 (2026-09-27)
+User explicitly adds original GPU-HBM-PCIe SSD (A1), M1/M3/M4/M5/M6 four complete traces. Original40 prioritized unchanged; SSD20 appended as positions41–60; max32 singlethread workers. M2 remains excluded. New release/controller4db010287e4f24ecf4c99fdd4ca759577a2b6068: no TokenSim-core diff from99a65e23; existing40 keep99a65e23, new20 use4db0102A1 wrapper. Originalmanifest48 immutable; queue_override.additional_manifests references additions/ssd20_4db010287e4f24ecf4c99fdd4ca759577a2b6068/manifest.json. SSD outputs results/ssd20.
+20configuration checks passed,8SSD focused tests understatic queue0/lazy/periodic passed,5queue tests passed. A1uses180GiB nativeHBM+4x3.2TBSSD perGPU,sharedPCIe5x16,originaltype-specificmodel/capacity/precision/fabric/QPS4/prefixoff. SSDsmallIOgradeDassumptions;NAND/GCWAF/lifenotmodeled,physical_pagecounter=SSDinterfaceIO.
+Scope swap backed up amendments/append_ssd20_20260927T045609Z;32runningworkers preserved. Next: verify active60/pendingSSD20 and unchangedPID/output, then let queue continue; do not rerun unchanged tests or wakeGPTthreads.
+
+--- Prior checkpoint history ---
+
 # Current scope correction — 2026-09-27
 User explicitly cancels M2 and replaces it with later experiments. Effective scope40 = M1/M3/M4/M5/M6 × A2/A3 × four full traces. M2 eight cancelled_by_user with outputs preserved; original24workers retainPID/attempt/output. M5/M6 first8 are now admitted before old batch gate; remaining8 follow on free slots. No model/scientific change: workers99a65e23; controller57108bfe. Server queue_override.json binds original manifest SHA; historical manifest48 remains immutable. Service hbf-static-p1, max32singlethread, resource floors unchanged.
 Cancellation backup: /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/amendments/drop_m2_20260927T043839Z. Four targeted queue tests passed. Next: verify new8 alive and original24 PIDs unchanged, then let automatic queue continue; do not wake GPT sessions or restart cases.
@@ -16,3 +23,5 @@ Next: implement campaign harness+compactlogs, checksourceconfigdeltas, run8smoke
 Local user entry D:/HBFidea/自动实验/原P1静态32加16/查看进度.cmd. Final48resultsnotyetcomplete. Do not claim formal32launched untilstagechanges.
 
 2026-09-27 04:42UTC verification:32 running = original24 exact PIDs retained +8 new M5/M6(each4);8M2 cancelled_by_user;8 further M5/M6 queued. Allnewworkers1OSthread, no failure/resource warning. Queue formal_active effective40, no M2 restart; scientific workercommit99a65e23 retained. Evidence drop_m2_replace_verification.json. Scope switch complete; next only genuine failure or requested progress check, do not repeat verification.
+
+2026-09-27 04:58UTC verified:serviceactive,scope60,32originalPIDs/outputspreserved,20SSDqueued,8priorHBFstillqueued,totalpending28,0failures,0resourcewarnings. All20configurationchecks passed. Controller/scientificversion4db0102forSSD; existing99a65e23workersunchanged. Verificationevidence ssd20_append_verification.json. Thisappendtaskiscomplete; programcontinueswithoutGPTpolling.

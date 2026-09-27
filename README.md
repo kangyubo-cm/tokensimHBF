@@ -1,6 +1,6 @@
 # tokensimHBF
 
-2026-09-27 当前研究入口：[第二阶段 hbf_micro 快速服务模型与验证](research/hbf_micro_v2/README.md)。正式32格未放行；第一阶段见[hbf_micro基础](hbf_micro/README.md)。下文2026-09-24发布验收及其哈希属于冻结发布快照，新研究分支请使用第二阶段验证入口。
+2026-09-27 当前实验入口：[原批准模型 A1/A2/A3 自动实验（有效60项）](research/campaigns/hbf_p1_static_v1/README.md)：M2已取消，新增SSD20排队，32单线程并发。此前[第二阶段 hbf_micro 交付](research/hbf_micro_v2/README.md)及其K3/Qwen候选矩阵保留为历史，未作为本轮正式实验；第一阶段见[hbf_micro基础](hbf_micro/README.md)。下文2026-09-24发布验收及其哈希属于冻结发布快照。
 
 **私有研究仓库 · 完整模拟器、实验代码与结果 · 2026-09-24研究快照**
 
