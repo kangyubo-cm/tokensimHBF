@@ -1,0 +1,128 @@
+[
+  {
+    "model": "M1",
+    "arch": "A2",
+    "batch": 8,
+    "prompt": 8192,
+    "steps": 64,
+    "cpu_s": [
+      19.466535371999996,
+      13.06717634399999
+    ],
+    "decode_cpu_s": [
+      14.442915202999997,
+      9.274671130999991
+    ],
+    "speedup": 1.489727762106645,
+    "decode_speedup": 1.5572428390183544,
+    "science_pass": true,
+    "errors": [],
+    "compiled_hits": 293939,
+    "compiled_misses": 6833
+  },
+  {
+    "model": "M3",
+    "arch": "A2",
+    "batch": 8,
+    "prompt": 8192,
+    "steps": 64,
+    "cpu_s": [
+      13.119120257999999,
+      7.654568315000004
+    ],
+    "decode_cpu_s": [
+      8.862008484,
+      4.553531976000004
+    ],
+    "speedup": 1.713894202536749,
+    "decode_speedup": 1.9461834309517085,
+    "science_pass": true,
+    "errors": [],
+    "compiled_hits": 228162,
+    "compiled_misses": 1300
+  },
+  {
+    "model": "M1",
+    "arch": "A3",
+    "batch": 1,
+    "prompt": 16384,
+    "steps": 128,
+    "cpu_s": [
+      3.220086060000001,
+      2.7058130899999973
+    ],
+    "decode_cpu_s": [
+      2.8238696470000013,
+      2.3260304999999972
+    ],
+    "speedup": 1.1900622670134264,
+    "decode_speedup": 1.2140295009029352,
+    "science_pass": true,
+    "errors": [],
+    "compiled_hits": 167315,
+    "compiled_misses": 19
+  },
+  {
+    "model": "M3",
+    "arch": "A3",
+    "batch": 1,
+    "prompt": 16384,
+    "steps": 128,
+    "cpu_s": [
+      2.519085930999999,
+      1.9360117530000005
+    ],
+    "decode_cpu_s": [
+      2.185224572999999,
+      1.6051140940000006
+    ],
+    "speedup": 1.30117285036957,
+    "decode_speedup": 1.3614138590948028,
+    "science_pass": true,
+    "errors": [],
+    "compiled_hits": 121614,
+    "compiled_misses": 22
+  },
+  {
+    "model": "M1",
+    "arch": "A1",
+    "batch": 1,
+    "prompt": 4096,
+    "steps": 32,
+    "cpu_s": [
+      0.9281788479999993,
+      0.6285183610000008
+    ],
+    "decode_cpu_s": [
+      0.7169493889999994,
+      0.4652171090000008
+    ],
+    "speedup": 1.4767728448270394,
+    "decode_speedup": 1.5411070984493782,
+    "science_pass": true,
+    "errors": [],
+    "compiled_hits": 42119,
+    "compiled_misses": 19
+  },
+  {
+    "model": "M3",
+    "arch": "A1",
+    "batch": 1,
+    "prompt": 4096,
+    "steps": 32,
+    "cpu_s": [
+      0.667347442000001,
+      0.4663432809999999
+    ],
+    "decode_cpu_s": [
+      0.5008258710000009,
+      0.3280469049999999
+    ],
+    "speedup": 1.431021887072071,
+    "decode_speedup": 1.526689821993599,
+    "science_pass": true,
+    "errors": [],
+    "compiled_hits": 30414,
+    "compiled_misses": 22
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "model": "M1",
+    "arch": "A2",
+    "batch": 8,
+    "prompt": 8192,
+    "steps": 64,
+    "cpu_s": [
+      18.87764045300001,
+      17.572996497000005
+    ],
+    "decode_cpu_s": [
+      14.084208103000009,
+      13.905753508000005
+    ],
+    "speedup": 1.0742414053415834,
+    "decode_speedup": 1.0128331481567927,
+    "science_pass": true,
+    "errors": [],
+    "compiled_hits": 192088,
+    "compiled_misses": 14764
+  },
+  {
+    "model": "M3",
+    "arch": "A2",
+    "batch": 8,
+    "prompt": 8192,
+    "steps": 64,
+    "cpu_s": [
+      12.282707915000007,
+      9.391008357999999
+    ],
+    "decode_cpu_s": [
+      8.195906090000008,
+      6.168113390999999
+    ],
+    "speedup": 1.3079221577453535,
+    "decode_speedup": 1.3287541214723448,
+    "science_pass": true,
+    "errors": [],
+    "compiled_hits": 161056,
+    "compiled_misses": 1332
+  },
+  {
+    "model": "M1",
+    "arch": "A3",
+    "batch": 1,
+    "prompt": 16384,
+    "steps": 128,
+    "cpu_s": [
+      3.3359485780000013,
+      3.3286978739999995
+    ],
+    "decode_cpu_s": [
+      2.9384722900000013,
+      2.9376916139999993
+    ],
+    "speedup": 1.0021782403433594,
+    "decode_speedup": 1.0002657447079475,
+    "science_pass": true,
+    "errors": [],
+    "compiled_hits": 123798,
+    "compiled_misses": 36
+  },
+  {
+    "model": "M3",
+    "arch": "A3",
+    "batch": 1,
+    "prompt": 16384,
+    "steps": 128,
+    "cpu_s": [
+      2.6958602619999965,
+      2.482392443000002
+    ],
+    "decode_cpu_s": [
+      2.332636651999996,
+      2.115791885000002
+    ],
+    "speedup": 1.0859927766868385,
+    "decode_speedup": 1.102488703419899,
+    "science_pass": true,
+    "errors": [],
+    "compiled_hits": 91144,
+    "compiled_misses": 42
+  },
+  {
+    "model": "M1",
+    "arch": "A1",
+    "batch": 1,
+    "prompt": 4096,
+    "steps": 32,
+    "cpu_s": [
+      0.913673355999999,
+      0.8036503229999998
+    ],
+    "decode_cpu_s": [
+      0.7010821749999989,
+      0.5832860429999998
+    ],
+    "speedup": 1.1369041109686697,
+    "decode_speedup": 1.2019525984097639,
+    "science_pass": true,
+    "errors": [],
+    "compiled_hits": 38922,
+    "compiled_misses": 36
+  },
+  {
+    "model": "M3",
+    "arch": "A1",
+    "batch": 1,
+    "prompt": 4096,
+    "steps": 32,
+    "cpu_s": [
+      0.658107063,
+      0.5471622070000006
+    ],
+    "decode_cpu_s": [
+      0.4959510490000001,
+      0.3965417450000006
+    ],
+    "speedup": 1.2027641064763803,
+    "decode_speedup": 1.250690640401553,
+    "science_pass": true,
+    "errors": [],
+    "compiled_hits": 28168,
+    "compiled_misses": 42
+  }
+]

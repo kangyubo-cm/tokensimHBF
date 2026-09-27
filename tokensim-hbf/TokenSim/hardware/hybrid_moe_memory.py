@@ -387,7 +387,8 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             charged_budget_s += tile_budget_s
 
         native_reads = None
-        if (self._service_packets is not None and self.fabric.lazy and first_token > 0
+        if ((self._service_packets is not None or self._compiled_waves is not None)
+                and self.fabric.lazy and first_token > 0
                 and not self.prefix_tile_aliases
                 and not (self.prefix_cache_config and self.prefix_cache_config.prefix_caching)):
             # Stream existing KV with the same ordered cache transitions as
@@ -407,7 +408,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                 self.prefix_restore_origin.pop(key, None)
                 consumed_io_bytes += amount
                 charged_budget_s += part
-            cursor = self._run_wave_units(units, cursor, count_weights=False)
+            cursor = self._run_wave_units(units, cursor, count_weights=False, serial_writebacks=True)
             native_reads = cursor, consumed_io_bytes, charged_budget_s
             self._cpu_kv_batches += 1
         if (native_reads is None and self._cpu_kernels is not None and first_token > self.kv_tile_tokens
@@ -502,6 +503,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         kinds = {"prefill" if req.is_prefill else "decode" for req in requests}
         self._step_phase = next(iter(kinds)) if len(kinds) == 1 else "mixed"
         self._reset_step_resources()
+        self._compiled_defer_rows = self._compiled_waves is not None
         bins = self._token_bins(requests, self._max_token_tile())
         dequant_totals_us = [
             sum(budget.get("ffn_expert_dequant_us_by_bin", ()))

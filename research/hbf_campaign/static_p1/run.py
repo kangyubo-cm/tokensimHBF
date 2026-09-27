@@ -7,6 +7,26 @@ from pathlib import Path
 from .common import read,atomic,sha,utc
 from .writer import CompactWriter
 
+def configure_cpu_acceleration(case, repo):
+    acceleration=case['runtime'].get('cpu_acceleration',{})
+    enabled=bool(acceleration.get('enabled',False))
+    os.environ['TOKENSIM_CPU_LAYOUTS']='1' if enabled else '0'
+    os.environ['TOKENSIM_CPU_KERNELS']='1' if enabled else '0'
+    # Optional executor must be bound in the case, never inherited from a shell.
+    wave = acceleration.get('wave_executor', {})
+    wave_enabled = bool(wave.get('enabled', False))
+    os.environ['TOKENSIM_COMPILED_WAVES'] = '1' if wave_enabled else '0'
+    os.environ['TOKENSIM_CPU_SERVICE_PACKETS'] = '0'
+    if wave_enabled:
+        if not enabled:raise ValueError('compiled wave executor requires native cache helpers')
+        if sha(wave['binary_file']) != wave['binary_sha256']:raise ValueError('wave executor binary mismatch')
+        if sha(repo/'tokensim-hbf/TokenSim/hardware/_wave_executor.cpp') != wave['source_sha256']:raise ValueError('wave executor source mismatch')
+    if enabled:
+        if case['model']['id'] not in ['M1','M3']:raise ValueError('native campaign scope is M1/M3')
+        if sha(acceleration['binary_file'])!=acceleration['binary_sha256']:raise ValueError('native CPU binary mismatch')
+        if sha(repo/'tokensim-hbf/TokenSim/hardware/_cpu_kernels.c')!=acceleration['source_sha256']:raise ValueError('native CPU source mismatch')
+
+
 def run(case_file,output,repo,smoke=False):
     repo=Path(repo).resolve();case=read(case_file);output=Path(output)
     if output.exists():raise FileExistsError('frozen attempt already exists')
@@ -15,14 +35,7 @@ def run(case_file,output,repo,smoke=False):
     atomic(output/'case.json',case);atomic(output/'status.json',{'state':'running','started_utc':utc(),'pid':os.getpid(),'case_id':case['case_id']})
     try:
         if subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()!=case['code']['commit']:raise ValueError('code commit mismatch')
-        acceleration=case['runtime'].get('cpu_acceleration',{})
-        enabled=bool(acceleration.get('enabled',False))
-        os.environ['TOKENSIM_CPU_LAYOUTS']='1' if enabled else '0'
-        os.environ['TOKENSIM_CPU_KERNELS']='1' if enabled else '0'
-        if enabled:
-            if case['model']['id'] not in ['M1','M3']:raise ValueError('native campaign scope is M1/M3')
-            if sha(acceleration['binary_file'])!=acceleration['binary_sha256']:raise ValueError('native CPU binary mismatch')
-            if sha(repo/'tokensim-hbf/TokenSim/hardware/_cpu_kernels.c')!=acceleration['source_sha256']:raise ValueError('native CPU source mismatch')
+        configure_cpu_acceleration(case, repo)
 
         if sha(case['trace']['plan_file'])!=case['trace']['plan_sha256']:raise ValueError('plan mismatch')
         if case['model']['id'] not in ['M1','M2','M3','M4','M5','M6'] or case['architecture']['id'] not in ['A1','A2','A3']:raise ValueError('case outside authorized P1')
@@ -69,7 +82,7 @@ def run(case_file,output,repo,smoke=False):
                     'fabric':{'mode':'original_exact_bulk_idle_memo_static_queue0','queue0_calls':fabric.static_queue0_calls,
                         'barrier_wait_s':fabric.static_queue0_barrier_wait_s,'memo_entries':len(fabric._effects),'memo_limit':fabric._effect_limit,
                         'idle_template_hits':fabric.template_hit_count,'idle_template_misses':fabric.template_miss_count,'periodic_units':fabric.periodic_unit_count},
-                    'cpu_implementation':{'native_enabled':mem._cpu_kernels is not None,'layout_enabled':mem._cpu_layouts_enabled,'cache_batches':mem._cpu_cache_batches,'resident_kv_batches':mem._cpu_kv_batches},
+                    'cpu_implementation':{'native_enabled':mem._cpu_kernels is not None,'layout_enabled':mem._cpu_layouts_enabled,'cache_batches':mem._cpu_cache_batches,'resident_kv_batches':mem._cpu_kv_batches,'compiled_waves':mem._compiled_waves is not None,'compiled_wave_hits':mem._compiled_wave_hits,'compiled_wave_misses':mem._compiled_wave_misses},
                     'cache_removals':sum(c.removed_entries for c in mem.caches),'cache_removed_bytes':sum(c.removed_bytes for c in mem.caches)})
             totals={}
             for w in workers:
