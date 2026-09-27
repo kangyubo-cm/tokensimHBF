@@ -389,6 +389,18 @@ class HbfSramMemorySystem:
         self._periodic_enabled = (
             self.fabric.lazy and os.environ.get("TOKENSIM_PERIODIC_UNITS", "1") != "0"
         )
+        self._cpu_layouts_enabled = bool(_hybrid_moe_path and os.environ.get("TOKENSIM_CPU_LAYOUTS", "0") == "1")
+        self._cpu_kernels = None
+        if _hybrid_moe_path and os.environ.get("TOKENSIM_CPU_KERNELS", "0") == "1":
+            try:
+                from TokenSim.hardware import _cpu_kernels
+            except ImportError as exc:
+                raise ConfigurationError("native CPU helpers requested; run build_cpu_kernels.py for this Python ABI") from exc
+            self._cpu_kernels = _cpu_kernels
+        self._cpu_cache_batches = 0
+        self._cpu_kv_batches = 0
+        self._cpu_record_calls = 0
+
 
     def _record_near_occupancy(self, changed_stack: int | None = None) -> None:
         stacks = range(len(self.caches)) if changed_stack is None else (changed_stack,)
@@ -675,6 +687,9 @@ class HbfSramMemorySystem:
         self._step_resource_seen = {}
 
     def _record_reservations(self, reservations, tensor_class: str) -> None:
+        if self._cpu_kernels is not None:
+            self._cpu_record_calls += 1
+            return self._cpu_kernels.record_reservations(self, reservations, tensor_class)
         rows = self._step_resources
         for reservation in reservations:
             resource = reservation.resource
@@ -1063,11 +1078,17 @@ class HbfSramMemorySystem:
                         cursor, budget_s, consume_class, read_bytes=read_bytes
                     )
             return cursor
+        phases = None
+        if (self._cpu_kernels is not None and len(units) >= 4
+                and all(cache.on_entry_change is None for cache in self.caches)):
+            phases = self._cpu_kernels.cache_phases(self, units)
+            self._cpu_cache_batches += 1
         run_signature = None
         run_unit = None
         run_count = 0
-        for tiles, tensor_class, consume in units:
-            reads, writes, write_classes = self._wave_cache_phase(tiles, tensor_class)
+        for unit_index, (tiles, tensor_class, consume) in enumerate(units):
+            reads, writes, write_classes = (phases[unit_index] if phases is not None
+                                           else self._wave_cache_phase(tiles, tensor_class))
             if not writes:
                 signature = (tuple((stack, amount) for stack, _, amount in reads),
                              tensor_class, consume)
