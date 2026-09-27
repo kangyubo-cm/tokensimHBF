@@ -1,6 +1,6 @@
 {
   "campaign": "hbf_arch_v1",
-  "status": "static_p1_m2_cancelled_merged_formal40",
+  "status": "static_p1_60cases_with_ssd_controls",
   "baseline_commit": "e0f7390a8fce93c75f25be9cb8bd11b20f480558",
   "plan_version": "1.3",
   "prefix_off_first": true,
@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Automatic merged queue40; retain24 running workers, immediately admit M5/M6 into8 freed slots, then remaining8 on availability. Do not restart M2.",
+  "next_action": "Automatic queue60: original40 priority then SSD20. Preserve running workers and M2 cancellation; only true failure or user progress query needs intervention.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -1828,19 +1828,22 @@
     "reviewed": 8,
     "note": "historical acceptance;includes now-excluded M2"
   },
-  "active_formal_case_count": 40,
+  "active_formal_case_count": 60,
   "excluded_models": [
     "M2"
   ],
-  "controller_commit": "57108bfe1268c96f6b681f4cdf24329763f509fa",
+  "controller_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068",
   "current_execution_snapshot": {
-    "utc": "2026-09-27T04:42:21.566805+00:00",
-    "active_scope": 40,
+    "utc": "2026-09-27T04:58:44.669690+00:00",
+    "active_scope": 60,
     "running": 32,
+    "pending": 28,
+    "ssd_pending": 20,
+    "prior_hbf_pending": 8,
     "cancelled_M2": 8,
-    "pending": 8,
-    "preserved_worker_pids": 24,
-    "new_M5": 4,
-    "new_M6": 4
-  }
+    "preserved_worker_pids": 32,
+    "failures": 0
+  },
+  "ssd_worker_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068",
+  "ssd_addition_cases": 20
 }
