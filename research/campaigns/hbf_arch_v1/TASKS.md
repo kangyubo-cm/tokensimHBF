@@ -1,3 +1,9 @@
+## 2026-09-27 最新：M1/M3优先CPU池，48进程保留
+
+用户指定全部M1/M3首要，M5/M6可慢跑。controller e5a2a17已把M1/M3的24项分配20物理核心池，其他24项共享6物理核心；优先任务结束后自动归还空闲核心。原PID/科学版本/输入输出保持，本机4核分工不变。短诊断确认SMT干扰及大量Python访存/资源记账调用，见diagnostics/cpu_priority_20260927报告。新服务器规格未确认、未接入。
+
+---
+
 ## 2026-09-27 最新：server48，新增M5 SSD四项
 
 用户明确server再加4线程运行M5 SSD四trace，target_workers=48。原44 PID/输出保持，本机4核和原HBF8任务分工不变。SSD M6四项继续等待，有效范围60。成熟worker依据VmHWM+25%更新占位，RAM192GiB/hostfree48GiB/disk20GiB不变。

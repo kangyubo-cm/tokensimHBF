@@ -20,7 +20,7 @@
       "worktree": "/home/kyb/HBFidea/session2/code"
     }
   },
-  "next_action": "Automatic global60: server48 includes M5 SSD4 newly admitted; local original HBF8 with max4 CPUs; M6 SSD4 remain server queued. Preserve running cases.",
+  "next_action": "M1/M3 highest priority CPU pools active; maintain automatic execution. New52-core server CPU model and physical/logical count pending. Diagnose evidence preserved; no formal core-code switch performed.",
   "server_observation": {
     "hostname": "node04",
     "physical_cores": 26,
@@ -1832,7 +1832,7 @@
   "excluded_models": [
     "M2"
   ],
-  "controller_commit": "cf3552dbe71fb5e18df6513a53773fcbe0a27799",
+  "controller_commit": "e5a2a17b10b328109379659fe9e4c12577b9548f",
   "current_execution_snapshot": {
     "utc": "2026-09-27T06:00:11.113221+00:00",
     "active_scope": 60,
@@ -1845,5 +1845,14 @@
   },
   "ssd_worker_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068",
   "ssd_addition_cases": 20,
-  "local_executor_root": "/home/kyb/HBFidea/session2/results/local_hbf8_v1"
+  "local_executor_root": "/home/kyb/HBFidea/session2/results/local_hbf8_v1",
+  "host_cpu_priority": {
+    "models": [
+      "M1",
+      "M3"
+    ],
+    "priority_physical_cores": 20,
+    "background_physical_cores": 6,
+    "workers_retained": 48
+  }
 }

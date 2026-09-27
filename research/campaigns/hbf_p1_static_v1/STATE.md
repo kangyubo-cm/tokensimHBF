@@ -1,3 +1,10 @@
+# Latest: M1/M3 highest priority and CPU diagnosis (2026-09-27)
+User prioritizes ALL M1/M3; M5/M6 mayrun slowly, asksnew52core192GB2.6GHzserver andalgorithmic causes. Existing5320is26physical52logical,~2.8GHzbusy. Six core-stepdiagnostics:memoryloop86–96%ofprofiledwindow(notfulltrace),M1A2~5.06millioncallsfor9batchsteps. ThreeSMTpairedrepeats:solo1.67xM1A2/1.74xM3A3,exactscienceSHAequal. NoformaltraceETA/speedupclaim.
+Actualchange:controller e5a2a17 applies20physicalcorepool to24M1/M3cases and6physicalpooltoother24; all48PIDs/resultsretained,no scientific-codehotpatchorrestarts. Maskpriority0–19,26–45;other20–25,46–51. Automaticunusedcoregiveback; policyenabled=false restoresallcores. Local4coreHBF8 andtransferremain. Currentworker99a/4dbunchanged. NewCPUcoreoptimizationNOTimplemented/deployed; candidatesstaticlayoutreuse/batchedKVandcounterwork/compiledhotloopsneedsemanticequivalence. NewserverCPUmodelandwhether52physical/logicalquestionpending,noaccessornewserverdeployment.
+Evidence diagnostics/cpu_priority_20260927/{probe.py,evidence.json,REPORT.md}; serverbackup amendments/m1m3_cpu_priority_20260927T072014Z;07:22UTC24+24affinitiesverified. Noextraprofile/unchangedtestrepeatneeded. Next genuineusersteering/newserverinfo or separately justifiedcoreoptimization.
+
+--- Prior checkpoint history ---
+
 # Current: server48 + local max4 (2026-09-27)
 Latest user explicitly adds4serverthreads forM5 SSDfourtraces. target48; original44PIDs/outputspreserved, M5A1traceA/traceB/coder/thinking admittedahead ofM6SSD4. LocalONLYoriginalHBF M5/M6 A2/A3coder/thinking8 remains, max4CPU. Global60 unchanged. No code/scientific changes; controllercf3552d, worker99a/4db. RAM192/hostfree48/disk20 unchanged; mature>=900s withfresh<90s progress reserves measuredVmHWM*1.25, dynamicRSS*1.25 stillenforced. Fournewreserve3GiBeach. Afterreservationupdate171.74GiB,hostavailable101GiB. Backupserver amendments/server48_m5ssd_20260927T055839Z. Nextverifyactual48 andfourM5SSD1thread/unchanged44, thenprogramcontinueswithoutGPTpolling.
 
