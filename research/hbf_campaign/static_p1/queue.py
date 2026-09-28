@@ -104,16 +104,30 @@ def sync_external(root,manifest,amendment,state):
             e['finished_utc']=utc();changed=True
     return changed
 
+def held_case_ids(manifest, state, amendment):
+    policy=(amendment or {}).get('defer_until_priority_complete')
+    if not policy:return set()
+    active=set((amendment or {}).get('active_case_ids',[c['case_id'] for c in manifest['cases']]))
+    priority=[c for c in manifest['cases'] if c['case_id'] in active
+              and c['model'] in policy['priority_models']
+              and (not policy.get('priority_architectures') or c['architecture'] in policy['priority_architectures'])]
+    entries={e['case_id']:e for e in state['entries'].values() if not e.get('smoke')}
+    if priority and all(entries.get(c['case_id'],{}).get('state') in ['reviewed','failed'] for c in priority):return set()
+    return {c['case_id'] for c in manifest['cases'] if c['case_id'] in active and c['model'] in policy['deferred_models']}
+
 def priority_cpu_plan(manifest,state,policy):
     if not policy:return {}
     cases={c['case_id']:c for c in manifest['cases']}
     running=[e for e in state['entries'].values() if e['state']=='running' and e.get('pid')]
-    primary=[e for e in running if policy.get('enabled',True) and cases.get(e['case_id'],{}).get('model') in policy['priority_models']]
+    primary=[e for e in running if policy.get('enabled',True) and cases.get(e['case_id'],{}).get('model') in policy['priority_models'] and (not policy.get('priority_architectures') or cases.get(e['case_id'],{}).get('architecture') in policy['priority_architectures'])]
     groups=policy['physical_core_groups'];count=min(len(primary),int(policy['max_priority_physical_cores']))
     if count<0 or count>=len(groups):raise ValueError('invalid priority CPU pool')
     first={cpu for group in groups[:count] for cpu in group};rest={cpu for group in groups[count:] for cpu in group}
     priority_ids={e['case_id'] for e in primary}
-    return {e['pid']:first if e['case_id'] in priority_ids else rest for e in running}
+    masks={e['pid']:first if e['case_id'] in priority_ids else rest for e in running}
+    if policy.get('one_worker_per_core') and len(primary)<=count:
+        for e,group in zip(sorted(primary,key=lambda e:e['case_id']),groups[:count]):masks[e['pid']]={group[0]}
+    return masks
 
 def apply_priority_cpu_plan(manifest,state,amendment):
     policy=(amendment or {}).get('host_cpu_priority')
@@ -127,7 +141,7 @@ def apply_priority_cpu_plan(manifest,state,amendment):
             if os.sched_getaffinity(pid)!=mask:os.sched_setaffinity(pid,mask)
             applied+=1
         except (ProcessLookupError,FileNotFoundError):pass
-    state['host_cpu_priority']={'priority_models':policy['priority_models'],'max_priority_physical_cores':policy['max_priority_physical_cores'],'applied_running_workers':applied,'rule':'disjoint physical-core pools; unused priority cores return to other cases'}
+    state['host_cpu_priority']={'priority_models':policy['priority_models'],'max_priority_physical_cores':policy['max_priority_physical_cores'],'applied_running_workers':applied,'priority_architectures':policy.get('priority_architectures'),'one_worker_per_core':policy.get('one_worker_per_core',False),'rule':'disjoint physical-core pools; unused priority cores return to other cases'}
 
 def mature_reservations(state,policy):
     if not policy:return False
@@ -142,7 +156,7 @@ def mature_reservations(state,policy):
             if e['case_id'] not in (process/'cmdline').read_text():continue
             peak=int(next(x.split()[1] for x in (process/'status').read_text().splitlines() if x.startswith('VmHWM:')))/(1<<20)
         except (OSError,StopIteration):continue
-        reserve=max(policy.get('min_gib',1),peak*policy.get('factor',1.25))
+        reserve=max(policy.get('min_gib',1),e.get('reservation_floor_gib',0),peak*policy.get('factor',1.25))
         if abs(reserve-float(e.get('initial_reservation_gib',3)))>1e-6:
             e['initial_reservation_gib']=reserve;e['reservation_measurement']={'utc':now.isoformat(),'peak_rss_gib':peak,'basis':'mature VmHWM plus headroom; current RSS also enforced'};changed=True
     return changed
@@ -166,7 +180,7 @@ def main(root):
         active={c['case_id'] for c in effective}
         counts={phase:dict(Counter(e['state'] for e in state['entries'].values() if e['phase']==phase and (e.get('smoke') or e['case_id'] in active))) for phase in ['smoke','formal32','followup16','ssd20']}
         historical=dict(Counter(e['state'] for e in state['entries'].values() if not e.get('smoke') and e['case_id'] not in active))
-        atomic(root/'progress.json',{'stage':state['stage'],'counts':counts,'historical_counts':historical,'updated_utc':utc(),'resource':state.get('resource'),'warnings':state.get('warnings',[]),'host_cpu_priority':state.get('host_cpu_priority'),'formal_first_batch_size':sum(c['batch']==1 for c in effective),'followup_size':sum(c['batch']==2 for c in effective),'ssd_case_count':sum(c['batch']==3 for c in effective),'active_case_count':len(active),'excluded_models':amendment['excluded_models'] if amendment else []})
+        atomic(root/'progress.json',{'stage':state['stage'],'counts':counts,'historical_counts':historical,'updated_utc':utc(),'resource':state.get('resource'),'warnings':state.get('warnings',[]),'deferred_case_ids':state.get('deferred_case_ids',[]),'host_cpu_priority':state.get('host_cpu_priority'),'formal_first_batch_size':sum(c['batch']==1 for c in effective),'followup_size':sum(c['batch']==2 for c in effective),'ssd_case_count':sum(c['batch']==3 for c in effective),'active_case_count':len(active),'excluded_models':amendment['excluded_models'] if amendment else []})
     while True:
         state['warnings']=[]
         if mature_reservations(state,(amendment or {}).get('mature_reservations')):persist()
@@ -200,19 +214,24 @@ def main(root):
         disk=shutil.disk_usage(root).free;reserved=sum(max(float(e.get('initial_reservation_gib',3))*(1<<30),rss(e['pid'])*1.25) for e in running)
         state['resource']={'running':len(running),'mem_available_gib':avail/(1<<30),'disk_free_gib':disk/(1<<30),'worker_reserved_gib':reserved/(1<<30)}
         limit=8 if stage=='smoke' else (amendment or {}).get('target_workers',manifest['workers'])
+        held=held_case_ids(manifest,state,amendment)
+        if held:state['deferred_case_ids']=sorted(held)
+        else:state.pop('deferred_case_ids',None)
         for c in selected:
+            if c['case_id'] in held:continue
             phase=case_phase(c,stage)
             key=phase+':'+c['case_id']
             if key in state['entries']:continue
             if (amendment or {}).get('execution_hosts',{}).get(c['case_id'],'server')!='server':continue
             if len(running)>=limit:break
-            reservation=initial_reservation_bytes(c)
+            floor=float((amendment or {}).get('model_reservation_floor_gib',{}).get(c['model'],0))
+            reservation=max(initial_reservation_bytes(c),floor*(1<<30))
             if reserved+reservation>manifest['ram_budget_gib']*(1<<30) or avail-reservation<manifest['hostfree_gib']*(1<<30) or disk<manifest['disk_floor_gib']*(1<<30):
                 state['warnings'].append('resource admission paused; existing workers preserved');break
             if sha(c['file'])!=c['sha256']:raise ValueError('case mutated '+c['case_id'])
             worker_repo=Path(read(c['file'])['code']['root'])
             worker_env=env.copy();worker_env['PYTHONPATH']=str(worker_repo)
-            out=root/'results'/phase/c['case_id'];e={'case_id':c['case_id'],'phase':phase,'smoke':stage=='smoke','output':str(out),'state':'starting','started_utc':utc(),'initial_reservation_gib':c.get('initial_reservation_gib',3)}
+            out=root/'results'/phase/c['case_id'];e={'case_id':c['case_id'],'phase':phase,'smoke':stage=='smoke','output':str(out),'state':'starting','started_utc':utc(),'initial_reservation_gib':reservation/(1<<30),'reservation_floor_gib':floor}
             if out.exists():raise FileExistsError('unregistered output exists: '+str(out))
             state['entries'][key]=e;persist()
             cmd=[sys.executable,'-m','research.hbf_campaign.static_p1.run','--case',c['file'],'--output',str(out),'--repo',str(worker_repo)]+(['--smoke'] if stage=='smoke' else [])
