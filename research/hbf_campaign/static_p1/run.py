@@ -44,7 +44,7 @@ def run(case_file,output,repo,smoke=False):
         enabled, acceleration = configure_cpu_acceleration(case, repo)
 
         if sha(case['trace']['plan_file'])!=case['trace']['plan_sha256']:raise ValueError('plan mismatch')
-        if case['model']['id'] not in ['M1','M2','M3','M4','M5','M6'] or case['architecture']['id'] not in ['A1','A2','A3']:raise ValueError('case outside authorized P1')
+        if case['model']['id'] not in ['M1','M2','M3','M4','M5','M6','M7','M8'] or case['architecture']['id'] not in ['A1','A2','A3']:raise ValueError('case outside authorized P1')
         if case['serving']['prefix_cache'] or case['serving']['target_qps_node']!=4:raise ValueError('incorrect prefix/QPS')
         if case['runtime']['latency_backend']!='analytical':raise ValueError('original GPU backend required')
         for key in ['model_psla','cluster','memory_system_profile']:

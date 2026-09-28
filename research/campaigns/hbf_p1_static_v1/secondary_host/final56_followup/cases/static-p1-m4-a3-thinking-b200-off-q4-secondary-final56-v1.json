@@ -1,0 +1,256 @@
+{
+  "case_id": "static-p1-m4-a3-thinking-b200-off-q4-secondary-final56-v1",
+  "priority": 1,
+  "model": {
+    "id": "M4",
+    "name": "NVlabs gdn2_1.3B",
+    "group": "GDN2",
+    "repo": "NVlabs/GatedDeltaNet-2",
+    "precision": "BF16 weights; FP32 recurrent state",
+    "tp": 1,
+    "dp": 8,
+    "pp": 1,
+    "ep": 1,
+    "approved_spec_file": "/home/weipa/HBFidea/code/research/hbf_campaign/profiles/model_roster_v1_1.json",
+    "approved_spec_sha256": "0ee52f2ba487dc20d1376f84b91187f3db29fee2928e40e9d1bb61ecc4326509",
+    "approved_spec": {
+      "group": "GDN2",
+      "name": "NVlabs gdn2_1.3B",
+      "repo": "NVlabs/GatedDeltaNet-2",
+      "tp": 1,
+      "dp": 8,
+      "pp": 1,
+      "ep": 1,
+      "precision": "BF16 weights; FP32 recurrent state",
+      "core_block_parameter_count_reference": 1302638112,
+      "full_parameter_count_reference": 1450096416,
+      "full_bf16_weight_bytes_reference": 2900192832
+    },
+    "profile_file": "/home/weipa/HBFidea/code/tokensim-hbf/data/models/gdn2-1.3b-pure.yaml",
+    "profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+    "revision": "a5552fe3c67e0ebc7ef1220df68ae8896ec62d56"
+  },
+  "architecture": {
+    "id": "A3",
+    "platform": "B200",
+    "approved_spec_file": "/home/weipa/HBFidea/code/research/hbf_campaign/profiles/b200_architectures_v1.json",
+    "approved_spec_sha256": "14f661d7db58ff75446a59f293896c542023113e59eb51c7c2d5c0a1c797f7a2",
+    "spec": {
+      "name": "H3 HBM plus HBF",
+      "hbm_stacks_per_gpu": 8,
+      "hbm_capacity_bytes_per_stack": 25769803776,
+      "hbm_capacity_bytes_per_gpu": 206158430208,
+      "hbm_array_read_Bps_per_gpu": 8000000000000,
+      "hbm_array_write_Bps_per_gpu": 8000000000000,
+      "hbm_array_shared_read_write_Bps_per_gpu": 8000000000000,
+      "hbm_array_bus_semantics": "shared_read_write_total_cap",
+      "hbm_array_bandwidth_status": "research_assumption_grade_D_not_measured_H3",
+      "hbf_stacks_per_gpu": 8,
+      "hbf_capacity_bytes_per_stack": 549755813888,
+      "hbf_capacity_bytes_per_gpu": 4398046511104,
+      "controller_sram_bytes_per_stack": 41943040,
+      "controller_sram_bytes_per_gpu": 335544320,
+      "nand_page_bytes": 4096,
+      "nand_read_Bps_per_stack": 488000000000,
+      "nand_write_Bps_per_stack": 27200000000,
+      "nand_read_latency_s": 4e-06,
+      "nand_program_latency_s": 7.5e-05,
+      "h2f_nominal_Bps_per_stack_per_direction": 512000000000,
+      "h2f_efficiency": 0.9,
+      "h2f_traversal_s": 1e-07,
+      "shared_gpu_entry_Bps_per_direction": 8000000000000,
+      "shared_gpu_entry_shared_read_write_Bps": 8000000000000,
+      "shared_gpu_entry_bus_semantics": "shared_read_write_total_cap_distinct_from_HBM_array",
+      "gc_extra_write_multiplier": 1.0,
+      "gc_status": "not_modeled_conditional_lower_bound",
+      "placement_policy": "HBM near cache plus HBF backing via shared entrance and H2F; controller SRAM finite"
+    },
+    "profile_file": "/home/weipa/HBFidea/code/tokensim-hbf/data/devices/b200_h3_hbm_hbf_v1.yaml",
+    "profile_sha256": "03ab8b11215a4b8115ca66a067c87e1a3f0a63a9fe535659fa8693f94b3a1601"
+  },
+  "fabric": {
+    "id": "common_fabric_v1",
+    "spec": {
+      "schema_version": "hbf-fabric-profile-v1",
+      "id": "common_fabric_v1",
+      "scope": "research control, identical across B200/H100 and all memory architectures",
+      "endpoints": 8,
+      "topology": "single_nonblocking_switch_domain",
+      "per_endpoint_send_Bps": 450000000000,
+      "per_endpoint_receive_Bps": 450000000000,
+      "protocol_efficiency": 0.9,
+      "message_startup_s_per_stage": 1e-06,
+      "tensor_parallel_collective": "ring",
+      "dp_synchronization": false,
+      "source": "research/campaigns/hbf_arch_v1/PLAN.md v1.1 section 4.5",
+      "evidence_grade": "research_assumption"
+    },
+    "approved_spec_file": "/home/weipa/HBFidea/code/research/hbf_campaign/profiles/common_fabric_v1.json",
+    "approved_spec_sha256": "c3f7f6a70aa0ba1ece86dd06914e4ff6c66cdf4bebbef6c7855fcd58322918aa",
+    "profile_file": "/home/weipa/HBFidea/code/tokensim-hbf/data/topologies/common_fabric_v1.yaml",
+    "profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d"
+  },
+  "trace": {
+    "schema_version": "hbf-trace-plan-v1",
+    "trace_id": "thinking",
+    "source_sha256": "41ac36d9d1b54d084eeb6b05e9d142ba9d02f8bf79cfc9fff418d8ab7cdee906",
+    "plan_path": "/home/weipa/HBFidea/plans/thinking_q4_root_v1.jsonl",
+    "plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+    "target_qps_node": 4,
+    "scale": 0.3754166666666667,
+    "arrival_window_s": 2703.0,
+    "arrival_last_s": 2699.8968058333335,
+    "arrival_window_tail_s": 3.103194166666525,
+    "target_active_qps": 4.004227115881617,
+    "open_loop": true,
+    "order_preserved": true,
+    "lengths_preserved": true,
+    "hashes_preserved": true,
+    "no_second_scaling": true,
+    "request_count": 10812,
+    "input_tokens": 51496311,
+    "output_tokens": 39472157,
+    "max_total_tokens": 76132,
+    "max_input_tokens": 51622,
+    "max_output_tokens": 75990,
+    "session_count": 9612,
+    "session_child_count": 1200,
+    "source_t0_s": 0.0,
+    "source_t_last_s": 7191.734,
+    "source_active_span_s": 7191.734,
+    "source_active_qps": 1.5032535964205571,
+    "source_window_s": 7200,
+    "source_window_qps": 1.5016666666666667,
+    "id": "thinking",
+    "plan_file": "/home/weipa/HBFidea/plans/thinking_q4_root_v1.jsonl",
+    "plan_metadata_file": "/home/weipa/HBFidea/plans/thinking_q4_root_v1.jsonl.meta.json",
+    "source_file": "/home/kyb/HBFidea/tokensim-hbf/qwen-bailian-usagetraces-anon/qwen_thinking_blksz_16.jsonl"
+  },
+  "serving": {
+    "total_gpus": 8,
+    "target_qps_node": 4,
+    "open_loop": true,
+    "scheduler": "continuous_fcfs_decode_priority_nonstarving_prefill",
+    "kv_allocation_mode": "scheduled",
+    "block_tokens": 16,
+    "max_context_tokens": 131072,
+    "max_active_per_replica": 256,
+    "max_step_tokens": 8192,
+    "chunked_prefill": true,
+    "prefix_cache": false,
+    "ttl_s": null,
+    "seed": 0,
+    "dp_assignment": "stable_sha256_session_root_else_request_id_v1",
+    "moe_routing": "uniform_topk_counter_based_by_request_token_layer_seed0",
+    "initial_state": "weights_prepositioned; zero active requests; empty KV/state/hot cache",
+    "drain_after_arrival_window": true,
+    "trace_timestamp_scale": null,
+    "trace_target_qps": null
+  },
+  "runtime": {
+    "model_psla_file": "/home/weipa/HBFidea/code/tokensim-hbf/data/psla/hbf_arch_v1/gdn2-1.3b-pure.json",
+    "model_psla_sha256": "9bb048a48186017097d21dad558cc479172954dab9d8dc940bd2b23929da15cb",
+    "cluster_file": "/home/weipa/HBFidea/code/tokensim-hbf/data/clusters/hbf_arch_v1/m4_a3_b200_dp8.json",
+    "cluster_sha256": "488006e3bf583b2f5a0b5d781691071b2452d82b217b70d33e5ef596cda1aa4c",
+    "memory_system_profile_file": "/home/weipa/HBFidea/code/tokensim-hbf/data/memory_systems/hbf_arch_v1/a3_b200_h3_hbm_hbf_v1.json",
+    "memory_system_profile_sha256": "2f64e688022f35514064382f325b362c216d77309ba6a0fa91eecee9db3f4333",
+    "data_root": "/home/weipa/HBFidea/code/tokensim-hbf/data",
+    "latency_backend": "analytical",
+    "latency_fallback": "analytical_only",
+    "operator_backend": null,
+    "decode_attention_grouping": "ragged"
+  },
+  "recording": {
+    "id": "static_p1_compact_v1",
+    "window_s": 10.0,
+    "requests": "every_final_request",
+    "operators": "window_sum_by_kind_phase_rank",
+    "memory_links": "window_sum_by_resource_tensor_phase_rank",
+    "dynamic_batch": "per_replica_window",
+    "gc_latency": null,
+    "gc_reclamation": "not_modeled/accounting_only",
+    "real_gc_waf": null,
+    "lifetime": null
+  },
+  "required_observability": {
+    "schema_version": "hbf-observability-v1",
+    "status": "frozen",
+    "event_types": [
+      "operator",
+      "resource",
+      "counter",
+      "capability"
+    ],
+    "operator_phases": [
+      "prefill",
+      "decode"
+    ],
+    "resource_kinds": [
+      "hbf_planes",
+      "hbf_media_bus",
+      "h2f_read",
+      "gpu_shared_entry",
+      "hbm_cache",
+      "sram",
+      "critical_path"
+    ],
+    "tensor_classes": [
+      "weights",
+      "token_embedding",
+      "activation_workspace",
+      "weights_and_state"
+    ],
+    "counter_names": [
+      "logical_state_read_bytes",
+      "logical_state_write_bytes",
+      "physical_page_read_bytes",
+      "controller_sram_reserved_bytes_per_stack"
+    ],
+    "required_capabilities": [
+      "gdn2_state_spill",
+      "embedding_page_access_model"
+    ],
+    "evidence_scope": "analytical_prediction_with_synthetic_embedding_rows; real_token_locality_GC_energy_not_modeled"
+  },
+  "tensor_residency_ledger": {
+    "file": "/home/weipa/HBFidea/code/tokensim-hbf/data/memory_systems/hbf_arch_v1/m4_a3_tensor_residency.json",
+    "sha256": "8fa15d36af0a2cd61727e62c30c2b5bda4d338ed5a39bbaca5041742df03ba6d",
+    "current_metadata_sha256": "8fa15d36af0a2cd61727e62c30c2b5bda4d338ed5a39bbaca5041742df03ba6d"
+  },
+  "code": {
+    "root": "/home/weipa/HBFidea/code",
+    "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+    "dirty": false
+  },
+  "capability": {
+    "state": "supported",
+    "reason": "awaiting core model/storage path and tensor ledger review"
+  },
+  "source_approved_manifest": "m4_8case_candidate_a4664f2.json",
+  "source_approval": {
+    "manifest": "m4_8case_candidate_a4664f2.json",
+    "commit": "a4664f2d018cc17c26f5fb647f36d27ee8770427",
+    "configuration_sha256": "865a0aad5bc4e459fd2d5b779236464d52d9dfe966820d0dccbbee5db5420667"
+  },
+  "policy": {
+    "mapping": "existing_static_round_robin_plane_striped",
+    "queue": "isolated_queue0_reference",
+    "backend": "original_exact_bulk_idle_memo",
+    "gc": "not_modeled/accounting_only",
+    "flashaccel_like": false,
+    "hbflex_like": false
+  },
+  "smoke_expected": {
+    "request_count": 128,
+    "input_tokens": 471026,
+    "output_tokens": 515529
+  },
+  "batch": 1,
+  "logical_experiment_id": "static-p1-m4-a3-thinking-b200-off-q4",
+  "replaces": {
+    "case_id": "static-p1-m4-a3-thinking-b200-off-q4",
+    "configuration_sha256": "163d096228e7b6620fa2283eefcdab2fbee26fd8a40b494cda3893a8f4b87bb7",
+    "scientific_parameters": "unchanged; host/code relocation only"
+  },
+  "configuration_sha256": "b80252d3466f332b52603fabb669e58d7ec3efd9465fff5d84a2764b88be1fe8"
+}
