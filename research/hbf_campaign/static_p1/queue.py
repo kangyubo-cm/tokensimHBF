@@ -1,5 +1,5 @@
 """Persistent campaign queue, including explicit user scope amendments."""
-import argparse,fcntl,json,os,subprocess,sys,time,shutil,statistics,datetime
+import argparse,fcntl,json,os,signal,subprocess,sys,time,shutil,statistics,datetime
 from collections import Counter
 from pathlib import Path
 from .common import read,atomic,sha,utc
@@ -10,6 +10,39 @@ def alive(pid,case_id):
 def rss(pid):
     try:return int(next(x.split()[1] for x in Path(f'/proc/{pid}/status').read_text().splitlines() if x.startswith('VmRSS:')))*1024
     except (OSError,StopIteration):return 0
+def entry_pids(entry, compute_only=False):
+    parent=entry.get('pid')
+    if not parent:return []
+    children=[]
+    if entry.get('host_slots',1)>1:
+        info=Path(entry['output'])/'host_workers.json'
+        try:
+            data=read(info)
+            if data['parent_pid']==parent and data['case_id']==entry['case_id']:
+                group=os.getpgid(parent)
+                for row in data['compute_workers']:
+                    pid=row['pid'];proc=Path('/proc')/str(pid)
+                    if proc.stat().st_uid==os.getuid() and os.getpgid(pid)==group and alive(pid,entry['case_id']):children.append(pid)
+        except (FileNotFoundError,ProcessLookupError,KeyError,json.JSONDecodeError):pass
+    return children if compute_only and children else [parent]+children
+
+def group_rss(entry):return sum(rss(pid) for pid in entry_pids(entry))
+
+def resume_priority_pauses(state,amendment):
+    policy=(amendment or {}).get('pause_until_cases_terminal')
+    if not policy:return False
+    entries={e['case_id']:e for e in state['entries'].values()}
+    if not all(entries.get(cid,{}).get('state') in ['reviewed','failed'] for cid in policy['until_case_ids']):return False
+    changed=False
+    for cid in policy['paused_case_ids']:
+        e=entries.get(cid)
+        if not e or e['state']!='paused_for_priority':continue
+        if alive(e['pid'],cid):
+            os.kill(e['pid'],signal.SIGCONT);e['state']='running';e['resumed_utc']=utc()
+        else:e['state']='failed';e['reason']='paused worker disappeared; output retained'
+        changed=True
+    return changed
+
 def quantiles(values):
     if not values:return None
     values.sort()
@@ -19,7 +52,8 @@ def quantiles(values):
 def postcheck(entry):
     out=Path(entry['output']);summary=read(out/'summary.json');case=read(out/'case.json')
     if summary['state']!='succeeded':raise ValueError(summary.get('reason'))
-    expected=case['smoke_expected'] if entry['smoke'] else case['trace']
+    host=case['runtime'].get('host_execution',{})
+    expected=host['expected'] if host.get('mode')=='dp_shard' else case['smoke_expected'] if entry['smoke'] else case['trace']
     totals=Counter();lat={k:[] for k in ['ttft_s','tpot_s','e2e_s']};ids=set()
     with (out/'requests.jsonl').open() as f:
         for line in f:
@@ -30,7 +64,9 @@ def postcheck(entry):
                 if row.get(k) is not None:lat[k].append(row[k])
     for name,key in [('requests','request_count'),('input_tokens','input_tokens'),('output_tokens','output_tokens')]:
         if totals[name]!=expected[key] or totals[name]!=summary[name]:raise ValueError('postcheck total '+name)
-    if len(summary['workers'])!=8 or summary['worker_threads']!=1:raise ValueError('rank/thread count')
+    expected_ranks=case['model']['tp'] if host.get('mode')=='dp_shard' else 8
+    if len(summary['workers'])!=expected_ranks or summary['worker_threads']!=1:raise ValueError('rank/thread count')
+    if host.get('mode')=='dp_shard' and {w['rank'] for w in summary['workers']}!={host['dp_rank']*case['model']['tp']+i for i in range(case['model']['tp'])}:raise ValueError('wrong DP rank ownership')
     if summary['related_work_modules_loaded'] or summary['gc']['latency'] is not None:raise ValueError('forbidden mechanism/GC')
     aggregate={'case_id':summary['case_id'],'model':case['model']['id'],'architecture':case['architecture']['id'],'trace':case['trace']['id'],'scope':summary['scope'],
         'postcheck':'passed','postchecked_utc':utc(),'counts':dict(totals),'latency_s':{k:quantiles(v) for k,v in lat.items()},
@@ -119,21 +155,37 @@ def priority_cpu_plan(manifest,state,policy):
     if not policy:return {}
     cases={c['case_id']:c for c in manifest['cases']}
     running=[e for e in state['entries'].values() if e['state']=='running' and e.get('pid')]
-    primary=[e for e in running if policy.get('enabled',True) and cases.get(e['case_id'],{}).get('model') in policy['priority_models'] and (not policy.get('priority_architectures') or cases.get(e['case_id'],{}).get('architecture') in policy['priority_architectures'])]
-    groups=policy['physical_core_groups'];count=min(len(primary),int(policy['max_priority_physical_cores']))
+    def preferred(e):
+        c=cases.get(e['case_id'],{})
+        return policy.get('enabled',True) and c.get('model') in policy['priority_models'] and (not policy.get('priority_architectures') or c.get('architecture') in policy['priority_architectures'])
+    primary=[e for e in running if preferred(e)]
+    preferred_traces=policy.get('preferred_traces',[])
+    primary.sort(key=lambda e:(cases.get(e['case_id'],{}).get('trace') not in preferred_traces,e['case_id']))
+    tasks=[]
+    for e in primary:
+        pids=entry_pids(e,compute_only=True)
+        # Reserve all bundle CPU slots before its children start; the parent
+        # then inherits their union and each child takes one member.
+        if pids==[e['pid']] and e.get('host_slots',1)>1:pids=pids*e['host_slots']
+        tasks.extend((e,pid) for pid in pids)
+    groups=policy['physical_core_groups'];count=min(len(tasks),int(policy['max_priority_physical_cores']))
     if count<0 or count>=len(groups):raise ValueError('invalid priority CPU pool')
     first={cpu for group in groups[:count] for cpu in group};rest={cpu for group in groups[count:] for cpu in group}
-    priority_ids={e['case_id'] for e in primary}
-    masks={e['pid']:first if e['case_id'] in priority_ids else rest for e in running}
-    if policy.get('one_worker_per_core') and len(primary)<=count:
-        for e,group in zip(sorted(primary,key=lambda e:e['case_id']),groups[:count]):masks[e['pid']]={group[0]}
+    masks={pid:rest for e in running if not preferred(e) for pid in entry_pids(e)}
+    for i,(entry,pid) in enumerate(tasks):
+        if policy.get('one_worker_per_core'):
+            group=groups[i] if i<count else groups[count-1-(i-count)%count]
+            masks.setdefault(pid,set()).add(group[0] if i<count else group[-1])
+        else:masks[pid]=first
+    for e in primary:
+        if e['pid'] not in masks:masks[e['pid']]=set().union(*(masks[p] for p in entry_pids(e,compute_only=True)))
     return masks
 
 def apply_priority_cpu_plan(manifest,state,amendment):
     policy=(amendment or {}).get('host_cpu_priority')
     if not policy:return
     plan=priority_cpu_plan(manifest,state,policy);applied=0
-    identities={e.get('pid'):e['case_id'] for e in state['entries'].values() if e['state']=='running'}
+    identities={pid:e['case_id'] for e in state['entries'].values() if e['state']=='running' for pid in entry_pids(e)}
     for pid,mask in plan.items():
         try:
             command=Path('/proc/'+str(pid)+'/cmdline').read_text().replace('\0',' ')
@@ -154,7 +206,8 @@ def mature_reservations(state,policy):
         try:
             process=Path('/proc')/str(e['pid'])
             if e['case_id'] not in (process/'cmdline').read_text():continue
-            peak=int(next(x.split()[1] for x in (process/'status').read_text().splitlines() if x.startswith('VmHWM:')))/(1<<20)
+            peak=sum(int(next(x.split()[1] for x in (Path('/proc')/str(pid)/'status').read_text().splitlines() if x.startswith('VmHWM:'))) for pid in entry_pids(e))/(1<<20)
+            peak=max(peak,read(progress).get('host_peak_rss_kib_observed',0)/(1<<20))
         except (OSError,StopIteration):continue
         reserve=max(policy.get('min_gib',1),e.get('reservation_floor_gib',0),peak*policy.get('factor',1.25))
         if abs(reserve-float(e.get('initial_reservation_gib',3)))>1e-6:
@@ -186,6 +239,7 @@ def main(root):
         if mature_reservations(state,(amendment or {}).get('mature_reservations')):persist()
         apply_priority_cpu_plan(manifest,state,amendment)
         if sync_external(root,manifest,amendment,state):persist()
+        if resume_priority_pauses(state,amendment):persist()
         for key,e in list(state['entries'].items()):
             if e['state'] not in ['running','starting']:continue
             p=children.get(key)
@@ -211,8 +265,11 @@ def main(root):
             persist();report();continue
         running=[e for e in state['entries'].values() if e['state']=='running']
         avail=int(next(x.split()[1] for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')))*1024
-        disk=shutil.disk_usage(root).free;reserved=sum(max(float(e.get('initial_reservation_gib',3))*(1<<30),rss(e['pid'])*1.25) for e in running)
-        state['resource']={'running':len(running),'mem_available_gib':avail/(1<<30),'disk_free_gib':disk/(1<<30),'worker_reserved_gib':reserved/(1<<30)}
+        disk=shutil.disk_usage(root).free
+        holders=[e for e in state['entries'].values() if e['state'] in ['running','paused_for_priority']]
+        reserved=sum(max(float(e.get('initial_reservation_gib',3))*(1<<30),group_rss(e)*1.25) for e in holders)
+        running_slots=sum(e.get('host_slots',1) for e in running)
+        state['resource']={'running':len(running),'compute_slots':running_slots,'mem_available_gib':avail/(1<<30),'disk_free_gib':disk/(1<<30),'worker_reserved_gib':reserved/(1<<30)}
         limit=8 if stage=='smoke' else (amendment or {}).get('target_workers',manifest['workers'])
         held=held_case_ids(manifest,state,amendment)
         if held:state['deferred_case_ids']=sorted(held)
@@ -223,7 +280,8 @@ def main(root):
             key=phase+':'+c['case_id']
             if key in state['entries']:continue
             if (amendment or {}).get('execution_hosts',{}).get(c['case_id'],'server')!='server':continue
-            if len(running)>=limit:break
+            slots=int(c.get('host_slots',1))
+            if running_slots+slots>limit:continue
             floor=float((amendment or {}).get('model_reservation_floor_gib',{}).get(c['model'],0))
             reservation=max(initial_reservation_bytes(c),floor*(1<<30))
             if reserved+reservation>manifest['ram_budget_gib']*(1<<30) or avail-reservation<manifest['hostfree_gib']*(1<<30) or disk<manifest['disk_floor_gib']*(1<<30):
@@ -231,13 +289,19 @@ def main(root):
             if sha(c['file'])!=c['sha256']:raise ValueError('case mutated '+c['case_id'])
             worker_repo=Path(read(c['file'])['code']['root'])
             worker_env=env.copy();worker_env['PYTHONPATH']=str(worker_repo)
-            out=root/'results'/phase/c['case_id'];e={'case_id':c['case_id'],'phase':phase,'smoke':stage=='smoke','output':str(out),'state':'starting','started_utc':utc(),'initial_reservation_gib':reservation/(1<<30),'reservation_floor_gib':floor}
+            out=root/'results'/phase/c['case_id'];e={'case_id':c['case_id'],'phase':phase,'smoke':stage=='smoke','output':str(out),'state':'starting','started_utc':utc(),'initial_reservation_gib':reservation/(1<<30),'reservation_floor_gib':floor,'host_slots':slots}
             if out.exists():raise FileExistsError('unregistered output exists: '+str(out))
             state['entries'][key]=e;persist()
             cmd=[sys.executable,'-m','research.hbf_campaign.static_p1.run','--case',c['file'],'--output',str(out),'--repo',str(worker_repo)]+(['--smoke'] if stage=='smoke' else [])
             logs=root/'launcher_logs';logs.mkdir(exist_ok=True)
-            with (logs/(phase+'-'+c['case_id']+'.log')).open('a') as log:p=subprocess.Popen(cmd,cwd=worker_repo,env=worker_env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
-            children[key]=p;e.update(pid=p.pid,state='running');running.append(e);reserved+=reservation;avail-=reservation;persist()
+            preexec=None
+            policy=(amendment or {}).get('host_cpu_priority')
+            if policy:
+                planning=dict(state);planning['entries']=dict(state['entries']);planning['entries'][key]={**e,'state':'running','pid':-1}
+                mask=priority_cpu_plan(manifest,planning,policy).get(-1)
+                if mask:preexec=lambda mask=mask:os.sched_setaffinity(0,mask)
+            with (logs/(phase+'-'+c['case_id']+'.log')).open('a') as log:p=subprocess.Popen(cmd,cwd=worker_repo,env=worker_env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True,preexec_fn=preexec)
+            children[key]=p;e.update(pid=p.pid,state='running');running.append(e);running_slots+=slots;reserved+=reservation;avail-=reservation;persist()
         report();time.sleep(15)
     return 0
 if __name__=='__main__':

@@ -638,14 +638,20 @@ class LLMWorker(Worker):
                 per_rank = []
                 extra = ({"score_comm_schedule": self.latency_backend.score_comm_schedule}
                          if isinstance(self.memory_system, SparseMoeMemorySystem) else {})
-                for worker in peers:
-                    memory = worker.memory_system.process_step(
-                        requests, ready_s, baseline, lm_head_latency_s=head_us * 1e-6,
-                        expert_ids_by_layer=self.latency_backend.moe_expert_ids_by_layer,
-                        layer_phase_budget_us=self.latency_backend.last_step["layer_phase_budget_us"],
-                        step_overhead_budget_us=self.latency_backend.last_step["step_overhead_budget_us"],
-                        **extra,
-                    )
+                memory_kwargs = dict(
+                    lm_head_latency_s=head_us * 1e-6,
+                    expert_ids_by_layer=self.latency_backend.moe_expert_ids_by_layer,
+                    layer_phase_budget_us=self.latency_backend.last_step["layer_phase_budget_us"],
+                    step_overhead_budget_us=self.latency_backend.last_step["step_overhead_budget_us"],
+                    **extra,
+                )
+                host_executor = getattr(self.engine, "host_memory_executor", None)
+                if host_executor is not None and host_executor.owns(peers):
+                    memory_results = host_executor.process_steps(peers, requests, ready_s, baseline, memory_kwargs, route_cache.table)
+                else:
+                    memory_results = [(worker, worker.memory_system.process_step(
+                        requests, ready_s, baseline, **memory_kwargs)) for worker in peers]
+                for worker, memory in memory_results:
                     worker._pending_resource_events = (
                         restore_events.get(worker.global_rank, [])
                         + memory.pop("resource_events")

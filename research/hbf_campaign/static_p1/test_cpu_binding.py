@@ -15,7 +15,8 @@ class CPUBinding(unittest.TestCase):
 
     def test_both_binaries_and_sources_bound(self):
         with patch.dict(os.environ,{}),patch('research.hbf_campaign.static_p1.run.sha',return_value='ok') as digest:
-            configure_cpu_acceleration(self.case(),Path('/repo'))
+            enabled,acceleration=configure_cpu_acceleration(self.case(),Path('/repo'))
+            self.assertTrue(enabled);self.assertTrue(acceleration['enabled'])
             self.assertEqual(digest.call_count,4)
             self.assertEqual(os.environ['TOKENSIM_COMPILED_WAVES'],'1')
 

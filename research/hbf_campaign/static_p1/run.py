@@ -25,17 +25,23 @@ def configure_cpu_acceleration(case, repo):
         if case['model']['id'] not in ['M1','M3']:raise ValueError('native campaign scope is M1/M3')
         if sha(acceleration['binary_file'])!=acceleration['binary_sha256']:raise ValueError('native CPU binary mismatch')
         if sha(repo/'tokensim-hbf/TokenSim/hardware/_cpu_kernels.c')!=acceleration['source_sha256']:raise ValueError('native CPU source mismatch')
+    return enabled, acceleration
 
 
 def run(case_file,output,repo,smoke=False):
     repo=Path(repo).resolve();case=read(case_file);output=Path(output)
+    host=case['runtime'].get('host_execution',{})
+    if host.get('mode')=='dp_bundle':
+        from .dp_bundle import run_bundle
+        return run_bundle(case_file,output,repo,smoke)
+    shard_rank=host.get('dp_rank') if host.get('mode')=='dp_shard' else None
     if output.exists():raise FileExistsError('frozen attempt already exists')
     output.mkdir(parents=True);writer=CompactWriter(output,window_s=case['recording']['window_s'])
     start=time.perf_counter();state='failed';reason=None;result={}
     atomic(output/'case.json',case);atomic(output/'status.json',{'state':'running','started_utc':utc(),'pid':os.getpid(),'case_id':case['case_id']})
     try:
         if subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()!=case['code']['commit']:raise ValueError('code commit mismatch')
-        configure_cpu_acceleration(case, repo)
+        enabled, acceleration = configure_cpu_acceleration(case, repo)
 
         if sha(case['trace']['plan_file'])!=case['trace']['plan_sha256']:raise ValueError('plan mismatch')
         if case['model']['id'] not in ['M1','M2','M3','M4','M5','M6'] or case['architecture']['id'] not in ['A1','A2','A3']:raise ValueError('case outside authorized P1')
@@ -53,17 +59,32 @@ def run(case_file,output,repo,smoke=False):
         import benchmark
         from .argv import case_argv
         args=benchmark.build_parser().parse_args(case_argv(case,output/'unused_engine_output'))
-        if smoke:args.request_count=128
+        if smoke:args.request_count=host.get('source_request_count',case['smoke_expected']['request_count'])
         os.chdir(repo/'tokensim-hbf')
         args.verbose='none';expected=case['smoke_expected'] if smoke else case['trace']
+        shard_source=None;old_source=benchmark.LLMSource
+        if shard_rank is not None:
+            from .dp_partition import ShardSource,request_rank
+            if case['model']['id'] not in ['M1','M3'] or case['model']['dp']!=4 or case['model']['tp']!=2:raise ValueError('unvalidated DP shard model geometry')
+            if case['fabric']['spec'].get('dp_synchronization') is not False:raise ValueError('DP synchronization prevents independent partitioning')
+            source_count=host['source_request_count']
+            if not smoke and source_count!=case['trace']['request_count']:raise ValueError('formal source trace may not be shortened')
+            if args.request_count!=source_count:raise ValueError('shard input count mismatch')
+            expected=host['expected']
+            shard_source=ShardSource(old_source,writer,shard_rank,case['model']['dp'],expected)
+            benchmark.LLMSource=shard_source.source
         old=benchmark.check_results
         def collect(args,requests,engine,model_config,cluster,duration,request_count,prefill_lens,decode_lens,simulator_wall_time):
+            if shard_rank is not None:
+                requests=[q for q in requests if request_rank(q,case['model']['dp'])==shard_rank]
+                request_count=len(requests);prefill_lens=[q.prefill_len for q in requests];decode_lens=[q.decode_len for q in requests]
             if any(not q.is_done for q in requests):raise RuntimeError('unfinished requests')
             if any(q.generation_idx!=q.decode_len for q in requests):raise RuntimeError('output length mismatch')
             if sum(q.prefill_len for q in requests)!=expected['input_tokens'] or sum(q.decode_len for q in requests)!=expected['output_tokens']:raise RuntimeError('trace totals mismatch')
             if request_count!=expected['request_count']:raise RuntimeError('request count mismatch')
             workers=[]
             for w in engine.workers:
+                if shard_rank is not None and w.dp_rank!=shard_rank:continue
                 mem=w.memory_system
                 if mem is None:raise RuntimeError('original finite memory model not attached')
                 snap=mem.snapshot();fabric=mem.fabric
@@ -110,8 +131,10 @@ def run(case_file,output,repo,smoke=False):
                 if 'hbf_media_bus' in writer.resource_kinds:raise RuntimeError('A1 incorrectly used HBF media')
         benchmark.check_results=collect
         try:
-            with (output/'run.log').open('w') as log,contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):benchmark.main(args,campaign_event_sink=writer)
-        finally:benchmark.check_results=old
+            with (output/'run.log').open('w') as log,contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):benchmark.main(args,campaign_event_sink=shard_source or writer)
+        finally:
+            benchmark.check_results=old
+            benchmark.LLMSource=old_source
         state='succeeded'
     except BaseException as e:
         reason=type(e).__name__+': '+str(e)
@@ -120,7 +143,7 @@ def run(case_file,output,repo,smoke=False):
         streams=writer.close();result['stream_checks']=streams
         if state=='succeeded' and (streams['arrived']!=result['requests'] or streams['finalized']!=result['requests'] or streams['produced_output_tokens']!=result['output_tokens'] or streams['failures']):
             state='failed';reason='stream request/token consistency failure'
-        result.update(case_id=case['case_id'],scope='smoke128_full_lengths' if smoke else 'formal_full_official_trace',state=state,reason=reason,
+        result.update(case_id=case['case_id'],scope=(f'smoke{case["smoke_expected"]["request_count"]}_full_lengths' if smoke else 'formal_full_official_trace') if shard_rank is None else 'independent_dp_shard_of_complete_source',state=state,reason=reason,
                       wall_s=time.perf_counter()-start,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,completed_utc=utc())
         atomic(output/'summary.json',result)
         atomic(output/'status.json',{'state':state,'reason':reason,'case_id':case['case_id'],'completed_utc':utc()})
