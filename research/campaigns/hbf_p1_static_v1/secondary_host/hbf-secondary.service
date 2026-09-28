@@ -1,0 +1,26 @@
+[Unit]
+Description=tokensimHBF M1/M3 H3+SSD second-host queue
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/weipa/HBFidea/code
+Environment=PYTHONPATH=/home/weipa/HBFidea/code
+Environment=PATH=/home/weipa/HBFidea/tools/git/usr/bin:/usr/local/bin:/usr/bin:/bin
+Environment=GIT_EXEC_PATH=/home/weipa/HBFidea/tools/git/usr/lib/git-core
+Environment=TMPDIR=/home/weipa/HBFidea/tmp
+Environment=XDG_CACHE_HOME=/home/weipa/HBFidea/cache
+Environment=OMP_NUM_THREADS=1
+Environment=MKL_NUM_THREADS=1
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=NUMEXPR_NUM_THREADS=1
+ExecStart=/home/weipa/HBFidea/envs/cpu310/bin/python -m research.hbf_campaign.static_p1.queue --root /home/weipa/HBFidea/campaign
+Restart=on-failure
+RestartSec=5
+KillMode=process
+TimeoutStopSec=15
+StandardOutput=append:/home/weipa/HBFidea/campaign/controller.log
+StandardError=append:/home/weipa/HBFidea/campaign/controller.log
+
+[Install]
+WantedBy=default.target

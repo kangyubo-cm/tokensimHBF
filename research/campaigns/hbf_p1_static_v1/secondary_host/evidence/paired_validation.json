@@ -1,0 +1,92 @@
+{
+  "utc": "2026-09-28T04:19:36.290053+00:00",
+  "rows": [
+    {
+      "model": "m1",
+      "architecture": "a3",
+      "requests": 128,
+      "baseline_wall_s": 167.32577477699942,
+      "bundle_wall_s": 62.68022372700034,
+      "wall_speedup": 2.6695146383933794,
+      "input_tokens": 109919,
+      "output_tokens": 10750,
+      "all_scientific_fields_pass": true,
+      "mismatch_count": 0,
+      "first_mismatches": [],
+      "row_counts": {
+        "requests": [
+          128,
+          128
+        ],
+        "dynamic_batch_windows": [
+          15,
+          15
+        ],
+        "operator_windows": [
+          41,
+          41
+        ],
+        "memory_link_windows": [
+          1244,
+          1244
+        ],
+        "counter_windows": [
+          30,
+          30
+        ],
+        "capabilities": [
+          80,
+          80
+        ]
+      },
+      "baseline_case": "static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1-reference128",
+      "bundle_case": "static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1"
+    },
+    {
+      "model": "m3",
+      "architecture": "a1",
+      "requests": 128,
+      "baseline_wall_s": 102.46122852600001,
+      "bundle_wall_s": 40.533932458999516,
+      "wall_speedup": 2.527788998258202,
+      "input_tokens": 109919,
+      "output_tokens": 10750,
+      "all_scientific_fields_pass": true,
+      "mismatch_count": 0,
+      "first_mismatches": [],
+      "row_counts": {
+        "requests": [
+          128,
+          128
+        ],
+        "dynamic_batch_windows": [
+          15,
+          15
+        ],
+        "operator_windows": [
+          41,
+          41
+        ],
+        "memory_link_windows": [
+          1276,
+          1276
+        ],
+        "counter_windows": [
+          30,
+          30
+        ],
+        "capabilities": [
+          64,
+          64
+        ]
+      },
+      "baseline_case": "static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1-reference128",
+      "bundle_case": "static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1"
+    }
+  ],
+  "floating_tolerance": {
+    "rel": 1e-09,
+    "abs": 1e-12,
+    "additive_service_busy_only_abs": 1e-10
+  }
+}
