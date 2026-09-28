@@ -16,3 +16,8 @@ class DeadlineQueue(unittest.TestCase):
         self.assertEqual(masks[10],{0});self.assertEqual(masks[11],{1})
         self.assertEqual(masks[12],{2,3,6,7});self.assertEqual(masks[13],{2,3,6,7})
     def test_no_policy_preserves_existing_behavior(self):self.assertEqual(held_case_ids(self.manifest,self.state,None),set())
+
+    def test_bundle_reserves_multiple_cpus_before_children_start(self):
+        self.state['entries']={'a':{'case_id':'a','state':'running','pid':-1,'host_slots':2,'output':'/nonexistent/owned/test'}}
+        masks=priority_cpu_plan(self.manifest,self.state,self.policy)
+        self.assertEqual(masks[-1],{0,1})

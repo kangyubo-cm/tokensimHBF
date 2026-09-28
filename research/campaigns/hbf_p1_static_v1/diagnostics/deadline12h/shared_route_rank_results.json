@@ -1,0 +1,26 @@
+[
+  {
+    "model": "M3",
+    "arch": "A2",
+    "science_pass": true,
+    "errors": [],
+    "step_wall_s": [
+      19.8120614530053,
+      15.961699029052397
+    ],
+    "wall_speedup": 1.2412250987156652,
+    "scope": "bounded step wall only; parallel child CPU excluded from parent cpu metric"
+  },
+  {
+    "model": "M3",
+    "arch": "A3",
+    "science_pass": true,
+    "errors": [],
+    "step_wall_s": [
+      3.487430698995013,
+      3.0137624609924387
+    ],
+    "wall_speedup": 1.1571684046547563,
+    "scope": "bounded step wall only; parallel child CPU excluded from parent cpu metric"
+  }
+]
