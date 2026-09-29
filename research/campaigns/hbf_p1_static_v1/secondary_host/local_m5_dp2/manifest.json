@@ -1,0 +1,28 @@
+{
+  "schema": "static-p1-final56-local-m5-dp2-v1",
+  "created_utc": "2026-09-29T14:46:31.698291+00:00",
+  "repo": "/home/kyb/HBFidea/session2/results/final56_local_release_5acb5900816f76bffc699fa217dc06ebf285d0f9",
+  "root": "/home/kyb/HBFidea/session2/results/final56_local_m5_dp2_v1",
+  "code_commit": "5acb5900816f76bffc699fa217dc06ebf285d0f9",
+  "cases": [
+    {
+      "case_id": "static-p1-m5-a1-thinking-b200-off-q4-secondary-final56-v1-local-dp2-v1",
+      "file": "/home/kyb/HBFidea/session2/results/final56_local_m5_dp2_v1/cases/static-p1-m5-a1-thinking-b200-off-q4-secondary-final56-v1-local-dp2-v1.json",
+      "sha256": "fadb1c5bed3186cdd6a8024dff50fcb21f8b4b64209a581b09da60ca615005a0",
+      "model": "M5",
+      "architecture": "A1",
+      "trace": "thinking",
+      "host_slots": 2
+    },
+    {
+      "case_id": "static-p1-m5-a3-thinking-b200-off-q4-secondary-final56-v1-local-dp2-v1",
+      "file": "/home/kyb/HBFidea/session2/results/final56_local_m5_dp2_v1/cases/static-p1-m5-a3-thinking-b200-off-q4-secondary-final56-v1-local-dp2-v1.json",
+      "sha256": "cf4bd84a001d3b407720cd76b873933ca2b11515663dae5a7d8251045ac30bec",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "thinking",
+      "host_slots": 2
+    }
+  ],
+  "scope": "M5 A1/A3 thinking full official trace, no science changes, local four physical cores"
+}

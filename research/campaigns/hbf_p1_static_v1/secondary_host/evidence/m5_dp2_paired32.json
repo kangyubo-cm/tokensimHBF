@@ -1,0 +1,92 @@
+{
+  "utc": "2026-09-29T03:55:03.914725+00:00",
+  "rows": [
+    {
+      "model": "m5",
+      "architecture": "a1",
+      "requests": 32,
+      "baseline_wall_s": 452.72276839002734,
+      "bundle_wall_s": 282.3054017780232,
+      "wall_speedup": 1.6036631447314753,
+      "input_tokens": 67295,
+      "output_tokens": 9606,
+      "all_scientific_fields_pass": true,
+      "mismatch_count": 0,
+      "first_mismatches": [],
+      "row_counts": {
+        "requests": [
+          32,
+          32
+        ],
+        "dynamic_batch_windows": [
+          4,
+          4
+        ],
+        "operator_windows": [
+          11,
+          11
+        ],
+        "memory_link_windows": [
+          1232,
+          1232
+        ],
+        "counter_windows": [
+          16,
+          16
+        ],
+        "capabilities": [
+          88,
+          88
+        ]
+      },
+      "baseline_case": "static-p1-m5-a1-tracea-b200-off-q4-secondary-final56-v1-diagnostic-baseline",
+      "bundle_case": "static-p1-m5-a1-tracea-b200-off-q4-secondary-final56-v1-diagnostic-bundle"
+    },
+    {
+      "model": "m5",
+      "architecture": "a3",
+      "requests": 32,
+      "baseline_wall_s": 486.46796787099447,
+      "bundle_wall_s": 309.6302113899728,
+      "wall_speedup": 1.571125652394101,
+      "input_tokens": 67295,
+      "output_tokens": 9606,
+      "all_scientific_fields_pass": true,
+      "mismatch_count": 0,
+      "first_mismatches": [],
+      "row_counts": {
+        "requests": [
+          32,
+          32
+        ],
+        "dynamic_batch_windows": [
+          4,
+          4
+        ],
+        "operator_windows": [
+          11,
+          11
+        ],
+        "memory_link_windows": [
+          1156,
+          1156
+        ],
+        "counter_windows": [
+          16,
+          16
+        ],
+        "capabilities": [
+          88,
+          88
+        ]
+      },
+      "baseline_case": "static-p1-m5-a3-tracea-b200-off-q4-secondary-final56-v1-diagnostic-baseline",
+      "bundle_case": "static-p1-m5-a3-tracea-b200-off-q4-secondary-final56-v1-diagnostic-bundle"
+    }
+  ],
+  "floating_tolerance": {
+    "rel": 1e-09,
+    "abs": 1e-12,
+    "additive_service_busy_only_abs": 1e-10
+  }
+}

@@ -1,0 +1,952 @@
+{
+  "generated_beijing": "2026-09-29T23:11:11.017927+08:00",
+  "formal_target": 56,
+  "canonical_complete": 24,
+  "cases": [
+    {
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "thinking",
+      "case_id": "static-p1-m1-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "de8b28f3c141cf72efb605c40a4fd442b9e5607cb0599f45262969b8b5312338",
+      "requests": 10812,
+      "input_tokens": 51496311,
+      "output_tokens": 39472157,
+      "virtual_duration_s": 2700.2262007608597,
+      "output_tokens_per_simulated_s": 14618.092731963598,
+      "host_wall_s": 46984.327042549005,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.025229390612533046,
+          "p50": 0.015978762945451308,
+          "p90": 0.05323326632974385,
+          "p99": 0.11646841885901371,
+          "max": 1.0498912485180036
+        },
+        "tpot_s": {
+          "mean": 0.004463656652738631,
+          "p50": 0.004328424874377731,
+          "p90": 0.0057289448060681165,
+          "p99": 0.007179325589354237,
+          "max": 0.010201600125128607
+        },
+        "e2e_s": {
+          "mean": 16.603153954893237,
+          "p50": 7.27159681447182,
+          "p90": 42.2009856795948,
+          "p99": 151.36703300213526,
+          "max": 335.0932038776395
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/secondary/static-p1-m1-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/static-p1-m1-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "traceA",
+      "case_id": "static-p1-m1-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "bc9cdf9a786b2af09cce49c4d07f1109544cf3bcdae4fd0101d3ca4a5a9c0869",
+      "requests": 43058,
+      "input_tokens": 100382715,
+      "output_tokens": 18535289,
+      "virtual_duration_s": 10766.441967056115,
+      "output_tokens_per_simulated_s": 1721.579799223878,
+      "host_wall_s": 53530.510137341,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.012922381617257029,
+          "p50": 0.009034024183165457,
+          "p90": 0.022774309022724995,
+          "p99": 0.05446446910741543,
+          "max": 1.0596489822059096
+        },
+        "tpot_s": {
+          "mean": 0.0028458727099193834,
+          "p50": 0.0028210461770231876,
+          "p90": 0.003006974118644392,
+          "p99": 0.0032317367353298368,
+          "max": 0.006241627551756415
+        },
+        "e2e_s": {
+          "mean": 1.2364407944616767,
+          "p50": 1.0744468095563207,
+          "p90": 2.3260250233599438,
+          "p99": 4.695167498574224,
+          "max": 23.507726759808065
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/secondary/static-p1-m1-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/static-p1-m1-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "traceB",
+      "case_id": "static-p1-m1-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "71d2bcdef4d902ecf9d9887fa9bbe5885711162f099dffaacf2c9de6738fe9d4",
+      "requests": 172800,
+      "input_tokens": 158029113,
+      "output_tokens": 15833228,
+      "virtual_duration_s": 43206.46058734638,
+      "output_tokens_per_simulated_s": 366.4551038146592,
+      "host_wall_s": 60063.897490979,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.007744828052382605,
+          "p50": 0.00704396981109312,
+          "p90": 0.010156383641515276,
+          "p99": 0.021615406268138185,
+          "max": 1.0008622580900903
+        },
+        "tpot_s": {
+          "mean": 0.002733561906408214,
+          "p50": 0.0026957971862497355,
+          "p90": 0.0027965407801251447,
+          "p99": 0.0030120487882823,
+          "max": 0.029185607785166212
+        },
+        "e2e_s": {
+          "mean": 0.2556093230194288,
+          "p50": 0.11184952994517516,
+          "p90": 0.5000059548221544,
+          "p99": 2.767170974513583,
+          "max": 22.590097331933066
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/secondary/static-p1-m1-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/static-p1-m1-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "coder",
+      "case_id": "static-p1-m1-a1-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "4b08d16b6bf0488b2a99ad2856e79f7fccd6e0c4c38aa5466696ad5194e94bbb",
+      "requests": 43011,
+      "input_tokens": 247212429,
+      "output_tokens": 34763950,
+      "virtual_duration_s": 10751.149435216892,
+      "output_tokens_per_simulated_s": 3233.5100734555717,
+      "host_wall_s": 66239.87238995312,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.024386472386054885,
+          "p50": 0.018084300427290145,
+          "p90": 0.04794096893783717,
+          "p99": 0.05735380520031868,
+          "max": 1.0289151794046743
+        },
+        "tpot_s": {
+          "mean": 0.00300148603511487,
+          "p50": 0.00297603448678603,
+          "p90": 0.0032355760764353645,
+          "p99": 0.0035985387809735992,
+          "max": 0.018361633961831103
+        },
+        "e2e_s": {
+          "mean": 2.4468214536032944,
+          "p50": 1.41826741537227,
+          "p90": 5.3938406406875,
+          "p99": 17.55384408683458,
+          "max": 107.26018803960551
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/primary/coder_bundle/static-p1-m1-a1-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/node04_coder_bundle_static-p1-m1-a1-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "thinking",
+      "case_id": "static-p1-m1-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "3bc33f86476e06c14382a16a9034c98809a281f7162831b7148350709212e436",
+      "requests": 10812,
+      "input_tokens": 51496311,
+      "output_tokens": 39472157,
+      "virtual_duration_s": 2700.2168571685575,
+      "output_tokens_per_simulated_s": 14618.143315122636,
+      "host_wall_s": 51182.014155243,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.023140447205613934,
+          "p50": 0.015508086462546089,
+          "p90": 0.05153641121331702,
+          "p99": 0.10939512602626376,
+          "max": 0.2798803740936364
+        },
+        "tpot_s": {
+          "mean": 0.004346833156896495,
+          "p50": 0.004207203367842623,
+          "p90": 0.005603480216856774,
+          "p99": 0.007057868031354902,
+          "max": 0.009991616184379382
+        },
+        "e2e_s": {
+          "mean": 16.17534150708238,
+          "p50": 7.075754570500976,
+          "p90": 41.097253582474,
+          "p99": 148.0697986882427,
+          "max": 327.29740519558186
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/secondary/static-p1-m1-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/static-p1-m1-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "traceA",
+      "case_id": "static-p1-m1-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "d6ecc06f585223c7b75b8e77e1aa7cfc2048dfd264b55bdd6eea7e9bdb56bfc1",
+      "requests": 43058,
+      "input_tokens": 100382715,
+      "output_tokens": 18535289,
+      "virtual_duration_s": 10766.361766855842,
+      "output_tokens_per_simulated_s": 1721.5926235230863,
+      "host_wall_s": 60289.902393066,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.01247964180116724,
+          "p50": 0.00877521485745092,
+          "p90": 0.022117758790273008,
+          "p99": 0.05321979306584581,
+          "max": 0.5803102200698049
+        },
+        "tpot_s": {
+          "mean": 0.0027642108597569813,
+          "p50": 0.002739037264434081,
+          "p90": 0.002921553661309458,
+          "p99": 0.0031425048846764193,
+          "max": 0.006121354665963501
+        },
+        "e2e_s": {
+          "mean": 1.200884720144184,
+          "p50": 1.0437443618011457,
+          "p90": 2.2587637509889653,
+          "p99": 4.557086374272085,
+          "max": 22.877116589908837
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/secondary/static-p1-m1-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/static-p1-m1-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "traceB",
+      "case_id": "static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "aa541c69c5a3a6e2da23c4db962e804b85882cbc10e660e4e08473ae97c0a18e",
+      "requests": 172800,
+      "input_tokens": 158029113,
+      "output_tokens": 15833228,
+      "virtual_duration_s": 43206.27172381081,
+      "output_tokens_per_simulated_s": 366.456705665589,
+      "host_wall_s": 68214.583619324,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.007515050110170827,
+          "p50": 0.006869674696190486,
+          "p90": 0.00984877195178342,
+          "p99": 0.02094973119739735,
+          "max": 0.5215195068885805
+        },
+        "tpot_s": {
+          "mean": 0.0026554526635362134,
+          "p50": 0.002619073132012707,
+          "p90": 0.0027173544793350182,
+          "p99": 0.0029257967356294545,
+          "max": 0.028524108125793646
+        },
+        "e2e_s": {
+          "mean": 0.2483025674622265,
+          "p50": 0.1086220329398202,
+          "p90": 0.4856600817556684,
+          "p99": 2.6876228162036395,
+          "max": 21.93119751870836
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/secondary/static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "coder",
+      "case_id": "static-p1-m1-a3-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "b53273b730a73495246654cfff10b87c43c54017f7adfe60a72917b0f2c3efc7",
+      "requests": 43011,
+      "input_tokens": 247212429,
+      "output_tokens": 34763950,
+      "virtual_duration_s": 10751.147413620529,
+      "output_tokens_per_simulated_s": 3233.5106814699493,
+      "host_wall_s": 72093.09840921313,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.023632510546052463,
+          "p50": 0.017548276347127967,
+          "p90": 0.046751475788369135,
+          "p99": 0.05564599681310938,
+          "max": 0.5443667949011797
+        },
+        "tpot_s": {
+          "mean": 0.0029145504109422994,
+          "p50": 0.002888752447010103,
+          "p90": 0.003142898955606844,
+          "p99": 0.003496156506617227,
+          "max": 0.0178421022137627
+        },
+        "e2e_s": {
+          "mean": 2.3759133766455762,
+          "p50": 1.3768145071762774,
+          "p90": 5.2330204206255075,
+          "p99": 17.044488283114863,
+          "max": 104.32582191541906
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/primary/coder_bundle/static-p1-m1-a3-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/node04_coder_bundle_static-p1-m1-a3-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "thinking",
+      "case_id": "static-p1-m3-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "0154e0aa4a71b70af51cb4044191d3ee0bbfc5a6063a5836342ab4de08d5d440",
+      "requests": 10812,
+      "input_tokens": 51496311,
+      "output_tokens": 39472157,
+      "virtual_duration_s": 2700.1717892179686,
+      "output_tokens_per_simulated_s": 14618.387303213785,
+      "host_wall_s": 30153.997324596,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.03823502674991148,
+          "p50": 0.023623129238785623,
+          "p90": 0.07446615194025981,
+          "p99": 0.1567663805820881,
+          "max": 1.8503696731328971
+        },
+        "tpot_s": {
+          "mean": 0.007148923935451347,
+          "p50": 0.007120585589746038,
+          "p90": 0.009878162300567957,
+          "p99": 0.011591898193581742,
+          "max": 0.02201571554981759
+        },
+        "e2e_s": {
+          "mean": 26.571562655983595,
+          "p50": 11.586130691548647,
+          "p90": 68.49652744137147,
+          "p99": 243.35013810960797,
+          "max": 537.8530230625856
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/secondary/static-p1-m3-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/static-p1-m3-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "traceA",
+      "case_id": "static-p1-m3-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "3826aff7f035094798f24714cc0734610ff0403260cfc023caa702c1b915a9e2",
+      "requests": 43058,
+      "input_tokens": 100382715,
+      "output_tokens": 18535289,
+      "virtual_duration_s": 10766.04330466601,
+      "output_tokens_per_simulated_s": 1721.6435486532732,
+      "host_wall_s": 38207.850016967,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.01890664270621313,
+          "p50": 0.01347914680309259,
+          "p90": 0.03158080070215874,
+          "p99": 0.07409735469905174,
+          "max": 1.8923220485020416
+        },
+        "tpot_s": {
+          "mean": 0.0024872574625938206,
+          "p50": 0.002419186124643908,
+          "p90": 0.0028598483927316613,
+          "p99": 0.003348733804832066,
+          "max": 0.006870376553207836
+        },
+        "e2e_s": {
+          "mean": 1.088457630042845,
+          "p50": 0.9363594819353693,
+          "p90": 2.056580601798305,
+          "p99": 4.170491245674799,
+          "max": 21.436551928045446
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/secondary/static-p1-m3-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/static-p1-m3-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "traceB",
+      "case_id": "static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "bd422c3ac050ec3985f299f356e0e999d7a380f323636c66aef6598452697c56",
+      "requests": 172800,
+      "input_tokens": 158029113,
+      "output_tokens": 15833228,
+      "virtual_duration_s": 43205.18192684219,
+      "output_tokens_per_simulated_s": 366.46594908013225,
+      "host_wall_s": 42714.968594338,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.01241846333989814,
+          "p50": 0.011389275648980401,
+          "p90": 0.015105464147563908,
+          "p99": 0.030578321797401033,
+          "max": 1.810599131164424
+        },
+        "tpot_s": {
+          "mean": 0.0022555144017123363,
+          "p50": 0.002174354675484004,
+          "p90": 0.002409260283823254,
+          "p99": 0.0028677934479705803,
+          "max": 0.041571902403802596
+        },
+        "e2e_s": {
+          "mean": 0.21648464269977272,
+          "p50": 0.09815622591122519,
+          "p90": 0.41738773457254885,
+          "p99": 2.2947806782113296,
+          "max": 18.65387497968186
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/secondary/static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "coder",
+      "case_id": "static-p1-m3-a1-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "aced64bb39ba373376660a1aec25b6756f9e2fe4b1f5876ba7c68b91254cb029",
+      "requests": 43011,
+      "input_tokens": 247212429,
+      "output_tokens": 34763950,
+      "virtual_duration_s": 10751.149963210672,
+      "output_tokens_per_simulated_s": 3233.5099146564467,
+      "host_wall_s": 48845.19048132119,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.03426834448581361,
+          "p50": 0.025540288536831213,
+          "p90": 0.06577201691925438,
+          "p99": 0.07861437073588606,
+          "max": 1.8481645991079478
+        },
+        "tpot_s": {
+          "mean": 0.002805976453227007,
+          "p50": 0.002732155837379482,
+          "p90": 0.003346119483784736,
+          "p99": 0.004041718621688602,
+          "max": 0.036774250422240584
+        },
+        "e2e_s": {
+          "mean": 2.294804544867731,
+          "p50": 1.3179774708223704,
+          "p90": 5.053324862215959,
+          "p99": 16.40147391200081,
+          "max": 102.08700868124652
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/primary/coder_bundle/static-p1-m3-a1-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/node04_coder_bundle_static-p1-m3-a1-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "thinking",
+      "case_id": "static-p1-m3-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "0a768cfa8a1df2c6c5000a298683bee22d062d060a699eb03a86c20f5751d744",
+      "requests": 10812,
+      "input_tokens": 51496311,
+      "output_tokens": 39472157,
+      "virtual_duration_s": 2700.162257949858,
+      "output_tokens_per_simulated_s": 14618.438904471568,
+      "host_wall_s": 31404.538351852003,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.03354737249824232,
+          "p50": 0.023046130037286616,
+          "p90": 0.07144530773614921,
+          "p99": 0.14598189616951002,
+          "max": 0.3925932726647261
+        },
+        "tpot_s": {
+          "mean": 0.0069878493867993295,
+          "p50": 0.00693546606180623,
+          "p90": 0.009735205382075424,
+          "p99": 0.011455283626320884,
+          "max": 0.021499414213622003
+        },
+        "e2e_s": {
+          "mean": 25.993341090688066,
+          "p50": 11.299975732029395,
+          "p90": 66.89218182699774,
+          "p99": 239.10457436296267,
+          "max": 530.4881862203613
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/secondary/static-p1-m3-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/static-p1-m3-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "traceA",
+      "case_id": "static-p1-m3-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "b7fd623ac617871011381e36f34043e4eb7f4ab5507bf1ae7692ca652b79b5c3",
+      "requests": 43058,
+      "input_tokens": 100382715,
+      "output_tokens": 18535289,
+      "virtual_duration_s": 10765.961883131962,
+      "output_tokens_per_simulated_s": 1721.656569213845,
+      "host_wall_s": 45112.102120054005,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.01822450174226034,
+          "p50": 0.013150577677151887,
+          "p90": 0.030627123099839112,
+          "p99": 0.07166377225111774,
+          "max": 0.7010759979530121
+        },
+        "tpot_s": {
+          "mean": 0.002398769209290506,
+          "p50": 0.00233704837418455,
+          "p90": 0.0027714281611365644,
+          "p99": 0.0032460551515567856,
+          "max": 0.0070763599472099615
+        },
+        "e2e_s": {
+          "mean": 1.0496732630396017,
+          "p50": 0.9030227895430016,
+          "p90": 1.9853744224458756,
+          "p99": 4.031193493496121,
+          "max": 20.685517877636812
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/secondary/static-p1-m3-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/static-p1-m3-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "traceB",
+      "case_id": "static-p1-m3-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "91cb83748f94ca73896fb48ecf62e1934435bb6f3508fa20d288664526e1eec0",
+      "requests": 172800,
+      "input_tokens": 158029113,
+      "output_tokens": 15833228,
+      "virtual_duration_s": 43204.99319365828,
+      "output_tokens_per_simulated_s": 366.46754992022625,
+      "host_wall_s": 50484.336934604,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.012095854659804306,
+          "p50": 0.011183133334270678,
+          "p90": 0.014746770844067216,
+          "p99": 0.029631879685555435,
+          "max": 0.47822923943022033
+        },
+        "tpot_s": {
+          "mean": 0.002175565049592036,
+          "p50": 0.0020976995983801316,
+          "p90": 0.0023317795714485165,
+          "p99": 0.0027777190857845692,
+          "max": 0.040439722678911494
+        },
+        "e2e_s": {
+          "mean": 0.2089335334272833,
+          "p50": 0.0948854358157405,
+          "p90": 0.40277534870365356,
+          "p99": 2.213352769559791,
+          "max": 17.978540205702302
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/secondary/static-p1-m3-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/static-p1-m3-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "coder",
+      "case_id": "static-p1-m3-a3-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "configuration_sha256": "6dd13130e054b4c9c3d7dab16bf256c7191127d45cf0cc51c57ed5b1a301f468",
+      "requests": 43011,
+      "input_tokens": 247212429,
+      "output_tokens": 34763950,
+      "virtual_duration_s": 10751.147501875315,
+      "output_tokens_per_simulated_s": 3233.510654926476,
+      "host_wall_s": 55599.68238644395,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.03303470727594501,
+          "p50": 0.02473029854536435,
+          "p90": 0.06384883613282,
+          "p99": 0.07622274077175466,
+          "max": 0.6455441472753591
+        },
+        "tpot_s": {
+          "mean": 0.002704981201948113,
+          "p50": 0.0026257281706851964,
+          "p90": 0.0032412968935897194,
+          "p99": 0.003920101749543674,
+          "max": 0.035634986461445806
+        },
+        "e2e_s": {
+          "mean": 2.2121648088605887,
+          "p50": 1.2681597972677991,
+          "p90": 4.874582016651402,
+          "p99": 15.869795449454562,
+          "max": 98.77346634869082
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/primary/coder_bundle/static-p1-m3-a3-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/node04_coder_bundle_static-p1-m3-a3-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "thinking",
+      "case_id": "static-p1-m4-a1-thinking-b200-off-q4",
+      "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068",
+      "configuration_sha256": "8edd09ab1ab8905b6da1842ebad574a974a856cb4afe9cde4e50fb1315bacb52",
+      "requests": 10812,
+      "input_tokens": 51496311,
+      "output_tokens": 39472157,
+      "virtual_duration_s": 2700.0557969732317,
+      "output_tokens_per_simulated_s": 14619.015297479546,
+      "host_wall_s": 88855.58058304712,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.013395353861840247,
+          "p50": 0.009792338067370565,
+          "p90": 0.034261488992251544,
+          "p99": 0.06498193154072851,
+          "max": 0.12813387412757038
+        },
+        "tpot_s": {
+          "mean": 0.0013115351169817285,
+          "p50": 0.0013043806025620744,
+          "p90": 0.0013445487886993115,
+          "p99": 0.0014128956606976747,
+          "max": 0.003397316527014027
+        },
+        "e2e_s": {
+          "mean": 4.80608103126367,
+          "p50": 2.1963835424508034,
+          "p90": 12.138286849154062,
+          "p99": 45.1729758649814,
+          "max": 99.19414792317365
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/primary/old_p1/static-p1-m4-a1-thinking-b200-off-q4",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/node04_old_p1_static-p1-m4-a1-thinking-b200-off-q4.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "traceA",
+      "case_id": "static-p1-m4-a1-tracea-b200-off-q4",
+      "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068",
+      "configuration_sha256": "ec3453013b6a952984f3841f63209e9e4e765d89ab49ff98ba39c4ba9c172d31",
+      "requests": 43058,
+      "input_tokens": 100382715,
+      "output_tokens": 18535289,
+      "virtual_duration_s": 10764.885881864762,
+      "output_tokens_per_simulated_s": 1721.8286569322368,
+      "host_wall_s": 87046.137919144,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.00680187293549873,
+          "p50": 0.003680515987525723,
+          "p90": 0.016381240307191552,
+          "p99": 0.036177825202366884,
+          "max": 0.21913858939660713
+        },
+        "tpot_s": {
+          "mean": 0.0012851527088737348,
+          "p50": 0.0012794702173342777,
+          "p90": 0.0012937216260316153,
+          "p99": 0.0013486694775903256,
+          "max": 0.0019249302766932968
+        },
+        "e2e_s": {
+          "mean": 0.5587787640239963,
+          "p50": 0.48691712226627715,
+          "p90": 1.0471457762526373,
+          "p99": 2.126751492874646,
+          "max": 10.35516347182238
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/primary/old_p1/static-p1-m4-a1-tracea-b200-off-q4",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/node04_old_p1_static-p1-m4-a1-tracea-b200-off-q4.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "traceB",
+      "case_id": "static-p1-m4-a1-traceb-b200-off-q4",
+      "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068",
+      "configuration_sha256": "5c45df71e8bc01f130f66b1c773ebf24e44c9407df40bb2d107dd38d6f95a699",
+      "requests": 172800,
+      "input_tokens": 158029113,
+      "output_tokens": 15833228,
+      "virtual_duration_s": 43202.969936721405,
+      "output_tokens_per_simulated_s": 366.4847121202695,
+      "host_wall_s": 82418.76819573599,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.0032175815730738095,
+          "p50": 0.0024203985958592966,
+          "p90": 0.00509265776090615,
+          "p99": 0.01592725322112539,
+          "max": 0.16462003842752893
+        },
+        "tpot_s": {
+          "mean": 0.0012810448264382317,
+          "p50": 0.001279467768437739,
+          "p90": 0.0012806962511696669,
+          "p99": 0.001311404710277841,
+          "max": 0.002757846073239177
+        },
+        "e2e_s": {
+          "mean": 0.119332297939347,
+          "p50": 0.052224141633814725,
+          "p90": 0.23445411687243908,
+          "p99": 1.293626784490374,
+          "max": 10.511559197642782
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/primary/old_p1/static-p1-m4-a1-traceb-b200-off-q4",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/node04_old_p1_static-p1-m4-a1-traceb-b200-off-q4.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "coder",
+      "case_id": "static-p1-m4-a1-coder-b200-off-q4",
+      "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068",
+      "configuration_sha256": "34124b2e4a578eed0a6115f2efc7158dd59bf5b8c8247f6d499a4852234d8b30",
+      "requests": 43011,
+      "input_tokens": 247212429,
+      "output_tokens": 34763950,
+      "virtual_duration_s": 10751.118052201815,
+      "output_tokens_per_simulated_s": 3233.519512222302,
+      "host_wall_s": 117350.72667130013,
+      "latency_s": {
+        "ttft_s": {
+          "p50": 0.01203855804669729,
+          "p90": 0.032439158308989136
+        },
+        "tpot_s": {
+          "p50": 0.0012849140845735913,
+          "p90": 0.0013102696696531985
+        },
+        "e2e_s": {
+          "p50": 0.6154910909663158,
+          "p90": 2.3224664258732446
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/primary/old_p1/static-p1-m4-a1-coder-b200-off-q4",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/node04_old_p1_static-p1-m4-a1-coder-b200-off-q4.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "thinking",
+      "case_id": "static-p1-m4-a3-thinking-b200-off-q4",
+      "code_commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6",
+      "configuration_sha256": "163d096228e7b6620fa2283eefcdab2fbee26fd8a40b494cda3893a8f4b87bb7",
+      "requests": 10812,
+      "input_tokens": 51496311,
+      "output_tokens": 39472157,
+      "virtual_duration_s": 2700.045880876176,
+      "output_tokens_per_simulated_s": 14619.068986780003,
+      "host_wall_s": 104415.46173538384,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.011975829622038232,
+          "p50": 0.008752778388839033,
+          "p90": 0.030657342896779467,
+          "p99": 0.0577545987799658,
+          "max": 0.11581312205589711
+        },
+        "tpot_s": {
+          "mean": 0.0012310192828735409,
+          "p50": 0.0012242273267807488,
+          "p90": 0.0012605594132346137,
+          "p99": 0.0013228046967237498,
+          "max": 0.00309914059255334
+        },
+        "e2e_s": {
+          "mean": 4.510210869071729,
+          "p50": 2.0612372772376375,
+          "p90": 11.386766950025498,
+          "p99": 42.374975911259895,
+          "max": 93.03806231485486
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/primary/old_p1/static-p1-m4-a3-thinking-b200-off-q4",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/node04_old_p1_static-p1-m4-a3-thinking-b200-off-q4.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "traceA",
+      "case_id": "static-p1-m4-a3-tracea-b200-off-q4",
+      "code_commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6",
+      "configuration_sha256": "4e92dd3bc6d57eca6321631eb6c088c93a1802df0c64d1045c4f0c1cf38d43aa",
+      "requests": 43058,
+      "input_tokens": 100382715,
+      "output_tokens": 18535289,
+      "virtual_duration_s": 10764.804345470124,
+      "output_tokens_per_simulated_s": 1721.8416986649395,
+      "host_wall_s": 81343.331137629,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.006106185029820849,
+          "p50": 0.0032882223513297504,
+          "p90": 0.01476326179881654,
+          "p99": 0.03257782274314423,
+          "max": 0.19893632207276823
+        },
+        "tpot_s": {
+          "mean": 0.0012077116442958653,
+          "p50": 0.0012028190223128754,
+          "p90": 0.001214996838966851,
+          "p99": 0.0012628521333852701,
+          "max": 0.0017854469252222985
+        },
+        "e2e_s": {
+          "mean": 0.5248163879639625,
+          "p50": 0.45732604198633453,
+          "p90": 0.9839868081159012,
+          "p99": 1.9975876491408144,
+          "max": 9.729073821001293
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/primary/old_p1/static-p1-m4-a3-tracea-b200-off-q4",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/node04_old_p1_static-p1-m4-a3-tracea-b200-off-q4.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "traceB",
+      "case_id": "static-p1-m4-a3-traceb-b200-off-q4",
+      "code_commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6",
+      "configuration_sha256": "43e80241cc0b550e0f45e659e68efaa76c564440d26e8868f068f016469cdbfa",
+      "requests": 172800,
+      "input_tokens": 158029113,
+      "output_tokens": 15833228,
+      "virtual_duration_s": 43202.781124569876,
+      "output_tokens_per_simulated_s": 366.48631379417094,
+      "host_wall_s": 75432.36269242805,
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.002884216540430917,
+          "p50": 0.0021636639669395663,
+          "p90": 0.004591217344932375,
+          "p99": 0.01431809490784872,
+          "max": 0.14874471082293894
+        },
+        "tpot_s": {
+          "mean": 0.001204142665679363,
+          "p50": 0.001202818960290781,
+          "p90": 0.0012032969066770821,
+          "p99": 0.0012296891756513027,
+          "max": 0.0025230043372305644
+        },
+        "e2e_s": {
+          "mean": 0.11202661570567134,
+          "p50": 0.048885793703448144,
+          "p90": 0.22023333337929224,
+          "p99": 1.2159444860832864,
+          "max": 9.88114867144759
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/primary/old_p1/static-p1-m4-a3-traceb-b200-off-q4",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/node04_old_p1_static-p1-m4-a3-traceb-b200-off-q4.json",
+      "independent_review": "passed"
+    },
+    {
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "coder",
+      "case_id": "static-p1-m4-a3-coder-b200-off-q4",
+      "code_commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6",
+      "configuration_sha256": "e11a82774ce8666bc7abcd2e8d96c2b53bcc26c3d81fa40359251db0192775c5",
+      "requests": 43011,
+      "input_tokens": 247212429,
+      "output_tokens": 34763950,
+      "virtual_duration_s": 10751.114798722558,
+      "output_tokens_per_simulated_s": 3233.5204907430284,
+      "host_wall_s": 128250.46327777184,
+      "latency_s": {
+        "ttft_s": {
+          "p50": 0.010813091034833633,
+          "p90": 0.029232834733193158
+        },
+        "tpot_s": {
+          "p50": 0.0012066384478120402,
+          "p90": 0.0012290146783231412
+        },
+        "e2e_s": {
+          "p50": 0.5776317014019696,
+          "p90": 2.180629799806411
+        }
+      },
+      "archive_result": "/home/kyb/HBFidea/session2/results/final56_archive_v1/primary/old_p1/static-p1-m4-a3-coder-b200-off-q4",
+      "archive_receipt": "/home/kyb/HBFidea/session2/results/final56_archive_v1/receipts/node04_old_p1_static-p1-m4-a3-coder-b200-off-q4.json",
+      "independent_review": "passed"
+    }
+  ],
+  "archive_root": "/home/kyb/HBFidea/session2/results/final56_archive_v1",
+  "lab_backup_root": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929",
+  "note": "Lab backup synchronization is separate; do not infer remote verification from local receipts."
+}

@@ -1,0 +1,62 @@
+{
+  "reviewed_utc": "2026-09-28T15:28:50.105536+00:00",
+  "cases": [
+    {
+      "case_id": "static-p1-m3-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "thinking",
+      "counts": {
+        "requests": 10812,
+        "input_tokens": 51496311,
+        "output_tokens": 39472157
+      },
+      "window_bytes": {
+        "dynamic_batch_windows": 398359,
+        "operator_windows": 1471618,
+        "memory_link_windows": 30704562,
+        "counter_windows": 3805007
+      },
+      "case_sha256": "c6e7d562d74770146faffb40257773334885fe4819d403ec194b629c5a533682",
+      "review": "passed"
+    },
+    {
+      "case_id": "static-p1-m3-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "thinking",
+      "counts": {
+        "requests": 10812,
+        "input_tokens": 51496311,
+        "output_tokens": 39472157
+      },
+      "window_bytes": {
+        "dynamic_batch_windows": 398421,
+        "operator_windows": 1472409,
+        "memory_link_windows": 30722123,
+        "counter_windows": 3827692
+      },
+      "case_sha256": "6b3d349eb6f5f3ff16114efd01139451edf5a7c7e31ba783fc92fc1cd73d7d09",
+      "review": "passed"
+    },
+    {
+      "case_id": "static-p1-m3-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "traceA",
+      "counts": {
+        "requests": 43058,
+        "input_tokens": 100382715,
+        "output_tokens": 18535289
+      },
+      "window_bytes": {
+        "dynamic_batch_windows": 1569086,
+        "operator_windows": 8527116,
+        "memory_link_windows": 178545033,
+        "counter_windows": 15149721
+      },
+      "case_sha256": "644aba03b4c7d3878bfd091fce9cf92a0a656e5da06776b34225e3721e1e8ba3",
+      "review": "passed"
+    }
+  ]
+}
