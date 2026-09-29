@@ -1,0 +1,391 @@
+{
+  "schema": "tokensimhbf-frozen-case-record-v1",
+  "logical_case": {
+    "model": "M4",
+    "architecture": "A3",
+    "trace": "tracea",
+    "logical_experiment_id": null,
+    "case_id": "static-p1-m4-a3-tracea-b200-off-q4"
+  },
+  "case_config": {
+    "case_id": "static-p1-m4-a3-tracea-b200-off-q4",
+    "priority": 1,
+    "model": {
+      "id": "M4",
+      "name": "NVlabs gdn2_1.3B",
+      "group": "GDN2",
+      "repo": "NVlabs/GatedDeltaNet-2",
+      "precision": "BF16 weights; FP32 recurrent state",
+      "tp": 1,
+      "dp": 8,
+      "pp": 1,
+      "ep": 1,
+      "approved_spec_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6/research/hbf_campaign/profiles/model_roster_v1_1.json",
+      "approved_spec_sha256": "0ee52f2ba487dc20d1376f84b91187f3db29fee2928e40e9d1bb61ecc4326509",
+      "approved_spec": {
+        "group": "GDN2",
+        "name": "NVlabs gdn2_1.3B",
+        "repo": "NVlabs/GatedDeltaNet-2",
+        "tp": 1,
+        "dp": 8,
+        "pp": 1,
+        "ep": 1,
+        "precision": "BF16 weights; FP32 recurrent state",
+        "core_block_parameter_count_reference": 1302638112,
+        "full_parameter_count_reference": 1450096416,
+        "full_bf16_weight_bytes_reference": 2900192832
+      },
+      "profile_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6/tokensim-hbf/data/models/gdn2-1.3b-pure.yaml",
+      "profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "revision": "a5552fe3c67e0ebc7ef1220df68ae8896ec62d56"
+    },
+    "architecture": {
+      "id": "A3",
+      "platform": "B200",
+      "approved_spec_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6/research/hbf_campaign/profiles/b200_architectures_v1.json",
+      "approved_spec_sha256": "14f661d7db58ff75446a59f293896c542023113e59eb51c7c2d5c0a1c797f7a2",
+      "spec": {
+        "name": "H3 HBM plus HBF",
+        "hbm_stacks_per_gpu": 8,
+        "hbm_capacity_bytes_per_stack": 25769803776,
+        "hbm_capacity_bytes_per_gpu": 206158430208,
+        "hbm_array_read_Bps_per_gpu": 8000000000000,
+        "hbm_array_write_Bps_per_gpu": 8000000000000,
+        "hbm_array_shared_read_write_Bps_per_gpu": 8000000000000,
+        "hbm_array_bus_semantics": "shared_read_write_total_cap",
+        "hbm_array_bandwidth_status": "research_assumption_grade_D_not_measured_H3",
+        "hbf_stacks_per_gpu": 8,
+        "hbf_capacity_bytes_per_stack": 549755813888,
+        "hbf_capacity_bytes_per_gpu": 4398046511104,
+        "controller_sram_bytes_per_stack": 41943040,
+        "controller_sram_bytes_per_gpu": 335544320,
+        "nand_page_bytes": 4096,
+        "nand_read_Bps_per_stack": 488000000000,
+        "nand_write_Bps_per_stack": 27200000000,
+        "nand_read_latency_s": 4e-06,
+        "nand_program_latency_s": 7.5e-05,
+        "h2f_nominal_Bps_per_stack_per_direction": 512000000000,
+        "h2f_efficiency": 0.9,
+        "h2f_traversal_s": 1e-07,
+        "shared_gpu_entry_Bps_per_direction": 8000000000000,
+        "shared_gpu_entry_shared_read_write_Bps": 8000000000000,
+        "shared_gpu_entry_bus_semantics": "shared_read_write_total_cap_distinct_from_HBM_array",
+        "gc_extra_write_multiplier": 1.0,
+        "gc_status": "not_modeled_conditional_lower_bound",
+        "placement_policy": "HBM near cache plus HBF backing via shared entrance and H2F; controller SRAM finite"
+      },
+      "profile_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6/tokensim-hbf/data/devices/b200_h3_hbm_hbf_v1.yaml",
+      "profile_sha256": "03ab8b11215a4b8115ca66a067c87e1a3f0a63a9fe535659fa8693f94b3a1601"
+    },
+    "fabric": {
+      "id": "common_fabric_v1",
+      "spec": {
+        "schema_version": "hbf-fabric-profile-v1",
+        "id": "common_fabric_v1",
+        "scope": "research control, identical across B200/H100 and all memory architectures",
+        "endpoints": 8,
+        "topology": "single_nonblocking_switch_domain",
+        "per_endpoint_send_Bps": 450000000000,
+        "per_endpoint_receive_Bps": 450000000000,
+        "protocol_efficiency": 0.9,
+        "message_startup_s_per_stage": 1e-06,
+        "tensor_parallel_collective": "ring",
+        "dp_synchronization": false,
+        "source": "research/campaigns/hbf_arch_v1/PLAN.md v1.1 section 4.5",
+        "evidence_grade": "research_assumption"
+      },
+      "approved_spec_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6/research/hbf_campaign/profiles/common_fabric_v1.json",
+      "approved_spec_sha256": "c3f7f6a70aa0ba1ece86dd06914e4ff6c66cdf4bebbef6c7855fcd58322918aa",
+      "profile_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6/tokensim-hbf/data/topologies/common_fabric_v1.yaml",
+      "profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d"
+    },
+    "trace": {
+      "schema_version": "hbf-trace-plan-v1",
+      "trace_id": "traceA",
+      "source_sha256": "07cedc9ed8aff301994ac68ed4aede8123b7603673575eeba9dd677de663db17",
+      "plan_path": "/home/kyb/HBFidea/session2/results/plans/traceA_q4_root_v1.jsonl",
+      "plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "target_qps_node": 4,
+      "scale": 1.4950694444444443,
+      "arrival_window_s": 10764.5,
+      "arrival_last_s": 10763.698642777777,
+      "arrival_window_tail_s": 0.8013572222223092,
+      "target_active_qps": 4.000204895079478,
+      "open_loop": true,
+      "order_preserved": true,
+      "lengths_preserved": true,
+      "hashes_preserved": true,
+      "no_second_scaling": true,
+      "request_count": 43058,
+      "input_tokens": 100382715,
+      "output_tokens": 18535289,
+      "max_total_tokens": 89968,
+      "max_input_tokens": 89286,
+      "max_output_tokens": 8000,
+      "session_count": 23101,
+      "session_child_count": 19957,
+      "source_t0_s": 0.0,
+      "source_t_last_s": 7199.464,
+      "source_active_span_s": 7199.464,
+      "source_active_qps": 5.9805841101504225,
+      "source_window_s": 7200,
+      "source_window_qps": 5.980277777777777,
+      "id": "traceA",
+      "plan_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/traceA_q4_root_v1.jsonl",
+      "plan_metadata_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/traceA_q4_root_v1.jsonl.meta.json",
+      "source_file": "/home/kyb/HBFidea/tokensim-hbf/qwen-bailian-usagetraces-anon/qwen_traceA_blksz_16.jsonl"
+    },
+    "serving": {
+      "total_gpus": 8,
+      "target_qps_node": 4,
+      "open_loop": true,
+      "scheduler": "continuous_fcfs_decode_priority_nonstarving_prefill",
+      "kv_allocation_mode": "scheduled",
+      "block_tokens": 16,
+      "max_context_tokens": 131072,
+      "max_active_per_replica": 256,
+      "max_step_tokens": 8192,
+      "chunked_prefill": true,
+      "prefix_cache": false,
+      "ttl_s": null,
+      "seed": 0,
+      "dp_assignment": "stable_sha256_session_root_else_request_id_v1",
+      "moe_routing": "uniform_topk_counter_based_by_request_token_layer_seed0",
+      "initial_state": "weights_prepositioned; zero active requests; empty KV/state/hot cache",
+      "drain_after_arrival_window": true,
+      "trace_timestamp_scale": null,
+      "trace_target_qps": null
+    },
+    "runtime": {
+      "model_psla_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6/tokensim-hbf/data/psla/hbf_arch_v1/gdn2-1.3b-pure.json",
+      "model_psla_sha256": "9bb048a48186017097d21dad558cc479172954dab9d8dc940bd2b23929da15cb",
+      "cluster_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6/tokensim-hbf/data/clusters/hbf_arch_v1/m4_a3_b200_dp8.json",
+      "cluster_sha256": "488006e3bf583b2f5a0b5d781691071b2452d82b217b70d33e5ef596cda1aa4c",
+      "memory_system_profile_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6/tokensim-hbf/data/memory_systems/hbf_arch_v1/a3_b200_h3_hbm_hbf_v1.json",
+      "memory_system_profile_sha256": "2f64e688022f35514064382f325b362c216d77309ba6a0fa91eecee9db3f4333",
+      "data_root": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6/tokensim-hbf/data",
+      "latency_backend": "analytical",
+      "latency_fallback": "analytical_only",
+      "operator_backend": null,
+      "decode_attention_grouping": "ragged"
+    },
+    "recording": {
+      "id": "static_p1_compact_v1",
+      "window_s": 10.0,
+      "requests": "every_final_request",
+      "operators": "window_sum_by_kind_phase_rank",
+      "memory_links": "window_sum_by_resource_tensor_phase_rank",
+      "dynamic_batch": "per_replica_window",
+      "gc_latency": null,
+      "gc_reclamation": "not_modeled/accounting_only",
+      "real_gc_waf": null,
+      "lifetime": null
+    },
+    "required_observability": {
+      "schema_version": "hbf-observability-v1",
+      "status": "frozen",
+      "event_types": [
+        "operator",
+        "resource",
+        "counter",
+        "capability"
+      ],
+      "operator_phases": [
+        "prefill",
+        "decode"
+      ],
+      "resource_kinds": [
+        "hbf_planes",
+        "hbf_media_bus",
+        "h2f_read",
+        "gpu_shared_entry",
+        "hbm_cache",
+        "sram",
+        "critical_path"
+      ],
+      "tensor_classes": [
+        "weights",
+        "token_embedding",
+        "activation_workspace",
+        "weights_and_state"
+      ],
+      "counter_names": [
+        "logical_state_read_bytes",
+        "logical_state_write_bytes",
+        "physical_page_read_bytes",
+        "controller_sram_reserved_bytes_per_stack"
+      ],
+      "required_capabilities": [
+        "gdn2_state_spill",
+        "embedding_page_access_model"
+      ],
+      "evidence_scope": "analytical_prediction_with_synthetic_embedding_rows; real_token_locality_GC_energy_not_modeled"
+    },
+    "tensor_residency_ledger": {
+      "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6/tokensim-hbf/data/memory_systems/hbf_arch_v1/m4_a3_tensor_residency.json",
+      "sha256": "8fa15d36af0a2cd61727e62c30c2b5bda4d338ed5a39bbaca5041742df03ba6d",
+      "current_metadata_sha256": "8fa15d36af0a2cd61727e62c30c2b5bda4d338ed5a39bbaca5041742df03ba6d"
+    },
+    "code": {
+      "root": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6",
+      "commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6",
+      "dirty": false
+    },
+    "capability": {
+      "state": "supported",
+      "reason": "awaiting core model/storage path and tensor ledger review"
+    },
+    "source_approved_manifest": "m4_8case_candidate_a4664f2.json",
+    "source_approval": {
+      "manifest": "m4_8case_candidate_a4664f2.json",
+      "commit": "a4664f2d018cc17c26f5fb647f36d27ee8770427",
+      "configuration_sha256": "865a0aad5bc4e459fd2d5b779236464d52d9dfe966820d0dccbbee5db5420667"
+    },
+    "policy": {
+      "mapping": "existing_static_round_robin_plane_striped",
+      "queue": "isolated_queue0_reference",
+      "backend": "original_exact_bulk_idle_memo",
+      "gc": "not_modeled/accounting_only",
+      "flashaccel_like": false,
+      "hbflex_like": false
+    },
+    "smoke_expected": {
+      "request_count": 128,
+      "input_tokens": 207663,
+      "output_tokens": 42844
+    },
+    "batch": 1,
+    "configuration_sha256": "4e92dd3bc6d57eca6321631eb6c088c93a1802df0c64d1045c4f0c1cf38d43aa"
+  },
+  "code_lock": {
+    "commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6",
+    "dirty": false,
+    "source_approval_commit": "a4664f2d018cc17c26f5fb647f36d27ee8770427",
+    "scientific_worker_commit": null
+  },
+  "completion": {
+    "state": "succeeded",
+    "summary_compact": {
+      "requests": 43058,
+      "input_tokens": 100382715,
+      "output_tokens": 18535289,
+      "virtual_duration_s": 10764.804345470124,
+      "simulation_wall_s": 81307.96194899292,
+      "wall_s": 81343.331137629,
+      "peak_rss_kib": 2589748,
+      "completed_utc": "2026-09-27T23:58:26.652752+00:00",
+      "state": "succeeded",
+      "reason": null,
+      "worker_threads": 1,
+      "stream_checks": {
+        "arrived": 43058,
+        "finalized": 43058,
+        "input_tokens": 100382715,
+        "requested_output_tokens": 18535289,
+        "produced_output_tokens": 18535289,
+        "steps": 16197699,
+        "step_output_tokens": 18535289,
+        "failures": []
+      },
+      "node_counter_sum": {
+        "logical_weight_read_bytes": 44588874398408064,
+        "logical_state_read_bytes": 349085682892800,
+        "logical_expert_weight_read_bytes": 0,
+        "logical_state_write_bytes": 349898375430144,
+        "logical_embedding_read_bytes": 547775751168,
+        "logical_conv_state_read_bytes": 12272543539200,
+        "logical_conv_state_write_bytes": 12301114761216,
+        "physical_page_read_bytes": 885431472128,
+        "physical_page_write_bytes": 0,
+        "h2f_read_bytes": 532408237056,
+        "h2f_write_bytes": 0,
+        "cache_hits": 6205397922,
+        "cache_misses": 1552824,
+        "dirty_writebacks": 0,
+        "exposed_stall_s": 66.9900410740203,
+        "steps": 16197699,
+        "gpu_shared_entry_busy_s": 5664.189037460431
+      },
+      "policy": {
+        "name": "existing_static_round_robin_plane_striped",
+        "runtime_rebalance": false,
+        "hot_plane_offload": false,
+        "lifetime_packing": false
+      }
+    }
+  },
+  "integrity": {
+    "case_json_sha256": "37619551e3795aee84c6c57b6bacba97d5df68ee7083fc121aba53aa804a73bb",
+    "summary_json_sha256": "38730783089b6e02a668485a6ec52c40ccc9a9cebfecfae432e784456c42eccb",
+    "status_json_sha256": "6e92bdaff5bc4b7e364221cdc2964fefd29947665bd38f4bf66c3083ad0861dc",
+    "raw": {
+      "kind": "exploded_result_tree",
+      "files": [
+        {
+          "name": "capabilities.jsonl",
+          "size": 17384,
+          "sha256": "71eeac0d46c14f96d52cd73761e235b96e0b7a7d918d742098b756874d32380a"
+        },
+        {
+          "name": "case.json",
+          "size": 10907,
+          "sha256": "37619551e3795aee84c6c57b6bacba97d5df68ee7083fc121aba53aa804a73bb"
+        },
+        {
+          "name": "counter_windows.jsonl",
+          "size": 13216041,
+          "sha256": "17816bf7523aa69e3afbb7019b0bb79042672481b053c00ea654884b24c655dd"
+        },
+        {
+          "name": "dynamic_batch_windows.jsonl",
+          "size": 3105331,
+          "sha256": "0f634103c2e131f7f544f72a1bb5dddaca0062b5baac8cf2eeaec70acdb461b7"
+        },
+        {
+          "name": "memory_link_windows.jsonl",
+          "size": 98843766,
+          "sha256": "6e3c6bc13b5a9cb2d3f938fc7bbd11ebefe9b52e4edb0f5fb9dc8ba712dd576a"
+        },
+        {
+          "name": "operator_windows.jsonl",
+          "size": 14435818,
+          "sha256": "cb05a597cc86a232f41f06bde31e22a52584dfc4ea53d0cd3a04a723c0adae30"
+        },
+        {
+          "name": "postcheck.json",
+          "size": 3764,
+          "sha256": "baf054abd037fd627cc5f692d1b6f7e7fb624ee3fda6ea74822e045afce1af14"
+        },
+        {
+          "name": "progress.json",
+          "size": 387,
+          "sha256": "158892882153c58fb58c0e5d967f33fc46e3e3292d96cc6bb2756433dbdfbc49"
+        },
+        {
+          "name": "requests.jsonl",
+          "size": 20206816,
+          "sha256": "f9ba69dc4ef32a4a96bc7240dc3b513b2fc4583741f6c82732e0f07389cc0e42"
+        },
+        {
+          "name": "run.log",
+          "size": 190,
+          "sha256": "2cb5c0f1b025a4eef012de05eb627ccc94c11a1764b7b51dd51e66a4a532c575"
+        },
+        {
+          "name": "status.json",
+          "size": 151,
+          "sha256": "6e92bdaff5bc4b7e364221cdc2964fefd29947665bd38f4bf66c3083ad0861dc"
+        },
+        {
+          "name": "summary.json",
+          "size": 387414,
+          "sha256": "38730783089b6e02a668485a6ec52c40ccc9a9cebfecfae432e784456c42eccb"
+        }
+      ]
+    }
+  },
+  "preservation": {
+    "authoritative_source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m4-a3-tracea-b200-off-q4",
+    "node04_root": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M4/A3/tracea"
+  }
+}
