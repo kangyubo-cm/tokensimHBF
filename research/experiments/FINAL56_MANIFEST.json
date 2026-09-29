@@ -1,0 +1,583 @@
+{
+  "schema_version": "hbf-final56-manifest-v1",
+  "created_date": "2026-09-29",
+  "purpose": "Canonical logical experiment matrix for the formal HBF campaign",
+  "logical_case_identity": "model x architecture x trace; executor changes do not create a new logical case",
+  "excluded_from_scope": {
+    "M2": "Qwen3.5-397B-A17B-FP8 is not part of the final 56-case matrix"
+  },
+  "fixed_conditions": {
+    "total_gpus": 8,
+    "platform": "B200",
+    "target_qps_node": 4,
+    "open_loop": true,
+    "prefix_cache": false,
+    "block_tokens": 16,
+    "max_context_tokens": 131072,
+    "chunked_prefill": true,
+    "drain_after_arrival_window": true
+  },
+  "common_fabric": {
+    "endpoints": 8,
+    "topology": "single_nonblocking_switch_domain",
+    "per_endpoint_send_GBps": 450,
+    "per_endpoint_receive_GBps": 450,
+    "protocol_efficiency": 0.9,
+    "message_startup_us_per_stage": 1,
+    "tensor_parallel_collective": "ring",
+    "dp_synchronization": false
+  },
+  "models": {
+    "M1": {
+      "name": "Qwen3.5-35B-A3B-FP8",
+      "group": "GDN",
+      "tp": 2,
+      "dp": 4,
+      "pp": 1,
+      "ep": 1,
+      "precision": "mixed FP8",
+      "payload_gib_reference": 34.882
+    },
+    "M3": {
+      "name": "Kimi-Linear-48B-A3B-Instruct",
+      "group": "GDN",
+      "tp": 2,
+      "dp": 4,
+      "pp": 1,
+      "ep": 1,
+      "precision": "BF16 weights; recurrent state separately typed",
+      "payload_gib_reference": 91.498
+    },
+    "M4": {
+      "name": "NVlabs gdn2_1.3B",
+      "group": "GDN2",
+      "tp": 1,
+      "dp": 8,
+      "pp": 1,
+      "ep": 1,
+      "precision": "BF16 weights; FP32 recurrent state"
+    },
+    "M5": {
+      "name": "DeepSeek-V4-Flash",
+      "group": "ds",
+      "tp": 4,
+      "dp": 2,
+      "pp": 1,
+      "ep": 1,
+      "precision": "module-specific FP4/FP8/BF16",
+      "payload_gib_reference": 148.648
+    },
+    "M6": {
+      "name": "DeepSeek-V4.1-Flash",
+      "group": "ds",
+      "tp": 8,
+      "dp": 1,
+      "pp": 1,
+      "ep": 1,
+      "precision": "module-specific mixed precision; Engram separate",
+      "payload_gib_reference": 475.241
+    },
+    "M7": {
+      "name": "Kimi-K2.7-Code",
+      "group": "MoE blank",
+      "tp": 8,
+      "dp": 1,
+      "pp": 1,
+      "ep": 1,
+      "precision": "module-specific INT4/BF16",
+      "payload_gib_reference": 554.275
+    },
+    "M8": {
+      "name": "Llama-3.1-405B-FP8",
+      "group": "Dense blank",
+      "tp": 8,
+      "dp": 1,
+      "pp": 1,
+      "ep": 1,
+      "precision": "module-specific FP8/BF16/F32",
+      "payload_gib_reference": 453.768
+    }
+  },
+  "architectures": {
+    "A1": {
+      "platform": "B200",
+      "name": "HBM plus PCIe SSD",
+      "hbm_capacity_gib_per_gpu": 180,
+      "ssd_count_per_gpu": 4,
+      "ssd_nominal_tb_each": 3.2,
+      "ssd_aggregate_read_GBps_per_gpu": 56,
+      "ssd_aggregate_write_GBps_per_gpu": 27,
+      "host_dram_cache": false
+    },
+    "A3": {
+      "platform": "B200",
+      "name": "H3 HBM plus HBF",
+      "hbm_capacity_gib_per_gpu": 192,
+      "hbf_capacity_tib_per_gpu": 4,
+      "hbf_stacks_per_gpu": 8,
+      "controller_sram_mib_per_gpu": 320,
+      "nand_page_bytes": 4096,
+      "nand_read_GBps_per_stack": 488,
+      "nand_write_GBps_per_stack": 27.2,
+      "nand_read_latency_us": 4,
+      "nand_program_latency_us": 75,
+      "h2f_nominal_GBps_per_stack_per_direction": 512,
+      "h2f_efficiency": 0.9
+    }
+  },
+  "traces": {
+    "traceA": {
+      "source": "qwen_traceA_blksz_16.jsonl",
+      "request_count": 43058,
+      "input_tokens": 100382715,
+      "output_tokens": 18535289,
+      "max_total_tokens": 89968,
+      "session_count": 23101,
+      "target_qps_node": 4,
+      "arrival_window_s": 10764.5
+    },
+    "traceB": {
+      "source": "qwen_traceB_blksz_16.jsonl",
+      "request_count": 172800,
+      "input_tokens": 158029113,
+      "output_tokens": 15833228,
+      "max_total_tokens": 68606,
+      "session_count": 172800,
+      "target_qps_node": 4,
+      "arrival_window_s": 43200
+    },
+    "coder": {
+      "source": "qwen_coder_blksz_16.jsonl",
+      "request_count": 43011,
+      "input_tokens": 247212429,
+      "output_tokens": 34763950,
+      "max_total_tokens": 41865,
+      "session_count": 26406,
+      "target_qps_node": 4,
+      "arrival_window_s": 10752.75
+    },
+    "thinking": {
+      "source": "qwen_thinking_blksz_16.jsonl",
+      "request_count": 10812,
+      "input_tokens": 51496311,
+      "output_tokens": 39472157,
+      "max_total_tokens": 76132,
+      "session_count": 9612,
+      "target_qps_node": 4,
+      "arrival_window_s": 2703
+    }
+  },
+  "case_count": 56,
+  "logical_cases": [
+    {
+      "logical_case_id": "M1-A1-traceA",
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "traceA",
+      "result_path": "research/experiments/results/M1/A1/traceA"
+    },
+    {
+      "logical_case_id": "M1-A1-traceB",
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "traceB",
+      "result_path": "research/experiments/results/M1/A1/traceB"
+    },
+    {
+      "logical_case_id": "M1-A1-coder",
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "coder",
+      "result_path": "research/experiments/results/M1/A1/coder"
+    },
+    {
+      "logical_case_id": "M1-A1-thinking",
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "thinking",
+      "result_path": "research/experiments/results/M1/A1/thinking"
+    },
+    {
+      "logical_case_id": "M1-A3-traceA",
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "traceA",
+      "result_path": "research/experiments/results/M1/A3/traceA"
+    },
+    {
+      "logical_case_id": "M1-A3-traceB",
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "traceB",
+      "result_path": "research/experiments/results/M1/A3/traceB"
+    },
+    {
+      "logical_case_id": "M1-A3-coder",
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "coder",
+      "result_path": "research/experiments/results/M1/A3/coder"
+    },
+    {
+      "logical_case_id": "M1-A3-thinking",
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "thinking",
+      "result_path": "research/experiments/results/M1/A3/thinking"
+    },
+    {
+      "logical_case_id": "M3-A1-traceA",
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "traceA",
+      "result_path": "research/experiments/results/M3/A1/traceA"
+    },
+    {
+      "logical_case_id": "M3-A1-traceB",
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "traceB",
+      "result_path": "research/experiments/results/M3/A1/traceB"
+    },
+    {
+      "logical_case_id": "M3-A1-coder",
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "coder",
+      "result_path": "research/experiments/results/M3/A1/coder"
+    },
+    {
+      "logical_case_id": "M3-A1-thinking",
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "thinking",
+      "result_path": "research/experiments/results/M3/A1/thinking"
+    },
+    {
+      "logical_case_id": "M3-A3-traceA",
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "traceA",
+      "result_path": "research/experiments/results/M3/A3/traceA"
+    },
+    {
+      "logical_case_id": "M3-A3-traceB",
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "traceB",
+      "result_path": "research/experiments/results/M3/A3/traceB"
+    },
+    {
+      "logical_case_id": "M3-A3-coder",
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "coder",
+      "result_path": "research/experiments/results/M3/A3/coder"
+    },
+    {
+      "logical_case_id": "M3-A3-thinking",
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "thinking",
+      "result_path": "research/experiments/results/M3/A3/thinking"
+    },
+    {
+      "logical_case_id": "M4-A1-traceA",
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "traceA",
+      "result_path": "research/experiments/results/M4/A1/traceA"
+    },
+    {
+      "logical_case_id": "M4-A1-traceB",
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "traceB",
+      "result_path": "research/experiments/results/M4/A1/traceB"
+    },
+    {
+      "logical_case_id": "M4-A1-coder",
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "coder",
+      "result_path": "research/experiments/results/M4/A1/coder"
+    },
+    {
+      "logical_case_id": "M4-A1-thinking",
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "thinking",
+      "result_path": "research/experiments/results/M4/A1/thinking"
+    },
+    {
+      "logical_case_id": "M4-A3-traceA",
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "traceA",
+      "result_path": "research/experiments/results/M4/A3/traceA"
+    },
+    {
+      "logical_case_id": "M4-A3-traceB",
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "traceB",
+      "result_path": "research/experiments/results/M4/A3/traceB"
+    },
+    {
+      "logical_case_id": "M4-A3-coder",
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "coder",
+      "result_path": "research/experiments/results/M4/A3/coder"
+    },
+    {
+      "logical_case_id": "M4-A3-thinking",
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "thinking",
+      "result_path": "research/experiments/results/M4/A3/thinking"
+    },
+    {
+      "logical_case_id": "M5-A1-traceA",
+      "model": "M5",
+      "architecture": "A1",
+      "trace": "traceA",
+      "result_path": "research/experiments/results/M5/A1/traceA"
+    },
+    {
+      "logical_case_id": "M5-A1-traceB",
+      "model": "M5",
+      "architecture": "A1",
+      "trace": "traceB",
+      "result_path": "research/experiments/results/M5/A1/traceB"
+    },
+    {
+      "logical_case_id": "M5-A1-coder",
+      "model": "M5",
+      "architecture": "A1",
+      "trace": "coder",
+      "result_path": "research/experiments/results/M5/A1/coder"
+    },
+    {
+      "logical_case_id": "M5-A1-thinking",
+      "model": "M5",
+      "architecture": "A1",
+      "trace": "thinking",
+      "result_path": "research/experiments/results/M5/A1/thinking"
+    },
+    {
+      "logical_case_id": "M5-A3-traceA",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "traceA",
+      "result_path": "research/experiments/results/M5/A3/traceA"
+    },
+    {
+      "logical_case_id": "M5-A3-traceB",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "traceB",
+      "result_path": "research/experiments/results/M5/A3/traceB"
+    },
+    {
+      "logical_case_id": "M5-A3-coder",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "coder",
+      "result_path": "research/experiments/results/M5/A3/coder"
+    },
+    {
+      "logical_case_id": "M5-A3-thinking",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "thinking",
+      "result_path": "research/experiments/results/M5/A3/thinking"
+    },
+    {
+      "logical_case_id": "M6-A1-traceA",
+      "model": "M6",
+      "architecture": "A1",
+      "trace": "traceA",
+      "result_path": "research/experiments/results/M6/A1/traceA"
+    },
+    {
+      "logical_case_id": "M6-A1-traceB",
+      "model": "M6",
+      "architecture": "A1",
+      "trace": "traceB",
+      "result_path": "research/experiments/results/M6/A1/traceB"
+    },
+    {
+      "logical_case_id": "M6-A1-coder",
+      "model": "M6",
+      "architecture": "A1",
+      "trace": "coder",
+      "result_path": "research/experiments/results/M6/A1/coder"
+    },
+    {
+      "logical_case_id": "M6-A1-thinking",
+      "model": "M6",
+      "architecture": "A1",
+      "trace": "thinking",
+      "result_path": "research/experiments/results/M6/A1/thinking"
+    },
+    {
+      "logical_case_id": "M6-A3-traceA",
+      "model": "M6",
+      "architecture": "A3",
+      "trace": "traceA",
+      "result_path": "research/experiments/results/M6/A3/traceA"
+    },
+    {
+      "logical_case_id": "M6-A3-traceB",
+      "model": "M6",
+      "architecture": "A3",
+      "trace": "traceB",
+      "result_path": "research/experiments/results/M6/A3/traceB"
+    },
+    {
+      "logical_case_id": "M6-A3-coder",
+      "model": "M6",
+      "architecture": "A3",
+      "trace": "coder",
+      "result_path": "research/experiments/results/M6/A3/coder"
+    },
+    {
+      "logical_case_id": "M6-A3-thinking",
+      "model": "M6",
+      "architecture": "A3",
+      "trace": "thinking",
+      "result_path": "research/experiments/results/M6/A3/thinking"
+    },
+    {
+      "logical_case_id": "M7-A1-traceA",
+      "model": "M7",
+      "architecture": "A1",
+      "trace": "traceA",
+      "result_path": "research/experiments/results/M7/A1/traceA"
+    },
+    {
+      "logical_case_id": "M7-A1-traceB",
+      "model": "M7",
+      "architecture": "A1",
+      "trace": "traceB",
+      "result_path": "research/experiments/results/M7/A1/traceB"
+    },
+    {
+      "logical_case_id": "M7-A1-coder",
+      "model": "M7",
+      "architecture": "A1",
+      "trace": "coder",
+      "result_path": "research/experiments/results/M7/A1/coder"
+    },
+    {
+      "logical_case_id": "M7-A1-thinking",
+      "model": "M7",
+      "architecture": "A1",
+      "trace": "thinking",
+      "result_path": "research/experiments/results/M7/A1/thinking"
+    },
+    {
+      "logical_case_id": "M7-A3-traceA",
+      "model": "M7",
+      "architecture": "A3",
+      "trace": "traceA",
+      "result_path": "research/experiments/results/M7/A3/traceA"
+    },
+    {
+      "logical_case_id": "M7-A3-traceB",
+      "model": "M7",
+      "architecture": "A3",
+      "trace": "traceB",
+      "result_path": "research/experiments/results/M7/A3/traceB"
+    },
+    {
+      "logical_case_id": "M7-A3-coder",
+      "model": "M7",
+      "architecture": "A3",
+      "trace": "coder",
+      "result_path": "research/experiments/results/M7/A3/coder"
+    },
+    {
+      "logical_case_id": "M7-A3-thinking",
+      "model": "M7",
+      "architecture": "A3",
+      "trace": "thinking",
+      "result_path": "research/experiments/results/M7/A3/thinking"
+    },
+    {
+      "logical_case_id": "M8-A1-traceA",
+      "model": "M8",
+      "architecture": "A1",
+      "trace": "traceA",
+      "result_path": "research/experiments/results/M8/A1/traceA"
+    },
+    {
+      "logical_case_id": "M8-A1-traceB",
+      "model": "M8",
+      "architecture": "A1",
+      "trace": "traceB",
+      "result_path": "research/experiments/results/M8/A1/traceB"
+    },
+    {
+      "logical_case_id": "M8-A1-coder",
+      "model": "M8",
+      "architecture": "A1",
+      "trace": "coder",
+      "result_path": "research/experiments/results/M8/A1/coder"
+    },
+    {
+      "logical_case_id": "M8-A1-thinking",
+      "model": "M8",
+      "architecture": "A1",
+      "trace": "thinking",
+      "result_path": "research/experiments/results/M8/A1/thinking"
+    },
+    {
+      "logical_case_id": "M8-A3-traceA",
+      "model": "M8",
+      "architecture": "A3",
+      "trace": "traceA",
+      "result_path": "research/experiments/results/M8/A3/traceA"
+    },
+    {
+      "logical_case_id": "M8-A3-traceB",
+      "model": "M8",
+      "architecture": "A3",
+      "trace": "traceB",
+      "result_path": "research/experiments/results/M8/A3/traceB"
+    },
+    {
+      "logical_case_id": "M8-A3-coder",
+      "model": "M8",
+      "architecture": "A3",
+      "trace": "coder",
+      "result_path": "research/experiments/results/M8/A3/coder"
+    },
+    {
+      "logical_case_id": "M8-A3-thinking",
+      "model": "M8",
+      "architecture": "A3",
+      "trace": "thinking",
+      "result_path": "research/experiments/results/M8/A3/thinking"
+    }
+  ],
+  "result_contract": {
+    "git_tracked": [
+      "case.json",
+      "status.json",
+      "summary.json",
+      "provenance.json",
+      "raw_manifest.json",
+      "metrics/"
+    ],
+    "raw_archive": [
+      "requests.jsonl",
+      "dynamic_batch_windows.jsonl",
+      "operator_windows.jsonl",
+      "memory_link_windows.jsonl",
+      "counter_windows.jsonl"
+    ],
+    "raw_archive_rule": "Preserve full raw streams in immutable compressed archives and bind each archive with SHA256 plus authoritative source locator."
+  }
+}
