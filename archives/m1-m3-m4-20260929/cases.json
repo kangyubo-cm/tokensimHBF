@@ -1,0 +1,1074 @@
+{
+  "created_utc": "2026-09-29T06:31:17Z",
+  "purpose": "Authoritative completed results archive for M1/M3/M4 (24 cases)",
+  "entries": [
+    {
+      "model": "M1",
+      "arch": "A1",
+      "trace": "thinking",
+      "authoritative_source": "secondary:/home/weipa/HBFidea/campaign/results/ssd20/static-p1-m1-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M1/A1/thinking",
+      "state": "succeeded",
+      "payload_complete": false,
+      "note": "Authoritative remote case metadata staged; full JSONL sync pending secondary SSH.",
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 12855
+        },
+        "status.json": {
+          "exists": true,
+          "size": 189
+        },
+        "summary.json": {
+          "exists": false,
+          "size": null
+        },
+        "requests.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "operator_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "memory_link_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "counter_windows.jsonl": {
+          "exists": false,
+          "size": null
+        }
+      },
+      "required_complete": false
+    },
+    {
+      "model": "M1",
+      "arch": "A1",
+      "trace": "tracea",
+      "authoritative_source": "secondary:/home/weipa/HBFidea/campaign/results/ssd20/static-p1-m1-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M1/A1/tracea",
+      "state": "reviewed_remote",
+      "payload_complete": false,
+      "note": "Authoritative remote case metadata staged; full JSONL sync pending secondary SSH.",
+      "files": {
+        "case.json": {
+          "exists": false,
+          "size": null
+        },
+        "status.json": {
+          "exists": false,
+          "size": null
+        },
+        "summary.json": {
+          "exists": false,
+          "size": null
+        },
+        "requests.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "operator_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "memory_link_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "counter_windows.jsonl": {
+          "exists": false,
+          "size": null
+        }
+      },
+      "required_complete": false
+    },
+    {
+      "model": "M1",
+      "arch": "A1",
+      "trace": "traceb",
+      "authoritative_source": "secondary:/home/weipa/HBFidea/campaign/results/ssd20/static-p1-m1-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M1/A1/traceb",
+      "state": "reviewed_remote",
+      "payload_complete": false,
+      "note": "Authoritative remote case metadata staged; full JSONL sync pending secondary SSH.",
+      "files": {
+        "case.json": {
+          "exists": false,
+          "size": null
+        },
+        "status.json": {
+          "exists": false,
+          "size": null
+        },
+        "summary.json": {
+          "exists": false,
+          "size": null
+        },
+        "requests.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "operator_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "memory_link_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "counter_windows.jsonl": {
+          "exists": false,
+          "size": null
+        }
+      },
+      "required_complete": false
+    },
+    {
+      "model": "M1",
+      "arch": "A3",
+      "trace": "thinking",
+      "authoritative_source": "secondary:/home/weipa/HBFidea/campaign/results/formal32/static-p1-m1-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M1/A3/thinking",
+      "state": "succeeded",
+      "payload_complete": false,
+      "note": "Authoritative remote case metadata staged; full JSONL sync pending secondary SSH.",
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 11917
+        },
+        "status.json": {
+          "exists": true,
+          "size": 189
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 660354
+        },
+        "requests.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "operator_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "memory_link_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "counter_windows.jsonl": {
+          "exists": false,
+          "size": null
+        }
+      },
+      "required_complete": false
+    },
+    {
+      "model": "M1",
+      "arch": "A3",
+      "trace": "tracea",
+      "authoritative_source": "secondary:/home/weipa/HBFidea/campaign/results/formal32/static-p1-m1-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M1/A3/tracea",
+      "state": "succeeded",
+      "payload_complete": false,
+      "note": "Authoritative remote case metadata staged; full JSONL sync pending secondary SSH.",
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 11899
+        },
+        "status.json": {
+          "exists": true,
+          "size": 187
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 660340
+        },
+        "requests.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "operator_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "memory_link_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "counter_windows.jsonl": {
+          "exists": false,
+          "size": null
+        }
+      },
+      "required_complete": false
+    },
+    {
+      "model": "M1",
+      "arch": "A3",
+      "trace": "traceb",
+      "authoritative_source": "secondary:/home/weipa/HBFidea/campaign/results/formal32/static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M1/A3/traceb",
+      "state": "succeeded",
+      "payload_complete": false,
+      "note": "Authoritative remote case metadata staged; full JSONL sync pending secondary SSH.",
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 11859
+        },
+        "status.json": {
+          "exists": true,
+          "size": 187
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 660434
+        },
+        "requests.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "operator_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "memory_link_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "counter_windows.jsonl": {
+          "exists": false,
+          "size": null
+        }
+      },
+      "required_complete": false
+    },
+    {
+      "model": "M3",
+      "arch": "A1",
+      "trace": "thinking",
+      "authoritative_source": "secondary:/home/weipa/HBFidea/campaign/results/ssd20/static-p1-m3-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M3/A1/thinking",
+      "state": "reviewed_remote",
+      "payload_complete": false,
+      "note": "Authoritative remote case metadata staged; full JSONL sync pending secondary SSH.",
+      "files": {
+        "case.json": {
+          "exists": false,
+          "size": null
+        },
+        "status.json": {
+          "exists": false,
+          "size": null
+        },
+        "summary.json": {
+          "exists": false,
+          "size": null
+        },
+        "requests.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "operator_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "memory_link_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "counter_windows.jsonl": {
+          "exists": false,
+          "size": null
+        }
+      },
+      "required_complete": false
+    },
+    {
+      "model": "M3",
+      "arch": "A1",
+      "trace": "tracea",
+      "authoritative_source": "secondary:/home/weipa/HBFidea/campaign/results/ssd20/static-p1-m3-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M3/A1/tracea",
+      "state": "reviewed_remote",
+      "payload_complete": false,
+      "note": "Authoritative remote case metadata staged; full JSONL sync pending secondary SSH.",
+      "files": {
+        "case.json": {
+          "exists": false,
+          "size": null
+        },
+        "status.json": {
+          "exists": false,
+          "size": null
+        },
+        "summary.json": {
+          "exists": false,
+          "size": null
+        },
+        "requests.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "operator_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "memory_link_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "counter_windows.jsonl": {
+          "exists": false,
+          "size": null
+        }
+      },
+      "required_complete": false
+    },
+    {
+      "model": "M3",
+      "arch": "A1",
+      "trace": "traceb",
+      "authoritative_source": "secondary:/home/weipa/HBFidea/campaign/results/ssd20/static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M3/A1/traceb",
+      "state": "reviewed_remote",
+      "payload_complete": false,
+      "note": "Authoritative remote case metadata staged; full JSONL sync pending secondary SSH.",
+      "files": {
+        "case.json": {
+          "exists": false,
+          "size": null
+        },
+        "status.json": {
+          "exists": false,
+          "size": null
+        },
+        "summary.json": {
+          "exists": false,
+          "size": null
+        },
+        "requests.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "operator_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "memory_link_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "counter_windows.jsonl": {
+          "exists": false,
+          "size": null
+        }
+      },
+      "required_complete": false
+    },
+    {
+      "model": "M3",
+      "arch": "A3",
+      "trace": "thinking",
+      "authoritative_source": "secondary:/home/weipa/HBFidea/campaign/results/formal32/static-p1-m3-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M3/A3/thinking",
+      "state": "succeeded",
+      "payload_complete": false,
+      "note": "Authoritative remote case metadata staged; full JSONL sync pending secondary SSH.",
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 11768
+        },
+        "status.json": {
+          "exists": true,
+          "size": 189
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 550074
+        },
+        "requests.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "operator_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "memory_link_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "counter_windows.jsonl": {
+          "exists": false,
+          "size": null
+        }
+      },
+      "required_complete": false
+    },
+    {
+      "model": "M3",
+      "arch": "A3",
+      "trace": "tracea",
+      "authoritative_source": "secondary:/home/weipa/HBFidea/campaign/results/formal32/static-p1-m3-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M3/A3/tracea",
+      "state": "succeeded",
+      "payload_complete": false,
+      "note": "Authoritative remote case metadata staged; full JSONL sync pending secondary SSH.",
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 11750
+        },
+        "status.json": {
+          "exists": true,
+          "size": 187
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 550113
+        },
+        "requests.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "operator_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "memory_link_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "counter_windows.jsonl": {
+          "exists": false,
+          "size": null
+        }
+      },
+      "required_complete": false
+    },
+    {
+      "model": "M3",
+      "arch": "A3",
+      "trace": "traceb",
+      "authoritative_source": "secondary:/home/weipa/HBFidea/campaign/results/formal32/static-p1-m3-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M3/A3/traceb",
+      "state": "succeeded",
+      "payload_complete": false,
+      "note": "Authoritative remote case metadata staged; full JSONL sync pending secondary SSH.",
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 11710
+        },
+        "status.json": {
+          "exists": true,
+          "size": 187
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 550076
+        },
+        "requests.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "operator_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "memory_link_windows.jsonl": {
+          "exists": false,
+          "size": null
+        },
+        "counter_windows.jsonl": {
+          "exists": false,
+          "size": null
+        }
+      },
+      "required_complete": false
+    },
+    {
+      "model": "M1",
+      "arch": "A1",
+      "trace": "coder",
+      "authoritative_source": "/home/kyb/HBFidea/dpbundle_coder_v1/campaign/results/formal32/static-p1-m1-a1-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M1/A1/coder",
+      "state": "succeeded",
+      "payload_complete": true,
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 13023
+        },
+        "status.json": {
+          "exists": true,
+          "size": 186
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 640147
+        },
+        "requests.jsonl": {
+          "exists": true,
+          "size": 20060728
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": true,
+          "size": 1571269
+        },
+        "operator_windows.jsonl": {
+          "exists": true,
+          "size": 7183312
+        },
+        "memory_link_windows.jsonl": {
+          "exists": true,
+          "size": 151215972
+        },
+        "counter_windows.jsonl": {
+          "exists": true,
+          "size": 15184611
+        }
+      },
+      "required_complete": true
+    },
+    {
+      "model": "M1",
+      "arch": "A3",
+      "trace": "coder",
+      "authoritative_source": "/home/kyb/HBFidea/dpbundle_coder_v1/campaign/results/formal32/static-p1-m1-a3-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M1/A3/coder",
+      "state": "succeeded",
+      "payload_complete": true,
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 12088
+        },
+        "status.json": {
+          "exists": true,
+          "size": 186
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 660470
+        },
+        "requests.jsonl": {
+          "exists": true,
+          "size": 20060262
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": true,
+          "size": 1571295
+        },
+        "operator_windows.jsonl": {
+          "exists": true,
+          "size": 7238912
+        },
+        "memory_link_windows.jsonl": {
+          "exists": true,
+          "size": 152468140
+        },
+        "counter_windows.jsonl": {
+          "exists": true,
+          "size": 15263540
+        }
+      },
+      "required_complete": true
+    },
+    {
+      "model": "M3",
+      "arch": "A1",
+      "trace": "coder",
+      "authoritative_source": "/home/kyb/HBFidea/dpbundle_coder_v1/campaign/results/formal32/static-p1-m3-a1-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M3/A1/coder",
+      "state": "succeeded",
+      "payload_complete": true,
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 13159
+        },
+        "status.json": {
+          "exists": true,
+          "size": 186
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 529963
+        },
+        "requests.jsonl": {
+          "exists": true,
+          "size": 20050985
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": true,
+          "size": 1570950
+        },
+        "operator_windows.jsonl": {
+          "exists": true,
+          "size": 7478343
+        },
+        "memory_link_windows.jsonl": {
+          "exists": true,
+          "size": 156256755
+        },
+        "counter_windows.jsonl": {
+          "exists": true,
+          "size": 15186782
+        }
+      },
+      "required_complete": true
+    },
+    {
+      "model": "M3",
+      "arch": "A3",
+      "trace": "coder",
+      "authoritative_source": "/home/kyb/HBFidea/dpbundle_coder_v1/campaign/results/formal32/static-p1-m3-a3-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M3/A3/coder",
+      "state": "succeeded",
+      "payload_complete": true,
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 11939
+        },
+        "status.json": {
+          "exists": true,
+          "size": 186
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 550137
+        },
+        "requests.jsonl": {
+          "exists": true,
+          "size": 20052216
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": true,
+          "size": 1570885
+        },
+        "operator_windows.jsonl": {
+          "exists": true,
+          "size": 7554175
+        },
+        "memory_link_windows.jsonl": {
+          "exists": true,
+          "size": 157814961
+        },
+        "counter_windows.jsonl": {
+          "exists": true,
+          "size": 15290687
+        }
+      },
+      "required_complete": true
+    },
+    {
+      "model": "M4",
+      "arch": "A1",
+      "trace": "thinking",
+      "authoritative_source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/ssd20/static-p1-m4-a1-thinking-b200-off-q4",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M4/A1/thinking",
+      "state": "succeeded",
+      "payload_complete": true,
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 12550
+        },
+        "status.json": {
+          "exists": true,
+          "size": 153
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 357218
+        },
+        "requests.jsonl": {
+          "exists": true,
+          "size": 5070660
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": true,
+          "size": 784644
+        },
+        "operator_windows.jsonl": {
+          "exists": true,
+          "size": 3205297
+        },
+        "memory_link_windows.jsonl": {
+          "exists": true,
+          "size": 19664659
+        },
+        "counter_windows.jsonl": {
+          "exists": true,
+          "size": 3302277
+        }
+      },
+      "required_complete": true
+    },
+    {
+      "model": "M4",
+      "arch": "A1",
+      "trace": "tracea",
+      "authoritative_source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/ssd20/static-p1-m4-a1-tracea-b200-off-q4",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M4/A1/tracea",
+      "state": "succeeded",
+      "payload_complete": true,
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 12536
+        },
+        "status.json": {
+          "exists": true,
+          "size": 151
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 357203
+        },
+        "requests.jsonl": {
+          "exists": true,
+          "size": 20203674
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": true,
+          "size": 3105031
+        },
+        "operator_windows.jsonl": {
+          "exists": true,
+          "size": 14515073
+        },
+        "memory_link_windows.jsonl": {
+          "exists": true,
+          "size": 89368084
+        },
+        "counter_windows.jsonl": {
+          "exists": true,
+          "size": 13140853
+        }
+      },
+      "required_complete": true
+    },
+    {
+      "model": "M4",
+      "arch": "A1",
+      "trace": "traceb",
+      "authoritative_source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/ssd20/static-p1-m4-a1-traceb-b200-off-q4",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M4/A1/traceb",
+      "state": "succeeded",
+      "payload_complete": true,
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 12496
+        },
+        "status.json": {
+          "exists": true,
+          "size": 151
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 357205
+        },
+        "requests.jsonl": {
+          "exists": true,
+          "size": 79152917
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": true,
+          "size": 12203493
+        },
+        "operator_windows.jsonl": {
+          "exists": true,
+          "size": 49158428
+        },
+        "memory_link_windows.jsonl": {
+          "exists": true,
+          "size": 302431379
+        },
+        "counter_windows.jsonl": {
+          "exists": true,
+          "size": 52782821
+        }
+      },
+      "required_complete": true
+    },
+    {
+      "model": "M4",
+      "arch": "A1",
+      "trace": "coder",
+      "authoritative_source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/ssd20/static-p1-m4-a1-coder-b200-off-q4",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M4/A1/coder",
+      "state": "succeeded",
+      "payload_complete": true,
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 12509
+        },
+        "status.json": {
+          "exists": true,
+          "size": 150
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 357207
+        },
+        "requests.jsonl": {
+          "exists": true,
+          "size": 20049798
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": true,
+          "size": 3109313
+        },
+        "operator_windows.jsonl": {
+          "exists": true,
+          "size": 15206683
+        },
+        "memory_link_windows.jsonl": {
+          "exists": true,
+          "size": 93503543
+        },
+        "counter_windows.jsonl": {
+          "exists": true,
+          "size": 13221759
+        }
+      },
+      "required_complete": true
+    },
+    {
+      "model": "M4",
+      "arch": "A3",
+      "trace": "thinking",
+      "authoritative_source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m4-a3-thinking-b200-off-q4",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M4/A3/thinking",
+      "state": "succeeded",
+      "payload_complete": true,
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 10919
+        },
+        "status.json": {
+          "exists": true,
+          "size": 153
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 387420
+        },
+        "requests.jsonl": {
+          "exists": true,
+          "size": 5071120
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": true,
+          "size": 783153
+        },
+        "operator_windows.jsonl": {
+          "exists": true,
+          "size": 3232696
+        },
+        "memory_link_windows.jsonl": {
+          "exists": true,
+          "size": 22071629
+        },
+        "counter_windows.jsonl": {
+          "exists": true,
+          "size": 3319574
+        }
+      },
+      "required_complete": true
+    },
+    {
+      "model": "M4",
+      "arch": "A3",
+      "trace": "tracea",
+      "authoritative_source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m4-a3-tracea-b200-off-q4",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M4/A3/tracea",
+      "state": "succeeded",
+      "payload_complete": true,
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 10907
+        },
+        "status.json": {
+          "exists": true,
+          "size": 151
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 387414
+        },
+        "requests.jsonl": {
+          "exists": true,
+          "size": 20206816
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": true,
+          "size": 3105331
+        },
+        "operator_windows.jsonl": {
+          "exists": true,
+          "size": 14435818
+        },
+        "memory_link_windows.jsonl": {
+          "exists": true,
+          "size": 98843766
+        },
+        "counter_windows.jsonl": {
+          "exists": true,
+          "size": 13216041
+        }
+      },
+      "required_complete": true
+    },
+    {
+      "model": "M4",
+      "arch": "A3",
+      "trace": "traceb",
+      "authoritative_source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m4-a3-traceb-b200-off-q4",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M4/A3/traceb",
+      "state": "succeeded",
+      "payload_complete": true,
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 10867
+        },
+        "status.json": {
+          "exists": true,
+          "size": 151
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 387389
+        },
+        "requests.jsonl": {
+          "exists": true,
+          "size": 79156714
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": true,
+          "size": 12204874
+        },
+        "operator_windows.jsonl": {
+          "exists": true,
+          "size": 48936031
+        },
+        "memory_link_windows.jsonl": {
+          "exists": true,
+          "size": 334915755
+        },
+        "counter_windows.jsonl": {
+          "exists": true,
+          "size": 53091543
+        }
+      },
+      "required_complete": true
+    },
+    {
+      "model": "M4",
+      "arch": "A3",
+      "trace": "coder",
+      "authoritative_source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m4-a3-coder-b200-off-q4",
+      "local_stage": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M4/A3/coder",
+      "state": "succeeded",
+      "payload_complete": true,
+      "files": {
+        "case.json": {
+          "exists": true,
+          "size": 10881
+        },
+        "status.json": {
+          "exists": true,
+          "size": 150
+        },
+        "summary.json": {
+          "exists": true,
+          "size": 387456
+        },
+        "requests.jsonl": {
+          "exists": true,
+          "size": 20052340
+        },
+        "dynamic_batch_windows.jsonl": {
+          "exists": true,
+          "size": 3109040
+        },
+        "operator_windows.jsonl": {
+          "exists": true,
+          "size": 15153590
+        },
+        "memory_link_windows.jsonl": {
+          "exists": true,
+          "size": 103622508
+        },
+        "counter_windows.jsonl": {
+          "exists": true,
+          "size": 13311548
+        }
+      },
+      "required_complete": true
+    }
+  ]
+}
