@@ -1,0 +1,41 @@
+{
+  "schema": "static-p1-local-m5-a3-followup-v1",
+  "created_utc": "2026-09-29T15:36:51.931018+00:00",
+  "code_commit": "5acb5900816f76bffc699fa217dc06ebf285d0f9",
+  "repo": "/home/kyb/HBFidea/session2/results/final56_local_release_5acb5900816f76bffc699fa217dc06ebf285d0f9",
+  "cases": [
+    {
+      "case_id": "static-p1-m5-a3-tracea-b200-off-q4-secondary-final56-v1-local-dp2-v1",
+      "file": "/home/kyb/HBFidea/session2/results/final56_local_m5_dp2_v1/followup_cases/static-p1-m5-a3-tracea-b200-off-q4-secondary-final56-v1-local-dp2-v1.json",
+      "sha256": "e63aca51b8a2f7b82e8615205c3c93ffdcc63a693136cdce35e5625dccccf771",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "traceA",
+      "host_slots": 2
+    },
+    {
+      "case_id": "static-p1-m5-a3-traceb-b200-off-q4-secondary-final56-v1-local-dp2-v1",
+      "file": "/home/kyb/HBFidea/session2/results/final56_local_m5_dp2_v1/followup_cases/static-p1-m5-a3-traceb-b200-off-q4-secondary-final56-v1-local-dp2-v1.json",
+      "sha256": "7554aa0ebbed3c00ad090f77a6e45ae5eadf60512c2997f709444f826242e1c3",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "traceB",
+      "host_slots": 2
+    },
+    {
+      "case_id": "static-p1-m5-a3-coder-b200-off-q4-secondary-final56-v1-local-dp2-v1",
+      "file": "/home/kyb/HBFidea/session2/results/final56_local_m5_dp2_v1/followup_cases/static-p1-m5-a3-coder-b200-off-q4-secondary-final56-v1-local-dp2-v1.json",
+      "sha256": "738b6f6d396d9fd3b9974aa1b63cdce37e4df13156cb256512c5bf0d6c8fdd98",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "coder",
+      "host_slots": 2
+    }
+  ],
+  "priority": [
+    "traceA",
+    "traceB",
+    "coder"
+  ],
+  "scope": "A3 M5 full official traces after currently running thinking; one DP2 bundle at a time on CPU4,6"
+}
