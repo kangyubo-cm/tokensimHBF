@@ -1,0 +1,431 @@
+{
+  "schema": "tokensimhbf-frozen-case-record-v1",
+  "logical_case": {
+    "model": "M4",
+    "architecture": "A1",
+    "trace": "coder",
+    "logical_experiment_id": null,
+    "case_id": "static-p1-m4-a1-coder-b200-off-q4"
+  },
+  "case_config": {
+    "case_id": "static-p1-m4-a1-coder-b200-off-q4",
+    "priority": 2,
+    "model": {
+      "id": "M4",
+      "name": "NVlabs gdn2_1.3B",
+      "group": "GDN2",
+      "repo": "NVlabs/GatedDeltaNet-2",
+      "precision": "BF16 weights; FP32 recurrent state",
+      "tp": 1,
+      "dp": 8,
+      "pp": 1,
+      "ep": 1,
+      "approved_spec_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/4db010287e4f24ecf4c99fdd4ca759577a2b6068/research/hbf_campaign/profiles/model_roster_v1_1.json",
+      "approved_spec_sha256": "0ee52f2ba487dc20d1376f84b91187f3db29fee2928e40e9d1bb61ecc4326509",
+      "approved_spec": {
+        "group": "GDN2",
+        "name": "NVlabs gdn2_1.3B",
+        "repo": "NVlabs/GatedDeltaNet-2",
+        "tp": 1,
+        "dp": 8,
+        "pp": 1,
+        "ep": 1,
+        "precision": "BF16 weights; FP32 recurrent state",
+        "core_block_parameter_count_reference": 1302638112,
+        "full_parameter_count_reference": 1450096416,
+        "full_bf16_weight_bytes_reference": 2900192832
+      },
+      "profile_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/4db010287e4f24ecf4c99fdd4ca759577a2b6068/tokensim-hbf/data/models/gdn2-1.3b-pure.yaml",
+      "profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "revision": "a5552fe3c67e0ebc7ef1220df68ae8896ec62d56"
+    },
+    "architecture": {
+      "id": "A1",
+      "platform": "B200",
+      "approved_spec_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/4db010287e4f24ecf4c99fdd4ca759577a2b6068/research/hbf_campaign/profiles/b200_architectures_v1_a1_cm7v.json",
+      "approved_spec_sha256": "502af0b935c2a22449e6d7528cc6b7a56762149e187c56ccf58497707b5b8a92",
+      "spec": {
+        "name": "HBM plus PCIe SSD",
+        "hbm_capacity_bytes_per_gpu": 193273528320,
+        "ssd_count_per_gpu": 4,
+        "ssd_nominal_capacity_bytes_each": 3200000000000,
+        "ssd_total_nominal_capacity_bytes_per_gpu": 12800000000000,
+        "ssd_aggregate_read_upper_Bps_per_gpu": 56000000000,
+        "ssd_aggregate_write_upper_Bps_per_gpu": 27000000000,
+        "host_link": "PCIe 5.0 x16 aggregate; four x4 SSD",
+        "ssd_small_io_curve": [
+          {
+            "size_bytes": 4096,
+            "qd1_read_latency_us_candidate": 80.37,
+            "qd1_write_latency_us_candidate": 41.667,
+            "grade": "D"
+          },
+          {
+            "size_bytes": 16384,
+            "qd1_read_latency_us_candidate": 81.17,
+            "qd1_write_latency_us_candidate": 42.427,
+            "grade": "D"
+          },
+          {
+            "size_bytes": 65536,
+            "qd1_read_latency_us_candidate": 84.681,
+            "qd1_write_latency_us_candidate": 49.709,
+            "grade": "D"
+          },
+          {
+            "size_bytes": 131072,
+            "qd1_read_latency_us_candidate": 89.362,
+            "qd1_write_latency_us_candidate": 59.418,
+            "grade": "D"
+          },
+          {
+            "size_bytes": 1048576,
+            "qd1_read_latency_us_candidate": 154.898,
+            "qd1_write_latency_us_candidate": 195.345,
+            "grade": "D"
+          }
+        ],
+        "ssd_small_io_status": "required_before_formal_A1_execution",
+        "host_dram_cache": false,
+        "placement_policy": "SSD backing; causal HBM tile/KV/state caching with DMA cost",
+        "ssd_small_io_curve_status": "derived_reference_not_direct_lookup",
+        "ssd_small_io_evidence_grade": "D",
+        "ssd_small_io_source_id": "a1-cm7v-source-assumptions",
+        "ssd_intrinsic_qd1_read_latency_s": 8e-05,
+        "ssd_intrinsic_qd1_write_latency_s": 4e-05,
+        "ssd_read_iops_per_drive": 2700000,
+        "ssd_write_iops_per_drive": 600000,
+        "ssd_mixed_iops_per_drive": 1049000,
+        "ssd_controller_slots_per_drive": 256,
+        "ssd_io_coalesce_bytes": 131072,
+        "hbm_no_host_dram_cache": true
+      },
+      "profile_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/4db010287e4f24ecf4c99fdd4ca759577a2b6068/tokensim-hbf/data/devices/b200_hbm_ssd_control_v1.yaml",
+      "profile_sha256": "eb41f3e706847fa3cfa873697436a13e77cda4526f850e0e606916d44839defe"
+    },
+    "fabric": {
+      "id": "common_fabric_v1",
+      "spec": {
+        "schema_version": "hbf-fabric-profile-v1",
+        "id": "common_fabric_v1",
+        "scope": "research control, identical across B200/H100 and all memory architectures",
+        "endpoints": 8,
+        "topology": "single_nonblocking_switch_domain",
+        "per_endpoint_send_Bps": 450000000000,
+        "per_endpoint_receive_Bps": 450000000000,
+        "protocol_efficiency": 0.9,
+        "message_startup_s_per_stage": 1e-06,
+        "tensor_parallel_collective": "ring",
+        "dp_synchronization": false,
+        "source": "research/campaigns/hbf_arch_v1/PLAN.md v1.1 section 4.5",
+        "evidence_grade": "research_assumption"
+      },
+      "approved_spec_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/4db010287e4f24ecf4c99fdd4ca759577a2b6068/research/hbf_campaign/profiles/common_fabric_v1.json",
+      "approved_spec_sha256": "c3f7f6a70aa0ba1ece86dd06914e4ff6c66cdf4bebbef6c7855fcd58322918aa",
+      "profile_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/4db010287e4f24ecf4c99fdd4ca759577a2b6068/tokensim-hbf/data/topologies/common_fabric_v1.yaml",
+      "profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d"
+    },
+    "trace": {
+      "schema_version": "hbf-trace-plan-v1",
+      "trace_id": "coder",
+      "source_sha256": "3d74974cebb7bccb69b1ca6ea210a44d9a3033443c0271ed015327284dea1aff",
+      "plan_path": "/home/kyb/HBFidea/session2/results/plans/coder_q4_root_v1.jsonl",
+      "plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "target_qps_node": 4,
+      "scale": 1.4934375,
+      "arrival_window_s": 10752.75,
+      "arrival_last_s": 10751.0758565625,
+      "arrival_window_tail_s": 1.6741434375001412,
+      "target_active_qps": 4.000529860808909,
+      "open_loop": true,
+      "order_preserved": true,
+      "lengths_preserved": true,
+      "hashes_preserved": true,
+      "no_second_scaling": true,
+      "request_count": 43011,
+      "input_tokens": 247212429,
+      "output_tokens": 34763950,
+      "max_total_tokens": 41865,
+      "max_input_tokens": 25777,
+      "max_output_tokens": 35031,
+      "session_count": 26406,
+      "session_child_count": 16605,
+      "source_t0_s": 0.0,
+      "source_t_last_s": 7198.879,
+      "source_active_span_s": 7198.879,
+      "source_active_qps": 5.974541314001805,
+      "source_window_s": 7200,
+      "source_window_qps": 5.97375,
+      "id": "coder",
+      "plan_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/coder_q4_root_v1.jsonl",
+      "plan_metadata_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/coder_q4_root_v1.jsonl.meta.json",
+      "source_file": "/home/kyb/HBFidea/tokensim-hbf/qwen-bailian-usagetraces-anon/qwen_coder_blksz_16.jsonl"
+    },
+    "serving": {
+      "total_gpus": 8,
+      "target_qps_node": 4,
+      "open_loop": true,
+      "scheduler": "continuous_fcfs_decode_priority_nonstarving_prefill",
+      "kv_allocation_mode": "scheduled",
+      "block_tokens": 16,
+      "max_context_tokens": 131072,
+      "max_active_per_replica": 256,
+      "max_step_tokens": 8192,
+      "chunked_prefill": true,
+      "prefix_cache": false,
+      "ttl_s": null,
+      "seed": 0,
+      "dp_assignment": "stable_sha256_session_root_else_request_id_v1",
+      "moe_routing": "uniform_topk_counter_based_by_request_token_layer_seed0",
+      "initial_state": "weights_prepositioned; zero active requests; empty KV/state/hot cache",
+      "drain_after_arrival_window": true,
+      "trace_timestamp_scale": null,
+      "trace_target_qps": null
+    },
+    "runtime": {
+      "model_psla_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/4db010287e4f24ecf4c99fdd4ca759577a2b6068/tokensim-hbf/data/psla/hbf_arch_v1/gdn2-1.3b-pure.json",
+      "model_psla_sha256": "9bb048a48186017097d21dad558cc479172954dab9d8dc940bd2b23929da15cb",
+      "cluster_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/4db010287e4f24ecf4c99fdd4ca759577a2b6068/tokensim-hbf/data/clusters/hbf_arch_v1/m4_a1_b200_tp1_dp8.json",
+      "cluster_sha256": "9586dcc1db67c8e4afa21d0988b72d2c54be04d33fbff3fc871ec529c08f813a",
+      "memory_system_profile_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/4db010287e4f24ecf4c99fdd4ca759577a2b6068/tokensim-hbf/data/memory_systems/hbf_arch_v1/a1_b200_hbm_cm7v_ssd_v1.json",
+      "memory_system_profile_sha256": "43cb288ff8bf9aeb40b893a9eeeb3049e78ab6a8a79cc2db8b378f01ab219fc0",
+      "data_root": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/4db010287e4f24ecf4c99fdd4ca759577a2b6068/tokensim-hbf/data",
+      "latency_backend": "analytical",
+      "latency_fallback": "analytical_only",
+      "operator_backend": null,
+      "decode_attention_grouping": "ragged"
+    },
+    "recording": {
+      "id": "static_p1_compact_v1",
+      "window_s": 10.0,
+      "requests": "every_final_request",
+      "operators": "window_sum_by_kind_phase_rank",
+      "memory_links": "window_sum_by_resource_tensor_phase_rank",
+      "dynamic_batch": "per_replica_window",
+      "gc_latency": null,
+      "gc_reclamation": "not_modeled/accounting_only",
+      "real_gc_waf": null,
+      "lifetime": null
+    },
+    "required_observability": {
+      "schema_version": "hbf-observability-v1",
+      "status": "frozen",
+      "event_types": [
+        "operator",
+        "resource",
+        "counter",
+        "capability"
+      ],
+      "operator_phases": [
+        "prefill",
+        "decode"
+      ],
+      "resource_kinds": [
+        "ssd_controller_ops",
+        "ssd_media_bus",
+        "pcie5_read",
+        "pcie5_x16_upstream",
+        "hbm_array",
+        "hbm_cache"
+      ],
+      "tensor_classes": [
+        "weights",
+        "weights_and_state"
+      ],
+      "counter_names": [
+        "steps",
+        "h2f_read_bytes",
+        "physical_page_read_bytes",
+        "internal_token_tiles"
+      ],
+      "required_capabilities": [
+        "gdn2_state_spill",
+        "embedding_page_access_model"
+      ],
+      "unmodeled_capabilities": [
+        "ssd_gc",
+        "ssd_component_energy",
+        "embedding_real_token_ids",
+        "prefix_state_snapshot"
+      ],
+      "evidence_scope": "M4 A1 four CM7-V SSDs with finite 180GiB B200 HBM cache and shared PCIe5 x16. SSD intrinsic QD1 latency/controller slots/IOPS/mixed-QD cap are grade-D research hypotheses, not matching hardware measurements. No free host DRAM; SSD GC/endurance and component energy not modeled. Original complete M8 A1 request pilot and accepted 27 focused mechanism checks cover shared path; individual other-model complete traces are not yet executed."
+    },
+    "tensor_residency_ledger": {
+      "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/4db010287e4f24ecf4c99fdd4ca759577a2b6068/research/hbf_campaign/profiles/a1_residency/m4_a1_tensor_residency.json",
+      "sha256": "886f26c8dbd3f31d416f04bd28e6b047cba4578726efdabac7f9d78fba3199b9"
+    },
+    "code": {
+      "root": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/4db010287e4f24ecf4c99fdd4ca759577a2b6068",
+      "commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068",
+      "dirty": false
+    },
+    "capability": {
+      "state": "supported",
+      "reason": "awaiting core model/storage path and tensor ledger review"
+    },
+    "smoke_expected": {
+      "request_count": 128,
+      "input_tokens": 610512,
+      "output_tokens": 110275
+    },
+    "batch": 3,
+    "source_approval": {
+      "manifest": "a1_32case_411dd43_cpu_8a27e150.json",
+      "manifest_sha256": "722416c7f08edc2f2af22b5a621ab5886c28fa843cf7a661f40633a117b95117",
+      "commit": "8a27e150ff15e768ff34e27e229ac1f37972a432",
+      "configuration_sha256": "8a18e70e49cda96a3a0b9bd07b09811928b82bf01018aea6f7dac71a0d600d90"
+    },
+    "paired_hbf_case": {
+      "case_id": "static-p1-m4-a3-coder-b200-off-q4",
+      "sha256": "7fb1ab22e8158ab73b4b6ff2c30448fe7cf151271114d23349197b90df28d53d",
+      "scientific_worker_commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6",
+      "note": "unchanged core; new runner enables A1 and separate SSD reporting; same model/serving/fabric/full trace"
+    },
+    "policy": {
+      "mapping": "existing_four_drive_striping_finite_hbm_lru",
+      "queue": "isolated_queue0_reference",
+      "backend": "original_exact_bulk_idle_memo_ssd",
+      "gc": "not_modeled/accounting_only",
+      "flashaccel_like": false,
+      "hbflex_like": false
+    },
+    "storage_assumptions": {
+      "ssd_small_io": "grade_D_derived_reference_not_hardware_calibrated",
+      "physical_page_counter_scope": "page-rounded SSD interface IO; NAND internals/GC/WAF/endurance not_modeled",
+      "hbm_capacity_bytes_per_gpu": 193273528320,
+      "ssd_capacity_bytes_per_gpu": 12800000000000,
+      "no_host_dram_cache": true
+    },
+    "configuration_sha256": "34124b2e4a578eed0a6115f2efc7158dd59bf5b8c8247f6d499a4852234d8b30"
+  },
+  "code_lock": {
+    "commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068",
+    "dirty": false,
+    "source_approval_commit": "8a27e150ff15e768ff34e27e229ac1f37972a432",
+    "scientific_worker_commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6"
+  },
+  "completion": {
+    "state": "succeeded",
+    "summary_compact": {
+      "requests": 43011,
+      "input_tokens": 247212429,
+      "output_tokens": 34763950,
+      "virtual_duration_s": 10751.118052201815,
+      "simulation_wall_s": 117284.42925102008,
+      "wall_s": 117350.72667130013,
+      "peak_rss_kib": 4878328,
+      "completed_utc": "2026-09-28T14:16:07.938410+00:00",
+      "state": "succeeded",
+      "reason": null,
+      "worker_threads": 1,
+      "stream_checks": {
+        "arrived": 43011,
+        "finalized": 43011,
+        "input_tokens": 247212429,
+        "requested_output_tokens": 34763950,
+        "produced_output_tokens": 34763950,
+        "steps": 26976831,
+        "step_output_tokens": 34763950,
+        "failures": []
+      },
+      "node_counter_sum": {
+        "logical_weight_read_bytes": 74260893328689024,
+        "logical_state_read_bytes": 655603626147840,
+        "logical_expert_weight_read_bytes": 0,
+        "logical_state_write_bytes": 656415431589888,
+        "logical_embedding_read_bytes": 1299148959744,
+        "logical_conv_state_read_bytes": 23048564981760,
+        "logical_conv_state_write_bytes": 23077105016832,
+        "physical_page_read_bytes": 2005839831040,
+        "physical_page_write_bytes": 0,
+        "h2f_read_bytes": 1216828242432,
+        "h2f_write_bytes": 0,
+        "cache_hits": 10476388314,
+        "cache_misses": 1551132,
+        "dirty_writebacks": 0,
+        "exposed_stall_s": 2242.330461686716,
+        "steps": 26976831,
+        "gpu_shared_entry_busy_s": 21.455576106943177
+      },
+      "storage": {
+        "backing": "ssd",
+        "physical_page_counter_scope": "page-rounded SSD interface IO; NAND internals not_modeled"
+      },
+      "policy": {
+        "name": "existing_finite_hbm_lru_ssd_backing",
+        "runtime_rebalance": false,
+        "hot_plane_offload": false,
+        "lifetime_packing": false
+      }
+    }
+  },
+  "integrity": {
+    "case_json_sha256": "c54a85f961f43d81860f00dc7b6ee3238bdd8f741b3156513d6c88fee5c615db",
+    "summary_json_sha256": "cccdd9c13e9b20e8302abb25e7f6b1466e319cfddb19546c8303752f4421d9e0",
+    "status_json_sha256": "be3d6c9b792ad93f7e5f37ecfb54a7ee88c303f0e854ae8f77f2ba794235de62",
+    "raw": {
+      "kind": "exploded_result_tree",
+      "files": [
+        {
+          "name": "capabilities.jsonl",
+          "size": 16720,
+          "sha256": "d8086037a870a51d79958b45dc81ae477dbf17fec7b80503968de30d0306f5d8"
+        },
+        {
+          "name": "case.json",
+          "size": 12509,
+          "sha256": "c54a85f961f43d81860f00dc7b6ee3238bdd8f741b3156513d6c88fee5c615db"
+        },
+        {
+          "name": "counter_windows.jsonl",
+          "size": 13221759,
+          "sha256": "b2193a1b8dfb402191cc46eda2b332d2503b09e357b319d72253432e93337bb8"
+        },
+        {
+          "name": "dynamic_batch_windows.jsonl",
+          "size": 3109313,
+          "sha256": "d5266746d9ffb143122241e59d1c72459e2ee31897aa0463c9c0278f07913a12"
+        },
+        {
+          "name": "memory_link_windows.jsonl",
+          "size": 93503543,
+          "sha256": "5143d86a39c52e999c22018a81586420a847380782c2332567ac0befe0e229b4"
+        },
+        {
+          "name": "operator_windows.jsonl",
+          "size": 15206683,
+          "sha256": "cbaf1ba110ef55784c72a65fddc3ec507551afd8f9f5bdf52b2464c44a9e75c3"
+        },
+        {
+          "name": "progress.json",
+          "size": 387,
+          "sha256": "2f4d51d147eaad31a54b25232c582c701ed59c9cd8ee3755f3503c640810b60a"
+        },
+        {
+          "name": "requests.jsonl",
+          "size": 20049798,
+          "sha256": "755024d8cf0d9fb9fbecc08e56dc9f601c06d12492a21f805cb99538fef588ef"
+        },
+        {
+          "name": "run.log",
+          "size": 187,
+          "sha256": "7a83fbd7d4815b3b328ae68010b6c86455849bc3129ef35ac1f0a1e9725f6d58"
+        },
+        {
+          "name": "status.json",
+          "size": 150,
+          "sha256": "be3d6c9b792ad93f7e5f37ecfb54a7ee88c303f0e854ae8f77f2ba794235de62"
+        },
+        {
+          "name": "summary.json",
+          "size": 357207,
+          "sha256": "cccdd9c13e9b20e8302abb25e7f6b1466e319cfddb19546c8303752f4421d9e0"
+        }
+      ]
+    }
+  },
+  "preservation": {
+    "authoritative_source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/ssd20/static-p1-m4-a1-coder-b200-off-q4",
+    "node04_root": "/home/kyb/HBFidea/final_results_m1_m3_m4_20260929/cases/M4/A1/coder"
+  }
+}
