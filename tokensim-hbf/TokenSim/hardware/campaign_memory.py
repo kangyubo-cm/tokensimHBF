@@ -389,9 +389,19 @@ class HbfSramMemorySystem:
         self._periodic_enabled = (
             self.fabric.lazy and os.environ.get("TOKENSIM_PERIODIC_UNITS", "1") != "0"
         )
-        self._cpu_layouts_enabled = bool(_hybrid_moe_path and os.environ.get("TOKENSIM_CPU_LAYOUTS", "0") == "1")
+        # Host-only acceleration is valid for all finite hybrid/dense paths:
+        # it preserves the exact cache/fabric transitions and only replaces
+        # repeated Python bookkeeping with immutable layouts/native helpers.
+        _cpu_accelerable_path = bool(
+            _hybrid_moe_path or _mla_moe_path or _dense_attention_path
+        )
+        self._cpu_layouts_enabled = bool(
+            _cpu_accelerable_path
+            and os.environ.get("TOKENSIM_CPU_LAYOUTS", "0") == "1"
+        )
         self._cpu_kernels = None
-        if _hybrid_moe_path and os.environ.get("TOKENSIM_CPU_KERNELS", "0") == "1":
+        if (_cpu_accelerable_path
+                and os.environ.get("TOKENSIM_CPU_KERNELS", "0") == "1"):
             try:
                 from TokenSim.hardware import _cpu_kernels
             except ImportError as exc:

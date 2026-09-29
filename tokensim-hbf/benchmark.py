@@ -190,6 +190,12 @@ def main(args: argparse.Namespace, campaign_event_sink=None):
     )
     engine.validate_request_capacity(requests)
 
+    rank_process_pool = None
+    if os.environ.get("TOKENSIM_RANK_PROCESSES", "0") == "1":
+        from TokenSim.hardware.rank_processes import RankProcesses
+        cpus = [int(x) for x in os.environ["TOKENSIM_RANK_CPUS"].split(",") if x]
+        rank_process_pool = RankProcesses(engine, cpus=cpus)
+
     source = LLMSource(
         env=env,
         engine=engine,

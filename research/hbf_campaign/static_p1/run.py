@@ -22,7 +22,7 @@ def configure_cpu_acceleration(case, repo):
         if sha(wave['binary_file']) != wave['binary_sha256']:raise ValueError('wave executor binary mismatch')
         if sha(repo/'tokensim-hbf/TokenSim/hardware/_wave_executor.cpp') != wave['source_sha256']:raise ValueError('wave executor source mismatch')
     if enabled:
-        if case['model']['id'] not in ['M1','M3']:raise ValueError('native campaign scope is M1/M3')
+        if case['model']['id'] not in ['M1','M3','M7','M8']:raise ValueError('native campaign scope is M1/M3/M7/M8')
         if sha(acceleration['binary_file'])!=acceleration['binary_sha256']:raise ValueError('native CPU binary mismatch')
         if sha(repo/'tokensim-hbf/TokenSim/hardware/_cpu_kernels.c')!=acceleration['source_sha256']:raise ValueError('native CPU source mismatch')
     return enabled, acceleration
@@ -42,9 +42,25 @@ def run(case_file,output,repo,smoke=False):
     try:
         if subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()!=case['code']['commit']:raise ValueError('code commit mismatch')
         enabled, acceleration = configure_cpu_acceleration(case, repo)
+        rankexec=case['runtime'].get('rank_process_executor',{})
+        if rankexec.get('enabled',False):
+            if (case['model']['id'] not in ['M7','M8'] or case['model']['tp']!=8
+                    or case['model']['dp']!=1 or case['serving']['prefix_cache']):
+                raise ValueError('rank-process diagnostic scope is prefix-off M7/M8 TP8xDP1')
+            if rankexec.get('kind')!='tp8_rank_process_sharedpool_exact_v1':
+                raise ValueError('unsupported rank-process executor')
+            if sha(repo/'tokensim-hbf/TokenSim/hardware/rank_processes.py')!=rankexec['source_sha256']:
+                raise ValueError('rank-process source mismatch')
+            cpus=[int(x) for x in rankexec['host_cpus']]
+            if len(cpus)!=8 or len(set(cpus))!=8: raise ValueError('eight distinct rank CPUs required')
+            os.environ['TOKENSIM_RANK_PROCESSES']='1'
+            os.environ['TOKENSIM_RANK_CPUS']=','.join(map(str,cpus))
+        else:
+            os.environ['TOKENSIM_RANK_PROCESSES']='0'
+            os.environ['TOKENSIM_RANK_CPUS']=''
 
         if sha(case['trace']['plan_file'])!=case['trace']['plan_sha256']:raise ValueError('plan mismatch')
-        if case['model']['id'] not in ['M1','M2','M3','M4','M5','M6'] or case['architecture']['id'] not in ['A1','A2','A3']:raise ValueError('case outside authorized P1')
+        if case['model']['id'] not in ['M1','M2','M3','M4','M5','M6','M7','M8'] or case['architecture']['id'] not in ['A1','A2','A3']:raise ValueError('case outside authorized P1')
         if case['serving']['prefix_cache'] or case['serving']['target_qps_node']!=4:raise ValueError('incorrect prefix/QPS')
         if case['runtime']['latency_backend']!='analytical':raise ValueError('original GPU backend required')
         for key in ['model_psla','cluster','memory_system_profile']:
