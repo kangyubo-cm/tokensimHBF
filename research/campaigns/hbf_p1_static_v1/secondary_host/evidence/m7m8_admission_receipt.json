@@ -1,0 +1,57 @@
+{
+  "admitted_utc": "2026-09-28T14:12:06.323080+00:00",
+  "active_second_host_cases": 50,
+  "m7m8_cases": 16,
+  "smoke": {
+    "M7A1": {
+      "postcheck": "passed",
+      "counts": {
+        "requests": 128,
+        "input_tokens": 207663,
+        "output_tokens": 42844
+      }
+    },
+    "M7A3": {
+      "postcheck": "passed",
+      "counts": {
+        "requests": 128,
+        "input_tokens": 207663,
+        "output_tokens": 42844
+      }
+    },
+    "M8A1": {
+      "postcheck": "passed",
+      "counts": {
+        "requests": 128,
+        "input_tokens": 207663,
+        "output_tokens": 42844
+      }
+    },
+    "M8A3": {
+      "postcheck": "passed",
+      "counts": {
+        "requests": 128,
+        "input_tokens": 207663,
+        "output_tokens": 42844
+      }
+    }
+  },
+  "manifest_sha256": "9900b2d2f2de8a69bfcd5d7bc5179a386fe5757c48dc7ea6ba04df5ac3c54d95",
+  "backup": "/home/weipa/HBFidea/campaign/amendments/final56_admit_m7m8_20260928T141203Z",
+  "preserved_running_pids": {
+    "static-p1-m1-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25893,
+    "static-p1-m1-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25894,
+    "static-p1-m1-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25897,
+    "static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25898,
+    "static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25899,
+    "static-p1-m3-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25900,
+    "static-p1-m1-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25901,
+    "static-p1-m1-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25902,
+    "static-p1-m3-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 26757,
+    "static-p1-m3-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 26758,
+    "static-p1-m4-a1-thinking-b200-off-q4-secondary-final56-v1": 63901,
+    "static-p1-m4-a3-thinking-b200-off-q4-secondary-final56-v1": 63902,
+    "static-p1-m4-a1-tracea-b200-off-q4-secondary-final56-v1": 63903,
+    "static-p1-m4-a3-tracea-b200-off-q4-secondary-final56-v1": 63905
+  }
+}

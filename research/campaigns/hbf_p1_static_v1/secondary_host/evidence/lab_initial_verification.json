@@ -1,0 +1,37 @@
+{
+  "receipts": {
+    "node04_coder_bundle_static-p1-m1-a1-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "cec51847763926b010a01cd4b503ed599cd621beb4498c84294d163b3710d0fa",
+    "node04_coder_bundle_static-p1-m1-a3-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "33cffbfdc98f6c91651d5823d412d41afaccc1ba5ba227058add260362890f9c",
+    "node04_coder_bundle_static-p1-m3-a1-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "ab8a7f09ff8359c56650e56939a79847173024091b84180e8f24d1ea5ae17dea",
+    "node04_coder_bundle_static-p1-m3-a3-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "1383f56eba3a9b2549400a7a3c52ab6b38d925ba1ce95a73eae5d9080b12619c",
+    "node04_old_p1_static-p1-m3-a1-thinking-b200-off-q4-cpu-native-v1.json": "0e388dca28e2d22e6a3675fe73be8940859b962494bf319fdf1db2ebe4d89fce",
+    "node04_old_p1_static-p1-m4-a1-coder-b200-off-q4.json": "f2dd4b1edaa0dd459783f949e5064e2db57262d9c67100d0ba685c11fb2c9a75",
+    "node04_old_p1_static-p1-m4-a1-thinking-b200-off-q4.json": "d8a027c14d557ea9e23951cfce0f0a29dfae96b542a32938619b6b7c6510fa97",
+    "node04_old_p1_static-p1-m4-a1-tracea-b200-off-q4.json": "5173cabaa5b4c7fa3cd4354c21f5ee94f388a90f91440ec3bbf539a97991f084",
+    "node04_old_p1_static-p1-m4-a1-traceb-b200-off-q4.json": "987d61f13a6c405405c586699c3831545027e501e665a38b23a44197b0ea9955",
+    "node04_old_p1_static-p1-m4-a3-coder-b200-off-q4.json": "b9cd1c012b1d155a8df2f0bee1ff161346803fbee7ca20be32ce141949f4e81b",
+    "node04_old_p1_static-p1-m4-a3-thinking-b200-off-q4.json": "44a516fdd24b7490b8bd79a92341e3d3420205d506c269f865baab2e83b7ee0b",
+    "node04_old_p1_static-p1-m4-a3-tracea-b200-off-q4.json": "00c3c6fbf3f187005f12386b4a26cae325d31f3a0aa9031307bbfc4a020db17f",
+    "node04_old_p1_static-p1-m4-a3-traceb-b200-off-q4.json": "e0be721eb051cca1066ce9fc97d6ede5e96710734c28f6896fdb59292eb81ec4",
+    "static-p1-m1-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "cd2125a758dc074ba6809113efbef97c7b6c5646a226849388dfcfadf439d54d",
+    "static-p1-m1-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "0c42f8582824d515bd73a88f71f1d628546795a083679f11736ce7cf28eebc07",
+    "static-p1-m1-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "b708b62f26eb29344a4a62450ba98bda95c9fae06fced44265fedb9f260ac075",
+    "static-p1-m1-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "01a1b344c665e2b129869f587bbb732f212a3807bef938b45381b50b63b94e08",
+    "static-p1-m1-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "dfa039112961880da4308a2710d802a41226e3ef423003ce496a64578052e0a7",
+    "static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "5b10e3ea2028b153335b90bffcc7bc2e6b8345e7075dbb285cb74f118d88dfd9",
+    "static-p1-m3-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "4c58a931900abe18d01409aaf86ac220f23eb85f5a3a31a2f4bfcfb81e89a27b",
+    "static-p1-m3-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "0ebb1714df8fe939d4f1917f16b08804a295265102e2251a26af1ea44b27d636",
+    "static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "7f50747b7389347f2b9de5ed1599443c07e5315a4a6f216aeea7c25754967a0c",
+    "static-p1-m3-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "8381e0be154f36e6356bff3e4f161bc4cf6f94fac9d02bda6103a7d490d1f2e1",
+    "static-p1-m3-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "1585a460d461dde20c0e493289e905f75f6b26d93fa565ef94d3e076658f57c9",
+    "static-p1-m3-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1.json": "087e80150dd14b5119ef649cfdb0e8e8c90f406429451fd10250183fd524dbce"
+  },
+  "initial_full_verification": {
+    "utc": "2026-09-29T03:47:40.241494+00:00",
+    "receipt_count": 25,
+    "result_bytes": 12147776481,
+    "bundle_sha256": "99564273a190c89d9a53097233472b758d86b18d56fc3d3f87f3297c4c2d46dd",
+    "native_cpu_sha256": "485f8137b8a934edc32f641e161cdb5fa83cc832001114803a34058189a25acf",
+    "native_wave_sha256": "f4caa9cca8d5477711b037da5b64e3cb14e795dbe6e2c4872dae60003e3ad425"
+  }
+}
