@@ -117,6 +117,19 @@ def run(case_file,output,repo,smoke=False):
                 mem=w.memory_system
                 if mem is None:raise RuntimeError('original finite memory model not attached')
                 snap=mem.snapshot();fabric=mem.fabric
+                fabric_view = dict(
+                    mode="original_exact_bulk_idle_memo_static_queue0",
+                    queue0_calls=fabric.static_queue0_calls,
+                    barrier_wait_s=fabric.static_queue0_barrier_wait_s,
+                    memo_entries=len(fabric._effects),memo_limit=fabric._effect_limit,
+                    idle_template_hits=fabric.template_hit_count,
+                    idle_template_misses=fabric.template_miss_count,
+                    periodic_units=fabric.periodic_unit_count)
+                child_view = getattr(mem, "_host_fabric_view", None)
+                if child_view is not None:
+                    for key in fabric_view:
+                        if key != "mode":
+                            fabric_view[key] = child_view[key]
                 if not fabric.static_queue0 or not fabric.lazy:raise RuntimeError('static fast fabric not enabled')
                 if mem.profile.gc_status!='not_modeled':raise RuntimeError('GC entered model')
                 if case['architecture']['id']=='A1':
@@ -129,9 +142,7 @@ def run(case_file,output,repo,smoke=False):
                 workers.append({'rank':w.global_rank,'replica':w.dp_rank,'model_id':w.model_spec.model_id,
                     'cache_config':w.cache_config.to_dict(),'residency_ledger':mem.residency_ledger(w.global_rank),
                     'memory_counters':snap,'near_occupancy_peak_bytes_per_stack':peaks,
-                    'fabric':{'mode':'original_exact_bulk_idle_memo_static_queue0','queue0_calls':fabric.static_queue0_calls,
-                        'barrier_wait_s':fabric.static_queue0_barrier_wait_s,'memo_entries':len(fabric._effects),'memo_limit':fabric._effect_limit,
-                        'idle_template_hits':fabric.template_hit_count,'idle_template_misses':fabric.template_miss_count,'periodic_units':fabric.periodic_unit_count},
+                    'fabric':fabric_view,
                     'cpu_implementation':{'native_enabled':mem._cpu_kernels is not None,'layout_enabled':mem._cpu_layouts_enabled,'cache_batches':mem._cpu_cache_batches,'resident_kv_batches':mem._cpu_kv_batches,'compiled_waves':mem._compiled_waves is not None,'compiled_wave_hits':mem._compiled_wave_hits,'compiled_wave_misses':mem._compiled_wave_misses},
                     'cache_removals':sum(c.removed_entries for c in mem.caches),'cache_removed_bytes':sum(c.removed_bytes for c in mem.caches)})
             totals={}
