@@ -1,0 +1,51 @@
+{
+  "kind": "cython_exact_python_objects_m6_v1",
+  "modules": {
+    "memory_fabric": {
+      "source_sha256": "c0a10137a3d5588172182276bd7853f610627b9b1761576c6feec8b1bc42c249",
+      "binary_sha256": "753d56eef95208e9ae86d910dc29ce0214a22557d5499dcb9f81ee23160a3e1a",
+      "binary_file": "/home/kyb/HBFidea/releases/m6_cython_host_dev_20260930/tokensim-hbf/TokenSim/hardware/memory_fabric.cpython-310-x86_64-linux-gnu.so"
+    },
+    "campaign_memory": {
+      "source_sha256": "9b0eddd65b0e2577920628ced4f5fafe2c0c61de9ba2eae69fc34782aaf9694f",
+      "binary_sha256": "9ed5b9d62117766643a550a83f72e28945a9f6ff0c8258a710c3dc405e28af82",
+      "binary_file": "/home/kyb/HBFidea/releases/m6_cython_host_dev_20260930/tokensim-hbf/TokenSim/hardware/campaign_memory.cpython-310-x86_64-linux-gnu.so"
+    },
+    "hybrid_moe_memory": {
+      "source_sha256": "8cfb60eaac28a19bbfe26e3273f07adddc4ed944971d4edb3b9f0c0f1e7d7420",
+      "binary_sha256": "7b1beabd2afba55aeb145a64b7e739fdd79b45c93038a5abbf3c9d75955ec204",
+      "binary_file": "/home/kyb/HBFidea/releases/m6_cython_host_dev_20260930/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.cpython-310-x86_64-linux-gnu.so"
+    },
+    "dense_attention_memory": {
+      "source_sha256": "6b0fdb58cd136458eb02b3e3469468c67c4aab3e9dcd8b102f9270e8c3dae2cd",
+      "binary_sha256": "34670665307d68068a9b91f52d3082d280c0b3c229938c701b882ba534044e2b",
+      "binary_file": "/home/kyb/HBFidea/releases/m6_cython_host_dev_20260930/tokensim-hbf/TokenSim/hardware/dense_attention_memory.cpython-310-x86_64-linux-gnu.so"
+    },
+    "sparse_moe_memory": {
+      "source_sha256": "1a0c5953d87ee2461d08e1382768871b435b154336a04f513471fea1a8628493",
+      "binary_sha256": "69ac0a4ec5db9b19a14e6759eea36ba03cc40c77b9f8e4bef816c580bbbe4e32",
+      "binary_file": "/home/kyb/HBFidea/releases/m6_cython_host_dev_20260930/tokensim-hbf/TokenSim/hardware/sparse_moe_memory.cpython-310-x86_64-linux-gnu.so"
+    },
+    "ced_engram_memory": {
+      "source_sha256": "b4c2f33882d9d14b150b2d4001fed7a7b78cb6a35c932b3137a1ab97597d27c3",
+      "binary_sha256": "4740e7cae9fb34ec88a5371fc420683d69bb7559c444a14fb5b446ee6789c0df",
+      "binary_file": "/home/kyb/HBFidea/releases/m6_cython_host_dev_20260930/tokensim-hbf/TokenSim/hardware/ced_engram_memory.cpython-310-x86_64-linux-gnu.so"
+    }
+  },
+  "physical_tests": {
+    "passed": true,
+    "rc": 0,
+    "modules": [
+      "test_memory_fabric",
+      "test_sparse_moe_memory_path",
+      "test_ced_engram_runtime",
+      "test_cpu_kernels",
+      "test_ssd_a1_memory"
+    ],
+    "real_wall_s": 14.352421851130202
+  },
+  "compiler": "Cython-3.1.8",
+  "annotation_typing": false,
+  "infer_types": false,
+  "no_fast_math": true
+}

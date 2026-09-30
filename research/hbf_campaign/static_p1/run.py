@@ -58,6 +58,17 @@ def run(case_file,output,repo,smoke=False):
     try:
         if subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()!=case['code']['commit']:raise ValueError('code commit mismatch')
         enabled, acceleration = configure_cpu_acceleration(case, repo)
+        compiled = case["runtime"].get("compiled_memory_modules", {})
+        if compiled.get("enabled", False):
+            if compiled.get("kind") != "cython_exact_python_objects_m6_v1":
+                raise ValueError("unbound M6 compiled host memory")
+            for name, binding in compiled["modules"].items():
+                if sha(repo/"tokensim-hbf/TokenSim/hardware"/(name+".py")) != binding["source_sha256"]:
+                    raise ValueError("compiled memory source mismatch: "+name)
+                if sha(binding["binary_file"]) != binding["binary_sha256"]:
+                    raise ValueError("compiled memory binary mismatch: "+name)
+        elif any((repo/"tokensim-hbf/TokenSim/hardware").glob("campaign_memory.*.so")):
+            raise ValueError("compiled memory requires explicit case binding")
 
         if sha(case['trace']['plan_file'])!=case['trace']['plan_sha256']:raise ValueError('plan mismatch')
         if case['model']['id'] not in ['M1','M2','M3','M4','M5','M6'] or case['architecture']['id'] not in ['A1','A2','A3']:raise ValueError('case outside authorized P1')
