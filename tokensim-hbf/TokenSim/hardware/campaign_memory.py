@@ -412,7 +412,7 @@ class HbfSramMemorySystem:
         self._compiled_defer_rows = False
         self._compiled_wave_plans = {}
         self._compiled_wave_hits = self._compiled_wave_misses = 0
-        if (self._cpu_kernels is not None and _hybrid_moe_path
+        if (self._cpu_kernels is not None and _native_moe_path
                 and os.environ.get("TOKENSIM_COMPILED_WAVES", "0") == "1"):
             from TokenSim.hardware import _wave_executor
             self._compiled_waves = _wave_executor

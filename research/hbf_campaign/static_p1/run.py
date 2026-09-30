@@ -18,9 +18,15 @@ def configure_cpu_acceleration(case, repo):
         if sha(exact['cpu_binary_file'])!=exact['cpu_binary_sha256']:raise ValueError('M5 native CPU binary mismatch')
         if sha(fabric_src)!=exact['fabric_source_sha256']:raise ValueError('M5 native fabric source mismatch')
         if sha(exact['fabric_binary_file'])!=exact['fabric_binary_sha256']:raise ValueError('M5 native fabric binary mismatch')
+        wave=exact.get('wave_executor',{})
+        wave_enabled=bool(wave.get('enabled',False))
         os.environ.update(TOKENSIM_CPU_LAYOUTS='1',TOKENSIM_CPU_KERNELS='1',
-                          TOKENSIM_COMPILED_WAVES='0',TOKENSIM_CPU_SERVICE_PACKETS='0',
+                          TOKENSIM_COMPILED_WAVES='1' if wave_enabled else '0',
+                          TOKENSIM_CPU_SERVICE_PACKETS='0',
                           TOKENSIM_NATIVE_FABRIC_SCHED='1')
+        if wave_enabled:
+            if sha(wave['binary_file'])!=wave['binary_sha256']:raise ValueError('M5 wave executor binary mismatch')
+            if sha(repo/'tokensim-hbf/TokenSim/hardware/_wave_executor.cpp')!=wave['source_sha256']:raise ValueError('M5 wave executor source mismatch')
         return True, exact
     acceleration=case['runtime'].get('cpu_acceleration',{})
     enabled=bool(acceleration.get('enabled',False))
