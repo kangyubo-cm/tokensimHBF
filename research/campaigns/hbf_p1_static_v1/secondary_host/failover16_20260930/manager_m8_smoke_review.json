@@ -1,0 +1,12 @@
+{
+  "case_id": "static-p1-m8-a1-tracea-b200-off-q4-node04-failover-v1",
+  "manager_review": "passed",
+  "kind": "smoke only, not formal result",
+  "requests": 128,
+  "input_tokens": 207663,
+  "output_tokens": 42844,
+  "wall_s": 360.73904614313506,
+  "code_commit": "424c8ff7d055fb7209631a9f17e6a1c4169b199f",
+  "configuration_sha256": "f43bfd09cc456baa0e068adb241499bd344ecd9fdc7cccbdcc2899bbfc542a94",
+  "reviewed_utc": "2026-09-30T06:21:17.214681+00:00"
+}
