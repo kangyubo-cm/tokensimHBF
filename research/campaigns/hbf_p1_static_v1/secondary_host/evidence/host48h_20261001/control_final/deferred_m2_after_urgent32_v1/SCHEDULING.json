@@ -1,0 +1,9 @@
+{
+  "priority": "after urgent32 protected and reviewed",
+  "not_before": "2026-10-02T10:55:00Z",
+  "full_official_traces": true,
+  "workers_after_gate": 8,
+  "single_thread": true,
+  "smoke_gate": "two original-geometry128 full-length requests, A1/A3",
+  "expected_total_including_deferred": 64
+}

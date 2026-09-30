@@ -1,0 +1,4 @@
+# M2 deferred restoration
+Reuse the original detailed HybridMoeMemorySystem, LayerSpec, ExpertRouting, finite memory-fabric/native cache path. Original M2 model profile and mixed precision are preserved. The native execution harness now permits M2 at original TP8/DP1, never DP8. Reference/native A1+A3 prefill/decode accounting test passes.
+M1 and M2 share the GDN model family, but M2 has60 layers, hidden4096,512 experts/top10,value heads64; M1 has40,2048,256/top8,value heads32. The node uses the original M2 TP8/DP1, unlike M1 TP2/DP4. Never scale only M1 weights.
+Eight complete official trace configurations and per-rank state/KV/weight/expert ledgers are ready. No M2 formal experiment has started. All current compute belongs to urgent32; this deferred eight-case batch launches only after those complete and are archived, and requires full smoke/config binding before release.

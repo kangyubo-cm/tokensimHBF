@@ -1,0 +1,75 @@
+{
+  "scope": 4,
+  "all_full_traces": true,
+  "partial_outputs_never_concatenated": true,
+  "cases": [
+    {
+      "case_id": "static-p1-m7-a1-tracea-b200-off-q4-node04-failover-v1-ram-retry1",
+      "logical_case": "M7/A1/traceA",
+      "model": "M7",
+      "arch": "A1",
+      "trace": "traceA",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/cases/static-p1-m7-a1-tracea-b200-off-q4-node04-failover-v1-ram-retry1.json",
+      "configuration_sha256": "cfa465607f816c77df379a09e5e0c0190675c35c9c1dc7269851f33083eef94f",
+      "code_commit": "424c8ff7d055fb7209631a9f17e6a1c4169b199f",
+      "host_slots": 8,
+      "reservation_gib": 32,
+      "gate": "M7/A1",
+      "science_equal": {
+        "restored_original_configuration": true
+      },
+      "reason": "user-approved RAM deferral; entire trace restart; preserve original partial"
+    },
+    {
+      "case_id": "static-p1-m7-a1-coder-b200-off-q4-node04-failover-v1-ram-retry1",
+      "logical_case": "M7/A1/coder",
+      "model": "M7",
+      "arch": "A1",
+      "trace": "coder",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/cases/static-p1-m7-a1-coder-b200-off-q4-node04-failover-v1-ram-retry1.json",
+      "configuration_sha256": "1bd1a2a962069ffe430c85771e745b5c3cee21b1471d3bbb9a7b426e0c5c2c31",
+      "code_commit": "424c8ff7d055fb7209631a9f17e6a1c4169b199f",
+      "host_slots": 8,
+      "reservation_gib": 32,
+      "gate": "M7/A1",
+      "science_equal": {
+        "restored_original_configuration": true
+      },
+      "reason": "user-approved RAM deferral; entire trace restart; preserve original partial"
+    },
+    {
+      "case_id": "static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-ram-retry1",
+      "logical_case": "M6/A1/coder",
+      "model": "M6",
+      "arch": "A1",
+      "trace": "coder",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/cases/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-ram-retry1.json",
+      "configuration_sha256": "6632700561ad893f7538a8db446b4c77474dda447e40b9fb9659400dd7205f39",
+      "code_commit": "26b7f9037e8ccebdf25b51a541be01f0a6b0d8cf",
+      "host_slots": 1,
+      "reservation_gib": 32,
+      "gate": "M6/A1",
+      "science_equal": {
+        "restored_original_configuration": true
+      },
+      "reason": "user-approved RAM deferral; entire trace restart; preserve original partial"
+    },
+    {
+      "case_id": "static-p1-m6-a3-thinking-b200-off-q4-node04-clean26b7f-v1-ram-retry1",
+      "logical_case": "M6/A3/thinking",
+      "model": "M6",
+      "arch": "A3",
+      "trace": "thinking",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/cases/static-p1-m6-a3-thinking-b200-off-q4-node04-clean26b7f-v1-ram-retry1.json",
+      "configuration_sha256": "1ff81771b0d20a4f447a2b20514ecc2821d47793f5a64e0c2278c617a7c0de0b",
+      "code_commit": "26b7f9037e8ccebdf25b51a541be01f0a6b0d8cf",
+      "host_slots": 1,
+      "reservation_gib": 32,
+      "gate": "M6/A3",
+      "science_equal": {
+        "restored_original_configuration": true
+      },
+      "reason": "user-approved RAM deferral; entire trace restart; preserve original partial"
+    }
+  ]
+}

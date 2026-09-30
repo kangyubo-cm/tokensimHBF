@@ -1,0 +1,134 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "test": "long_context",
+      "timing": {
+        "base": {
+          "rc": 0,
+          "real_wall_s": 35.10724904295057
+        },
+        "fast": {
+          "rc": 0,
+          "real_wall_s": 29.927877648035064
+        }
+      },
+      "passed": true,
+      "mismatches": 0,
+      "first_mismatches": [],
+      "row_counts": {
+        "requests": [
+          4,
+          4
+        ],
+        "dynamic_batch_windows": [
+          3,
+          3
+        ],
+        "operator_windows": [
+          5,
+          5
+        ],
+        "memory_link_windows": [
+          456,
+          456
+        ],
+        "counter_windows": [
+          24,
+          24
+        ],
+        "capabilities": [
+          64,
+          64
+        ]
+      },
+      "real_wall_speedup": 1.1730617672200876
+    },
+    {
+      "test": "traceA8",
+      "timing": {
+        "base": {
+          "rc": 0,
+          "real_wall_s": 212.60219586500898
+        },
+        "fast": {
+          "rc": 0,
+          "real_wall_s": 170.0713944910094
+        }
+      },
+      "passed": true,
+      "mismatches": 0,
+      "first_mismatches": [],
+      "row_counts": {
+        "requests": [
+          8,
+          8
+        ],
+        "dynamic_batch_windows": [
+          2,
+          2
+        ],
+        "operator_windows": [
+          4,
+          4
+        ],
+        "memory_link_windows": [
+          376,
+          376
+        ],
+        "counter_windows": [
+          16,
+          16
+        ],
+        "capabilities": [
+          64,
+          64
+        ]
+      },
+      "real_wall_speedup": 1.2500761606693822
+    },
+    {
+      "test": "thinking1",
+      "timing": {
+        "base": {
+          "rc": 0,
+          "real_wall_s": 349.1113825440407
+        },
+        "fast": {
+          "rc": 0,
+          "real_wall_s": 281.5783459590748
+        }
+      },
+      "passed": true,
+      "mismatches": 0,
+      "first_mismatches": [],
+      "row_counts": {
+        "requests": [
+          1,
+          1
+        ],
+        "dynamic_batch_windows": [
+          3,
+          3
+        ],
+        "operator_windows": [
+          4,
+          4
+        ],
+        "memory_link_windows": [
+          376,
+          376
+        ],
+        "counter_windows": [
+          24,
+          24
+        ],
+        "capabilities": [
+          64,
+          64
+        ]
+      },
+      "real_wall_speedup": 1.2398374646137784
+    }
+  ]
+}

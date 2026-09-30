@@ -1,0 +1,120 @@
+"""Restore inactive final56 cases; one bounded queue, no GPT scheduling required."""
+import os,json,time,pathlib,subprocess,fcntl,hashlib,sys,datetime
+ROOT=pathlib.Path("/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930")
+BASE=pathlib.Path("/home/kyb/HBFidea")
+PY=BASE/"envs/hbf_arch_v1_cpu310/bin/python"
+POOL=set(range(34,52))
+def read(p):return json.loads(pathlib.Path(p).read_text())
+def save(p,x):
+ p=pathlib.Path(p);tmp=p.with_suffix(p.suffix+".tmp");tmp.write_text(json.dumps(x,indent=2)+"\n");os.replace(tmp,p)
+def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def alive(pid):
+ try:return pathlib.Path("/proc",str(pid),"stat").read_text().split(") ",1)[1].split()[0]!="Z"
+ except OSError:return False
+def rss(pid):
+ try:return int(next(l.split()[1] for l in pathlib.Path("/proc",str(pid),"status").read_text().splitlines() if l.startswith("VmRSS:")))*1024
+ except (OSError,StopIteration):return 0
+def descendants(pid,children):
+ result=[pid]
+ for x in children.get(pid,[]):result.extend(descendants(x,children))
+ return result
+def process_tree():
+ children={}
+ for line in subprocess.check_output(["ps","-eo","pid,ppid"],text=True).splitlines()[1:]:
+  p,pp=map(int,line.split());children.setdefault(pp,[]).append(p)
+ return children
+def postcheck(out,smoke):
+ case=read(out/"case.json");repo=pathlib.Path(case["code"]["root"])
+ # Independent request-stream pass uses the frozen runner's postcheck implementation.
+ env={**os.environ,"PYTHONPATH":str(repo)+":"+str(repo/"tokensim-hbf")}
+ script="from research.hbf_campaign.static_p1.queue import postcheck; postcheck({'output':"+repr(str(out))+",'smoke':"+repr(smoke)+"})"
+ p=subprocess.run([str(PY),"-c",script],env=env,cwd=repo,capture_output=True,text=True)
+ if p.returncode:raise RuntimeError(p.stderr[-1000:])
+def main():
+ lock=(ROOT/"dispatcher.lock").open("a");fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ manifest=read(ROOT/"manifest.json")
+ config={c["case_id"]:c for c in manifest["cases"]}
+ statefile=ROOT/"state.json"
+ state=read(statefile) if statefile.exists() else {"created":utc(),"entries":{},"gates":{"M7/A1":{"passed":True,"evidence":"rescued source RANKPROC_RELEASE_SCOPE.json M7/A1/128 exact"}}}
+ tasks=[]
+ for group in ["M6/A1","M6/A3","M8/A1"]:
+  c=next(c for c in manifest["cases"] if c["gate"]==group and c["trace"]=="traceA")
+  tasks.append({**c,"task_id":"smoke:"+group,"smoke":True,"output":str(ROOT/"smoke"/group.replace("/","_"))})
+ priority={"M7":0,"M8":1,"M6":2}
+ for c in sorted(manifest["cases"],key=lambda x:(priority[x["model"]],["coder","traceB","traceA","thinking"].index(x["trace"]),x["arch"])):
+  tasks.append({**c,"task_id":"formal:"+c["case_id"],"smoke":False,"output":str(ROOT/"results"/c["case_id"])})
+ env={**os.environ,**{k:"1" for k in ["OMP_NUM_THREADS","MKL_NUM_THREADS","OPENBLAS_NUM_THREADS","NUMEXPR_NUM_THREADS"]}}
+ for k,sub in [("TMPDIR","tmp"),("XDG_CACHE_HOME","cache"),("PYTHONPYCACHEPREFIX","pycache")]:
+  p=ROOT/sub;p.mkdir(exist_ok=True);env[k]=str(p)
+ # No inherited diagnostic switches.
+ for k in list(env):
+  if k.startswith("TOKENSIM_"):env.pop(k)
+ while True:
+  children=process_tree()
+  for e in state["entries"].values():
+   if e["state"]!="running":continue
+   out=pathlib.Path(e["output"]);s=read(out/"status.json") if (out/"status.json").exists() else {}
+   if s.get("state") in ["succeeded","failed"]:
+    e["state"]=s["state"];e["finished"]=utc();e["reason"]=s.get("reason")
+    if e["state"]=="succeeded":
+     try:postcheck(out,e["smoke"]);e["state"]="reviewed"
+     except Exception as error:e["state"]="failed";e["reason"]=str(error)
+    if e["smoke"]:state["gates"][e["gate"]]={"passed":e["state"]=="reviewed","evidence":str(out/"postcheck.json"),"reason":e.get("reason")}
+   elif not alive(e["pid"]):
+    e["state"]="failed";e["reason"]="worker exited without terminal status; output retained"
+    if e["smoke"]:state["gates"][e["gate"]]={"passed":False,"reason":e["reason"]}
+   else:
+    pids=descendants(e["pid"],children)
+    e["live_rss_gib"]=sum(rss(p) for p in pids)/2**30
+    # Failover work is isolated onto SMT sibling CPUs 30-47,49,50.
+    # Existing Final-56 workers remain untouched.
+    try:
+     if os.sched_getaffinity(e["pid"])!=POOL:os.sched_setaffinity(e["pid"],POOL)
+    except ProcessLookupError:pass
+    if e["host_slots"]==8:
+     for p in children.get(e["pid"],[]):
+      try:
+       if os.sched_getaffinity(p)!=POOL:os.sched_setaffinity(p,POOL)
+      except ProcessLookupError:pass
+  running=[e for e in state["entries"].values() if e["state"]=="running"]
+  used=sum(e["host_slots"] for e in running)
+  reserved=sum(max(e["reservation_gib"],e.get("live_rss_gib",0)*1.25) for e in running)
+  observed_used=sum(e.get("live_rss_gib",0) for e in running)
+  reserve_headroom=max(0,reserved-observed_used)
+  actual_available=int(next(l.split()[1] for l in pathlib.Path("/proc/meminfo").read_text().splitlines() if l.startswith("MemAvailable:")))/2**20
+  available=actual_available-reserve_headroom
+  host_used=read_memtotal()-actual_available
+  homefree=__import__("shutil").disk_usage(BASE).free/2**30
+  state["resource"]={"added_compute_slots":used,"reservation_gib":reserved,"host_available_gib":available,"home_free_gib":homefree}
+  state["warnings"]=[]
+  for t in tasks:
+   if t["task_id"] in state["entries"]:continue
+   if not t["smoke"]:
+    gate=state["gates"].get(t["gate"],{})
+    if not gate.get("passed"):continue
+   if used+t["host_slots"]>24:continue
+   if available-t["reservation_gib"]<48 or homefree<20:
+    state["warnings"].append("resource floor holds new admission");continue
+   # RAM reservation includes baseline host use inferred from available memory.
+   if host_used+reserve_headroom+t["reservation_gib"]>min(192,read_memtotal()-48):
+    state["warnings"].append("220GiB RAM budget holds new admission");continue
+   out=pathlib.Path(t["output"]);assert not out.exists(),"never overwrite "+str(out)
+   case=read(t["case_file"]);repo=pathlib.Path(case["code"]["root"])
+   cmd=["taskset","-c",",".join(map(str,sorted(POOL))),str(PY),"-m","research.hbf_campaign.static_p1.run","--case",t["case_file"],"--output",str(out),"--repo",str(repo)]
+   if t["smoke"]:cmd.append("--smoke")
+   log=(ROOT/"logs"/(t["task_id"].replace("/","_").replace(":","_")+".log")).open("ab")
+   p=subprocess.Popen(cmd,cwd=repo,env={**env,"PYTHONPATH":str(repo)+":"+str(repo/"tokensim-hbf")},stdin=subprocess.DEVNULL,stdout=log,stderr=log,start_new_session=True)
+   state["entries"][t["task_id"]]={**t,"state":"running","pid":p.pid,"started":utc(),"command":cmd}
+   used+=t["host_slots"];reserved+=t["reservation_gib"];reserve_headroom+=t["reservation_gib"];available-=t["reservation_gib"]
+   save(statefile,state)
+  state["resource"].update(added_compute_slots=used,reservation_gib=reserved,host_available_gib=actual_available,unspent_reservation_gib=reserve_headroom)
+  failed_gates=[k for k,v in state["gates"].items() if v.get("passed") is False]
+  if failed_gates:state["warnings"].append("failed smoke gates require repair: "+",".join(failed_gates))
+  state["updated"]=utc();save(statefile,state)
+  formal=[e for e in state["entries"].values() if not e["smoke"]]
+  if len(formal)==16 and all(e["state"] in ["reviewed","failed"] for e in formal):
+   state["terminal"]=True;save(statefile,state);break
+  time.sleep(60)
+def read_memtotal():
+ return int(next(l.split()[1] for l in pathlib.Path("/proc/meminfo").read_text().splitlines() if l.startswith("MemTotal:")))/2**20
+if __name__=="__main__":main()
