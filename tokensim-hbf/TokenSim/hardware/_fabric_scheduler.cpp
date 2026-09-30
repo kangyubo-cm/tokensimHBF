@@ -46,6 +46,11 @@ struct Medium {
     double rbw=0,wbw=0,rlat=0,wlat=0,horizon=0;
     Py_buffer avail{},busy{};
     size_t bus=0;
+    bool ssd=false;
+    double read_iops=0,write_iops=0,mixed_iops=0;
+    unsigned long long io_coalesce=0;
+    int last_direction=0; // 0=None, 1=read, 2=write
+    double pending_read_until=0,pending_write_until=0;
 };
 struct Chunk {unsigned long long logical=0,physical=0;};
 struct Agg {
@@ -107,23 +112,28 @@ static void add_agg(State&s,const ReservationV&r){
     a.wait=r.start-r.ready;a.busy=r.end-r.start;
     s.agg.push_back(std::move(a));
 }
+static inline unsigned long long ceil_div_u64(unsigned long long a,unsigned long long b){
+    return a?1+(a-1)/b:0;
+}
 static ReservationV reserve_plane(Medium&m,double ready,unsigned long long logical,
                                   unsigned long long physical,const std::string&direction){
     req(physical>=logical&&physical%(unsigned long long)m.page==0,"bad media physical bytes");
-    unsigned long long operations=physical/(unsigned long long)m.page;
+    unsigned long long operations=m.ssd?ceil_div_u64(physical,m.io_coalesce):
+                                        physical/(unsigned long long)m.page;
     long long first=m.next;
-    m.next=(m.next+(long long)operations)%m.planes;
+    m.next=(m.next+(long long)(operations%(unsigned long long)m.planes))%m.planes;
     double earliest=ready,latest=ready;
     if(operations){
         earliest=std::numeric_limits<double>::infinity();
         latest=-std::numeric_limits<double>::infinity();
         double latency=direction=="read"?m.rlat:m.wlat;
         auto *av=(double*)m.avail.buf,*bu=(double*)m.busy.buf;
-        req(operations<=(unsigned long long)m.planes,"native chunk exceeds one plane wave");
-        for(unsigned long long off=0;off<operations;off++){
+        unsigned long long active=std::min<unsigned long long>(operations,(unsigned long long)m.planes);
+        for(unsigned long long off=0;off<active;off++){
             long long idx=(first+(long long)off)%m.planes;
+            unsigned long long count=1+(operations-off-1)/(unsigned long long)m.planes;
             double start=std::max(ready,av[idx]);
-            double service=latency;
+            double service=(double)count*latency;
             double end=start+service;
             av[idx]=end;bu[idx]+=service;
             if(start<earliest)earliest=start;
@@ -132,6 +142,26 @@ static ReservationV reserve_plane(Medium&m,double ready,unsigned long long logic
         if(latest>m.horizon)m.horizon=latest;
     }
     return {m.name+":planes",direction,ready,earliest,latest,logical,physical};
+}
+static ReservationV reserve_media_bus(Medium&m,Resource&r,double ready,
+                                      unsigned long long logical,unsigned long long physical,
+                                      const std::string&direction){
+    double bandwidth=direction=="read"?m.rbw:m.wbw;
+    double duration=(double)physical/bandwidth;
+    if(m.ssd){
+        unsigned long long commands=ceil_div_u64(physical,m.io_coalesce);
+        double pure=direction=="read"?m.read_iops:m.write_iops;
+        double opposite=direction=="read"?m.pending_write_until:m.pending_read_until;
+        int dir=direction=="read"?1:2;
+        bool mixed=ready<opposite || (m.last_direction!=0 && m.last_direction!=dir && ready<r.available);
+        double cap=mixed?std::min(pure,m.mixed_iops):pure;
+        duration=std::max(duration,(double)commands/cap);
+        ReservationV rv=reserve_serial(r,ready,duration,logical,physical,direction);
+        m.last_direction=dir;
+        if(dir==1)m.pending_read_until=rv.end;else m.pending_write_until=rv.end;
+        return rv;
+    }
+    return reserve_serial(r,ready,duration,logical,physical,direction);
 }
 static size_t add_resource(std::vector<Resource>&resources,
                            std::unordered_map<PyObject*,size_t>&index,PyObject*obj){
@@ -182,8 +212,7 @@ static PyObject *schedule(PyObject*,PyObject*args){
         for(int i=0;i<nmedia;i++){
             PyObject *mo=PySequence_Fast_GET_ITEM(mseq.p,i);
             int has=PyObject_HasAttrString(mo,"read_iops");req(has>=0,"medium type check");
-            if(has){Py_RETURN_NONE;}
-            Medium m;m.obj=mo;
+            Medium m;m.obj=mo;m.ssd=has!=0;
             Obj name=attr(mo,"name"),page=attr(mo,"page_bytes"),planes=attr(mo,"planes"),
                 rbw=attr(mo,"read_bandwidth_bytes_per_s"),wbw=attr(mo,"write_bandwidth_bytes_per_s"),
                 rl=attr(mo,"read_page_latency_s"),wl=attr(mo,"write_page_latency_s"),
@@ -193,6 +222,17 @@ static PyObject *schedule(PyObject*,PyObject*args){
             req(name.p&&page.p&&planes.p&&rbw.p&&wbw.p&&rl.p&&wl.p&&next.p&&hor.p&&av.p&&bu.p&&bus.p,"medium attrs");
             m.name=as_text(name);m.page=as_ll(page);m.planes=as_ll(planes);m.rbw=as_double(rbw);m.wbw=as_double(wbw);
             m.rlat=as_double(rl);m.wlat=as_double(wl);m.next=as_ll(next);m.horizon=as_double(hor);
+            if(m.ssd){
+                Obj ri=attr(mo,"read_iops"),wi=attr(mo,"write_iops"),mi=attr(mo,"mixed_iops"),
+                    co=attr(mo,"io_coalesce_bytes"),ld=attr(mo,"last_direction"),
+                    pr=attr(mo,"pending_read_until_s"),pw=attr(mo,"pending_write_until_s");
+                req(ri.p&&wi.p&&mi.p&&co.p&&ld.p&&pr.p&&pw.p,"ssd attrs");
+                m.read_iops=as_double(ri);m.write_iops=as_double(wi);m.mixed_iops=as_double(mi);
+                m.io_coalesce=as_ull(co);m.pending_read_until=as_double(pr);m.pending_write_until=as_double(pw);
+                req(m.read_iops>0&&m.write_iops>0&&m.mixed_iops>0&&m.io_coalesce>0,"ssd geometry");
+                if(ld.p!=Py_None){std::string text=as_text(ld);m.last_direction=text=="read"?1:text=="write"?2:0;
+                    req(m.last_direction!=0,"ssd last_direction");}
+            }
             req(m.page>0&&m.planes>0&&pipeline<=(unsigned long long)m.planes*(unsigned long long)m.page,"unsupported plane geometry");
             req(slotbytes>=pipeline,"unsupported slot geometry");
             req(PyObject_GetBuffer(av.p,&m.avail,PyBUF_C_CONTIGUOUS|PyBUF_WRITABLE)==0,"plane avail buffer");
@@ -242,8 +282,8 @@ static PyObject *schedule(PyObject*,PyObject*args){
             if(s.read){
                 if(e.stage==0)rv=reserve_plane(m,e.ready,ch.logical,ch.physical,dir);
                 else if(e.stage==1){
-                    Resource&r=resources[m.bus];double dur=(double)ch.physical/m.rbw;
-                    rv=reserve_serial(r,e.ready,dur,ch.logical,ch.physical,dir);s.physical+=rv.physical;
+                    Resource&r=resources[m.bus];
+                    rv=reserve_media_bus(m,r,e.ready,ch.logical,ch.physical,dir);s.physical+=rv.physical;
                 }else if(e.stage==2){
                     Resource&r=resources[linkr[s.stack]];double dur=(double)ch.logical/r.bw+r.lat;
                     rv=reserve_serial(r,e.ready,dur,ch.logical,ch.logical,dir);
@@ -259,8 +299,8 @@ static PyObject *schedule(PyObject*,PyObject*args){
                     Resource&r=resources[linkw[s.stack]];double dur=(double)ch.logical/r.bw+r.lat;
                     rv=reserve_serial(r,e.ready,dur,ch.logical,ch.logical,dir);
                 }else if(e.stage==2){
-                    Resource&r=resources[m.bus];double dur=(double)ch.physical/m.wbw;
-                    rv=reserve_serial(r,e.ready,dur,ch.logical,ch.physical,dir);s.physical+=rv.physical;
+                    Resource&r=resources[m.bus];
+                    rv=reserve_media_bus(m,r,e.ready,ch.logical,ch.physical,dir);s.physical+=rv.physical;
                 }else rv=reserve_plane(m,e.ready,ch.logical,ch.physical,dir);
             }
             add_agg(s,rv);
@@ -275,6 +315,14 @@ static PyObject *schedule(PyObject*,PyObject*args){
         for(auto&r:resources)publish_resource(r);
         for(auto&m:media){
             set_ll(m.obj,"next_plane",m.next);set_double(m.obj,"plane_horizon_s",m.horizon);
+            if(m.ssd){
+                set_double(m.obj,"pending_read_until_s",m.pending_read_until);
+                set_double(m.obj,"pending_write_until_s",m.pending_write_until);
+                PyObject *v=m.last_direction==0?Py_None:PyUnicode_FromString(m.last_direction==1?"read":"write");
+                if(m.last_direction==0)Py_INCREF(v);
+                req(v&&PyObject_SetAttrString(m.obj,"last_direction",v)==0,"set ssd last_direction");
+                Py_DECREF(v);
+            }
         }
         Obj mod(PyImport_ImportModule("TokenSim.hardware.memory_fabric"));req(mod.p,"import memory_fabric");
         Obj aggcls(PyObject_GetAttrString(mod.p,"AggregateReservation"));req(aggcls.p,"AggregateReservation");
@@ -300,7 +348,7 @@ static PyObject *schedule(PyObject*,PyObject*args){
         if(!PyErr_Occurred())PyErr_SetString(PyExc_RuntimeError,e.what());return nullptr;
     }
 }
-static PyMethodDef methods[]={{"schedule",schedule,METH_VARARGS,"Exact native HBF four-stage transfer scheduler for basic aggregate requests."},{nullptr,nullptr,0,nullptr}};
+static PyMethodDef methods[]={{"schedule",schedule,METH_VARARGS,"Exact native HBF/SSD four-stage transfer scheduler for basic 4-field aggregate requests."},{nullptr,nullptr,0,nullptr}};
 static PyModuleDef module={PyModuleDef_HEAD_INIT,"_fabric_scheduler",nullptr,-1,methods};
 }
 PyMODINIT_FUNC PyInit__fabric_scheduler(){return PyModule_Create(&module);}
