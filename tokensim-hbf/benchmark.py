@@ -178,6 +178,18 @@ def main(args: argparse.Namespace, campaign_event_sink=None):
         effective_max_context_tokens=getattr(args, "effective_max_context_tokens", None),
     )
     engine.export_steps = bool(getattr(args, "export_steps", False))
+    rank_processes = None
+    if os.environ.get("TOKENSIM_M6_A1_RANK_PROCESSES", "0") == "1":
+        from TokenSim.hardware.rank_processes import RankProcesses
+        if engine.idle_wave_template_pool is not None:
+            raise ConfigurationError("M6 A1 all-rank executor requires no shared idle-wave pool")
+        cpu_text = os.environ.get("TOKENSIM_HOST_EXECUTOR_CPUS", "")
+        cpus = [int(x) for x in cpu_text.split(",") if x.strip()]
+        if not cpus:
+            raise ConfigurationError("M6 A1 all-rank executor requires TOKENSIM_HOST_EXECUTOR_CPUS")
+        rank_processes = RankProcesses(
+            engine, ranks=[w.global_rank for w in engine.workers], cpus=cpus
+        )
     if latency_backend_type == "hbf_service":
         engine.retain_step_log = False
     if campaign_event_sink is not None:
@@ -202,27 +214,31 @@ def main(args: argparse.Namespace, campaign_event_sink=None):
 
     wall_start = time.perf_counter()
     engine.start_debug_clock(wall_start)
-    if args.sim_time is not None:
-        env.run(args.sim_time)
-    else:
-        env.run()
-    engine.raise_if_failed()
-    simulator_wall_time = time.perf_counter() - wall_start
+    try:
+        if args.sim_time is not None:
+            env.run(args.sim_time)
+        else:
+            env.run()
+        engine.raise_if_failed()
+        simulator_wall_time = time.perf_counter() - wall_start
 
-    duration = env.now
+        duration = env.now
 
-    check_results(
-        args,
-        requests,
-        engine,
-        model_config,
-        cluster,
-        duration,
-        request_count,
-        prefill_lens,
-        decode_lens,
-        simulator_wall_time,
-    )
+        check_results(
+            args,
+            requests,
+            engine,
+            model_config,
+            cluster,
+            duration,
+            request_count,
+            prefill_lens,
+            decode_lens,
+            simulator_wall_time,
+        )
+    finally:
+        if rank_processes is not None:
+            rank_processes.close()
 
 
 LATENCY_BACKEND_KEYWORDS = ("operator_table", "analytical", "hbf_service")

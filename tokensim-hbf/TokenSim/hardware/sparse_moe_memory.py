@@ -41,6 +41,7 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                 lambda entry, inserted, stack=stack:
                 self._track_compressed_cache_entry(stack, entry, inserted)
             )
+        self._native_cache_callbacks_safe = True
         # A fixed score/top-k tile is reused over query subtiles. Dense
         # prefill score matrices are never parked whole in controller SRAM.
         self._extra_workspace_bytes_per_stack = self.sparse.score_workspace_bytes_per_stack

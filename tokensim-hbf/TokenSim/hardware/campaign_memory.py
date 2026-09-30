@@ -389,9 +389,17 @@ class HbfSramMemorySystem:
         self._periodic_enabled = (
             self.fabric.lazy and os.environ.get("TOKENSIM_PERIODIC_UNITS", "1") != "0"
         )
-        self._cpu_layouts_enabled = bool(_hybrid_moe_path and os.environ.get("TOKENSIM_CPU_LAYOUTS", "0") == "1")
+        self._m6_native_cache_enabled = bool(
+            _sparse_moe_path and model.engram is not None
+            and os.environ.get("TOKENSIM_M6_NATIVE_CACHE", "0") == "1"
+        )
+        _native_layout_path = _hybrid_moe_path or self._m6_native_cache_enabled
+        self._cpu_layouts_enabled = bool(
+            _native_layout_path and os.environ.get("TOKENSIM_CPU_LAYOUTS", "0") == "1"
+        )
         self._cpu_kernels = None
-        if _hybrid_moe_path and os.environ.get("TOKENSIM_CPU_KERNELS", "0") == "1":
+        if ((_hybrid_moe_path and os.environ.get("TOKENSIM_CPU_KERNELS", "0") == "1")
+                or self._m6_native_cache_enabled):
             try:
                 from TokenSim.hardware import _cpu_kernels
             except ImportError as exc:
@@ -405,7 +413,8 @@ class HbfSramMemorySystem:
         self._compiled_defer_rows = False
         self._compiled_wave_plans = {}
         self._compiled_wave_hits = self._compiled_wave_misses = 0
-        if self._cpu_kernels is not None and os.environ.get("TOKENSIM_COMPILED_WAVES", "0") == "1":
+        if (self._cpu_kernels is not None and _hybrid_moe_path
+                and os.environ.get("TOKENSIM_COMPILED_WAVES", "0") == "1"):
             from TokenSim.hardware import _wave_executor
             self._compiled_waves = _wave_executor
             from TokenSim.hardware.compiled_waves import configure
@@ -1148,7 +1157,8 @@ class HbfSramMemorySystem:
             return cursor
         phases = None
         if (self._cpu_kernels is not None and len(units) >= 4
-                and all(cache.on_entry_change is None for cache in self.caches)):
+                and (getattr(self, "_native_cache_callbacks_safe", False)
+                     or all(cache.on_entry_change is None for cache in self.caches))):
             phases = self._cpu_kernels.cache_phases(self, units, count_weights)
             self._cpu_cache_batches += 1
         run_signature = None

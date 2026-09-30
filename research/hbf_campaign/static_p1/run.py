@@ -8,11 +8,44 @@ from .common import read,atomic,sha,utc
 from .writer import CompactWriter
 
 def configure_cpu_acceleration(case, repo):
+    exact=case['runtime'].get('exact_host_executor',{})
+    if exact.get('enabled',False):
+        kind=exact.get('kind')
+        if case['model']['id']!='M6':
+            raise ValueError('M6 exact executor attached to non-M6 case')
+        cpu_src=repo/'tokensim-hbf/TokenSim/hardware/_cpu_kernels.c'
+        fabric_src=repo/'tokensim-hbf/TokenSim/hardware/_fabric_scheduler.cpp'
+        if sha(cpu_src)!=exact['cpu_source_sha256']:raise ValueError('M6 native CPU source mismatch')
+        if sha(exact['cpu_binary_file'])!=exact['cpu_binary_sha256']:raise ValueError('M6 native CPU binary mismatch')
+        if sha(fabric_src)!=exact['fabric_source_sha256']:raise ValueError('M6 native fabric source mismatch')
+        if sha(exact['fabric_binary_file'])!=exact['fabric_binary_sha256']:raise ValueError('M6 native fabric binary mismatch')
+        env=dict(
+            TOKENSIM_CPU_LAYOUTS='1',TOKENSIM_CPU_KERNELS='1',
+            TOKENSIM_COMPILED_WAVES='0',TOKENSIM_CPU_SERVICE_PACKETS='0',
+            TOKENSIM_M6_NATIVE_CACHE='1',TOKENSIM_NATIVE_FABRIC_SCHED='1',
+            TOKENSIM_M6_A1_RANK_PROCESSES='0',
+        )
+        if kind=='m6_a1_tp8_allrank_v1':
+            if case['architecture']['id']!='A1' or case['model'].get('tp')!=8 or case['model'].get('dp')!=1:
+                raise ValueError('M6 A1 all-rank executor requires A1 TP8 DP1')
+            rank_src=repo/'tokensim-hbf/TokenSim/hardware/rank_processes.py'
+            bench_src=repo/'tokensim-hbf/benchmark.py'
+            if sha(rank_src)!=exact['rank_processes_source_sha256']:raise ValueError('M6 A1 rank-process source mismatch')
+            if sha(bench_src)!=exact['benchmark_source_sha256']:raise ValueError('M6 A1 benchmark host-hook mismatch')
+            cpus=[int(x) for x in exact.get('cpus',[])]
+            if len(cpus)<8 or len(set(cpus))!=len(cpus):
+                raise ValueError('M6 A1 all-rank executor requires >=8 unique logical CPUs')
+            env['TOKENSIM_M6_A1_RANK_PROCESSES']='1'
+            env['TOKENSIM_HOST_EXECUTOR_CPUS']=','.join(str(x) for x in cpus)
+        elif kind!='m6_sparse_native_fabric_v1':
+            raise ValueError('unsupported exact host executor')
+        os.environ.update(env)
+        return True, exact
+    os.environ['TOKENSIM_M6_A1_RANK_PROCESSES']='0'
     acceleration=case['runtime'].get('cpu_acceleration',{})
     enabled=bool(acceleration.get('enabled',False))
     os.environ['TOKENSIM_CPU_LAYOUTS']='1' if enabled else '0'
     os.environ['TOKENSIM_CPU_KERNELS']='1' if enabled else '0'
-    # Optional executor must be bound in the case, never inherited from a shell.
     wave = acceleration.get('wave_executor', {})
     wave_enabled = bool(wave.get('enabled', False))
     os.environ['TOKENSIM_COMPILED_WAVES'] = '1' if wave_enabled else '0'
@@ -88,6 +121,7 @@ def run(case_file,output,repo,smoke=False):
                 mem=w.memory_system
                 if mem is None:raise RuntimeError('original finite memory model not attached')
                 snap=mem.snapshot();fabric=mem.fabric
+                host_fabric=getattr(mem,'_host_fabric_view',None)
                 if not fabric.static_queue0 or not fabric.lazy:raise RuntimeError('static fast fabric not enabled')
                 if mem.profile.gc_status!='not_modeled':raise RuntimeError('GC entered model')
                 if case['architecture']['id']=='A1':
@@ -100,9 +134,14 @@ def run(case_file,output,repo,smoke=False):
                 workers.append({'rank':w.global_rank,'replica':w.dp_rank,'model_id':w.model_spec.model_id,
                     'cache_config':w.cache_config.to_dict(),'residency_ledger':mem.residency_ledger(w.global_rank),
                     'memory_counters':snap,'near_occupancy_peak_bytes_per_stack':peaks,
-                    'fabric':{'mode':'original_exact_bulk_idle_memo_static_queue0','queue0_calls':fabric.static_queue0_calls,
+                    'fabric':({'mode':'original_exact_bulk_idle_memo_static_queue0',
+                        'queue0_calls':host_fabric['queue0_calls'],'barrier_wait_s':host_fabric['barrier_wait_s'],
+                        'memo_entries':host_fabric['memo_entries'],'memo_limit':host_fabric['memo_limit'],
+                        'idle_template_hits':host_fabric['idle_template_hits'],'idle_template_misses':host_fabric['idle_template_misses'],
+                        'periodic_units':host_fabric['periodic_units']} if host_fabric is not None else
+                        {'mode':'original_exact_bulk_idle_memo_static_queue0','queue0_calls':fabric.static_queue0_calls,
                         'barrier_wait_s':fabric.static_queue0_barrier_wait_s,'memo_entries':len(fabric._effects),'memo_limit':fabric._effect_limit,
-                        'idle_template_hits':fabric.template_hit_count,'idle_template_misses':fabric.template_miss_count,'periodic_units':fabric.periodic_unit_count},
+                        'idle_template_hits':fabric.template_hit_count,'idle_template_misses':fabric.template_miss_count,'periodic_units':fabric.periodic_unit_count}),
                     'cpu_implementation':{'native_enabled':mem._cpu_kernels is not None,'layout_enabled':mem._cpu_layouts_enabled,'cache_batches':mem._cpu_cache_batches,'resident_kv_batches':mem._cpu_kv_batches,'compiled_waves':mem._compiled_waves is not None,'compiled_wave_hits':mem._compiled_wave_hits,'compiled_wave_misses':mem._compiled_wave_misses},
                     'cache_removals':sum(c.removed_entries for c in mem.caches),'cache_removed_bytes':sum(c.removed_bytes for c in mem.caches)})
             totals={}

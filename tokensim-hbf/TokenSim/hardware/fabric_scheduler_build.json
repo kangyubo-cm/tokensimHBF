@@ -1,0 +1,18 @@
+{
+  "source_sha256": "94fa9ac064792aeb600b6401c74279e8ff9c56b1c5190ae901bca85e2bffbb8f",
+  "binary_sha256": "b6fd0e39483c73b1b9d8488a77b2fe218623f998f46df789e0351a35e0175ced",
+  "python": "3.10.12",
+  "command": [
+    "g++",
+    "-std=c++17",
+    "-O3",
+    "-shared",
+    "-fPIC",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-I/usr/include/python3.10",
+    "/home/kyb/HBFidea/m6_latest_fast_v1/repo/tokensim-hbf/TokenSim/hardware/_fabric_scheduler.cpp",
+    "-o",
+    "/home/kyb/HBFidea/m6_latest_fast_v1/repo/tokensim-hbf/TokenSim/hardware/_fabric_scheduler.cpython-310-x86_64-linux-gnu.so.build-2805506"
+  ]
+}
