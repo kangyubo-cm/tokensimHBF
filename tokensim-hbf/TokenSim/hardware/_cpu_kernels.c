@@ -220,7 +220,7 @@ static PyObject *consume_primary_fast(PyObject *self,PyObject *args){
  PyObject *m,*tensor;double cursor,budget;unsigned long long readbytes,writebytes;
  if(!PyArg_ParseTuple(args,"OddOKK",&m,&cursor,&budget,&tensor,&readbytes,&writebytes))return NULL;
  if(!readbytes&&!writebytes)return PyFloat_FromDouble(cursor+budget);
- PyObject *fabric=NULL,*refs=NULL,*effectrefs=NULL,*av=NULL,*iv=NULL,*dv=NULL,*ev=NULL,*lazy=NULL,*horizon=NULL,*effects=NULL,*key=NULL,*effect=NULL,*ssd=NULL,*af=NULL,*ai=NULL,*df=NULL,*di=NULL,*reservations=NULL,*journal=NULL,*value=NULL,*ret=NULL,*move=NULL;
+ PyObject *fabric=NULL,*refs=NULL,*effectrefs=NULL,*av=NULL,*iv=NULL,*dv=NULL,*ev=NULL,*erefkey=NULL,*eindex=NULL,*lazy=NULL,*horizon=NULL,*effects=NULL,*key=NULL,*effect=NULL,*ssd=NULL,*af=NULL,*ai=NULL,*df=NULL,*di=NULL,*reservations=NULL,*journal=NULL,*value=NULL,*ret=NULL,*move=NULL;
  Py_buffer baf={0},bai={0},bdf={0},bdi={0};int buffer_count=0;
  refs=PyObject_GetAttrString(m,"_cpu_primary_refs");
  if(!refs){if(PyErr_ExceptionMatches(PyExc_AttributeError))PyErr_Clear();else goto done;}
@@ -238,17 +238,18 @@ static PyObject *consume_primary_fast(PyObject *self,PyObject *args){
   af=PyObject_GetAttrString(fabric,"_acc_f");ai=PyObject_GetAttrString(fabric,"_acc_i");move=PyObject_GetAttrString(effects,"move_to_end");
   if(!af||!ai||!move)goto done;
   av=PyMemoryView_FromObject(af);iv=PyMemoryView_FromObject(ai);if(!av||!iv)goto done;
-  refs=PyTuple_Pack(5,fabric,effects,move,av,iv);if(!refs||PyObject_SetAttrString(m,"_cpu_primary_refs",refs)<0)goto done;
+  eindex=PyDict_New();if(!eindex)goto done;refs=PyTuple_Pack(6,fabric,effects,move,av,iv,eindex);if(!refs||PyObject_SetAttrString(m,"_cpu_primary_refs",refs)<0)goto done;Py_CLEAR(eindex);
  }else{move=PyTuple_GET_ITEM(refs,2);Py_INCREF(move);}
- effectrefs=PyObject_GetAttrString(m,"_cpu_primary_effect_refs");
- if(!effectrefs){if(PyErr_ExceptionMatches(PyExc_AttributeError))PyErr_Clear();else goto done;}
+ eindex=PyTuple_GET_ITEM(refs,5);Py_INCREF(eindex);erefkey=PyLong_FromVoidPtr(effect);if(!erefkey)goto done;
+ effectrefs=PyDict_GetItemWithError(eindex,erefkey);Py_XINCREF(effectrefs);if(!effectrefs&&PyErr_Occurred())goto done;
  if(!effectrefs||PyTuple_GET_ITEM(effectrefs,0)!=effect){
   Py_CLEAR(effectrefs);
   df=PyObject_GetAttrString(effect,"float_delta");di=PyObject_GetAttrString(effect,"int_delta");reservations=PyObject_GetAttrString(effect,"reservations");
   value=PyObject_GetAttrString(effect,"horizon");if(!df||!di||!reservations||!value)goto done;
   dv=PyMemoryView_FromObject(df);ev=PyMemoryView_FromObject(di);if(!dv||!ev)goto done;
   effectrefs=PyTuple_Pack(5,effect,dv,ev,reservations,value);Py_CLEAR(value);
-  if(!effectrefs||PyObject_SetAttrString(m,"_cpu_primary_effect_refs",effectrefs)<0)goto done;
+  if(!effectrefs)goto done;if(PyDict_Size(eindex)>=256)PyDict_Clear(eindex);
+  if(PyDict_SetItem(eindex,erefkey,effectrefs)<0)goto done;
  }else{reservations=PyTuple_GET_ITEM(effectrefs,3);Py_INCREF(reservations);}
  journal=PyObject_GetAttrString(fabric,"_journal");if(!journal)goto done;
  baf=*PyMemoryView_GET_BUFFER(PyTuple_GET_ITEM(refs,3));bai=*PyMemoryView_GET_BUFFER(PyTuple_GET_ITEM(refs,4));
@@ -274,7 +275,7 @@ static PyObject *consume_primary_fast(PyObject *self,PyObject *args){
  if(journal!=Py_None){value=Py_BuildValue("(Od)",effect,cursor);if(!value||PyList_Append(journal,value)<0)goto done;Py_CLEAR(value);}
  ret=PyFloat_FromDouble(last);
  done:if(buffer_count>=4)PyBuffer_Release(&bdi);if(buffer_count>=3)PyBuffer_Release(&bdf);if(buffer_count>=2)PyBuffer_Release(&bai);if(buffer_count>=1)PyBuffer_Release(&baf);
- Py_XDECREF(refs);Py_XDECREF(effectrefs);Py_XDECREF(av);Py_XDECREF(iv);Py_XDECREF(dv);Py_XDECREF(ev);Py_XDECREF(fabric);Py_XDECREF(lazy);Py_XDECREF(horizon);Py_XDECREF(effects);Py_XDECREF(key);Py_XDECREF(effect);Py_XDECREF(ssd);Py_XDECREF(af);Py_XDECREF(ai);Py_XDECREF(df);Py_XDECREF(di);Py_XDECREF(reservations);Py_XDECREF(journal);Py_XDECREF(value);Py_XDECREF(move);return ret;
+ Py_XDECREF(erefkey);Py_XDECREF(eindex);Py_XDECREF(refs);Py_XDECREF(effectrefs);Py_XDECREF(av);Py_XDECREF(iv);Py_XDECREF(dv);Py_XDECREF(ev);Py_XDECREF(fabric);Py_XDECREF(lazy);Py_XDECREF(horizon);Py_XDECREF(effects);Py_XDECREF(key);Py_XDECREF(effect);Py_XDECREF(ssd);Py_XDECREF(af);Py_XDECREF(ai);Py_XDECREF(df);Py_XDECREF(di);Py_XDECREF(reservations);Py_XDECREF(journal);Py_XDECREF(value);Py_XDECREF(move);return ret;
 }
 
 
