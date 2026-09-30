@@ -1,0 +1,1085 @@
+{
+  "versions": [
+    {
+      "name": "m8_cython",
+      "commit": "4ef81e0db832d402b5fab7bc13263f4398990b36",
+      "base": "eb646924c27c541c8f788c2b5eadf22187d65ba4",
+      "branch": "host/m8-cython-48h-final"
+    },
+    {
+      "name": "m6_cython",
+      "commit": "8958d7739c0362601444d0107bd35b664d649f95",
+      "base": "26b7f9037e8ccebdf25b51a541be01f0a6b0d8cf",
+      "branch": "host/m6-cython-48h-20260930"
+    },
+    {
+      "name": "m2_deferred",
+      "commit": "66564c64d3f8456a199d0a750f0430c511fb4722",
+      "base": "eb646924c27c541c8f788c2b5eadf22187d65ba4",
+      "branch": "host/m2-deferred-native64-20261001"
+    },
+    {
+      "name": "compact_rpc",
+      "commit": "052142baea930726f51e19703fa82a40616da0d7",
+      "base": "eb646924c27c541c8f788c2b5eadf22187d65ba4",
+      "branch": "host/compact-rpc-20261001"
+    }
+  ],
+  "science_unchanged": true,
+  "compact_rpc_full_390output_fields_pass": true,
+  "files": {
+    "RAM_RECOVERY_APPROVED_20261001.json": {
+      "size": 24218,
+      "sha256": "d141d0db92a0a2b64f69a720b9cb4064b1d5029669d8c284e7a89f6729941aca"
+    },
+    "RAM_DEFERRED_RETRY_MANIFEST_20261001.json": {
+      "size": 3240,
+      "sha256": "fb05e67cc4b4121a1a786e053fbfc9a07793c0ce4dc2dfaf87e7476db819c165"
+    },
+    "compact_rpc/campaign_memory.cpython-310-x86_64-linux-gnu.so": {
+      "size": 5287944,
+      "sha256": "f1e5e93455af507b0aa6c7f38aa8791f59ebaabd5c1c2cf74c96d29609b40d4c"
+    },
+    "compact_rpc/source.tar.gz": {
+      "size": 19531590,
+      "sha256": "7a0c2147ae126159fada061df447fac6e74f42f07ea12238354840794910bb07"
+    },
+    "compact_rpc/memory_fabric.cpython-310-x86_64-linux-gnu.so": {
+      "size": 4496744,
+      "sha256": "2e6ca630472a89399aaaeec867d8491a7f408a83a983a9858e20dc229efe5613"
+    },
+    "compact_rpc/source.bundle": {
+      "size": 5324,
+      "sha256": "e97ba90dc74e14b78c9f80099c1a4a3205dfb7f0ea76518ea40e7fa9617f82fd"
+    },
+    "compact_rpc/_cpu_kernels.cpython-310-x86_64-linux-gnu.so": {
+      "size": 69968,
+      "sha256": "4926e9abcef38d9dfdc4def33e8aa3a6170d711c179c0a1af569d86bc129f380"
+    },
+    "compact_rpc/dense_attention_memory.cpython-310-x86_64-linux-gnu.so": {
+      "size": 843632,
+      "sha256": "043f22ebd8cf6dd3f632981876969f82633cf7f49639c4b57a71974515eae8dd"
+    },
+    "compact_rpc/_wave_executor.cpython-310-x86_64-linux-gnu.so": {
+      "size": 100160,
+      "sha256": "e8165c47b9fbd760597021e64fabbe089c6e007231100036c2d39aeb440e2b84"
+    },
+    "compact_rpc/hybrid_moe_memory.cpython-310-x86_64-linux-gnu.so": {
+      "size": 3788800,
+      "sha256": "742910fe3878775a5dab56d2b3fe313e398c490a842f9630a53bc5d07c15ecb5"
+    },
+    "m2_deferred/campaign_memory.cpython-310-x86_64-linux-gnu.so": {
+      "size": 5287944,
+      "sha256": "f1e5e93455af507b0aa6c7f38aa8791f59ebaabd5c1c2cf74c96d29609b40d4c"
+    },
+    "m2_deferred/source.tar.gz": {
+      "size": 19532426,
+      "sha256": "edd9633004f8020b0022a55589a43d3bf89f849dafafd2af559f0e3cf9c36a04"
+    },
+    "m2_deferred/memory_fabric.cpython-310-x86_64-linux-gnu.so": {
+      "size": 4496744,
+      "sha256": "2e6ca630472a89399aaaeec867d8491a7f408a83a983a9858e20dc229efe5613"
+    },
+    "m2_deferred/source.bundle": {
+      "size": 5734,
+      "sha256": "7c0c95b0d8e954d8897aecc69a420215097bf3d744f5bb22885a830fc90fd1d3"
+    },
+    "m2_deferred/_cpu_kernels.cpython-310-x86_64-linux-gnu.so": {
+      "size": 69968,
+      "sha256": "4926e9abcef38d9dfdc4def33e8aa3a6170d711c179c0a1af569d86bc129f380"
+    },
+    "m2_deferred/dense_attention_memory.cpython-310-x86_64-linux-gnu.so": {
+      "size": 843632,
+      "sha256": "043f22ebd8cf6dd3f632981876969f82633cf7f49639c4b57a71974515eae8dd"
+    },
+    "m2_deferred/_wave_executor.cpython-310-x86_64-linux-gnu.so": {
+      "size": 100160,
+      "sha256": "e8165c47b9fbd760597021e64fabbe089c6e007231100036c2d39aeb440e2b84"
+    },
+    "m2_deferred/hybrid_moe_memory.cpython-310-x86_64-linux-gnu.so": {
+      "size": 3788800,
+      "sha256": "742910fe3878775a5dab56d2b3fe313e398c490a842f9630a53bc5d07c15ecb5"
+    },
+    "m6_cython/campaign_memory.cpython-310-x86_64-linux-gnu.so": {
+      "size": 5305928,
+      "sha256": "9ed5b9d62117766643a550a83f72e28945a9f6ff0c8258a710c3dc405e28af82"
+    },
+    "m6_cython/source.tar.gz": {
+      "size": 19534527,
+      "sha256": "94e5fd50e0625e35fcee64f47a06e87ae69ab24f07b61ca9c751e7d7168635b2"
+    },
+    "m6_cython/memory_fabric.cpython-310-x86_64-linux-gnu.so": {
+      "size": 4567040,
+      "sha256": "753d56eef95208e9ae86d910dc29ce0214a22557d5499dcb9f81ee23160a3e1a"
+    },
+    "m6_cython/source.bundle": {
+      "size": 2748,
+      "sha256": "efe1d0b9f39481917a6e93d700eb1ed1c873b3738cda1d462a73a6f11d2d4f76"
+    },
+    "m6_cython/_cpu_kernels.cpython-310-x86_64-linux-gnu.so": {
+      "size": 61296,
+      "sha256": "ed5508ab896e9a06c786c6ea1c91cfa921e87be1db74d5879d72b630c3b6835e"
+    },
+    "m6_cython/_fabric_scheduler.cpython-310-x86_64-linux-gnu.so": {
+      "size": 60256,
+      "sha256": "b6fd0e39483c73b1b9d8488a77b2fe218623f998f46df789e0351a35e0175ced"
+    },
+    "m6_cython/ced_engram_memory.cpython-310-x86_64-linux-gnu.so": {
+      "size": 1055672,
+      "sha256": "4740e7cae9fb34ec88a5371fc420683d69bb7559c444a14fb5b446ee6789c0df"
+    },
+    "m6_cython/dense_attention_memory.cpython-310-x86_64-linux-gnu.so": {
+      "size": 843624,
+      "sha256": "34670665307d68068a9b91f52d3082d280c0b3c229938c701b882ba534044e2b"
+    },
+    "m6_cython/sparse_moe_memory.cpython-310-x86_64-linux-gnu.so": {
+      "size": 3140072,
+      "sha256": "69ac0a4ec5db9b19a14e6759eea36ba03cc40c77b9f8e4bef816c580bbbe4e32"
+    },
+    "m6_cython/_wave_executor.cpython-310-x86_64-linux-gnu.so": {
+      "size": 100160,
+      "sha256": "f4caa9cca8d5477711b037da5b64e3cb14e795dbe6e2c4872dae60003e3ad425"
+    },
+    "m6_cython/hybrid_moe_memory.cpython-310-x86_64-linux-gnu.so": {
+      "size": 3776000,
+      "sha256": "7b1beabd2afba55aeb145a64b7e739fdd79b45c93038a5abbf3c9d75955ec204"
+    },
+    "bindings/m8_cython_48h_cases/m8-a3-coder.json": {
+      "size": 13599,
+      "sha256": "465383051520037646400dde5d898440f8d4db8cafc06c9608817d2ee6e40789"
+    },
+    "bindings/m8_cython_48h_cases/approval.json": {
+      "size": 1170,
+      "sha256": "0ffdb7984a804fdaf558b42e362ff94fe2303dc282124fadd625e0d5d26c9ee2"
+    },
+    "bindings/m8_cython_48h_cases/controller_before.py": {
+      "size": 4704,
+      "sha256": "d50944f3e8eb7c2608120455de0a5da1ed2fc2dccdb61a24547bcbc0bc303876"
+    },
+    "bindings/m8_cython_48h_cases/controller_before_ramguard.py": {
+      "size": 4700,
+      "sha256": "cb85ad16c761ff4c95937b92497359d53b7fc486a19cbddb431107edb599051d"
+    },
+    "bindings/m8_cython_48h_cases/m8-a3-traceb.json": {
+      "size": 13590,
+      "sha256": "3cbe6dabec92cdf9108e73236e154bf36a571ae11da9cb464af8530e7dd50acc"
+    },
+    "bindings/m8_cython_48h_cases/affinity_before.py": {
+      "size": 3693,
+      "sha256": "167f966ece08918a2063193480f8e2f63d7d1502923ee2fac5b2b35ab9551afd"
+    },
+    "bindings/m8_cython_48h_cases/controller.pid": {
+      "size": 7,
+      "sha256": "2cb1393f02d1999b6bc50ee1001e4ad034ae22c49cc3a956dd8541b2061caf5f"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/static-p1-m2-a1-traceb-b200-off-q4-deferred-native-v1.json": {
+      "size": 14524,
+      "sha256": "28ded8c7f5d57acd8f474406581640a273e2ea3a9468ed0cae6b575c211740ae"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/m2_a3_tensor_residency.json": {
+      "size": 785968,
+      "sha256": "02051d04f2d59d8c0eb4aac96a6b5d378b12619e701b42990995b2c3df82bf54"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/static-p1-m2-a3-tracea-b200-off-q4-deferred-native-v1.json": {
+      "size": 13333,
+      "sha256": "c95f65a8f847ba0f7ff2857abb781cfb11d2f2c6335d317f88fb825e942bf5d9"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/SCHEDULING.json": {
+      "size": 296,
+      "sha256": "bff41117c6a5bc2d2605b9bf82dfcaf8b9a7a59727f3349703845499e0fc333e"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/dispatcher.lock": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/static-p1-m2-a1-coder-b200-off-q4-deferred-native-v1.json": {
+      "size": 14538,
+      "sha256": "05a5954de1a0a34b20e1418937657d20dc9e1951607d617389b529f6b3ac7f6b"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/dispatcher.py": {
+      "size": 3766,
+      "sha256": "2f3c7abcfc4523d690f43b0eb1bb8c4859bea786e428a006a5aa8db68a4aa090"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/static-p1-m2-a3-traceb-b200-off-q4-deferred-native-v1.json": {
+      "size": 13293,
+      "sha256": "588e86c5269692621cd4f1b7e4d4459afe46fe887dc869c8d2a292c2fbfac671"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/static-p1-m2-a1-thinking-b200-off-q4-deferred-native-v1.json": {
+      "size": 14576,
+      "sha256": "525954950679b6aab58cd9cf12e4a2101eb238268f1e53608c0969231204660e"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/dispatcher.pid": {
+      "size": 7,
+      "sha256": "e7404756c284b71bb16ae17d59beadf59e79e826766d6bfc7135abb42c1db269"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/static-p1-m2-a3-coder-b200-off-q4-deferred-native-v1.json": {
+      "size": 13307,
+      "sha256": "68afb0f916df339444d986a12846ec5c81c9e8e0b20355a45a6a790d5abedd2b"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/IMPLEMENTATION.md": {
+      "size": 887,
+      "sha256": "44479c4c042dc9ce9874ce539872d6df8e18e92b4cc89bc68791f78fdc011499"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/m2_a1_tensor_residency.json": {
+      "size": 771202,
+      "sha256": "dbbdd76f8fb24af5cb9d74f8ee770f4c11c7dc5ee39130037e701c1494c95d2f"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/static-p1-m2-a1-tracea-b200-off-q4-deferred-native-v1.json": {
+      "size": 14564,
+      "sha256": "b49355f52b77793544d27363f61a4c09fd651c42bb7713901353f06df0f47690"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/state.json": {
+      "size": 187,
+      "sha256": "16d43485c3afb4dc5eafdb22ef4f284de922326c71bc0343e734a31487836712"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/static-p1-m2-a3-thinking-b200-off-q4-deferred-native-v1.json": {
+      "size": 13345,
+      "sha256": "af13c9edea5e965539f524dea45a9f46b6f8370089dc3a2ef1c5f50577a90baa"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/manifest.json": {
+      "size": 5043,
+      "sha256": "55c1cc7bad55e942a66c6873183ed3749029779f0a7139270887ac9ddbc9fd3c"
+    },
+    "bindings/deferred_m2_after_urgent32_v1/dispatcher.log": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "validation/cython_48h_gate_20260930/long_context_fast.log": {
+      "size": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    "validation/cython_48h_gate_20260930/rank_process_comparison.json": {
+      "size": 1899,
+      "sha256": "b652d876361c59552921bb3355cc87d6e466e41dd04b2e39d94cd54503b2b292"
+    },
+    "validation/cython_48h_gate_20260930/driver.pid": {
+      "size": 7,
+      "sha256": "602e57e3d09c4ef587ad2e5a529c7142e51b49b489562b86da20c770855faf9d"
+    },
+    "validation/cython_48h_gate_20260930/rank_process_smoke.pid": {
+      "size": 7,
+      "sha256": "525730c8f783d6b048044adbda25e689f09d1414ee4a31458e695e2ac6c3b6d9"
+    },
+    "validation/cython_48h_gate_20260930/long_context_base.log": {
+      "size": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_base.log": {
+      "size": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    "validation/cython_48h_gate_20260930/driver.log": {
+      "size": 1278,
+      "sha256": "281829a5f4227628b5b0d6c9cd6f9c1779beacba1123abfc4019661fc6ddcdff"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_base.log": {
+      "size": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    "validation/cython_48h_gate_20260930/long_context_base.json": {
+      "size": 11813,
+      "sha256": "bc1568b00313b7c61c777997ea093dae8627547cf81aa5fbfd629ad91669012d"
+    },
+    "validation/cython_48h_gate_20260930/run_pairs.py": {
+      "size": 3522,
+      "sha256": "cf42132bd212cdc789eb15764c4b7f51abb16515bb1e469c3fa3c7da2aa770fa"
+    },
+    "validation/cython_48h_gate_20260930/progress.json": {
+      "size": 214,
+      "sha256": "33cbfd1e66dbf4a8ca55c430f8ba442ecaa386d8aa4e30a18d96b3ac98d48922"
+    },
+    "validation/cython_48h_gate_20260930/DONE.json": {
+      "size": 2436,
+      "sha256": "544591f1b6dd636abe8305b5acef3631f354a5e8c838c90f8fbb279a8ba67b2a"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_base.json": {
+      "size": 11798,
+      "sha256": "014aadc656da837dc5272688d1208f4946b30d43f87bd7292b5c9e15134f7650"
+    },
+    "validation/cython_48h_gate_20260930/rank_process_smoke.json": {
+      "size": 13508,
+      "sha256": "5162229e9ea502b29787719a0d8af6c39a144ade08ee5062bf674ab550f937e2"
+    },
+    "validation/cython_48h_gate_20260930/rank_process_smoke.log": {
+      "size": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_fast.log": {
+      "size": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_fast.log": {
+      "size": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_fast.json": {
+      "size": 13523,
+      "sha256": "df7a90ff4bfccd49939d06ec8eb47821e90aa77c3b589988b9875cf6ededd530"
+    },
+    "validation/cython_48h_gate_20260930/paired_results.json": {
+      "size": 2141,
+      "sha256": "f001a73c074c4d2a0063ae3792ea8826a9152d7cbc80f2fa5774631430c3d2fd"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_base.json": {
+      "size": 11800,
+      "sha256": "ff72fe36cd7e5439d62a780e4747ffa81f30c3a24ff8f47c63552158585b7a0d"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_fast.json": {
+      "size": 13521,
+      "sha256": "dbbb2c9b6662cc04a4d10566ceb66d5693bb86b89cf676f7941a83560c4dee96"
+    },
+    "validation/cython_48h_gate_20260930/long_context_fast.json": {
+      "size": 13536,
+      "sha256": "d8344583c7aef4748d6a50cad7db96d66aba99de4b553960eaa4d408573ea9a0"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_base/requests.jsonl": {
+      "size": 430,
+      "sha256": "92ba932c70e8ced1705903c40ce7e56babbb5656da732a7a692f4bbf51068345"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_base/operator_windows.jsonl": {
+      "size": 2608,
+      "sha256": "b955897e1a033b90e29a8de9c374c3f149ae1b0c2779748fb73bac186e18e176"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_base/progress.json": {
+      "size": 324,
+      "sha256": "f051cdae4baf60ab07311255ea19a7302723af1d91668b580fd75735ec85b6e9"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_base/counter_windows.jsonl": {
+      "size": 40402,
+      "sha256": "22acef920b37247461d4e1ea60f676b10d20a5b77cdfcd5a2dc819fa11ac751b"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_base/status.json": {
+      "size": 152,
+      "sha256": "216eb13ba970e9fbdfb2a4fb63bff979920898e6ffbc85ad495531d0ebb01c00"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_base/run.log": {
+      "size": 164,
+      "sha256": "001a46512616a945a11597c2c10662ed00038c3955d78c09c2215de97176d258"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_base/dynamic_batch_windows.jsonl": {
+      "size": 1053,
+      "sha256": "9b8f481a6affd8fd591b458f19d64adaee91fbe8981860dc7d824ae59a26f0e1"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_base/capabilities.jsonl": {
+      "size": 23584,
+      "sha256": "a2e6e35513b8ba4e1777c83a6e08b9cd11f82f3002adb018f71f409ed31c53a2"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_base/case.json": {
+      "size": 11801,
+      "sha256": "45245f44f48beb4fd1468410ec03cce098f54f4c969c1d8d1a6968638116d68c"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_base/memory_link_windows.jsonl": {
+      "size": 183490,
+      "sha256": "15eae10aaefe332d918d67fe82a114718a07f3744c2075cf7f78d948b765882b"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_base/summary.json": {
+      "size": 1140215,
+      "sha256": "0471cc9b307bc0d76b0de93c9a3749b5e4604557fb50a6b51945f821a4ca3473"
+    },
+    "validation/cython_48h_gate_20260930/long_context_base/requests.jsonl": {
+      "size": 1760,
+      "sha256": "ef429b04207cd95e672d9152446c357ef6abd116e7a3167d4acbd805f605584b"
+    },
+    "validation/cython_48h_gate_20260930/long_context_base/operator_windows.jsonl": {
+      "size": 3261,
+      "sha256": "0a70ba3e756e569839fca12a669beb540ff87b684cb6cc7aad14ba4566ebf48a"
+    },
+    "validation/cython_48h_gate_20260930/long_context_base/progress.json": {
+      "size": 336,
+      "sha256": "3bb01e49e3b0f474a036174824af9a85024d5a9d02b541a3185c34ef51a7428a"
+    },
+    "validation/cython_48h_gate_20260930/long_context_base/counter_windows.jsonl": {
+      "size": 40725,
+      "sha256": "808e5e05a7c016fa324f1abed3b52b77a0d9cd3ad578ae75d9f2e4f0ee1a502c"
+    },
+    "validation/cython_48h_gate_20260930/long_context_base/status.json": {
+      "size": 155,
+      "sha256": "dcf37a273cad6b9168b456a1246115fa188ae449abee135d68d3c2d5b07d27ea"
+    },
+    "validation/cython_48h_gate_20260930/long_context_base/run.log": {
+      "size": 172,
+      "sha256": "ae2a8511be6def7c7a397d4863b9584c87b01c8abfe7bc3f93ee810503cf1258"
+    },
+    "validation/cython_48h_gate_20260930/long_context_base/dynamic_batch_windows.jsonl": {
+      "size": 1054,
+      "sha256": "7d84d53c46127401105a59c4a3ac4f2278a27e542add03e97b47e7b1e85a97db"
+    },
+    "validation/cython_48h_gate_20260930/long_context_base/capabilities.jsonl": {
+      "size": 23584,
+      "sha256": "a2e6e35513b8ba4e1777c83a6e08b9cd11f82f3002adb018f71f409ed31c53a2"
+    },
+    "validation/cython_48h_gate_20260930/long_context_base/case.json": {
+      "size": 11814,
+      "sha256": "9c33707ee2155cffd75ab413932afa21716effa8e4f615b822f24d60957865c6"
+    },
+    "validation/cython_48h_gate_20260930/long_context_base/memory_link_windows.jsonl": {
+      "size": 224098,
+      "sha256": "f191521134cbf7146c45a04a43225f8efa1b74a61c59525247877f472c0ee8ae"
+    },
+    "validation/cython_48h_gate_20260930/long_context_base/summary.json": {
+      "size": 1140247,
+      "sha256": "34638861cf0cbc5cc68409244a757177795ea30772647db2087b6f04b38d3c85"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_base/requests.jsonl": {
+      "size": 3649,
+      "sha256": "c5e9e851f525bc1489acca10b50d0894f850c89e77ea20f19567f7e273887c09"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_base/operator_windows.jsonl": {
+      "size": 2614,
+      "sha256": "658e924e220b66ed1480eb3eaff9dc518a71ba00c7ef3c4f3d467e3f7471dbb5"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_base/progress.json": {
+      "size": 344,
+      "sha256": "a09ce92b3a779f802a6cd45afd65bfd00d27cc483c5db9c8ec429453ba09a86f"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_base/counter_windows.jsonl": {
+      "size": 27622,
+      "sha256": "e176d5bbc0eddf02c37309c626f62197a6626f7896108c732619f301028916ac"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_base/status.json": {
+      "size": 150,
+      "sha256": "20da55f83cddb112fea35198de900bf54410af773b3bb1b27e0b64fdcd714ed8"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_base/run.log": {
+      "size": 164,
+      "sha256": "35bc1f748899d8270525dc5348ad4b23fdc827973fae65fa37faea31424c212a"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_base/dynamic_batch_windows.jsonl": {
+      "size": 704,
+      "sha256": "aebfda7a72440a4d7d372b724333ed084074fcdfbe349ff5936bc601928bba88"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_base/capabilities.jsonl": {
+      "size": 23584,
+      "sha256": "a2e6e35513b8ba4e1777c83a6e08b9cd11f82f3002adb018f71f409ed31c53a2"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_base/case.json": {
+      "size": 11799,
+      "sha256": "8c3c5a5f9e06a450735dd5c1c3002481a54ec8deca66e56dddeeb2205569b8b3"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_base/memory_link_windows.jsonl": {
+      "size": 183912,
+      "sha256": "aa544317a7ed7dc3b58e5005948202b8228c53cf9df5437e429d9bf7c2d3cea4"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_base/summary.json": {
+      "size": 1140256,
+      "sha256": "de3382ea6dd9bd06d9d87828db918e7301f992ec02d52af289cfa6ede062e833"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_fast/requests.jsonl": {
+      "size": 3649,
+      "sha256": "c5e9e851f525bc1489acca10b50d0894f850c89e77ea20f19567f7e273887c09"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_fast/operator_windows.jsonl": {
+      "size": 2614,
+      "sha256": "658e924e220b66ed1480eb3eaff9dc518a71ba00c7ef3c4f3d467e3f7471dbb5"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_fast/progress.json": {
+      "size": 344,
+      "sha256": "bbf3a1bdef7065af6efc74fcbc4d09f1f5725c3f30d4d935ead99b69ed85588f"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_fast/counter_windows.jsonl": {
+      "size": 27622,
+      "sha256": "e176d5bbc0eddf02c37309c626f62197a6626f7896108c732619f301028916ac"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_fast/status.json": {
+      "size": 150,
+      "sha256": "497b229bf5a36aea9862ff25b5bc3f3e1a22384f3a11febc598ac94509008e2b"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_fast/run.log": {
+      "size": 164,
+      "sha256": "35bc1f748899d8270525dc5348ad4b23fdc827973fae65fa37faea31424c212a"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_fast/dynamic_batch_windows.jsonl": {
+      "size": 704,
+      "sha256": "aebfda7a72440a4d7d372b724333ed084074fcdfbe349ff5936bc601928bba88"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_fast/capabilities.jsonl": {
+      "size": 23584,
+      "sha256": "a2e6e35513b8ba4e1777c83a6e08b9cd11f82f3002adb018f71f409ed31c53a2"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_fast/case.json": {
+      "size": 13522,
+      "sha256": "7ff34c15e0e2280bedf0075273692af92943e43ea901cb62034aca44a5680bad"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_fast/memory_link_windows.jsonl": {
+      "size": 183912,
+      "sha256": "aa544317a7ed7dc3b58e5005948202b8228c53cf9df5437e429d9bf7c2d3cea4"
+    },
+    "validation/cython_48h_gate_20260930/traceA8_fast/summary.json": {
+      "size": 1140258,
+      "sha256": "dba9335af68e74e7f7608d320d6e5f202522e7f727e2e5fe68b848491f15de57"
+    },
+    "validation/cython_48h_gate_20260930/rank_process_smoke/requests.jsonl": {
+      "size": 1760,
+      "sha256": "ef429b04207cd95e672d9152446c357ef6abd116e7a3167d4acbd805f605584b"
+    },
+    "validation/cython_48h_gate_20260930/rank_process_smoke/operator_windows.jsonl": {
+      "size": 3261,
+      "sha256": "0a70ba3e756e569839fca12a669beb540ff87b684cb6cc7aad14ba4566ebf48a"
+    },
+    "validation/cython_48h_gate_20260930/rank_process_smoke/progress.json": {
+      "size": 337,
+      "sha256": "08c923ca69738b048c05fb9ab812c9d950e50880b65a37d14cbe942b18e16679"
+    },
+    "validation/cython_48h_gate_20260930/rank_process_smoke/counter_windows.jsonl": {
+      "size": 40725,
+      "sha256": "808e5e05a7c016fa324f1abed3b52b77a0d9cd3ad578ae75d9f2e4f0ee1a502c"
+    },
+    "validation/cython_48h_gate_20260930/rank_process_smoke/status.json": {
+      "size": 156,
+      "sha256": "01a3e67b72a9d987db24d658d6ab95244529fafadb304fced32f15e06900c1e0"
+    },
+    "validation/cython_48h_gate_20260930/rank_process_smoke/run.log": {
+      "size": 172,
+      "sha256": "ae2a8511be6def7c7a397d4863b9584c87b01c8abfe7bc3f93ee810503cf1258"
+    },
+    "validation/cython_48h_gate_20260930/rank_process_smoke/dynamic_batch_windows.jsonl": {
+      "size": 1054,
+      "sha256": "7d84d53c46127401105a59c4a3ac4f2278a27e542add03e97b47e7b1e85a97db"
+    },
+    "validation/cython_48h_gate_20260930/rank_process_smoke/capabilities.jsonl": {
+      "size": 23584,
+      "sha256": "a2e6e35513b8ba4e1777c83a6e08b9cd11f82f3002adb018f71f409ed31c53a2"
+    },
+    "validation/cython_48h_gate_20260930/rank_process_smoke/case.json": {
+      "size": 13509,
+      "sha256": "002c6f455772123ec8d0ebb592920368848883587456d777737c6b24d6287f66"
+    },
+    "validation/cython_48h_gate_20260930/rank_process_smoke/memory_link_windows.jsonl": {
+      "size": 224098,
+      "sha256": "f191521134cbf7146c45a04a43225f8efa1b74a61c59525247877f472c0ee8ae"
+    },
+    "validation/cython_48h_gate_20260930/rank_process_smoke/summary.json": {
+      "size": 1140160,
+      "sha256": "5d22cdf60463b691393e771cb0365dbad007529bf16b8e8fb0e9ee44011b1b0c"
+    },
+    "validation/cython_48h_gate_20260930/long_context_fast/requests.jsonl": {
+      "size": 1760,
+      "sha256": "ef429b04207cd95e672d9152446c357ef6abd116e7a3167d4acbd805f605584b"
+    },
+    "validation/cython_48h_gate_20260930/long_context_fast/operator_windows.jsonl": {
+      "size": 3261,
+      "sha256": "0a70ba3e756e569839fca12a669beb540ff87b684cb6cc7aad14ba4566ebf48a"
+    },
+    "validation/cython_48h_gate_20260930/long_context_fast/counter_windows.jsonl": {
+      "size": 40725,
+      "sha256": "808e5e05a7c016fa324f1abed3b52b77a0d9cd3ad578ae75d9f2e4f0ee1a502c"
+    },
+    "validation/cython_48h_gate_20260930/long_context_fast/status.json": {
+      "size": 155,
+      "sha256": "14610c3c7c8a44d3173939f28e6015199c04798c7d35c477439f1af726f52264"
+    },
+    "validation/cython_48h_gate_20260930/long_context_fast/run.log": {
+      "size": 172,
+      "sha256": "ae2a8511be6def7c7a397d4863b9584c87b01c8abfe7bc3f93ee810503cf1258"
+    },
+    "validation/cython_48h_gate_20260930/long_context_fast/dynamic_batch_windows.jsonl": {
+      "size": 1054,
+      "sha256": "7d84d53c46127401105a59c4a3ac4f2278a27e542add03e97b47e7b1e85a97db"
+    },
+    "validation/cython_48h_gate_20260930/long_context_fast/capabilities.jsonl": {
+      "size": 23584,
+      "sha256": "a2e6e35513b8ba4e1777c83a6e08b9cd11f82f3002adb018f71f409ed31c53a2"
+    },
+    "validation/cython_48h_gate_20260930/long_context_fast/case.json": {
+      "size": 13537,
+      "sha256": "5de349ddbf334750a85f452125037608ed3c94e7c877d603b85ae60a39c020b6"
+    },
+    "validation/cython_48h_gate_20260930/long_context_fast/memory_link_windows.jsonl": {
+      "size": 224098,
+      "sha256": "f191521134cbf7146c45a04a43225f8efa1b74a61c59525247877f472c0ee8ae"
+    },
+    "validation/cython_48h_gate_20260930/long_context_fast/summary.json": {
+      "size": 1140249,
+      "sha256": "aae8b1231456a2e2ddcc7effef4955c2c85bf1bf3861476df1c8ecb2b5897211"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_fast/requests.jsonl": {
+      "size": 430,
+      "sha256": "92ba932c70e8ced1705903c40ce7e56babbb5656da732a7a692f4bbf51068345"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_fast/operator_windows.jsonl": {
+      "size": 2608,
+      "sha256": "b955897e1a033b90e29a8de9c374c3f149ae1b0c2779748fb73bac186e18e176"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_fast/progress.json": {
+      "size": 324,
+      "sha256": "67751af580182853c77b9461a63d4860ee236e37be1234d234de0e65ef16afc7"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_fast/counter_windows.jsonl": {
+      "size": 40402,
+      "sha256": "22acef920b37247461d4e1ea60f676b10d20a5b77cdfcd5a2dc819fa11ac751b"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_fast/status.json": {
+      "size": 152,
+      "sha256": "4ae95f52a00476abc48da2f50a089a2566c4eef9571645c983218b760cefa5f3"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_fast/run.log": {
+      "size": 164,
+      "sha256": "001a46512616a945a11597c2c10662ed00038c3955d78c09c2215de97176d258"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_fast/dynamic_batch_windows.jsonl": {
+      "size": 1053,
+      "sha256": "9b8f481a6affd8fd591b458f19d64adaee91fbe8981860dc7d824ae59a26f0e1"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_fast/capabilities.jsonl": {
+      "size": 23584,
+      "sha256": "a2e6e35513b8ba4e1777c83a6e08b9cd11f82f3002adb018f71f409ed31c53a2"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_fast/case.json": {
+      "size": 13524,
+      "sha256": "6f00768a19e75d8c47235d77a72cf59bae31621966d459fca873254714c182f9"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_fast/memory_link_windows.jsonl": {
+      "size": 183490,
+      "sha256": "15eae10aaefe332d918d67fe82a114718a07f3744c2075cf7f78d948b765882b"
+    },
+    "validation/cython_48h_gate_20260930/thinking1_fast/summary.json": {
+      "size": 1140218,
+      "sha256": "f95945ad0b4a0c295da939e9491cfd5c7a8342dc7dd6aafab2f7f8cb10b0051a"
+    },
+    "validation/cython_observer_gate_20260930/base.log": {
+      "size": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    "validation/cython_observer_gate_20260930/driver.log": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "validation/cython_observer_gate_20260930/base.json": {
+      "size": 11791,
+      "sha256": "1f1ed8a95e90c53d4b96e3bb27819a90d9229a68e609c59257dc105971f64406"
+    },
+    "validation/cython_observer_gate_20260930/DONE.json": {
+      "size": 26,
+      "sha256": "9bed0eeafae9761b6fe6a72a5d682b5d7205ababde0eb789e16ed819842d5763"
+    },
+    "validation/cython_observer_gate_20260930/run.py": {
+      "size": 640,
+      "sha256": "05f341fa2c7542ae21b16e64790d8ffbc13973b1ec7d1fa9333a56b60047e811"
+    },
+    "validation/cython_observer_gate_20260930/fast.json": {
+      "size": 13531,
+      "sha256": "0d5a52c765dbb7ad8a3299a84629bc2930351e79e9a7a541e027df1d7491353c"
+    },
+    "validation/cython_observer_gate_20260930/comparison.json": {
+      "size": 388,
+      "sha256": "6659d812c92a52cce41c693b9c50b4e6f8ac35d7533aadb004a8ef1dcac297a1"
+    },
+    "validation/cython_observer_gate_20260930/fast.log": {
+      "size": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    "validation/cython_observer_gate_20260930/base/requests.jsonl": {
+      "size": 880,
+      "sha256": "57513687cffe3e7632df8a01934ce1baaa05eadfba9afa69f7da5da7542e9e7b"
+    },
+    "validation/cython_observer_gate_20260930/base/operator_windows.jsonl": {
+      "size": 1944,
+      "sha256": "b5f52403e532a02f5cb6cc0ef347ac4dd8cd557d6c5d9671fb3852b48c7ed7cf"
+    },
+    "validation/cython_observer_gate_20260930/base/progress.json": {
+      "size": 342,
+      "sha256": "cebfb947580d9d3e8290212970e6f0d68f863e15b3b5476d52ca6f46447673a9"
+    },
+    "validation/cython_observer_gate_20260930/base/counter_windows.jsonl": {
+      "size": 13747,
+      "sha256": "5844a794a976c34732bb035d7ca975e1ac7f77d6c871fb39c6487ce42d190de0"
+    },
+    "validation/cython_observer_gate_20260930/base/status.json": {
+      "size": 151,
+      "sha256": "aa0d103ebe9c821770ceb7cfd1e57cb1311f811e5303b56d21044dbfffeaa451"
+    },
+    "validation/cython_observer_gate_20260930/base/run.log": {
+      "size": 161,
+      "sha256": "76bd4d20839349478ea1507c13b854ecbf2516e16eec5905ab251651db0760f9"
+    },
+    "validation/cython_observer_gate_20260930/base/dynamic_batch_windows.jsonl": {
+      "size": 343,
+      "sha256": "662df43a3180b3c6c52082ac34e00508066c47f94c931c16630a1ad2b3068161"
+    },
+    "validation/cython_observer_gate_20260930/base/capabilities.jsonl": {
+      "size": 23584,
+      "sha256": "a2e6e35513b8ba4e1777c83a6e08b9cd11f82f3002adb018f71f409ed31c53a2"
+    },
+    "validation/cython_observer_gate_20260930/base/case.json": {
+      "size": 11792,
+      "sha256": "86b54c3c210cad6d5e238af6bdca2c1b232d1b28cfb9e2a7981b96da10e7fb95"
+    },
+    "validation/cython_observer_gate_20260930/base/memory_link_windows.jsonl": {
+      "size": 143947,
+      "sha256": "fd89610b82f50799451748dfacc9f31305f3b6fd420d5d055ae1fa0751ab009d"
+    },
+    "validation/cython_observer_gate_20260930/base/summary.json": {
+      "size": 1140146,
+      "sha256": "59cf322168de48f881e71d74bd429897a2f479e9c42ff3bf3d8a1798e792f699"
+    },
+    "validation/cython_observer_gate_20260930/fast/requests.jsonl": {
+      "size": 880,
+      "sha256": "57513687cffe3e7632df8a01934ce1baaa05eadfba9afa69f7da5da7542e9e7b"
+    },
+    "validation/cython_observer_gate_20260930/fast/operator_windows.jsonl": {
+      "size": 1944,
+      "sha256": "b5f52403e532a02f5cb6cc0ef347ac4dd8cd557d6c5d9671fb3852b48c7ed7cf"
+    },
+    "validation/cython_observer_gate_20260930/fast/progress.json": {
+      "size": 342,
+      "sha256": "c10c4d619cd560c9a6f521e54504d03bb4fe232cf4e8304849df9dd0886db8a2"
+    },
+    "validation/cython_observer_gate_20260930/fast/counter_windows.jsonl": {
+      "size": 13747,
+      "sha256": "5844a794a976c34732bb035d7ca975e1ac7f77d6c871fb39c6487ce42d190de0"
+    },
+    "validation/cython_observer_gate_20260930/fast/status.json": {
+      "size": 151,
+      "sha256": "ea1c13b9b9deb64429c11459501c520cd30da26099c37a4d2b1aa88d0e0787f9"
+    },
+    "validation/cython_observer_gate_20260930/fast/run.log": {
+      "size": 161,
+      "sha256": "76bd4d20839349478ea1507c13b854ecbf2516e16eec5905ab251651db0760f9"
+    },
+    "validation/cython_observer_gate_20260930/fast/dynamic_batch_windows.jsonl": {
+      "size": 343,
+      "sha256": "662df43a3180b3c6c52082ac34e00508066c47f94c931c16630a1ad2b3068161"
+    },
+    "validation/cython_observer_gate_20260930/fast/capabilities.jsonl": {
+      "size": 23584,
+      "sha256": "a2e6e35513b8ba4e1777c83a6e08b9cd11f82f3002adb018f71f409ed31c53a2"
+    },
+    "validation/cython_observer_gate_20260930/fast/case.json": {
+      "size": 13532,
+      "sha256": "2af9f0dac10ebe03b43635921d2d16c862d25ef101e448686dc0fd65e77e705d"
+    },
+    "validation/cython_observer_gate_20260930/fast/memory_link_windows.jsonl": {
+      "size": 143947,
+      "sha256": "fd89610b82f50799451748dfacc9f31305f3b6fd420d5d055ae1fa0751ab009d"
+    },
+    "validation/cython_observer_gate_20260930/fast/summary.json": {
+      "size": 1140151,
+      "sha256": "cf10beb0ee0cfe6fb0f38a161313e7b13ecba844fb5bb1c137a3ded258961f32"
+    },
+    "validation/compact_rpc_gate_20261001/pid": {
+      "size": 7,
+      "sha256": "bb93dfa3127a030513e3880e646801101ae793cc9a3f34797ab6359e8f6d3325"
+    },
+    "validation/compact_rpc_gate_20261001/run.log": {
+      "size": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    "validation/compact_rpc_gate_20261001/comparison.json": {
+      "size": 388,
+      "sha256": "6659d812c92a52cce41c693b9c50b4e6f8ac35d7533aadb004a8ef1dcac297a1"
+    },
+    "validation/compact_rpc_gate_20261001/case.json": {
+      "size": 13509,
+      "sha256": "11840c71674b8248be5e5ef63363cbd1770ec243b676546fa07a85338ce6b337"
+    },
+    "validation/compact_rpc_gate_20261001/result/requests.jsonl": {
+      "size": 880,
+      "sha256": "57513687cffe3e7632df8a01934ce1baaa05eadfba9afa69f7da5da7542e9e7b"
+    },
+    "validation/compact_rpc_gate_20261001/result/operator_windows.jsonl": {
+      "size": 1944,
+      "sha256": "b5f52403e532a02f5cb6cc0ef347ac4dd8cd557d6c5d9671fb3852b48c7ed7cf"
+    },
+    "validation/compact_rpc_gate_20261001/result/progress.json": {
+      "size": 342,
+      "sha256": "c10c4d619cd560c9a6f521e54504d03bb4fe232cf4e8304849df9dd0886db8a2"
+    },
+    "validation/compact_rpc_gate_20261001/result/counter_windows.jsonl": {
+      "size": 13747,
+      "sha256": "5844a794a976c34732bb035d7ca975e1ac7f77d6c871fb39c6487ce42d190de0"
+    },
+    "validation/compact_rpc_gate_20261001/result/status.json": {
+      "size": 153,
+      "sha256": "1dc2124ff03e3e9ee51422ec5d6eb43d1341cd0fc851d1cdff5bf72bdf186d54"
+    },
+    "validation/compact_rpc_gate_20261001/result/run.log": {
+      "size": 161,
+      "sha256": "76bd4d20839349478ea1507c13b854ecbf2516e16eec5905ab251651db0760f9"
+    },
+    "validation/compact_rpc_gate_20261001/result/dynamic_batch_windows.jsonl": {
+      "size": 343,
+      "sha256": "662df43a3180b3c6c52082ac34e00508066c47f94c931c16630a1ad2b3068161"
+    },
+    "validation/compact_rpc_gate_20261001/result/capabilities.jsonl": {
+      "size": 23584,
+      "sha256": "a2e6e35513b8ba4e1777c83a6e08b9cd11f82f3002adb018f71f409ed31c53a2"
+    },
+    "validation/compact_rpc_gate_20261001/result/case.json": {
+      "size": 13510,
+      "sha256": "b62566a43ece13331aec310dec441d9c4138d9bd1e4f7c1cab36f109480f3166"
+    },
+    "validation/compact_rpc_gate_20261001/result/memory_link_windows.jsonl": {
+      "size": 143947,
+      "sha256": "fd89610b82f50799451748dfacc9f31305f3b6fd420d5d055ae1fa0751ab009d"
+    },
+    "validation/compact_rpc_gate_20261001/result/summary.json": {
+      "size": 1140146,
+      "sha256": "efe26ff1edb39874e04c65134d402ea6467ae86e8bd334e16aa7d662663d4f67"
+    },
+    "validation/m6_cython_48h_gate_20260930/driver.pid": {
+      "size": 7,
+      "sha256": "6c36e1b936a5cbe9fc13f66f2b5cf46b1498071df40168b63c83dce377c3e597"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_base.json": {
+      "size": 12398,
+      "sha256": "b7318b672ce8ccb1873abc2c671e96fd0e150258e67e2c53a84d5868b2bef140"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_base.json": {
+      "size": 13143,
+      "sha256": "ac98574f859d7f8ae2e07cd78fcec80265c7928be1e20354cf4e7afd9689b2d1"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_base.log": {
+      "size": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_fast.log": {
+      "size": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    "validation/m6_cython_48h_gate_20260930/driver.log": {
+      "size": 836,
+      "sha256": "b8a056cfa010178e767f49da19f7f04f54940120da05af66e3a2fe30131cab58"
+    },
+    "validation/m6_cython_48h_gate_20260930/run_pairs.py": {
+      "size": 3495,
+      "sha256": "73cfe5e14526328ad8ceb7a840631d3fbdba4fe6865895c536ee2776f7bba992"
+    },
+    "validation/m6_cython_48h_gate_20260930/progress.json": {
+      "size": 208,
+      "sha256": "be72b44964411b84e91e92e3c5591bceb72cbcae8c3238df3debd4a0a16665a8"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_fast.json": {
+      "size": 15577,
+      "sha256": "204542269da60c5b80c806879d8793b3195a1a1e0a920396581804897b0ab343"
+    },
+    "validation/m6_cython_48h_gate_20260930/DONE.json": {
+      "size": 1621,
+      "sha256": "cf75bf963a5b4cead004b3f1a8da2a5b53d37f0d4a9e8676d348be7ed9fd6279"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_fast.json": {
+      "size": 14832,
+      "sha256": "0a075607215f3ab9bcc5385cb5c27e144ade8fbb460c91097c1296b8745a9a47"
+    },
+    "validation/m6_cython_48h_gate_20260930/paired_results.json": {
+      "size": 1412,
+      "sha256": "10cd5e5ba5f170751d803c2a8c400ffeed70344b4b132f15379bb8d9227f563f"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_fast.log": {
+      "size": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_base.log": {
+      "size": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_base/requests.jsonl": {
+      "size": 1813,
+      "sha256": "20b4e72f072ac5b0f1333dd8e3fe8a5237f6f672f478b192f7e1c6a8d8a2f245"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_base/operator_windows.jsonl": {
+      "size": 2031,
+      "sha256": "3e4266c5b2e105afb64628f1deda66e405f1733e4a05d84d646626964175bdab"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_base/progress.json": {
+      "size": 344,
+      "sha256": "c2002ab5a482b726ab567ebe1b3cd7119fca1f69f37f457580d0afa86589e5dd"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_base/counter_windows.jsonl": {
+      "size": 21968,
+      "sha256": "563058cd5fb0a06021cd1300f0e20763c5ea2c61e7e980b070d846fda859b8c6"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_base/status.json": {
+      "size": 142,
+      "sha256": "ea19432a5eec14801d07c9a7410495efd39e9a2c182e325a617c497c788b1a87"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_base/run.log": {
+      "size": 159,
+      "sha256": "7c198e45147af04355440218b9e6c50a4b2bc090921b718326e1c7a6f2cce6a1"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_base/dynamic_batch_windows.jsonl": {
+      "size": 348,
+      "sha256": "b745ee2969bb6e47ee47de7a9015be4fa499f84b61cec8604ff59b606525aa9a"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_base/capabilities.jsonl": {
+      "size": 37056,
+      "sha256": "aac217fc1a7d4056382139161925a48854a68fb3b5e1134a8afd0c078c34b71b"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_base/case.json": {
+      "size": 12399,
+      "sha256": "759fd08c0bd10cdfa2e25dee75f1b72da732fafb88a824f053a8314722eb70f3"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_base/memory_link_windows.jsonl": {
+      "size": 469248,
+      "sha256": "8418e53eba0e3cbb78665e51eb6cfecbb0dc1f5a470e0f48118ddacec7beecb5"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_base/summary.json": {
+      "size": 557695,
+      "sha256": "d8660c5e11f3b5cd15147fdf9718520f64c3dcd39d0cbd96365c6d5be14894a8"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_base/requests.jsonl": {
+      "size": 1800,
+      "sha256": "dd10626183df6f280857067e0d32be24b223848568cfa0b20f693b75675b9e61"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_base/operator_windows.jsonl": {
+      "size": 2025,
+      "sha256": "8769985e06ec8af615a4d6df5868494dd16bb7fedec745072d62c25a9078f015"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_base/progress.json": {
+      "size": 344,
+      "sha256": "37a8c1498e2e9055a58ba2094b6fa8fb9203aec5f1401988fa0688f4b793a307"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_base/counter_windows.jsonl": {
+      "size": 21864,
+      "sha256": "66a64d040b163313755e5e07859a9810843b36e817b5a710393f801274368e5f"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_base/status.json": {
+      "size": 142,
+      "sha256": "9fced5a30dc646e3ef78d14b1350857e80120ae81fa5512f79e117f734accbc5"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_base/run.log": {
+      "size": 159,
+      "sha256": "7c198e45147af04355440218b9e6c50a4b2bc090921b718326e1c7a6f2cce6a1"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_base/dynamic_batch_windows.jsonl": {
+      "size": 347,
+      "sha256": "19e4b300919bbbfc06b9af9175853e7f504cc3804af833c766e7d6e1557ada4d"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_base/capabilities.jsonl": {
+      "size": 35624,
+      "sha256": "510ec12bb3a83a9fb5ea84e2af5a31c5848860337dae0bb7ea97506351b3f9a0"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_base/case.json": {
+      "size": 13144,
+      "sha256": "6c977d52d07f9edc87c5a6cd53b484ba426072541da5c410fd9dae8e5890e6b6"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_base/memory_link_windows.jsonl": {
+      "size": 520916,
+      "sha256": "08f3cf7761bde989ab659ca4377bc084824f4d0254cf379ec11baf0fafaaedf3"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_base/summary.json": {
+      "size": 537430,
+      "sha256": "2dce91897ae2c30b15c5d1da9025014eee6b8727a0ea08404e1e3b8804add544"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_fast/requests.jsonl": {
+      "size": 1800,
+      "sha256": "dd10626183df6f280857067e0d32be24b223848568cfa0b20f693b75675b9e61"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_fast/operator_windows.jsonl": {
+      "size": 2025,
+      "sha256": "8769985e06ec8af615a4d6df5868494dd16bb7fedec745072d62c25a9078f015"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_fast/progress.json": {
+      "size": 344,
+      "sha256": "3f56b3d141be6f29c3ee7d18e1d33907f639d78ccf39c21d45ddf2136998db2d"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_fast/counter_windows.jsonl": {
+      "size": 21864,
+      "sha256": "66a64d040b163313755e5e07859a9810843b36e817b5a710393f801274368e5f"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_fast/status.json": {
+      "size": 142,
+      "sha256": "f1fbb12473016dc2069280f4d761194c6b7218960809b32c6e8331335182d79d"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_fast/run.log": {
+      "size": 159,
+      "sha256": "7c198e45147af04355440218b9e6c50a4b2bc090921b718326e1c7a6f2cce6a1"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_fast/dynamic_batch_windows.jsonl": {
+      "size": 347,
+      "sha256": "19e4b300919bbbfc06b9af9175853e7f504cc3804af833c766e7d6e1557ada4d"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_fast/capabilities.jsonl": {
+      "size": 35624,
+      "sha256": "510ec12bb3a83a9fb5ea84e2af5a31c5848860337dae0bb7ea97506351b3f9a0"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_fast/case.json": {
+      "size": 15578,
+      "sha256": "47910b08ec7d584e34513b30a383c27d744dea2ff12480b0c890d732396f7455"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_fast/memory_link_windows.jsonl": {
+      "size": 520916,
+      "sha256": "08f3cf7761bde989ab659ca4377bc084824f4d0254cf379ec11baf0fafaaedf3"
+    },
+    "validation/m6_cython_48h_gate_20260930/a1_fast/summary.json": {
+      "size": 537432,
+      "sha256": "90458c8d4ff21ee89f96c29e53b788fb058d11ad1253556d75463c2755717f69"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_fast/requests.jsonl": {
+      "size": 1813,
+      "sha256": "20b4e72f072ac5b0f1333dd8e3fe8a5237f6f672f478b192f7e1c6a8d8a2f245"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_fast/operator_windows.jsonl": {
+      "size": 2031,
+      "sha256": "3e4266c5b2e105afb64628f1deda66e405f1733e4a05d84d646626964175bdab"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_fast/progress.json": {
+      "size": 344,
+      "sha256": "164de30288a9b85fb2e93a9d8ab6ab839da3e9f5f9192a9b9847f851eaefa6b0"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_fast/counter_windows.jsonl": {
+      "size": 21968,
+      "sha256": "563058cd5fb0a06021cd1300f0e20763c5ea2c61e7e980b070d846fda859b8c6"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_fast/status.json": {
+      "size": 142,
+      "sha256": "b80298fd9515ff7811ffd4884ecc9bbb444a1029dbe24fb9b72dfc0127571c96"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_fast/run.log": {
+      "size": 159,
+      "sha256": "7c198e45147af04355440218b9e6c50a4b2bc090921b718326e1c7a6f2cce6a1"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_fast/dynamic_batch_windows.jsonl": {
+      "size": 348,
+      "sha256": "b745ee2969bb6e47ee47de7a9015be4fa499f84b61cec8604ff59b606525aa9a"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_fast/capabilities.jsonl": {
+      "size": 37056,
+      "sha256": "aac217fc1a7d4056382139161925a48854a68fb3b5e1134a8afd0c078c34b71b"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_fast/case.json": {
+      "size": 14833,
+      "sha256": "ce722103199e990ba168b566abd78192a9c9c08b73e1b7c225d0b31992de74e0"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_fast/memory_link_windows.jsonl": {
+      "size": 469248,
+      "sha256": "8418e53eba0e3cbb78665e51eb6cfecbb0dc1f5a470e0f48118ddacec7beecb5"
+    },
+    "validation/m6_cython_48h_gate_20260930/a3_fast/summary.json": {
+      "size": 557694,
+      "sha256": "124f8bd93b3e08fd920b85cd4cdadefc0acb42f097155cca78564fcc8c9e984e"
+    },
+    "m8_cython/campaign_memory.cpython-310-x86_64-linux-gnu.so": {
+      "size": 5287944,
+      "sha256": "f1e5e93455af507b0aa6c7f38aa8791f59ebaabd5c1c2cf74c96d29609b40d4c"
+    },
+    "m8_cython/source.tar.gz": {
+      "size": 19525232,
+      "sha256": "bd97ebae9509384a036d47e1cc15c830af871a8f91d7c84cfe963a3d707e0819"
+    },
+    "m8_cython/memory_fabric.cpython-310-x86_64-linux-gnu.so": {
+      "size": 4496744,
+      "sha256": "2e6ca630472a89399aaaeec867d8491a7f408a83a983a9858e20dc229efe5613"
+    },
+    "m8_cython/source.bundle": {
+      "size": 3557,
+      "sha256": "a06ad0480996c0522deca01c0bba8154c72d3fca19b8f7258a6c9d968d0bcc48"
+    },
+    "m8_cython/_cpu_kernels.cpython-310-x86_64-linux-gnu.so": {
+      "size": 69968,
+      "sha256": "4926e9abcef38d9dfdc4def33e8aa3a6170d711c179c0a1af569d86bc129f380"
+    },
+    "m8_cython/dense_attention_memory.cpython-310-x86_64-linux-gnu.so": {
+      "size": 843632,
+      "sha256": "043f22ebd8cf6dd3f632981876969f82633cf7f49639c4b57a71974515eae8dd"
+    },
+    "m8_cython/_wave_executor.cpython-310-x86_64-linux-gnu.so": {
+      "size": 100160,
+      "sha256": "e8165c47b9fbd760597021e64fabbe089c6e007231100036c2d39aeb440e2b84"
+    },
+    "m8_cython/hybrid_moe_memory.cpython-310-x86_64-linux-gnu.so": {
+      "size": 3788800,
+      "sha256": "742910fe3878775a5dab56d2b3fe313e398c490a842f9630a53bc5d07c15ecb5"
+    }
+  },
+  "M2_deferred_until_urgent32_protected": true
+}

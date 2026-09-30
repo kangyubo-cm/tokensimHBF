@@ -10,7 +10,7 @@ import time
 
 ROOT = pathlib.Path("/home/kyb/HBFidea/session2/results/final56_archive_v1")
 TRACES = {"thinking", "traceA", "traceB", "coder"}
-MODELS = {"M1", "M3", "M4", "M5", "M6", "M7", "M8"}
+MODELS = {"M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8"}
 PLAN_HASH_CACHE = {}
 
 def read(path):

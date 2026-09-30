@@ -43,6 +43,12 @@ if old.exists():
 seen={row['output'] for row in rows}
 for source,folder in [
     ('m5_accel','/home/kyb/HBFidea/m5_formal_accel_v1/results'),
+    ('m5_wave','/home/kyb/HBFidea/m5_wave_formal_v1b/results'),
+    ('m5_wave820','/home/kyb/HBFidea/m5_wave820_parallel_v1/results'),
+    ('m6_allrank','/home/kyb/HBFidea/m6_a1_allrank_formal_v1/results'),
+    ('m6_a1_native','/home/kyb/HBFidea/m6_a1_parallel_native_v1/results'),
+    ('m6_a3_followup','/home/kyb/HBFidea/m6_a3_clean_followup_v1/results'),
+    ('m2_deferred','/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/deferred_m2_after_urgent32_v1/results'),
     ('m78_rankproc','/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1'),
     ('failover16','/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results'),
 ]:
@@ -53,7 +59,7 @@ for source,folder in [
         if not all(file.is_file() for file in (cf,sf,summary)):continue
         c=json.loads(cf.read_text());status=json.loads(sf.read_text());report=json.loads(summary.read_text())
         if status.get('state')!='succeeded' or report.get('state')!='succeeded':continue
-        if c['model']['id'] not in ('M5','M6','M7','M8') or c['architecture']['id'] not in ('A1','A3'):continue
+        if c['model']['id'] not in ('M2','M5','M6','M7','M8') or c['architecture']['id'] not in ('A1','A3'):continue
         if c['runtime'].get('host_execution',{}).get('mode')=='dp_shard':continue
         if report.get('requests')!=c['trace']['request_count']:continue
         if report.get('input_tokens')!=c['trace']['input_tokens'] or report.get('output_tokens')!=c['trace']['output_tokens']:continue
