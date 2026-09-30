@@ -226,6 +226,64 @@ static PyObject *consume_primary(PyObject *self,PyObject *args){
 
 
 static inline uint64_t mix64(uint64_t x){x+=UINT64_C(0x9E3779B97F4A7C15);x=(x^(x>>30))*UINT64_C(0xBF58476D1CE4E5B9);x=(x^(x>>27))*UINT64_C(0x94D049BB133111EB);return x^(x>>31);}
+
+static PyObject *engram_local_rows(PyObject *self,PyObject *args){
+ PyObject *tokens_o,*ngrams_o,*buckets_o;int history,heads;
+ unsigned long long seed,layer,rows,start_row,end_row;
+ if(!PyArg_ParseTuple(args,"OiOiKKOKKK",&tokens_o,&history,&ngrams_o,&heads,
+                     &seed,&layer,&buckets_o,&rows,&start_row,&end_row))return NULL;
+ if(history<0||heads<1||!rows||start_row>end_row||end_row>rows){
+  PyErr_SetString(PyExc_ValueError,"invalid Engram geometry");return NULL;
+ }
+ PyObject *tokens=PySequence_Fast(tokens_o,"token ids must be sequence"),
+          *ngrams=PySequence_Fast(ngrams_o,"ngram sizes must be sequence"),
+          *buckets=NULL,*out=NULL,*ret=NULL;
+ if(!tokens||!ngrams)goto done;
+ Py_ssize_t nt=PySequence_Fast_GET_SIZE(tokens),nn=PySequence_Fast_GET_SIZE(ngrams);
+ if(history>nt||nn<1){PyErr_SetString(PyExc_ValueError,"invalid Engram token/history shape");goto done;}
+ if(buckets_o!=Py_None){
+  buckets=PySequence_Fast(buckets_o,"buckets must be sequence");
+  if(!buckets||PySequence_Fast_GET_SIZE(buckets)!=nn*heads){PyErr_SetString(PyExc_ValueError,"invalid Engram buckets");goto done;}
+ }
+ out=PyList_New(0);if(!out)goto done;
+ unsigned long long total=0;
+ for(Py_ssize_t pos=history;pos<nt;pos++){
+  Py_ssize_t selected_index=0;
+  for(Py_ssize_t ni=0;ni<nn;ni++){
+   long n=PyLong_AsLong(PySequence_Fast_GET_ITEM(ngrams,ni));
+   if(PyErr_Occurred()||n<1||n>pos+1){PyErr_SetString(PyExc_ValueError,"invalid ngram size");goto done;}
+   Py_ssize_t begin=pos-n+1;
+   for(int head=0;head<heads;head++,selected_index++){
+    uint64_t v=mix64((uint64_t)seed ^ ((uint64_t)layer*UINT64_C(0xD1B54A32D192ED03))
+                    ^ ((uint64_t)n*UINT64_C(0xABC98388FB8FAC03))
+                    ^ ((uint64_t)head*UINT64_C(0x8CB92BA72F3D8DD7)));
+    for(Py_ssize_t ti=begin;ti<=pos;ti++){
+     unsigned long long token=PyLong_AsUnsignedLongLong(PySequence_Fast_GET_ITEM(tokens,ti));
+     if(PyErr_Occurred())goto done;
+     v=mix64(v^(uint64_t)token);
+    }
+    unsigned long long row;
+    if(buckets){
+     PyObject *pair=PySequence_Fast_GET_ITEM(buckets,selected_index);
+     if(!PyTuple_Check(pair)||PyTuple_GET_SIZE(pair)!=2){PyErr_SetString(PyExc_ValueError,"bad Engram bucket");goto done;}
+     unsigned long long off=PyLong_AsUnsignedLongLong(PyTuple_GET_ITEM(pair,0));
+     unsigned long long mod=PyLong_AsUnsignedLongLong(PyTuple_GET_ITEM(pair,1));
+     if(PyErr_Occurred()||!mod){PyErr_SetString(PyExc_ValueError,"bad Engram bucket modulus");goto done;}
+     row=off+(v%mod);
+    }else row=v%rows;
+    total++;
+    if(row>=start_row&&row<end_row){
+     PyObject *x=PyLong_FromUnsignedLongLong(row-start_row);
+     if(!x||PyList_Append(out,x)<0){Py_XDECREF(x);goto done;}Py_DECREF(x);
+    }
+   }
+  }
+ }
+ ret=Py_BuildValue("(OK)",out,total);
+ done:
+ Py_XDECREF(tokens);Py_XDECREF(ngrams);Py_XDECREF(buckets);Py_XDECREF(out);return ret;
+}
+
 static PyObject *uniform_topk(PyObject *self,PyObject *args){
  PyObject *base,*output;unsigned long long experts;int topk;Py_buffer input={0},out={0};
  if(!PyArg_ParseTuple(args,"OKiO",&base,&experts,&topk,&output))return NULL;
@@ -342,6 +400,6 @@ static PyObject *direct_primary(PyObject *self, PyObject *args){
  done:if(buffers>=2)PyBuffer_Release(&b);if(buffers>=1)PyBuffer_Release(&a);Py_XDECREF(f);Py_XDECREF(journal);Py_XDECREF(h);Py_XDECREF(af);Py_XDECREF(ai);Py_XDECREF(rows);Py_XDECREF(key);Py_XDECREF(row);Py_XDECREF(seen);Py_XDECREF(set);Py_XDECREF(v);return ret;
 }
 
-static PyMethodDef methods[]={{"direct_primary",direct_primary,METH_VARARGS,"Exact idle one-bus read/write service, no shape memo needed."},{"replay_service_packet",replay_service_packet,METH_VARARGS,"Replay an exact idle transfer and its merged counters."},{"uniform_topk",uniform_topk,METH_VARARGS,"Bit-identical counter-based top-k without temporary per-choice arrays."},{"consume_primary",consume_primary,METH_VARARGS,"Cached exact primary service and counters without per-access Python objects."},{"record_reservations",record,METH_VARARGS,"Ordered exact counter updates."},{"expert_waves",expert_waves,METH_VARARGS,"Select immutable expert descriptors."},{"cache_phases",cache_phases,METH_VARARGS,"Bulk ordered cache phases; timing is processed by reference fabric."},{"resident_kv_reads",kv_reads,METH_VARARGS,"Resident-only read scan; miss returns None before mutation."},{NULL,NULL,0,NULL}};
+static PyMethodDef methods[]={{"direct_primary",direct_primary,METH_VARARGS,"Exact idle one-bus read/write service, no shape memo needed."},{"replay_service_packet",replay_service_packet,METH_VARARGS,"Replay an exact idle transfer and its merged counters."},{"uniform_topk",uniform_topk,METH_VARARGS,"Bit-identical counter-based top-k without temporary per-choice arrays."},{"engram_local_rows",engram_local_rows,METH_VARARGS,"Bit-identical Engram n-gram rows filtered to one TP shard."},{"consume_primary",consume_primary,METH_VARARGS,"Cached exact primary service and counters without per-access Python objects."},{"record_reservations",record,METH_VARARGS,"Ordered exact counter updates."},{"expert_waves",expert_waves,METH_VARARGS,"Select immutable expert descriptors."},{"cache_phases",cache_phases,METH_VARARGS,"Bulk ordered cache phases; timing is processed by reference fabric."},{"resident_kv_reads",kv_reads,METH_VARARGS,"Resident-only read scan; miss returns None before mutation."},{NULL,NULL,0,NULL}};
 static struct PyModuleDef module={PyModuleDef_HEAD_INIT,"_cpu_kernels",NULL,-1,methods};
 PyMODINIT_FUNC PyInit__cpu_kernels(void){for(int i=0;i<NAMES;i++){nm[i]=PyUnicode_InternFromString(ns[i]);if(!nm[i])return NULL;}read_s=PyUnicode_InternFromString("read");write_s=PyUnicode_InternFromString("write");expert_s=PyUnicode_InternFromString("expert_weights");kv_s=PyUnicode_InternFromString("kv_cache");compressed_s=PyUnicode_InternFromString("compressed_kv");if(!read_s||!write_s||!expert_s||!kv_s||!compressed_s)return NULL;return PyModule_Create(&module);}

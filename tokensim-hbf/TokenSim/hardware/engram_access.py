@@ -39,12 +39,30 @@ class EngramPageAccess:
         end_row = min(rows, start_row + part_rows)
         local_rows = []
         total_hashes = 0
-        for req, count, first in members:
-            for selected in self.hash.rows_for_range(req, first, count, layer):
-                total_hashes += len(selected)
-                for row in selected:
-                    if start_row <= row < end_row:
-                        local_rows.append(row - start_row)
+        native = getattr(self.memory, "_cpu_kernels", None)
+        native_hash = getattr(native, "engram_local_rows", None) if native is not None else None
+        if native_hash is not None:
+            max_ngram = max(self.spec.ngram_sizes)
+            buckets = self.hash.buckets_by_layer.get(layer)
+            for req, count, first in members:
+                token_ids = [
+                    self.hash.token_id(req, position)
+                    for position in range(first - max_ngram + 1, first + count)
+                ]
+                selected, hashes = native_hash(
+                    token_ids, max_ngram - 1, self.spec.ngram_sizes,
+                    self.spec.hash_heads, self.hash.seed, layer, buckets,
+                    rows, start_row, end_row,
+                )
+                local_rows.extend(selected)
+                total_hashes += hashes
+        else:
+            for req, count, first in members:
+                for selected in self.hash.rows_for_range(req, first, count, layer):
+                    total_hashes += len(selected)
+                    for row in selected:
+                        if start_row <= row < end_row:
+                            local_rows.append(row - start_row)
         self.memory.stats["engram_hash_rows_total"] += total_hashes
         self.memory.stats["engram_hash_rows_local"] += len(local_rows)
         self.memory.stats["logical_engram_weight_read_bytes"] += len(local_rows) * self.spec.row_dim
