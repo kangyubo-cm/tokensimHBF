@@ -409,6 +409,15 @@ class MemoryFabric:
         self.static_queue0 = os.environ.get("TOKENSIM_STATIC_QUEUE0", "0") == "1"
         self.static_queue0_calls = 0
         self.static_queue0_barrier_wait_s = 0.0
+        self._native_fabric_scheduler = None
+        if os.environ.get("TOKENSIM_NATIVE_FABRIC_SCHED", "0") == "1":
+            try:
+                from TokenSim.hardware import _fabric_scheduler
+            except ImportError as exc:
+                raise ConfigurationError(
+                    "native fabric scheduler requested; run build_fabric_scheduler.py for this Python ABI"
+                ) from exc
+            self._native_fabric_scheduler = _fabric_scheduler
 
     def _template_structure_signature(self) -> tuple:
         def resource_signature(resource: SerialResource | None) -> tuple | None:
@@ -835,21 +844,35 @@ class MemoryFabric:
             candidate = self._idle_wave_key(requests)
             if candidate is not None:
                 template_ready, template_key = candidate
+                idle = self._idle_at(template_ready)
+                trace = getattr(self, "_rank_template_trace", None)
+                if trace is not None and self._shared_idle_template_pool is not None:
+                    trace.append((
+                        self._shared_idle_structure_id, template_key, idle,
+                    ))
                 template = (
                     self._shared_idle_template_pool.get(
                         self._shared_idle_structure_id, template_key
                     ) if self._shared_idle_template_pool is not None
                     else self._idle_wave_templates.get(template_key)
                 )
-                if template is not None and self._idle_at(template_ready):
+                if template is not None and idle:
                     return self._replay_idle_template(template, template_ready)
                 if template is not None:
                     self.template_busy_fallback_count += 1
-                elif self._idle_at(template_ready):
+                elif idle:
                     template_before = self._template_snapshot(sorted({
                         item[0] for item in requests if 0 <= item[0] < len(self.media)
                     }))
                     self.template_miss_count += 1
+        if aggregate and self._native_fabric_scheduler is not None:
+            summaries = self._native_fabric_scheduler.schedule(self, requests)
+            if summaries is not None:
+                if template_before is not None and template_key is not None:
+                    self._save_idle_template(
+                        template_key, template_ready, template_before, summaries
+                    )
+                return summaries
         states: list[dict] = []
         heap: list[tuple[float, int, int, int, int]] = []
         pending_by_stack: list[list[tuple[float, int, int]]] = [[] for _ in self.media]

@@ -41,6 +41,10 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
                 lambda entry, inserted, stack=stack:
                 self._track_compressed_cache_entry(stack, entry, inserted)
             )
+        # The native cache-phase helper replays this exact callback on every
+        # eviction/insertion, so the compressed-tile secondary index remains
+        # byte-for-byte equivalent to the reference FiniteLRUCache path.
+        self._native_cache_callbacks_safe = True
         # A fixed score/top-k tile is reused over query subtiles. Dense
         # prefill score matrices are never parked whole in controller SRAM.
         self._extra_workspace_bytes_per_stack = self.sparse.score_workspace_bytes_per_stack
