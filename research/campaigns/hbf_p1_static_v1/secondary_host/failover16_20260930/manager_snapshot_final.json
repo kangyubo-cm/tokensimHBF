@@ -1,0 +1,104 @@
+{
+  "utc": "2026-09-30T06:50:00Z",
+  "formal_node04": [
+    {
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "traceA",
+      "output_pct": 0.43,
+      "finished": 229,
+      "total": 43058,
+      "case_id": "static-p1-m5-a3-tracea-b200-off-q4-m5dp2native-v1",
+      "output": "/home/kyb/HBFidea/m5_formal_accel_v1/results/formal_a3_tracea_accel"
+    },
+    {
+      "model": "M5",
+      "architecture": "A1",
+      "trace": "traceA",
+      "output_pct": 30.12,
+      "finished": 13615,
+      "total": 43058,
+      "case_id": "static-p1-m5-a1-tracea-b200-off-q4-m5dp2native-v1",
+      "output": "/home/kyb/HBFidea/m5_formal_accel_v1/results/formal_a1_tracea_accel"
+    },
+    {
+      "model": "M7",
+      "architecture": "A3",
+      "trace": "traceA",
+      "output_pct": 18.33,
+      "finished": 8578,
+      "total": 43058,
+      "case_id": "static-p1-m7-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal",
+      "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-tracea"
+    },
+    {
+      "model": "M7",
+      "architecture": "A3",
+      "trace": "thinking",
+      "output_pct": 5.24,
+      "finished": 600,
+      "total": 10812,
+      "case_id": "static-p1-m7-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal",
+      "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-thinking"
+    },
+    {
+      "model": "M8",
+      "architecture": "A3",
+      "trace": "thinking",
+      "output_pct": 17.4,
+      "finished": 1695,
+      "total": 10812,
+      "case_id": "static-p1-m8-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal",
+      "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-thinking"
+    },
+    {
+      "model": "M8",
+      "architecture": "A3",
+      "trace": "traceA",
+      "output_pct": 35.0,
+      "finished": 15617,
+      "total": 43058,
+      "case_id": "static-p1-m8-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal",
+      "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-tracea"
+    },
+    {
+      "model": "M7",
+      "architecture": "A1",
+      "trace": "traceA",
+      "output_pct": 1.03,
+      "finished": 543,
+      "total": 43058,
+      "case_id": "static-p1-m7-a1-tracea-b200-off-q4-node04-failover-v1",
+      "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m7-a1-tracea-b200-off-q4-node04-failover-v1"
+    },
+    {
+      "model": "M7",
+      "architecture": "A1",
+      "trace": "coder",
+      "output_pct": 0.75,
+      "finished": 337,
+      "total": 43011,
+      "case_id": "static-p1-m7-a1-coder-b200-off-q4-node04-failover-v1",
+      "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m7-a1-coder-b200-off-q4-node04-failover-v1"
+    }
+  ],
+  "failover_resource": {
+    "added_compute_slots": 18,
+    "reservation_gib": 126.81576538085938,
+    "host_available_gib": 130.70651245117188,
+    "home_free_gib": 70.33647155761719,
+    "unspent_reservation_gib": 76.29090118408203
+  },
+  "failover_gates": {
+    "M7/A1": {
+      "passed": true,
+      "evidence": "rescued source RANKPROC_RELEASE_SCOPE.json M7/A1/128 exact"
+    },
+    "M8/A1": {
+      "passed": true,
+      "evidence": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/smoke/M8_A1/postcheck.json",
+      "reason": null
+    }
+  },
+  "failover_warnings": []
+}

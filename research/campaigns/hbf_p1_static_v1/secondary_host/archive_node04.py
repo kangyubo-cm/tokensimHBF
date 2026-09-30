@@ -44,6 +44,7 @@ seen={row['output'] for row in rows}
 for source,folder in [
     ('m5_accel','/home/kyb/HBFidea/m5_formal_accel_v1/results'),
     ('m78_rankproc','/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1'),
+    ('failover16','/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results'),
 ]:
     path=pathlib.Path(folder)
     for output in sorted(path.glob('*')):
