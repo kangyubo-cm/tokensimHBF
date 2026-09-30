@@ -1,0 +1,52 @@
+{
+  "reason": "user in library requests all four local experiment cores released; move to server queue",
+  "paused_utc": "2026-09-30T08:35:06.826540+00:00",
+  "cases": [
+    {
+      "case_id": "static-p1-m5-a3-thinking-b200-off-q4-secondary-final56-v1-local-dp2-v1",
+      "output": "/home/kyb/HBFidea/session2/results/final56_local_m5_dp2_v1/results/static-p1-m5-a3-thinking-b200-off-q4-secondary-final56-v1-local-dp2-v1",
+      "pids": [
+        26604,
+        26608,
+        26610
+      ],
+      "progress": {
+        "phase": "simulating",
+        "arrived_requests": 4816,
+        "succeeded_requests": 1798,
+        "produced_output_tokens": 6807274,
+        "steps": 27887,
+        "sim_time_s": 1186.1640018332919,
+        "max_dp_sim_time_s": 1201.768284640262,
+        "dp_shards_done": 0,
+        "dp_shards": 2,
+        "host_peak_rss_kib_observed": 1839196
+      }
+    },
+    {
+      "case_id": "static-p1-m5-a1-thinking-b200-off-q4-secondary-final56-v1-local-dp2-v1",
+      "output": "/home/kyb/HBFidea/session2/results/final56_local_m5_dp2_v1/results/static-p1-m5-a1-thinking-b200-off-q4-secondary-final56-v1-local-dp2-v1",
+      "pids": [
+        26603,
+        26607,
+        26609
+      ],
+      "progress": {
+        "phase": "simulating",
+        "arrived_requests": 4828,
+        "succeeded_requests": 1796,
+        "produced_output_tokens": 6796670,
+        "steps": 27415,
+        "sim_time_s": 1192.6714075872937,
+        "max_dp_sim_time_s": 1196.1861349799738,
+        "dp_shards_done": 0,
+        "dp_shards": 2,
+        "host_peak_rss_kib_observed": 1783160
+      }
+    }
+  ],
+  "local_compute_stopped_utc": "2026-09-30T08:44:56.695422+00:00",
+  "state": "local_attempts_stopped_by_user_server_cases_queued",
+  "output_scope": "partial historic attempts, not complete science results; no merging",
+  "all_local_compute_pids_stopped": true
+}
