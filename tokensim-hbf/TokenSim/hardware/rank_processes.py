@@ -12,12 +12,12 @@ STATIC_FIELDS=('id','prefill_len','block_size','hash_ids','output_hash_ids')
 DYNAMIC_FIELDS=('num_computed_tokens','step_tokens','is_prefill','context_len','generation_idx')
 CACHE_FIELDS=('capacity_bytes','occupancy_bytes','peak_bytes','hits','misses','dirty_evictions','removed_entries','removed_bytes')
 
-def _inspect(memory,rank):
+def _inspect(memory,rank,include_entries=True):
     snap=memory.snapshot();f=memory.fabric
     return {'snapshot':snap,'stats':dict(memory.stats),
             'ledger':memory.residency_ledger(rank),
             'caches':[{'values':{k:getattr(c,k) for k in CACHE_FIELDS},
-                       'entries':[(key,e.bytes,e.dirty) for key,e in c.entries.items()]} for c in memory.caches],
+                       **({'entries':[(key,e.bytes,e.dirty) for key,e in c.entries.items()]} if include_entries else {})} for c in memory.caches],
             'fabric':{'mode':'rankproc_sharedpool_exact_v1','static_queue0':f.static_queue0,'lazy':f.lazy,
                       'queue0_calls':f.static_queue0_calls,'barrier_wait_s':f.static_queue0_barrier_wait_s,
                       'memo_entries':len(f._effects),'memo_limit':f._effect_limit,
@@ -154,7 +154,7 @@ def _child(memory,rank,pipe,pool_pipe,cpu,parent_pid):
                 pipe.send(('ok',result))
             elif command=='release':
                 identity=message[1];memory.release_request(identity);known.pop(identity,None);pipe.send(('ok',None))
-            elif command=='inspect':pipe.send(('ok',_inspect(memory,rank)))
+            elif command=='inspect':pipe.send(('ok',_inspect(memory,rank,message[1] if len(message)>1 else True)))
             else:raise ValueError('unknown memory process command')
     except EOFError:pass
     except BaseException:
@@ -237,19 +237,21 @@ class RankProcesses:
     def release(self,rank,identity):
         self._send(rank,('release',identity));self._receive(rank);self.known[rank].discard(identity);self.views.pop(rank,None)
         self.workers[rank].memory_system.prefix_active_requests.discard(identity)
-    def inspect(self,rank):
-        if rank not in self.views:
-            self._send(rank,('inspect',));view=self._receive(rank)
+    def inspect(self,rank,include_entries=True):
+        if (rank not in self.views or include_entries
+                and any('entries' not in c for c in self.views[rank]['caches'])):
+            self._send(rank,('inspect',include_entries));view=self._receive(rank)
             if view['threads']!=1:raise RuntimeError('memory child has multiple OS threads')
             self.views[rank]=view
         return self.views[rank]
     def snapshot(self,rank):
-        view=self.inspect(rank);m=self.workers[rank].memory_system
+        view=self.inspect(rank,include_entries=False);m=self.workers[rank].memory_system
         m.stats.clear();m.stats.update(view['stats'])
         m.near_occupancy_peak_bytes_per_stack[:]=view['snapshot']['near_occupancy_peak_bytes_per_stack']
         for cache,data in zip(m.caches,view['caches']):
             for key,value in data['values'].items():setattr(cache,key,value)
-            cache.entries=OrderedDict((key,CacheEntry(key,size,dirty)) for key,size,dirty in data['entries'])
+            if 'entries' in data:
+                cache.entries=OrderedDict((key,CacheEntry(key,size,dirty)) for key,size,dirty in data['entries'])
         for key,value in view['cpu'].items():setattr(m,key,value)
         m._host_fabric_view=view['fabric']
         return view['snapshot']
