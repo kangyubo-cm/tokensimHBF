@@ -8,6 +8,22 @@ from .common import read,atomic,sha,utc
 from .writer import CompactWriter
 
 def configure_cpu_acceleration(case, repo):
+    exact=case['runtime'].get('exact_host_executor',{})
+    if exact.get('enabled',False):
+        if exact.get('kind')!='m6_sparse_native_fabric_v1' or case['model']['id']!='M6':
+            raise ValueError('unsupported exact host executor')
+        cpu_src=repo/'tokensim-hbf/TokenSim/hardware/_cpu_kernels.c'
+        fabric_src=repo/'tokensim-hbf/TokenSim/hardware/_fabric_scheduler.cpp'
+        if sha(cpu_src)!=exact['cpu_source_sha256']:raise ValueError('M6 native CPU source mismatch')
+        if sha(exact['cpu_binary_file'])!=exact['cpu_binary_sha256']:raise ValueError('M6 native CPU binary mismatch')
+        if sha(fabric_src)!=exact['fabric_source_sha256']:raise ValueError('M6 native fabric source mismatch')
+        if sha(exact['fabric_binary_file'])!=exact['fabric_binary_sha256']:raise ValueError('M6 native fabric binary mismatch')
+        os.environ.update(
+            TOKENSIM_CPU_LAYOUTS='1',TOKENSIM_CPU_KERNELS='1',
+            TOKENSIM_COMPILED_WAVES='0',TOKENSIM_CPU_SERVICE_PACKETS='0',
+            TOKENSIM_M6_NATIVE_CACHE='1',TOKENSIM_NATIVE_FABRIC_SCHED='1'
+        )
+        return True, exact
     acceleration=case['runtime'].get('cpu_acceleration',{})
     enabled=bool(acceleration.get('enabled',False))
     os.environ['TOKENSIM_CPU_LAYOUTS']='1' if enabled else '0'

@@ -409,6 +409,15 @@ class MemoryFabric:
         self.static_queue0 = os.environ.get("TOKENSIM_STATIC_QUEUE0", "0") == "1"
         self.static_queue0_calls = 0
         self.static_queue0_barrier_wait_s = 0.0
+        self._native_fabric_scheduler = None
+        if os.environ.get("TOKENSIM_NATIVE_FABRIC_SCHED", "0") == "1":
+            try:
+                from TokenSim.hardware import _fabric_scheduler
+            except ImportError as exc:
+                raise ConfigurationError(
+                    "native fabric scheduler requested; run build_fabric_scheduler.py for this Python ABI"
+                ) from exc
+            self._native_fabric_scheduler = _fabric_scheduler
 
     def _template_structure_signature(self) -> tuple:
         def resource_signature(resource: SerialResource | None) -> tuple | None:
@@ -850,6 +859,14 @@ class MemoryFabric:
                         item[0] for item in requests if 0 <= item[0] < len(self.media)
                     }))
                     self.template_miss_count += 1
+        if aggregate and self._native_fabric_scheduler is not None:
+            summaries = self._native_fabric_scheduler.schedule(self, requests)
+            if summaries is not None:
+                if template_before is not None and template_key is not None:
+                    self._save_idle_template(
+                        template_key, template_ready, template_before, summaries
+                    )
+                return summaries
         states: list[dict] = []
         heap: list[tuple[float, int, int, int, int]] = []
         pending_by_stack: list[list[tuple[float, int, int]]] = [[] for _ in self.media]
