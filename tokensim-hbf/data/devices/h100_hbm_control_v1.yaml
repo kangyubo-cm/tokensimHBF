@@ -1,0 +1,26 @@
+schema_version: 1
+device_id: h100_hbm_control_v1
+base_device: h100_sxm
+display_name: H100 compute platform + resident 80 GiB HBM (research A0)
+sources:
+  hbf-arch-v1-h100-research:
+    grade: D
+    reference: research/campaigns/hbf_arch_v1/PLAN.md
+    notes: >
+      80 GiB is the study's binary-capacity mapping. The shared HBM array
+      and GPU entry are limited to 3.35e12 B/s for paired H100 comparisons;
+      this is a research interface budget, not a measured H100-H3 system.
+      Fused W4A16 fragment staging is a grade-D 2 MiB workspace assumption.
+memory:
+  kind: hbm3
+  capacity_bytes: {value: 85899345920, source_id: hbf-arch-v1-h100-research, grade: D}
+  bandwidth_bytes_per_s: {value: 3.35e12, source_id: hbf-arch-v1-h100-research, grade: D}
+interconnect:
+  scale_up_link: common_fabric_v1
+  scale_up_ports: 1
+analytical:
+  source_id: hbf-arch-v1-h100-research
+  grade: D
+  collective_launch_us: 0.0
+  memory_efficiency: 0.8
+  w4a16_dequant_workspace_bytes_per_stack: 2097152

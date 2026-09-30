@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "device_id": "phase2_b200_co_located_hbm_hbf",
+  "base_device": "b200_sxm",
+  "display_name": "Phase2 B200 compute co_located_hbm_hbf",
+  "sources": {
+    "phase2-assumption": {
+      "grade": "D",
+      "reference": "research/hbf_micro_v2",
+      "notes": "Hypothetical storage arrangement, not manufactured hardware"
+    }
+  },
+  "memory": {
+    "kind": "hbm3e",
+    "capacity_bytes": 193273528320,
+    "bandwidth_bytes_per_s": 7700000000000.0,
+    "reserved_bytes": 175967830016
+  },
+  "interconnect": {
+    "scale_up_link": "common_fabric_v1",
+    "scale_up_ports": 1
+  },
+  "memory_tiers": {
+    "hbf": {
+      "kind": "nand_hbf",
+      "capacity_bytes": 4398046511104,
+      "bandwidth_bytes_per_s": 512000000000.0,
+      "access_latency_us": 4
+    }
+  },
+  "placement": {
+    "weights": "hbf",
+    "kv_cache": "hbf",
+    "linear_state": "hbf"
+  }
+}

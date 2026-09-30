@@ -1,0 +1,1561 @@
+schema_version: 1
+model_id: llama-3.1-405b-fp8
+display_name: Llama-3.1-405B-FP8 (pinned mixed module profile)
+sources:
+  m8-source-module-map:
+    grade: B
+    reference: https://huggingface.co/meta-llama/Llama-3.1-405B-FP8/tree/cb4739810a51170037906b5daa2bb78ed13cd43c
+    revision: cb4739810a51170037906b5daa2bb78ed13cd43c
+    notes: Public Safetensors dtype totals and 511 quantization exceptions exactly match the architecture-derived
+      module parameters; individual shard headers were not cached.
+  m8-f32-scale-layout-research:
+    grade: D
+    reference: https://huggingface.co/meta-llama/Llama-3.1-405B-FP8/tree/cb4739810a51170037906b5daa2bb78ed13cd43c
+    notes: 15,237,120 F32 parameters equal one output-channel scale for each of 124 interior MLP gate/up/down
+      projections. Gate/up scales are TP-sharded; row-parallel down scales are replicated by research
+      placement.
+hidden_size: 16384
+intermediate_size: 53248
+num_layers: 126
+num_attention_heads: 128
+num_key_value_heads: 8
+head_dim: 128
+vocab_size: 128256
+max_position_embeddings: 131072
+tie_word_embeddings: false
+activation: swiglu
+dtype: bf16
+activation_dtype: bf16
+kv_cache_dtype: bf16
+module_dtypes:
+  attention: bf16
+  embedding: bf16
+  lm_head: bf16
+dense_ffn_dtypes:
+- bf16
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- fp8_block
+- bf16
+weight_components:
+- name: attention_q_bf16
+  parameters: 33822867456
+  stored_bytes: 67645734912
+  dtype: bf16
+  tp_partition: sharded
+  pp_partition: sharded
+  access_pattern: attention_layers
+  source_id: m8-source-module-map
+  access_stage: mixer_pre
+  layer_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+- name: attention_k_bf16
+  parameters: 2113929216
+  stored_bytes: 4227858432
+  dtype: bf16
+  tp_partition: sharded
+  pp_partition: sharded
+  access_pattern: attention_layers
+  source_id: m8-source-module-map
+  access_stage: mixer_pre
+  layer_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+- name: attention_v_bf16
+  parameters: 2113929216
+  stored_bytes: 4227858432
+  dtype: bf16
+  tp_partition: sharded
+  pp_partition: sharded
+  access_pattern: attention_layers
+  source_id: m8-source-module-map
+  access_stage: mixer_pre
+  layer_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+- name: attention_o_bf16
+  parameters: 33822867456
+  stored_bytes: 67645734912
+  dtype: bf16
+  tp_partition: sharded
+  pp_partition: sharded
+  access_pattern: attention_layers
+  source_id: m8-source-module-map
+  access_stage: mixer_post
+  layer_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+- name: ffn_fp8_gate_up
+  parameters: 216358977536
+  stored_bytes: 216358977536
+  dtype: fp8_block
+  tp_partition: sharded
+  pp_partition: sharded
+  access_pattern: per_layer
+  source_id: m8-source-module-map
+  access_stage: dense_ffn
+  layer_indices:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+- name: ffn_fp8_down
+  parameters: 108179488768
+  stored_bytes: 108179488768
+  dtype: fp8_block
+  tp_partition: sharded
+  pp_partition: sharded
+  access_pattern: per_layer
+  source_id: m8-source-module-map
+  access_stage: dense_ffn
+  layer_indices:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+- name: ffn_scale_gate_up_fp32
+  parameters: 13205504
+  stored_bytes: 52822016
+  dtype: fp32
+  tp_partition: sharded
+  pp_partition: sharded
+  access_pattern: quant_scale
+  source_id: m8-f32-scale-layout-research
+  access_stage: dense_ffn
+  layer_indices:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+- name: ffn_scale_down_fp32
+  parameters: 2031616
+  stored_bytes: 8126464
+  dtype: fp32
+  tp_partition: replicated
+  pp_partition: sharded
+  access_pattern: quant_scale
+  source_id: m8-f32-scale-layout-research
+  access_stage: dense_ffn
+  layer_indices:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+- name: ffn_bf16_edges
+  parameters: 5234491392
+  stored_bytes: 10468982784
+  dtype: bf16
+  tp_partition: sharded
+  pp_partition: sharded
+  access_pattern: per_layer
+  source_id: m8-source-module-map
+  access_stage: dense_ffn
+  layer_indices:
+  - 0
+  - 125
+- name: input_norm_bf16
+  parameters: 2064384
+  stored_bytes: 4128768
+  dtype: bf16
+  tp_partition: replicated
+  pp_partition: sharded
+  access_pattern: normalization
+  source_id: m8-source-module-map
+  access_stage: mixer_pre
+  layer_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+- name: post_attn_norm_bf16
+  parameters: 2064384
+  stored_bytes: 4128768
+  dtype: bf16
+  tp_partition: replicated
+  pp_partition: sharded
+  access_pattern: normalization
+  source_id: m8-source-module-map
+  access_stage: ffn_pre
+  layer_indices:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+- name: final_norm_bf16
+  parameters: 16384
+  stored_bytes: 32768
+  dtype: bf16
+  tp_partition: replicated
+  pp_partition: requires_mapping
+  access_pattern: output
+  source_id: m8-source-module-map
+- name: embedding_bf16
+  parameters: 2101346304
+  stored_bytes: 4202692608
+  dtype: bf16
+  tp_partition: sharded
+  pp_partition: requires_mapping
+  access_pattern: token_embedding
+  source_id: m8-source-module-map
+- name: lm_head_bf16
+  parameters: 2101346304
+  stored_bytes: 4202692608
+  dtype: bf16
+  tp_partition: sharded
+  pp_partition: requires_mapping
+  access_pattern: output
+  source_id: m8-source-module-map
+notes:
+- Selected checkpoint is meta-llama/Llama-3.1-405B-FP8 revision cb4739810a51170037906b5daa2bb78ed13cd43c;
+  the generic BF16 llama-3.1-405b entry is not an alias.
+- All attention modules and the first/last MLP remain BF16; only 124 interior MLPs have FP8 E4M3 weights
+  with F32 scales. Embedding, LM head and norms remain BF16.
+- Official public metadata dtype totals are exact; per-module shapes and per-output scale placement are
+  inferred from the official architecture and quantization exceptions, not checked against all 109 tensor
+  headers.
+- TP8 partitions eight KV heads one per rank; full BF16 GQA KV is 512 B/token/layer/rank and 64,512 B/token/rank
+  across 126 layers.
+- FP8 activation conversion and B200/HBF kernel latency are grade-D analytical assumptions, not measured
+  precision claims.

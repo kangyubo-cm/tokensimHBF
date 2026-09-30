@@ -1,0 +1,56 @@
+schema_version: 1
+device_id: rtx_a6000
+family: nvidia_gpu
+display_name: NVIDIA RTX A6000
+aliases: [A6000, RTX-A6000, NVIDIA RTX A6000]
+sources:
+  nvidia-rtx-a6000-datasheet:
+    grade: A
+    reference: https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/proviz-print-nvidia-rtx-a6000-datasheet-us-nvidia-1454980-r9-web%20(1).pdf
+    notes: >
+      48 GB GDDR6, 384-bit, 768 GB/s; 10,752 CUDA cores; FP32 38.7 TFLOPS; tensor
+      performance 309.7 TFLOPS with sparsity (footnote 8), i.e. 154.8 TFLOPS dense
+      FP16/BF16; PCI Express 4.0 x16; NVLink bridge between two cards only
+      (112.5 GB/s bidirectional); 300 W.
+  measured-cuda-device-properties:
+    grade: A
+    reference: cudaMemGetInfo / cudaGetDeviceProperties on the validation server (2026-09-23)
+    notes: total 50,897,289,216 bytes; sm_86; 84 SMs; 1.80 GHz boost; memory 8001 MHz x 384 bit; 6 MiB L2.
+  derived-from-fp16-rate:
+    grade: C
+    reference: Ampere GA10x tensor-core ratios applied to the datasheet FP16 figure
+    notes: TF32 at half and INT8 at twice the dense FP16 tensor rate.
+  aiconfigurator-system-yaml:
+    grade: C
+    reference: https://github.com/ai-dynamo/aiconfigurator/blob/f254959eb89e2f206b8f9a77051644d7c1cbdb89/aic-core/src/aiconfigurator_core/systems/a100_sxm.yaml
+    notes: >
+      Empirical corrections NVIDIA recorded for AIConfigurator (memory efficiency 0.8,
+      3 us per kernel, 10 us collective launch, 392 MB NCCL + 3.5 GB runtime reserve),
+      applied from the A100 system file; RTX A6000 is not in the upstream database.
+  assumption-gpu-analytical-v1:
+    grade: D
+    reference: docs/operator-latency-model.md#analytical-defaults
+peak_compute:
+  fp16: {value: 154.8e12, source_id: nvidia-rtx-a6000-datasheet}
+  bf16: {value: 154.8e12, source_id: nvidia-rtx-a6000-datasheet}
+  tf32: {value: 77.4e12, source_id: derived-from-fp16-rate, grade: C}
+  int8: {value: 309.7e12, source_id: derived-from-fp16-rate, grade: C}
+  fp32: {value: 38.7e12, source_id: nvidia-rtx-a6000-datasheet}
+memory:
+  kind: gddr6
+  capacity_bytes: {value: 50897289216, source_id: measured-cuda-device-properties}
+  bandwidth_bytes_per_s: {value: 768.0e9, source_id: nvidia-rtx-a6000-datasheet}
+  reserved_bytes: {value: 4169138176, source_id: aiconfigurator-system-yaml, grade: C}
+on_chip_memory:
+  capacity_bytes: {value: 6291456, source_id: measured-cuda-device-properties}   # 6 MiB L2
+interconnect:
+  scale_up_link: null             # NVLink only as a two-card bridge; peers use PCIe
+  host_link: pcie4_x16
+analytical:
+  source_id: aiconfigurator-system-yaml
+  grade: C
+  memory_efficiency: 0.8
+  kernel_launch_us: 3.0
+  collective_launch_us: 10.0
+step_overhead_us: {value: 0.0, source_id: assumption-gpu-analytical-v1, grade: D}
+power: {tdp_w: 300}

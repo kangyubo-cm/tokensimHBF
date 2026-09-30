@@ -1,0 +1,45 @@
+schema_version: 1
+device_id: h100_h3_hbm_hbf_v1
+base_device: h100_sxm
+display_name: H100 compute platform + 192 GiB HBM + 4 TiB HBF (research A3)
+sources:
+  hbf-arch-v1-h100-research:
+    grade: D
+    reference: research/campaigns/hbf_arch_v1/PLAN.md
+    notes: >
+      Hypothetical H3 arrangement with 8 x 24 GiB HBM and 8 x 512 GiB HBF.
+      This is not a native H100 package or a measured H3 board. The shared
+      GPU/HBM entry is limited to 3.35e12 B/s and W4A16 staging to 2 MiB
+      per stack as grade-D design choices.
+  hbflex-organization:
+    grade: B
+    reference: HBFlex stack/page/plane parameters used as a research starting point
+    notes: Not a manufactured H100 product.
+memory:
+  kind: hbm3_h3_research
+  capacity_bytes: {value: 206158430208, source_id: hbf-arch-v1-h100-research, grade: D}
+  bandwidth_bytes_per_s: {value: 3.35e12, source_id: hbf-arch-v1-h100-research, grade: D}
+  reserved_bytes: {value: 0, source_id: hbf-arch-v1-h100-research, grade: D}
+memory_tiers:
+  hbf:
+    kind: nand_hbf
+    capacity_bytes: {value: 4398046511104, source_id: hbflex-organization, grade: B}
+    bandwidth_bytes_per_s: {value: 3.904e12, source_id: hbflex-organization, grade: B}
+    access_latency_us: 4.0
+    attach:
+      link: hbf_h2f_v1
+      links: 8
+      shared_by: 1
+placement:
+  weights: hbf
+  kv_cache: hbf
+  linear_state: hbf
+interconnect:
+  scale_up_link: common_fabric_v1
+  scale_up_ports: 1
+analytical:
+  source_id: hbf-arch-v1-h100-research
+  grade: D
+  collective_launch_us: 0.0
+  memory_efficiency: 0.8
+  w4a16_dequant_workspace_bytes_per_stack: 2097152

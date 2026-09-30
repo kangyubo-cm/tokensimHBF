@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "architecture_id": "A0",
+  "mode": "hbm_resident",
+  "device_id": "b200_hbm_control_v1",
+  "source_id": "hbf-arch-v1-research-assumption",
+  "capacity_bytes": 193273528320,
+  "array_read_bytes_per_s": 8000000000000,
+  "array_write_bytes_per_s": 8000000000000,
+  "initial_weights": "resident_hbm",
+  "notes": "180 GiB per GPU with original B200 runtime reserve; model weights reside in HBM before service. Read/write/activation/KV use one 8 TB/s research array cap."
+}

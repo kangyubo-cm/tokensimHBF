@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "architecture_id": "A0",
+  "mode": "hbm_resident",
+  "device_id": "h100_hbm_control_v1",
+  "source_id": "hbf-arch-v1-h100-research",
+  "capacity_bytes": 85899345920,
+  "array_read_bytes_per_s": 3350000000000,
+  "array_write_bytes_per_s": 3350000000000,
+  "initial_weights": "resident_hbm",
+  "notes": "H100 native 80 GiB HBM study mapping; one shared 3.35e12 B/s read/write array is a grade-D paired interface budget. Official H100 compute peaks and catalog runtime reserve are retained. Prefix-on non-KV block-boundary snapshots reserve 8589934592 B/rank on the declared KV backing tier (grade-D study quota), with active-lineage pins and page-aligned backing allocations. No source model storage precision or execution dtype changes.",
+  "prefix_snapshot_capacity_bytes_per_rank": 8589934592
+}

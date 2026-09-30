@@ -1,0 +1,135 @@
+import json
+from pathlib import Path
+from typing import Any
+
+from pydantic.dataclasses import dataclass, Field
+
+from TokenSim.config.constants import WORKER_ROLE_PREFIXES, WORKER_ROLES
+from TokenSim.config.kv_transfer_config import KVTransferConfig
+from TokenSim.config.parallel_config import ParallelConfig, ParallelRankInfo
+from TokenSim.errors import ConfigurationError
+
+
+@dataclass
+class WorkerConfig:
+    role: str
+    hardware: str
+    network: str
+    nettype: str
+    rank_info: ParallelRankInfo | None = None
+    device_index: int | None = None
+    operator_backend: str | None = None
+    hardware_overrides: dict[str, Any] | None = None
+
+
+@dataclass
+class WorkerGroupConfig:
+    role: str
+    hardware: str
+    num_workers: int
+    network: str = "net1"
+    # Explicit topology device indices for the group's workers (optional).
+    device_indices: list[int] | None = None
+    # Which operator-data backend (e.g. trtllm, vllm, analytical) to use.
+    operator_backend: str | None = None
+    # Device fields replaced for this group (same schema as a device YAML,
+    # e.g. {"memory": {"capacity_bytes": ..., "bandwidth_bytes_per_s": ...}}).
+    # The group then runs on a device derived from ``hardware``.
+    hardware_overrides: dict[str, Any] | None = None
+
+    def workers(self, networks):
+        if self.role not in WORKER_ROLES:
+            raise ConfigurationError(
+                f"unsupported worker role {self.role!r}; expected one of "
+                + f"{sorted(WORKER_ROLES)}"
+            )
+        if self.network not in networks:
+            raise ConfigurationError(
+                f"worker group {self.role!r} references unknown network {self.network!r}; "
+                + f"known networks: {sorted(networks)}"
+            )
+        if self.device_indices is not None and len(self.device_indices) != self.num_workers:
+            raise ConfigurationError(
+                f"worker group {self.role!r}: device_indices must have num_workers entries"
+            )
+        return [
+            WorkerConfig(
+                self.role,
+                self.hardware,
+                self.network,
+                networks[self.network],
+                device_index=(
+                    self.device_indices[index] if self.device_indices is not None else None
+                ),
+                operator_backend=self.operator_backend,
+                hardware_overrides=self.hardware_overrides,
+            )
+            for index in range(self.num_workers)
+        ]
+
+    def __str__(self):
+        role_prefix = WORKER_ROLE_PREFIXES[self.role]
+        return f"{role_prefix}{self.num_workers:g}"
+
+
+@dataclass
+class ClusterConfig:
+    num_workers: int
+    networks: dict[str, str]
+    worker_groups: list[WorkerGroupConfig] = Field(default_factory=list)
+    kv_transfer: KVTransferConfig | None = None
+    parallel_config: ParallelConfig | None = None
+    # Optional catalog topology id (data/topologies/*.yaml). When omitted a
+    # two-level topology is synthesized from ``networks``.
+    topology: str | None = None
+
+    @classmethod
+    def from_file(cls, filename):
+        return cls(**json.loads(Path(filename).read_text()))
+
+    def effective_kv_transfer(
+        self,
+        override: KVTransferConfig | None = None,
+    ) -> KVTransferConfig:
+        return override or self.kv_transfer or KVTransferConfig.default()
+
+    def effective_parallel_config(
+        self,
+        model_parallel_config: ParallelConfig | None = None,
+        override: ParallelConfig | None = None,
+    ) -> ParallelConfig:
+        return (
+            override
+            or self.parallel_config
+            or model_parallel_config
+            or ParallelConfig.default()
+        )
+
+    def workers(self, parallel_config: ParallelConfig | None = None):
+        workers = [
+            worker
+            for worker_group in self.worker_groups
+            for worker in worker_group.workers(self.networks)
+        ]
+        effective_config = parallel_config or self.parallel_config or ParallelConfig.default()
+        validate_worker_count(len(workers), effective_config)
+        for global_rank, worker in enumerate(workers):
+            worker.rank_info = ParallelRankInfo.from_global_rank(
+                global_rank,
+                effective_config,
+            )
+        return workers
+
+    def __str__(self):
+        return "".join(str(worker_group) for worker_group in self.worker_groups)
+
+
+def validate_worker_count(num_workers: int, parallel_config: ParallelConfig) -> None:
+    if parallel_config.world_size == 1:
+        return
+    if num_workers != parallel_config.world_size:
+        raise ConfigurationError(
+            "worker count must equal tensor_parallel_size * pipeline_parallel_size "
+            + "* data_parallel_size for explicit parallel topologies; "
+            + f"got num_workers={num_workers}, expected={parallel_config.world_size}"
+        )

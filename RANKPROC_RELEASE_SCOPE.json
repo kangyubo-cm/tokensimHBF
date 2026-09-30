@@ -1,0 +1,9 @@
+{
+  "base_commit": "afe109a79fe530d431456387c516a33f9d3883e7",
+  "scope": "execution-only TP8 host rank-process for M7/M8 A1; A3 prohibited",
+  "science_change": false,
+  "validated": {
+    "M7_A1_128": "3.650957x; five streams + summary science EXACT",
+    "M8_A1_4": "6.673286x vs native; five streams + summary science EXACT"
+  }
+}

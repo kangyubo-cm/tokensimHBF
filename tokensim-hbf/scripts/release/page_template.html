@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="tokensimHBF：面向模型结构、KV缓存与HBF多级内存研究的推理服务模拟器。">
+<title>tokensimHBF · 2026.09 研究预览</title>
+<style>
+:root{--ink:#142e40;--muted:#516b7b;--teal:#087f76;--line:#dce6eb;--paper:#f4f8fa;--orange:#a54d24}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;color:var(--ink);background:var(--paper);font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.7}a{color:var(--teal);text-underline-offset:4px}button,select{font:inherit}button,a,select{touch-action:manipulation}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #c38b36;outline-offset:4px}header{background:#ffffffed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}.wrap{max-width:1160px;margin:auto;padding:0 30px}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{font-size:23px;font-weight:750;text-decoration:none;color:var(--ink);letter-spacing:-.7px;white-space:nowrap}.brand em{font-style:normal;color:var(--teal)}.brand-symbol{display:inline-block;width:24px;height:24px;vertical-align:-4px;margin-right:9px;background:linear-gradient(0deg,#087f76 0 25%,transparent 25% 37%,#459e97 37% 63%,transparent 63% 75%,#88bdb7 75%);border-radius:3px}.nav-links{display:flex;gap:23px;font-size:14px}.nav-links a{color:var(--muted);text-decoration:none}.nav-links a:hover{color:var(--teal)}main{overflow:hidden}.hero{padding:70px 0 38px;background:radial-gradient(ellipse at 95% 0,#ddedea,transparent 58%),linear-gradient(#fff,#f4f8fa)}.hero-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:64px;align-items:center}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--teal);margin:0 0 18px}.hero h1{font-size:clamp(30px,4vw,47px);line-height:1.27;letter-spacing:-1px;margin:0 0 23px;font-weight:750}.lead{font-size:18px;line-height:1.8;color:var(--muted);max-width:650px;margin:0}.actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}.button{display:inline-block;padding:11px 21px;border:1px solid var(--teal);border-radius:7px;text-decoration:none;font-size:14px;font-weight:650;background:var(--teal);color:#fff}.button.secondary{background:#fff;color:var(--teal)}.badge-line{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;font-size:12px;color:var(--muted)}.badge-line span{padding:4px 10px;border-radius:20px;border:1px solid var(--line);background:#ffffff90}.architecture{position:relative;padding:24px;border:1px solid #c9dddb;background:#ffffffb8;border-radius:16px;box-shadow:0 16px 44px #21374609}.architecture-title{font-size:12px;letter-spacing:1px;color:var(--muted);margin:0 0 13px}.layer{padding:13px 16px;border-radius:8px;margin-top:8px;display:flex;align-items:center;gap:13px;border:1px solid #d7e5e8;background:#f8fbfc}.layer b{font-size:16px}.layer small{display:block;color:var(--muted);font-size:12px}.layer .num{font:700 12px Consolas,monospace;color:var(--teal);width:20px}.layer:nth-of-type(3){background:#e6f3f0;border-color:#bddbd4}.flow-result{font-size:12px;display:flex;justify-content:space-between;padding:15px 3px 0;color:var(--teal);font-weight:650}.scope{font-size:13px;color:var(--muted);border-left:3px solid #86afa7;padding:9px 14px;margin:31px 0 0;background:#ffffff8f}.scope strong{color:var(--ink)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}.stat{border:1px solid var(--line);border-radius:10px;background:#fff;padding:22px}.stat strong{font-size:36px;line-height:1.2;font-weight:720;letter-spacing:-1px;display:block}.stat strong small{font-size:19px;margin-left:4px}.stat span{font-size:13px;color:var(--muted);display:block;margin-top:8px}.stat .label{font-size:12px;color:var(--teal);font-weight:650;margin:0 0 12px}.stat-note{font-size:12px;color:var(--muted);margin:13px 2px 0}
+section{padding:58px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:26px}h2{font-size:28px;line-height:1.35;margin:0 0 11px;letter-spacing:-.5px}h3{font-size:19px;line-height:1.5;margin:0 0 11px}p{margin:0 0 14px}.section-head p{color:var(--muted);max-width:770px;margin:0}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{padding:25px;background:white;border:1px solid var(--line);border-radius:11px}.card p{font-size:14px;color:var(--muted)}.card .tag{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:12px;font-weight:750}.card:last-child p:last-child{margin-bottom:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.credit{margin:24px 0 0;color:var(--muted);font-size:13px}.critique{margin-top:24px}.critique summary{cursor:pointer;font-weight:650;font-size:15px;padding:15px 19px;background:#e9f0f4;border-radius:8px}.critique-content{padding:20px;font-size:14px;border:1px solid var(--line);border-top:0}.critique-content li{margin:8px 0}.plot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:white}.plot-caption{font-size:12px;color:var(--muted);margin:9px 0 22px}.proof-detail{padding:24px;border:1px solid #c7ded8;background:#eaf5f1;border-radius:10px;margin:22px 0}.proof-detail strong{color:var(--teal)}.proof-detail p{font-size:14px}.proof-detail p:last-child{margin:0}.table-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:25px 0 12px}.table-top h3{margin:0;font-size:17px}.table-top label{font-size:13px;color:var(--muted)}select{background:white;border:1px solid #b9cbd5;border-radius:6px;padding:5px 9px;color:var(--ink);margin-left:8px}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:white}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}th,td{padding:11px 13px;text-align:right;border-bottom:1px solid #e7eef2;font-variant-numeric:tabular-nums}thead th{font-size:12px;background:#eaf0f4;color:#395569}th:first-child,td:first-child{text-align:left}tbody th{font-weight:550}tbody tr:last-child>*{border-bottom:0}td.out{color:var(--orange);background:#fff0df;font-weight:700}.fineprint{font-size:12px;color:var(--muted);margin:13px 0 0}.proof-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start;margin-top:32px}.small-steps{counter-reset:steps;list-style:none;padding:0;margin:0}.small-steps li{font-size:14px;position:relative;padding:0 0 15px 33px;color:var(--muted)}.small-steps li:before{counter-increment:steps;content:counter(steps);position:absolute;left:0;top:2px;border:1px solid #b7d7d1;color:var(--teal);border-radius:50%;width:22px;height:22px;text-align:center;font-size:11px;font-weight:700}.small-steps b{color:var(--ink)}.code{background:#142e40;color:#e5f4f2;border-radius:10px;padding:22px;overflow:auto;line-height:1.65;font:12.5px Consolas,"Cascadia Code",monospace;margin:0;tab-size:2}.code-toolbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:12px;color:var(--muted)}.copy{border:1px solid #c1d0d8;background:#fff;border-radius:5px;font-size:12px;color:var(--ink);padding:5px 11px;cursor:pointer}.start-note{font-size:13px;color:var(--muted);margin-top:14px}.choices{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}.choices button{padding:9px 15px;border-radius:7px;border:1px solid #c7d6de;background:white;color:var(--muted);font-size:13px;cursor:pointer}.choices button[aria-pressed=true]{border-color:var(--teal);background:#e6f3ef;color:var(--teal);font-weight:700}.recommendation{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:center;padding:29px;background:white;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;min-height:160px}.recommendation h3{font-size:25px;margin:0}.recommendation p{font-size:14px;color:var(--muted);margin:0}.recommendation .eyebrow{font-size:10px;margin-bottom:9px}.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.doc{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:8px;background:white;text-decoration:none;color:var(--ink)}.doc b{font-size:15px}.doc span{font-size:12px;color:var(--muted);display:block;margin-top:5px}.doc:hover{border-color:#7baaa2;background:#f9fffd}.limits{background:#e9eff3}.limits ul{padding-left:20px;font-size:14px;color:var(--muted);margin:0}.limits li{margin:9px 0}.limits a{font-size:13px}footer{background:#142e40;color:#b9cbd5;padding:31px 0;font-size:12px}footer a{color:#bde3da}.footer-grid{display:flex;justify-content:space-between;gap:35px}footer p{max-width:720px;margin:0 0 8px}.footer-brand{font-size:21px;color:white;font-weight:700}.divider{height:1px;background:#345060;margin:17px 0}.mono{font-family:Consolas,monospace}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:30px}.architecture{display:none}.hero{padding-top:40px}.stats{grid-template-columns:repeat(2,1fr)}.three,.docs{grid-template-columns:repeat(2,1fr)}.proof-grid{grid-template-columns:1fr}.nav-links{gap:14px}.nav-links a:nth-child(3){display:none}}
+@media(max-width:600px){.wrap{padding:0 18px}.nav{min-height:62px}.brand{font-size:20px}.nav-links{font-size:12px}.nav-links a:not(:last-child){display:none}.hero h1{font-size:28px;letter-spacing:0;text-wrap:balance}.lead{font-size:16px}.stat{padding:17px}.stat strong{font-size:30px}.three,.two,.docs{grid-template-columns:1fr}section{padding:38px 0}.section-head{display:block}h2{font-size:24px}.recommendation{grid-template-columns:1fr;gap:12px;padding:22px}.table-top{align-items:start;flex-direction:column}.footer-grid{display:block}.code{font-size:11px;padding:17px}.scope{font-size:12px}.stats{gap:10px}}
+@media print{header,.choices,.actions,.copy,.table-top label{display:none}body{background:#fff;color:#000}.wrap{padding:0;max-width:none}.hero,section{padding:20px 0;background:white}.hero-grid{display:block}.architecture{display:none}.stats{grid-template-columns:repeat(4,1fr)}.stat strong{font-size:24px}.card,.plot,.proof-detail,.recommendation{break-inside:avoid;box-shadow:none}.scroll{overflow:visible}table{font-size:9px}th,td{padding:6px}.limits,footer{background:white;color:#222}.footer-brand{color:#222}a{color:#135c65}details{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top"><span class="brand-symbol" aria-hidden="true"></span>tokensim<em>HBF</em></a>
+<nav class="nav-links" aria-label="页面导航"><a href="#difference">相对原版</a><a href="#validation">真机验证</a><a href="#start">开始使用</a><a href="#choose">如何选型</a><a href="#documents">文档</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap">
+<div class="hero-grid"><div>
+<p class="eyebrow">Research preview · 2026.09</p>
+<h1>让模型与存储设计<br>进入可复核的实验。</h1>
+<p class="lead">tokensimHBF 基于 TokenSim，面向新模型与 HBF / 多级内存研究。配置你的假设，追踪每一步成本，用真实运行检验预测。</p>
+<div class="actions"><a class="button" href="#start">运行第一个实验</a><a class="button secondary" href="#validation">查看验证结果</a></div>
+<div class="badge-line"><span>24个模型结构描述</span><span>277项测试通过</span><span>8项上游对照一致</span></div>
+</div>
+<div class="architecture" aria-label="从输入到结果的建模层次">
+<p class="architecture-title">可配置 · 可观测 · 可复核</p>
+<div class="layer"><span class="num">01</span><div><b>模型与状态</b><small>Dense / MoE · MLA · 混合与递推state</small></div></div>
+<div class="layer"><span class="num">02</span><div><b>调度与KV</b><small>到达 · 分块prefill · 复用 · 抢占与恢复</small></div></div>
+<div class="layer"><span class="num">03</span><div><b>硬件与内存层次</b><small>HBM / HBF / DRAM / SSD · 放置与接入</small></div></div>
+<div class="layer"><span class="num">04</span><div><b>成本与来源</b><small>实测表 · 插值域 · 分析式 · 缺表记录</small></div></div>
+<div class="flow-result"><span>请求延迟</span><span>算子 / 字节</span><span>排队 / 传输</span></div>
+</div></div>
+<p class="scope"><strong>本次实测范围：</strong>Qwen3-8B BF16 · RTX A6000 · vLLM 0.24.0 · 10个场景 · 3,749条成功匹配请求。HBF实体硬件与其他模型/设备不自动继承该精度。</p>
+<div class="stats" aria-label="场景均值平均绝对相对误差">
+<div class="stat"><p class="label">首 TOKEN · TTFT</p><strong>__TTFT__<small>%</small></strong><span>场景均值平均绝对相对误差</span></div>
+<div class="stat"><p class="label">逐 TOKEN · TPOT</p><strong>__TPOT__<small>%</small></strong><span>场景均值平均绝对相对误差</span></div>
+<div class="stat"><p class="label">端到端 · E2E</p><strong>__E2E__<small>%</small></strong><span>场景均值平均绝对相对误差</span></div>
+<div class="stat"><p class="label">输出吞吐</p><strong>__TPS__<small>%</small></strong><span>10场景平均绝对相对误差</span></div>
+</div>
+<p class="stat-note">逐场景先取误差绝对值，再等权平均；这些数值不是逐请求MAPE。3750条计划中1条真实断流仍标为失败。全部结果与残差见下方。</p>
+</div></div>
+
+<section id="difference"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">From TokenSim to tokensimHBF</p><h2>延续服务仿真基础，扩展模型与内存研究。</h2><p>连续批处理、原有并行和算子表能力来自 TokenSim。tokensimHBF 的增量集中在结构表达、分层存储、语义一致性与实测闭环。</p></div></div>
+<div class="three">
+<article class="card"><span class="tag">Model structure</span><h3>让结构差异进入计算</h3><p>显式head_dim、GQA与MLA、每层mixer/FFN、增长KV和固定递推状态分别表达。新模型从配置出发，简化假设保留在结果与说明里。</p><a href="user-guide.md">模型与状态怎么配置 →</a></article>
+<article class="card"><span class="tag">Memory hierarchy</span><h3>拆开介质、放置与接入</h3><p>派生设备、权重/KV放置、多级内存、HBF/SSD读写和成对配置。可以研究容量与带宽取舍，而不把论文预设写进核心分支。</p><a href="user-guide.md">构造HBF / SSD实验 →</a></article>
+<article class="card"><span class="tag">Traceable results</span><h3>解释慢在哪一步</h3><p>从请求到批次、KV块、算子和字节流量逐层追踪。记录表匹配、插值/分析式来源与环境资格，让一个误差能回到可检查的机制。</p><a href="validation.md">查看验证与归因 →</a></article>
+</div>
+<details class="critique"><summary>我们具体批评和修正了原版的哪些问题？</summary><div class="critique-content">
+<ul><li><b>hbf快照：</b>部分模型的显式head_dim / MLA几何未正确表达；Qwen3-32B的KV曾由160修为256KiB/token。</li><li><b>hbf快照：</b>HBF与SSD的完整前缀命中、命中分类和异步路径存在不一致，需要统一后再比较介质。</li><li><b>main基线：</b>整批attention被拆桶求和时可能重复固定成本；长prefix的FLOPs缩放也会错误放大固定开销。</li><li><b>我们自己的流程：</b>容量匹配、实际到达、计时协议和校准混杂也出现过问题，已修正并公开记录。</li></ul>
+<p>评议限定到固定版本，区分代码错误、建模假设和能力范围；不推断作者动机，也不把本工程早期误差贴成原版跑分。</p><a href="design-review.md">阅读完整设计评议与证据 →</a>
+</div></details>
+<p class="credit">继承基础：TokenSim main <span class="mono">a94554a</span> · HBF来源 <span class="mono">0b8d751</span>。展示名更新为tokensimHBF，Python包与现有命令接口保留。</p>
+</div></section>
+
+<section id="validation"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Measured & inspectable</p><h2>10组真机对照，逐项呈现误差。</h2><p>同一套参数覆盖所有场景。计算、缓存和排队的修正由独立测量支撑，失败样本和超线指标保留。</p></div></div>
+<a href="assets/accuracy-overview.svg" target="_blank" aria-label="查看原尺寸误差图"><img class="plot" src="assets/accuracy-overview.svg" width="1180" height="670" alt="10个场景的TTFT、TPOT、E2E均值和吞吐误差，所有数据列出，超过5%的单元格有描边"></a>
+<p class="plot-caption">误差 =（模拟−真机）/真机；负数表示模拟偏快。图表从随包JSON生成。点击可查看原尺寸；SVG、PNG与CSV均在发布目录中。</p>
+<div class="table-top"><h3>切换统计口径</h3><label for="stat-select">时延统计<select id="stat-select"><option value="mean">均值</option><option value="p50">P50</option><option value="p90">P90</option><option value="p99">P99</option><option value="max">最大值</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>场景</th><th>匹配请求</th><th>TTFT</th><th>TPOT</th><th>E2E</th><th>吞吐</th><th>样本</th></tr></thead><tbody id="results-body">__TABLE__</tbody></table></div>
+<p class="fineprint" id="stat-note">当前显示时延均值的有符号相对误差。吞吐始终为整场聚合值。指向数值可查看秒级真机/模拟结果。</p>
+<div class="proof-detail"><p><strong>P90修复案例：</strong>thinking首token P90误差从15.88%降到<strong>0.28%</strong>；另一轮真机对照为<strong>−0.43%</strong>。主要原因是注意力修正跨越执行波次边界，且长短context混合分布覆盖不足，进而推迟KV释放。</p><p>修复使用独立合成算子样本，服务常数不变。它不是以真实请求耗时为目标的逐trace拟合，也不代表该场景每个分位数都已通过。</p></div>
+<div class="proof-grid"><div><a href="assets/p90-correction.svg" target="_blank" aria-label="查看原尺寸P90图"><img class="plot" src="assets/p90-correction.svg" width="1050" height="480" alt="thinking的TTFT P90误差：修复前15.88%，当前0.28%，另一轮真实参考-0.43%"></a></div>
+<div><h3>测试方法，和结果一起交付</h3><ol class="small-steps"><li><b>同一输入结构：</b>请求长度、共享前缀、固定输出长度与实际发送时间对齐。</li><li><b>同一资源与协议：</b>核对真实KV块数、并发、token预算、dtype和图捕获条件。</li><li><b>独立校准：</b>服务常数只在ShareGPT校准组确定；算子数据来自受控测量。</li><li><b>完整评估：</b>均值、分位数、CDF、吞吐、样本完整性、环境状态均保留。</li></ol><a href="validation.md">测试设置、逐请求MAPE与全部残差 →</a></div></div>
+<details class="critique"><summary>如何理解“平均误差很小”与仍未通过的项目？</summary><div class="critique-content"><p>顶部为场景均值误差；逐请求MAPE按场景等权平均约为TTFT 9.40%、TPOT 3.35%、E2E 2.93%。均值相近不代表每个请求都相近。</p><p>严格要求三类时延所有mean/P50/P90/P99/max、吞吐与完整样本都通过5%时，当前为2/10组。不同口径不能混用，完整未过清单位于验证报告。</p><p>本轮实测是GPU本地KV serving路径；HBF实体硬件、全部架构和能耗没有获得同一个精度保证。旧记录缺部分环境证据，新监控已记录到功率/热限制。</p></div></details>
+<div class="actions"><a class="button secondary" href="evidence/scenario-means.csv">场景CSV</a><a class="button secondary" href="evidence/all-metrics.csv">全部指标CSV</a><a class="button secondary" href="evidence/accuracy-summary.json">完整JSON证据</a></div>
+</div></section>
+
+<section id="start"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Start a reproducible experiment</p><h2>在现有WSL工作区，先跑一个小trace。</h2><p>模拟本身运行在CPU上。目标GPU仅用于新的算子采集和真机对照，不需要为每个仿真点申请整套硬件。</p></div></div>
+<div class="code-toolbar"><span>WSL现有环境 · 功能起步示例</span><button class="copy" id="copy-command" type="button">复制命令</button></div>
+<pre class="code"><code id="quick-command">cd /home/kyb/HBFidea/tokensim-hbf
+PY=/home/kyb/HBFidea/.venv/bin/python
+"$PY" benchmark.py \
+  --batching paged-attn --block_size 16 --random_seed 0 \
+  --workload_type qwen_jsonl --dataset_path dataset/qwen_example.jsonl \
+  --request_count 20 --qps 1 \
+  --model data/psla/qwen3-32b.json \
+  --cluster data/clusters/8_h100/tp8.json \
+  --decode_attention_grouping ragged \
+  --export_requests --export_steps \
+  --results_path results/release-quickstart</code></pre>
+<p class="start-note">这是功能起步例子，不是H100真机性能承诺。带时间戳trace按记录到达；换模型、换硬件、调整速率、HBF/SSD成对实验和结果解读，均在使用指南中。</p>
+<div class="actions"><a class="button" href="user-guide.md">完整使用指南</a><a class="button secondary" href="../../README.md">项目README</a></div>
+</div></section>
+
+<section id="choose"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Choose by the mechanism you study</p><h2>选对建模层次，再选模拟器。</h2><p>通用性有不同维度：模型结构、硬件系统、服务策略。服务器能运行更大的框架，不会自动补齐它未建模的机制。</p></div></div>
+<div class="choices" role="group" aria-label="选择研究方向">
+<button type="button" data-choice="hbf" aria-pressed="true">模型 / HBF / 状态</button><button type="button" data-choice="tokensim" aria-pressed="false">上游基线</button><button type="button" data-choice="llm" aria-pressed="false">异构 / 分离式 / 互连</button><button type="button" data-choice="vidur" aria-pressed="false">部署容量</button><button type="button" data-choice="gpu" aria-pressed="false">GPU微架构</button><button type="button" data-choice="cpu" aria-pressed="false">CPU / SoC</button><button type="button" data-choice="dram" aria-pressed="false">DRAM</button><button type="button" data-choice="flash" aria-pressed="false">NAND / SSD</button>
+</div>
+<div class="recommendation" aria-live="polite"><div><p class="eyebrow">优先考虑</p><h3 id="choice-name">tokensimHBF</h3></div><p id="choice-description">研究新模型结构、KV/state、HBF与多级内存放置，查看请求—批次—算子—字节的原因链。特殊架构与新硬件仍需自己的测量或明确的分析式边界。</p></div>
+<p class="fineprint">对比基于截至2026-09-24的一手代码/文档；不是统一平台性能排行榜。LLMServingSim不能开箱替代全部特殊模型与HBF语义，tokensimHBF也不替代详细GPU、DRAM或SSD内部模型。</p>
+<div class="actions"><a class="button secondary" href="choosing-a-simulator.md">完整优劣对比与用户建议</a></div>
+</div></section>
+
+<section id="documents"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Release kit</p><h2>文档、图表和证据，一起保存。</h2><p>Markdown便于修订与引用；SVG/PNG便于展示；JSON/CSV保留原始汇总。所有内容都在当前WSL工程目录中。</p></div></div>
+<div class="docs">
+<a class="doc" href="README.md"><b>发布导航 ↗</b><span>定位、版本与资料入口</span></a>
+<a class="doc" href="user-guide.md"><b>使用指南 ↗</b><span>安装、实验、扩展、输出与常见问题</span></a>
+<a class="doc" href="design-review.md"><b>设计评议 ↗</b><span>固定版本的代码问题与改进证据</span></a>
+<a class="doc" href="validation.md"><b>验证报告 ↗</b><span>方法、全部结果、逐请求误差与限制</span></a>
+<a class="doc" href="choosing-a-simulator.md"><b>选型指南 ↗</b><span>TokenSim、LLMServingSim、Vidur等</span></a>
+<a class="doc" href="release-notes.md"><b>发布说明 ↗</b><span>兼容性、来源、快照和引用</span></a>
+</div>
+</div></section>
+
+<section class="limits"><div class="wrap two"><div><h3>当前发布范围</h3><ul><li>本地研究预览，展示名为tokensimHBF；未创建公开仓库、安装包或tag。</li><li>现有Python包、代码目录与入口保留，默认上游行为仍可用于对照。</li><li>scheduled暂限本地KV；带KV传输连接器的实验使用eager。</li></ul></div><div><h3>研究假设保持可见</h3><ul><li>MLA、混合/线性state等有结构表达与测试，不等于全部真机性能校准。</li><li>新HBF硬件属于带来源参数的推演；动态争用、MTP、视觉和部分特殊算子仍有限制。</li><li>精度属于具体版本、配置与负载范围，改变关键机制后做针对性验证。</li></ul></div></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-grid"><div><div class="footer-brand">tokensimHBF</div><p>研究预览 · 2026-09-24</p></div><div><p>基于 <a href="https://github.com/pku-lemonade/TokenSim">TokenSim</a> 与其HBF分支；保留SimPy、NVIDIA AIConfigurator等来源和贡献归属。</p><p><a href="release-notes.md">来源与引用</a> · <a href="evidence/release-manifest.json">发布清单</a> · <a href="evidence/code-manifest.sha256">代码身份</a></p></div></div><div class="divider"></div><p>模型、存储与服务行为的可配置实验。结果附带来源与验证范围。</p></div></footer>
+<noscript><p class="wrap">脚本未启用：静态表格显示均值，完整分位数可在验证报告和CSV中查看。</p></noscript>
+<script id="release-data" type="application/json">__DATA__</script>
+<script>
+const results=JSON.parse(document.getElementById("release-data").textContent);
+const labels={mean:"均值",p50:"P50",p90:"P90",p99:"P99",max:"最大值"};
+function showStat(){
+ const stat=document.getElementById("stat-select").value;
+ document.querySelectorAll("[data-metric]").forEach(cell=>{
+  const row=results[cell.dataset.scenario][cell.dataset.metric][stat];
+  const value=row.rel_err*100;
+  cell.textContent=(value>=0?"+":"")+value.toFixed(2)+"%";
+  cell.classList.toggle("out",Math.abs(value)>5);
+  cell.title="真机 "+row.real.toFixed(6)+"s / 模拟 "+row.sim.toFixed(6)+"s";
+ });
+ document.getElementById("stat-note").textContent="当前显示时延"+labels[stat]+"的有符号相对误差。吞吐始终为整场聚合值。指向数值可查看秒级真机/模拟结果。";
+}
+document.getElementById("stat-select").addEventListener("change",showStat);showStat();
+const choices={
+hbf:["tokensimHBF","研究新模型结构、KV/state、HBF与多级内存放置，查看请求—批次—算子—字节的原因链。特殊架构与新硬件仍需自己的测量或明确的分析式边界。"],
+tokensim:["TokenSim","问题已落在上游支持范围内，希望保持原基线、使用常规服务/并行工作流，并减少维护自定义扩展的负担。验证结论仍应匹配具体提交与运行配置。"],
+llm:["LLMServingSim 2.0","研究复杂异构、多实例、P/D或Attention/FFN分离和通信竞争。它的算子DAG与系统层能力更适合此类问题；特殊模型与HBF媒体行为仍需扩展。"],
+vidur:["Vidur","研究部署容量、并行配置和服务策略扫描。先核对模型、GPU、上下文和profile覆盖，避免将预测域外结果当作实测精度。"],
+gpu:["Accel-Sim","研究GPU指令、warp调度、cache等内部机制。它提供更细的GPU性能模型；LLM请求队列、动态批次和HBF系统路径需要另外衔接。"],
+cpu:["gem5","研究CPU/SoC、缓存和操作系统级行为。需要构建与目标平台相符的配置，不以现成LLM服务策略流程作为主要优势。"],
+dram:["Ramulator 2.0","研究DRAM时序、控制器、bank和内存安全机制。它回答内存内部问题，需要连接上层访存与系统反馈。"],
+flash:["MQSim","研究多队列SSD、NAND、FTL和控制器。HBF的接入与请求语义仍需另行建模，不能把SSD路径直接当成HBF。"]
+};
+document.querySelectorAll("[data-choice]").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll("[data-choice]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));
+ const selected=choices[button.dataset.choice];
+ document.getElementById("choice-name").textContent=selected[0];
+ document.getElementById("choice-description").textContent=selected[1];
+}));
+document.getElementById("copy-command").addEventListener("click",async()=>{
+ const button=document.getElementById("copy-command");
+ try{await navigator.clipboard.writeText(document.getElementById("quick-command").textContent);button.textContent="已复制";}
+ catch{button.textContent="请在下方选中复制";}
+});
+</script>
+</body>
+</html>

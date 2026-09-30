@@ -1,0 +1,32 @@
+{
+  "date": "2026-09-24",
+  "type": "documentation_and_presentation_validation",
+  "smoke_cases": 4,
+  "requests_per_smoke": 20,
+  "smoke_returncodes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "local_links_checked": 81,
+  "broken_local_links": 0,
+  "metric_rows_checked": 160,
+  "scenarios": 10,
+  "matched_requests": 3749,
+  "headline_formula": "mean over scenarios of abs((sim_mean-real_mean)/real_mean), times 100",
+  "browser": {
+    "local_url": "http://localhost:8793/docs/release/index.html",
+    "desktop_layout_width": 1280,
+    "narrow_layout_verified": true,
+    "viewport_override_reset": true,
+    "svg_assets_loaded": 2,
+    "p90_switch_verified": "Thinking TTFT +0.28%",
+    "chooser_verified": "heterogeneous/disaggregated -> LLMServingSim 2.0",
+    "page_console_errors_observed": 0
+  },
+  "core_runtime_modified": false,
+  "new_gpu_experiments": false,
+  "git_diff_check": "passed",
+  "note": "Runtime tests 277 and main parity 8 reuse the latest unchanged-core validation; these are not fresh GPU measurements."
+}

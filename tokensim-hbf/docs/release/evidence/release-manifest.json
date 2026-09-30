@@ -1,0 +1,63 @@
+{
+  "product": "tokensimHBF",
+  "snapshot_date": "2026-09-24",
+  "status": "local_research_preview",
+  "public_release_created": false,
+  "display_name_only": true,
+  "upstream_main": "a94554a0bc10053da4d6306008fee3d982280f1c",
+  "upstream_hbf": "0b8d75184f404ab95b69dc0e003ad5623946db0d",
+  "git_head": "0b8d75184f404ab95b69dc0e003ad5623946db0d",
+  "merge_head": "a94554a0bc10053da4d6306008fee3d982280f1c",
+  "code_identity": {
+    "file": "code-manifest.sha256",
+    "sha256": "ba7c153b2bcc78d3b24c6cd7100bca05c889e228c29b8802c3a981fc49b7ad8e",
+    "files": 185,
+    "scope": "runtime, tests, model/device/topology YAML, selected cluster and v6 operator package; not a full source archive"
+  },
+  "evidence": [
+    {
+      "path": "validation/realhw/sim/diverse_ragged_20260924/summary.json",
+      "sha256": "7dfc166b19d032a8ea80d37f19854d66aafe543efe5d4f7dddf48d0e4450f751"
+    },
+    {
+      "path": "validation/realhw/sim/diverse_ragged_recheck_20260924/summary.json",
+      "sha256": "72d706e51deb6bc0073ba3a5ba09a8e6d4efb176db1aae811587af58fe82cf71"
+    },
+    {
+      "path": "validation/realhw/sim/independent_calibration_20260924/summary.json",
+      "sha256": "24bf67a5cf263452322be822f8da8eaef7ccf8e7dbff2545bb9c65d514336b91"
+    }
+  ],
+  "runtime_environment": {
+    "python": "3.12.10",
+    "packages": {
+      "numpy": "2.5.3",
+      "simpy": "4.0.2",
+      "pydantic": "2.13.5",
+      "PyYAML": "6.0.3",
+      "pyarrow": "25.0.1",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "reference_environment": {
+    "model": "Qwen3-8B",
+    "dtype": "bf16",
+    "gpu": "RTX A6000",
+    "vllm": "0.24.0"
+  },
+  "scenarios": 10,
+  "planned_requests": 3750,
+  "matched_requests": 3749,
+  "scenario_mean_absolute_relative_error_percent": {
+    "ttft": 2.2359905530267077,
+    "tpot": 2.1228926494244864,
+    "e2e": 1.9545753050037529,
+    "throughput": 0.21161953358316576
+  },
+  "last_runtime_verification": {
+    "unit_tests_passed": 277,
+    "main_existing_field_parity_cases": 8,
+    "source": "validation/runs/wave_fix_20260924; runtime unchanged in this documentation release"
+  },
+  "interpretation": "Scenario-mean errors are not per-request MAPE. Residuals and one real failure remain. HBF silicon and all architectures are not covered."
+}

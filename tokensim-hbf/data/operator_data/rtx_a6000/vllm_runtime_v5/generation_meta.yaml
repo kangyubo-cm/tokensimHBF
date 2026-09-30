@@ -1,0 +1,198 @@
+schema_version: 1
+latency_unit: us
+dataset_version: aiconfigurator-vllm-0.24.0+rtx_a6000-gemm-min3-m256+elementwise-cudagraph+mixed-attention-2026-09-23+serving-graph-attention-20260924+profiled-gemm-20260924+query-shape-dispatch+rectangular-attention+profiled-gemm-20260924+serving-graph-attention-20260924+fa2-hierarchical-active-waves
+device_id: rtx_a6000
+backend: vllm_runtime_v5
+framework_version: 0.24.0
+notes: 'Collected on this device with the AIConfigurator collector. Resolved versions:
+  {''gemm'': [''0.24.0''], ''context_attention'': [''0.24.0''], ''generation_attention'':
+  [''0.24.0'']}. Rows dropped (unsupported dtype/kernel): {}.
+
+  Elementwise kernels measured with scripts/collect/collect_elementwise.py.
+
+  Elementwise kernels measured with scripts/collect/collect_elementwise.py.
+
+  Mixed-step decode attention measured with scripts/collect/collect_mixed_attention.py.
+
+  Mixed-step decode attention measured with scripts/collect/collect_mixed_attention.py.
+
+  GEMM rows re-measured in repeated passes.
+
+  Serving-graph attention replaces the standalone measurement protocol at the measured
+  points.
+
+  Serving-graph attention replaces the standalone measurement protocol at the measured
+  points.
+
+  Serving-graph attention replaces the standalone measurement protocol at the measured
+  points.'
+sources:
+- source_id: aiconfigurator-collector:rtx_a6000:gemm:vllm:0.24.0
+  grade: A
+  method: measured
+  reference: /home/kyb/HBFidea/validation/realhw/collected/rtx_a6000/vllm
+  notes: Measured on this device with the AIConfigurator collector (commit f254959eb89e2f206b8f9a77051644d7c1cbdb89);
+    converted ms -> us.
+  device: rtx_a6000
+  backend: vllm:0.24.0
+- source_id: aiconfigurator-collector:rtx_a6000:attention:vllm:0.24.0
+  grade: A
+  method: measured
+  reference: /home/kyb/HBFidea/validation/realhw/collected/rtx_a6000/vllm
+  notes: Measured on this device with the AIConfigurator collector (commit f254959eb89e2f206b8f9a77051644d7c1cbdb89);
+    converted ms -> us.
+  device: rtx_a6000
+  backend: vllm:0.24.0
+- source_id: measured:rtx_a6000:elementwise:vllm-custom-ops
+  grade: A
+  method: measured
+  reference: scripts/collect/collect_elementwise.py --kernel vllm --timing graph
+  notes: NVIDIA RTX A6000; driver/clocks 580.173.02, 210 MHz, 405 MHz; torch 2.11.0+cu130
+    cuda 13.0; CUDA-graph replay of 20 calls, median of 20 replays after 5 warm-ups;
+    collected 2026-09-23 by claude-hbfidea
+  device: rtx_a6000
+  backend: vllm:vllm-custom-ops
+- source_id: measured:rtx_a6000:mixed_decode_attention:vllm
+  grade: A
+  method: measured
+  reference: scripts/collect/collect_mixed_attention.py
+  notes: NVIDIA RTX A6000; torch 2.11.0+cu130 cuda 13.0; vLLM FLASH_ATTN backend;
+    block size 16, randomized blocks; CUDA-graph replay of 5 calls, median of 10;
+    latency = mixed call - prefill-only call; collected 2026-09-23 by claude-hbfidea
+  device: rtx_a6000
+  backend: vllm
+- source_id: aiconfigurator-collector:rtx_a6000:gemm:vllm:min-of-3
+  grade: A
+  method: measured
+  reference: AIConfigurator collector/vllm/collect_gemm.run_gemm; scripts/collect/merge_repeated_gemm.py
+  notes: min of 3 passes in shuffled order (vLLM 0.24.0), rows with m <= 256; replaces
+    the single-pass rows of these shapes; merged 2026-09-23 by claude-hbfidea
+  device: rtx_a6000
+  backend: vllm
+- source_id: measured:rtx_a6000:serving-graph-attention
+  grade: A
+  method: measured
+  reference: /home/kyb/HBFidea/validation/realhw/collected/rtx_a6000/serving_attention_combined_20260924.json
+  notes: 'FlashAttention 2, bf16; serving full-graph scalar context and padded empty
+    rows; capture context 32768; {''device_name'': ''NVIDIA RTX A6000'', ''torch'':
+    ''2.11.0+cu130'', ''cuda'': ''13.0'', ''python'': ''3.10.12'', ''driver'': ''580.173.02,
+    1530 MHz, 7601 MHz''}'
+  device: rtx_a6000
+  backend: vllm_runtime_v5
+- source_id: derived:rtx_a6000:serving-ragged-profile
+  grade: C
+  method: measured
+  reference: /home/kyb/HBFidea/validation/realhw/collected/rtx_a6000/serving_attention_combined_20260924.json
+  notes: Local interpolation of independent synthetic ragged/uniform ratios, partitioned
+    by split regime with optional derived active-grid wave refinement and explicit
+    coarse fallback; no end-to-end trace target fitted.
+  device: rtx_a6000
+  backend: vllm_runtime_v5
+- source_id: measured:rtx_a6000:in-engine-gemm
+  grade: A
+  method: measured
+  reference: /home/kyb/HBFidea/validation/realhw/runs/qwen3-8b/step_profile; /home/kyb/HBFidea/validation/realhw/runs/qwen3-8b/profile_ctx4096_20260923;
+    /home/kyb/HBFidea/validation/realhw/runs/qwen3-8b/profile_gemm_gaps_20260924
+  notes: 'GPU kernel durations inside qwen3-8b TP1: per-step mean across equivalent
+    layers, median across recorded steps; split-K reduction included; no latency target
+    fitted.'
+  device: rtx_a6000
+  backend: vllm_runtime_v2
+- source_id: measured:rtx_a6000:prefix-attention
+  grade: A
+  method: measured
+  reference: /home/kyb/HBFidea/validation/realhw/collected/rtx_a6000/prefix_attention_20260924.json
+  notes: 'vLLM paged attention plus cache update; CUDA graph replay; non-uniform query
+    metadata; randomized blocks; {''device_name'': ''NVIDIA RTX A6000'', ''torch'':
+    ''2.11.0+cu130'', ''cuda'': ''13.0'', ''python'': ''3.10.12'', ''driver'': ''580.173.02,
+    1800 MHz, 7601 MHz''}'
+  device: rtx_a6000
+  backend: vllm_runtime
+calibration: {}
+tables:
+  gemm:
+    rows: 12437
+  context_attention:
+    rows: 697
+  prefix_attention:
+    rows: 108
+  generation_attention:
+    rows: 1255
+  mixed_decode_attention:
+    rows: 318
+  elementwise:
+    rows: 84
+aiconfigurator_system: vllm
+aiconfigurator_layout: collector_run
+aiconfigurator_commit: f254959eb89e2f206b8f9a77051644d7c1cbdb89
+resolved_versions:
+  gemm:
+  - 0.24.0
+  context_attention:
+  - 0.24.0
+  generation_attention:
+  - 0.24.0
+dropped_rows: {}
+dropped_dtypes: {}
+license: Apache-2.0 (NVIDIA AIConfigurator); see data/operator_data/LICENSES.md
+lookup_policy:
+  axis_scale_override:
+    generation_attention: linear
+ragged_attention_profile:
+  file: ragged_attention_profile.json
+  source_id: derived:rtx_a6000:serving-ragged-profile
+runtime_requirements:
+  cuda_graph_sizes:
+  - 1
+  - 2
+  - 4
+  - 8
+  - 16
+  - 24
+  - 32
+  - 40
+  - 48
+  - 56
+  - 64
+  - 72
+  - 80
+  - 88
+  - 96
+  - 104
+  - 112
+  - 120
+  - 128
+  - 136
+  - 144
+  - 152
+  - 160
+  - 168
+  - 176
+  - 184
+  - 192
+  - 200
+  - 208
+  - 216
+  - 224
+  - 232
+  - 240
+  - 248
+  - 256
+  - 272
+  - 288
+  - 304
+  - 320
+  - 336
+  - 352
+  - 368
+  - 384
+  - 400
+  - 416
+  - 432
+  - 448
+  - 464
+  - 480
+  - 496
+  - 512
+  max_sequence_length: 32768
+attention_dispatch_by_query_length: true
