@@ -1,0 +1,386 @@
+[
+  {
+    "identity": {
+      "pid": 4076987,
+      "start_ticks": "147814075",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-tracea",
+    "original_affinity": [
+      8
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4076988,
+      "start_ticks": "147814076",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-tracea",
+    "original_affinity": [
+      9
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4076989,
+      "start_ticks": "147814078",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-tracea",
+    "original_affinity": [
+      10
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4076990,
+      "start_ticks": "147814079",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-tracea",
+    "original_affinity": [
+      11
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4076991,
+      "start_ticks": "147814080",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-tracea",
+    "original_affinity": [
+      12
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4076992,
+      "start_ticks": "147814082",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-tracea",
+    "original_affinity": [
+      13
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4076993,
+      "start_ticks": "147814083",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-tracea",
+    "original_affinity": [
+      14
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4076994,
+      "start_ticks": "147814085",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-tracea",
+    "original_affinity": [
+      15
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4076901,
+      "start_ticks": "147813356",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-thinking",
+    "original_affinity": [
+      16
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4076902,
+      "start_ticks": "147813357",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-thinking",
+    "original_affinity": [
+      17
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4076903,
+      "start_ticks": "147813357",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-thinking",
+    "original_affinity": [
+      18
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4076904,
+      "start_ticks": "147813358",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-thinking",
+    "original_affinity": [
+      19
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4076905,
+      "start_ticks": "147813358",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-thinking",
+    "original_affinity": [
+      20
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4076906,
+      "start_ticks": "147813359",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-thinking",
+    "original_affinity": [
+      21
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4076907,
+      "start_ticks": "147813360",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-thinking",
+    "original_affinity": [
+      23
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4076908,
+      "start_ticks": "147813360",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-thinking",
+    "original_affinity": [
+      24
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4077505,
+      "start_ticks": "147815187",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-tracea",
+    "original_affinity": [
+      0
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4077506,
+      "start_ticks": "147815189",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-tracea",
+    "original_affinity": [
+      1
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4077507,
+      "start_ticks": "147815192",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-tracea",
+    "original_affinity": [
+      2
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4077508,
+      "start_ticks": "147815194",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-tracea",
+    "original_affinity": [
+      3
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4077509,
+      "start_ticks": "147815196",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-tracea",
+    "original_affinity": [
+      4
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4077517,
+      "start_ticks": "147815199",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-tracea",
+    "original_affinity": [
+      5
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4077518,
+      "start_ticks": "147815201",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-tracea",
+    "original_affinity": [
+      6
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4077519,
+      "start_ticks": "147815204",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m8-a3-tracea-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-tracea --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m8-a3-tracea",
+    "original_affinity": [
+      7
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4085768,
+      "start_ticks": "147851445",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-thinking",
+    "original_affinity": [
+      34
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4085769,
+      "start_ticks": "147851446",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-thinking",
+    "original_affinity": [
+      35
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4085770,
+      "start_ticks": "147851447",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-thinking",
+    "original_affinity": [
+      36
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4085771,
+      "start_ticks": "147851448",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-thinking",
+    "original_affinity": [
+      37
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4085772,
+      "start_ticks": "147851448",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-thinking",
+    "original_affinity": [
+      38
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4085773,
+      "start_ticks": "147851449",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-thinking",
+    "original_affinity": [
+      39
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4085774,
+      "start_ticks": "147851450",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-thinking",
+    "original_affinity": [
+      40
+    ]
+  },
+  {
+    "identity": {
+      "pid": 4085775,
+      "start_ticks": "147851451",
+      "command": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m78_rankproc_a3_v1_cases/static-p1-m7-a3-thinking-b200-off-q4-rankproc-a3-v1-node04-formal.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-thinking --repo /home/kyb/HBFidea/releases/m78_rankproc_a3_v1 ",
+      "uid": 1013
+    },
+    "case": "m7-a3-thinking",
+    "original_affinity": [
+      41
+    ]
+  }
+]

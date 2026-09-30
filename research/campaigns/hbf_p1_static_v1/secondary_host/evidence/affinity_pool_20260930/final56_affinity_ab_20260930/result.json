@@ -1,0 +1,65 @@
+{
+  "completed_utc": "2026-09-30T00:57:59.918084+00:00",
+  "baseline": {
+    "elapsed_s": 120.10057431901805,
+    "cases": {
+      "m7-a3-tracea": {
+        "output_tokens_s": 31.282115188062637,
+        "steps_s": 1.2406268733088455,
+        "completed_fraction_s": 1.6877058236352633e-06
+      },
+      "m8-a3-thinking": {
+        "output_tokens_s": 8.526187370927905,
+        "steps_s": 0.03330541941768713,
+        "completed_fraction_s": 2.1600510382363714e-07
+      },
+      "m8-a3-tracea": {
+        "output_tokens_s": 55.41189155617696,
+        "steps_s": 0.21648522621496635,
+        "completed_fraction_s": 2.989534803378408e-06
+      },
+      "m7-a3-thinking": {
+        "output_tokens_s": 25.578562112783715,
+        "steps_s": 0.09991625825306139,
+        "completed_fraction_s": 6.480153114709114e-07
+      }
+    },
+    "physical_busy_pct": 28.316101035123946
+  },
+  "pool": {
+    "elapsed_s": 120.10348191694357,
+    "cases": {
+      "m7-a3-tracea": {
+        "output_tokens_s": 38.98304966077331,
+        "steps_s": 2.256387539100719,
+        "completed_fraction_s": 2.1031800292282096e-06
+      },
+      "m8-a3-thinking": {
+        "output_tokens_s": 8.525980959554008,
+        "steps_s": 0.033304613123257845,
+        "completed_fraction_s": 2.1599987453318066e-07
+      },
+      "m8-a3-tracea": {
+        "output_tokens_s": 91.62931685536314,
+        "steps_s": 0.3580245910750218,
+        "completed_fraction_s": 4.943506241276473e-06
+      },
+      "m7-a3-thinking": {
+        "output_tokens_s": 36.235419078104535,
+        "steps_s": 0.14154460577384584,
+        "completed_fraction_s": 9.179994667660177e-07
+      }
+    },
+    "physical_busy_pct": 32.391137212057394
+  },
+  "case_speed_ratios": {
+    "m7-a3-tracea": 1.2461769105578058,
+    "m8-a3-thinking": 0.9999757908939931,
+    "m8-a3-tracea": 1.653603843544462,
+    "m7-a3-thinking": 1.416632370433157
+  },
+  "median_case_ratio": 1.3314046404954814,
+  "total_completion_fraction_ratio": 1.4763220049269157,
+  "restored_original_affinities": true,
+  "progress_quantization": "production progress files may lag; short windows are preliminary"
+}

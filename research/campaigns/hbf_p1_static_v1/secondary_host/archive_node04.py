@@ -40,6 +40,24 @@ if old.exists():
         if c['trace']['id'] not in ('thinking','traceA','traceB','coder'):continue
         if json.loads(status.read_text()).get('state')=='succeeded':
             rows.append({'case_id':e['case_id'],'output':str(output),'source':'old_p1'})
+seen={row['output'] for row in rows}
+for source,folder in [
+    ('m5_accel','/home/kyb/HBFidea/m5_formal_accel_v1/results'),
+    ('m78_rankproc','/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1'),
+]:
+    path=pathlib.Path(folder)
+    for output in sorted(path.glob('*')):
+        if not output.is_dir() or str(output) in seen:continue
+        cf=output/'case.json';sf=output/'status.json';summary=output/'summary.json'
+        if not all(file.is_file() for file in (cf,sf,summary)):continue
+        c=json.loads(cf.read_text());status=json.loads(sf.read_text());report=json.loads(summary.read_text())
+        if status.get('state')!='succeeded' or report.get('state')!='succeeded':continue
+        if c['model']['id'] not in ('M5','M6','M7','M8') or c['architecture']['id'] not in ('A1','A3'):continue
+        if c['runtime'].get('host_execution',{}).get('mode')=='dp_shard':continue
+        if report.get('requests')!=c['trace']['request_count']:continue
+        if report.get('input_tokens')!=c['trace']['input_tokens'] or report.get('output_tokens')!=c['trace']['output_tokens']:continue
+        rows.append({'case_id':c['case_id'],'output':str(output),'source':source})
+        seen.add(str(output))
 print(json.dumps(rows))
 """
     return base.remote_python(program, timeout=45)
@@ -66,7 +84,7 @@ print(json.dumps(rows))
 def archive(row):
     cid = row["case_id"]
     output = pathlib.PurePosixPath(row["output"])
-    assert output.is_relative_to(ALLOWED) and output.name == cid
+    assert output.is_relative_to(ALLOWED)
     source = row["source"]
     receipt = LOCAL / "receipts" / ("node04_" + source + "_" + cid + ".json")
     if receipt.exists():
@@ -112,7 +130,9 @@ def archive(row):
 def run_once():
     rows = completed_cases()
     for row in rows:
-        print(row["case_id"], archive(row), flush=True)
+        outcome = archive(row)
+        if outcome != "already_verified":
+            print(row["case_id"], outcome, flush=True)
 
 def main():
     import argparse
