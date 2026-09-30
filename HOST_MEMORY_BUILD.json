@@ -1,0 +1,51 @@
+{
+  "kind": "cython_exact_python_objects_v1",
+  "compiler": "Cython-3.1.8",
+  "directives": {
+    "annotation_typing": false,
+    "infer_types": false,
+    "language_level": 3,
+    "binding": true,
+    "nonecheck": true,
+    "boundscheck": true
+  },
+  "c_flags": [
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-strict-aliasing"
+  ],
+  "modules": {
+    "memory_fabric": {
+      "source_sha256": "c6aa00e0adc94738a473bc3796a215765da1541f1c6077e01817381ed4569e55",
+      "binary_sha256": "2e6ca630472a89399aaaeec867d8491a7f408a83a983a9858e20dc229efe5613",
+      "binary_file": "/home/kyb/HBFidea/releases/m78_cython_host_dev_20260930/tokensim-hbf/TokenSim/hardware/memory_fabric.cpython-310-x86_64-linux-gnu.so"
+    },
+    "campaign_memory": {
+      "source_sha256": "43cff280edc46536679a11a3e83f2234e520176aec365b9407c2d6ec2d3e29f0",
+      "binary_sha256": "f1e5e93455af507b0aa6c7f38aa8791f59ebaabd5c1c2cf74c96d29609b40d4c",
+      "binary_file": "/home/kyb/HBFidea/releases/m78_cython_host_dev_20260930/tokensim-hbf/TokenSim/hardware/campaign_memory.cpython-310-x86_64-linux-gnu.so"
+    },
+    "hybrid_moe_memory": {
+      "source_sha256": "3642fc2758035c4a4daa9c8ffef7a87dd6272bd8ae4a1bf78cf3206f6d4604c5",
+      "binary_sha256": "742910fe3878775a5dab56d2b3fe313e398c490a842f9630a53bc5d07c15ecb5",
+      "binary_file": "/home/kyb/HBFidea/releases/m78_cython_host_dev_20260930/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.cpython-310-x86_64-linux-gnu.so"
+    },
+    "dense_attention_memory": {
+      "source_sha256": "6b0fdb58cd136458eb02b3e3469468c67c4aab3e9dcd8b102f9270e8c3dae2cd",
+      "binary_sha256": "043f22ebd8cf6dd3f632981876969f82633cf7f49639c4b57a71974515eae8dd",
+      "binary_file": "/home/kyb/HBFidea/releases/m78_cython_host_dev_20260930/tokensim-hbf/TokenSim/hardware/dense_attention_memory.cpython-310-x86_64-linux-gnu.so"
+    }
+  },
+  "physical_tests": {
+    "passed": true,
+    "modules": [
+      "tests.test_cpu_kernels",
+      "tests.test_dense_attention_memory_path",
+      "tests.test_memory_fabric"
+    ],
+    "wall_s": 2.234962359070778,
+    "log": "/home/kyb/HBFidea/diagnostics/cython_host_tests_20260930.log"
+  },
+  "formal_promoted": false
+}

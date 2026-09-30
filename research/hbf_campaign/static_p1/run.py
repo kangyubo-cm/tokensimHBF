@@ -43,6 +43,18 @@ def run(case_file,output,repo,smoke=False):
     try:
         if subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()!=case['code']['commit']:raise ValueError('code commit mismatch')
         enabled, acceleration = configure_cpu_acceleration(case, repo)
+        compiled = case["runtime"].get("compiled_memory_modules", {})
+        expected_modules = {"memory_fabric", "campaign_memory", "hybrid_moe_memory", "dense_attention_memory"}
+        if compiled.get("enabled", False):
+            if compiled.get("kind") != "cython_exact_python_objects_v1" or set(compiled.get("modules", {})) != expected_modules:
+                raise ValueError("unbound compiled memory module set")
+            for name, binding in compiled["modules"].items():
+                if sha(repo/"tokensim-hbf/TokenSim/hardware"/(name+".py")) != binding["source_sha256"]:
+                    raise ValueError("compiled memory source mismatch: "+name)
+                if sha(binding["binary_file"]) != binding["binary_sha256"]:
+                    raise ValueError("compiled memory binary mismatch: "+name)
+        elif any((repo/"tokensim-hbf/TokenSim/hardware").glob("campaign_memory.*.so")):
+            raise ValueError("compiled memory modules require explicit case binding")
         rankexec=case['runtime'].get('rank_process_executor',{})
         if rankexec.get('enabled',False):
             if (case['model']['id'] not in ['M7','M8'] or case['model']['tp']!=8
