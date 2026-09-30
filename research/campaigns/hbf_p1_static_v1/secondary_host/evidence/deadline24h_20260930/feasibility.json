@@ -1,0 +1,95 @@
+{
+  "sample_window_s": 633.8794605731964,
+  "active_case_rates": [
+    {
+      "logical_case": "M5/A3/traceA",
+      "host_output_tokens_per_real_s": 32.486,
+      "remaining_output_tokens": 18202709,
+      "needed_per_real_s_for_this_case24h": 210.68,
+      "required_speed_multiplier": 6.5,
+      "window_s": 633.9
+    },
+    {
+      "logical_case": "M5/A1/traceA",
+      "host_output_tokens_per_real_s": 54.349,
+      "remaining_output_tokens": 12518168,
+      "needed_per_real_s_for_this_case24h": 144.89,
+      "required_speed_multiplier": 2.7,
+      "window_s": 633.9
+    },
+    {
+      "logical_case": "M7/A3/traceA",
+      "host_output_tokens_per_real_s": 28.881,
+      "remaining_output_tokens": 14908967,
+      "needed_per_real_s_for_this_case24h": 172.56,
+      "required_speed_multiplier": 6.0,
+      "window_s": 633.9
+    },
+    {
+      "logical_case": "M7/A3/thinking",
+      "host_output_tokens_per_real_s": 18.98,
+      "remaining_output_tokens": 37214416,
+      "needed_per_real_s_for_this_case24h": 430.72,
+      "required_speed_multiplier": 22.7,
+      "window_s": 633.9
+    },
+    {
+      "logical_case": "M8/A3/thinking",
+      "host_output_tokens_per_real_s": 6.866,
+      "remaining_output_tokens": 32585140,
+      "needed_per_real_s_for_this_case24h": 377.14,
+      "required_speed_multiplier": 54.9,
+      "window_s": 633.9
+    },
+    {
+      "logical_case": "M8/A3/traceA",
+      "host_output_tokens_per_real_s": 50.469,
+      "remaining_output_tokens": 11603348,
+      "needed_per_real_s_for_this_case24h": 134.3,
+      "required_speed_multiplier": 2.7,
+      "window_s": 633.9
+    },
+    {
+      "logical_case": "M7/A1/traceA",
+      "host_output_tokens_per_real_s": 92.969,
+      "remaining_output_tokens": 17590402,
+      "needed_per_real_s_for_this_case24h": 203.59,
+      "required_speed_multiplier": 2.2,
+      "window_s": 633.9
+    },
+    {
+      "logical_case": "M6/A3/coder",
+      "host_output_tokens_per_real_s": 17.865,
+      "remaining_output_tokens": 34658033,
+      "needed_per_real_s_for_this_case24h": 401.13,
+      "required_speed_multiplier": 22.5,
+      "window_s": 633.9
+    },
+    {
+      "logical_case": "M6/A3/traceB",
+      "host_output_tokens_per_real_s": 7.516,
+      "remaining_output_tokens": 15769266,
+      "needed_per_real_s_for_this_case24h": 182.51,
+      "required_speed_multiplier": 24.3,
+      "window_s": 633.9
+    },
+    {
+      "logical_case": "M7/A1/coder",
+      "host_output_tokens_per_real_s": 125.912,
+      "remaining_output_tokens": 33461374,
+      "needed_per_real_s_for_this_case24h": 387.28,
+      "required_speed_multiplier": 3.1,
+      "window_s": 633.9
+    }
+  ],
+  "remaining32_total_output_tokens": 840366928,
+  "required_aggregate_host_output_tokens_per_s_24h": 9726.469074074073,
+  "observed_active_aggregate_host_output_tokens_per_s": 436.293,
+  "aggregate_multiplier_needed_at_current_sample_rate": 22.293433711001718,
+  "limitations": [
+    "diagnostic recent rates only, workloads/batches/contexts evolve",
+    "not a completion-date prediction",
+    "queued cases have no measured mature rate",
+    "all remaining32 full traces counted; local partial outputs excluded"
+  ]
+}
