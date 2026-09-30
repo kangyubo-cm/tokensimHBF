@@ -214,6 +214,70 @@ static PyObject *consume_primary(PyObject *self,PyObject *args){
 }
 
 
+/* Reuse refs/views only; all arithmetic/order is copied from consume_primary.
+ * Opt-in campaign: fabric/resources/counter arrays are immutable in identity. */
+static PyObject *consume_primary_fast(PyObject *self,PyObject *args){
+ PyObject *m,*tensor;double cursor,budget;unsigned long long readbytes,writebytes;
+ if(!PyArg_ParseTuple(args,"OddOKK",&m,&cursor,&budget,&tensor,&readbytes,&writebytes))return NULL;
+ if(!readbytes&&!writebytes)return PyFloat_FromDouble(cursor+budget);
+ PyObject *fabric=NULL,*refs=NULL,*effectrefs=NULL,*av=NULL,*iv=NULL,*dv=NULL,*ev=NULL,*lazy=NULL,*horizon=NULL,*effects=NULL,*key=NULL,*effect=NULL,*ssd=NULL,*af=NULL,*ai=NULL,*df=NULL,*di=NULL,*reservations=NULL,*journal=NULL,*value=NULL,*ret=NULL,*move=NULL;
+ Py_buffer baf={0},bai={0},bdf={0},bdi={0};int buffer_count=0;
+ refs=PyObject_GetAttrString(m,"_cpu_primary_refs");
+ if(!refs){if(PyErr_ExceptionMatches(PyExc_AttributeError))PyErr_Clear();else goto done;}
+ if(refs){fabric=PyTuple_GET_ITEM(refs,0);Py_INCREF(fabric);}
+ else fabric=PyObject_GetAttrString(m,"fabric");
+ if(!fabric)goto done;
+ lazy=PyObject_GetAttrString(fabric,"lazy");horizon=PyObject_GetAttrString(fabric,"_horizon");if(!lazy||!horizon)goto done;
+ double old_horizon=PyFloat_AsDouble(horizon);if(PyErr_Occurred())goto done;
+ if(!PyObject_IsTrue(lazy)||cursor+1e-15<old_horizon){Py_INCREF(Py_None);ret=Py_None;goto done;}
+ if(refs){effects=PyTuple_GET_ITEM(refs,1);Py_INCREF(effects);}else effects=PyObject_GetAttrString(fabric,"_effects");key=Py_BuildValue("(sKK)","primary",readbytes,writebytes);if(!effects||!key)goto done;
+ effect=PyDict_GetItemWithError(effects,key);Py_XINCREF(effect);
+ if(!effect){if(!PyErr_Occurred()){Py_INCREF(Py_None);ret=Py_None;}goto done;}
+ ssd=PyObject_GetAttrString(effect,"ssd");if(!ssd)goto done;if(PyTuple_GET_SIZE(ssd)){Py_INCREF(Py_None);ret=Py_None;goto done;}
+ if(!refs){
+  af=PyObject_GetAttrString(fabric,"_acc_f");ai=PyObject_GetAttrString(fabric,"_acc_i");move=PyObject_GetAttrString(effects,"move_to_end");
+  if(!af||!ai||!move)goto done;
+  av=PyMemoryView_FromObject(af);iv=PyMemoryView_FromObject(ai);if(!av||!iv)goto done;
+  refs=PyTuple_Pack(5,fabric,effects,move,av,iv);if(!refs||PyObject_SetAttrString(m,"_cpu_primary_refs",refs)<0)goto done;
+ }else{move=PyTuple_GET_ITEM(refs,2);Py_INCREF(move);}
+ effectrefs=PyObject_GetAttrString(m,"_cpu_primary_effect_refs");
+ if(!effectrefs){if(PyErr_ExceptionMatches(PyExc_AttributeError))PyErr_Clear();else goto done;}
+ if(!effectrefs||PyTuple_GET_ITEM(effectrefs,0)!=effect){
+  Py_CLEAR(effectrefs);
+  df=PyObject_GetAttrString(effect,"float_delta");di=PyObject_GetAttrString(effect,"int_delta");reservations=PyObject_GetAttrString(effect,"reservations");
+  value=PyObject_GetAttrString(effect,"horizon");if(!df||!di||!reservations||!value)goto done;
+  dv=PyMemoryView_FromObject(df);ev=PyMemoryView_FromObject(di);if(!dv||!ev)goto done;
+  effectrefs=PyTuple_Pack(5,effect,dv,ev,reservations,value);Py_CLEAR(value);
+  if(!effectrefs||PyObject_SetAttrString(m,"_cpu_primary_effect_refs",effectrefs)<0)goto done;
+ }else{reservations=PyTuple_GET_ITEM(effectrefs,3);Py_INCREF(reservations);}
+ journal=PyObject_GetAttrString(fabric,"_journal");if(!journal)goto done;
+ baf=*PyMemoryView_GET_BUFFER(PyTuple_GET_ITEM(refs,3));bai=*PyMemoryView_GET_BUFFER(PyTuple_GET_ITEM(refs,4));
+ bdf=*PyMemoryView_GET_BUFFER(PyTuple_GET_ITEM(effectrefs,1));bdi=*PyMemoryView_GET_BUFFER(PyTuple_GET_ITEM(effectrefs,2));
+
+
+
+
+ if(baf.itemsize!=8||bai.itemsize!=8||baf.len!=bdf.len||bai.len!=bdi.len||strcmp(baf.format,"d")||strcmp(bdf.format,"d")){PyErr_SetString(PyExc_TypeError,"unexpected native counter arrays");goto done;}
+ if(!move)goto done;value=PyObject_CallOneArg(move,key);if(!value)goto done;Py_CLEAR(value);
+ double *fa=(double*)baf.buf,*fd=(double*)bdf.buf;uint64_t *ia=(uint64_t*)bai.buf,*id=(uint64_t*)bdi.buf;
+ for(Py_ssize_t i=0;i<baf.len/8;i++)fa[i]+=fd[i];
+ for(Py_ssize_t i=0;i<bai.len/8;i++)ia[i]+=id[i];
+ value=PyTuple_GET_ITEM(effectrefs,4);Py_INCREF(value);double end=cursor+PyFloat_AsDouble(value);Py_CLEAR(value);if(PyErr_Occurred())goto done;
+ if(end>old_horizon){value=PyFloat_FromDouble(end);if(!value||PyObject_SetAttrString(fabric,"_horizon",value)<0)goto done;Py_CLEAR(value);}
+ if(PyObject_SetAttrString(fabric,"_lazy_dirty",Py_True)<0)goto done;
+ double last=cursor+budget;
+ for(Py_ssize_t i=0;i<PyTuple_GET_SIZE(reservations);i++){
+  PyObject *v=PyTuple_GET_ITEM(reservations,i);double start=cursor+PyFloat_AsDouble(PyTuple_GET_ITEM(v,1)),finish=cursor+PyFloat_AsDouble(PyTuple_GET_ITEM(v,2));if(PyErr_Occurred())goto done;
+  if(merge_primitive(m,PyTuple_GET_ITEM(v,0),tensor,PyTuple_GET_ITEM(v,5),PyTuple_GET_ITEM(v,3),PyTuple_GET_ITEM(v,4),start-cursor,finish-start)<0)goto done;
+  if(finish>last)last=finish;
+ }
+ if(journal!=Py_None){value=Py_BuildValue("(Od)",effect,cursor);if(!value||PyList_Append(journal,value)<0)goto done;Py_CLEAR(value);}
+ ret=PyFloat_FromDouble(last);
+ done:if(buffer_count>=4)PyBuffer_Release(&bdi);if(buffer_count>=3)PyBuffer_Release(&bdf);if(buffer_count>=2)PyBuffer_Release(&bai);if(buffer_count>=1)PyBuffer_Release(&baf);
+ Py_XDECREF(refs);Py_XDECREF(effectrefs);Py_XDECREF(av);Py_XDECREF(iv);Py_XDECREF(dv);Py_XDECREF(ev);Py_XDECREF(fabric);Py_XDECREF(lazy);Py_XDECREF(horizon);Py_XDECREF(effects);Py_XDECREF(key);Py_XDECREF(effect);Py_XDECREF(ssd);Py_XDECREF(af);Py_XDECREF(ai);Py_XDECREF(df);Py_XDECREF(di);Py_XDECREF(reservations);Py_XDECREF(journal);Py_XDECREF(value);Py_XDECREF(move);return ret;
+}
+
+
 static inline uint64_t mix64(uint64_t x){x+=UINT64_C(0x9E3779B97F4A7C15);x=(x^(x>>30))*UINT64_C(0xBF58476D1CE4E5B9);x=(x^(x>>27))*UINT64_C(0x94D049BB133111EB);return x^(x>>31);}
 static PyObject *uniform_topk(PyObject *self,PyObject *args){
  PyObject *base,*output;unsigned long long experts;int topk;Py_buffer input={0},out={0};
@@ -331,6 +395,6 @@ static PyObject *direct_primary(PyObject *self, PyObject *args){
  done:if(buffers>=2)PyBuffer_Release(&b);if(buffers>=1)PyBuffer_Release(&a);Py_XDECREF(f);Py_XDECREF(journal);Py_XDECREF(h);Py_XDECREF(af);Py_XDECREF(ai);Py_XDECREF(rows);Py_XDECREF(key);Py_XDECREF(row);Py_XDECREF(seen);Py_XDECREF(set);Py_XDECREF(v);return ret;
 }
 
-static PyMethodDef methods[]={{"direct_primary",direct_primary,METH_VARARGS,"Exact idle one-bus read/write service, no shape memo needed."},{"replay_service_packet",replay_service_packet,METH_VARARGS,"Replay an exact idle transfer and its merged counters."},{"uniform_topk",uniform_topk,METH_VARARGS,"Bit-identical counter-based top-k without temporary per-choice arrays."},{"consume_primary",consume_primary,METH_VARARGS,"Cached exact primary service and counters without per-access Python objects."},{"record_reservations",record,METH_VARARGS,"Ordered exact counter updates."},{"expert_waves",expert_waves,METH_VARARGS,"Select immutable expert descriptors."},{"cache_phases",cache_phases,METH_VARARGS,"Bulk ordered cache phases; timing is processed by reference fabric."},{"resident_kv_reads",kv_reads,METH_VARARGS,"Resident-only read scan; miss returns None before mutation."},{NULL,NULL,0,NULL}};
+static PyMethodDef methods[]={{"consume_primary_fast",consume_primary_fast,METH_VARARGS,"Exact primary service with bounded immutable reference/view reuse."},{"direct_primary",direct_primary,METH_VARARGS,"Exact idle one-bus read/write service, no shape memo needed."},{"replay_service_packet",replay_service_packet,METH_VARARGS,"Replay an exact idle transfer and its merged counters."},{"uniform_topk",uniform_topk,METH_VARARGS,"Bit-identical counter-based top-k without temporary per-choice arrays."},{"consume_primary",consume_primary,METH_VARARGS,"Cached exact primary service and counters without per-access Python objects."},{"record_reservations",record,METH_VARARGS,"Ordered exact counter updates."},{"expert_waves",expert_waves,METH_VARARGS,"Select immutable expert descriptors."},{"cache_phases",cache_phases,METH_VARARGS,"Bulk ordered cache phases; timing is processed by reference fabric."},{"resident_kv_reads",kv_reads,METH_VARARGS,"Resident-only read scan; miss returns None before mutation."},{NULL,NULL,0,NULL}};
 static struct PyModuleDef module={PyModuleDef_HEAD_INIT,"_cpu_kernels",NULL,-1,methods};
 PyMODINIT_FUNC PyInit__cpu_kernels(void){for(int i=0;i<NAMES;i++){nm[i]=PyUnicode_InternFromString(ns[i]);if(!nm[i])return NULL;}read_s=PyUnicode_InternFromString("read");write_s=PyUnicode_InternFromString("write");expert_s=PyUnicode_InternFromString("expert_weights");kv_s=PyUnicode_InternFromString("kv_cache");if(!read_s||!write_s||!expert_s||!kv_s)return NULL;return PyModule_Create(&module);}

@@ -25,6 +25,7 @@ def configure_cpu_acceleration(case, repo):
         if case['model']['id'] not in ['M1','M3','M7','M8']:raise ValueError('native campaign scope is M1/M3/M7/M8')
         if sha(acceleration['binary_file'])!=acceleration['binary_sha256']:raise ValueError('native CPU binary mismatch')
         if sha(repo/'tokensim-hbf/TokenSim/hardware/_cpu_kernels.c')!=acceleration['source_sha256']:raise ValueError('native CPU source mismatch')
+    os.environ['TOKENSIM_PRIMARY_REF_CACHE']='1' if case['runtime'].get('primary_ref_cache',{}).get('enabled',False) else '0'
     return enabled, acceleration
 
 

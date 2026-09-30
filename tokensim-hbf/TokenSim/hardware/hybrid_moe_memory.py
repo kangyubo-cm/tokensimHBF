@@ -9,6 +9,7 @@ convolution state, and context-growing full-attention KV separately.
 from __future__ import annotations
 
 import math
+import os
 from collections import defaultdict, deque
 from typing import Any
 
@@ -71,6 +72,11 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                               and not _dense_attention_path),
             _mla_moe_path=_mla_moe_path,
             _dense_attention_path=_dense_attention_path,
+        )
+        self._consume_primary_kernel = (
+            self._cpu_kernels.consume_primary_fast
+            if self._cpu_kernels is not None and os.environ.get('TOKENSIM_PRIMARY_REF_CACHE','0')=='1'
+            else self._cpu_kernels.consume_primary if self._cpu_kernels is not None else None
         )
         self.router = ExpertRouting(model.moe)
         self.kv_bytes_per_token_layer = (
@@ -235,7 +241,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             if fast is not None:
                 return fast
         if self._cpu_kernels is not None:
-            fast = self._cpu_kernels.consume_primary(
+            fast = self._consume_primary_kernel(
                 self, cursor, budget_s, tensor_class, int(read_bytes), int(write_bytes)
             )
             if fast is not None:
