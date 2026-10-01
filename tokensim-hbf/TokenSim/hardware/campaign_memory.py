@@ -1028,7 +1028,17 @@ class HbfSramMemorySystem:
         self, tiles: tuple[tuple[int, tuple, int], ...], ready_s: float,
         *, tensor_class: str = "weights",
     ) -> float:
-        reads, writes, write_classes = self._wave_cache_phase(tiles, tensor_class)
+        if (self._m6_native_cache_enabled and self._cpu_kernels is not None
+                and getattr(self, "_native_cache_callbacks_safe", False)
+                and os.environ.get("TOKENSIM_NATIVE_DIRECT_WAVE_CACHE", "1") != "0"):
+            # Engram calls this path directly instead of _run_wave_units.
+            # Use the same exact tile-order/LRU/dirty-eviction kernel there.
+            reads, writes, write_classes = self._cpu_kernels.cache_phases(
+                self, ((tiles, tensor_class, None),), True,
+            )[0]
+            self._cpu_cache_batches += 1
+        else:
+            reads, writes, write_classes = self._wave_cache_phase(tiles, tensor_class)
         return self._wave_fabric_phase(reads, writes, write_classes, ready_s, tensor_class)
 
     def _consume_phase(
