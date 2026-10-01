@@ -127,8 +127,21 @@ def run(case_file,output,repo,smoke=False):
                           related_work_modules_loaded=forbidden,worker_threads=threads,retained_step_rows=sum(len(w.step_log) for w in engine.workers))
             if result['retained_step_rows']:raise RuntimeError('unbounded step logging enabled')
             if case['architecture']['id']=='A1':
-                if not {'ssd_controller_ops','ssd_media_bus','pcie5_x16_upstream','hbm_array','hbm_cache'}<=writer.resource_kinds:raise RuntimeError('missing SSD/PCIe/HBM telemetry')
-                if 'hbf_media_bus' in writer.resource_kinds:raise RuntimeError('A1 incorrectly used HBF media')
+                # HBM-resident deployments may legitimately issue no SSD/PCIe
+                # traffic at all.  Require HBM observability unconditionally,
+                # and require backing-link telemetry only when the memory model
+                # actually reports backing IO.
+                if not {'hbm_array','hbm_cache'}<=writer.resource_kinds:
+                    raise RuntimeError('missing A1 HBM telemetry')
+                backing_io = any(
+                    totals.get(key, 0) > 0
+                    for key in ('physical_page_read_bytes','physical_page_write_bytes',
+                                'h2f_read_bytes','h2f_write_bytes')
+                )
+                if backing_io and not {'ssd_controller_ops','ssd_media_bus','pcie5_x16_upstream'}<=writer.resource_kinds:
+                    raise RuntimeError('A1 backing IO occurred without SSD/PCIe telemetry')
+                if 'hbf_media_bus' in writer.resource_kinds:
+                    raise RuntimeError('A1 incorrectly used HBF media')
         benchmark.check_results=collect
         try:
             with (output/'run.log').open('w') as log,contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):benchmark.main(args,campaign_event_sink=shard_source or writer)
