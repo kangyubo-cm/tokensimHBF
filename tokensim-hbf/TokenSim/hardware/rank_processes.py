@@ -4,6 +4,7 @@ Only prefix-off hybrid uniform-route memory is admitted. This changes where
 CPU work executes, never the simulated GPU count, clocks or resource model.
 """
 from __future__ import annotations
+from .host_fork_gc import start_process, enable_child_gc
 import ctypes, multiprocessing as mp, os, signal, traceback, types, pickle
 from multiprocessing.connection import wait
 from collections import OrderedDict
@@ -31,6 +32,7 @@ def _inspect(memory,rank):
             'pid':os.getpid(),'threads':int(next(l.split()[1] for l in open('/proc/self/status') if l.startswith('Threads:')))}
 
 def _child(memory,rank,pipe,cpu,parent_pid):
+    enable_child_gc()
     # These are our own children; parent death must not leave orphan simulations.
     ctypes.CDLL(None).prctl(1,signal.SIGTERM,0,0,0)
     if os.getppid()!=parent_pid:os._exit(1)
@@ -95,7 +97,7 @@ class RankProcesses:
             for i,(rank,w) in enumerate(self.workers.items()):
                 main,child=context.Pipe();cpu=None if cpus is None else cpus[i%len(cpus)]
                 process=context.Process(target=_child,args=(w.memory_system,rank,child,cpu,parent),daemon=True)
-                process.start();child.close();self.actors[rank]=(process,main)
+                start_process(process);child.close();self.actors[rank]=(process,main)
             # Install after all forks, so children inherit original memory methods.
             for rank,w in self.workers.items():
                 m=w.memory_system;self.original[rank]=(m.snapshot,m.release_request,m.residency_ledger)

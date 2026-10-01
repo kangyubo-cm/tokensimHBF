@@ -44,6 +44,14 @@ def run(case_file,output,repo,smoke=False):
         if subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()!=case['code']['commit']:
             raise ValueError('code commit mismatch')
         enabled, acceleration = configure_cpu_acceleration(case, repo)
+        compact=case['runtime'].get('compact_logical_blocks',{})
+        os.environ['TOKENSIM_COMPACT_LOGICAL_BLOCKS']='1' if compact.get('enabled') else '0'
+        if compact.get('enabled') and sha(repo/'tokensim-hbf/TokenSim/llm/llm_request.py')!=compact['source_sha256']:
+            raise ValueError('compact logical-block source mismatch')
+        fork_gc=case['runtime'].get('host_fork_gc',{})
+        os.environ['TOKENSIM_HOST_FORK_GC_FREEZE']='1' if fork_gc.get('enabled') else '0'
+        if fork_gc.get('enabled') and sha(repo/'tokensim-hbf/TokenSim/hardware/host_fork_gc.py')!=fork_gc['source_sha256']:
+            raise ValueError('host fork-GC source mismatch')
         rankexec=case['runtime'].get('rank_process_executor',{})
         if rankexec.get('enabled',False):
             if (case['model']['id'] not in ['M7','M8'] or case['model']['tp']!=8
