@@ -4,7 +4,7 @@ Only prefix-off hybrid uniform-route memory is admitted. This changes where
 CPU work executes, never the simulated GPU count, clocks or resource model.
 """
 from __future__ import annotations
-import ctypes, multiprocessing as mp, os, signal, traceback, types, pickle
+import ctypes, multiprocessing as mp, os, signal, traceback, types, pickle, gc
 from multiprocessing.connection import wait
 from collections import OrderedDict
 from TokenSim.hardware.memory_fabric import CacheEntry
@@ -35,6 +35,7 @@ def _child(memory,rank,pipe,cpu,parent_pid,shared_step,shared_capacity):
     ctypes.CDLL(None).prctl(1,signal.SIGTERM,0,0,0)
     if os.getppid()!=parent_pid:os._exit(1)
     if cpu is not None:os.sched_setaffinity(0,{cpu})
+    gc.enable()  # New per-step objects remain collectible; pre-fork graph is frozen.
     known={}
     initial_pool=memory.fabric._shared_idle_template_pool
     pool_catalog={} if initial_pool is None else HostTemplateCatalog()
@@ -156,6 +157,9 @@ class RankProcesses:
 
     def _start_actors(self):
         if self.started:return
+        gc_was_enabled=gc.isenabled()
+        gc.disable()
+        gc.freeze()
         try:
             for i,(rank,w) in enumerate(self.workers.items()):
                 main,child=self.context.Pipe()
@@ -181,6 +185,9 @@ class RankProcesses:
             self._next_cpu_index=len(self.actors)
             self.started=True
         except BaseException:self.close();raise
+        finally:
+            gc.unfreeze()
+            if gc_was_enabled:gc.enable()
 
     def _promote_local(self,w):
         rank=w.global_rank
@@ -265,8 +272,11 @@ class RankProcesses:
                     known_catalog.update(identity for identity,_ in new_items)
                 for w in actor_peers:
                     self._receive(w.global_rank)
+        # Identical request identity and immutable hash lists are sent once.
+        # All current actor peers must already know a request before omission.
+        common_known=set.intersection(*(self.known[w.global_rank] for w in actor_peers)) if actor_peers else set()
         descriptors=[
-            (q.id,{k:getattr(q,k) for k in STATIC_FIELDS},
+            (q.id,None if q.id in common_known else {k:getattr(q,k) for k in STATIC_FIELDS},
              tuple(getattr(q,k) for k in DYNAMIC_FIELDS))
             for q in requests
         ]
