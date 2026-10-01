@@ -1,3 +1,4 @@
+import os
 import simpy
 from dataclasses import dataclass, field
 from pydantic import BaseModel
@@ -258,7 +259,10 @@ class Request:
 
     def __post_init__(self):
         self._physical_token_blocks: list[PhysicalTokenBlock] = []
-        self._logical_token_blocks: list[LogicalTokenBlock] = []
+        self._logical_token_count = 0
+        self._logical_blocks_list = (
+            None if os.environ.get("TOKENSIM_COMPACT_LOGICAL_BLOCKS","0")=="1" else []
+        )
         self._append_tokens(self.prefill_len)
         self._last_event_at: float = 0.0
         if self.effective_prefill_tokens is None:
@@ -332,8 +336,28 @@ class Request:
         return len(self._physical_token_blocks)
 
     @property
+    def _logical_token_blocks(self):
+        # Compatibility/debug access materializes the exact legacy block list.
+        # Normal scheduling only needs its length, not millions of objects.
+        if self._logical_blocks_list is None:
+            blocks=[]
+            total=self._logical_token_count
+            for index in range((total+self.block_size-1)//self.block_size):
+                block=LogicalTokenBlock(index,self.block_size)
+                block.num_tokens=min(self.block_size,total-index*self.block_size)
+                blocks.append(block)
+            self._logical_blocks_list=blocks
+        return self._logical_blocks_list
+
+    @_logical_token_blocks.setter
+    def _logical_token_blocks(self, value):
+        self._logical_blocks_list=value
+
+    @property
     def num_logical_token_blocks(self):
-        return len(self._logical_token_blocks)
+        if self._logical_blocks_list is None:
+            return (self._logical_token_count+self.block_size-1)//self.block_size
+        return len(self._logical_blocks_list)
 
     def _append_physical_block(self, block) -> None:
         self._physical_token_blocks.append(block)
@@ -347,6 +371,9 @@ class Request:
         self._logical_token_blocks.append(block)
 
     def _append_tokens(self, num_tokens: int) -> None:
+        if self._logical_blocks_list is None:
+            if num_tokens>0:self._logical_token_count+=num_tokens
+            return
         cursor = 0
         while cursor < num_tokens:
             if not self._logical_token_blocks:
