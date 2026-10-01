@@ -9,6 +9,7 @@ convolution state, and context-growing full-attention KV separately.
 from __future__ import annotations
 
 import math
+import os
 from collections import defaultdict, deque
 from typing import Any
 
@@ -235,7 +236,11 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             if fast is not None:
                 return fast
         if self._cpu_kernels is not None:
-            fast = self._cpu_kernels.consume_primary(
+            primary_kernel=(self._cpu_kernels.consume_primary_fast
+                if os.environ.get("TOKENSIM_M6_PRIMARY_REFS","1")!="0"
+                and getattr(self,"_m6_native_cache_enabled",False)
+                else self._cpu_kernels.consume_primary)
+            fast = primary_kernel(
                 self, cursor, budget_s, tensor_class, int(read_bytes), int(write_bytes)
             )
             if fast is not None:
