@@ -38,7 +38,11 @@ def _canonical_key(value):
 class HostTemplateStore:
     """Mapping retaining every historical value with a bounded resident cache."""
 
-    def __init__(self, *, max_entries=256, max_bytes=16 << 20, root=None):
+    def __init__(self, *, max_entries=None, max_bytes=None, root=None):
+        if max_entries is None:
+            max_entries = int(os.environ.get("TOKENSIM_HOST_TEMPLATE_RESIDENT_ENTRIES", "256"))
+        if max_bytes is None:
+            max_bytes = int(os.environ.get("TOKENSIM_HOST_TEMPLATE_RESIDENT_BYTES", str(16 << 20)))
         if max_entries < 1 or max_bytes < 1:
             raise ValueError("positive host template bounds required")
         root = Path(root or os.environ.get(

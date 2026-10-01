@@ -108,7 +108,8 @@ class TemplateStoreTest(unittest.TestCase):
                     proxy.pipe.replies.append(("hit", template(3)))
                     assert_template(self, proxy.get(1, ("read", 3)), template(3))
                     proxy.done()
-                self.assertEqual(baseline.pipe.requests, candidate.pipe.requests)
+                self.assertEqual(pickle.dumps(baseline.pipe.requests, protocol=5),
+                                 pickle.dumps(candidate.pipe.requests, protocol=5))
                 candidate.local.close()
             finally:
                 os.environ.clear()
