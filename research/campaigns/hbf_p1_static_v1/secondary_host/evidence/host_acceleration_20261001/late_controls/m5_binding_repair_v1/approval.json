@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "source_and_binary_match_previously_validated_pair": true,
+  "cases": [
+    {
+      "case_id": "static-p1-m5-a1-thinking-b200-off-q4-wave820-followup-v1-binding-retry1",
+      "logical_case": "M5/A1/thinking",
+      "model": "M5",
+      "arch": "A1",
+      "trace": "thinking",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/m5_binding_repair_v1/static-p1-m5-a1-thinking-b200-off-q4-wave820-followup-v1-binding-retry1.json",
+      "configuration_sha256": "ece936f4490525b08341a060cef348fd60fefd7de4d6779564302e95c5735beb",
+      "code_commit": "8205615a9b431a250e9d82a127e2dcab046a4073",
+      "host_slots": 2,
+      "reservation_gib": 16,
+      "gate": "M5/A1",
+      "manager_approval": "/home/kyb/HBFidea/m5_a1_wave820_followup_v1/VALIDATION.json",
+      "binding_only_repair": true,
+      "unchanged_passed_gate": "/home/kyb/HBFidea/m5_a1_wave_gate_20260930/out_candidate"
+    },
+    {
+      "case_id": "static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1",
+      "logical_case": "M5/A1/coder",
+      "model": "M5",
+      "arch": "A1",
+      "trace": "coder",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/m5_binding_repair_v1/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1.json",
+      "configuration_sha256": "11a8a497cc56a19aba0db2631f1c5514ea24a299acbff3787a9fbd76813c88e7",
+      "code_commit": "8205615a9b431a250e9d82a127e2dcab046a4073",
+      "host_slots": 2,
+      "reservation_gib": 16,
+      "gate": "M5/A1",
+      "manager_approval": "/home/kyb/HBFidea/m5_a1_wave820_followup_v1/VALIDATION.json",
+      "binding_only_repair": true,
+      "unchanged_passed_gate": "/home/kyb/HBFidea/m5_a1_wave_gate_20260930/out_candidate"
+    },
+    {
+      "case_id": "static-p1-m5-a1-traceb-b200-off-q4-wave820-followup-v1-binding-retry1",
+      "logical_case": "M5/A1/traceB",
+      "model": "M5",
+      "arch": "A1",
+      "trace": "traceB",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/m5_binding_repair_v1/static-p1-m5-a1-traceb-b200-off-q4-wave820-followup-v1-binding-retry1.json",
+      "configuration_sha256": "a091df6cc872cfe6f57d548324bc4ff0c0ab8e3213b5ef0c5320e3e4f7b18eb6",
+      "code_commit": "8205615a9b431a250e9d82a127e2dcab046a4073",
+      "host_slots": 2,
+      "reservation_gib": 16,
+      "gate": "M5/A1",
+      "manager_approval": "/home/kyb/HBFidea/m5_a1_wave820_followup_v1/VALIDATION.json",
+      "binding_only_repair": true,
+      "unchanged_passed_gate": "/home/kyb/HBFidea/m5_a1_wave_gate_20260930/out_candidate"
+    }
+  ],
+  "old_zero_progress_failures_retained": true
+}

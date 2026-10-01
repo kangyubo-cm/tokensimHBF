@@ -1,0 +1,733 @@
+{
+  "review": "passed",
+  "user_authorized_progress_migration": true,
+  "cases": [
+    {
+      "logical": "M6/A3/coder",
+      "old_parent": 1959481,
+      "old_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/cases/static-p1-m6-a3-coder-b200-off-q4-node04-failover-v1.json",
+      "old_output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a3-coder-b200-off-q4-node04-failover-v1",
+      "old_output_percent": 4.7,
+      "new_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A3_coder.json",
+      "configuration_sha256": "072b03637fa6500c48405db28c724bdcc843f374414a927af787f4e1fd30db95",
+      "code_commit": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+      "full_trace_preserved": true,
+      "science_fields_equal": true,
+      "approval": "manager_review_passed_waiting_user_progress_loss_authorization",
+      "before_stop_files": [
+        {
+          "path": "counter_windows.jsonl",
+          "bytes": 1576937,
+          "sha256": "1e759221736ab3f0aed3c5e7ba2f9cb8a506adb1589bd219b5914fcc51ed46fc"
+        },
+        {
+          "path": "capabilities.jsonl",
+          "bytes": 37056,
+          "sha256": "aac217fc1a7d4056382139161925a48854a68fb3b5e1134a8afd0c078c34b71b"
+        },
+        {
+          "path": "run.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "case.json",
+          "bytes": 12403,
+          "sha256": "6fa4221a4e5190e5bf4375559c800593dbbbda6f25a7a0f64d9fa020fd9f9c8b"
+        },
+        {
+          "path": "operator_windows.jsonl",
+          "bytes": 97844,
+          "sha256": "98ce8ea864fc9801b32dbfae2db825b5029b047590ce8de92c3534c9fce3376d"
+        },
+        {
+          "path": "requests.jsonl",
+          "bytes": 916805,
+          "sha256": "b704727e6c348b0668f9c6f70f7c18afc5434f87702e1af6da2ad017be0f9e63"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 368,
+          "sha256": "fef7548d6f1d9418a028db24287dfffd6fef9690d598772c899235552e89becd"
+        },
+        {
+          "path": "memory_link_windows.jsonl",
+          "bytes": 16259551,
+          "sha256": "9b20f3d1950ed4e88198e37fe33a093fd6a89427f6e1987880128501f6c6cf66"
+        },
+        {
+          "path": "dynamic_batch_windows.jsonl",
+          "bytes": 25727,
+          "sha256": "fcbf3960f36fdfa7e7ec6b9a39422e8822f419a552e56bc21294719b0bdd8140"
+        },
+        {
+          "path": "status.json",
+          "bytes": 165,
+          "sha256": "8b56ddc1b9616122a8736c083e34d50c62e596059e60ff5e66943822ab5586d5"
+        }
+      ],
+      "progress_before_stop": {
+        "phase": "simulating",
+        "sim_time_s": 701.1445098653893,
+        "arrived_requests": 2075,
+        "succeeded_requests": 1985,
+        "produced_output_tokens": 1653293,
+        "steps": 22332,
+        "event_counts": {
+          "capability": 96,
+          "request_arrival": 2075,
+          "step": 22332,
+          "operator": 22331,
+          "resource": 4962761,
+          "counter": 178648,
+          "request_final": 1985
+        }
+      },
+      "user_authorized_termination": true,
+      "after_exit_files": [
+        {
+          "path": "counter_windows.jsonl",
+          "bytes": 1576937,
+          "sha256": "1e759221736ab3f0aed3c5e7ba2f9cb8a506adb1589bd219b5914fcc51ed46fc"
+        },
+        {
+          "path": "capabilities.jsonl",
+          "bytes": 37056,
+          "sha256": "aac217fc1a7d4056382139161925a48854a68fb3b5e1134a8afd0c078c34b71b"
+        },
+        {
+          "path": "run.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "case.json",
+          "bytes": 12403,
+          "sha256": "6fa4221a4e5190e5bf4375559c800593dbbbda6f25a7a0f64d9fa020fd9f9c8b"
+        },
+        {
+          "path": "operator_windows.jsonl",
+          "bytes": 97844,
+          "sha256": "98ce8ea864fc9801b32dbfae2db825b5029b047590ce8de92c3534c9fce3376d"
+        },
+        {
+          "path": "requests.jsonl",
+          "bytes": 916805,
+          "sha256": "b704727e6c348b0668f9c6f70f7c18afc5434f87702e1af6da2ad017be0f9e63"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 368,
+          "sha256": "fef7548d6f1d9418a028db24287dfffd6fef9690d598772c899235552e89becd"
+        },
+        {
+          "path": "memory_link_windows.jsonl",
+          "bytes": 16259551,
+          "sha256": "9b20f3d1950ed4e88198e37fe33a093fd6a89427f6e1987880128501f6c6cf66"
+        },
+        {
+          "path": "dynamic_batch_windows.jsonl",
+          "bytes": 25727,
+          "sha256": "fcbf3960f36fdfa7e7ec6b9a39422e8822f419a552e56bc21294719b0bdd8140"
+        },
+        {
+          "path": "status.json",
+          "bytes": 165,
+          "sha256": "8b56ddc1b9616122a8736c083e34d50c62e596059e60ff5e66943822ab5586d5"
+        }
+      ],
+      "old_state": "user_migrated_host2735",
+      "remaining_live_pids": []
+    },
+    {
+      "logical": "M6/A3/traceB",
+      "old_parent": 1959482,
+      "old_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/cases/static-p1-m6-a3-traceb-b200-off-q4-node04-failover-v1.json",
+      "old_output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a3-traceb-b200-off-q4-node04-failover-v1",
+      "old_output_percent": 5.01,
+      "new_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A3_traceB.json",
+      "configuration_sha256": "d3bf8f0b09cb9d93eb48a39d4c74d4b6c3b6ab1e122645440138a986b86a57e7",
+      "code_commit": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+      "full_trace_preserved": true,
+      "science_fields_equal": true,
+      "approval": "manager_review_passed_waiting_user_progress_loss_authorization",
+      "before_stop_files": [
+        {
+          "path": "counter_windows.jsonl",
+          "bytes": 6330102,
+          "sha256": "3f06fc5b46ccc12b6c0a141bd75df37d4cb7482d5aa3720a6dc6b93837f5ffe4"
+        },
+        {
+          "path": "capabilities.jsonl",
+          "bytes": 37056,
+          "sha256": "aac217fc1a7d4056382139161925a48854a68fb3b5e1134a8afd0c078c34b71b"
+        },
+        {
+          "path": "run.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "case.json",
+          "bytes": 12391,
+          "sha256": "ea1f0f518e3159917ecd1a77a92bef5eef5cb92aa46871f53654393f9f2c2f32"
+        },
+        {
+          "path": "operator_windows.jsonl",
+          "bytes": 561799,
+          "sha256": "7aa8799bf30c9b9166eb44bafa7eccb432c29aedd4a61a46f59a7636fa07bf07"
+        },
+        {
+          "path": "requests.jsonl",
+          "bytes": 4613242,
+          "sha256": "26f73aab8e9e84bce145d7167aa4298ce4572c4cae7714b37e92bf944177c6a7"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 376,
+          "sha256": "ecedb608be19ea9c38d3df5ad6893dea90312401b13af4a2c5154382bcd17cbc"
+        },
+        {
+          "path": "memory_link_windows.jsonl",
+          "bytes": 93512089,
+          "sha256": "d0ca658db1b255e0b41f492f5ef7e03aa65c152b05534313ce9e40aa27b2ff6b"
+        },
+        {
+          "path": "dynamic_batch_windows.jsonl",
+          "bytes": 101906,
+          "sha256": "7e7200b16afa9a6cec05ed4449a87b5c6ef7edc8c1cb6971b9701ace932cd06a"
+        },
+        {
+          "path": "status.json",
+          "bytes": 166,
+          "sha256": "75d5700581509a93f66c5715655b545129506eecb5e030cf3b9b73af0b94f356"
+        }
+      ],
+      "progress_before_stop": {
+        "phase": "simulating",
+        "sim_time_s": 2815.856833473535,
+        "arrived_requests": 10102,
+        "succeeded_requests": 10100,
+        "produced_output_tokens": 802674,
+        "steps": 396663,
+        "event_counts": {
+          "capability": 96,
+          "request_arrival": 10102,
+          "step": 396663,
+          "operator": 396662,
+          "resource": 75466161,
+          "counter": 3173296,
+          "request_final": 10100
+        }
+      },
+      "user_authorized_termination": true,
+      "after_exit_files": [
+        {
+          "path": "counter_windows.jsonl",
+          "bytes": 6330102,
+          "sha256": "3f06fc5b46ccc12b6c0a141bd75df37d4cb7482d5aa3720a6dc6b93837f5ffe4"
+        },
+        {
+          "path": "capabilities.jsonl",
+          "bytes": 37056,
+          "sha256": "aac217fc1a7d4056382139161925a48854a68fb3b5e1134a8afd0c078c34b71b"
+        },
+        {
+          "path": "run.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "case.json",
+          "bytes": 12391,
+          "sha256": "ea1f0f518e3159917ecd1a77a92bef5eef5cb92aa46871f53654393f9f2c2f32"
+        },
+        {
+          "path": "operator_windows.jsonl",
+          "bytes": 561799,
+          "sha256": "7aa8799bf30c9b9166eb44bafa7eccb432c29aedd4a61a46f59a7636fa07bf07"
+        },
+        {
+          "path": "requests.jsonl",
+          "bytes": 4613242,
+          "sha256": "26f73aab8e9e84bce145d7167aa4298ce4572c4cae7714b37e92bf944177c6a7"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 376,
+          "sha256": "ecedb608be19ea9c38d3df5ad6893dea90312401b13af4a2c5154382bcd17cbc"
+        },
+        {
+          "path": "memory_link_windows.jsonl",
+          "bytes": 93512089,
+          "sha256": "d0ca658db1b255e0b41f492f5ef7e03aa65c152b05534313ce9e40aa27b2ff6b"
+        },
+        {
+          "path": "dynamic_batch_windows.jsonl",
+          "bytes": 101906,
+          "sha256": "7e7200b16afa9a6cec05ed4449a87b5c6ef7edc8c1cb6971b9701ace932cd06a"
+        },
+        {
+          "path": "status.json",
+          "bytes": 166,
+          "sha256": "75d5700581509a93f66c5715655b545129506eecb5e030cf3b9b73af0b94f356"
+        }
+      ],
+      "old_state": "user_migrated_host2735",
+      "remaining_live_pids": []
+    },
+    {
+      "logical": "M6/A3/traceA",
+      "old_parent": 2362369,
+      "old_case": "/home/kyb/HBFidea/m6_a3_clean_followup_v1/cases/tracea.json",
+      "old_output": "/home/kyb/HBFidea/m6_a3_clean_followup_v1/results/tracea",
+      "old_output_percent": 3.32,
+      "new_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A3_traceA.json",
+      "configuration_sha256": "f2201055b4ec607dc84e97f9befff334b3fa60cd499dd6ef9b18b5c0ad3edba5",
+      "code_commit": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+      "full_trace_preserved": true,
+      "science_fields_equal": true,
+      "approval": "manager_review_passed_waiting_user_progress_loss_authorization",
+      "before_stop_files": [
+        {
+          "path": "counter_windows.jsonl",
+          "bytes": 1704628,
+          "sha256": "49756580d4448b0e5e5e245a9cd859affa75a428fedb983c0eba91b250e0c6bc"
+        },
+        {
+          "path": "capabilities.jsonl",
+          "bytes": 37056,
+          "sha256": "aac217fc1a7d4056382139161925a48854a68fb3b5e1134a8afd0c078c34b71b"
+        },
+        {
+          "path": "run.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "case.json",
+          "bytes": 12454,
+          "sha256": "4d82a39830d811f7b0614bdc730b48c276986a609985b2558373b530d93da3d4"
+        },
+        {
+          "path": "operator_windows.jsonl",
+          "bytes": 114296,
+          "sha256": "90285176f82b8f73c87afd8f0f71a180672fa33ea0fe33082397655bba8acc86"
+        },
+        {
+          "path": "requests.jsonl",
+          "bytes": 789916,
+          "sha256": "9ab5b43c3725c7076739df2b07a441f2775398e3f07870bd6eb04741e1ced63c"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 371,
+          "sha256": "161f3143251f1dbadca0faedaa8ffcf1d36ea81afe2cec541e1ab11e75f2d31a"
+        },
+        {
+          "path": "memory_link_windows.jsonl",
+          "bytes": 19347123,
+          "sha256": "4b3f8f7e2f35f7a42141f38c51099149cee385aa06ef30c3f0a9f81cb42bb3bc"
+        },
+        {
+          "path": "dynamic_batch_windows.jsonl",
+          "bytes": 27704,
+          "sha256": "91fc4388cc8d813b6f18daceb55341068ca8a7fdc58bc973105e48517a33e06c"
+        },
+        {
+          "path": "status.json",
+          "bytes": 168,
+          "sha256": "4230bbbae4cdac29bf6506a390995edbf27cba5e3fdf6fc298353582233d8f4e"
+        }
+      ],
+      "progress_before_stop": {
+        "phase": "simulating",
+        "sim_time_s": 765.2832543256495,
+        "arrived_requests": 1717,
+        "succeeded_requests": 1708,
+        "produced_output_tokens": 623891,
+        "steps": 119404,
+        "event_counts": {
+          "capability": 96,
+          "request_arrival": 1717,
+          "step": 119404,
+          "operator": 119403,
+          "resource": 24828859,
+          "counter": 955224,
+          "request_final": 1708
+        }
+      },
+      "user_authorized_termination": true,
+      "after_exit_files": [
+        {
+          "path": "counter_windows.jsonl",
+          "bytes": 1704628,
+          "sha256": "49756580d4448b0e5e5e245a9cd859affa75a428fedb983c0eba91b250e0c6bc"
+        },
+        {
+          "path": "capabilities.jsonl",
+          "bytes": 37056,
+          "sha256": "aac217fc1a7d4056382139161925a48854a68fb3b5e1134a8afd0c078c34b71b"
+        },
+        {
+          "path": "run.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "case.json",
+          "bytes": 12454,
+          "sha256": "4d82a39830d811f7b0614bdc730b48c276986a609985b2558373b530d93da3d4"
+        },
+        {
+          "path": "operator_windows.jsonl",
+          "bytes": 114296,
+          "sha256": "90285176f82b8f73c87afd8f0f71a180672fa33ea0fe33082397655bba8acc86"
+        },
+        {
+          "path": "requests.jsonl",
+          "bytes": 789916,
+          "sha256": "9ab5b43c3725c7076739df2b07a441f2775398e3f07870bd6eb04741e1ced63c"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 371,
+          "sha256": "1ee8186dcd64e522abab9730fbd2b6397e497075ed82f9bbc09bc65340fdb573"
+        },
+        {
+          "path": "memory_link_windows.jsonl",
+          "bytes": 19347123,
+          "sha256": "4b3f8f7e2f35f7a42141f38c51099149cee385aa06ef30c3f0a9f81cb42bb3bc"
+        },
+        {
+          "path": "dynamic_batch_windows.jsonl",
+          "bytes": 27704,
+          "sha256": "91fc4388cc8d813b6f18daceb55341068ca8a7fdc58bc973105e48517a33e06c"
+        },
+        {
+          "path": "status.json",
+          "bytes": 168,
+          "sha256": "4230bbbae4cdac29bf6506a390995edbf27cba5e3fdf6fc298353582233d8f4e"
+        }
+      ],
+      "old_state": "user_migrated_host2735",
+      "remaining_live_pids": []
+    },
+    {
+      "logical": "M6/A1/traceB",
+      "old_parent": 2405848,
+      "old_case": "/home/kyb/HBFidea/m6_a1_parallel_native_v1/cases/traceb.json",
+      "old_output": "/home/kyb/HBFidea/m6_a1_parallel_native_v1/results/traceb",
+      "old_output_percent": 2.5,
+      "new_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_traceB.json",
+      "configuration_sha256": "373717fa9b90ba521e54bac7248fd3d406517a8ad5480c78aedbe838ce040dbd",
+      "code_commit": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+      "full_trace_preserved": true,
+      "science_fields_equal": true,
+      "approval": "manager_review_passed_waiting_user_progress_loss_authorization",
+      "before_stop_files": [
+        {
+          "path": "counter_windows.jsonl",
+          "bytes": 2635532,
+          "sha256": "51db5e38966551a7f19982e4dde1d20f0391dabde6be377ce909e39d8ac07af8"
+        },
+        {
+          "path": "capabilities.jsonl",
+          "bytes": 35624,
+          "sha256": "510ec12bb3a83a9fb5ea84e2af5a31c5848860337dae0bb7ea97506351b3f9a0"
+        },
+        {
+          "path": "run.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "case.json",
+          "bytes": 13344,
+          "sha256": "f1926a2a6d37a6ff5daaa1b738c82c0ca01b9533b4838d9e5992f67952446f16"
+        },
+        {
+          "path": "operator_windows.jsonl",
+          "bytes": 230667,
+          "sha256": "46f7301610d939c1f28627b8d087d734a985223118420a31ba3747906a97ee14"
+        },
+        {
+          "path": "requests.jsonl",
+          "bytes": 2194497,
+          "sha256": "2d0178c34ef6960a7d753f3f61e7bbe5e920b1efaca7e25560409f25e893c000"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 373,
+          "sha256": "a718d2b6f71fb371d7aab478b2f0bffc6c29aef82e86185e2641938383f442dc"
+        },
+        {
+          "path": "memory_link_windows.jsonl",
+          "bytes": 40040105,
+          "sha256": "8a52b677e419367fe90182a0dc0199647d85db2a05fb646608caeab6b8584233"
+        },
+        {
+          "path": "dynamic_batch_windows.jsonl",
+          "bytes": 42767,
+          "sha256": "92a30f3d3707e970642d6f2a37f46cca2265b6b6f05ec4c396874da0fbdd22f8"
+        },
+        {
+          "path": "status.json",
+          "bytes": 173,
+          "sha256": "d5c307b3e2f855c40f2d5635f7f8f425b156596fdb55ea14214dbde2715f2712"
+        }
+      ],
+      "progress_before_stop": {
+        "phase": "simulating",
+        "sim_time_s": 1189.3134260114412,
+        "arrived_requests": 4814,
+        "succeeded_requests": 4813,
+        "produced_output_tokens": 400521,
+        "steps": 158766,
+        "event_counts": {
+          "capability": 96,
+          "request_arrival": 4814,
+          "step": 158766,
+          "operator": 158765,
+          "resource": 32068621,
+          "counter": 1270120,
+          "request_final": 4813
+        }
+      },
+      "user_authorized_termination": true,
+      "after_exit_files": [
+        {
+          "path": "counter_windows.jsonl",
+          "bytes": 2657987,
+          "sha256": "6f4fb65ea9eea799a18565248af47df4e518f531988fec0d255568da5ccb54c3"
+        },
+        {
+          "path": "capabilities.jsonl",
+          "bytes": 35624,
+          "sha256": "510ec12bb3a83a9fb5ea84e2af5a31c5848860337dae0bb7ea97506351b3f9a0"
+        },
+        {
+          "path": "error.txt",
+          "bytes": 2400,
+          "sha256": "4a0c28e594a3e8fb69e1e8ed6ef413c5e0d72dd97e0c3a62517d5054b97892cc"
+        },
+        {
+          "path": "run.log",
+          "bytes": 186,
+          "sha256": "8f0215578c086782a8a33f71bf6e9543198fb92825befe43d9c4ebf745ddd52c"
+        },
+        {
+          "path": "summary.json",
+          "bytes": 1501,
+          "sha256": "8a35d00a721c24e409d0a6dc721a41faf88033ad08fd6d39bf37706cf3387abb"
+        },
+        {
+          "path": "case.json",
+          "bytes": 13344,
+          "sha256": "f1926a2a6d37a6ff5daaa1b738c82c0ca01b9533b4838d9e5992f67952446f16"
+        },
+        {
+          "path": "operator_windows.jsonl",
+          "bytes": 232724,
+          "sha256": "5ccb126a6e1684d703dd0d9dff7f978e1cfcc094973526984852efb87cc76113"
+        },
+        {
+          "path": "requests.jsonl",
+          "bytes": 2194967,
+          "sha256": "ab8a97502e88df40e53e8ac6882d2a7566777e11e52f5574fab1fe94ff134617"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 373,
+          "sha256": "a718d2b6f71fb371d7aab478b2f0bffc6c29aef82e86185e2641938383f442dc"
+        },
+        {
+          "path": "memory_link_windows.jsonl",
+          "bytes": 40389660,
+          "sha256": "6b4e088f219637db48549676976b3ace7246ad073c6ab824949d8d76607b212a"
+        },
+        {
+          "path": "dynamic_batch_windows.jsonl",
+          "bytes": 43131,
+          "sha256": "2e49f69b991e279015cacc00044fe69a429edbcb4d6916cede0e1d48f11057d5"
+        },
+        {
+          "path": "status.json",
+          "bytes": 191,
+          "sha256": "a4d634aa5fb3d6cdddc2499c2795f6af3acc7061062756126908b80e19221139"
+        }
+      ],
+      "old_state": "user_migrated_host2735",
+      "remaining_live_pids": []
+    },
+    {
+      "logical": "M6/A1/thinking",
+      "old_parent": 2405850,
+      "old_case": "/home/kyb/HBFidea/m6_a1_parallel_native_v1/cases/thinking.json",
+      "old_output": "/home/kyb/HBFidea/m6_a1_parallel_native_v1/results/thinking",
+      "old_output_percent": 4.23,
+      "new_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_thinking.json",
+      "configuration_sha256": "5c2072dc3ae05a9becc9a1656e09072f7bcdb329eb9d3bbca18a3efadcb44820",
+      "code_commit": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+      "full_trace_preserved": true,
+      "science_fields_equal": true,
+      "approval": "manager_review_passed_waiting_user_progress_loss_authorization",
+      "before_stop_files": [
+        {
+          "path": "counter_windows.jsonl",
+          "bytes": 1205989,
+          "sha256": "3e77141ba70d7199295d2c774e5cc80ad94ee46f8df383354b708a496d6ea755"
+        },
+        {
+          "path": "capabilities.jsonl",
+          "bytes": 35624,
+          "sha256": "510ec12bb3a83a9fb5ea84e2af5a31c5848860337dae0bb7ea97506351b3f9a0"
+        },
+        {
+          "path": "run.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "case.json",
+          "bytes": 13404,
+          "sha256": "0f01bbd6a4624cfdbbe1dd4087ff363a1db47b13ce4cd926d453b5ea7b227324"
+        },
+        {
+          "path": "operator_windows.jsonl",
+          "bytes": 71774,
+          "sha256": "b37cfacce327b69258cc2f7a746a82cf8ab0f33a09aa3549e779111bcc973479"
+        },
+        {
+          "path": "requests.jsonl",
+          "bytes": 253340,
+          "sha256": "ddc1e96fa233251c2337e092dd619b0b4fb2d46a38f99088e7127560d02b1c1e"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 362,
+          "sha256": "35d4c05bcdecbb66e200ae2b850e9a093949ff8b1a1646bd63780ac5ee97ab80"
+        },
+        {
+          "path": "memory_link_windows.jsonl",
+          "bytes": 12406317,
+          "sha256": "3886cd9b83137783bb4569939197efe4763ef09e65eb5a7f0b7b33a9f5ad8184"
+        },
+        {
+          "path": "dynamic_batch_windows.jsonl",
+          "bytes": 19974,
+          "sha256": "98a68959bc875f1214d78791545335841cb0aca74ef39e1b0373ba0645f22d37"
+        },
+        {
+          "path": "status.json",
+          "bytes": 175,
+          "sha256": "97582e87541c446d8012bd553ca087a5881b51620e305be060606e560f7769b7"
+        }
+      ],
+      "progress_before_stop": {
+        "phase": "simulating",
+        "sim_time_s": 542.6573786210864,
+        "arrived_requests": 2492,
+        "succeeded_requests": 551,
+        "produced_output_tokens": 1700362,
+        "steps": 6699,
+        "event_counts": {
+          "capability": 96,
+          "request_arrival": 2492,
+          "step": 6699,
+          "operator": 6698,
+          "resource": 1556128,
+          "counter": 53584,
+          "request_final": 551
+        }
+      },
+      "user_authorized_termination": true,
+      "after_exit_files": [
+        {
+          "path": "counter_windows.jsonl",
+          "bytes": 1228419,
+          "sha256": "3eb89fc425986a5c399cd0688f40e7f5c800c0bb302cc461328e42f7d44ac9ca"
+        },
+        {
+          "path": "capabilities.jsonl",
+          "bytes": 35624,
+          "sha256": "510ec12bb3a83a9fb5ea84e2af5a31c5848860337dae0bb7ea97506351b3f9a0"
+        },
+        {
+          "path": "error.txt",
+          "bytes": 2411,
+          "sha256": "7d66545e981dbbe75f98438cb4dde56886f1358c1efc04811bc71614082e2f67"
+        },
+        {
+          "path": "run.log",
+          "bytes": 188,
+          "sha256": "72eeea463a2bab29ee236d0c8e8c2879a8954bca6692b096780cfbc1c2113660"
+        },
+        {
+          "path": "summary.json",
+          "bytes": 1495,
+          "sha256": "d5d7e7a038005f23bc41cf4de4aa1e4cd934da4c643e4e39c1792911b453a59e"
+        },
+        {
+          "path": "case.json",
+          "bytes": 13404,
+          "sha256": "0f01bbd6a4624cfdbbe1dd4087ff363a1db47b13ce4cd926d453b5ea7b227324"
+        },
+        {
+          "path": "operator_windows.jsonl",
+          "bytes": 73139,
+          "sha256": "5a035172765d34ac8cf71050b879ba3f55b9770921e409948f7177f5128cd41f"
+        },
+        {
+          "path": "requests.jsonl",
+          "bytes": 254268,
+          "sha256": "e10b2cd594f0c2f0aaa3041ea53fc5608431eee7809a06e4ba42ee49fd766103"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 362,
+          "sha256": "35d4c05bcdecbb66e200ae2b850e9a093949ff8b1a1646bd63780ac5ee97ab80"
+        },
+        {
+          "path": "memory_link_windows.jsonl",
+          "bytes": 12639061,
+          "sha256": "2010bbb0510931bd858524e3c71ad4d3b3f9a55b2a91dba9c1ecc4eb4a1e6b20"
+        },
+        {
+          "path": "dynamic_batch_windows.jsonl",
+          "bytes": 20343,
+          "sha256": "0b89880e35ab4018669f6d12b2c1fb5fcd81f255eeb3fb9ab5b79095c9ae45f6"
+        },
+        {
+          "path": "status.json",
+          "bytes": 193,
+          "sha256": "cc39f10e14e90a537adfe9e698d678f868bce67f799eac83bc973ec778b811a0"
+        }
+      ],
+      "old_state": "user_migrated_host2735",
+      "remaining_live_pids": []
+    },
+    {
+      "logical": "M6/A1/coder",
+      "new_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_coder.json",
+      "code_commit": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+      "configuration_sha256": "36ed6128a95430f8a1efe343b34ea699238034899c17a33c4ef802bee5003ead",
+      "science_fields_equal": true,
+      "full_trace_preserved": true
+    },
+    {
+      "logical": "M6/A3/thinking",
+      "new_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A3_thinking.json",
+      "code_commit": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+      "configuration_sha256": "92d865381f2662322b90f2a37434180724361d7277376e3db4c036f3453968b6",
+      "science_fields_equal": true,
+      "full_trace_preserved": true
+    }
+  ],
+  "code_commit": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+  "science_evidence": [
+    "/home/kyb/HBFidea/diagnostics/m6_native_forms_20261001/a1_final_gate.json",
+    "/home/kyb/HBFidea/diagnostics/m6_native_forms_20261001/a3_final_gate.json"
+  ],
+  "old_output_backup": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host2735_migration_20261001T064358Z"
+}

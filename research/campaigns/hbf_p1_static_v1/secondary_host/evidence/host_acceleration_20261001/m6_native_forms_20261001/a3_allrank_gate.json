@@ -1,0 +1,60 @@
+{
+  "schema": "tokensimhbf-exact-science-gate-v1",
+  "baseline": "/home/kyb/HBFidea/diagnostics/m6_native_forms_20261001/a3_result",
+  "candidate": "/home/kyb/HBFidea/diagnostics/m6_native_forms_20261001/a3_allrank_result",
+  "rtol": 1e-10,
+  "atol": 1e-11,
+  "execution_only_ignored_keys": [
+    "resource_wave_busy_fallbacks",
+    "resource_wave_template_hits",
+    "resource_wave_template_misses"
+  ],
+  "checks": {
+    "case_science": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    },
+    "requests.jsonl": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    },
+    "dynamic_batch_windows.jsonl": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    },
+    "operator_windows.jsonl": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    },
+    "memory_link_windows.jsonl": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    },
+    "counter_windows.jsonl": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    },
+    "capabilities.jsonl": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    },
+    "summary_science": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    }
+  },
+  "wall_time": {
+    "baseline_s": 166.09355030185543,
+    "candidate_s": 128.0471192060504,
+    "speedup": 1.2971283643998395
+  },
+  "science_equivalent": true
+}
