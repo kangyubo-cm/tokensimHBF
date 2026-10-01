@@ -1,0 +1,23 @@
+{
+  "targets": [
+    {
+      "pid": 2407187,
+      "output": "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/thinking",
+      "code_commit": "8205615a9b431a250e9d82a127e2dcab046a4073",
+      "logical_case": "M5/A3/thinking",
+      "measured_step_ratio": 1.3544253225002865
+    },
+    {
+      "pid": 4076832,
+      "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-tracea",
+      "code_commit": "eb764a3d74652ce9683a6c07f328b7de91652364",
+      "logical_case": "M7/A3/traceA",
+      "measured_step_ratio": 1.3508528131796438
+    }
+  ],
+  "benchmark": "/home/kyb/HBFidea/diagnostics/live_physical_pool_ab_20261001/progress.json",
+  "other_cases_restored": true,
+  "host_affinity_only": true,
+  "future_approved_memory_cases_use_real_physical_pool": true,
+  "reason": "avoid independent TP cases all pinned to the same first eight physical cores; no GPU/science change"
+}

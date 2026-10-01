@@ -1,0 +1,60 @@
+{
+  "schema": "tokensimhbf-exact-science-gate-v1",
+  "baseline": "/home/kyb/HBFidea/diagnostics/m78_memory_upgrade_20261001/M7_A1_reference_result",
+  "candidate": "/home/kyb/HBFidea/diagnostics/m78_memory_upgrade_20261001/M7_A1_candidate_result",
+  "rtol": 1e-10,
+  "atol": 1e-11,
+  "execution_only_ignored_keys": [
+    "resource_wave_busy_fallbacks",
+    "resource_wave_template_hits",
+    "resource_wave_template_misses"
+  ],
+  "checks": {
+    "case_science": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    },
+    "requests.jsonl": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    },
+    "dynamic_batch_windows.jsonl": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    },
+    "operator_windows.jsonl": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    },
+    "memory_link_windows.jsonl": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    },
+    "counter_windows.jsonl": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    },
+    "capabilities.jsonl": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    },
+    "summary_science": {
+      "match": true,
+      "difference_count_shown": 0,
+      "differences": []
+    }
+  },
+  "wall_time": {
+    "baseline_s": 17.563298407942057,
+    "candidate_s": 19.22591208596714,
+    "speedup": 0.9135222469243156
+  },
+  "science_equivalent": true
+}

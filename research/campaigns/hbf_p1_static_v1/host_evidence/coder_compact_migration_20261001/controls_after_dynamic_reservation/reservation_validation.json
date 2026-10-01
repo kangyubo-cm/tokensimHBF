@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "scenarios": [
+    "young_bound",
+    "full_input_mature",
+    "peak_growth",
+    "peak_retention",
+    "stale_progress",
+    "old_version_no_shrink",
+    "48GiB_floor"
+  ],
+  "full_input_maturity_seconds": 300,
+  "peak_margin": 1.5,
+  "initial_verified_M5_M6_gib": 16
+}
