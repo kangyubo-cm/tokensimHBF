@@ -183,6 +183,19 @@ def main(args: argparse.Namespace, campaign_event_sink=None):
         from TokenSim.hardware.rank_processes import RankProcesses
         dp_rank=int(os.environ["TOKENSIM_HOST_DP_REPLICA"])
         cpus=[int(v) for v in os.environ["TOKENSIM_HOST_EXECUTOR_CPUS"].split(",")]
+        if os.environ.get("TOKENSIM_M5_HOST_PRIVATE_TEMPLATES","0")=="1":
+            import copy
+            shared=engine.idle_wave_template_pool
+            if shared is not None:
+                for worker in engine.workers:
+                    fabric=worker.memory_system.fabric
+                    private=copy.copy(shared)
+                    private._items=shared._items.copy()
+                    private._structure_ids=shared._structure_ids.copy()
+                    fabric._shared_idle_template_pool=private
+                # A template pool is host memoization, never a GPU resource.
+                # Each rank still executes the unchanged finite timing model.
+                engine.idle_wave_template_pool=None
         host_rank_executor=RankProcesses(engine,ranks=[w.global_rank for w in engine.workers if w.dp_rank==dp_rank],cpus=cpus)
 
     if latency_backend_type == "hbf_service":

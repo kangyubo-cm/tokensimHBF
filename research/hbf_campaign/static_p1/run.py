@@ -39,6 +39,7 @@ def configure_cpu_acceleration(case, repo):
             if len(cpus)!=4 or len(set(cpus))!=4:raise ValueError('M5 needs four host CPUs per TP4 group')
             os.environ['TOKENSIM_HOST_EXECUTOR_CPUS']=','.join(str(v) for v in cpus)
             os.environ['TOKENSIM_HOST_DP_REPLICA']=str(dp_rank)
+            os.environ['TOKENSIM_M5_HOST_PRIVATE_TEMPLATES']='1' if rank.get('private_host_template_memos',False) else '0'
         return True, exact
     acceleration=case['runtime'].get('cpu_acceleration',{})
     enabled=bool(acceleration.get('enabled',False))
