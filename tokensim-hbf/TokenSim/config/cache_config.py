@@ -189,6 +189,20 @@ class CacheConfig:
         self.weight_tier = device.tier_for("weights")
         self.kv_tier = device.tier_for("kv_cache")
         self.linear_state_tier = device.tier_for("linear_state")
+        # Recurrent-model campaign devices may describe SSD/HBF as the
+        # persistent weight backing tier.  When the complete static per-rank
+        # model fits in primary HBM, serving keeps it resident there and only
+        # dynamic KV/state competes for the remaining HBM.  Reflect that
+        # effective residency in admission capacity as well as in the memory
+        # system, otherwise the scheduler overcommits HBM by model_param_size.
+        self.static_model_resident_in_primary = bool(
+            model.has_linear_attention
+            and self.weight_tier != PRIMARY_TIER
+            and self.kv_tier == PRIMARY_TIER
+            and capacity > self.model_param_size + self.block_token_bytes * self.block_size
+        )
+        if self.static_model_resident_in_primary:
+            self.weight_tier = PRIMARY_TIER
         if model.has_linear_attention and self.linear_state_tier != self.kv_tier:
             raise ConfigurationError(
                 "distinct linear_state and kv_cache tiers require a separate state allocator"
@@ -284,6 +298,7 @@ class CacheConfig:
             "reserved_bytes": self.reserved_bytes,
             "usable_memory_bytes": self.usable_memory_bytes,
             "weight_tier": self.weight_tier,
+            "static_model_resident_in_primary": self.static_model_resident_in_primary,
             "kv_tier": self.kv_tier,
             "linear_state_tier": self.linear_state_tier,
             "kv_capacity_bytes": self.kv_capacity_bytes,
