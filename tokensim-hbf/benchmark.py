@@ -181,8 +181,6 @@ def main(args: argparse.Namespace, campaign_event_sink=None):
     rank_processes = None
     if os.environ.get("TOKENSIM_M6_A1_RANK_PROCESSES", "0") == "1":
         from TokenSim.hardware.rank_processes import RankProcesses
-        if engine.idle_wave_template_pool is not None:
-            raise ConfigurationError("M6 A1 all-rank executor requires no shared idle-wave pool")
         cpu_text = os.environ.get("TOKENSIM_HOST_EXECUTOR_CPUS", "")
         cpus = [int(x) for x in cpu_text.split(",") if x.strip()]
         if not cpus:

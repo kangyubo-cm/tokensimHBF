@@ -25,8 +25,8 @@ def configure_cpu_acceleration(case, repo):
             TOKENSIM_M6_NATIVE_CACHE='1',TOKENSIM_NATIVE_FABRIC_SCHED='1',
             TOKENSIM_M6_A1_RANK_PROCESSES='0',
         )
-        if kind=='m6_a1_tp8_allrank_v1':
-            if case['architecture']['id']!='A1' or case['model'].get('tp')!=8 or case['model'].get('dp')!=1:
+        if kind in {'m6_a1_tp8_allrank_v1','m6_tp8_allrank_v2'}:
+            if case['architecture']['id'] not in {'A1','A3'} or (kind=='m6_a1_tp8_allrank_v1' and case['architecture']['id']!='A1') or case['model'].get('tp')!=8 or case['model'].get('dp')!=1:
                 raise ValueError('M6 A1 all-rank executor requires A1 TP8 DP1')
             rank_src=repo/'tokensim-hbf/TokenSim/hardware/rank_processes.py'
             bench_src=repo/'tokensim-hbf/benchmark.py'
