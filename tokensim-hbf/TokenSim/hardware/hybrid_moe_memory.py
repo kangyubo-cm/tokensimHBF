@@ -784,7 +784,8 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                 "pp_rule": component.pp_partition,
                 "layer_indices": list(component.layer_indices),
                 "backing_tier": self.backing_tier,
-                "cache_tier": ("hbm_staging_only" if self.profile.mode == "hbm_ssd"
+                "cache_tier": ("hbm_pinned" if self.pin_model_weights_in_hbm
+                               else "hbm_staging_only" if self.profile.mode == "hbm_ssd"
                                and component.access_pattern == "token_embedding"
                                else "hbm_cache" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"}
                                else "controller_sram"),
@@ -794,7 +795,9 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                     if component.access_pattern == "routed_expert"
                     else self.profile.weight_tile_bytes
                 ),
-                "live_interval": "model_service_lifetime; tiles resident only while cache retains them",
+                "live_interval": ("model_service_lifetime; pinned in HBM"
+                                  if self.pin_model_weights_in_hbm
+                                  else "model_service_lifetime; tiles resident only while cache retains them"),
                 "dirty_writeback": "never_read_only",
                 "access_pattern": component.access_pattern,
                 "access_stage": component.access_stage,

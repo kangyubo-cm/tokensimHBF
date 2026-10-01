@@ -324,6 +324,38 @@ class HbfSramMemorySystem:
             (2 * model.hidden_size + max(linear_temporaries, ffn_temporaries))
             * dtype_bytes(model.activation_dtype)
         )
+
+        # Real serving keeps the static model resident in HBM whenever the
+        # per-rank model fits.  The backing tier remains the persistent source
+        # for tensors that do not fit, but a resident model must not be
+        # re-fetched from SSD/HBF on the decode critical path.  Reserve the
+        # resident bytes outside the evictable KV/state LRU so dynamic objects
+        # cannot evict weights or the embedding table.
+        self.model_resident_bytes = sum(
+            int(round(component.rank_stored_bytes(tensor_parallel_size, pipeline_parallel_size)))
+            for component in model.weight_components
+        )
+        self.pinned_model_bytes_per_stack = [0] * profile.stacks
+        self.pin_model_weights_in_hbm = False
+        if (profile.mode in {"h3_hbm_hbf", "hbm_ssd"}
+                and model.linear_attention is not None and self.model_resident_bytes):
+            base, remainder = divmod(self.model_resident_bytes, profile.stacks)
+            candidate = [base + int(stack < remainder) for stack in range(profile.stacks)]
+            staging = profile.staging_reserved_bytes_per_stack if profile.mode == "hbm_ssd" else 0
+            one_token_workspace = math.ceil(
+                self.activation_workspace_bytes_per_token / profile.stacks
+            )
+            # Keep one ordinary cache object of slack so a configuration that
+            # merely squeezes the static model into HBM does not silently make
+            # the dynamic state/KV path infeasible.
+            minimum_dynamic_slack = staging + one_token_workspace + profile.weight_tile_bytes
+            if all(candidate[stack] + minimum_dynamic_slack <= self.near_bytes_per_stack
+                   for stack in range(profile.stacks)):
+                self.pin_model_weights_in_hbm = True
+                self.pinned_model_bytes_per_stack = candidate
+                for stack, cache in enumerate(self.caches):
+                    cache.capacity_bytes -= candidate[stack]
+
         self.weight_tiles = self._weight_tiles()
         self.output_tiles = self._output_tiles()
         self.embedding_row_bytes = math.ceil(model.hidden_size * dtype_bytes(model.module_dtype("embedding")))
@@ -338,6 +370,9 @@ class HbfSramMemorySystem:
             "exposed_stall_s": 0.0, "workspace_peak_bytes_per_stack": 0,
             "internal_token_tiles": 0, "steps": 0,
             "synthetic_embedding_unique_rows": 0,
+            "model_pinned_bytes": self.model_resident_bytes if self.pin_model_weights_in_hbm else 0,
+            "pinned_weight_read_bytes": 0,
+            "pinned_embedding_read_bytes": 0,
             "prefix_snapshot_write_bytes": 0,
             "prefix_snapshot_padding_write_bytes": 0,
             "prefix_snapshot_read_bytes": 0,
@@ -420,7 +455,8 @@ class HbfSramMemorySystem:
         stacks = range(len(self.caches)) if changed_stack is None else (changed_stack,)
         for stack in stacks:
             cache = self.caches[stack]
-            occupied = cache.occupancy_bytes + self._current_workspace_bytes_per_stack
+            occupied = (self.pinned_model_bytes_per_stack[stack]
+                        + cache.occupancy_bytes + self._current_workspace_bytes_per_stack)
             if occupied > self.near_bytes_per_stack:
                 raise WorkspaceInfeasibleError(
                     f"stack {stack} near occupancy {occupied} B exceeds {self.near_bytes_per_stack} B"
@@ -820,8 +856,11 @@ class HbfSramMemorySystem:
         remaining_per_stack = (
             p.controller_sram_bytes_per_stack - p.staging_reserved_bytes_per_stack - p.weight_tile_bytes
             if p.mode == "hbf_sram" else
-            self.near_bytes_per_stack - p.staging_reserved_bytes_per_stack - p.weight_tile_bytes
-            if p.mode == "hbm_ssd" else self.near_bytes_per_stack - p.weight_tile_bytes
+            min(self.near_bytes_per_stack - self.pinned_model_bytes_per_stack[stack]
+                for stack in range(p.stacks)) - p.staging_reserved_bytes_per_stack - p.weight_tile_bytes
+            if p.mode == "hbm_ssd" else
+            min(self.near_bytes_per_stack - self.pinned_model_bytes_per_stack[stack]
+                for stack in range(p.stacks)) - p.weight_tile_bytes
         )
         remaining_per_stack -= (self._extra_workspace_bytes_per_stack
                                 + self.dequant_workspace_bytes_per_stack)
@@ -878,6 +917,9 @@ class HbfSramMemorySystem:
         self, members: list[tuple[Any, int, int]], ready_s: float
     ) -> tuple[float, int]:
         accesses, local_logical = self._embedding_accesses(members)
+        if self.pin_model_weights_in_hbm:
+            self.stats["pinned_embedding_read_bytes"] += local_logical
+            return ready_s, local_logical
         if not accesses:
             return ready_s, local_logical
         transfers = self.fabric.transfer_many([
@@ -956,6 +998,9 @@ class HbfSramMemorySystem:
                 stats["logical_weight_read_bytes"] += bytes_
             if count_weights and tensor_class == "expert_weights":
                 stats["logical_expert_weight_read_bytes"] += bytes_
+            if count_weights and self.pin_model_weights_in_hbm:
+                stats["pinned_weight_read_bytes"] += bytes_
+                continue
             cache = self.caches[stack]
             if cache.touch(key):
                 stats["cache_hits"] += 1
@@ -1124,6 +1169,7 @@ class HbfSramMemorySystem:
         writeback-free units starting on an idle fabric is aggregated.
         """
         if (self._compiled_waves is not None and self._service_packets is None and self._periodic_enabled
+                and not self.pin_model_weights_in_hbm
                 and self.fabric.lazy and self.fabric.static_queue0
                 and self.fabric._journal is None and self.fabric.idle_at(cursor)
                 and all(cache.on_entry_change is None for cache in self.caches)):
@@ -1148,6 +1194,7 @@ class HbfSramMemorySystem:
             return cursor
         phases = None
         if (self._cpu_kernels is not None and len(units) >= 4
+                and not self.pin_model_weights_in_hbm
                 and all(cache.on_entry_change is None for cache in self.caches)):
             phases = self._cpu_kernels.cache_phases(self, units, count_weights)
             self._cpu_cache_batches += 1
@@ -1189,11 +1236,14 @@ class HbfSramMemorySystem:
         )
         workspace += (self._extra_workspace_bytes_per_stack
                       + self.dequant_workspace_bytes_per_stack)
-        cache_capacity = self.near_bytes_per_stack - workspace
-        if cache_capacity < p.weight_tile_bytes:
+        cache_capacities = [
+            self.near_bytes_per_stack - self.pinned_model_bytes_per_stack[stack] - workspace
+            for stack in range(p.stacks)
+        ]
+        if min(cache_capacities) < p.weight_tile_bytes:
             raise WorkspaceInfeasibleError(
-                f"token tile {token_count} needs {workspace} B/stack workspace, "
-                f"leaving {cache_capacity} B for {p.weight_tile_bytes} B weight tile "
+                f"token tile {token_count} needs {workspace} B/stack workspace plus pinned model, "
+                f"leaving min {min(cache_capacities)} B for {p.weight_tile_bytes} B cache object "
                 f"in {p.mode}"
             )
         self.stats["workspace_peak_bytes_per_stack"] = max(
@@ -1202,7 +1252,7 @@ class HbfSramMemorySystem:
         self._current_workspace_bytes_per_stack = workspace
         cursor = ready_s
         for stack, cache in enumerate(self.caches):
-            cursor = self._writeback(stack, cache.shrink(cache_capacity), cursor)
+            cursor = self._writeback(stack, cache.shrink(cache_capacities[stack]), cursor)
         self._record_near_occupancy()
         return cursor
 
@@ -1335,8 +1385,9 @@ class HbfSramMemorySystem:
             })
         if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"}:
             hbm_occupancies = [
-                cache.occupancy_bytes + self._current_workspace_bytes_per_stack
-                for cache in self.caches
+                self.pinned_model_bytes_per_stack[stack]
+                + cache.occupancy_bytes + self._current_workspace_bytes_per_stack
+                for stack, cache in enumerate(self.caches)
             ]
             resource_events.append({
                 "resource": "hbm_cache:all_stacks", "resource_kind": "hbm_cache",
@@ -1432,6 +1483,8 @@ class HbfSramMemorySystem:
             ),
             "cache_occupancy_bytes_per_stack": [cache.occupancy_bytes for cache in self.caches],
             "cache_peak_bytes_per_stack": [cache.peak_bytes for cache in self.caches],
+            "pinned_model_bytes_per_stack": list(self.pinned_model_bytes_per_stack),
+            "model_weight_residency": ("hbm_pinned" if self.pin_model_weights_in_hbm else "backing_cached"),
             "near_occupancy_peak_bytes_per_stack": list(self.near_occupancy_peak_bytes_per_stack),
             "near_cache_tier": "hbm" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"} else "controller_sram",
             "controller_sram_reserved_bytes_per_stack": (
@@ -1491,8 +1544,9 @@ class HbfSramMemorySystem:
                 "pp_rule": component.pp_partition,
                 "backing_tier": self.backing_tier,
                 "cache_tier": (
-                    ("hbm_staging_only" if self.profile.mode == "hbm_ssd"
-                     else "controller_sram_staging_only")
+                    "hbm_pinned" if self.pin_model_weights_in_hbm
+                    else ("hbm_staging_only" if self.profile.mode == "hbm_ssd"
+                          else "controller_sram_staging_only")
                     if component.access_pattern == "token_embedding"
                     else "hbm_cache" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"}
                     else "controller_sram_per_stack"
@@ -1504,7 +1558,9 @@ class HbfSramMemorySystem:
                     self.embedding_row_bytes if component.access_pattern == "token_embedding"
                     else min(self.profile.weight_tile_bytes, component.global_stored_bytes)
                 ),
-                "live_interval": "service_lifetime; tile only during current layer/output access",
+                "live_interval": ("model_service_lifetime; pinned in HBM"
+                                  if self.pin_model_weights_in_hbm
+                                  else "service_lifetime; tile only during current layer/output access"),
                 "dirty_writeback": "never_read_only",
                 "access_pattern": component.access_pattern,
                 "source_id": component.source_id,
