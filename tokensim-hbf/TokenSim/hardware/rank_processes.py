@@ -29,7 +29,12 @@ def _inspect(memory,rank,include_entries=True):
 class _PoolProxy:
     __slots__=('pipe','rank','step','local')
     def __init__(self,pipe,rank):
-        self.pipe=pipe;self.rank=rank;self.step=-1;self.local={}
+        self.pipe=pipe;self.rank=rank;self.step=-1
+        if os.environ.get("TOKENSIM_HOST_TEMPLATE_STORE", "disk") == "memory":
+            self.local={}
+        else:
+            from TokenSim.hardware.host_template_store import HostTemplateStore
+            self.local=HostTemplateStore()
     def begin(self,step):
         self.step=step;self.pipe.send(('begin',step))
     def get(self,structure_id,key):
@@ -162,6 +167,8 @@ def _child(memory,rank,pipe,pool_pipe,cpu,parent_pid):
         except (BrokenPipeError,EOFError):pass
     finally:
         pipe.close()
+        if pool_proxy is not None and hasattr(pool_proxy.local, "close"):
+            pool_proxy.local.close()
         if pool_pipe is not None:
             try:pool_pipe.close()
             except Exception:pass
