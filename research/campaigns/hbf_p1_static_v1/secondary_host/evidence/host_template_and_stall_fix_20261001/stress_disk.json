@@ -1,0 +1,12 @@
+{
+  "kind": "disk",
+  "templates_retained": 4000,
+  "host_traced_current_bytes": 3641568,
+  "host_traced_peak_bytes": 3719085,
+  "resident_limit_bytes": 4194304,
+  "resident_estimated_bytes": 3593053,
+  "spills": 3876,
+  "wall_s": 50.02421244396828,
+  "historical_values_bit_identical": true,
+  "peak_rss_kib": 60216
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "memory",
+  "templates_retained": 4000,
+  "host_traced_current_bytes": 103550906,
+  "host_traced_peak_bytes": 103558462,
+  "resident_limit_bytes": null,
+  "resident_estimated_bytes": null,
+  "spills": 0,
+  "wall_s": 9.438655141042545,
+  "historical_values_bit_identical": true,
+  "peak_rss_kib": 161256
+}
