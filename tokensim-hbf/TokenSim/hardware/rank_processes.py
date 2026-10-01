@@ -31,6 +31,37 @@ def _inspect(memory,rank,include_entries=True):
             'cpu':{k:getattr(memory,k) for k in ['_cpu_cache_batches','_cpu_kv_batches','_compiled_wave_hits','_compiled_wave_misses']},
             'pid':os.getpid(),'threads':int(next(l.split()[1] for l in open('/proc/self/status') if l.startswith('Threads:')))}
 
+class _RecordingPool:
+    def __init__(self, fabric, pool):
+        self.fabric=fabric;self.pool=pool;self.idle=False
+    def __getattr__(self,key):
+        return getattr(self.pool,key)
+    def __setattr__(self,key,value):
+        if key in {"fabric","pool","idle"}:object.__setattr__(self,key,value)
+        else:setattr(self.pool,key,value)
+    def get(self, structure, key):
+        trace=getattr(self.fabric,"_rank_template_trace",None)
+        if trace is not None:trace.append((structure,key,self.idle))
+        return self.pool.get(structure,key)
+    def put(self, structure, key, template):
+        generated=getattr(self.fabric,"_rank_template_generated",None)
+        if generated is not None:
+            generated.append(((structure,key),(template,self.pool._estimate_bytes(template))))
+        self.pool.put(structure,key,template)
+
+def _install_recording(fabric):
+    original=fabric._exact_transfer_many
+    recorder=_RecordingPool(fabric,fabric._shared_idle_template_pool)
+    fabric._shared_idle_template_pool=recorder
+    def measured(requests,*,aggregate=False):
+        # These calls mirror the original prologue and are idempotent; all
+        # transfer scheduling and resource mutations stay in original().
+        fabric.materialize()
+        candidate=fabric._idle_wave_key(requests) if aggregate and fabric.enable_idle_templates else None
+        recorder.idle=candidate is not None and fabric._idle_at(candidate[0])
+        return original(requests,aggregate=aggregate)
+    fabric._exact_transfer_many=measured
+
 def _child(memory,rank,pipe,cpu,parent_pid,shared_step,shared_capacity):
     # These are our own children; parent death must not leave orphan simulations.
     ctypes.CDLL(None).prctl(1,signal.SIGTERM,0,0,0)
@@ -42,6 +73,7 @@ def _child(memory,rank,pipe,cpu,parent_pid,shared_step,shared_capacity):
     if initial_pool is not None:pool_catalog.update(initial_pool._items)
     if initial_pool is not None:
         known['_pool_seed_keys']=set(initial_pool._items)
+        _install_recording(memory.fabric)
     try:
         while True:
             message=pipe.recv();command=message[0]
@@ -90,6 +122,8 @@ def _child(memory,rank,pipe,cpu,parent_pid,shared_step,shared_capacity):
                     req=known[identity]
                     for key,value in zip(DYNAMIC_FIELDS,dynamic):setattr(req,key,value)
                     requests.append(req)
+                memory.fabric._rank_template_trace=[]
+                memory.fabric._rank_template_generated=[]
                 if isinstance(memory,DenseAttentionMemorySystem):
                     result=memory.process_step(requests,start,baseline,**kwargs)
                 else:
@@ -103,16 +137,14 @@ def _child(memory,rank,pipe,cpu,parent_pid,shared_step,shared_capacity):
                             layers=model.moe.moe_layer_indices(model.num_layers))
                     cache=StepRouteHistogramCache();cache.install_table(table);previous=memory.router.step_cache
                     memory.router.step_cache=cache
-                    memory.fabric._rank_template_trace=[]
-                    memory.fabric._rank_template_generated=[]
                     try:result=memory.process_step(requests,start,baseline,**kwargs)
                     finally:memory.router.step_cache=previous;cache.clear()
-                    trace=memory.fabric._rank_template_trace
-                    generated=memory.fabric._rank_template_generated
-                    for identity,value in generated:
-                        pool_catalog.setdefault(identity,value)
-                    del memory.fabric._rank_template_trace
-                    del memory.fabric._rank_template_generated
+                trace=memory.fabric._rank_template_trace
+                generated=memory.fabric._rank_template_generated
+                for identity,value in generated:
+                    pool_catalog.setdefault(identity,value)
+                del memory.fabric._rank_template_trace
+                del memory.fabric._rank_template_generated
                 memory.prefix_active_requests.update(q.id for q in requests)
                 pipe.send(('ok',(result,generated,trace)))
             elif command=='release':
