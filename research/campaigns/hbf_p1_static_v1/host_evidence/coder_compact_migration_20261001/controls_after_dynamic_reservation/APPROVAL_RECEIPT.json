@@ -1,0 +1,199 @@
+{
+  "human_authorization": "\u5141\u8bb8\u4e24\u9879\u8fc1\u79fb\uff0c\u4fdd\u7559\u5168\u90e8\u65e7\u8f93\u51fa",
+  "utc": "2026-10-01T11:54:31.083739+00:00",
+  "backup": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/coder_compact_migration_20261001T115430Z",
+  "targets": [
+    {
+      "logical": "M6/A1/coder",
+      "old_key": "formal:static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1",
+      "old_entry": {
+        "case_id": "static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1",
+        "logical_case": "M6/A1/coder",
+        "model": "M6",
+        "arch": "A1",
+        "trace": "coder",
+        "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_coder.json",
+        "configuration_sha256": "36ed6128a95430f8a1efe343b34ea699238034899c17a33c4ef802bee5003ead",
+        "code_commit": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+        "host_slots": 8,
+        "reservation_gib": 32,
+        "gate": "M6/A1",
+        "science_equal": true,
+        "manager_approval": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/approval.json",
+        "task_id": "formal:static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1",
+        "smoke": false,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1",
+        "state": "running",
+        "pid": 3868826,
+        "started": "2026-10-01T06:49:26.827749+00:00",
+        "command": [
+          "taskset",
+          "-c",
+          "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,23,24",
+          "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python",
+          "-m",
+          "research.hbf_campaign.static_p1.run",
+          "--case",
+          "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_coder.json",
+          "--output",
+          "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1",
+          "--repo",
+          "/home/kyb/HBFidea/releases/m6_host2735_frozen_20261001"
+        ],
+        "live_rss_gib": 47.3836669921875,
+        "live_pss_gib": 33.5753059387207
+      },
+      "ids": [
+        {
+          "pid": 3868826,
+          "start": "164570566",
+          "uid": 1013,
+          "cmd": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_coder.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1 --repo /home/kyb/HBFidea/releases/m6_host2735_frozen_20261001 "
+        },
+        {
+          "pid": 3869382,
+          "start": "164575053",
+          "uid": 1013,
+          "cmd": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_coder.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1 --repo /home/kyb/HBFidea/releases/m6_host2735_frozen_20261001 "
+        },
+        {
+          "pid": 3869383,
+          "start": "164575057",
+          "uid": 1013,
+          "cmd": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_coder.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1 --repo /home/kyb/HBFidea/releases/m6_host2735_frozen_20261001 "
+        },
+        {
+          "pid": 3869384,
+          "start": "164575060",
+          "uid": 1013,
+          "cmd": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_coder.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1 --repo /home/kyb/HBFidea/releases/m6_host2735_frozen_20261001 "
+        },
+        {
+          "pid": 3869385,
+          "start": "164575064",
+          "uid": 1013,
+          "cmd": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_coder.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1 --repo /home/kyb/HBFidea/releases/m6_host2735_frozen_20261001 "
+        },
+        {
+          "pid": 3869386,
+          "start": "164575068",
+          "uid": 1013,
+          "cmd": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_coder.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1 --repo /home/kyb/HBFidea/releases/m6_host2735_frozen_20261001 "
+        },
+        {
+          "pid": 3869387,
+          "start": "164575071",
+          "uid": 1013,
+          "cmd": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_coder.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1 --repo /home/kyb/HBFidea/releases/m6_host2735_frozen_20261001 "
+        },
+        {
+          "pid": 3869388,
+          "start": "164575075",
+          "uid": 1013,
+          "cmd": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_coder.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1 --repo /home/kyb/HBFidea/releases/m6_host2735_frozen_20261001 "
+        },
+        {
+          "pid": 3869389,
+          "start": "164575079",
+          "uid": 1013,
+          "cmd": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_coder.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1 --repo /home/kyb/HBFidea/releases/m6_host2735_frozen_20261001 "
+        }
+      ],
+      "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1",
+      "catalog_files": [
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-0srrfoe3/keys.sqlite3",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-0srrfoe3/keys.sqlite3-shm",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-0srrfoe3/keys.sqlite3-wal",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-62od9fhq/keys.sqlite3",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-62od9fhq/keys.sqlite3-shm",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-62od9fhq/keys.sqlite3-wal",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-6yys7nth/keys.sqlite3",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-6yys7nth/keys.sqlite3-shm",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-6yys7nth/keys.sqlite3-wal",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-9w9tu4vx/keys.sqlite3",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-9w9tu4vx/keys.sqlite3-shm",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-9w9tu4vx/keys.sqlite3-wal",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-ofmjdh_a/keys.sqlite3",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-ofmjdh_a/keys.sqlite3-shm",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-ofmjdh_a/keys.sqlite3-wal",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-sdz2x1wn/keys.sqlite3",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-sdz2x1wn/keys.sqlite3-shm",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-sdz2x1wn/keys.sqlite3-wal",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-y574_93q/keys.sqlite3",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-y574_93q/keys.sqlite3-shm",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-y574_93q/keys.sqlite3-wal",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-yodfa1kv/keys.sqlite3",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-yodfa1kv/keys.sqlite3-shm",
+        "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-yodfa1kv/keys.sqlite3-wal"
+      ],
+      "target_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_compact_cases_v1/M6_A1_coder.json",
+      "produced_fraction": 0.06843157926530213
+    },
+    {
+      "logical": "M5/A1/coder",
+      "old_key": "formal:static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1",
+      "old_entry": {
+        "case_id": "static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1",
+        "logical_case": "M5/A1/coder",
+        "model": "M5",
+        "arch": "A1",
+        "trace": "coder",
+        "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/m5_binding_repair_v1/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1.json",
+        "configuration_sha256": "11a8a497cc56a19aba0db2631f1c5514ea24a299acbff3787a9fbd76813c88e7",
+        "code_commit": "8205615a9b431a250e9d82a127e2dcab046a4073",
+        "host_slots": 2,
+        "reservation_gib": 16,
+        "gate": "M5/A1",
+        "manager_approval": "/home/kyb/HBFidea/m5_a1_wave820_followup_v1/VALIDATION.json",
+        "binding_only_repair": true,
+        "unchanged_passed_gate": "/home/kyb/HBFidea/m5_a1_wave_gate_20260930/out_candidate",
+        "task_id": "formal:static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1",
+        "smoke": false,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1",
+        "state": "running",
+        "pid": 3888535,
+        "started": "2026-10-01T07:07:31.014968+00:00",
+        "command": [
+          "taskset",
+          "-c",
+          "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,23,24",
+          "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python",
+          "-m",
+          "research.hbf_campaign.static_p1.run",
+          "--case",
+          "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/m5_binding_repair_v1/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1.json",
+          "--output",
+          "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1",
+          "--repo",
+          "/home/kyb/HBFidea/releases/m5_wave_frozen_8205615"
+        ],
+        "live_rss_gib": 6.984775543212891,
+        "live_pss_gib": 6.941705703735352
+      },
+      "ids": [
+        {
+          "pid": 3888535,
+          "start": "164678985",
+          "uid": 1013,
+          "cmd": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/m5_binding_repair_v1/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1 --repo /home/kyb/HBFidea/releases/m5_wave_frozen_8205615 "
+        },
+        {
+          "pid": 3888554,
+          "start": "164679149",
+          "uid": 1013,
+          "cmd": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shard_configs/dp0.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/0 --repo /home/kyb/HBFidea/releases/m5_wave_frozen_8205615 "
+        },
+        {
+          "pid": 3888555,
+          "start": "164679149",
+          "uid": 1013,
+          "cmd": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python -m research.hbf_campaign.static_p1.run --case /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shard_configs/dp1.json --output /home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/1 --repo /home/kyb/HBFidea/releases/m5_wave_frozen_8205615 "
+        }
+      ],
+      "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1",
+      "catalog_files": [],
+      "target_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m5_ssd_compact_cases_v1/coder.json",
+      "produced_fraction": 0.04681427168086481
+    }
+  ]
+}

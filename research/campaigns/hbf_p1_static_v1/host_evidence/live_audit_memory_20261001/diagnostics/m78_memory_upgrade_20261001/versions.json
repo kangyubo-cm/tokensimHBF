@@ -1,0 +1,26 @@
+[
+  {
+    "base": "m78_a1_failover_20260930",
+    "dev": "m78_a1_memory_dev_20261001",
+    "branch": "host/m78-a1-memory-20261001",
+    "commit": "e485ef53f4faf5f7ea1df527ae1d7e36bc939c97",
+    "tests": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/lib/python3.10/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.\n  from pkg_resources import get_distribution\n...\n----------------------------------------------------------------------\nRan 3 tests in 0.154s\n\nOK\n",
+    "frozen": "/home/kyb/HBFidea/releases/m78_a1_memory_frozen_20261001"
+  },
+  {
+    "base": "m78_template_spill_frozen_dfe54a2",
+    "dev": "m7_h3_memory_dev_20261001",
+    "branch": "host/m7-h3-memory-20261001",
+    "commit": "7fbfbc5548975ef28da8f0913b020daf239d644d",
+    "tests": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/lib/python3.10/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.\n  from pkg_resources import get_distribution\n...\n----------------------------------------------------------------------\nRan 3 tests in 0.148s\n\nOK\n",
+    "frozen": "/home/kyb/HBFidea/releases/m7_h3_memory_frozen_20261001"
+  },
+  {
+    "base": "m8_batched_rank_frozen_6e922a4",
+    "dev": "m8_h3_memory_dev_20261001",
+    "branch": "host/m8-h3-memory-20261001",
+    "commit": "92c56c4a734b9b960a11089927a93643f0983243",
+    "tests": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/lib/python3.10/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.\n  from pkg_resources import get_distribution\n...\n----------------------------------------------------------------------\nRan 3 tests in 0.148s\n\nOK\n",
+    "frozen": "/home/kyb/HBFidea/releases/m8_h3_memory_frozen_20261001"
+  }
+]

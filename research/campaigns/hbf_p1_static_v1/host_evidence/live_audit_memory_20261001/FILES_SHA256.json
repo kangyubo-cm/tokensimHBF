@@ -1,0 +1,835 @@
+{
+  "utc": "2026-10-01T11:49:18.223626+00:00",
+  "files": [
+    {
+      "path": "campaign/m78_compact_memory_cases_v1/M7_A1_coder.json",
+      "bytes": 12897,
+      "sha256": "da4e4aca48d8a96f906bca00cf5dadb81dd639d0db1c4f2989f7b3bb5e10f79c"
+    },
+    {
+      "path": "campaign/m78_compact_memory_cases_v1/M7_A1_thinking.json",
+      "bytes": 12917,
+      "sha256": "d722057ef526b789e1384383e70bc44958b13f7bf53650f57dd8508dc1dc5bda"
+    },
+    {
+      "path": "campaign/m78_compact_memory_cases_v1/M7_A1_traceA.json",
+      "bytes": 12914,
+      "sha256": "d4a817e4640a6f57329cc624c714dcf176fbd2526a3108ea875958c8eb991368"
+    },
+    {
+      "path": "campaign/m78_compact_memory_cases_v1/M7_A1_traceB.json",
+      "bytes": 12878,
+      "sha256": "9a5c0a2862c71b3e289e41d356edee96867cba17b8214fd49e377445468425cb"
+    },
+    {
+      "path": "campaign/m78_compact_memory_cases_v1/M7_A3_coder.json",
+      "bytes": 14550,
+      "sha256": "41fdff03338fa43dfc97a51a1a7e2a84145b8694b932467f053dda28c3c27a44"
+    },
+    {
+      "path": "campaign/m78_compact_memory_cases_v1/M7_A3_thinking.json",
+      "bytes": 14573,
+      "sha256": "e36ef6997f51dc944441e8ba991e49fad3fc296ce0d9e7021e4a55803e428673"
+    },
+    {
+      "path": "campaign/m78_compact_memory_cases_v1/M7_A3_traceB.json",
+      "bytes": 14535,
+      "sha256": "a6f425ea5052ee0dac13c22cc2954d46d6f637b55e39d26cd80d4d29ca4cdf19"
+    },
+    {
+      "path": "campaign/m78_compact_memory_cases_v1/M8_A1_coder.json",
+      "bytes": 12901,
+      "sha256": "9a1b954c131d89fd41f00a27cb5ed744d1673adc2caf1b957b93eafd866deb35"
+    },
+    {
+      "path": "campaign/m78_compact_memory_cases_v1/M8_A1_thinking.json",
+      "bytes": 12932,
+      "sha256": "d420b9dab29f69f961d96de80cc08481f108d18d7389910c3582c18a84bece9a"
+    },
+    {
+      "path": "campaign/m78_compact_memory_cases_v1/M8_A1_traceA.json",
+      "bytes": 12918,
+      "sha256": "e8db022a0e0eab579485c90adeb77238400a89ce553f61320060af0ad8582af8"
+    },
+    {
+      "path": "campaign/m78_compact_memory_cases_v1/M8_A1_traceB.json",
+      "bytes": 12893,
+      "sha256": "e628cc31df0744d82901fc7a7e3039cbfd5e565aff6754df9e1621750892ef02"
+    },
+    {
+      "path": "campaign/m78_compact_memory_cases_v1/M8_A3_coder.json",
+      "bytes": 14297,
+      "sha256": "58769cbe7830f343f0df4687dcdeabb249f54cf50a8c71e8fbbb4280c58a32ed"
+    },
+    {
+      "path": "campaign/m78_compact_memory_cases_v1/M8_A3_traceB.json",
+      "bytes": 14288,
+      "sha256": "6e1200b3f58e0a3738b4d1b350d6605a1c1dbc41c3a0eb48aa705f6e60999066"
+    },
+    {
+      "path": "campaign/m78_compact_memory_cases_v1/approval.json",
+      "bytes": 12416,
+      "sha256": "1e38fa11d44146494abbcae426ecc613bc2bb81c22886a2eaf324ef41d0c9796"
+    },
+    {
+      "path": "controls/affinity_lifecycle.pid",
+      "bytes": 5,
+      "sha256": "cf568eb5fefc3140423537f4a465cd0756f7df5d7d5ba115890653bb67ef53a5"
+    },
+    {
+      "path": "controls/dispatcher.pid",
+      "bytes": 5,
+      "sha256": "8ee6af2e8d2b4ccf84705f72f9aee941ccc549586ada07edc240441026599eb1"
+    },
+    {
+      "path": "controls/dispatcher.py",
+      "bytes": 8354,
+      "sha256": "acdf8e61fd464b1f5008e71ca38cca3c55e1f48a967be277651f08e40a29b0dc"
+    },
+    {
+      "path": "controls/manifest.json",
+      "bytes": 54018,
+      "sha256": "ae0af85e6065251aa55a8c55e8d39f4299fc60dcd56e3379bacdf6b57fe11646"
+    },
+    {
+      "path": "controls/rank_affinity_pool_lifecycle_20261001.py",
+      "bytes": 6234,
+      "sha256": "e2147c997905f66aa63dea8a6ed2d4ff38be703dcc7ae397c08244f0f326aa98"
+    },
+    {
+      "path": "controls/state.json",
+      "bytes": 101202,
+      "sha256": "470a159fb5c1bfbdf8139702bed11fc20265ed4656a4f5e77cac42aff790a687"
+    },
+    {
+      "path": "diagnostics/live_physical_pool_ab_20261001/accepted_helper.log",
+      "bytes": 457,
+      "sha256": "f4e4b8d8947e9fb7cefa66e48607201f131d77efbf077ecee1bb4e84c717c21e"
+    },
+    {
+      "path": "diagnostics/live_physical_pool_ab_20261001/accepted_policy.json",
+      "bytes": 910,
+      "sha256": "d00ea97c4f7ead7a3bb4f69306795e042149a07d9dd29c74601c44348519bb30"
+    },
+    {
+      "path": "diagnostics/live_physical_pool_ab_20261001/current_experiment_audit.json",
+      "bytes": 16097,
+      "sha256": "476724be39bd9ca4bacd7278ac448f2126a9b5760d82b7a5e861fe094e5b7cc0"
+    },
+    {
+      "path": "diagnostics/live_physical_pool_ab_20261001/helper.before.py",
+      "bytes": 4132,
+      "sha256": "b01ab25ab3dd5d6c8f4eac48a7cd52b413004a795252085252daeada373de4b6"
+    },
+    {
+      "path": "diagnostics/live_physical_pool_ab_20261001/helper.before_future_pool.py",
+      "bytes": 5561,
+      "sha256": "d79caf920db660a2f693e21bba91c33ea2b602a155ab45ff9cb2105705d8ddaf"
+    },
+    {
+      "path": "diagnostics/live_physical_pool_ab_20261001/pid",
+      "bytes": 7,
+      "sha256": "ef66084994266ae94f781e2f7b1c7d6c8f31728a0daf0b8298ba9ab47e6603bd"
+    },
+    {
+      "path": "diagnostics/live_physical_pool_ab_20261001/progress.json",
+      "bytes": 19076,
+      "sha256": "ce381700cd28dca9359f681deb7e1e1214c97d0859cae1548e93419d5c80d267"
+    },
+    {
+      "path": "diagnostics/live_physical_pool_ab_20261001/restored.json",
+      "bytes": 86,
+      "sha256": "2dc0f596607420e42b0e40c07bc2b68c9df3aea0b96708e970e7f1b0021c306f"
+    },
+    {
+      "path": "diagnostics/live_physical_pool_ab_20261001/run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "diagnostics/live_physical_pool_ab_20261001/run.py",
+      "bytes": 3362,
+      "sha256": "b97d16743ffaf369abea643a2d2cd84865874e16037ce9eccc34ec8a940f89b4"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_candidate.json",
+      "bytes": 12740,
+      "sha256": "036ce0cf37022453c9db66466e06ccd5078665ccb0e9d0f1a948553e5b701684"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_candidate.log",
+      "bytes": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_candidate_result/capabilities.jsonl",
+      "bytes": 29216,
+      "sha256": "38ef1aa163ddf674695efaae1dd9be5dbd8d1f7b7b0bc8d533f8be0e31a45537"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_candidate_result/case.json",
+      "bytes": 12740,
+      "sha256": "036ce0cf37022453c9db66466e06ccd5078665ccb0e9d0f1a948553e5b701684"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_candidate_result/counter_windows.jsonl",
+      "bytes": 13115,
+      "sha256": "3b2392299c047ac990a5daf3e8dcf09c86884efa5748615b3c6f4f8b0aaf124c"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_candidate_result/dynamic_batch_windows.jsonl",
+      "bytes": 343,
+      "sha256": "c35a1b1df37165540d6513d4c289170d788fc68b44490613d314cdff15861efc"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_candidate_result/memory_link_windows.jsonl",
+      "bytes": 203704,
+      "sha256": "91ccf79f245cb589f9375c46b992bc2f9634e0bf459d00f141d96d87f064bd57"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_candidate_result/operator_windows.jsonl",
+      "bytes": 1934,
+      "sha256": "ae0cac752f3e7a7d98377e92d02b06dda6d610be63a7b22aabc3ebd534e3d780"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_candidate_result/requests.jsonl",
+      "bytes": 875,
+      "sha256": "8403d08383a383268d81210a0ed26359aac3621ef58fb72872e74e7312bc4c28"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_candidate_result/run.log",
+      "bytes": 157,
+      "sha256": "9f91756ce9f23b95cef4d6db12abc346f86a6d3a3858517707e6a5af9cd45256"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_candidate_result/status.json",
+      "bytes": 144,
+      "sha256": "2ff8a2d4be8b15712b47c978a127d67efc4876c00b5f89db2f33393aa8fb049d"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_candidate_result/summary.json",
+      "bytes": 705551,
+      "sha256": "ca72702c06b480c7e3636e2ee53971e9e086247292760426032d4e970bf2c7b7"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_gate.json",
+      "bytes": 1540,
+      "sha256": "fda0f3254967acb1fde528fad67915b0360d0c8552167187e0a001a32efaffb0"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_reference.json",
+      "bytes": 12540,
+      "sha256": "f605cd506381f05d5ed8de9d2885fdf4136a446a505cd1bac301b9975e8e4481"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_reference.log",
+      "bytes": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_reference_result/capabilities.jsonl",
+      "bytes": 29216,
+      "sha256": "38ef1aa163ddf674695efaae1dd9be5dbd8d1f7b7b0bc8d533f8be0e31a45537"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_reference_result/case.json",
+      "bytes": 12540,
+      "sha256": "f605cd506381f05d5ed8de9d2885fdf4136a446a505cd1bac301b9975e8e4481"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_reference_result/counter_windows.jsonl",
+      "bytes": 13115,
+      "sha256": "3b2392299c047ac990a5daf3e8dcf09c86884efa5748615b3c6f4f8b0aaf124c"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_reference_result/dynamic_batch_windows.jsonl",
+      "bytes": 343,
+      "sha256": "c35a1b1df37165540d6513d4c289170d788fc68b44490613d314cdff15861efc"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_reference_result/memory_link_windows.jsonl",
+      "bytes": 203704,
+      "sha256": "91ccf79f245cb589f9375c46b992bc2f9634e0bf459d00f141d96d87f064bd57"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_reference_result/operator_windows.jsonl",
+      "bytes": 1934,
+      "sha256": "ae0cac752f3e7a7d98377e92d02b06dda6d610be63a7b22aabc3ebd534e3d780"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_reference_result/requests.jsonl",
+      "bytes": 875,
+      "sha256": "8403d08383a383268d81210a0ed26359aac3621ef58fb72872e74e7312bc4c28"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_reference_result/run.log",
+      "bytes": 157,
+      "sha256": "9f91756ce9f23b95cef4d6db12abc346f86a6d3a3858517707e6a5af9cd45256"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_reference_result/status.json",
+      "bytes": 150,
+      "sha256": "66abc03e52ac38637d5b75bc948b69f72b4bd13c7ba8b80eda63208ed58e81fe"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A1_reference_result/summary.json",
+      "bytes": 705548,
+      "sha256": "bf32953e6dfb431299e524f55aac9cf655724589dbd9ac15b058ffa80c78e80d"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A3_candidate.json",
+      "bytes": 14019,
+      "sha256": "012ece17726ac2eb36a6481a88598091dab31e63263a269a8c9d2735bd4be2f3"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A3_candidate.log",
+      "bytes": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A3_candidate_result/capabilities.jsonl",
+      "bytes": 30352,
+      "sha256": "9d4bf9f4153b31d38e803fea8d86ca769eea9efdd7e940b138314f61c3d374aa"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A3_candidate_result/case.json",
+      "bytes": 14019,
+      "sha256": "012ece17726ac2eb36a6481a88598091dab31e63263a269a8c9d2735bd4be2f3"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A3_candidate_result/counter_windows.jsonl",
+      "bytes": 13237,
+      "sha256": "b2cc228ed1556bda98ff43e79c44f138112d491bffecab39e2727df423c2fffe"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A3_candidate_result/dynamic_batch_windows.jsonl",
+      "bytes": 345,
+      "sha256": "dcddc76186f7bc97ad017fcd9a353ba3769e9f2291711706e03d9d17d3038404"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A3_candidate_result/memory_link_windows.jsonl",
+      "bytes": 189185,
+      "sha256": "0be8050e1892f2a77a483fe2c08a4f385f76cbc679ab8572aed6574329a445f4"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A3_candidate_result/operator_windows.jsonl",
+      "bytes": 1948,
+      "sha256": "a6eba4a48e9e562f96ff3fa6dc0f5ed0d34f2f7bc3d9dc21ce7e8baefeafd53b"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A3_candidate_result/progress.json",
+      "bytes": 343,
+      "sha256": "4404a655e4737f30b63eb5f97432c7cbf8aff6419850e99338ab8002d832931c"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A3_candidate_result/requests.jsonl",
+      "bytes": 1814,
+      "sha256": "4dbabb86487d3c57d740af18b3245a23264371300dcc02194de55a697d723539"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A3_candidate_result/run.log",
+      "bytes": 163,
+      "sha256": "305ac6cae0f795c32a2cd5a1b3f7c70b3d834f856835393d490ff3840722d277"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A3_candidate_result/status.json",
+      "bytes": 144,
+      "sha256": "a613408356e7aa2e90cbdb1e2eb1b3aef118d8d54d84c5d5109485fedfca7111"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A3_candidate_result/summary.json",
+      "bytes": 746204,
+      "sha256": "9ac2192f731ac23d61a8fccc3376bcd3df79df64c7f0e2ba3a681978db9a2bfa"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A3_gate.json",
+      "bytes": 1540,
+      "sha256": "f6b3efb8c6692957224b80ce2bee6ac71c6158312481fa61f6922c65deaecc8b"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M7_A3_reference.json",
+      "bytes": 13840,
+      "sha256": "290ea0a3db145bdfe45bf97ba8f553f1de78b3aa0cc81f54ef25db7340134f05"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_candidate.json",
+      "bytes": 12755,
+      "sha256": "6ac5d3d41bd165b4baaa38cd66109262566bb0adef793656eaf5020722d538c6"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_candidate.log",
+      "bytes": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_candidate_result/capabilities.jsonl",
+      "bytes": 22664,
+      "sha256": "17f0b1e8f08de1da2e0feacc623f37da6609ac5372757f2a5271fee0df5adc24"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_candidate_result/case.json",
+      "bytes": 12755,
+      "sha256": "6ac5d3d41bd165b4baaa38cd66109262566bb0adef793656eaf5020722d538c6"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_candidate_result/counter_windows.jsonl",
+      "bytes": 13688,
+      "sha256": "d50758ab061aad69f510622678deda225252543ca2076932aa8b4319ba5272f6"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_candidate_result/dynamic_batch_windows.jsonl",
+      "bytes": 341,
+      "sha256": "8d6d8d6bc68d702eef3e8fd8855df335ccd408bfc4cce79f4466983ee6605623"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_candidate_result/memory_link_windows.jsonl",
+      "bytes": 148268,
+      "sha256": "d92d0491c345de3cb1d3bfecb8d32a261d0becb7d143cf8dbcda412655184517"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_candidate_result/operator_windows.jsonl",
+      "bytes": 1938,
+      "sha256": "ef834a6d19559d2ba9caf1858534e4987b96e8b298149494a13b4d3b9af094ec"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_candidate_result/requests.jsonl",
+      "bytes": 866,
+      "sha256": "b114e8fe4381ff2e65f80324710d381d3fdda5b70d5fb56af71f4bd5ea3a1d0a"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_candidate_result/run.log",
+      "bytes": 157,
+      "sha256": "9f91756ce9f23b95cef4d6db12abc346f86a6d3a3858517707e6a5af9cd45256"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_candidate_result/status.json",
+      "bytes": 144,
+      "sha256": "1f99c5437c25de464807ef30b3fe134c4f72ed426623ff95d4d08923e38ad59a"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_candidate_result/summary.json",
+      "bytes": 1104702,
+      "sha256": "3b878fcc94b6a9c7c6a250585e802f4fb2981cbdcdb224e77f943a9df1037cea"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_gate.json",
+      "bytes": 1541,
+      "sha256": "62c6e859f66bbfb76a8db984b9c85ad05b6389035f084d4f7e1674059736d887"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_reference.json",
+      "bytes": 12555,
+      "sha256": "e23698795b3851203e991c40a92905af2141534944bd6a6b9dc0ff0e73a6f33c"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_reference.log",
+      "bytes": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_reference_result/capabilities.jsonl",
+      "bytes": 22664,
+      "sha256": "17f0b1e8f08de1da2e0feacc623f37da6609ac5372757f2a5271fee0df5adc24"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_reference_result/case.json",
+      "bytes": 12555,
+      "sha256": "e23698795b3851203e991c40a92905af2141534944bd6a6b9dc0ff0e73a6f33c"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_reference_result/counter_windows.jsonl",
+      "bytes": 13688,
+      "sha256": "d50758ab061aad69f510622678deda225252543ca2076932aa8b4319ba5272f6"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_reference_result/dynamic_batch_windows.jsonl",
+      "bytes": 341,
+      "sha256": "8d6d8d6bc68d702eef3e8fd8855df335ccd408bfc4cce79f4466983ee6605623"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_reference_result/memory_link_windows.jsonl",
+      "bytes": 148268,
+      "sha256": "d92d0491c345de3cb1d3bfecb8d32a261d0becb7d143cf8dbcda412655184517"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_reference_result/operator_windows.jsonl",
+      "bytes": 1938,
+      "sha256": "ef834a6d19559d2ba9caf1858534e4987b96e8b298149494a13b4d3b9af094ec"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_reference_result/requests.jsonl",
+      "bytes": 866,
+      "sha256": "b114e8fe4381ff2e65f80324710d381d3fdda5b70d5fb56af71f4bd5ea3a1d0a"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_reference_result/run.log",
+      "bytes": 157,
+      "sha256": "9f91756ce9f23b95cef4d6db12abc346f86a6d3a3858517707e6a5af9cd45256"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_reference_result/status.json",
+      "bytes": 150,
+      "sha256": "b9f6e54077e07bfd19b427f2545a14407b880d3d97dbac50f825f714968875a1"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A1_reference_result/summary.json",
+      "bytes": 1104698,
+      "sha256": "fa1a93093caa74f4ced679cbdafc9dfa267b3b29f15854edd425823ccd478639"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_candidate.json",
+      "bytes": 13879,
+      "sha256": "793edf13cc016fed8b122292896a4620343f6ed75b2cb9a16f6266a83d43f951"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_candidate.log",
+      "bytes": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_candidate_result/capabilities.jsonl",
+      "bytes": 23584,
+      "sha256": "a2e6e35513b8ba4e1777c83a6e08b9cd11f82f3002adb018f71f409ed31c53a2"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_candidate_result/case.json",
+      "bytes": 13879,
+      "sha256": "793edf13cc016fed8b122292896a4620343f6ed75b2cb9a16f6266a83d43f951"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_candidate_result/counter_windows.jsonl",
+      "bytes": 13749,
+      "sha256": "a5da103ab3f0505564ced51b4bcc69459915b0f3cd44679824d7e042b10aee4d"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_candidate_result/dynamic_batch_windows.jsonl",
+      "bytes": 343,
+      "sha256": "662df43a3180b3c6c52082ac34e00508066c47f94c931c16630a1ad2b3068161"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_candidate_result/memory_link_windows.jsonl",
+      "bytes": 143947,
+      "sha256": "fd89610b82f50799451748dfacc9f31305f3b6fd420d5d055ae1fa0751ab009d"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_candidate_result/operator_windows.jsonl",
+      "bytes": 1944,
+      "sha256": "b5f52403e532a02f5cb6cc0ef347ac4dd8cd557d6c5d9671fb3852b48c7ed7cf"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_candidate_result/progress.json",
+      "bytes": 342,
+      "sha256": "db5889804afdfa944baa421226517cadef5a000e76b897536481985e566b21b3"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_candidate_result/requests.jsonl",
+      "bytes": 880,
+      "sha256": "57513687cffe3e7632df8a01934ce1baaa05eadfba9afa69f7da5da7542e9e7b"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_candidate_result/run.log",
+      "bytes": 161,
+      "sha256": "76bd4d20839349478ea1507c13b854ecbf2516e16eec5905ab251651db0760f9"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_candidate_result/status.json",
+      "bytes": 144,
+      "sha256": "bb23a656ec0282cf4831637279f1517d3e4d2a7e0917c880a9eca2f57fb172af"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_candidate_result/summary.json",
+      "bytes": 1140152,
+      "sha256": "4ee8c5b222b1842daecb776994f26b3871c691b5281de41905fc425036259463"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/keys-13200-4ajzdiss/keys.sqlite3",
+      "bytes": 12288,
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/keys-13200-b_f1qgx5/keys.sqlite3",
+      "bytes": 12288,
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/keys-13200-jge1ad6v/keys.sqlite3",
+      "bytes": 12288,
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/keys-13200-perm8chv/keys.sqlite3",
+      "bytes": 12288,
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/keys-13200-rknxm2zb/keys.sqlite3",
+      "bytes": 12288,
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/keys-13200-u6j2dm0_/keys.sqlite3",
+      "bytes": 12288,
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/keys-13200-vsr3g6t0/keys.sqlite3",
+      "bytes": 12288,
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/keys-13200-whz41060/keys.sqlite3",
+      "bytes": 12288,
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13200-t1k508xo/templates.sqlite3",
+      "bytes": 1736704,
+      "sha256": "777779ed149b95ba23de6285852dccd7f477b26589613b35ee7ecebfa374822f"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13235-od57hy2p/templates.sqlite3",
+      "bytes": 4096,
+      "sha256": "a928d6f73a13ed50a77a86f625d57969cca4c120d0f1c9c9d3ebe0c4499d86cc"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13235-od57hy2p/templates.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "c66d73e8bce7ab9959cae7fdc3dbb5bcb4c40a2f2095498a8c4d7def7fb38dfd"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13235-od57hy2p/templates.sqlite3-wal",
+      "bytes": 12392,
+      "sha256": "3af355bb6d1f038cfbcb047ec8a831832125fd4a63c807d5427e2a3f17a5c5f0"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13236-sm3efk_d/templates.sqlite3",
+      "bytes": 4096,
+      "sha256": "a928d6f73a13ed50a77a86f625d57969cca4c120d0f1c9c9d3ebe0c4499d86cc"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13236-sm3efk_d/templates.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "7fec8b44a075fe0bc5f9153902e7d9bffa7a61ea12ca3871efb67af21a77158b"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13236-sm3efk_d/templates.sqlite3-wal",
+      "bytes": 12392,
+      "sha256": "7a25d0711b1f088585bd304747e9b0dbf099049f4f4680d42eef15cf9ad9b704"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13237-lr4_nmzu/templates.sqlite3",
+      "bytes": 4096,
+      "sha256": "a928d6f73a13ed50a77a86f625d57969cca4c120d0f1c9c9d3ebe0c4499d86cc"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13237-lr4_nmzu/templates.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "738296b0b7b83045365f494231dab578af4df6de42bc460ef87d2ec171a921f6"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13237-lr4_nmzu/templates.sqlite3-wal",
+      "bytes": 12392,
+      "sha256": "e5ffd28dd839c14ec3c0deed0d3a5d700cb7235a69e352f66fe1670e4238a753"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13238-2d8ldyu5/templates.sqlite3",
+      "bytes": 4096,
+      "sha256": "a928d6f73a13ed50a77a86f625d57969cca4c120d0f1c9c9d3ebe0c4499d86cc"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13238-2d8ldyu5/templates.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "d61e3b5be2957ed6bbe7ddb4870c8278a8a25566cf3abf8f56e115284e2f4dee"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13238-2d8ldyu5/templates.sqlite3-wal",
+      "bytes": 12392,
+      "sha256": "2f66628329e9170e5b5b3754d6bb5b4887d4e691e92c32300b7f7fe9afe0556e"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13239-5qc8a80_/templates.sqlite3",
+      "bytes": 4096,
+      "sha256": "a928d6f73a13ed50a77a86f625d57969cca4c120d0f1c9c9d3ebe0c4499d86cc"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13239-5qc8a80_/templates.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "4b7876392f65d872e024f8115d773598994bfcd4d2af0cc63109dc087225de3a"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13239-5qc8a80_/templates.sqlite3-wal",
+      "bytes": 12392,
+      "sha256": "68ec2263b3ca1c844dd96bfa3a849847791b009012666f2913563a44b61f6555"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13240-xzh1byqa/templates.sqlite3",
+      "bytes": 4096,
+      "sha256": "a928d6f73a13ed50a77a86f625d57969cca4c120d0f1c9c9d3ebe0c4499d86cc"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13240-xzh1byqa/templates.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "77a5d465c7e4ee63be2bfc2fd5198366faeb5b5f63e01a28f4856d91282342bf"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13240-xzh1byqa/templates.sqlite3-wal",
+      "bytes": 12392,
+      "sha256": "a8fa1deed0c365e36e0cef4154dd2f9dd31dae307ef8b400f5e1f251bb8ab5c2"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13241-ks0ycpy5/templates.sqlite3",
+      "bytes": 4096,
+      "sha256": "a928d6f73a13ed50a77a86f625d57969cca4c120d0f1c9c9d3ebe0c4499d86cc"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13241-ks0ycpy5/templates.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "f94b7edf1a3e80b50b4a9a08bce130e334bd45885fc982d2d883e1360e5bed73"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13241-ks0ycpy5/templates.sqlite3-wal",
+      "bytes": 12392,
+      "sha256": "1d2b92894089991e24f75057f34afa0ca7c0365d53a220954934edb5d349d4e2"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13242-63x3zhk8/templates.sqlite3",
+      "bytes": 4096,
+      "sha256": "a928d6f73a13ed50a77a86f625d57969cca4c120d0f1c9c9d3ebe0c4499d86cc"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13242-63x3zhk8/templates.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "8a92dcad0c4d8be505886175c63565899da9944bbc402417ca97af8b85fd7d8e"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_catalog/rank-13242-63x3zhk8/templates.sqlite3-wal",
+      "bytes": 12392,
+      "sha256": "8bd16e4fdbaaf0401d372e7318f30961b8f40d93a62c2522e37aea7086aad295"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_gate.json",
+      "bytes": 1525,
+      "sha256": "9eb41900e526b85ef4a738801226ec80521a742f2a291345ba2f1deea454b48c"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/M8_A3_reference.json",
+      "bytes": 13700,
+      "sha256": "a9facbf2db1ed61584162df848dffe16a4b40e9f43b6ff467fb2352ea5ac225b"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/driver.pid",
+      "bytes": 5,
+      "sha256": "5f2aac42fd23c3a31aa2f471aade53ed198e37f52a83e6294dc21a0b54caaa1b"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/driver.py",
+      "bytes": 1776,
+      "sha256": "00fd7a5782ef778b6554554341b84bf66d76a99182e85234235cfc05c49b9753"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/status.json",
+      "bytes": 637,
+      "sha256": "07929d04f5920c58fd61f5495f20a339f1eb80e16e3882f898e1b8eee9049f30"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/versions.json",
+      "bytes": 2640,
+      "sha256": "dcca0fc7f1c9b465bc62bce3d2c614a8a0a9de518e5a12525a3da32a68de8be5"
+    },
+    {
+      "path": "diagnostics/m78_memory_upgrade_20261001/work.json",
+      "bytes": 2475,
+      "sha256": "220c5074e8ed4a913f3a54e9b536048d00cf076d063f23f71a1d6bee07421ccb"
+    },
+    {
+      "path": "m7-h3-memory-20261001.bundle",
+      "bytes": 15364025,
+      "sha256": "cf74436094b95a1e113b7913e528d9099c7cfa1b594d383934404b2f154c81f4"
+    },
+    {
+      "path": "m78-a1-memory-20261001.bundle",
+      "bytes": 3146770,
+      "sha256": "4c73b74f1af9a8eff60a2f1b0fb2f256ea95efe0c57cbf6fdd8029bae43bfb19"
+    },
+    {
+      "path": "m8-h3-memory-20261001.bundle",
+      "bytes": 15373324,
+      "sha256": "d5825d4f3b24deceda95b4e8d98891ed3410adae9ca55da1392c2a095db4e51d"
+    },
+    {
+      "path": "native/m78_a1_memory_frozen_20261001/tokensim-hbf/TokenSim/hardware/_cpu_kernels.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 61208,
+      "sha256": "8baf6cb49294ca3c028e240f8c2ce6c1fd3f28a99f10f8616d3a59af7a2ecd1e"
+    },
+    {
+      "path": "native/m78_a1_memory_frozen_20261001/tokensim-hbf/TokenSim/hardware/_wave_executor.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 100160,
+      "sha256": "e8165c47b9fbd760597021e64fabbe089c6e007231100036c2d39aeb440e2b84"
+    },
+    {
+      "path": "native/m7_h3_memory_frozen_20261001/tokensim-hbf/TokenSim/hardware/_cpu_kernels.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 69968,
+      "sha256": "4926e9abcef38d9dfdc4def33e8aa3a6170d711c179c0a1af569d86bc129f380"
+    },
+    {
+      "path": "native/m7_h3_memory_frozen_20261001/tokensim-hbf/TokenSim/hardware/_wave_executor.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 100160,
+      "sha256": "e8165c47b9fbd760597021e64fabbe089c6e007231100036c2d39aeb440e2b84"
+    },
+    {
+      "path": "native/m7_h3_memory_frozen_20261001/tokensim-hbf/TokenSim/hardware/campaign_memory.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 5287944,
+      "sha256": "f1e5e93455af507b0aa6c7f38aa8791f59ebaabd5c1c2cf74c96d29609b40d4c"
+    },
+    {
+      "path": "native/m7_h3_memory_frozen_20261001/tokensim-hbf/TokenSim/hardware/dense_attention_memory.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 843632,
+      "sha256": "043f22ebd8cf6dd3f632981876969f82633cf7f49639c4b57a71974515eae8dd"
+    },
+    {
+      "path": "native/m7_h3_memory_frozen_20261001/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 3788800,
+      "sha256": "742910fe3878775a5dab56d2b3fe313e398c490a842f9630a53bc5d07c15ecb5"
+    },
+    {
+      "path": "native/m7_h3_memory_frozen_20261001/tokensim-hbf/TokenSim/hardware/memory_fabric.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 4496744,
+      "sha256": "2e6ca630472a89399aaaeec867d8491a7f408a83a983a9858e20dc229efe5613"
+    },
+    {
+      "path": "native/m8_h3_memory_frozen_20261001/tokensim-hbf/TokenSim/hardware/_cpu_kernels.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 69968,
+      "sha256": "4926e9abcef38d9dfdc4def33e8aa3a6170d711c179c0a1af569d86bc129f380"
+    },
+    {
+      "path": "native/m8_h3_memory_frozen_20261001/tokensim-hbf/TokenSim/hardware/_wave_executor.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 100160,
+      "sha256": "e8165c47b9fbd760597021e64fabbe089c6e007231100036c2d39aeb440e2b84"
+    },
+    {
+      "path": "native/m8_h3_memory_frozen_20261001/tokensim-hbf/TokenSim/hardware/campaign_memory.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 5287944,
+      "sha256": "f1e5e93455af507b0aa6c7f38aa8791f59ebaabd5c1c2cf74c96d29609b40d4c"
+    },
+    {
+      "path": "native/m8_h3_memory_frozen_20261001/tokensim-hbf/TokenSim/hardware/dense_attention_memory.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 843632,
+      "sha256": "043f22ebd8cf6dd3f632981876969f82633cf7f49639c4b57a71974515eae8dd"
+    },
+    {
+      "path": "native/m8_h3_memory_frozen_20261001/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 3788800,
+      "sha256": "742910fe3878775a5dab56d2b3fe313e398c490a842f9630a53bc5d07c15ecb5"
+    },
+    {
+      "path": "native/m8_h3_memory_frozen_20261001/tokensim-hbf/TokenSim/hardware/memory_fabric.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 4496744,
+      "sha256": "2e6ca630472a89399aaaeec867d8491a7f408a83a983a9858e20dc229efe5613"
+    }
+  ]
+}

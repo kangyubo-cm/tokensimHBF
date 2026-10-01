@@ -1,0 +1,84 @@
+{
+  "utc": "2026-10-01T12:38:16.935922+00:00",
+  "science_output_files_all_verified": true,
+  "science_files": 82,
+  "affected": "auxiliary host memoization SQLite files only; no request/operator/memory/counter/batch source output collision",
+  "root_cause": "flattening distinct per-process catalog directories to same basename during optional auxiliary snapshot",
+  "collisions": {
+    "before_stop/host_catalog/M6_A1_coder/keys.sqlite3": 8,
+    "before_stop/host_catalog/M6_A1_coder/keys.sqlite3-shm": 8,
+    "before_stop/host_catalog/M6_A1_coder/keys.sqlite3-wal": 8,
+    "after_exit/host_catalog/M6_A1_coder/keys.sqlite3": 8
+  },
+  "recovered_final_main_databases": [
+    {
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-0srrfoe3/keys.sqlite3",
+      "copy": "recovered_host_catalog/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-0srrfoe3/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    },
+    {
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-62od9fhq/keys.sqlite3",
+      "copy": "recovered_host_catalog/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-62od9fhq/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    },
+    {
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-6yys7nth/keys.sqlite3",
+      "copy": "recovered_host_catalog/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-6yys7nth/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    },
+    {
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-9w9tu4vx/keys.sqlite3",
+      "copy": "recovered_host_catalog/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-9w9tu4vx/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    },
+    {
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-ofmjdh_a/keys.sqlite3",
+      "copy": "recovered_host_catalog/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-ofmjdh_a/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    },
+    {
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-sdz2x1wn/keys.sqlite3",
+      "copy": "recovered_host_catalog/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-sdz2x1wn/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    },
+    {
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-y574_93q/keys.sqlite3",
+      "copy": "recovered_host_catalog/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-y574_93q/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    },
+    {
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-yodfa1kv/keys.sqlite3",
+      "copy": "recovered_host_catalog/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-yodfa1kv/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    }
+  ],
+  "closed_wal_shm_transients": [
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-0srrfoe3/keys.sqlite3-shm",
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-0srrfoe3/keys.sqlite3-wal",
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-62od9fhq/keys.sqlite3-shm",
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-62od9fhq/keys.sqlite3-wal",
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-6yys7nth/keys.sqlite3-shm",
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-6yys7nth/keys.sqlite3-wal",
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-9w9tu4vx/keys.sqlite3-shm",
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-9w9tu4vx/keys.sqlite3-wal",
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-ofmjdh_a/keys.sqlite3-shm",
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-ofmjdh_a/keys.sqlite3-wal",
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-sdz2x1wn/keys.sqlite3-shm",
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-sdz2x1wn/keys.sqlite3-wal",
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-y574_93q/keys.sqlite3-shm",
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-y574_93q/keys.sqlite3-wal",
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-yodfa1kv/keys.sqlite3-shm",
+    "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-yodfa1kv/keys.sqlite3-wal"
+  ],
+  "before_stop_transient_byte_images_not_all_recoverable": true,
+  "science_outputs_unchanged_and_fully_preserved": true,
+  "retired_task_not_resumable_as_already_disclosed": true
+}

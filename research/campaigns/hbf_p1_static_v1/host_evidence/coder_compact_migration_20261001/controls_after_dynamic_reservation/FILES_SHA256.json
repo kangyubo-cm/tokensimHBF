@@ -1,0 +1,49 @@
+{
+  "files": [
+    {
+      "path": "controls_after_dynamic_reservation/APPROVAL_RECEIPT.json",
+      "sha256": "3813b120c8229e3114fcf22892f9dfa3a97e0cecf9765b8e4ee79a6c8efbcbb3",
+      "bytes": 14424
+    },
+    {
+      "path": "controls_after_dynamic_reservation/dispatcher.before_dynamic_reservation.py",
+      "sha256": "acdf8e61fd464b1f5008e71ca38cca3c55e1f48a967be277651f08e40a29b0dc",
+      "bytes": 8354
+    },
+    {
+      "path": "controls_after_dynamic_reservation/dispatcher.pid",
+      "sha256": "d6caaaf6b1a30c7504167cc909e5462b6560be72cee2a35de111dcafb932f4da",
+      "bytes": 5
+    },
+    {
+      "path": "controls_after_dynamic_reservation/dispatcher.py",
+      "sha256": "8a3a6d563d66f170920850466e539489f6a48eaac4f467044ab2db1166d74873",
+      "bytes": 9433
+    },
+    {
+      "path": "controls_after_dynamic_reservation/manifest.json",
+      "sha256": "c85404a2d677f408c845a7c83afaf47d6344698084108c8c8172e9b376b1cb8d",
+      "bytes": 55436
+    },
+    {
+      "path": "controls_after_dynamic_reservation/migration.py",
+      "sha256": "43d685e8ea40653f56303a3a18851e4feb68f71222e0d52aed4a7e7fa03f8e9b",
+      "bytes": 7771
+    },
+    {
+      "path": "controls_after_dynamic_reservation/rank_affinity_pool_lifecycle_20261001.py",
+      "sha256": "e2147c997905f66aa63dea8a6ed2d4ff38be703dcc7ae397c08244f0f326aa98",
+      "bytes": 6234
+    },
+    {
+      "path": "controls_after_dynamic_reservation/reservation_validation.json",
+      "sha256": "21e9704291961c59afcc975db6d831eafd8a5cbf8bc6da473f9791316225498a",
+      "bytes": 293
+    },
+    {
+      "path": "controls_after_dynamic_reservation/state.json",
+      "sha256": "5bf130b90ec26b64ce1adecbd92b679dbbfec5e62a411941e71b41677a0d1c6a",
+      "bytes": 106630
+    }
+  ]
+}
