@@ -8,6 +8,7 @@ import ctypes, multiprocessing as mp, os, signal, traceback, types, pickle
 from multiprocessing.connection import wait
 from collections import OrderedDict
 from TokenSim.hardware.memory_fabric import CacheEntry
+from TokenSim.hardware.host_template_catalog import HostTemplateCatalog, HostCatalogKeySet
 from TokenSim.hardware.hybrid_moe_memory import HybridMoeMemorySystem
 from TokenSim.moe.routing import StepRouteTable, StepRouteHistogramCache
 
@@ -36,7 +37,8 @@ def _child(memory,rank,pipe,cpu,parent_pid,shared_step,shared_capacity):
     if cpu is not None:os.sched_setaffinity(0,{cpu})
     known={}
     initial_pool=memory.fabric._shared_idle_template_pool
-    pool_catalog={} if initial_pool is None else dict(initial_pool._items)
+    pool_catalog={} if initial_pool is None else HostTemplateCatalog()
+    if initial_pool is not None:pool_catalog.update(initial_pool._items)
     if initial_pool is not None:
         known['_pool_seed_keys']=set(initial_pool._items)
     try:
@@ -117,7 +119,9 @@ def _child(memory,rank,pipe,cpu,parent_pid,shared_step,shared_capacity):
     except BaseException:
         try:pipe.send(('error',traceback.format_exc()))
         except (BrokenPipeError,EOFError):pass
-    finally:pipe.close()
+    finally:
+        pipe.close()
+        if isinstance(pool_catalog,HostTemplateCatalog):pool_catalog.close()
 
 class RankProcesses:
     def __init__(self,engine,ranks=None,cpus=None):
@@ -125,7 +129,7 @@ class RankProcesses:
         self.local_workers={w.global_rank:w for w in engine.workers if w.global_rank not in self.workers}
         self.actors={};self.known={rank:set() for rank in self.workers};self.closed=False;self.original={};self.views={}
         self.actor_pool_keys={};self.sync_full_count=0;self.sync_delta_count=0;self.sync_delta_items=0
-        self.template_catalog={}
+        self.template_catalog=HostTemplateCatalog() if engine.idle_wave_template_pool is not None else {}
         self.actor_catalog_keys={}
         self.shadow_template_counts={
             rank:[
@@ -173,7 +177,7 @@ class RankProcesses:
             pool=self.engine.idle_wave_template_pool
             seed=set() if pool is None else set(pool._items)
             self.actor_pool_keys={rank:set(seed) for rank in self.actors}
-            self.actor_catalog_keys={rank:set(seed) for rank in self.actors}
+            self.actor_catalog_keys={rank:HostCatalogKeySet(seed) for rank in self.actors}
             self._next_cpu_index=len(self.actors)
             self.started=True
         except BaseException:self.close();raise
@@ -221,6 +225,11 @@ class RankProcesses:
         if self.closed:raise RuntimeError('rank executor closed')
         self.actors[rank][1].send(message)
 
+    def _catalog_keys(self, rank):
+        if rank not in self.actor_catalog_keys:
+            self.actor_catalog_keys[rank]=HostCatalogKeySet()
+        return self.actor_catalog_keys[rank]
+
     def process_steps(self,peers,requests,ready,baseline,kwargs,route_table=None):
         results={};local_ran=[]
         # Run local leader(s) first. Besides preserving one reference rank
@@ -249,7 +258,7 @@ class RankProcesses:
                 seed_bytes=pool.used_bytes
                 for w in actor_peers:
                     rank=w.global_rank
-                    known_catalog=self.actor_catalog_keys.setdefault(rank,set())
+                    known_catalog=self._catalog_keys(rank)
                     new_items=[(identity,pool._items[identity])
                                for identity in canonical_keys if identity not in known_catalog]
                     self._send(rank,('sync_keys',canonical_keys,seed_bytes,new_items))
@@ -280,7 +289,7 @@ class RankProcesses:
             # the child's private bounded memo evicted them later in the step.
             for identity,value in generated:
                 self.template_catalog.setdefault(identity,value)
-                self.actor_catalog_keys.setdefault(rank,set()).add(identity)
+                self._catalog_keys(rank).add(identity)
             counts=self.shadow_template_counts[rank]
             for structure_id,key,idle in trace:
                 identity=(structure_id,key)
@@ -379,6 +388,9 @@ class RankProcesses:
             process.join(2)
             if process.is_alive():process.terminate();process.join(2)
             pipe.close()
+        if isinstance(self.template_catalog,HostTemplateCatalog):self.template_catalog.close()
+        for store in self.actor_catalog_keys.values():
+            if isinstance(store,HostCatalogKeySet):store.close()
         self.closed=True
     def __enter__(self):return self
     def __exit__(self,*args):self.close()
