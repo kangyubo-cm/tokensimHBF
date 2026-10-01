@@ -245,7 +245,14 @@ static PyObject *schedule(PyObject*,PyObject*args){
         std::vector<std::priority_queue<Pending,std::vector<Pending>,PendingCmp>> pending(nmedia);
         for(Py_ssize_t ri=0;ri<PySequence_Fast_GET_SIZE(rseq.p);ri++){
             PyObject *item=PySequence_Fast_GET_ITEM(rseq.p,ri);
-            if(!PyTuple_Check(item)||PyTuple_GET_SIZE(item)!=4){
+            if(!PyTuple_Check(item)||PyTuple_GET_SIZE(item)<4||PyTuple_GET_SIZE(item)>7){
+                for(auto&m:media){PyBuffer_Release(&m.avail);PyBuffer_Release(&m.busy);}Py_RETURN_NONE;
+            }
+            Py_ssize_t fields=PyTuple_GET_SIZE(item);
+            // Explicit default options carry exactly the same meaning as
+            // the basic tuple. Unknown plane/locality forms keep Python fallback.
+            if((fields>=5 && PyTuple_GET_ITEM(item,4)!=Py_None) ||
+               (fields==7 && as_text(PyTuple_GET_ITEM(item,6))!="contiguous")){
                 for(auto&m:media){PyBuffer_Release(&m.avail);PyBuffer_Release(&m.busy);}Py_RETURN_NONE;
             }
             long long stack=as_ll(PyTuple_GET_ITEM(item,0));
@@ -263,6 +270,29 @@ static PyObject *schedule(PyObject*,PyObject*args){
                 unsigned long long physical=pages*(unsigned long long)media[stack].page;
                 req(physical<=slotbytes,"native physical chunk exceeds staging slot");
                 s.chunks.push_back({c,physical});rem-=c;
+            }
+            if(fields>=6 && PyTuple_GET_ITEM(item,5)!=Py_None){
+                unsigned long long physical_total=as_ull(PyTuple_GET_ITEM(item,5));
+                unsigned long long page=(unsigned long long)media[stack].page;
+                unsigned long long base_pages=0;
+                for(const auto &ch:s.chunks)base_pages+=ch.physical/page;
+                // Reject before scheduling: fallback performs the reference's
+                // validation / finite-slot repartition for unsupported cases.
+                if(physical_total%page || physical_total<logical ||
+                   physical_total/page<base_pages){
+                    for(auto&m:media){PyBuffer_Release(&m.avail);PyBuffer_Release(&m.busy);}Py_RETURN_NONE;
+                }
+                unsigned long long extra_pages=physical_total/page-base_pages;
+                unsigned long long consumed=0;
+                for(auto &ch:s.chunks){
+                    unsigned long long before=logical?(unsigned __int128)extra_pages*consumed/logical:0;
+                    consumed+=ch.logical;
+                    unsigned long long after=logical?(unsigned __int128)extra_pages*consumed/logical:0;
+                    ch.physical+=(after-before)*page;
+                    if(ch.physical>slotbytes){
+                        for(auto&m:media){PyBuffer_Release(&m.avail);PyBuffer_Release(&m.busy);}Py_RETURN_NONE;
+                    }
+                }
             }
             int id=(int)states.size();states.push_back(std::move(s));
             for(int ci=0;ci<(int)states.back().chunks.size();ci++)pending[stack].push({ready,id,ci});
@@ -348,7 +378,7 @@ static PyObject *schedule(PyObject*,PyObject*args){
         if(!PyErr_Occurred())PyErr_SetString(PyExc_RuntimeError,e.what());return nullptr;
     }
 }
-static PyMethodDef methods[]={{"schedule",schedule,METH_VARARGS,"Exact native HBF/SSD four-stage transfer scheduler for basic 4-field aggregate requests."},{nullptr,nullptr,0,nullptr}};
+static PyMethodDef methods[]={{"schedule",schedule,METH_VARARGS,"Exact native HBF/SSD aggregate scheduling including default options and bounded page overrides."},{nullptr,nullptr,0,nullptr}};
 static PyModuleDef module={PyModuleDef_HEAD_INIT,"_fabric_scheduler",nullptr,-1,methods};
 }
 PyMODINIT_FUNC PyInit__fabric_scheduler(){return PyModule_Create(&module);}
