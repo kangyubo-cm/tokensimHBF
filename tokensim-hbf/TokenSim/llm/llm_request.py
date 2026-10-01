@@ -260,6 +260,7 @@ class Request:
     def __post_init__(self):
         self._physical_token_blocks: list[PhysicalTokenBlock] = []
         self._logical_token_count = 0
+        self._logical_block_count = 0
         self._logical_blocks_list = (
             None if os.environ.get("TOKENSIM_COMPACT_LOGICAL_BLOCKS","0")=="1" else []
         )
@@ -356,7 +357,7 @@ class Request:
     @property
     def num_logical_token_blocks(self):
         if self._logical_blocks_list is None:
-            return (self._logical_token_count+self.block_size-1)//self.block_size
+            return self._logical_block_count
         return len(self._logical_blocks_list)
 
     def _append_physical_block(self, block) -> None:
@@ -372,7 +373,9 @@ class Request:
 
     def _append_tokens(self, num_tokens: int) -> None:
         if self._logical_blocks_list is None:
-            if num_tokens>0:self._logical_token_count+=num_tokens
+            if num_tokens>0:
+                self._logical_token_count+=num_tokens
+                self._logical_block_count=(self._logical_token_count+self.block_size-1)//self.block_size
             return
         cursor = 0
         while cursor < num_tokens:
