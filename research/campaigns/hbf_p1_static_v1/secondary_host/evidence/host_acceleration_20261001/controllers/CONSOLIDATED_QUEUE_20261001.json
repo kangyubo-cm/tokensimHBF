@@ -1,0 +1,17 @@
+{
+  "single_dispatcher_pid": 3868658,
+  "stopped_controller_pids_only": [
+    3614984,
+    2414604,
+    2086773,
+    2164041,
+    2092085
+  ],
+  "added_M6_cases": 7,
+  "added_M5_cases": 3,
+  "added_H3_M78_cases": 5,
+  "high_progress_science_PIDs_preserved": true,
+  "P2_before_P3": true,
+  "resource_guard_hostfree_GiB": 48,
+  "new_M6_reservation_GiB": 32
+}

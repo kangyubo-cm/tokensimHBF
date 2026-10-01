@@ -1,0 +1,71 @@
+{
+  "entries": [
+    {
+      "logical": "M6/A3/coder",
+      "old_parent": 1959481,
+      "old_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/cases/static-p1-m6-a3-coder-b200-off-q4-node04-failover-v1.json",
+      "old_output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a3-coder-b200-off-q4-node04-failover-v1",
+      "old_output_percent": 4.7,
+      "new_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A3_coder.json",
+      "configuration_sha256": "072b03637fa6500c48405db28c724bdcc843f374414a927af787f4e1fd30db95",
+      "code_commit": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+      "full_trace_preserved": true,
+      "science_fields_equal": true,
+      "approval": "manager_review_passed_waiting_user_progress_loss_authorization"
+    },
+    {
+      "logical": "M6/A3/traceB",
+      "old_parent": 1959482,
+      "old_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/cases/static-p1-m6-a3-traceb-b200-off-q4-node04-failover-v1.json",
+      "old_output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a3-traceb-b200-off-q4-node04-failover-v1",
+      "old_output_percent": 5.01,
+      "new_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A3_traceB.json",
+      "configuration_sha256": "d3bf8f0b09cb9d93eb48a39d4c74d4b6c3b6ab1e122645440138a986b86a57e7",
+      "code_commit": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+      "full_trace_preserved": true,
+      "science_fields_equal": true,
+      "approval": "manager_review_passed_waiting_user_progress_loss_authorization"
+    },
+    {
+      "logical": "M6/A3/traceA",
+      "old_parent": 2362369,
+      "old_case": "/home/kyb/HBFidea/m6_a3_clean_followup_v1/cases/tracea.json",
+      "old_output": "/home/kyb/HBFidea/m6_a3_clean_followup_v1/results/tracea",
+      "old_output_percent": 3.32,
+      "new_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A3_traceA.json",
+      "configuration_sha256": "f2201055b4ec607dc84e97f9befff334b3fa60cd499dd6ef9b18b5c0ad3edba5",
+      "code_commit": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+      "full_trace_preserved": true,
+      "science_fields_equal": true,
+      "approval": "manager_review_passed_waiting_user_progress_loss_authorization"
+    },
+    {
+      "logical": "M6/A1/traceB",
+      "old_parent": 2405848,
+      "old_case": "/home/kyb/HBFidea/m6_a1_parallel_native_v1/cases/traceb.json",
+      "old_output": "/home/kyb/HBFidea/m6_a1_parallel_native_v1/results/traceb",
+      "old_output_percent": 2.5,
+      "new_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_traceB.json",
+      "configuration_sha256": "373717fa9b90ba521e54bac7248fd3d406517a8ad5480c78aedbe838ce040dbd",
+      "code_commit": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+      "full_trace_preserved": true,
+      "science_fields_equal": true,
+      "approval": "manager_review_passed_waiting_user_progress_loss_authorization"
+    },
+    {
+      "logical": "M6/A1/thinking",
+      "old_parent": 2405850,
+      "old_case": "/home/kyb/HBFidea/m6_a1_parallel_native_v1/cases/thinking.json",
+      "old_output": "/home/kyb/HBFidea/m6_a1_parallel_native_v1/results/thinking",
+      "old_output_percent": 4.23,
+      "new_case": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_fast2735_migration_v1/M6_A1_thinking.json",
+      "configuration_sha256": "5c2072dc3ae05a9becc9a1656e09072f7bcdb329eb9d3bbca18a3efadcb44820",
+      "code_commit": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+      "full_trace_preserved": true,
+      "science_fields_equal": true,
+      "approval": "manager_review_passed_waiting_user_progress_loss_authorization"
+    }
+  ],
+  "existing_high_progress_M5_and_M6_traceA_not_selected": true,
+  "no_old_worker_terminated": true
+}

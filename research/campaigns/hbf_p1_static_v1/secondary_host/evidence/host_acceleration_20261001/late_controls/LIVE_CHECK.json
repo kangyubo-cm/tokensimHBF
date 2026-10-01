@@ -1,0 +1,52 @@
+{
+  "time_utc": "2026-10-01T07:51:17Z",
+  "single_dispatcher": 3894194,
+  "running_new": [
+    {
+      "logical_case": "M6/A1/coder",
+      "pid": 3868826,
+      "code_commit": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+      "progress": {
+        "phase": "simulating",
+        "sim_time_s": 275.28770105474194,
+        "arrived_requests": 806,
+        "succeeded_requests": 570,
+        "produced_output_tokens": 436863,
+        "steps": 1902,
+        "event_counts": {
+          "capability": 96,
+          "request_arrival": 806,
+          "step": 1902,
+          "operator": 1901,
+          "resource": 443084,
+          "counter": 15208,
+          "request_final": 570
+        }
+      }
+    },
+    {
+      "logical_case": "M5/A1/coder",
+      "pid": 3888535,
+      "code_commit": "8205615a9b431a250e9d82a127e2dcab046a4073",
+      "progress": {
+        "phase": "simulating",
+        "arrived_requests": 323,
+        "succeeded_requests": 268,
+        "produced_output_tokens": 224416,
+        "steps": 15101,
+        "sim_time_s": 108.55737243313308,
+        "max_dp_sim_time_s": 109.98486878171467,
+        "dp_shards_done": 0,
+        "dp_shards": 2,
+        "host_peak_rss_kib_observed": 7260980
+      }
+    }
+  ],
+  "resource": {
+    "added_compute_slots": 10,
+    "reservation_gib": 52.85796022415161,
+    "host_available_gib": 63.39116287231445,
+    "home_free_gib": 46.61465072631836,
+    "unspent_reservation_gib": 16.490121364593506
+  }
+}

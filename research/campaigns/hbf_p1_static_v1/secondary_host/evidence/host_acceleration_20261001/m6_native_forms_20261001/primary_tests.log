@@ -1,0 +1,7 @@
+/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/lib/python3.10/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.700s
+
+OK

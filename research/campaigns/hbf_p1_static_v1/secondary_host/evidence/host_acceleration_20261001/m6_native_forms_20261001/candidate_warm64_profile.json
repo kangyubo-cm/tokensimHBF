@@ -1,0 +1,390 @@
+{
+  "top_self": [
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method TokenSim.hardware._cpu_kernels.consume_primary>",
+      "calls": 647520,
+      "self_s": 2.634585945,
+      "cum_s": 2.666033106
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/sparse_moe_memory.py",
+      "line": 491,
+      "function": "process_step",
+      "calls": 513,
+      "self_s": 1.081525239,
+      "cum_s": 17.981031881
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+      "line": 1135,
+      "function": "_run_wave_units",
+      "calls": 145440,
+      "self_s": 0.9506628530000001,
+      "cum_s": 5.507814551
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method TokenSim.hardware._cpu_kernels.cache_phases>",
+      "calls": 59862,
+      "self_s": 0.7108142420000001,
+      "cum_s": 0.7355829700000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'get' of 'dict' objects>",
+      "calls": 3578124,
+      "self_s": 0.586681546,
+      "cum_s": 0.586681546
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+      "line": 1079,
+      "function": "_flush_wave_run",
+      "calls": 508770,
+      "self_s": 0.579916292,
+      "cum_s": 3.1137535460000003
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/operator_data/sparse_work.py",
+      "line": 26,
+      "function": "sparse_range_work",
+      "calls": 187020,
+      "self_s": 0.5459177550000001,
+      "cum_s": 1.37407594
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/ced_engram_memory.py",
+      "line": 144,
+      "function": "_sparse_mixer",
+      "calls": 57360,
+      "self_s": 0.5223726200000001,
+      "cum_s": 6.590506794
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.py",
+      "line": 226,
+      "function": "_consume_phase",
+      "calls": 647520,
+      "self_s": 0.43415798000000005,
+      "cum_s": 3.8666428720000003
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.py",
+      "line": 249,
+      "function": "_run_fixed_stage",
+      "calls": 124407,
+      "self_s": 0.42352378500000004,
+      "cum_s": 4.372277536
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+      "line": 1055,
+      "function": "_execute_wave_unit",
+      "calls": 363330,
+      "self_s": 0.366603962,
+      "cum_s": 2.342916969
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/sparse_moe_memory.py",
+      "line": 193,
+      "function": "_touch_window",
+      "calls": 57360,
+      "self_s": 0.359624259,
+      "cum_s": 1.242815154
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+      "line": 1127,
+      "function": "touch",
+      "calls": 423376,
+      "self_s": 0.346924039,
+      "cum_s": 0.635313562
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.max>",
+      "calls": 1557256,
+      "self_s": 0.337495804,
+      "cum_s": 0.346257601
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/sparse_moe_memory.py",
+      "line": 296,
+      "function": "_selected_compressed",
+      "calls": 54492,
+      "self_s": 0.32075912100000004,
+      "cum_s": 1.6720843380000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.sum>",
+      "calls": 210106,
+      "self_s": 0.320405689,
+      "cum_s": 0.688285091
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method TokenSim.hardware._fabric_scheduler.schedule>",
+      "calls": 2045,
+      "self_s": 0.316454395,
+      "cum_s": 0.384922011
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+      "line": 954,
+      "function": "_wave_cache_phase",
+      "calls": 109254,
+      "self_s": 0.283425886,
+      "cum_s": 0.683737243
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/operator_data/sparse_work.py",
+      "line": 13,
+      "function": "_window_prefix",
+      "calls": 374040,
+      "self_s": 0.267376402,
+      "cum_s": 0.420736963
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.min>",
+      "calls": 1220598,
+      "self_s": 0.266198417,
+      "cum_s": 0.271563712
+    },
+    {
+      "file": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/lib/python3.10/site-packages/numpy/_core/numeric.py",
+      "line": 1185,
+      "function": "roll",
+      "calls": 36812,
+      "self_s": 0.255983911,
+      "cum_s": 0.34205018600000003
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'reduce' of 'numpy.ufunc' objects>",
+      "calls": 104806,
+      "self_s": 0.22970738300000001,
+      "cum_s": 0.22970738300000001
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/operator_data/sparse_work.py",
+      "line": 52,
+      "function": "expected_selected_unique_groups",
+      "calls": 54492,
+      "self_s": 0.21762456100000002,
+      "cum_s": 0.29672879700000004
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+      "line": 681,
+      "function": "_save_idle_template",
+      "calls": 2045,
+      "self_s": 0.2151644,
+      "cum_s": 1.0302269210000001
+    }
+  ],
+  "top_cum": [
+    {
+      "file": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/lib/python3.10/site-packages/simpy/core.py",
+      "line": 183,
+      "function": "step",
+      "calls": 192,
+      "self_s": 0.000510052,
+      "cum_s": 19.182532368
+    },
+    {
+      "file": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/lib/python3.10/site-packages/simpy/events.py",
+      "line": 380,
+      "function": "_resume",
+      "calls": 128,
+      "self_s": 0.00048385200000000006,
+      "cum_s": 19.181867647
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'send' of 'generator' objects>",
+      "calls": 128,
+      "self_s": 0.000145866,
+      "cum_s": 19.181361964
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/llm/llm_engine.py",
+      "line": 446,
+      "function": "run",
+      "calls": 128,
+      "self_s": 0.00306617,
+      "cum_s": 19.181216098
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/llm/llm_engine.py",
+      "line": 575,
+      "function": "dynamic_batch",
+      "calls": 64,
+      "self_s": 0.002441567,
+      "cum_s": 18.860512633000003
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/llm/llm_engine.py",
+      "line": 597,
+      "function": "_dynamic_batch",
+      "calls": 64,
+      "self_s": 0.003548601,
+      "cum_s": 18.841856359
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/ced_engram_memory.py",
+      "line": 58,
+      "function": "process_step",
+      "calls": 513,
+      "self_s": 0.010054410000000001,
+      "cum_s": 17.991739235
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/sparse_moe_memory.py",
+      "line": 491,
+      "function": "process_step",
+      "calls": 513,
+      "self_s": 1.081525239,
+      "cum_s": 17.981031881
+    },
+    {
+      "file": "/home/kyb/HBFidea/diagnostics/m6_native_forms_20261001/candidate_profile_driver.py",
+      "line": 7,
+      "function": "measured",
+      "calls": 512,
+      "self_s": 0.00231394,
+      "cum_s": 17.946468993
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/llm/llm_engine.py",
+      "line": 652,
+      "function": "<listcomp>",
+      "calls": 64,
+      "self_s": 0.0026481810000000003,
+      "cum_s": 17.643838807
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/ced_engram_memory.py",
+      "line": 144,
+      "function": "_sparse_mixer",
+      "calls": 57360,
+      "self_s": 0.5223726200000001,
+      "cum_s": 6.590506794
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+      "line": 1135,
+      "function": "_run_wave_units",
+      "calls": 145440,
+      "self_s": 0.9506628530000001,
+      "cum_s": 5.507814551
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.py",
+      "line": 249,
+      "function": "_run_fixed_stage",
+      "calls": 124407,
+      "self_s": 0.42352378500000004,
+      "cum_s": 4.372277536
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.py",
+      "line": 226,
+      "function": "_consume_phase",
+      "calls": 647520,
+      "self_s": 0.43415798000000005,
+      "cum_s": 3.8666428720000003
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+      "line": 1079,
+      "function": "_flush_wave_run",
+      "calls": 508770,
+      "self_s": 0.579916292,
+      "cum_s": 3.1137535460000003
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/ced_engram_memory.py",
+      "line": 79,
+      "function": "_before_layer",
+      "calls": 20520,
+      "self_s": 0.020805996,
+      "cum_s": 2.739848818
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method TokenSim.hardware._cpu_kernels.consume_primary>",
+      "calls": 647520,
+      "self_s": 2.634585945,
+      "cum_s": 2.666033106
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/engram_access.py",
+      "line": 83,
+      "function": "process_members",
+      "calls": 1026,
+      "self_s": 0.029783075000000003,
+      "cum_s": 2.550593327
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+      "line": 983,
+      "function": "_wave_fabric_phase",
+      "calls": 365382,
+      "self_s": 0.166139956,
+      "cum_s": 2.3563401230000003
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+      "line": 1055,
+      "function": "_execute_wave_unit",
+      "calls": 363330,
+      "self_s": 0.366603962,
+      "cum_s": 2.342916969
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/campaign_memory.py",
+      "line": 1027,
+      "function": "_fetch_weight_wave",
+      "calls": 2052,
+      "self_s": 0.013072737000000001,
+      "cum_s": 2.325996414
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+      "line": 776,
+      "function": "transfer_many",
+      "calls": 2209,
+      "self_s": 0.151451213,
+      "cum_s": 2.153466174
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/hybrid_moe_memory.py",
+      "line": 283,
+      "function": "_run_experts",
+      "calls": 20520,
+      "self_s": 0.110363184,
+      "cum_s": 1.7912070610000002
+    },
+    {
+      "file": "/home/kyb/HBFidea/releases/m6_native_forms_dev_20261001/tokensim-hbf/TokenSim/hardware/sparse_moe_memory.py",
+      "line": 296,
+      "function": "_selected_compressed",
+      "calls": 54492,
+      "self_s": 0.32075912100000004,
+      "cum_s": 1.6720843380000001
+    }
+  ]
+}
