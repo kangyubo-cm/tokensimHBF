@@ -30,6 +30,37 @@ def _inspect(memory,rank):
             'cpu':{k:getattr(memory,k) for k in ['_cpu_cache_batches','_cpu_kv_batches','_compiled_wave_hits','_compiled_wave_misses']},
             'pid':os.getpid(),'threads':int(next(l.split()[1] for l in open('/proc/self/status') if l.startswith('Threads:')))}
 
+class _RecordingPool:
+    def __init__(self, fabric, pool):
+        self.fabric=fabric;self.pool=pool;self.idle=False
+    def __getattr__(self,key):
+        return getattr(self.pool,key)
+    def __setattr__(self,key,value):
+        if key in {"fabric","pool","idle"}:object.__setattr__(self,key,value)
+        else:setattr(self.pool,key,value)
+    def get(self, structure, key):
+        trace=getattr(self.fabric,"_rank_template_trace",None)
+        if trace is not None:trace.append((structure,key,self.idle))
+        return self.pool.get(structure,key)
+    def put(self, structure, key, template):
+        generated=getattr(self.fabric,"_rank_template_generated",None)
+        if generated is not None:
+            generated.append(((structure,key),(template,self.pool._estimate_bytes(template))))
+        self.pool.put(structure,key,template)
+
+def _install_recording(fabric):
+    original=fabric._exact_transfer_many
+    recorder=_RecordingPool(fabric,fabric._shared_idle_template_pool)
+    fabric._shared_idle_template_pool=recorder
+    def measured(requests,*,aggregate=False):
+        # These calls mirror the original prologue and are idempotent; all
+        # transfer scheduling and resource mutations stay in original().
+        fabric.materialize()
+        candidate=fabric._idle_wave_key(requests) if aggregate and fabric.enable_idle_templates else None
+        recorder.idle=candidate is not None and fabric._idle_at(candidate[0])
+        return original(requests,aggregate=aggregate)
+    fabric._exact_transfer_many=measured
+
 def _child(memory,rank,pipe,cpu,parent_pid,shared_step,shared_capacity):
     # These are our own children; parent death must not leave orphan simulations.
     ctypes.CDLL(None).prctl(1,signal.SIGTERM,0,0,0)
@@ -42,6 +73,7 @@ def _child(memory,rank,pipe,cpu,parent_pid,shared_step,shared_capacity):
     if initial_pool is not None:pool_catalog.update(initial_pool._items)
     if initial_pool is not None:
         known['_pool_seed_keys']=set(initial_pool._items)
+        _install_recording(memory.fabric)
     try:
         while True:
             message=pipe.recv();command=message[0]
