@@ -74,6 +74,11 @@ def run(case_file,output,repo,smoke=False):
     try:
         if subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()!=case['code']['commit']:raise ValueError('code commit mismatch')
         enabled, acceleration = configure_cpu_acceleration(case, repo)
+        compact=case['runtime'].get('compact_logical_blocks',{})
+        os.environ['TOKENSIM_COMPACT_LOGICAL_BLOCKS']='1' if compact.get('enabled') else '0'
+        if compact.get('enabled') and sha(repo/'tokensim-hbf/TokenSim/llm/llm_request.py')!=compact['source_sha256']:
+            raise ValueError('compact logical-block source mismatch')
+
 
         if sha(case['trace']['plan_file'])!=case['trace']['plan_sha256']:raise ValueError('plan mismatch')
         if case['model']['id'] not in ['M1','M2','M3','M4','M5','M6'] or case['architecture']['id'] not in ['A1','A2','A3']:raise ValueError('case outside authorized P1')
