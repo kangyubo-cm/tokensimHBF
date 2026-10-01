@@ -1,5 +1,6 @@
 """Exact host-process parallelism with a deterministic shared idle-template coordinator."""
 from __future__ import annotations
+from .host_fork_gc import start_process, enable_child_gc
 import ctypes, multiprocessing as mp, os, signal, traceback, types, pickle
 from multiprocessing.connection import wait
 from collections import OrderedDict, deque
@@ -57,6 +58,7 @@ class _PoolProxy:
         self.pipe.send(('done',self.step))
 
 def _pool_coordinator(pool,pipes,rank_order,parent_pid):
+    enable_child_gc()
     ctypes.CDLL(None).prctl(1,signal.SIGTERM,0,0,0)
     if os.getppid()!=parent_pid: os._exit(1)
     rank_order=tuple(rank_order); idx=0; current_step=0
@@ -120,6 +122,7 @@ def _pool_coordinator(pool,pipes,rank_order,parent_pid):
             except Exception: pass
 
 def _child(memory,rank,pipe,pool_pipe,cpu,parent_pid):
+    enable_child_gc()
     ctypes.CDLL(None).prctl(1,signal.SIGTERM,0,0,0)
     if os.getppid()!=parent_pid:os._exit(1)
     if cpu is not None:os.sched_setaffinity(0,{cpu})
@@ -197,13 +200,13 @@ class RankProcesses:
             for rank in rank_order:
                 coord,child=context.Pipe();pool_coord[rank]=coord;pool_child[rank]=child
             self.pool_process=context.Process(target=_pool_coordinator,args=(shared_pool,pool_coord,rank_order,parent),daemon=True)
-            self.pool_process.start()
+            start_process(self.pool_process)
             for p in pool_coord.values():p.close()
         try:
             for i,(rank,w) in enumerate(self.workers.items()):
                 main,child=context.Pipe();cpu=None if cpus is None else cpus[i%len(cpus)]
                 process=context.Process(target=_child,args=(w.memory_system,rank,child,pool_child.get(rank),cpu,parent),daemon=True)
-                process.start();child.close()
+                start_process(process);child.close()
                 if rank in pool_child:pool_child[rank].close()
                 self.actors[rank]=(process,main)
             for rank,w in self.workers.items():
