@@ -1,0 +1,57 @@
+{
+  "manager_review": "passed",
+  "cases": [
+    {
+      "logical_case": "M5/A1/traceB",
+      "case_id": "static-p1-m5-a1-traceb-b200-off-q4-wave820-followup-v1-binding-retry1-tp-host-v1-compact-logical-v1",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m5_ssd_compact_cases_v1/traceB.json",
+      "configuration_sha256": "80fc9551a8f8a1080229aba42d5f4c47d0cf370ac833ca6ab13ee575f6bd2f18",
+      "code_commit": "680fb5266ba2172cda94f91718ca23e0fa85aaaa",
+      "host_slots": 8,
+      "reservation_gib": 24,
+      "replaces": "static-p1-m5-a1-traceb-b200-off-q4-wave820-followup-v1-binding-retry1-tp-host-v1"
+    },
+    {
+      "logical_case": "M5/A1/thinking",
+      "case_id": "static-p1-m5-a1-thinking-b200-off-q4-wave820-followup-v1-binding-retry1-tp-host-v1-compact-logical-v1",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m5_ssd_compact_cases_v1/thinking.json",
+      "configuration_sha256": "4c586012e7132bec1ed854bd14199fa237e63ff6eee44755f1b84640cbd6bd4f",
+      "code_commit": "680fb5266ba2172cda94f91718ca23e0fa85aaaa",
+      "host_slots": 8,
+      "reservation_gib": 24,
+      "replaces": "static-p1-m5-a1-thinking-b200-off-q4-wave820-followup-v1-binding-retry1-tp-host-v1"
+    },
+    {
+      "logical_case": "M5/A1/coder",
+      "case_id": "static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1-tp-host-v1-compact-logical-v1",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m5_ssd_compact_cases_v1/coder.json",
+      "configuration_sha256": "025e02cb94b8b099735ea2a06fe769ff76554dca3d45a10a02ed390fc9a1ffdf",
+      "code_commit": "680fb5266ba2172cda94f91718ca23e0fa85aaaa",
+      "host_slots": 8,
+      "reservation_gib": 24,
+      "replaces": "static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1-tp-host-v1"
+    }
+  ],
+  "science_fields_unchanged": [
+    "model",
+    "architecture",
+    "fabric",
+    "trace",
+    "serving",
+    "recording",
+    "required_observability",
+    "tensor_residency_ledger",
+    "policy",
+    "batch",
+    "capability"
+  ],
+  "full_stream_equivalence": [
+    "/home/kyb/HBFidea/diagnostics/m5_compact_ssd_20261001/exact_gate.json",
+    "/home/kyb/HBFidea/diagnostics/m5_tp_host_20261001/exact_gate.json"
+  ],
+  "physical_invariants": "tests/test_compact_logical_blocks.py passed 3 tests; precise legacy block sizes/ids/token counts/materialization; physical block list untouched",
+  "memory_evidence": "/home/kyb/HBFidea/diagnostics/full_input_fork_memory_20261001/compact20step_memory.json",
+  "memory_peak_not_claimed": true,
+  "timestamp_utc": "2026-10-01T10:07:20.000325+00:00",
+  "active_workers_not_migrated_without_user_permission": true
+}
