@@ -178,6 +178,13 @@ def main(args: argparse.Namespace, campaign_event_sink=None):
         effective_max_context_tokens=getattr(args, "effective_max_context_tokens", None),
     )
     engine.export_steps = bool(getattr(args, "export_steps", False))
+    host_rank_executor=None
+    if os.environ.get("TOKENSIM_M5_HOST_TP_RANKS","0")=="1":
+        from TokenSim.hardware.rank_processes import RankProcesses
+        dp_rank=int(os.environ["TOKENSIM_HOST_DP_REPLICA"])
+        cpus=[int(v) for v in os.environ["TOKENSIM_HOST_EXECUTOR_CPUS"].split(",")]
+        host_rank_executor=RankProcesses(engine,ranks=[w.global_rank for w in engine.workers if w.dp_rank==dp_rank],cpus=cpus)
+
     if latency_backend_type == "hbf_service":
         engine.retain_step_log = False
     if campaign_event_sink is not None:
@@ -223,6 +230,8 @@ def main(args: argparse.Namespace, campaign_event_sink=None):
         decode_lens,
         simulator_wall_time,
     )
+    if host_rank_executor is not None:host_rank_executor.close()
+
 
 
 LATENCY_BACKEND_KEYWORDS = ("operator_table", "analytical", "hbf_service")

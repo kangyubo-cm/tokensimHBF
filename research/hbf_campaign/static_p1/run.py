@@ -27,6 +27,18 @@ def configure_cpu_acceleration(case, repo):
         if wave_enabled:
             if sha(wave['binary_file'])!=wave['binary_sha256']:raise ValueError('M5 wave executor binary mismatch')
             if sha(repo/'tokensim-hbf/TokenSim/hardware/_wave_executor.cpp')!=wave['source_sha256']:raise ValueError('M5 wave executor source mismatch')
+        rank=exact.get('rank_process_executor',{})
+        os.environ['TOKENSIM_M5_HOST_TP_RANKS']='1' if rank.get('enabled') else '0'
+        if rank.get('enabled'):
+            if sha(repo/'tokensim-hbf/TokenSim/hardware/rank_processes.py')!=rank['source_sha256']:raise ValueError('M5 rank source mismatch')
+            if sha(repo/'tokensim-hbf/benchmark.py')!=rank['benchmark_sha256']:raise ValueError('M5 benchmark hook mismatch')
+            host=case['runtime'].get('host_execution',{})
+            dp_rank=host.get('dp_rank')
+            if host.get('mode')!='dp_shard' or dp_rank not in [0,1]:raise ValueError('M5 TP host execution requires approved DP2 shard')
+            cpus=rank['cpus_by_dp'][dp_rank]
+            if len(cpus)!=4 or len(set(cpus))!=4:raise ValueError('M5 needs four host CPUs per TP4 group')
+            os.environ['TOKENSIM_HOST_EXECUTOR_CPUS']=','.join(str(v) for v in cpus)
+            os.environ['TOKENSIM_HOST_DP_REPLICA']=str(dp_rank)
         return True, exact
     acceleration=case['runtime'].get('cpu_acceleration',{})
     enabled=bool(acceleration.get('enabled',False))
