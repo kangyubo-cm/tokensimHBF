@@ -1,0 +1,23 @@
+[
+  {
+    "logical": "M7/A3/traceA",
+    "elapsed_s": 167.6,
+    "host_output_tokens_s": 25.708,
+    "cpu_equivalent_cores": 1.273,
+    "steps_added": 184
+  },
+  {
+    "logical": "M8/A3/thinking",
+    "elapsed_s": 167.6,
+    "host_output_tokens_s": 9.164,
+    "cpu_equivalent_cores": 1.001,
+    "steps_added": 6
+  },
+  {
+    "logical": "M8/A3/traceA",
+    "elapsed_s": 167.6,
+    "host_output_tokens_s": 56.498,
+    "cpu_equivalent_cores": 2.899,
+    "steps_added": 37
+  }
+]
