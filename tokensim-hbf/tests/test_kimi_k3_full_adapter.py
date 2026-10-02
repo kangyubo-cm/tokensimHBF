@@ -29,7 +29,8 @@ class K3FullAdapterTest(unittest.TestCase):
   self.assertEqual(s.state_bytes(8),12*128*128*4+3*12*128*4*2)
  def test_projection_and_latent_shapes(self):
   b=self.backend();calls=[];b._gemm=lambda m,n,k,**kw:(calls.append((m,n,k)) or 1.0);b._elementwise=lambda *a:0.0
-  b._attention_projections(2);self.assertIn((2,1536,7168),calls)
+  ops=[];b._elementwise=lambda op,*a:(ops.append(op) or 0.0)
+  b._attention_projections(2);self.assertIn((2,1536,7168),calls);self.assertNotIn("rope",ops);self.assertIn("sigmoid",ops)
   calls.clear();b._router_extra_us(2);b._latent_post_us(2);self.assertEqual(calls,[(2,3584,7168),(2,7168,448)])
  def test_embedding_pin_finite_capacity(self):
   s=self.memory();self.assertFalse(s.pin_model_weights_in_hbm);self.assertTrue(s.pin_embedding_in_hbm)

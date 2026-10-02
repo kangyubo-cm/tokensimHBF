@@ -714,7 +714,8 @@ class OperatorTableLatencyBackend(LatencyBackend):
                 dtype=model.module_dtype("lm_head"),
             ) + final_norm_us
 
-        self._step_latent_post_us = self._latent_post_us(T)
+        with self._scaled(self.moe_layers_local):
+            self._step_latent_post_us = self._latent_post_us(T)
         latent_post_us = self._step_latent_post_us * self.moe_layers_local
         self._step_attn_res_us = {}
         final_attn_res_us = 0.0
@@ -912,6 +913,8 @@ class OperatorTableLatencyBackend(LatencyBackend):
             self._elementwise("rmsnorm", T, spec.output_projection_features(self.tp))
             + residual_us
         )
+        if spec.full_rank_output_gate:
+            post_elem += self._elementwise("sigmoid", T, spec.output_projection_features(self.tp)) + self._elementwise("multiply", T, spec.output_projection_features(self.tp))
         self._linear_phase_parts = (pre_gemm + norm_us, post_gemm + post_elem)
         return pre_gemm + post_gemm, norm_us + post_elem
 

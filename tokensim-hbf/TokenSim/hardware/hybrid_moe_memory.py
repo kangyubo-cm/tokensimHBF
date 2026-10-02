@@ -797,6 +797,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
         for component in self.model.weight_components:
             rank_bytes = int(round(component.rank_stored_bytes(self.tp, 1)))
             tensor_class = self._component_tensor_class(component)
+            pinned_component = self.pin_model_weights_in_hbm or (component.access_pattern == "token_embedding" and self.pin_embedding_in_hbm)
             rows.append({
                 "rank_id": rank_id, "tp_rank": self.tp_rank,
                 "tensor_class": tensor_class, "tensor": component.name,
@@ -810,7 +811,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                 "pp_rule": component.pp_partition,
                 "layer_indices": list(component.layer_indices),
                 "backing_tier": self.backing_tier,
-                "cache_tier": ("hbm_pinned" if self.pin_model_weights_in_hbm
+                "cache_tier": ("not_active_text_workload" if component.access_pattern == "inactive_checkpoint" else "hbm_pinned" if pinned_component
                                else "hbm_staging_only" if self.profile.mode == "hbm_ssd"
                                and component.access_pattern == "token_embedding"
                                else "hbm_cache" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"}
