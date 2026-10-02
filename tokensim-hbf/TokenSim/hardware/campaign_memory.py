@@ -1169,7 +1169,6 @@ class HbfSramMemorySystem:
         writeback-free units starting on an idle fabric is aggregated.
         """
         if (self._compiled_waves is not None and self._service_packets is None and self._periodic_enabled
-                and not self.pin_model_weights_in_hbm
                 and self.fabric.lazy and self.fabric.static_queue0
                 and self.fabric._journal is None and self.fabric.idle_at(cursor)
                 and all(cache.on_entry_change is None for cache in self.caches)):
@@ -1194,7 +1193,6 @@ class HbfSramMemorySystem:
             return cursor
         phases = None
         if (self._cpu_kernels is not None and len(units) >= 4
-                and not self.pin_model_weights_in_hbm
                 and all(cache.on_entry_change is None for cache in self.caches)):
             phases = self._cpu_kernels.cache_phases(self, units, count_weights)
             self._cpu_cache_batches += 1
