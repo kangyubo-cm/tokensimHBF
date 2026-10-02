@@ -436,9 +436,9 @@ class HbfSramMemorySystem:
         self._periodic_enabled = (
             self.fabric.lazy and os.environ.get("TOKENSIM_PERIODIC_UNITS", "1") != "0"
         )
-        self._cpu_layouts_enabled = bool(_hybrid_moe_path and os.environ.get("TOKENSIM_CPU_LAYOUTS", "0") == "1")
+        self._cpu_layouts_enabled = bool((_hybrid_moe_path or _sparse_moe_path) and os.environ.get("TOKENSIM_CPU_LAYOUTS", "0") == "1")
         self._cpu_kernels = None
-        if _hybrid_moe_path and os.environ.get("TOKENSIM_CPU_KERNELS", "0") == "1":
+        if (_hybrid_moe_path or _sparse_moe_path) and os.environ.get("TOKENSIM_CPU_KERNELS", "0") == "1":
             try:
                 from TokenSim.hardware import _cpu_kernels
             except ImportError as exc:
