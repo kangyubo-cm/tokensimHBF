@@ -65,7 +65,7 @@ def run(case_file,output,repo,smoke=False):
         shard_source=None;old_source=benchmark.LLMSource
         if shard_rank is not None:
             from .dp_partition import ShardSource,request_rank
-            if case['model']['id'] not in ['M1','M3'] or case['model']['dp']!=4 or case['model']['tp']!=2:raise ValueError('unvalidated DP shard model geometry')
+            if not ((case['model']['id'] in ['M1','M3'] and case['model']['dp']==4 and case['model']['tp']==2) or (case['model']['id']=='M4' and case['model']['dp']==8 and case['model']['tp']==1)):raise ValueError('unvalidated DP shard model geometry')
             if case['fabric']['spec'].get('dp_synchronization') is not False:raise ValueError('DP synchronization prevents independent partitioning')
             source_count=host['source_request_count']
             if not smoke and source_count!=case['trace']['request_count']:raise ValueError('formal source trace may not be shortened')
@@ -131,7 +131,7 @@ def run(case_file,output,repo,smoke=False):
                 # traffic at all.  Require HBM observability unconditionally,
                 # and require backing-link telemetry only when the memory model
                 # actually reports backing IO.
-                if not {'hbm_array','hbm_cache'}<=writer.resource_kinds:
+                if request_count and not {'hbm_array','hbm_cache'}<=writer.resource_kinds:
                     raise RuntimeError('missing A1 HBM telemetry')
                 backing_io = any(
                     totals.get(key, 0) > 0

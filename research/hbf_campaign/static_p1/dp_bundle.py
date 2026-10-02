@@ -12,7 +12,7 @@ def _seal(case):
 
 def prepare_shards(case,root,smoke):
     dp=case['model']['dp'];source_count=case['smoke_expected']['request_count'] if smoke else case['trace']['request_count']
-    if case['model']['id'] not in ['M1','M3'] or dp!=4 or case['model']['tp']!=2 or case['serving']['prefix_cache']:raise ValueError('unvalidated bundle geometry')
+    if not ((case['model']['id'] in ['M1','M3'] and dp==4 and case['model']['tp']==2) or (case['model']['id']=='M4' and dp==8 and case['model']['tp']==1)) or case['serving']['prefix_cache']:raise ValueError('unvalidated bundle geometry')
     if case['fabric']['spec'].get('dp_synchronization') is not False:raise ValueError('coupled DP fabric')
     if sha(case['trace']['plan_file'])!=case['trace']['plan_sha256']:raise ValueError('source plan changed')
     expected=case['smoke_expected'] if smoke else case['trace']
