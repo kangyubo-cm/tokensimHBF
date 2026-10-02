@@ -643,7 +643,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
                 norm_us, residual_us = self._pre_norm(T, h)
                 dense_ffn_elem_us = norm_us + residual_us
                 if model.gated:
-                    dense_ffn_elem_us += self._elementwise("swiglu", T, self.inter_local)
+                    dense_ffn_elem_us += self._elementwise("situ" if model.activation == "situ" else "swiglu", T, self.inter_local)
 
         moe_us = 0.0
         shared_expert_us = 0.0
@@ -670,7 +670,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
                                          dtype=model.module_dtype("shared_expert"))
                         )
                         if model.gated:
-                            shared_layer_us += self._elementwise("swiglu", T, shared_width)
+                            shared_layer_us += self._elementwise("situ" if model.activation == "situ" else "swiglu", T, shared_width)
                     if model.shared_expert_output_gate:
                         shared_layer_us += self._gemm(T, 1, h, dtype=model.module_dtype("router"))
                     shared_expert_us = (
@@ -714,6 +714,20 @@ class OperatorTableLatencyBackend(LatencyBackend):
                 dtype=model.module_dtype("lm_head"),
             ) + final_norm_us
 
+        self._step_latent_post_us = self._latent_post_us(T)
+        latent_post_us = self._step_latent_post_us * self.moe_layers_local
+        self._step_attn_res_us = {}
+        final_attn_res_us = 0.0
+        if model.attn_res_block_size:
+            b = model.attn_res_block_size
+            for layer in stage_layer_range(model.num_layers, 1, 0):
+                self._step_attn_res_us[layer] = (
+                    self._attn_res_us(T, math.ceil(layer / b) + 1) if layer else 0.0,
+                    self._attn_res_us(T, layer // b + 2),
+                )
+            final_attn_res_us = self._attn_res_us(T, math.ceil(model.num_layers / b) + 1)
+        attn_res_us = sum(a + b for a, b in self._step_attn_res_us.values())
+        lm_head_us += final_attn_res_us
         overhead_us = self.device.step_overhead_us.value
         self._step_components = {
             "gemm": layer_gemm_us,
@@ -732,10 +746,16 @@ class OperatorTableLatencyBackend(LatencyBackend):
         stats.record_component("shared_expert", shared_expert_us * 1e-6)
         stats.record_component("lm_head", lm_head_us * 1e-6)
         stats.record_component("overhead", overhead_us * 1e-6)
+        if model.routed_expert_hidden_size:
+            stats.record_component("latent_moe_post", latent_post_us * 1e-6)
+            self._step_components["latent_moe_post"] = latent_post_us
+        if model.attn_res_block_size:
+            stats.record_component("attention_residual", attn_res_us * 1e-6)
+            self._step_components["attention_residual"] = attn_res_us
 
         compute_s = (
             layer_gemm_us + layer_attention_us + layer_elem_us + moe_us
-            + shared_expert_us + lm_head_us + overhead_us
+            + shared_expert_us + lm_head_us + overhead_us + latent_post_us + attn_res_us
         ) * 1e-6
         comm_s = self._communication(T, moe_comm_bytes)
         stats.record_component("comm", comm_s)
@@ -770,7 +790,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
             self.mixer_layers_local + self.dense_layers_local + self.moe_layers_local
             if self.tp > 1 else 0
         )
-        per_collective_us = parts["comm_us"] / comm_count if comm_count else 0.0
+        per_collective_us = (parts["comm_us"] - getattr(self, "_step_latent_comm_us", 0.0) * self.moe_layers_local) / comm_count if comm_count else 0.0
         shared_per_layer_us = (
             parts["shared_expert_us"] / self.moe_layers_local
             if self.moe_layers_local else 0.0
@@ -788,6 +808,8 @@ class OperatorTableLatencyBackend(LatencyBackend):
             else:
                 mixer_pre = mixer_core = mixer_post = 0.0
             budgets.append({
+                **({"attn_res_pre_us": self._step_attn_res_us[layer][0], "attn_res_post_us": self._step_attn_res_us[layer][1]} if model.attn_res_block_size else {}),
+                **({"ffn_latent_post_us": self._step_latent_post_us if ffn == MOE_FFN else 0.0, "ffn_latent_comm_us": getattr(self, "_step_latent_comm_us", 0.0) if ffn == MOE_FFN else 0.0} if model.routed_expert_hidden_size else {}),
                 "layer": layer,
                 "mixer_kind": mixer,
                 "ffn_kind": ffn,
@@ -849,15 +871,18 @@ class OperatorTableLatencyBackend(LatencyBackend):
         pre_gemm += self._gemm(T, model.kv_lora_rank + model.qk_rope_head_dim, h)
         pre_gemm += self._gemm(T, self.heads_local * (model.qk_nope_head_dim + model.v_head_dim), model.kv_lora_rank)
         post_gemm = self._gemm(T, h, self.attn_out_dim_local)
+        gate_gemm = self._gemm(T, self.attn_out_dim_local, h) if model.mla_output_gate else 0.0
+        post_gemm += gate_gemm
         norm_us, residual_us = self._pre_norm(T, h)
         pre_elem = (
             norm_us
             + self._elementwise("rmsnorm", T, model.kv_lora_rank)
             + (self._elementwise("rmsnorm", T, lora_q) if lora_q else 0.0)
-            + self._elementwise("rope", T, (self.heads_local + 1) * model.qk_rope_head_dim)
+            + (0.0 if model.mla_nope else self._elementwise("rope", T, (self.heads_local + 1) * model.qk_rope_head_dim))
         )
-        self._attention_phase_parts = (pre_gemm + pre_elem, post_gemm + residual_us)
-        return pre_gemm + post_gemm, pre_elem + residual_us
+        gate_elem = self._elementwise("sigmoid", T, self.attn_out_dim_local) + self._elementwise("multiply", T, self.attn_out_dim_local) if model.mla_output_gate else 0.0
+        self._attention_phase_parts = (pre_gemm + pre_elem, post_gemm + residual_us + gate_elem)
+        return pre_gemm + post_gemm, pre_elem + residual_us + gate_elem
 
     def _linear_projections(self, T: int) -> tuple[float, float]:
         """GEMM and elementwise time of one linear-attention layer outside its recurrent core."""
@@ -874,12 +899,14 @@ class OperatorTableLatencyBackend(LatencyBackend):
                 + self._gemm(T, gate_width, h, dtype=gate_dtype)
             )
         else:
-            pre_gemm = self._gemm(T, spec.input_projection_features(self.tp), h,
+            pre_gemm = self._gemm(T, spec.input_projection_features(self.tp) - (spec.output_projection_features(self.tp) if spec.full_rank_output_gate else 0), h,
                                   dtype=large_dtype)
         for n, k in spec.low_rank_gate_gemms(self.tp):
             pre_gemm += self._gemm(T, n, k, dtype=gate_dtype)
         post_gemm = self._gemm(T, h, spec.output_projection_features(self.tp),
                                dtype=large_dtype)
+        if spec.full_rank_output_gate:
+            post_gemm += self._gemm(T, spec.output_projection_features(self.tp), h, dtype=gate_dtype)
         norm_us, residual_us = self._pre_norm(T, h)
         post_elem = (
             self._elementwise("rmsnorm", T, spec.output_projection_features(self.tp))
@@ -915,6 +942,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
             return 0.0
         hidden_bytes = int(tokens * self.model.hidden_size * self.activation_bytes)
         latency = 0.0
+        self._step_latent_comm_us = 0.0
         if self.tp > 1:
             self.communicator.record_tp_shard()
             # Row-parallel output projection and FFN down projection each
@@ -927,6 +955,12 @@ class OperatorTableLatencyBackend(LatencyBackend):
                 allreduce_count += self.moe_layers_local
             latency += self.communicator.estimate_tp_collective(hidden_bytes, count=allreduce_count)
             self._step_work["comm_bytes"] += hidden_bytes * allreduce_count
+            if self.model.routed_expert_hidden_size and not self.ep_enabled:
+                latent_bytes = int(tokens * self.model.routed_expert_hidden_size * self.activation_bytes)
+                extra = self.communicator.estimate_tp_collective(latent_bytes, count=self.moe_layers_local)
+                self._step_latent_comm_us = extra * 1e6 / self.moe_layers_local
+                latency += extra
+                self._step_work["comm_bytes"] += latent_bytes * self.moe_layers_local
         if self.ep_enabled and moe_comm_bytes > 0 and self.moe_layers_local:
             # One dispatch + one combine per MoE layer; measured DeepEP rows are
             # keyed by this rank's token count and the expert configuration.
@@ -1049,7 +1083,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
         group_tokens = tokens * self.moe_token_multiplier
         base_key = {
             "dtype": self._routed_expert_execution_dtype(),
-            "hidden_size": model.hidden_size,
+            "hidden_size": model.routed_expert_hidden_size or model.hidden_size,
             "inter_size": model.moe_intermediate_size,
             "top_k": model.moe.num_experts_per_tok,
             "num_experts": model.moe.num_experts,
@@ -1078,7 +1112,25 @@ class OperatorTableLatencyBackend(LatencyBackend):
         return (compute_s + straggler_s) * 1e6
 
     def _router_extra_us(self, tokens: int) -> float:
-        return 0.0
+        width = self.model.routed_expert_hidden_size
+        return self._gemm(tokens, width, self.model.hidden_size) if width else 0.0
+
+    def _latent_post_us(self, tokens: int) -> float:
+        width = self.model.routed_expert_hidden_size
+        if not width:
+            return 0.0
+        return (self._elementwise("rmsnorm", tokens, width) if self.model.latent_moe_use_norm else 0.0) + self._gemm(tokens, self.model.hidden_size, math.ceil(width / self.tp))
+
+    def _attn_res_us(self, tokens: int, candidates: int) -> float:
+        # Explicit analytical fused reduction assumption, not a measured kernel.
+        if not candidates:
+            return 0.0
+        h = self.model.hidden_size
+        return (self._elementwise("rmsnorm", tokens * candidates, h)
+                + self._gemm(tokens * candidates, 1, h)
+                + self._elementwise("softmax", tokens, candidates)
+                + self._gemm(tokens, h, candidates))
+
 
     def _routed_expert_execution_dtype(self) -> str:
         return self.model.module_dtype("routed_expert")
@@ -1111,7 +1163,7 @@ class OperatorTableLatencyBackend(LatencyBackend):
                 "dtype": self._routed_expert_execution_dtype(),
                 "distribution": "uniform",
                 "num_tokens": actual_tokens,
-                "hidden_size": model.hidden_size,
+                "hidden_size": model.routed_expert_hidden_size or model.hidden_size,
                 "inter_size": model.moe_intermediate_size,
                 "top_k": model.moe.num_experts_per_tok,
                 "num_experts": model.moe.num_experts,
@@ -1129,8 +1181,12 @@ class OperatorTableLatencyBackend(LatencyBackend):
                 "moe", key, gated=model.gated, active_experts=active
             )
             self.stats.record("moe", "analytical")
-            total_us += estimate.latency_us
-            self._step_moe_cost_us[layer] = estimate.latency_us
+            situ_us = 0.0
+            if model.activation == "situ":
+                with self._scaled(1 / self.moe_layers_local):
+                    situ_us = self._elementwise("situ", actual_tokens * model.moe.num_experts_per_tok, math.ceil(model.moe_intermediate_size / self.moe_tp))
+            total_us += estimate.latency_us + situ_us
+            self._step_moe_cost_us[layer] = estimate.latency_us + situ_us
             self.moe_stats.record_step(
                 histogram=histogram,
                 per_rank_load=self._per_rank_load(histogram),

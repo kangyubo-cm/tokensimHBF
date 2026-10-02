@@ -212,6 +212,10 @@ _ELEMENTWISE_FLOPS_PER_ELEMENT = {
     "rope": 3.0,
     "residual_add": 1.0,
     "swiglu": 4.0,
+    "situ": 10.0,  # analytical equivalent-op assumption; transcendental kernel not calibrated
+    "sigmoid": 4.0,
+    "multiply": 1.0,
+    "softmax": 6.0,
     "gelu": 6.0,
     "data_reorder": 0.0,
     "other_residual": 1.0,
@@ -224,6 +228,10 @@ _ELEMENTWISE_BYTES_PER_ELEMENT = {
     "layernorm": 2.0,
     "rope": 2.0,
     "residual_add": 3.0,
+    "situ": 3.0,
+    "sigmoid": 2.0,
+    "multiply": 3.0,
+    "softmax": 2.0,
     "swiglu": 3.0,  # read gate and up, write one
     "gelu": 2.0,
     "data_reorder": 2.0,

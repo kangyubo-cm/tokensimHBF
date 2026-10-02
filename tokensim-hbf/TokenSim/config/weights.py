@@ -19,9 +19,9 @@ ACCESS_PATTERNS = (
     "per_layer", "attention_layers", "linear_layers", "routed_expert",
     "shared_expert", "router", "hash_table", "engram_table", "engram_projection",
     "quant_scale",
-    "normalization", "token_embedding", "output", "unclassified",
+    "normalization", "token_embedding", "output", "inactive_checkpoint", "unclassified",
 )
-ACCESS_STAGES = ("", "engram", "mixer_pre", "compressor", "indexer_key", "indexer", "mixer_core", "mixer_post", "ffn_pre", "router", "shared_ffn", "dense_ffn")
+ACCESS_STAGES = ("", "engram", "mixer_pre", "compressor", "indexer_key", "indexer", "mixer_core", "mixer_post", "ffn_pre", "router", "shared_ffn", "dense_ffn", "latent_post", "attn_res_pre", "attn_res_post")
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,15 @@
+{
+  "index_total_size": 1560860324864,
+  "classified_checkpoint_bytes": 1560860324864,
+  "exact_bytes_match": true,
+  "text_active_bytes": 1559965606912,
+  "inactive_vision_and_projector_bytes": 894717952,
+  "parameters": 2779931837184,
+  "layer_patterns": {
+    "dense_kda": 1,
+    "moe_kda": 68,
+    "moe_mla": 24
+  },
+  "header_repeated_shapes_assumption": "Uniform layer families; exact total matches published checkpoint index",
+  "source_revision": "f831ab66814297da540d832a5235f8e904f29d06"
+}

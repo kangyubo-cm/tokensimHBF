@@ -26,7 +26,7 @@ from TokenSim.hardware._yaml import load_yaml_mapping, require
 from TokenSim.hardware.device import dtype_bytes, normalize_dtype
 from TokenSim.moe.config import MoEModelConfig
 
-GATED_ACTIVATIONS = {"swiglu", "geglu", "reglu"}
+GATED_ACTIVATIONS = {"situ", "swiglu", "geglu", "reglu"}
 ACTIVATIONS = GATED_ACTIVATIONS | {"gelu", "relu", "silu"}
 MODULE_DTYPE_ROLES = {
     "attention", "gdn_large", "gdn_gate", "routed_expert",
@@ -69,6 +69,11 @@ class ModelSpec:
     # Output gate on the attention output (Qwen3-Next, Qwen3.5): q_proj also
     # emits a gate as wide as the query.
     attn_output_gate: bool = False
+    mla_nope: bool = False
+    mla_output_gate: bool = False
+    routed_expert_hidden_size: int = 0
+    latent_moe_use_norm: bool = False
+    attn_res_block_size: int = 0
     # Per-head RMSNorm of queries and keys before RoPE (Qwen3, Gemma 3, OLMo 2):
     # two extra normalization kernels per attention layer.
     qk_norm: bool = False
@@ -124,6 +129,8 @@ class ModelSpec:
             raise ConfigurationError(
                 f"model {self.model_id!r}: activation must be one of {sorted(ACTIVATIONS)}"
             )
+        if min(self.routed_expert_hidden_size, self.attn_res_block_size) < 0:
+            raise ConfigurationError("latent expert width and residual block size must be nonnegative")
         if self.shared_expert_intermediate_size < 0:
             raise ConfigurationError("shared_expert_intermediate_size must be non-negative")
         if self.shared_expert_tp_partition not in {"sharded", "replicated"}:
@@ -366,7 +373,7 @@ class ModelSpec:
             )
             kv_a = h * (self.kv_lora_rank + self.qk_rope_head_dim)
             kv_b = self.kv_lora_rank * heads * (self.qk_nope_head_dim + self.v_head_dim)
-            return q + kv_a + kv_b + self.attn_out_dim * h
+            return q + kv_a + kv_b + self.attn_out_dim * h * (2 if self.mla_output_gate else 1)
         gate = self.hidden_size * self.q_dim if self.attn_output_gate else 0
         return self.hidden_size * (self.q_dim + 2 * self.kv_dim) + self.q_dim * self.hidden_size + gate
 
@@ -389,7 +396,7 @@ class ModelSpec:
 
     def expert_params(self) -> int:
         """Parameters of one routed expert."""
-        return (self.ffn_projection_count + 1) * self.hidden_size * self.moe_intermediate_size
+        return (self.ffn_projection_count + 1) * (self.routed_expert_hidden_size or self.hidden_size) * self.moe_intermediate_size
 
     def embedding_params(self) -> int:
         return self.vocab_size * self.hidden_size * (1 if self.tie_word_embeddings else 2)
@@ -463,6 +470,11 @@ class ModelSpec:
             qk_nope_head_dim=int(raw.get("qk_nope_head_dim", 0) or 0),
             v_head_dim=int(raw.get("v_head_dim", 0) or 0),
             attn_output_gate=bool(raw.get("attn_output_gate", False)),
+            mla_nope=bool(raw.get("mla_nope", False)),
+            mla_output_gate=bool(raw.get("mla_output_gate", False)),
+            routed_expert_hidden_size=int(raw.get("routed_expert_hidden_size", 0)),
+            latent_moe_use_norm=bool(raw.get("latent_moe_use_norm", False)),
+            attn_res_block_size=int(raw.get("attn_res_block_size", 0)),
             qk_norm=bool(raw.get("qk_norm", False)),
             layer_types=tuple(raw.get("layer_types") or ()),
             ffn_types=tuple(raw.get("ffn_types") or ()),

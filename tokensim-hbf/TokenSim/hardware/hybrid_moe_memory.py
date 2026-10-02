@@ -136,6 +136,17 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             )
 
 
+    def _attn_res_phase(self, layer, after_mixer, tokens, cursor, budget_s):
+        # Fused analytical reduction: each candidate read twice (norm/score and
+        # weighted sum), one reduced hidden output plus FP32 score vector.
+        b = self.model.attn_res_block_size
+        candidates = layer // b + 2 if after_mixer else (math.ceil(layer / b) + 1 if layer else 0)
+        stage = "attn_res_post" if after_mixer else "attn_res_pre"
+        cursor = self._run_fixed_stage(layer, stage, cursor, 0.0)
+        read = tokens * self.model.hidden_size * candidates * dtype_bytes(self.model.activation_dtype) * 2
+        write = tokens * (self.model.hidden_size * dtype_bytes(self.model.activation_dtype) + candidates * 4) if candidates else 0
+        return self._consume_phase(cursor, budget_s, "attention_residual", read_bytes=int(read), write_bytes=int(write))
+
     def _weight_tiles(self):
         groups: list[dict[str, list[tuple[str, tuple[tuple[int, tuple, int], ...]]]]] = [
             defaultdict(list) for _ in range(self.model.num_layers)
@@ -490,6 +501,10 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             "mixer_pre_us", "mixer_core_us", "mixer_post_us", "mixer_comm_us",
             "ffn_router_us", "ffn_expert_us", "ffn_shared_us", "ffn_dense_us", "ffn_comm_us",
         )
+        if self.model.attn_res_block_size:
+            phase_keys += ("attn_res_pre_us", "attn_res_post_us")
+        if self.model.routed_expert_hidden_size:
+            phase_keys += ("ffn_latent_post_us", "ffn_latent_comm_us")
         for layer, budget in enumerate(layer_phase_budget_us):
             if budget.get("layer") != layer or any(budget.get(key, -1) < 0 for key in phase_keys):
                 raise ConfigurationError(f"invalid hybrid layer phase budget at layer {layer}")
@@ -541,6 +556,8 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             for layer, mixer in enumerate(self.model.layer_mixers):
                 budget = layer_phase_budget_us[layer]
                 cursor = self._shrink_for_tile(token_count, cursor)
+                if self.model.attn_res_block_size:
+                    cursor = self._attn_res_phase(layer, False, token_count, cursor, budget["attn_res_pre_us"] * token_fraction * 1e-6)
                 cursor = self._run_fixed_stage(
                     layer, "mixer_pre", cursor, budget["mixer_pre_us"] * token_fraction * 1e-6
                 )
@@ -580,6 +597,8 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                 cursor = self._consume_phase(
                     cursor, budget["mixer_comm_us"] * token_fraction * 1e-6, "tp_communication"
                 )
+                if self.model.attn_res_block_size:
+                    cursor = self._attn_res_phase(layer, True, token_count, cursor, budget["attn_res_post_us"] * token_fraction * 1e-6)
                 cursor = self._run_fixed_stage(layer, "ffn_pre", cursor, 0.0)
                 cursor = self._run_fixed_stage(
                     layer, "router", cursor, budget["ffn_router_us"] * token_fraction * 1e-6
@@ -612,6 +631,9 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                         layer, "dense_ffn", cursor,
                         budget["ffn_dense_us"] * token_fraction * 1e-6
                     )
+                if self.model.routed_expert_hidden_size and self.model.layer_ffns[layer] == "moe":
+                    cursor = self._consume_phase(cursor, budget["ffn_latent_comm_us"] * token_fraction * 1e-6, "tp_latent_communication")
+                    cursor = self._run_fixed_stage(layer, "latent_post", cursor, budget["ffn_latent_post_us"] * token_fraction * 1e-6)
                 cursor = self._run_fixed_stage(
                     layer, "shared_ffn", cursor, budget["ffn_shared_us"] * token_fraction * 1e-6
                 )
@@ -619,6 +641,10 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                     cursor, budget["ffn_comm_us"] * token_fraction * 1e-6, "tp_communication"
                 )
             if samples:
+                if self.model.attn_res_block_size:
+                    candidates = math.ceil(self.model.num_layers / self.model.attn_res_block_size) + 1
+                    width = token_count * self.model.hidden_size * dtype_bytes(self.model.activation_dtype)
+                    cursor = self._consume_phase(cursor, 0.0, "attention_residual_output", read_bytes=int(2 * candidates * width), write_bytes=int(width + 4 * candidates * token_count))
                 total_output_bytes = sum(size for _, _, size in self.output_tiles)
                 consumed_output_bytes = 0
                 charged_head_s = 0.0

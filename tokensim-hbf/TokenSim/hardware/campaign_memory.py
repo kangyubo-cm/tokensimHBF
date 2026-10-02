@@ -321,7 +321,7 @@ class HbfSramMemorySystem:
             model.ffn_projection_count * model.intermediate_size + model.hidden_size
         )
         self.activation_workspace_bytes_per_token = math.ceil(
-            (2 * model.hidden_size + max(linear_temporaries, ffn_temporaries))
+            ((2 + (math.ceil(model.num_layers / model.attn_res_block_size) if model.attn_res_block_size else 0)) * model.hidden_size + max(linear_temporaries, ffn_temporaries))
             * dtype_bytes(model.activation_dtype)
         )
 
@@ -333,7 +333,7 @@ class HbfSramMemorySystem:
         # cannot evict weights or the embedding table.
         self.model_resident_bytes = sum(
             int(round(component.rank_stored_bytes(tensor_parallel_size, pipeline_parallel_size)))
-            for component in model.weight_components
+            for component in model.weight_components if component.access_pattern != "inactive_checkpoint"
         )
         self.pinned_model_bytes_per_stack = [0] * profile.stacks
         self.pin_model_weights_in_hbm = False
@@ -356,6 +356,18 @@ class HbfSramMemorySystem:
                 for stack, cache in enumerate(self.caches):
                     cache.capacity_bytes -= candidate[stack]
 
+        self.pin_embedding_in_hbm = self.pin_model_weights_in_hbm
+        if (not self.pin_model_weights_in_hbm and profile.mode in {"hbm_ssd", "h3_hbm_hbf"}
+                and model.attn_res_block_size):
+            embedding_bytes = sum(int(round(c.rank_stored_bytes(tensor_parallel_size, pipeline_parallel_size)))
+                                  for c in model.weight_components if c.access_pattern == "token_embedding")
+            base, remainder = divmod(embedding_bytes, profile.stacks)
+            candidate = [base + int(i < remainder) for i in range(profile.stacks)]
+            if all(candidate[i] + profile.weight_tile_bytes <= self.caches[i].capacity_bytes for i in range(profile.stacks)):
+                self.pin_embedding_in_hbm = True
+                self.pinned_model_bytes_per_stack = candidate
+                for i, cache in enumerate(self.caches):
+                    cache.capacity_bytes -= candidate[i]
         self.weight_tiles = self._weight_tiles()
         self.output_tiles = self._output_tiles()
         self.embedding_row_bytes = math.ceil(model.hidden_size * dtype_bytes(model.module_dtype("embedding")))
@@ -370,7 +382,7 @@ class HbfSramMemorySystem:
             "exposed_stall_s": 0.0, "workspace_peak_bytes_per_stack": 0,
             "internal_token_tiles": 0, "steps": 0,
             "synthetic_embedding_unique_rows": 0,
-            "model_pinned_bytes": self.model_resident_bytes if self.pin_model_weights_in_hbm else 0,
+            "model_pinned_bytes": sum(self.pinned_model_bytes_per_stack),
             "pinned_weight_read_bytes": 0,
             "pinned_embedding_read_bytes": 0,
             "prefix_snapshot_write_bytes": 0,
@@ -917,7 +929,7 @@ class HbfSramMemorySystem:
         self, members: list[tuple[Any, int, int]], ready_s: float
     ) -> tuple[float, int]:
         accesses, local_logical = self._embedding_accesses(members)
-        if self.pin_model_weights_in_hbm:
+        if self.pin_embedding_in_hbm:
             self.stats["pinned_embedding_read_bytes"] += local_logical
             return ready_s, local_logical
         if not accesses:

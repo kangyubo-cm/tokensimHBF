@@ -65,6 +65,7 @@ class LinearAttentionSpec:
     # Linear-attention states are not prefix-cacheable in most serving stacks;
     # prefix-cache hits are ignored for models with such layers unless set.
     prefix_caching: bool = False
+    full_rank_output_gate: bool = False
 
     def __post_init__(self) -> None:
         if self.kind not in LINEAR_KINDS:
@@ -117,7 +118,7 @@ class LinearAttentionSpec:
         if self.kind == "gdn2":  # q,k,v,b,w and the narrow f/g gate inputs
             return 3 * self.key_dim(nk) + 2 * v + 2 * self.head_v_dim
         if self.kind == "kda":  # q, k, v, beta, plus low-rank gate bottlenecks
-            return qk + v + nv + self.head_k_dim + self.head_v_dim
+            return qk + v + nv + self.head_k_dim + (v if self.full_rank_output_gate else self.head_v_dim)
         if self.kind == "mamba2":  # z, x, B, C, dt
             return 2 * v + qk + nv
         if self.kind == "lightning":  # q, k, v, output gate
@@ -134,7 +135,7 @@ class LinearAttentionSpec:
         if self.kind != "kda":
             return []
         nk, nv = self.local(tp)
-        return [(nv * self.head_k_dim, self.head_k_dim), (self.value_dim(nv), self.head_v_dim)]
+        return [(nv * self.head_k_dim, self.head_k_dim)] + ([] if self.full_rank_output_gate else [(self.value_dim(nv), self.head_v_dim)])
 
     def output_projection_features(self, tp: int = 1) -> int:
         return self.value_dim(self.local(tp)[1])
