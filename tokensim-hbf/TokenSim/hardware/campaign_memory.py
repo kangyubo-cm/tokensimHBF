@@ -1200,7 +1200,7 @@ class HbfSramMemorySystem:
             units=filtered;count_weights=False
         empty_units=all(not u[0] for u in units)
         if (self._compiled_waves is not None and self._service_packets is None and self._periodic_enabled
-                and (not count_weights or not self.pin_model_weights_in_hbm)
+                and (not count_weights or (not self.pin_model_weights_in_hbm and not getattr(self,"_hbm_weight_keys",())))
                 and self.fabric.lazy and self.fabric.static_queue0
                 and self.fabric._journal is None and self.fabric.idle_at(cursor)
                 and (empty_units or all(cache.on_entry_change is None for cache in self.caches))):
@@ -1225,7 +1225,7 @@ class HbfSramMemorySystem:
             return cursor
         phases = None
         if (self._cpu_kernels is not None and len(units) >= 4
-                and (not count_weights or not self.pin_model_weights_in_hbm)
+                and (not count_weights or (not self.pin_model_weights_in_hbm and not getattr(self,"_hbm_weight_keys",())))
                 and all(cache.on_entry_change is None for cache in self.caches)):
             phases = self._cpu_kernels.cache_phases(self, units, count_weights)
             self._cpu_cache_batches += 1
