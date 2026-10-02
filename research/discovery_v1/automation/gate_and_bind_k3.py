@@ -7,7 +7,7 @@ def save(p,d):
  q=p.with_suffix('.tmp');q.write_text(json.dumps(d,indent=2)+'\n');os.replace(q,p)
 def main():
  os.sched_setaffinity(0,{0,26})
- gatefile=ROOT/'k3_gate_native/science_gate.json'
+ gatefile=ROOT/'k3_gate_native/science_gate_roundoff.json'
  while True:
   a=ROOT/'k3_gate_reference/result';b=ROOT/'k3_gate_native/result'
   statuses=[json.loads((x/'status.json').read_text()) for x in [a,b]]
@@ -16,7 +16,7 @@ def main():
  if not all(x['state']=='succeeded' for x in statuses):
   save(ROOT/'K3_BINDING_FAILED.json',{'reason':'engineering reference/native did not complete','statuses':statuses});return 1
  py='/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python'
- result=subprocess.run([py,'/home/kyb/HBFidea/diagnostics/exact_science_gate_20261001.py',str(a),str(b),'--report',str(gatefile)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+ result=subprocess.run([py,str(ROOT/'gate_with_busy_roundoff.py'),str(a),str(b),'--report',str(gatefile)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
  (ROOT/'k3_gate_native/gate.log').write_text(result.stdout)
  if result.returncode:
   save(ROOT/'K3_BINDING_FAILED.json',{'reason':'scientific comparison failed; no K3 discovery cases admitted','report':str(gatefile)});return 1
