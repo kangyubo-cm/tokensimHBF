@@ -1171,10 +1171,11 @@ class HbfSramMemorySystem:
         return end + rest * period
 
     def _weight_is_hbm_pinned(self,stack,key):
-        from TokenSim.hardware.hbm_residency import is_pinned
-        if not hasattr(self,'_hbm_weight_keys'):
+        if not hasattr(self, '_hbm_weight_keys'):
             return self.pin_model_weights_in_hbm
-        return is_pinned(self,stack,key)
+        return (key[0] in self._static_weight_prefixes
+                and (self.pin_model_weights_in_hbm
+                     or (stack, key) in self._hbm_weight_keys))
 
     def _run_wave_units(self, units, cursor: float, *, count_weights: bool = True,
                         serial_writebacks: bool = False) -> float:

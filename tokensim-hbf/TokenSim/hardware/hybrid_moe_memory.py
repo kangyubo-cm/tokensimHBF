@@ -264,6 +264,32 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             total, waves = self._fixed_cpu_layout[layer].get(stage, (0, ()))
             if not total:
                 return self._consume_phase(cursor, budget_s, stage)
+            # Host-only: preclassify immutable whole-model resident weights.
+            # Keep original wave order, per-wave budgets and every primary read.
+            fast_pinned = (self.pin_model_weights_in_hbm
+                           and hasattr(self, '_hbm_weight_keys')
+                           and __import__('os').environ.get('TOKENSIM_HBM_PINNED_HOST_FAST', '1') == '1')
+            if fast_pinned:
+                cache = getattr(self, '_pinned_fixed_layouts', None)
+                if cache is None:
+                    cache = self._pinned_fixed_layouts = {}
+                layout_key = (layer, stage)
+                if layout_key not in cache:
+                    eligible = all(key[0] in self._static_weight_prefixes
+                                   for _, wave, _ in waves for _, key, _ in wave)
+                    cache[layout_key] = (tuple((kind, (), amount) for kind, _, amount in waves)
+                                         if eligible else None)
+                empty = cache[layout_key]
+                fast_pinned = empty is not None
+                if fast_pinned:
+                    if self._compiled_frame is not None:
+                        self._compiled_waves.flush(self, True)
+                    self.stats['logical_weight_read_bytes'] += total
+                    self.stats['pinned_weight_read_bytes'] += total
+                    expert_bytes = sum(amount for kind, _, amount in waves if kind == 'expert_weights')
+                    if expert_bytes:
+                        self.stats['logical_expert_weight_read_bytes'] += expert_bytes
+                    waves = empty
             charged = 0.0
             consumed = 0
             units = []
@@ -272,7 +298,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                 part = budget_s - charged if consumed == total else budget_s * amount / total
                 units.append((wave, tensor_class, (part, tensor_class, amount)))
                 charged += part
-            return self._run_wave_units(units, cursor)
+            return self._run_wave_units(units, cursor, count_weights=not fast_pinned)
         groups = self.fixed_weight_groups[layer].get(stage, ())
         total_bytes = sum(size for _, tiles in groups for _, _, size in tiles)
         if not total_bytes:
