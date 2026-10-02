@@ -1,0 +1,213 @@
+{
+  "captured_utc": "2026-09-28T04:25:43.959180+00:00",
+  "hostname": "weipa-UniServer-R4900-G3",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "cpu_lscpu": {
+    "lscpu": [
+      {
+        "field": "\u67b6\u6784\uff1a",
+        "data": "x86_64"
+      },
+      {
+        "field": "CPU \u8fd0\u884c\u6a21\u5f0f\uff1a",
+        "data": "32-bit, 64-bit"
+      },
+      {
+        "field": "Address sizes:",
+        "data": "46 bits physical, 48 bits virtual"
+      },
+      {
+        "field": "\u5b57\u8282\u5e8f\uff1a",
+        "data": "Little Endian"
+      },
+      {
+        "field": "CPU:",
+        "data": "52"
+      },
+      {
+        "field": "\u5728\u7ebf CPU \u5217\u8868\uff1a",
+        "data": "0-51"
+      },
+      {
+        "field": "\u5382\u5546 ID\uff1a",
+        "data": "GenuineIntel"
+      },
+      {
+        "field": "\u578b\u53f7\u540d\u79f0\uff1a",
+        "data": "Intel(R) Xeon(R) Gold 6278 CPU @ 2.60GHz"
+      },
+      {
+        "field": "CPU \u7cfb\u5217\uff1a",
+        "data": "6"
+      },
+      {
+        "field": "\u578b\u53f7\uff1a",
+        "data": "85"
+      },
+      {
+        "field": "\u6bcf\u4e2a\u6838\u7684\u7ebf\u7a0b\u6570\uff1a",
+        "data": "1"
+      },
+      {
+        "field": "\u6bcf\u4e2a\u5ea7\u7684\u6838\u6570\uff1a",
+        "data": "26"
+      },
+      {
+        "field": "\u5ea7\uff1a",
+        "data": "2"
+      },
+      {
+        "field": "\u6b65\u8fdb\uff1a",
+        "data": "6"
+      },
+      {
+        "field": "CPU \u6700\u5927 MHz\uff1a",
+        "data": "3500.0000"
+      },
+      {
+        "field": "CPU \u6700\u5c0f MHz\uff1a",
+        "data": "1000.0000"
+      },
+      {
+        "field": "BogoMIPS\uff1a",
+        "data": "5200.00"
+      },
+      {
+        "field": "\u6807\u8bb0\uff1a",
+        "data": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 intel_ppin ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm mpx rdt_a avx512f avx512dq rdseed adx smap clflushopt clwb intel_pt avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts vnmi pku ospke avx512_vnni md_clear flush_l1d arch_capabilities ibpb_exit_to_user"
+      },
+      {
+        "field": "\u865a\u62df\u5316\uff1a",
+        "data": "VT-x"
+      },
+      {
+        "field": "L1d \u7f13\u5b58\uff1a",
+        "data": "1.6 MiB (52 instances)"
+      },
+      {
+        "field": "L1i \u7f13\u5b58\uff1a",
+        "data": "1.6 MiB (52 instances)"
+      },
+      {
+        "field": "L2 \u7f13\u5b58\uff1a",
+        "data": "52 MiB (52 instances)"
+      },
+      {
+        "field": "L3 \u7f13\u5b58\uff1a",
+        "data": "71.5 MiB (2 instances)"
+      },
+      {
+        "field": "NUMA \u8282\u70b9\uff1a",
+        "data": "2"
+      },
+      {
+        "field": "NUMA \u8282\u70b90 CPU\uff1a",
+        "data": "0-25"
+      },
+      {
+        "field": "NUMA \u8282\u70b91 CPU\uff1a",
+        "data": "26-51"
+      },
+      {
+        "field": "Vulnerability Gather data sampling:",
+        "data": "Mitigation; Microcode"
+      },
+      {
+        "field": "Vulnerability Indirect target selection:",
+        "data": "Mitigation; Aligned branch/return thunks"
+      },
+      {
+        "field": "Vulnerability Itlb multihit:",
+        "data": "KVM: Mitigation: VMX disabled"
+      },
+      {
+        "field": "Vulnerability L1tf:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Mds:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Meltdown:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Mmio stale data:",
+        "data": "Mitigation; Clear CPU buffers; SMT disabled"
+      },
+      {
+        "field": "Vulnerability Reg file data sampling:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Retbleed:",
+        "data": "Mitigation; Enhanced IBRS"
+      },
+      {
+        "field": "Vulnerability Spec rstack overflow:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Spec store bypass:",
+        "data": "Mitigation; Speculative Store Bypass disabled via prctl"
+      },
+      {
+        "field": "Vulnerability Spectre v1:",
+        "data": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization"
+      },
+      {
+        "field": "Vulnerability Spectre v2:",
+        "data": "Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop"
+      },
+      {
+        "field": "Vulnerability Srbds:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Tsa:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Tsx async abort:",
+        "data": "Mitigation; TSX disabled"
+      },
+      {
+        "field": "Vulnerability Vmscape:",
+        "data": "Mitigation; IBPB before exit to userspace"
+      }
+    ]
+  },
+  "mem_total_bytes": 201376780288,
+  "python": "Python 3.10.12",
+  "packages": [
+    "annotated-types==0.8.0",
+    "numpy==2.2.6",
+    "pyarrow==25.0.1",
+    "pydantic==2.13.5",
+    "pydantic_core==2.46.5",
+    "PyYAML==6.0.3",
+    "simpy==4.0.2",
+    "tqdm==4.70.1",
+    "typing-inspection==0.4.4",
+    "typing_extensions==4.16.0"
+  ],
+  "repo_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+  "source_profile_hashes": {
+    "model_psla_sha256": "fdd63f6ed70f577657f97935083ed90312635184dad29f086086a8fff0460b50",
+    "cluster_sha256": "40e22458f64ad6c9fb8d91147185f43e4e16c21046229702f3c652a2b07caa38",
+    "memory_system_profile_sha256": "43cb288ff8bf9aeb40b893a9eeeb3049e78ab6a8a79cc2db8b378f01ab219fc0"
+  },
+  "plan_hashes": {
+    "thinking_q4_root_v1.jsonl": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+    "traceB_q4_root_v1.jsonl": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+    "coder_q4_root_v1.jsonl": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+    "traceA_q4_root_v1.jsonl": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3"
+  },
+  "cpu_binaries": {
+    "_wave_executor.cpython-310-x86_64-linux-gnu.so": "f4caa9cca8d5477711b037da5b64e3cb14e795dbe6e2c4872dae60003e3ad425",
+    "_cpu_kernels.cpython-310-x86_64-linux-gnu.so": "485f8137b8a934edc32f641e161cdb5fa83cc832001114803a34058189a25acf"
+  },
+  "password_or_private_key_stored": false,
+  "project_root": "/home/weipa/HBFidea"
+}

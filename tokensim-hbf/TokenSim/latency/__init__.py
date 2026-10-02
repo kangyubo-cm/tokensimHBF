@@ -10,12 +10,16 @@ from TokenSim.latency.operator_table import (
     OperatorStats,
     OperatorTableLatencyBackend,
 )
+from TokenSim.latency.sparse_attention import SparseAttentionLatencyBackend
+from TokenSim.latency.ced_engram import CEDEngramLatencyBackend
+from TokenSim.latency.mla_moe_int4 import MLAMoeInt4LatencyBackend
+from TokenSim.latency.dense_mixed_fp8 import DenseMixedFP8LatencyBackend
 from TokenSim.moe.placement import ExpertPlacement
 from TokenSim.operator_data.coverage import MissingShapeReport
 from TokenSim.operator_data.package import OperatorDataPackage
 from TokenSim.parallel import ParallelCommunicator
 
-BACKEND_TYPES = ("operator_table", "analytical")
+BACKEND_TYPES = ("operator_table", "analytical", "hbf_service")
 
 
 def build_latency_backend(
@@ -35,6 +39,7 @@ def build_latency_backend(
     cuda_graph_sizes: tuple[int, ...] = (),
     random_seed: int = 0,
     missing_report: MissingShapeReport | None = None,
+    service_profile: str | None = None,
 ) -> LatencyBackend:
     """Create the latency backend for one worker.
 
@@ -44,6 +49,11 @@ def build_latency_backend(
     ``missing_report`` lets the worker share one missing-shape checklist between
     this backend and its collective model.
     """
+    if backend_type == "hbf_service":
+        if service_profile is None:
+            raise ConfigurationError("hbf_service requires an explicit source-bound service profile")
+        from hbf_micro.system_backend import FastHybridBackend
+        return FastHybridBackend(service_profile, communicator=communicator, model=model)
     if backend_type == "analytical":
         backend_type, fallback = "operator_table", "analytical_only"
     if backend_type not in BACKEND_TYPES:
@@ -52,7 +62,18 @@ def build_latency_backend(
         )
     if fallback not in FALLBACK_POLICIES:
         raise ConfigurationError(f"unsupported fallback policy {fallback!r}; expected one of {FALLBACK_POLICIES}")
-    return OperatorTableLatencyBackend(
+    backend_class = (
+        CEDEngramLatencyBackend
+        if model.sparse_attention is not None and model.sparse_attention.kv_source_layers
+        else SparseAttentionLatencyBackend
+        if model.sparse_attention is not None else MLAMoeInt4LatencyBackend
+        if model.is_mla and model.is_moe and model.module_dtype("routed_expert") == "int4_wo"
+        and model.weight_components else DenseMixedFP8LatencyBackend
+        if not model.is_moe and model.dense_ffn_dtypes
+        and "fp8_block" in model.dense_ffn_dtypes
+        and model.weight_components else OperatorTableLatencyBackend
+    )
+    return backend_class(
         device=device,
         model=model,
         parallel_config=parallel_config,
@@ -72,7 +93,7 @@ def build_latency_backend(
 
 def effective_fallback(backend_type: str, fallback: str) -> str:
     """The table policy a worker actually runs under (``analytical`` forces formulas)."""
-    return "analytical_only" if backend_type == "analytical" else fallback
+    return "analytical_only" if backend_type in {"analytical", "hbf_service"} else fallback
 
 
 __all__ = [

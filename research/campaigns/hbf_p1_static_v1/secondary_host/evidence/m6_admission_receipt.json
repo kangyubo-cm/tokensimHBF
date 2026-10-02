@@ -1,0 +1,39 @@
+{
+  "admitted_utc": "2026-09-28T12:00:18.010298+00:00",
+  "active_cases": 34,
+  "m6_cases": 8,
+  "smoke": {
+    "A1": {
+      "postcheck": "passed",
+      "counts": {
+        "requests": 128,
+        "input_tokens": 207663,
+        "output_tokens": 42844
+      }
+    },
+    "A3": {
+      "postcheck": "passed",
+      "counts": {
+        "requests": 128,
+        "input_tokens": 207663,
+        "output_tokens": 42844
+      }
+    }
+  },
+  "manifest_sha256": "14f356ea60cc43be60480692b341fdea7c78b7b1179a21602b5430a186b9f93d",
+  "backup": "/home/weipa/HBFidea/campaign/amendments/final56_admit_m6_20260928T120014Z",
+  "preserved_running_pids": {
+    "static-p1-m1-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25893,
+    "static-p1-m1-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25894,
+    "static-p1-m3-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25895,
+    "static-p1-m3-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25896,
+    "static-p1-m1-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25897,
+    "static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25898,
+    "static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25899,
+    "static-p1-m3-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25900,
+    "static-p1-m1-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25901,
+    "static-p1-m1-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 25902,
+    "static-p1-m3-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 26757,
+    "static-p1-m3-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 26758
+  }
+}

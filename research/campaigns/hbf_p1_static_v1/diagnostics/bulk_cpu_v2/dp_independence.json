@@ -1,0 +1,34 @@
+[
+  {
+    "model": "M1",
+    "arch": "A2",
+    "requests": 12,
+    "science_pass": true,
+    "errors": [],
+    "serial_cpu_s": 26.05623994,
+    "shard_cpu_s": [
+      6.9831733340000035,
+      6.652530933999998,
+      6.15182076,
+      7.282273885000002
+    ],
+    "ideal_compute_only_ratio": 3.5780362495937617,
+    "note": "Sequential equivalence test; ratio is NOT measured parallel wall-time speedup."
+  },
+  {
+    "model": "M3",
+    "arch": "A3",
+    "requests": 12,
+    "science_pass": true,
+    "errors": [],
+    "serial_cpu_s": 6.009116835,
+    "shard_cpu_s": [
+      1.8172433189999992,
+      1.4423729960000031,
+      1.431876927999994,
+      1.4674876760000046
+    ],
+    "ideal_compute_only_ratio": 3.306721104528107,
+    "note": "Sequential equivalence test; ratio is NOT measured parallel wall-time speedup."
+  }
+]

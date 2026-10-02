@@ -1,0 +1,18 @@
+{
+  "reviewer": "manager",
+  "integrated_commit": "b1341d18b606360700b4dc36e39e43285e193d1f",
+  "fix_commit": "ce72032c0f16de24b14ccd3cd2accae922d7b5a5",
+  "command": [
+    "/home/kyb/HBFidea/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "exit_code": 0,
+  "log": "GDN2_CORE_REGRESSION_FIXED.log",
+  "scope": "full core after concrete 20-error interface fix; memory_fabric a4f5712 deliberately not integrated",
+  "at": "2026-09-24T16:20:59.344860+00:00"
+}

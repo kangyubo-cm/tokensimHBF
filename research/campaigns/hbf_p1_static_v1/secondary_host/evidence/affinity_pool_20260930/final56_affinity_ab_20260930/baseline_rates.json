@@ -1,0 +1,26 @@
+{
+  "elapsed_s": 120.10057431901805,
+  "cases": {
+    "m7-a3-tracea": {
+      "output_tokens_s": 31.282115188062637,
+      "steps_s": 1.2406268733088455,
+      "completed_fraction_s": 1.6877058236352633e-06
+    },
+    "m8-a3-thinking": {
+      "output_tokens_s": 8.526187370927905,
+      "steps_s": 0.03330541941768713,
+      "completed_fraction_s": 2.1600510382363714e-07
+    },
+    "m8-a3-tracea": {
+      "output_tokens_s": 55.41189155617696,
+      "steps_s": 0.21648522621496635,
+      "completed_fraction_s": 2.989534803378408e-06
+    },
+    "m7-a3-thinking": {
+      "output_tokens_s": 25.578562112783715,
+      "steps_s": 0.09991625825306139,
+      "completed_fraction_s": 6.480153114709114e-07
+    }
+  },
+  "physical_busy_pct": 28.316101035123946
+}

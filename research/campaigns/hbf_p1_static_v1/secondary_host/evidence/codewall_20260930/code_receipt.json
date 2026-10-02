@@ -1,0 +1,17 @@
+{
+  "code_commit": "eb646924c27c541c8f788c2b5eadf22187d65ba4",
+  "bundle": "/home/kyb/HBFidea/diagnostics/primaryrefs_v2_20260930/source.bundle",
+  "bundle_sha256": "917eb7d80828c750bc88d953aad34f513bda200f3b2d22cf6e7260e73d424b46",
+  "binary": "/home/kyb/HBFidea/diagnostics/primaryrefs_v2_20260930/repo/tokensim-hbf/TokenSim/hardware/_cpu_kernels.cpython-310-x86_64-linux-gnu.so",
+  "binary_sha256": "4926e9abcef38d9dfdc4def33e8aa3a6170d711c179c0a1af569d86bc129f380",
+  "build": [
+    "gcc",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-shared",
+    "-fPIC",
+    "-I/usr/include/python3.10"
+  ],
+  "formal_workers": "unchanged; candidate gate only"
+}

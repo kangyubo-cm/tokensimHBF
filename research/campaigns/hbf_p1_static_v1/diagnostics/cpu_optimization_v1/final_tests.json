@@ -1,0 +1,20 @@
+{
+  "final_scientific_commit": "76ad286f42b6fb27a80105d2521a89c75df63c22",
+  "local_unique_tests": {
+    "native_invariants": 8,
+    "hybrid_memory": 7,
+    "step_route_cache": 2,
+    "memory_fabric": 19,
+    "lazy_equivalence": 1,
+    "ssd_memory": 8
+  },
+  "local_unique_passed": 45,
+  "server_native_tests_passed": 8,
+  "paired_core_scenarios_passed": 18,
+  "paired_full_request_scenarios_passed": 6,
+  "paired_execution_count": 48,
+  "failures": 0,
+  "integer_and_routing_equality": "exact",
+  "float_relative_tolerance": 1e-09,
+  "float_absolute_tolerance": 1e-12
+}

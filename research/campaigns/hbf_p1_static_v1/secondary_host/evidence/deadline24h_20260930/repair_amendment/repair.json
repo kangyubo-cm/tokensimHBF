@@ -1,0 +1,55 @@
+{
+  "reason": "another workflow advanced frozen release HEAD; restore validated immutable26b7f in separate tree, never bypass commit guard",
+  "retried_zero_progress_cases": [
+    {
+      "logical_case": "M6/A1/coder",
+      "old_output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-failover-v1",
+      "new_case_id": "static-p1-m6-a1-coder-b200-off-q4-node04-failover-v1-immutable-retry1",
+      "config_sha256": "a549a4a306f52dff2bc4e0f3be18c3799c228d73743e48cbfe6f5662694642a3",
+      "code_commit": "26b7f9037e8ccebdf25b51a541be01f0a6b0d8cf"
+    },
+    {
+      "logical_case": "M6/A1/traceB",
+      "old_output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-traceb-b200-off-q4-node04-failover-v1",
+      "new_case_id": "static-p1-m6-a1-traceb-b200-off-q4-node04-failover-v1-immutable-retry1",
+      "config_sha256": "9b45a9e1dc2f7c83f89dc3ab7c4c69ac4e951dfc3297be943fa181624ad560ba",
+      "code_commit": "26b7f9037e8ccebdf25b51a541be01f0a6b0d8cf"
+    },
+    {
+      "logical_case": "M6/A1/traceA",
+      "old_output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-tracea-b200-off-q4-node04-failover-v1",
+      "new_case_id": "static-p1-m6-a1-tracea-b200-off-q4-node04-failover-v1-immutable-retry1",
+      "config_sha256": "8481de8a7bf4747a730d55fc145f787474cab744936190114cba46688d52f3ea",
+      "code_commit": "26b7f9037e8ccebdf25b51a541be01f0a6b0d8cf"
+    },
+    {
+      "logical_case": "M6/A3/traceA",
+      "old_output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a3-tracea-b200-off-q4-node04-failover-v1",
+      "new_case_id": "static-p1-m6-a3-tracea-b200-off-q4-node04-failover-v1-immutable-retry1",
+      "config_sha256": "db446eb991d1c88e74dd1c498ec35ec512c8d2f035feffb408356404a812c4ea",
+      "code_commit": "26b7f9037e8ccebdf25b51a541be01f0a6b0d8cf"
+    },
+    {
+      "logical_case": "M6/A1/thinking",
+      "old_output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-thinking-b200-off-q4-node04-failover-v1",
+      "new_case_id": "static-p1-m6-a1-thinking-b200-off-q4-node04-failover-v1-immutable-retry1",
+      "config_sha256": "142067adc834b1cccf7c9310c5a3411be26e33dc568b6e93acba635bb7f06f54",
+      "code_commit": "26b7f9037e8ccebdf25b51a541be01f0a6b0d8cf"
+    },
+    {
+      "logical_case": "M6/A3/thinking",
+      "old_output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a3-thinking-b200-off-q4-node04-failover-v1",
+      "new_case_id": "static-p1-m6-a3-thinking-b200-off-q4-node04-failover-v1-immutable-retry1",
+      "config_sha256": "d330c31f9c35cf785cb1e7d58150fe9743d3482ec021431e170d5c1c477826f0",
+      "code_commit": "26b7f9037e8ccebdf25b51a541be01f0a6b0d8cf"
+    }
+  ],
+  "active_workers_preserved": [
+    1876475,
+    1893480,
+    1959481,
+    1959482
+  ],
+  "new_repo": "/home/kyb/HBFidea/releases/m6_immutable_26b7f_20260930",
+  "native_matches_saved_receipt": true
+}

@@ -1,0 +1,529 @@
+{
+  "purpose": "invariant_demo_not_hardware_prediction",
+  "operations": [
+    {
+      "op_id": "write0",
+      "status": "completed",
+      "issued_at_s": 0,
+      "eligible_at_s": 0,
+      "completed_at_s": 7.5e-05,
+      "response_time_s": 7.5e-05,
+      "dependency_wait_s": 0,
+      "logical_read_bytes": 0,
+      "logical_write_bytes": 4096,
+      "physical_read_bytes": 0,
+      "physical_program_bytes": 4096,
+      "cumulative_queue_wait_s": 0,
+      "exposed_gpu_stall_s": null,
+      "not_modeled": [
+        "gpu_compute_overlap"
+      ],
+      "schema_version": "hbf-micro-result/0.1"
+    },
+    {
+      "op_id": "write1",
+      "status": "completed",
+      "issued_at_s": 0,
+      "eligible_at_s": 0,
+      "completed_at_s": 0.001387,
+      "response_time_s": 0.001387,
+      "dependency_wait_s": 0,
+      "logical_read_bytes": 0,
+      "logical_write_bytes": 4096,
+      "physical_read_bytes": 12288,
+      "physical_program_bytes": 16384,
+      "cumulative_queue_wait_s": 0.0,
+      "exposed_gpu_stall_s": null,
+      "not_modeled": [
+        "gpu_compute_overlap"
+      ],
+      "schema_version": "hbf-micro-result/0.1"
+    }
+  ],
+  "stats": {
+    "host_read_bytes": 0,
+    "host_write_bytes": 8192,
+    "foreground_physical_read_bytes": 0,
+    "rmw_read_bytes": 0,
+    "host_page_program_bytes": 8192,
+    "gc_read_bytes": 12288,
+    "gc_program_bytes": 12288,
+    "erase_bytes": 16384,
+    "erase_operations": 1,
+    "physical_read_bytes": 12288,
+    "physical_program_bytes": 20480,
+    "read_amplification": null,
+    "write_granularity_amplification": 1.0,
+    "gc_waf": 2.5,
+    "total_waf": 2.5,
+    "gc_status": "blocking_greedy_reference",
+    "initial_programmed_pages": 4,
+    "valid_pages": 4,
+    "invalid_pages": 1,
+    "free_pages": 3,
+    "capacity_pages": 8,
+    "makespan_s": 0.001387,
+    "path_bytes": {}
+  },
+  "resource_stats": {
+    "s0/d0/p0/page_buffer": {
+      "capacity": 1,
+      "peak": 1,
+      "busy_s": 0.0003869999999999999,
+      "cumulative_queue_wait_s": 0.0
+    },
+    "s0/d0/p0/cache_buffer": {
+      "capacity": 1,
+      "peak": 1,
+      "busy_s": 0.0,
+      "cumulative_queue_wait_s": 0.0
+    },
+    "base/copy_merge_buffer": {
+      "capacity": 1,
+      "peak": 1,
+      "busy_s": 0.00023699999999999996,
+      "cumulative_queue_wait_s": 0.0
+    },
+    "s0/d0/p0/array": {
+      "capacity": 1,
+      "peak": 1,
+      "busy_s": 0.001387,
+      "cumulative_queue_wait_s": 0.0
+    }
+  },
+  "wear": {
+    "per_block_nonzero_erase_counts": {
+      "BlockAddress(stack=0, die=0, plane=0, block=0)": 1
+    },
+    "histogram_including_unworn_blocks": {
+      "0": 1,
+      "1": 1
+    },
+    "mean": 0.5,
+    "maximum": 1,
+    "standard_deviation": 0.5,
+    "coefficient_of_variation": 1.0,
+    "remaining_lifetime_days": null,
+    "lifetime_status": "not_modeled_requires_PE_limit_retention_temperature_and_workload"
+  },
+  "layout_read_wave_amplification": {
+    "write0": null,
+    "write1": null
+  },
+  "capabilities": {
+    "plane_read_program_erase": "modeled",
+    "per_plane_page_and_read_cache_buffers": "modeled",
+    "physical_page_block_mapping": "naive_object_local",
+    "gc": "blocking_greedy_reference",
+    "wear": "erase_counts_only",
+    "peripheral_contention": "not_modeled",
+    "package_path": "array_only_ablation",
+    "light_preprocessing": "not_modeled",
+    "NAND_cache_program": "not_modeled",
+    "background_GC": "not_modeled",
+    "wear_leveling_ECC_read_retry_bad_blocks_thermal_retention": "not_modeled",
+    "rmw_merge_compute": "not_modeled_copy_and_program_traffic_only",
+    "cross_stack_GC_and_RMW_relocation": "not_modeled_same_stack_reference",
+    "priority_scheduling": "not_modeled_FIFO_reference",
+    "subpage_packing_read_coalescing": "not_modeled",
+    "FlashAccel_full_policy": "not_modeled",
+    "HBFlex_full_policy": "not_modeled",
+    "HBM_array_cache_management": "owned_by_tokensimHBF_not_modeled_here",
+    "observed_read_wave_amplification": "not_modeled_layout_wave_lower_bound_reported_separately"
+  },
+  "config_sha256": "e26535f27a9380ad46065d497211cbf25c5d895907e94f9c2ae674cad31f7a6a",
+  "trace_sha256": "34703db6815dbe410049f20b23f7420f40775b86f99815c698a8c99b737d9853",
+  "events": [
+    {
+      "resource": "s0/d0/p0/array",
+      "command_id": "write0:page:0",
+      "requested_s": 0,
+      "started_s": 0,
+      "ended_s": 7.5e-05
+    },
+    {
+      "resource": "s0/d0/p0/page_buffer",
+      "command_id": "write0:page:0",
+      "requested_s": 0,
+      "started_s": 0,
+      "ended_s": 7.5e-05
+    },
+    {
+      "resource": "s0/d0/p0/array",
+      "command_id": "gc:1:copy:0:read",
+      "requested_s": 7.5e-05,
+      "started_s": 7.5e-05,
+      "ended_s": 7.9e-05
+    },
+    {
+      "resource": "s0/d0/p0/page_buffer",
+      "command_id": "gc:1:copy:0:read",
+      "requested_s": 7.5e-05,
+      "started_s": 7.5e-05,
+      "ended_s": 7.9e-05
+    },
+    {
+      "resource": "s0/d0/p0/cache_buffer",
+      "command_id": "gc:1:copy:0:read",
+      "requested_s": 7.9e-05,
+      "started_s": 7.9e-05,
+      "ended_s": 7.9e-05
+    },
+    {
+      "resource": "s0/d0/p0/array",
+      "command_id": "gc:1:copy:0:program",
+      "requested_s": 7.9e-05,
+      "started_s": 7.9e-05,
+      "ended_s": 0.000154
+    },
+    {
+      "resource": "s0/d0/p0/page_buffer",
+      "command_id": "gc:1:copy:0:program",
+      "requested_s": 7.9e-05,
+      "started_s": 7.9e-05,
+      "ended_s": 0.000154
+    },
+    {
+      "resource": "base/copy_merge_buffer",
+      "command_id": "gc:1:copy:0:read",
+      "requested_s": 7.5e-05,
+      "started_s": 7.5e-05,
+      "ended_s": 0.000154
+    },
+    {
+      "resource": "s0/d0/p0/array",
+      "command_id": "gc:1:copy:1:read",
+      "requested_s": 0.000154,
+      "started_s": 0.000154,
+      "ended_s": 0.000158
+    },
+    {
+      "resource": "s0/d0/p0/page_buffer",
+      "command_id": "gc:1:copy:1:read",
+      "requested_s": 0.000154,
+      "started_s": 0.000154,
+      "ended_s": 0.000158
+    },
+    {
+      "resource": "s0/d0/p0/cache_buffer",
+      "command_id": "gc:1:copy:1:read",
+      "requested_s": 0.000158,
+      "started_s": 0.000158,
+      "ended_s": 0.000158
+    },
+    {
+      "resource": "s0/d0/p0/array",
+      "command_id": "gc:1:copy:1:program",
+      "requested_s": 0.000158,
+      "started_s": 0.000158,
+      "ended_s": 0.00023299999999999997
+    },
+    {
+      "resource": "s0/d0/p0/page_buffer",
+      "command_id": "gc:1:copy:1:program",
+      "requested_s": 0.000158,
+      "started_s": 0.000158,
+      "ended_s": 0.00023299999999999997
+    },
+    {
+      "resource": "base/copy_merge_buffer",
+      "command_id": "gc:1:copy:1:read",
+      "requested_s": 0.000154,
+      "started_s": 0.000154,
+      "ended_s": 0.00023299999999999997
+    },
+    {
+      "resource": "s0/d0/p0/array",
+      "command_id": "gc:1:copy:2:read",
+      "requested_s": 0.00023299999999999997,
+      "started_s": 0.00023299999999999997,
+      "ended_s": 0.00023699999999999996
+    },
+    {
+      "resource": "s0/d0/p0/page_buffer",
+      "command_id": "gc:1:copy:2:read",
+      "requested_s": 0.00023299999999999997,
+      "started_s": 0.00023299999999999997,
+      "ended_s": 0.00023699999999999996
+    },
+    {
+      "resource": "s0/d0/p0/cache_buffer",
+      "command_id": "gc:1:copy:2:read",
+      "requested_s": 0.00023699999999999996,
+      "started_s": 0.00023699999999999996,
+      "ended_s": 0.00023699999999999996
+    },
+    {
+      "resource": "s0/d0/p0/array",
+      "command_id": "gc:1:copy:2:program",
+      "requested_s": 0.00023699999999999996,
+      "started_s": 0.00023699999999999996,
+      "ended_s": 0.00031199999999999994
+    },
+    {
+      "resource": "s0/d0/p0/page_buffer",
+      "command_id": "gc:1:copy:2:program",
+      "requested_s": 0.00023699999999999996,
+      "started_s": 0.00023699999999999996,
+      "ended_s": 0.00031199999999999994
+    },
+    {
+      "resource": "base/copy_merge_buffer",
+      "command_id": "gc:1:copy:2:read",
+      "requested_s": 0.00023299999999999997,
+      "started_s": 0.00023299999999999997,
+      "ended_s": 0.00031199999999999994
+    },
+    {
+      "resource": "s0/d0/p0/array",
+      "command_id": "gc:1:erase",
+      "requested_s": 0.00031199999999999994,
+      "started_s": 0.00031199999999999994,
+      "ended_s": 0.001312
+    },
+    {
+      "resource": "s0/d0/p0/array",
+      "command_id": "write1:page:0",
+      "requested_s": 0.001312,
+      "started_s": 0.001312,
+      "ended_s": 0.001387
+    },
+    {
+      "resource": "s0/d0/p0/page_buffer",
+      "command_id": "write1:page:0",
+      "requested_s": 0.001312,
+      "started_s": 0.001312,
+      "ended_s": 0.001387
+    }
+  ],
+  "physical_commands": [
+    {
+      "command_id": "write0:eligible",
+      "operation": "fence",
+      "address": null,
+      "timestamp": 0,
+      "depends_on": [],
+      "parent_op_id": "write0",
+      "cause": "host",
+      "logical_bytes": 0,
+      "copy_id": null
+    },
+    {
+      "command_id": "write0:page:0",
+      "operation": "program_page",
+      "address": {
+        "stack": 0,
+        "die": 0,
+        "plane": 0,
+        "block": 1,
+        "page": 0
+      },
+      "timestamp": 0,
+      "depends_on": [
+        "write0:eligible"
+      ],
+      "parent_op_id": "write0",
+      "cause": "host",
+      "logical_bytes": 4096,
+      "copy_id": null
+    },
+    {
+      "command_id": "write0:done",
+      "operation": "fence",
+      "address": null,
+      "timestamp": 0,
+      "depends_on": [
+        "write0:page:0"
+      ],
+      "parent_op_id": "write0",
+      "cause": "host",
+      "logical_bytes": 0,
+      "copy_id": null
+    },
+    {
+      "command_id": "write1:eligible",
+      "operation": "fence",
+      "address": null,
+      "timestamp": 0,
+      "depends_on": [],
+      "parent_op_id": "write1",
+      "cause": "host",
+      "logical_bytes": 0,
+      "copy_id": null
+    },
+    {
+      "command_id": "gc:1:copy:0:read",
+      "operation": "read_page",
+      "address": {
+        "stack": 0,
+        "die": 0,
+        "plane": 0,
+        "block": 0,
+        "page": 1
+      },
+      "timestamp": 0,
+      "depends_on": [
+        "write0:done",
+        "write1:eligible"
+      ],
+      "parent_op_id": "write1",
+      "cause": "gc",
+      "logical_bytes": 0,
+      "copy_id": "gc:1:copy:0"
+    },
+    {
+      "command_id": "gc:1:copy:0:program",
+      "operation": "program_page",
+      "address": {
+        "stack": 0,
+        "die": 0,
+        "plane": 0,
+        "block": 1,
+        "page": 1
+      },
+      "timestamp": 0,
+      "depends_on": [
+        "gc:1:copy:0:read"
+      ],
+      "parent_op_id": "write1",
+      "cause": "gc",
+      "logical_bytes": 0,
+      "copy_id": "gc:1:copy:0"
+    },
+    {
+      "command_id": "gc:1:copy:1:read",
+      "operation": "read_page",
+      "address": {
+        "stack": 0,
+        "die": 0,
+        "plane": 0,
+        "block": 0,
+        "page": 2
+      },
+      "timestamp": 0,
+      "depends_on": [
+        "gc:1:copy:0:program"
+      ],
+      "parent_op_id": "write1",
+      "cause": "gc",
+      "logical_bytes": 0,
+      "copy_id": "gc:1:copy:1"
+    },
+    {
+      "command_id": "gc:1:copy:1:program",
+      "operation": "program_page",
+      "address": {
+        "stack": 0,
+        "die": 0,
+        "plane": 0,
+        "block": 1,
+        "page": 2
+      },
+      "timestamp": 0,
+      "depends_on": [
+        "gc:1:copy:1:read"
+      ],
+      "parent_op_id": "write1",
+      "cause": "gc",
+      "logical_bytes": 0,
+      "copy_id": "gc:1:copy:1"
+    },
+    {
+      "command_id": "gc:1:copy:2:read",
+      "operation": "read_page",
+      "address": {
+        "stack": 0,
+        "die": 0,
+        "plane": 0,
+        "block": 0,
+        "page": 3
+      },
+      "timestamp": 0,
+      "depends_on": [
+        "gc:1:copy:1:program"
+      ],
+      "parent_op_id": "write1",
+      "cause": "gc",
+      "logical_bytes": 0,
+      "copy_id": "gc:1:copy:2"
+    },
+    {
+      "command_id": "gc:1:copy:2:program",
+      "operation": "program_page",
+      "address": {
+        "stack": 0,
+        "die": 0,
+        "plane": 0,
+        "block": 1,
+        "page": 3
+      },
+      "timestamp": 0,
+      "depends_on": [
+        "gc:1:copy:2:read"
+      ],
+      "parent_op_id": "write1",
+      "cause": "gc",
+      "logical_bytes": 0,
+      "copy_id": "gc:1:copy:2"
+    },
+    {
+      "command_id": "gc:1:erase",
+      "operation": "erase_block",
+      "address": {
+        "stack": 0,
+        "die": 0,
+        "plane": 0,
+        "block": 0
+      },
+      "timestamp": 0,
+      "depends_on": [
+        "gc:1:copy:2:program"
+      ],
+      "parent_op_id": "write1",
+      "cause": "gc",
+      "logical_bytes": 0,
+      "copy_id": null
+    },
+    {
+      "command_id": "write1:page:0",
+      "operation": "program_page",
+      "address": {
+        "stack": 0,
+        "die": 0,
+        "plane": 0,
+        "block": 0,
+        "page": 0
+      },
+      "timestamp": 0,
+      "depends_on": [
+        "write1:eligible",
+        "gc:1:erase"
+      ],
+      "parent_op_id": "write1",
+      "cause": "host",
+      "logical_bytes": 4096,
+      "copy_id": null
+    },
+    {
+      "command_id": "write1:done",
+      "operation": "fence",
+      "address": null,
+      "timestamp": 0,
+      "depends_on": [
+        "write1:page:0"
+      ],
+      "parent_op_id": "write1",
+      "cause": "host",
+      "logical_bytes": 0,
+      "copy_id": null
+    }
+  ],
+  "traffic_by_object_type": {
+    "recurrent_state": {
+      "physical_reads": 0,
+      "physical_programs": 2,
+      "gc_reads": 3,
+      "gc_programs": 3
+    }
+  }
+}

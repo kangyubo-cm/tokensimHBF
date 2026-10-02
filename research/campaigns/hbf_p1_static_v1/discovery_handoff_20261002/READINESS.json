@@ -1,0 +1,10 @@
+{
+  "status": "inputs_prepared_execution_binding_pending",
+  "total": 16,
+  "validated_invariant_tests": 6,
+  "M2": "native model available; corrected capacity-aware memory deployment required",
+  "M6_KIMI_K3": "source-complete geometry available; validated A1 full-model timing/cache adapter required",
+  "never_reuse_legacy_M6_deepseek_binding": true,
+  "do_not_launch_cartesian_sweep": true,
+  "M1_M3_M4_external_owner": true
+}

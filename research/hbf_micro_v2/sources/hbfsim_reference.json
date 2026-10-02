@@ -1,0 +1,8 @@
+{
+  "pdf": "D:/HBFidea/文献/新建文件夹/HBFsim.pdf",
+  "pdf_sha256": "d73f4ec66debb058fe9fe151e356af41a39d7990ebce13a712fa04a30d7db44a",
+  "pdf_version": "arXiv2609.09800v2,2026-09-18",
+  "repository": "https://github.com/SlugLab/HBFSim",
+  "source_commit": "2a9d62323f464cdb16b8c85d1a5d31ce1c020f81",
+  "use": "reference-only; no imported runtime or external benchmark executed"
+}

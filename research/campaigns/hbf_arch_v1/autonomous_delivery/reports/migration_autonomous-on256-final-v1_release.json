@@ -1,0 +1,9 @@
+{
+  "operation_id": "autonomous-on256-final-v1",
+  "stage": "on",
+  "action": "release",
+  "captured_epoch_s": 1790346976.4620986,
+  "hold_sha256_after": "f61569fd38d17d49413d6ce39d576125059411b229fc016f13a07b8e65514bef",
+  "remaining_hold_run_keys": [],
+  "worker_signal_sent": false
+}

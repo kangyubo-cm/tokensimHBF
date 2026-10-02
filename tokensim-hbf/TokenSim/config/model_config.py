@@ -18,6 +18,9 @@ from TokenSim.config.layers import (
     parse_ffn_types,
     parse_layer_types,
 )
+from TokenSim.config.weights import WeightComponentSpec
+from TokenSim.config.sparse_attention import SparseAttentionSpec
+from TokenSim.config.engram import EngramSpec
 from TokenSim.errors import ConfigurationError
 from TokenSim.hardware._yaml import load_yaml_mapping, require
 from TokenSim.hardware.device import dtype_bytes, normalize_dtype
@@ -25,6 +28,10 @@ from TokenSim.moe.config import MoEModelConfig
 
 GATED_ACTIVATIONS = {"swiglu", "geglu", "reglu"}
 ACTIVATIONS = GATED_ACTIVATIONS | {"gelu", "relu", "silu"}
+MODULE_DTYPE_ROLES = {
+    "attention", "gdn_large", "gdn_gate", "routed_expert",
+    "shared_expert", "router", "embedding", "lm_head",
+}
 
 
 @dataclass(frozen=True)
@@ -71,10 +78,25 @@ class ModelSpec:
     layer_types: tuple[str, ...] = ()
     ffn_types: tuple[str, ...] = ()
     linear_attention: LinearAttentionSpec | None = None
+    sparse_attention: SparseAttentionSpec | None = None
+    engram: EngramSpec | None = None
+    weight_components: tuple[WeightComponentSpec, ...] = ()
+    module_dtypes: Mapping[str, str] = field(default_factory=dict)
+    dense_ffn_dtypes: tuple[str, ...] = ()
+    shared_expert_intermediate_size: int = 0
+    explicit_shared_expert_runtime: bool = False
+    shared_expert_output_gate: bool = True
+    shared_expert_tp_partition: str = "sharded"
+    # Replicated per-global-attention-layer auxiliary cache bytes/token
+    # (e.g. compressed QSA index keys); separate from core K/V.
+    attention_aux_cache_bytes_per_token: int = 0
+    attention_aux_state_bytes_per_layer: int = 0
+    kv_cache_tile_tokens: int = 1024
     aliases: tuple[str, ...] = ()
     moe: MoEModelConfig = field(default_factory=MoEModelConfig)
     sources: Mapping[str, Mapping[str, Any]] = field(default_factory=dict)
     display_name: str = ""
+    required_latency_backend: str | None = None
 
     def __post_init__(self) -> None:
         for name in (
@@ -102,6 +124,14 @@ class ModelSpec:
             raise ConfigurationError(
                 f"model {self.model_id!r}: activation must be one of {sorted(ACTIVATIONS)}"
             )
+        if self.shared_expert_intermediate_size < 0:
+            raise ConfigurationError("shared_expert_intermediate_size must be non-negative")
+        if self.shared_expert_tp_partition not in {"sharded", "replicated"}:
+            raise ConfigurationError("shared_expert_tp_partition must be sharded or replicated")
+        if min(self.attention_aux_cache_bytes_per_token,self.attention_aux_state_bytes_per_layer) < 0:
+            raise ConfigurationError("auxiliary attention cache bytes must be nonnegative")
+        if self.kv_cache_tile_tokens < 1:
+            raise ConfigurationError("kv_cache_tile_tokens must be positive")
         object.__setattr__(self, "dtype", normalize_dtype(self.dtype))
         object.__setattr__(
             self,
@@ -109,9 +139,22 @@ class ModelSpec:
             normalize_dtype(self.activation_dtype or self.dtype),
         )
         object.__setattr__(self, "kv_cache_dtype", normalize_dtype(self.kv_cache_dtype))
+        unknown_roles = sorted(set(self.module_dtypes) - MODULE_DTYPE_ROLES)
+        if unknown_roles:
+            raise ConfigurationError(f"model {self.model_id!r}: unknown module dtype roles {unknown_roles}")
+        object.__setattr__(self, "module_dtypes", {
+            role: normalize_dtype(dtype) for role, dtype in self.module_dtypes.items()
+        })
+        object.__setattr__(self, "dense_ffn_dtypes", tuple(
+            normalize_dtype(dtype) for dtype in self.dense_ffn_dtypes
+        ))
+        if self.dense_ffn_dtypes and len(self.dense_ffn_dtypes) != self.num_layers:
+            raise ConfigurationError("dense_ffn_dtypes must name every layer or be omitted")
         if not self.display_name:
             object.__setattr__(self, "display_name", self.model_id)
         self._normalize_layers()
+        if len({component.name for component in self.weight_components}) != len(self.weight_components):
+            raise ConfigurationError(f"model {self.model_id!r}: duplicate weight component names")
 
     def _normalize_layers(self) -> None:
         context = f"model {self.model_id!r}"
@@ -133,6 +176,17 @@ class ModelSpec:
             raise ConfigurationError(f"{context}: linear_attention layers need a linear_attention block")
         if SLIDING in layers and self.sliding_window <= 0:
             raise ConfigurationError(f"{context}: sliding_attention layers need sliding_window > 0")
+        if self.sparse_attention is not None:
+            if (len(self.sparse_attention.compress_ratios) != self.num_layers
+                    or self.sliding_window != self.sparse_attention.window_size
+                    or any(mixer != SLIDING for mixer in layers)
+                    or self.kv_lora_rank):
+                raise ConfigurationError(
+                    f"{context}: sparse attention requires one ratio per sliding layer, "
+                    "matching window, and its own single-latent KV layout"
+                )
+        if self.engram is not None and any(layer >= self.num_layers for layer in self.engram.layer_indices):
+            raise ConfigurationError(f"{context}: Engram layer index exceeds model layers")
         # The fields keep what the config said (possibly empty) so that
         # ``dataclasses.replace`` re-derives the defaults; the resolved
         # per-layer structure lives in these non-field attributes.
@@ -187,6 +241,8 @@ class ModelSpec:
 
     @property
     def attention_type(self) -> str:
+        if self.sparse_attention is not None:
+            return "compressed_sparse"
         if self.is_mla:
             return "mla"
         return "mha" if self.num_key_value_heads == self.num_attention_heads else "gqa"
@@ -219,19 +275,23 @@ class ModelSpec:
     @property
     def kv_cache_heads(self) -> int:
         """KV heads stored in the cache (one shared latent for MLA)."""
-        return 1 if self.is_mla else self.num_key_value_heads
+        return 1 if self.is_mla or self.sparse_attention is not None else self.num_key_value_heads
 
     @property
     def kv_cache_head_dim(self) -> int:
+        if self.sparse_attention is not None:
+            return self.sparse_attention.compressed_dim
         return self.kv_lora_rank + self.qk_rope_head_dim if self.is_mla else self.head_dim
 
     @property
     def kv_cache_tensors(self) -> int:
         """Tensors cached per head: K and V, or the single MLA latent."""
-        return 1 if self.is_mla else 2
+        return 1 if self.is_mla or self.sparse_attention is not None else 2
 
     def kv_bytes_per_token_per_layer(self) -> int:
         """Unsharded KV bytes one token adds to one attention layer."""
+        if self.sparse_attention is not None and self.sparse_attention.window_entry_bytes:
+            return self.sparse_attention.window_entry_bytes
         return int(
             self.kv_cache_tensors * self.kv_cache_heads * self.kv_cache_head_dim * dtype_bytes(self.kv_cache_dtype)
         )
@@ -273,6 +333,10 @@ class ModelSpec:
     def moe_intermediate_size(self) -> int:
         return int(self.moe.moe_intermediate_size or self.intermediate_size)
 
+    @property
+    def shared_expert_width(self) -> int:
+        return self.shared_expert_intermediate_size or self.moe_intermediate_size
+
     def moe_layer_indices(self) -> list[int]:
         return self.moe.moe_layer_indices(self.num_layers) if self.is_moe else []
 
@@ -282,6 +346,13 @@ class ModelSpec:
     @property
     def names(self) -> tuple[str, ...]:
         return (self.model_id, self.display_name, *self.aliases)
+
+    def module_dtype(self, role: str) -> str:
+        """Effective storage/compute format of a named projection family."""
+        return self.module_dtypes.get(role, self.dtype)
+
+    def dense_ffn_dtype(self, layer: int) -> str:
+        return self.dense_ffn_dtypes[layer] if self.dense_ffn_dtypes else self.dtype
 
     # -- parameter accounting --------------------------------------------
 
@@ -324,6 +395,8 @@ class ModelSpec:
         return self.vocab_size * self.hidden_size * (1 if self.tie_word_embeddings else 2)
 
     def total_params(self) -> int:
+        if self.weight_components:
+            return sum(component.parameters for component in self.weight_components)
         mixers = self.mixer_counts()
         ffns = self.ffn_counts()
         params = sum(count * self.mixer_params(mixer) for mixer, count in mixers.items())
@@ -398,6 +471,24 @@ class ModelSpec:
                 if raw.get("linear_attention")
                 else None
             ),
+            sparse_attention=(
+                SparseAttentionSpec.from_mapping(raw["sparse_attention"])
+                if raw.get("sparse_attention") else None
+            ),
+            engram=(EngramSpec.from_mapping(raw["engram"]) if raw.get("engram") else None),
+            weight_components=tuple(
+                WeightComponentSpec.from_mapping(item) for item in (raw.get("weight_components") or ())
+            ),
+            module_dtypes=dict(raw.get("module_dtypes") or {}),
+            dense_ffn_dtypes=tuple(raw.get("dense_ffn_dtypes") or ()),
+            shared_expert_intermediate_size=int(raw.get("shared_expert_intermediate_size", 0) or 0),
+            explicit_shared_expert_runtime=bool(raw.get("explicit_shared_expert_runtime", False)),
+            shared_expert_output_gate=bool(raw.get("shared_expert_output_gate", True)),
+            shared_expert_tp_partition=str(raw.get("shared_expert_tp_partition", "sharded")),
+            attention_aux_cache_bytes_per_token=int(raw.get("attention_aux_cache_bytes_per_token", 0)),
+            attention_aux_state_bytes_per_layer=int(raw.get("attention_aux_state_bytes_per_layer", 0)),
+            kv_cache_tile_tokens=int(raw.get("kv_cache_tile_tokens", 1024)),
+            required_latency_backend=raw.get("required_latency_backend"),
             aliases=tuple(str(alias) for alias in raw.get("aliases", [])),
             moe=moe,
             sources={str(k): dict(v) for k, v in (raw.get("sources") or {}).items()},
@@ -440,12 +531,43 @@ class ModelSpec:
             "attention_type": self.attention_type,
             "layers": self.architecture_summary,
             "linear_attention": self.linear_attention.to_dict() if self.linear_attention else None,
+            "sparse_attention": self.sparse_attention.to_dict() if self.sparse_attention else None,
+            "engram": self.engram.to_dict() if self.engram else None,
+            "engram_table_bytes_global": (
+                self.engram.global_stored_bytes() if self.engram else None
+            ),
+            "engram_nominal_lookup_stored_bytes_per_token": (
+                self.engram.nominal_lookup_stored_bytes_per_token() if self.engram else None
+            ),
+            "sparse_compressed_history_bytes_per_token_approx": (
+                self.sparse_attention.approximate_history_bytes_per_token(self.kv_cache_dtype)
+                if self.sparse_attention else None
+            ),
+            "sparse_compressor_state_bytes_per_request": (
+                self.sparse_attention.compressor_state_bytes()
+                if self.sparse_attention else None
+            ),
+            "sparse_local_window_bytes_per_request_max": (
+                self.sparse_attention.local_window_bytes(self.kv_cache_dtype)
+                if self.sparse_attention else None
+            ),
             "linear_state_bytes_per_request": self.linear_state_bytes_per_request(),
             "kv_lora_rank": self.kv_lora_rank,
             "qk_rope_head_dim": self.qk_rope_head_dim,
             "kv_cache_bytes_per_token": self.kv_cache_bytes_per_token(),
             "is_moe": self.is_moe,
             "total_params": self.total_params(),
+            "weight_components": [component.to_dict() for component in self.weight_components],
+            "module_dtypes": dict(self.module_dtypes),
+            "dense_ffn_dtypes": list(self.dense_ffn_dtypes),
+            "shared_expert_intermediate_size": self.shared_expert_width,
+            "explicit_shared_expert_runtime": self.explicit_shared_expert_runtime,
+            "shared_expert_output_gate": self.shared_expert_output_gate,
+            "shared_expert_tp_partition": self.shared_expert_tp_partition,
+            "attention_aux_cache_bytes_per_token": self.attention_aux_cache_bytes_per_token,
+            "attention_aux_state_bytes_per_layer": self.attention_aux_state_bytes_per_layer,
+            "kv_cache_tile_tokens": self.kv_cache_tile_tokens,
+            "required_latency_backend": self.required_latency_backend,
         }
 
 

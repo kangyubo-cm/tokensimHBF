@@ -1,0 +1,76 @@
+{
+  "schema": "static-p1-final56-m4-first-v1",
+  "created_utc": "2026-09-28T10:07:49.675864+00:00",
+  "repo": "/home/weipa/HBFidea/code",
+  "root": "/home/weipa/HBFidea/campaign",
+  "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+  "scope": "M4 A1/A3 non-coder six complete official traces",
+  "cases": [
+    {
+      "case_id": "static-p1-m4-a1-thinking-b200-off-q4-secondary-final56-v1",
+      "file": "/home/weipa/HBFidea/campaign/final56_followup_cases/static-p1-m4-a1-thinking-b200-off-q4-secondary-final56-v1.json",
+      "sha256": "341775b38d5288a685b59c88e6b330bdf812d9f8b50d51433c5fb324ffdd3c6f",
+      "batch": 3,
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "thinking",
+      "host_slots": 1,
+      "initial_reservation_gib": 6
+    },
+    {
+      "case_id": "static-p1-m4-a3-thinking-b200-off-q4-secondary-final56-v1",
+      "file": "/home/weipa/HBFidea/campaign/final56_followup_cases/static-p1-m4-a3-thinking-b200-off-q4-secondary-final56-v1.json",
+      "sha256": "d63723b38b7d59921a121082dab0347a69d41a646fc3dd09be1bfec41966fa2a",
+      "batch": 1,
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "thinking",
+      "host_slots": 1,
+      "initial_reservation_gib": 6
+    },
+    {
+      "case_id": "static-p1-m4-a1-tracea-b200-off-q4-secondary-final56-v1",
+      "file": "/home/weipa/HBFidea/campaign/final56_followup_cases/static-p1-m4-a1-tracea-b200-off-q4-secondary-final56-v1.json",
+      "sha256": "af97b6098b2e2fe5f37c14dbd40c3fb4082fa9fb8fa88855e75bcfafaf236807",
+      "batch": 3,
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "traceA",
+      "host_slots": 1,
+      "initial_reservation_gib": 6
+    },
+    {
+      "case_id": "static-p1-m4-a3-tracea-b200-off-q4-secondary-final56-v1",
+      "file": "/home/weipa/HBFidea/campaign/final56_followup_cases/static-p1-m4-a3-tracea-b200-off-q4-secondary-final56-v1.json",
+      "sha256": "bfcd9a816893787b2347424638946a7f792ed440521671fe4c80232476a04575",
+      "batch": 1,
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "traceA",
+      "host_slots": 1,
+      "initial_reservation_gib": 6
+    },
+    {
+      "case_id": "static-p1-m4-a1-traceb-b200-off-q4-secondary-final56-v1",
+      "file": "/home/weipa/HBFidea/campaign/final56_followup_cases/static-p1-m4-a1-traceb-b200-off-q4-secondary-final56-v1.json",
+      "sha256": "a75ace868068053a19ba613eac35166fcd9d555ae3e85bd53ff315abb039b10d",
+      "batch": 3,
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "traceB",
+      "host_slots": 1,
+      "initial_reservation_gib": 6
+    },
+    {
+      "case_id": "static-p1-m4-a3-traceb-b200-off-q4-secondary-final56-v1",
+      "file": "/home/weipa/HBFidea/campaign/final56_followup_cases/static-p1-m4-a3-traceb-b200-off-q4-secondary-final56-v1.json",
+      "sha256": "d4806e3688c5452debf37796d887c588ae1e01667be9a4f740c00e4878d58752",
+      "batch": 1,
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "traceB",
+      "host_slots": 1,
+      "initial_reservation_gib": 6
+    }
+  ]
+}

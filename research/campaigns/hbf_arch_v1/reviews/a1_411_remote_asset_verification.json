@@ -1,0 +1,290 @@
+{
+  "status": "verified",
+  "captured_epoch_s": 1790310205.4271085,
+  "release_commit": "411dd43102d79dcd34fad05952bde2bcbfac877e",
+  "manifest_sha256": "29d431ff056b279c694dfa7cc1e78d6afe2b3fd5de5049f68c34e8720d7b3e4c",
+  "approval_sha256": "85345ffa7886f1a71e6bb542c03b4de245ea7fae027738324297b35840a466a4",
+  "approved_A1_case_count": 32,
+  "unique_bound_asset_count": 46,
+  "verified_asset_count": 46,
+  "total_verified_bytes": 617674026,
+  "assets": [
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/coder_q4_root_v1.jsonl",
+      "sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "expected_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "bytes": 120202545
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/qwen_coder_blksz_16.jsonl",
+      "sha256": "3d74974cebb7bccb69b1ca6ea210a44d9a3033443c0271ed015327284dea1aff",
+      "expected_sha256": "3d74974cebb7bccb69b1ca6ea210a44d9a3033443c0271ed015327284dea1aff",
+      "bytes": 132054902
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/qwen_thinking_blksz_16.jsonl",
+      "sha256": "41ac36d9d1b54d084eeb6b05e9d142ba9d02f8bf79cfc9fff418d8ab7cdee906",
+      "expected_sha256": "41ac36d9d1b54d084eeb6b05e9d142ba9d02f8bf79cfc9fff418d8ab7cdee906",
+      "bytes": 27901454
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/qwen_traceA_blksz_16.jsonl",
+      "sha256": "07cedc9ed8aff301994ac68ed4aede8123b7603673575eeba9dd677de663db17",
+      "expected_sha256": "07cedc9ed8aff301994ac68ed4aede8123b7603673575eeba9dd677de663db17",
+      "bytes": 56354493
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/qwen_traceB_blksz_16.jsonl",
+      "sha256": "68e3f98e2d601d60d0abf4b89bc8a3654372abab7b1cde6373a13d0054379d59",
+      "expected_sha256": "68e3f98e2d601d60d0abf4b89bc8a3654372abab7b1cde6373a13d0054379d59",
+      "bytes": 96209982
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/thinking_q4_root_v1.jsonl",
+      "sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "expected_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "bytes": 25576774
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/traceA_q4_root_v1.jsonl",
+      "sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "expected_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "bytes": 53771911
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/traceB_q4_root_v1.jsonl",
+      "sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "expected_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "bytes": 100480518
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/research/hbf_campaign/profiles/a1_residency/m1_a1_tensor_residency.json",
+      "sha256": "e917e498d6d0344d040b1cc3926818de03e62008cf4a08194625f0aa77ecc165",
+      "expected_sha256": "e917e498d6d0344d040b1cc3926818de03e62008cf4a08194625f0aa77ecc165",
+      "bytes": 564383
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/research/hbf_campaign/profiles/a1_residency/m2_a1_tensor_residency.json",
+      "sha256": "03b403b14ac7a5bf26b26f50fa7cbd219738471e86306cb1fbbda7397d75375a",
+      "expected_sha256": "03b403b14ac7a5bf26b26f50fa7cbd219738471e86306cb1fbbda7397d75375a",
+      "bytes": 772833
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/research/hbf_campaign/profiles/a1_residency/m3_a1_tensor_residency.json",
+      "sha256": "724766833f34769b6a3d03268deb4dd7e49e6ca0d938118cb425e3b1eb0146b6",
+      "expected_sha256": "724766833f34769b6a3d03268deb4dd7e49e6ca0d938118cb425e3b1eb0146b6",
+      "bytes": 460350
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/research/hbf_campaign/profiles/a1_residency/m4_a1_tensor_residency.json",
+      "sha256": "886f26c8dbd3f31d416f04bd28e6b047cba4578726efdabac7f9d78fba3199b9",
+      "expected_sha256": "886f26c8dbd3f31d416f04bd28e6b047cba4578726efdabac7f9d78fba3199b9",
+      "bytes": 304800
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/research/hbf_campaign/profiles/a1_residency/m5_a1_tensor_residency.json",
+      "sha256": "efbd1689eaa60c2e626c2c9996ee083e966c65b143718746badeb5a71c06aa28",
+      "expected_sha256": "efbd1689eaa60c2e626c2c9996ee083e966c65b143718746badeb5a71c06aa28",
+      "bytes": 844421
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/research/hbf_campaign/profiles/a1_residency/m6_a1_tensor_residency.json",
+      "sha256": "7d6d315acb89e2f71e8d3f5be92c493993d4cf0c04ae606214570e9f951e67f0",
+      "expected_sha256": "7d6d315acb89e2f71e8d3f5be92c493993d4cf0c04ae606214570e9f951e67f0",
+      "bytes": 454215
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/research/hbf_campaign/profiles/a1_residency/m7_a1_tensor_residency.json",
+      "sha256": "7a0cbcac5c10f11303011dc4bfbeee0775fbdce71e593102d63c2fd89d00fca1",
+      "expected_sha256": "7a0cbcac5c10f11303011dc4bfbeee0775fbdce71e593102d63c2fd89d00fca1",
+      "bytes": 605315
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/research/hbf_campaign/profiles/a1_residency/m8_a1_tensor_residency.json",
+      "sha256": "bed635b353b50137b138dc6c4d1f4495107db6384f25078a69ebd85eff1beb28",
+      "expected_sha256": "bed635b353b50137b138dc6c4d1f4495107db6384f25078a69ebd85eff1beb28",
+      "bytes": 999680
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/research/hbf_campaign/profiles/b200_architectures_v1_a1_cm7v.json",
+      "sha256": "502af0b935c2a22449e6d7528cc6b7a56762149e187c56ccf58497707b5b8a92",
+      "expected_sha256": "502af0b935c2a22449e6d7528cc6b7a56762149e187c56ccf58497707b5b8a92",
+      "bytes": 5275
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/research/hbf_campaign/profiles/common_fabric_v1.json",
+      "sha256": "c3f7f6a70aa0ba1ece86dd06914e4ff6c66cdf4bebbef6c7855fcd58322918aa",
+      "expected_sha256": "c3f7f6a70aa0ba1ece86dd06914e4ff6c66cdf4bebbef6c7855fcd58322918aa",
+      "bytes": 575
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/research/hbf_campaign/profiles/model_roster_v1_1.json",
+      "sha256": "0ee52f2ba487dc20d1376f84b91187f3db29fee2928e40e9d1bb61ecc4326509",
+      "expected_sha256": "0ee52f2ba487dc20d1376f84b91187f3db29fee2928e40e9d1bb61ecc4326509",
+      "bytes": 2191
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/clusters/hbf_arch_v1/m1_a1_b200_tp2_dp4.json",
+      "sha256": "40e22458f64ad6c9fb8d91147185f43e4e16c21046229702f3c652a2b07caa38",
+      "expected_sha256": "40e22458f64ad6c9fb8d91147185f43e4e16c21046229702f3c652a2b07caa38",
+      "bytes": 425
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/clusters/hbf_arch_v1/m2_a1_b200_tp8.json",
+      "sha256": "4bb3ab191bc18084266df2f8b5e3a915aa0bd788b91981fa3c72efc89c221bff",
+      "expected_sha256": "4bb3ab191bc18084266df2f8b5e3a915aa0bd788b91981fa3c72efc89c221bff",
+      "bytes": 425
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/clusters/hbf_arch_v1/m3_a1_b200_tp2_dp4.json",
+      "sha256": "40e22458f64ad6c9fb8d91147185f43e4e16c21046229702f3c652a2b07caa38",
+      "expected_sha256": "40e22458f64ad6c9fb8d91147185f43e4e16c21046229702f3c652a2b07caa38",
+      "bytes": 425
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/clusters/hbf_arch_v1/m4_a1_b200_tp1_dp8.json",
+      "sha256": "9586dcc1db67c8e4afa21d0988b72d2c54be04d33fbff3fc871ec529c08f813a",
+      "expected_sha256": "9586dcc1db67c8e4afa21d0988b72d2c54be04d33fbff3fc871ec529c08f813a",
+      "bytes": 425
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/clusters/hbf_arch_v1/m5_a1_b200_tp4_dp2.json",
+      "sha256": "d27556da521d61b7820f1a1932b46c4b7f4ad269a3e648d9027570567408c9b8",
+      "expected_sha256": "d27556da521d61b7820f1a1932b46c4b7f4ad269a3e648d9027570567408c9b8",
+      "bytes": 425
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/clusters/hbf_arch_v1/m6_a1_b200_tp8.json",
+      "sha256": "4bb3ab191bc18084266df2f8b5e3a915aa0bd788b91981fa3c72efc89c221bff",
+      "expected_sha256": "4bb3ab191bc18084266df2f8b5e3a915aa0bd788b91981fa3c72efc89c221bff",
+      "bytes": 425
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/clusters/hbf_arch_v1/m7_a1_b200_tp8.json",
+      "sha256": "4bb3ab191bc18084266df2f8b5e3a915aa0bd788b91981fa3c72efc89c221bff",
+      "expected_sha256": "4bb3ab191bc18084266df2f8b5e3a915aa0bd788b91981fa3c72efc89c221bff",
+      "bytes": 425
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/clusters/hbf_arch_v1/m8_a1_b200_tp8.json",
+      "sha256": "fb9ca8fd9b737d129cac21b3f9a9a160cfafad2f9c3869df5c29b673e28c3880",
+      "expected_sha256": "fb9ca8fd9b737d129cac21b3f9a9a160cfafad2f9c3869df5c29b673e28c3880",
+      "bytes": 399
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/devices/b200_hbm_ssd_control_v1.yaml",
+      "sha256": "eb41f3e706847fa3cfa873697436a13e77cda4526f850e0e606916d44839defe",
+      "expected_sha256": "eb41f3e706847fa3cfa873697436a13e77cda4526f850e0e606916d44839defe",
+      "bytes": 798
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/memory_systems/hbf_arch_v1/a1_b200_hbm_cm7v_ssd_v1.json",
+      "sha256": "43cb288ff8bf9aeb40b893a9eeeb3049e78ab6a8a79cc2db8b378f01ab219fc0",
+      "expected_sha256": "43cb288ff8bf9aeb40b893a9eeeb3049e78ab6a8a79cc2db8b378f01ab219fc0",
+      "bytes": 2906
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/models/deepseek-v4-flash-fp4.yaml",
+      "sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "expected_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "bytes": 19512
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/models/deepseek-v4.1-flash-fp4.yaml",
+      "sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "expected_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "bytes": 16069
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/models/gdn2-1.3b-pure.yaml",
+      "sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "expected_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "bytes": 4279
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/models/kimi-k2.7-code-int4.yaml",
+      "sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "expected_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "bytes": 12844
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/models/kimi-linear-48b-a3b-bf16.yaml",
+      "sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "expected_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "bytes": 11204
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/models/llama-3.1-405b-fp8.yaml",
+      "sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "expected_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "bytes": 15898
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/models/qwen3.5-35b-a3b-fp8.yaml",
+      "sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "expected_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "bytes": 8117
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/models/qwen3.5-397b-a17b-fp8.yaml",
+      "sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "expected_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "bytes": 8802
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/psla/hbf_arch_v1/deepseek-v4-flash-fp4.json",
+      "sha256": "857acdd6858870ab059c1aef9d3d36c1b71b677259f5084061958e40a9bf0061",
+      "expected_sha256": "857acdd6858870ab059c1aef9d3d36c1b71b677259f5084061958e40a9bf0061",
+      "bytes": 413
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/psla/hbf_arch_v1/deepseek-v4.1-flash-fp4.json",
+      "sha256": "ebf8595ccfa299303ff9ba22c99100fa4d55c92a1c562294c4b446ec99a94a7b",
+      "expected_sha256": "ebf8595ccfa299303ff9ba22c99100fa4d55c92a1c562294c4b446ec99a94a7b",
+      "bytes": 417
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/psla/hbf_arch_v1/gdn2-1.3b-pure.json",
+      "sha256": "9bb048a48186017097d21dad558cc479172954dab9d8dc940bd2b23929da15cb",
+      "expected_sha256": "9bb048a48186017097d21dad558cc479172954dab9d8dc940bd2b23929da15cb",
+      "bytes": 367
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/psla/hbf_arch_v1/kimi-k2.7-code-int4.json",
+      "sha256": "2d32beecd421030659a29b23d6510ad5176ecd22487c597c2b26e591129325d0",
+      "expected_sha256": "2d32beecd421030659a29b23d6510ad5176ecd22487c597c2b26e591129325d0",
+      "bytes": 409
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/psla/hbf_arch_v1/kimi-linear-48b-a3b-bf16.json",
+      "sha256": "742a44be376c4e8778b07a4155b5bd461fbd375089a07ad1c48258904dad52b8",
+      "expected_sha256": "742a44be376c4e8778b07a4155b5bd461fbd375089a07ad1c48258904dad52b8",
+      "bytes": 419
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/psla/hbf_arch_v1/llama-3.1-405b-fp8.json",
+      "sha256": "93a885e39fd163ee835d884f1bf232123632d6e4c6ec84b60c2dd75659d42705",
+      "expected_sha256": "93a885e39fd163ee835d884f1bf232123632d6e4c6ec84b60c2dd75659d42705",
+      "bytes": 407
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/psla/hbf_arch_v1/qwen3.5-35b-a3b-fp8.json",
+      "sha256": "fdd63f6ed70f577657f97935083ed90312635184dad29f086086a8fff0460b50",
+      "expected_sha256": "fdd63f6ed70f577657f97935083ed90312635184dad29f086086a8fff0460b50",
+      "bytes": 409
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/psla/hbf_arch_v1/qwen3.5-397b-a17b-fp8.json",
+      "sha256": "05fb6b7f59ac2690d93f59e474da298c55ec5814e552dd689684fb103eda11e8",
+      "expected_sha256": "05fb6b7f59ac2690d93f59e474da298c55ec5814e552dd689684fb103eda11e8",
+      "bytes": 413
+    },
+    {
+      "path": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/411dd43102d79dcd34fad05952bde2bcbfac877e/tokensim-hbf/data/topologies/common_fabric_v1.yaml",
+      "sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "expected_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "bytes": 352
+    }
+  ],
+  "errors": []
+}

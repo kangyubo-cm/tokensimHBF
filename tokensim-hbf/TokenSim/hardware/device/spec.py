@@ -25,6 +25,10 @@ DEFAULT_ANALYTICAL_PARAMETERS: dict[str, dict[str, float]] = {
         "kernel_launch_us": 4.0,
         "collective_launch_us": 8.0,
         "gemm_small_m_knee": 64.0,
+        # Grade-D fused W4A16 fragment workspace. Device YAML may override
+        # it; INT4 weight-only paths consume a fresh fragment in every
+        # internal token tile instead of retaining decoded experts forever.
+        "w4a16_dequant_workspace_bytes_per_stack": float(2 << 20),
     },
     "groq_tsp": {
         "gemm_mfu": 0.80,
@@ -54,7 +58,7 @@ SUPPORTED_FAMILIES = tuple(DEFAULT_ANALYTICAL_PARAMETERS)
 # further on-package or attached tiers (e.g. HBF next to HBM, LPDDR behind a
 # C2C link) and ``placement:`` says which tier holds each tensor class.
 PRIMARY_TIER = "primary"
-TENSOR_CLASSES = ("weights", "kv_cache")
+TENSOR_CLASSES = ("weights", "kv_cache", "linear_state")
 
 
 @dataclass(frozen=True)
@@ -431,6 +435,10 @@ class DeviceSpec:
     # -- memory tiers ------------------------------------------------------
 
     def tier_for(self, tensor_class: str) -> str:
+        if tensor_class == "linear_state" and tensor_class not in self.placement:
+            # Existing tier profiles placed recurrent state with KV. Campaign
+            # profiles can now choose a distinct backing tier explicitly.
+            return self.placement.get("kv_cache", PRIMARY_TIER)
         return self.placement.get(tensor_class, PRIMARY_TIER)
 
     def tier_bandwidth(self, tier: str) -> float:
@@ -453,6 +461,7 @@ class DeviceSpec:
         return {
             "weights": self.tier_bandwidth(self.tier_for("weights")),
             "kv_cache": self.tier_bandwidth(self.tier_for("kv_cache")),
+            "linear_state": self.tier_bandwidth(self.tier_for("linear_state")),
             "activations": self.memory_bandwidth_bytes_per_s.value,
         }
 
@@ -494,7 +503,11 @@ class DeviceSpec:
             "analytical_grade": self.analytical_grade,
             "memory_kind": self.memory_kind,
             "memory_tiers": {name: tier.to_dict() for name, tier in self.memory_tiers.items()},
-            "placement": {cls: self.tier_for(cls) for cls in TENSOR_CLASSES},
+            "placement": {
+                **{cls: self.tier_for(cls) for cls in ("weights", "kv_cache")},
+                **({"linear_state": self.tier_for("linear_state")}
+                   if "linear_state" in self.placement else {}),
+            },
             "base_device_id": self.base_device_id,
             "derived_overrides": dict(self.derived_overrides),
         }

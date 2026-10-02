@@ -1,0 +1,12 @@
+# Raw replay/profile data stays local; compact results and scripts are tracked.
+M?_A?_b*_p*_s*_v?/
+*.log
+unaligned_v*/
+kv_shared/*/
+kv_shared/*.log
+step_rows/*/
+step_rows/*.log
+e2e/*_v0/
+e2e/*_v1/
+e2e/*_serial_fixed/
+e2e/*.log

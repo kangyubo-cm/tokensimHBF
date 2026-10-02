@@ -143,6 +143,8 @@ def load_json_pairs_workload(
                 ),
                 cache_salt=_optional_str(extra.get("cache_salt")),
                 reuse_group=_optional_str(extra.get("reuse_group")),
+                session_root_id=_optional_str(extra.get("session_root_id")),
+                source_timestamp=extra.get("source_timestamp"),
             )
         )
 
@@ -210,6 +212,8 @@ def load_qwen_jsonl_workload(
                 arrival_time=arrival_time,
                 chat_id=_optional_str(row.get("chat_id")),
                 parent_chat_id=_optional_str(row.get("parent_chat_id")),
+                session_root_id=_optional_str(row.get("session_root_id")),
+                source_timestamp=row.get("source_timestamp"),
                 turn=row.get("turn"),
                 hash_ids=row.get("hash_ids"),
                 output_hash_ids=row.get("output_hash_ids"),

@@ -1,0 +1,17 @@
+{
+  "reviewed_utc": "2026-09-25T03:03:01.137707+00:00",
+  "status": "core_export_fix_accepted_pending_tiny_full_pipeline_fixture",
+  "manager_core_commit": "730ef1831d9258aab7389326a316da081cacbfbc",
+  "source_commits": [
+    "f418036b6a81134605e9c362e428e74d394d42de",
+    "85af784de9f18b311a3e4ea554bb091c5a476c04"
+  ],
+  "evidence": "Manager read both original logs: AttributeError at util/results.py543 after completion, missing HBM.snapshot. Added JSON-safe snapshot plus static per_resource busy semantics only; simulation arithmetic unchanged.",
+  "unit_test": "reviews/A0_EXPORT_FIX_TEST.log",
+  "unit_test_result": "PASS",
+  "raw_failed_pilots_preserved": [
+    "a0_m8_row46_c47_output",
+    "a0_m6_row57_c47_output"
+  ],
+  "decision": "Do not rerun complete numeric pilots automatically. After exact validator contract review, use tiny final export fixtures and independently review original complete streams to combine export evidence with numerical evidence; do not relabel old failed status."
+}

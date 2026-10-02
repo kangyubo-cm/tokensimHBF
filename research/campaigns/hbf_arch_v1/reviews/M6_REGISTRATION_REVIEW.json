@@ -1,0 +1,21 @@
+{
+  "reviewed_utc": "2026-09-25T00:54:22.701227+00:00",
+  "status": "accepted_registered",
+  "approval_id": "m6-prefix-off-792e72a-20260925-01",
+  "registry_sha256": "9854f483efcee23a0ab7e5c400241025f8891c81946c10629c0c2c42356dc4f6",
+  "dispatcher_pid": 3782894,
+  "batch_count": 6,
+  "manager_live_checks": {
+    "M6_case_count": 8,
+    "all_case_ids_commit_manifest_and_config_hashes_match_approval": true,
+    "all_M6_pending_attempt0_pid_null": true,
+    "registry_error": null,
+    "running": 24,
+    "pending": 24
+  },
+  "session_operation_receipt": "reviews/m6-792e72a-approved-registration-after.json",
+  "session_reported_old_worker_identity_preserved": true,
+  "session_reported_worker_signal_sent": false,
+  "session_reported_dispatcher_restart": false,
+  "formal_completed_not_implied": true
+}

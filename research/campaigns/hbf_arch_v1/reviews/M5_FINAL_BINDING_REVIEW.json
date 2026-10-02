@@ -1,0 +1,91 @@
+{
+  "reviewed_utc": "2026-09-24T23:38:37.145133+00:00",
+  "code_commit": "3ad54a292b27639e9cc0f0b843db0a919cc04d84",
+  "manifest_file_sha256": "24a860e44f7aa45bb2eed36f63377701d80a1588939864f866a607d08c1bdb2b",
+  "status": "accepted_for_eight_M5_formal_cases",
+  "checked_unique_release_assets": 14,
+  "remote_release_verification": {
+    "exact_commit": "3ad54a292b27639e9cc0f0b843db0a919cc04d84",
+    "dirty": false,
+    "remote_assets_checked": 14,
+    "errors": [],
+    "free_home_bytes_at_check": 115267633152
+  },
+  "cases": [
+    {
+      "case_id": "b200-off-p1-m5-a2-tracea-q4",
+      "configuration_sha256": "09f530f3b6db756c9f25dc61d4ece176169aeb92e144fc0a53ae7adc76836ade",
+      "trace_identity_and_serving_match_prior_approval": true,
+      "code_profile_ledger_binding_valid": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-tracea-q4",
+      "configuration_sha256": "b6ab0d1d02f93c14903f27046a6947c9add9e9e04a94889c16a9bf6c71f6d4eb",
+      "trace_identity_and_serving_match_prior_approval": true,
+      "code_profile_ledger_binding_valid": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-thinking-q4",
+      "configuration_sha256": "911ded34e2a329e56dbceee906318245262b3d1afa3e5046a4f3954358a0bb27",
+      "trace_identity_and_serving_match_prior_approval": true,
+      "code_profile_ledger_binding_valid": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-thinking-q4",
+      "configuration_sha256": "458b175d2e7ae667151f61a6ea14c4ae9b68331c9fb111be5a4fea7b5dd1aa2a",
+      "trace_identity_and_serving_match_prior_approval": true,
+      "code_profile_ledger_binding_valid": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-coder-q4",
+      "configuration_sha256": "d5b558e93f7f450d7389b99c24a7b096c9d7060e4e75bfa5bee2c7ee11b97f1d",
+      "trace_identity_and_serving_match_prior_approval": true,
+      "code_profile_ledger_binding_valid": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-coder-q4",
+      "configuration_sha256": "199a3922dda55e809bb5b5e496e11bb6a6fcc1b093bab3b0b43a486dd8225bd5",
+      "trace_identity_and_serving_match_prior_approval": true,
+      "code_profile_ledger_binding_valid": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-traceb-q4",
+      "configuration_sha256": "e5f0783dadbb97257ec8151efc28c1da4cfc589451a7f06d83e85af9b4e6c0c8",
+      "trace_identity_and_serving_match_prior_approval": true,
+      "code_profile_ledger_binding_valid": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-traceb-q4",
+      "configuration_sha256": "9f346451acd11c5abe6f5389b3c815fb96a2234908ec825bde11673f2aba29bd",
+      "trace_identity_and_serving_match_prior_approval": true,
+      "code_profile_ledger_binding_valid": true
+    }
+  ],
+  "pilot_second_review": {
+    "source_first_row_identical": true,
+    "request_success": 1,
+    "input_tokens": 791,
+    "output_tokens": 532,
+    "steps": 532,
+    "simulated_duration_s": 13.705982481333306,
+    "step_latency_sum_matches_completion": true,
+    "resource_rows": 124492,
+    "tp_rank_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "workspace_peak_bytes_per_stack": 30763520.0,
+    "resource_times_nonnegative": true,
+    "required_capabilities_present": true
+  },
+  "A3_evidence_reused": "M5 integrated A2/A3 tiny four-TP engine fixture at same core; no repeated long pilot",
+  "metadata_clarification": "serving.moe_routing is common uniform baseline; M5 model profile explicitly overrides first3 layers with synthetic block-hash routes. Source profile and capability evidence define actual effective behavior.",
+  "core_review": "reviews/M5_CORE_ACCEPTANCE.json",
+  "limitations": [
+    "Analytical target hardware; no new hardware accuracy claim",
+    "Synthetic per-query distinct uniform sparse selection and synthetic token/hash routing",
+    "GC/endurance/energy absent; prefix-on128 remains mandatory"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "hbf-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "campaign_id": "hbf_arch_v1",
+  "phase": "b200_prefix_off_v1",
+  "configuration_schema_version": "hbf-campaign-v1",
+  "manifest_file_sha256": "58351940393a79ed8be37e06b418da3fdeda22f8c4ddeb301fd7421b0576f1e9",
+  "code_commit": "84532dbebc5049e60bdbde9d23d13755a698c2f5",
+  "allowed_case_ids": [
+    "b200-off-p2-m1-a0-tracea-q4",
+    "b200-off-p2-m2-a0-tracea-q4",
+    "b200-off-p2-m3-a0-tracea-q4",
+    "b200-off-p2-m5-a0-tracea-q4"
+  ],
+  "case_configuration_sha256": {
+    "b200-off-p2-m1-a0-tracea-q4": "771cc646175e5885e8a9a4f452ebb4ed5031ed3c2151dce05059feac7fa335fc",
+    "b200-off-p2-m2-a0-tracea-q4": "ceac25641295348f206fad323d5d6c877d8ea689efaf47f4048229d313cec3a6",
+    "b200-off-p2-m3-a0-tracea-q4": "d08f728b6ceffaab149d534d290f99f013208763587f5feb1e6f27525e11e7c1",
+    "b200-off-p2-m5-a0-tracea-q4": "70690211e32f07c52041f6c4678639a7120ba2d253e38b2fbfec517f280ce24f"
+  },
+  "approval_id": "cpu_restart_6fb23f33_84532dbe",
+  "approved_utc": "2026-09-25T03:50:52.574180+00:00",
+  "priority": "per_case_P2_or_P3",
+  "review_evidence": [
+    "reviews/A0_CORE_ACCEPTANCE.json",
+    "reviews/A0_EXPORT_FIX_REVIEW.json",
+    "reviews/A0_FINAL_EXPORT_INDEPENDENT_REVIEW.json",
+    "reviews/A0_FINAL_BINDING_REVIEW.json"
+  ],
+  "scope": "32 A0 HBM-only cells,8models by4full traces. M1-M6 priority2, M7/M8 priority3. Upload clean exact release and verify bound remote files before one atomic append under existing sole dispatcher. No controller handoff or active worker restart.",
+  "assumptions": [
+    "Analytical B200 model; no actual B200/HBF validation claim",
+    "180GiB HBM resident weights, remaining capacity state/workspace; shared8TB/s array",
+    "Whole-step shared-array lower bound; unknown read/write direction explicit total-only",
+    "Per-model public precision/source assumptions retained",
+    "Prefix-off first; full-state prefix-on paired128 remains mandatory",
+    "No component energy measurement"
+  ],
+  "operational_limits": {
+    "single_dispatcher": true,
+    "max_workers": 40,
+    "initial_reservation_bytes": 4000000000,
+    "ram_budget_bytes": 192000000000,
+    "host_free_floor_bytes": 48000000000,
+    "minimum_free_disk_bytes": 21474836480,
+    "all_server_task_files_under": "/home/kyb/HBFidea",
+    "never_restart_started_case": true
+  },
+  "review_note": "User authorized low-progress restart. Same frozen source plus reviewed CPU-only writer/checker/progress and sparse index where applicable. Source-normalized case equality and all bound asset hashes verified.",
+  "dispatch_preconditions": [
+    "remote clean release exact6fb exists under /home/kyb/HBFidea",
+    "all bound remote release and trace file hashes verified",
+    "single existing dispatcher PID identity verified; preserve running workers"
+  ],
+  "source_code_commit": "6fb23f33a91e277eaa8b4c738776f760af68b60b",
+  "source_manifest_sha256": "c54b5f74f7b4a0182e8cfe8678b932e08be73469ae13fa37dad3592f2c18b64d"
+}

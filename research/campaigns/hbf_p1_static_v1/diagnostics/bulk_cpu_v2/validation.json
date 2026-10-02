@@ -1,0 +1,17 @@
+{
+  "candidate_only": true,
+  "formal_workers_modified": false,
+  "tests": {
+    "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 taskset -c 0 /home/kyb/HBFidea/.venv/bin/python -m unittest discover -s tests -p test_service_packets.py",
+    "passed": 14,
+    "failed": 0
+  },
+  "core_pairs": 6,
+  "science_tolerance": {
+    "rel": 1e-09,
+    "abs": 1e-12
+  },
+  "parallel_dp_pairs": 2,
+  "full_trace_validation": false,
+  "server_deployment": false
+}

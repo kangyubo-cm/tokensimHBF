@@ -1,0 +1,15 @@
+{
+  "commit": "4dd95cf",
+  "scope": "independent queue state-machine fixtures; no worker process launched or signalled",
+  "probe": {
+    "same_case_changed_config_state": "succeeded",
+    "unrelated_process_adopted_without_command_identity": true,
+    "dead_worker_status_after_finish": [
+      "running",
+      null
+    ],
+    "process_signals_sent": false,
+    "formal_or_pilot_simulations_run": 0
+  },
+  "accepted": false
+}

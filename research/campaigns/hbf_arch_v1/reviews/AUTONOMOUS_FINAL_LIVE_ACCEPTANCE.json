@@ -1,0 +1,50 @@
+{
+  "checked_epoch_s": 1790347442.2087214,
+  "counts": {
+    "pending": 460,
+    "running": 50,
+    "succeeded": 2
+  },
+  "waves": {
+    "h100_prefix_off_v1": {
+      "pending": 128
+    },
+    "h100_prefix_on_v1": {
+      "pending": 128
+    },
+    "b200_prefix_off_v1": {
+      "running": 50,
+      "succeeded": 2,
+      "pending": 76
+    },
+    "b200_prefix_on_v1": {
+      "pending": 128
+    }
+  },
+  "controller_pid": 977882,
+  "supervisor_pid": 1040446,
+  "supervisor_age_s": 18.251813173294067,
+  "service": "active",
+  "enabled": "enabled",
+  "linger": "yes",
+  "admission": "open",
+  "holds": 0,
+  "registry_sha256": "b684a4eadf8dd04847ffa50f710f460f3e1889493df8e511ed5809f583a2aa6b",
+  "inventory_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/reports/approved_512_inventory_b684a4eadf8dd04847ffa50f710f460f3e1889493df8e511ed5809f583a2aa6b.json",
+  "inventory_sha256": "4779e07bb8110750f9baad297dba02cee6b5cf50aa50a44ec3a11d225932279b",
+  "review_totals": {
+    "capacity_limited": 0,
+    "failed": 0,
+    "review_passed": 2,
+    "running": 49,
+    "validating": 1,
+    "waiting": 460
+  },
+  "collector": {
+    "epoch_s": 1790347182.505706,
+    "exit_code": 0,
+    "stdout_tail": "{\"case_count\": 512, \"next_incomplete_wave\": \"h100_prefix_off_v1\", \"totals\": {\"capacity_limited\": 0, \"failed\": 0, \"review_passed\": 2, \"running\": 49, \"validating\": 1, \"waiting\": 460}}\n",
+    "stderr_tail": ""
+  },
+  "alerts": []
+}

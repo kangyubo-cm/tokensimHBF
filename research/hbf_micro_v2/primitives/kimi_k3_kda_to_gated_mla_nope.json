@@ -1,0 +1,60 @@
+{
+  "operations": [
+    {
+      "timestamp": 0.0,
+      "request_id": "r0",
+      "phase": "handoff",
+      "layer_id": 2,
+      "layer_type": "kda",
+      "object_type": "activation",
+      "operation": "write",
+      "logical_object_id": "r/r0/boundary/2-3/activation",
+      "offset": 0,
+      "size": 917504,
+      "precision": "explicit_shape_bytes",
+      "priority": 0,
+      "op_id": "r/r0/boundary/2-3/activation:write",
+      "depends_on": [
+        "external_producer_done"
+      ],
+      "object_version": null,
+      "token_boundary": null,
+      "access_group_id": null,
+      "metadata": {},
+      "schema_version": "hbf-memory-op/0.1"
+    },
+    {
+      "timestamp": 0.0,
+      "request_id": "r0",
+      "phase": "handoff",
+      "layer_id": 3,
+      "layer_type": "gated_mla_nope",
+      "object_type": "activation",
+      "operation": "read",
+      "logical_object_id": "r/r0/boundary/2-3/activation",
+      "offset": 0,
+      "size": 917504,
+      "precision": "explicit_shape_bytes",
+      "priority": 0,
+      "op_id": "r/r0/boundary/2-3/activation:read",
+      "depends_on": [
+        "r/r0/boundary/2-3/activation:write"
+      ],
+      "object_version": null,
+      "token_boundary": null,
+      "access_group_id": null,
+      "metadata": {},
+      "schema_version": "hbf-memory-op/0.1"
+    }
+  ],
+  "initial_objects": {},
+  "state_refs": [],
+  "not_modeled": [
+    "GPU_compute_timing",
+    "kernel_scratch_materialization",
+    "tier_placement"
+  ],
+  "scope": "semantic_traffic_fixture_not_full_model_prediction",
+  "initial_versions": {},
+  "compute_formulation": {}
+}

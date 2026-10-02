@@ -1,0 +1,175 @@
+{
+  "reviewer": "manager",
+  "reviewed_utc": "2026-09-24T20:20:32.078721+00:00",
+  "source": "Direct comparison of remote scale20to24 before/after receipts",
+  "old_dispatcher_pid": 3475616,
+  "new_dispatcher_pid": 3577119,
+  "all20_previous_workers_preserved_and_advanced": true,
+  "new_case_count": 4,
+  "new_cases": [
+    {
+      "case_id": "b200-off-p1-m1-a2-traceb-q4",
+      "pid": 3577136,
+      "attempt": 1
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-traceb-q4",
+      "pid": 3577137,
+      "attempt": 1
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-traceb-q4",
+      "pid": 3577138,
+      "attempt": 1
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-traceb-q4",
+      "pid": 3577140,
+      "attempt": 1
+    }
+  ],
+  "running_total": 24,
+  "controller_and_scientific_versions_unchanged": true,
+  "previous_worker_checks": [
+    {
+      "case_id": "b200-off-p1-m4-a2-tracea-q4",
+      "pid": 3441970,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-tracea-q4",
+      "pid": 3441971,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-thinking-q4",
+      "pid": 3441972,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-thinking-q4",
+      "pid": 3441973,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-coder-q4",
+      "pid": 3441975,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-coder-q4",
+      "pid": 3441977,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-traceb-q4",
+      "pid": 3441979,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-traceb-q4",
+      "pid": 3441981,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-tracea-q4",
+      "pid": 3564298,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-tracea-q4",
+      "pid": 3564299,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-tracea-q4",
+      "pid": 3564300,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-tracea-q4",
+      "pid": 3564308,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-thinking-q4",
+      "pid": 3564310,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-thinking-q4",
+      "pid": 3564312,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-thinking-q4",
+      "pid": 3564314,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-thinking-q4",
+      "pid": 3564319,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-coder-q4",
+      "pid": 3564321,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-coder-q4",
+      "pid": 3564323,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-coder-q4",
+      "pid": 3564327,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-coder-q4",
+      "pid": 3564336,
+      "identity_preserved": true,
+      "events_advanced": true,
+      "lease_renewed": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "all512_configuration_and_queue_setup_complete",
+  "current_logical_cases": 512,
+  "four_phase_cases_each": 128,
+  "unique_case_ids_and_runkeys": true,
+  "current_approvals_matched": 12,
+  "old_superseded_excluded": 32,
+  "inventory_sha256": "78f78e0615da1d36c6923cfa08ff041d51bfc8d049e15b950f6b9f1976fd64db",
+  "all_models_trace_QPS_GPUcount_fabric_controls_verified": true,
+  "live": {
+    "checked_epoch_s": 1790326866.3245518,
+    "states": {
+      "running": 50,
+      "pending": 462
+    },
+    "phase_states": {
+      "b200_off": {
+        "running": 50,
+        "pending": 78
+      },
+      "b200_on": {
+        "pending": 128
+      },
+      "h100_off": {
+        "pending": 128
+      },
+      "h100_on": {
+        "pending": 128
+      }
+    },
+    "controller_pid": 520164,
+    "controller_commit": "5708ce080d2b319aa7a23573e2dee62574d4e151",
+    "registry_sha256": "b02e0e884b57893ba0d9748b7da477afbd72410ccee7129e1295975892346fae",
+    "batch_count": 15,
+    "rss_bytes": 144606801920,
+    "committed_bytes": 185185797120,
+    "memory_available_bytes": 100058476544,
+    "home_free_bytes": 97739317248,
+    "terminal_cases": []
+  },
+  "scope_limit": "Setup complete; simulations and independent per-case result review continue. No claim of project or experiments completed."
+}

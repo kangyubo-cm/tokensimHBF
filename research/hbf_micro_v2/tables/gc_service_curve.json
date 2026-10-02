@@ -1,0 +1,45 @@
+{
+  "page_bytes": 4096,
+  "pages_per_block": 512,
+  "rows": [
+    {
+      "live_pages": 0,
+      "latency_s": 0.001,
+      "copy_program_bytes": 0,
+      "copy_read_bytes": 0,
+      "erases": 1
+    },
+    {
+      "live_pages": 128,
+      "latency_s": 0.011167807999999935,
+      "copy_program_bytes": 524288,
+      "copy_read_bytes": 524288,
+      "erases": 1
+    },
+    {
+      "live_pages": 256,
+      "latency_s": 0.021335615999999856,
+      "copy_program_bytes": 1048576,
+      "copy_read_bytes": 1048576,
+      "erases": 1
+    },
+    {
+      "live_pages": 384,
+      "latency_s": 0.031503424000000134,
+      "copy_program_bytes": 1572864,
+      "copy_read_bytes": 1572864,
+      "erases": 1
+    }
+  ],
+  "status": "detailed_micro_copy_erase_curve_not_real_hardware",
+  "assumptions": [
+    "1ms erase latency",
+    "one blocking copy buffer per stack",
+    "victim live fraction supplied externally"
+  ],
+  "not_modeled": [
+    "learned_steady_state_victim_distribution",
+    "wear_leveling",
+    "per_block_fast_wear"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "reviewed_utc": "2026-09-25T03:19:20.037512+00:00",
+  "status": "accepted_effective_exact_M6_hold",
+  "controller_commit": "f12815789b0da5347fadc36d2f57dc2eebe95429",
+  "old_pid": 4051001,
+  "new_pid": 10242,
+  "preserved_running_workers": 40,
+  "compared_identity_fields": [
+    "pid",
+    "start_ticks",
+    "uid",
+    "attempt",
+    "output_dir",
+    "lease_id"
+  ],
+  "all_leases_renewed": true,
+  "worker_signals": 0,
+  "case_restarts": 0,
+  "manager_live_checked_M6_pending_attempt0_PIDnull_outputnull": 8,
+  "hold_sha256": "5d421f5958c8a7dcfc43a10aba4e04e45e76e49878aa81d4b813926131ed5905",
+  "max_workers": 40,
+  "running": 40,
+  "pending_including8held": 16,
+  "malformed_holds_and_late_holds_preserve_monitor": true
+}

@@ -1,0 +1,14 @@
+{
+  "tests": {
+    "native_invariants": 6,
+    "lazy_equivalence": 1,
+    "hybrid_memory": 7,
+    "memory_fabric": 19,
+    "ssd_memory": 8
+  },
+  "total_passed": 41,
+  "environment": "local CPython3.12.10 CPU affinity0,2,4,6",
+  "scientific_reference_flags": "reference path retained; static queue0/lazy/periodic match formal",
+  "initial_probe": "M1/A3 batch8 1prefill+8decode exact science JSON equal",
+  "candidate_formal_deployed": false
+}

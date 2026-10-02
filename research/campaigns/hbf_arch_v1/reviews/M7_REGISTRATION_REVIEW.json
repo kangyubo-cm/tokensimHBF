@@ -1,0 +1,14 @@
+{
+  "reviewed_utc": "2026-09-25T01:44:28.529705+00:00",
+  "status": "manager_live_verified",
+  "approval_id": "m7-prefix-off-6b3d614-20260925-01",
+  "dispatcher_pid": 4051001,
+  "max_workers": 40,
+  "registry_sha256": "0c4df4e635e789371eb65aa748c508ce8ccd187ce70eb869a7a48e1ae9797171",
+  "all8_M7_case_commit_manifest_config_sha_matched": true,
+  "M7_pending": 8,
+  "running": 40,
+  "pending": 16,
+  "registry_error": null,
+  "operation_receipt": "reviews/m7-6b3d614-approved-registration-after.json"
+}

@@ -1,0 +1,51 @@
+{
+  "status": "capacity_bound_confirmed_not_full_runtime_case_result",
+  "platform": "H100",
+  "model": "M7",
+  "architecture": "A0",
+  "prefix_modes": [
+    "off",
+    "on"
+  ],
+  "HBM_bytes": 85899345920,
+  "weights_bytes_per_rank": 76183146496,
+  "runtime_reserve_bytes": 4169138176,
+  "fixed_dequant_bytes": 2097152,
+  "kv_bytes_per_token_per_rank": 70272,
+  "remaining_before_token_workspace_bytes": 5544964096,
+  "raw_KV_only_upper_bound_tokens": 78907,
+  "reported_allocator_bound": 78912,
+  "reported_one_token_workspace_block_bound": 78896,
+  "independently_located_oversized_requests": [
+    {
+      "request_id": 40976,
+      "source_index": 40976,
+      "input_tokens": 79389,
+      "output_tokens": 828,
+      "total_tokens": 80217
+    },
+    {
+      "request_id": 41813,
+      "source_index": 41813,
+      "input_tokens": 82770,
+      "output_tokens": 778,
+      "total_tokens": 83548
+    },
+    {
+      "request_id": 42334,
+      "source_index": 42334,
+      "input_tokens": 86105,
+      "output_tokens": 632,
+      "total_tokens": 86737
+    },
+    {
+      "request_id": 42811,
+      "source_index": 42811,
+      "input_tokens": 89286,
+      "output_tokens": 682,
+      "total_tokens": 89968
+    }
+  ],
+  "trace_plan_sha256_reused": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+  "action": "explicit capacity-infeasible outcome in these2 formal cells; do not drop requests, changeQPS, claim performance completion or block remaining H100 cells"
+}

@@ -1,0 +1,16 @@
+{
+  "source_commit": "9c2dec2a44dc38bc341e22aef4936051078e52e1",
+  "manager_commit": "27a225a29684dbc2fac04e0050d600b508ab799a",
+  "reviewer": "manager",
+  "reviewed_utc": "2026-09-24T19:53:54.205339+00:00",
+  "tests": [
+    "tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_one_token_kv_uses_valid_bytes_not_whole_megabyte",
+    "tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_a2_long_prefill_tiles_then_decode",
+    "tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_a2_full_kv_streams_beyond_one_stack_capacity"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 2.4026352559999395,
+  "scope": "Only three changed KV-path checks rerun. Unchanged24 tests, source identity and trace audits reused.",
+  "source_review": "Each old KV tile is consumed immediately after fetch; appended bytes consume in place; caller skips duplicate core/primary charging; exact valid-token, byte and budget conservation enforced.",
+  "disposition": "core repair accepted, wait exact final candidate bindings and short real replay receipts before formal approval"
+}

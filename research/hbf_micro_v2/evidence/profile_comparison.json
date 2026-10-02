@@ -1,0 +1,15 @@
+{
+  "exact_equal_fields": {
+    "requests": true,
+    "input_tokens": true,
+    "output_tokens": true,
+    "steps": true,
+    "simulation_duration_s": true,
+    "retained_step_rows": true
+  },
+  "simulation_wall_speedup": 1.0309227541353847,
+  "rss_reduction_fraction": 0.5986535842819012,
+  "baseline_rss_GiB": 4.283267974853516,
+  "optimized_rss_GiB": 1.7190742492675781,
+  "scope": "same complete diagnostic case, not real GPU/HBF performance; cProfile covers512steps, fullcase coversallrequests"
+}

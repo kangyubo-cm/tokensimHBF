@@ -1,0 +1,74 @@
+{
+  "kimi_k3": {
+    "source": "kimi_k3",
+    "citations": [
+      "p3-5 §2.1",
+      "p6-7 §2.2-2.3",
+      "p11 Table1",
+      "p17-18 §5.1",
+      "p22-24 §5.4"
+    ],
+    "facts": {
+      "layers": 93,
+      "kda_layers": 69,
+      "gated_mla_layers": 24,
+      "pattern": "23*(KDA,KDA,KDA,GatedMLA)+GatedMLA",
+      "MLA_position_encoding": "NoPE",
+      "hidden_size": 7168,
+      "latent_MoE_width": 3584,
+      "routed_experts": 896,
+      "active_routed_experts": 16,
+      "full_width_shared_experts": 2,
+      "expert_hidden_dimension": 3072,
+      "reported_attention_heads": 96,
+      "dense_FFN_layer_count": 1,
+      "KDA_min_log_decay": -5,
+      "AttnRes_blocks_excluding_embedding": 8,
+      "KDA_decay_bound_analysis_secondary_tile_tokens": 16
+    },
+    "unresolved": [
+      "per-type query/key/value head geometry",
+      "MLA latent_dim",
+      "state/storage/compute dtypes at target checkpoint",
+      "short-convolution width",
+      "exact dense-FFN layer index",
+      "quantization scales and inference-kernel layouts"
+    ],
+    "full_model_ready": false
+  },
+  "qwen38_flash_next": {
+    "source": "qwen38",
+    "citations": [
+      "p1-2 architecture",
+      "p4 GDN",
+      "p6-9 QSA",
+      "p14 GR/ngram"
+    ],
+    "facts": {
+      "backbone_parameters_approx": 125000000000.0,
+      "activated_parameters_approx": 6000000000.0,
+      "ngram_table_parameters_approx": 51000000000.0,
+      "mixing_ratio": "3 GDN : 1 QSA",
+      "QSA_indexer_query_heads": 4,
+      "QSA_indexer_key_heads": 1,
+      "QSA_index_head_dim": 128,
+      "QSA_index_rotary_dimensions": 64,
+      "QSA_index_compression_ratio": 4,
+      "QSA_token_budget": 2048,
+      "QSA_complete_block_budget": 512,
+      "QSA_incomplete_tail": "always included",
+      "QSA_core_KV": "original token KV; not divided by index compression ratio",
+      "GR_branches": 4,
+      "ngram_layer": "Layer2 as report numbering",
+      "GR_storage_option": "FP8 inference option reported; not global model dtype"
+    },
+    "unresolved": [
+      "full checkpoint layer count/head geometry",
+      "core KV key/value widths",
+      "GDN state dtype and heads",
+      "MoE expert count/top-k/checkpoint precision",
+      "ngram addressing trace and placement policy"
+    ],
+    "full_model_ready": false
+  }
+}

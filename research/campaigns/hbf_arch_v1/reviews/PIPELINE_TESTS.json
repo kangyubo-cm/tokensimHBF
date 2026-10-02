@@ -1,0 +1,21 @@
+{
+  "integrated_commit": "9f4534d98cd693708eae45b6c5bee2f57dd15cb1",
+  "source_commits": [
+    "47fe9aa",
+    "c4148a2",
+    "4dd95cf",
+    "ace805a"
+  ],
+  "command": [
+    "/home/kyb/HBFidea/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "research/hbf_campaign/tests",
+    "-v"
+  ],
+  "exit_code": 0,
+  "scope": "pipeline components and queue fixes; operator phase metadata and formal resource completeness still pending",
+  "at": "2026-09-24T16:36:50.323362+00:00"
+}

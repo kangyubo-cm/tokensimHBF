@@ -1,0 +1,25 @@
+{
+  "manager_review": "passed",
+  "cases": [
+    {
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m8_batched_rank_cases_v1/m8-a3-coder.json",
+      "case_id": "static-p1-m8-a3-coder-b200-off-q4-primaryrefs-v2-node04-formal-template-spill-v1-batched-rank-v2",
+      "configuration_sha256": "c088c31514c313b1b291b0018f4dbc08c4a96eeaf62a780fb2d125dc2ed101aa",
+      "full_trace_preserved": true,
+      "science_equal": true
+    },
+    {
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m8_batched_rank_cases_v1/m8-a3-traceb.json",
+      "case_id": "static-p1-m8-a3-traceb-b200-off-q4-primaryrefs-v2-node04-formal-template-spill-v1-batched-rank-v2",
+      "configuration_sha256": "06e1a758555ebfe2f14224537d274197963fdc75238b39f7083999e4a60a1d97",
+      "full_trace_preserved": true,
+      "science_equal": true
+    }
+  ],
+  "code_commit": "6e922a448e405fa092a5363616a4e81fb7764135",
+  "exact_full_request_gates": [
+    "/home/kyb/HBFidea/diagnostics/m78_async_rank_20261001/m8_v2_gate.json",
+    "/home/kyb/HBFidea/diagnostics/m78_async_rank_20261001/m8_thinking_gate.json"
+  ],
+  "M7_not_promoted_due_to_regression": true
+}

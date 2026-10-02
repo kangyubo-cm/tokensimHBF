@@ -1,0 +1,21 @@
+{
+  "approved": true,
+  "code_commit": "052142baea930726f51e19703fa82a40616da0d7",
+  "science": "/home/kyb/HBFidea/diagnostics/compact_rpc_gate_20261001/comparison.json",
+  "all390_outputs_full_fields_pass": true,
+  "cache_state_in_actor_retained": true,
+  "full_debug_state_available": true,
+  "host_only": "omit duplicate LRU transport/reconstruction for counters; not omit actual memory accesses or stored result streams",
+  "performance_scope": "100k entries RPC phase0.3294->0.00749s/payload2.12MB->17.4KB; small390-token end-to-end no measured gain; larger cached states motivated by RAM emergency",
+  "case_bindings": [
+    {
+      "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m8_compact_rpc_cases_v1/m8-a3-coder.json",
+      "hash": "0feb80ed336564dbb416aec95c8127c0f5fe41bb0595ccd94420553d57454e2d"
+    },
+    {
+      "file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m8_compact_rpc_cases_v1/m8-a3-traceb.json",
+      "hash": "76870d7c0aabe687f11c47a04d77a12f953b147d6558bc1e267ae1ea9f43b5d2"
+    }
+  ],
+  "new_admission_required_available_gib": 80
+}

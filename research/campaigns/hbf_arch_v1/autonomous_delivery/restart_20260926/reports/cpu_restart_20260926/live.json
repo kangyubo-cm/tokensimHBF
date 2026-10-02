@@ -1,0 +1,303 @@
+{
+  "verified_epoch_s": 1790362720.3406065,
+  "controller_pid": 1361485,
+  "controller_start_ticks": 117100223,
+  "supervisor_pid": 1359931,
+  "registry_sha256": "04d602e4ccd388d67c2751c2371aa4d4c197e7aab6e2d50af0187d93b92143a2",
+  "current_counts": {
+    "running": 39,
+    "pending": 470,
+    "succeeded": 3
+  },
+  "replacement_counts": {
+    "running": 34,
+    "pending": 11
+  },
+  "preserved_count": 5,
+  "stopped_old_count": 45,
+  "current_failed": [],
+  "samples": [
+    {
+      "case_id": "b200-off-p1-m4-a2-tracea-q4",
+      "code_commit": "9968a4d2610f798ffd9ca7576289f9c8463daf43",
+      "events": 1,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-coder-q4",
+      "code_commit": "9968a4d2610f798ffd9ca7576289f9c8463daf43",
+      "events": 0,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-traceb-q4",
+      "code_commit": "9968a4d2610f798ffd9ca7576289f9c8463daf43",
+      "events": 0,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-tracea-q4",
+      "code_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+      "events": 1,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-tracea-q4",
+      "code_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+      "events": 1,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-tracea-q4",
+      "code_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+      "events": 74,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 1,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-tracea-q4",
+      "code_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+      "events": 1,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-thinking-q4",
+      "code_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+      "events": 5691,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 367,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-thinking-q4",
+      "code_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+      "events": 75,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 2,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-thinking-q4",
+      "code_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+      "events": 75,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 2,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-coder-q4",
+      "code_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+      "events": 0,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-coder-q4",
+      "code_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+      "events": 0,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-coder-q4",
+      "code_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+      "events": 1,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-coder-q4",
+      "code_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+      "events": 0,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-traceb-q4",
+      "code_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+      "events": 0,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-traceb-q4",
+      "code_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+      "events": 0,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-traceb-q4",
+      "code_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+      "events": 0,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-traceb-q4",
+      "code_commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+      "events": 0,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-tracea-q4",
+      "code_commit": "45eae0e6e0e6dedbcaf2e422588eb74aa868f3e2",
+      "events": 1,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-tracea-q4",
+      "code_commit": "45eae0e6e0e6dedbcaf2e422588eb74aa868f3e2",
+      "events": 9323,
+      "succeeded_requests": 1,
+      "produced_output_tokens": 326,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-thinking-q4",
+      "code_commit": "45eae0e6e0e6dedbcaf2e422588eb74aa868f3e2",
+      "events": 4203,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 261,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-coder-q4",
+      "code_commit": "45eae0e6e0e6dedbcaf2e422588eb74aa868f3e2",
+      "events": 0,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-coder-q4",
+      "code_commit": "45eae0e6e0e6dedbcaf2e422588eb74aa868f3e2",
+      "events": 0,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-traceb-q4",
+      "code_commit": "45eae0e6e0e6dedbcaf2e422588eb74aa868f3e2",
+      "events": 1,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-traceb-q4",
+      "code_commit": "45eae0e6e0e6dedbcaf2e422588eb74aa868f3e2",
+      "events": 1,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-tracea-q4",
+      "code_commit": "d7c5e1df3d30a1108a70d91724e69dd0c6783885",
+      "events": 90,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 1,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-tracea-q4",
+      "code_commit": "d7c5e1df3d30a1108a70d91724e69dd0c6783885",
+      "events": 90,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 1,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-thinking-q4",
+      "code_commit": "d7c5e1df3d30a1108a70d91724e69dd0c6783885",
+      "events": 333,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 2,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-thinking-q4",
+      "code_commit": "d7c5e1df3d30a1108a70d91724e69dd0c6783885",
+      "events": 273,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 2,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-coder-q4",
+      "code_commit": "d7c5e1df3d30a1108a70d91724e69dd0c6783885",
+      "events": 0,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-coder-q4",
+      "code_commit": "d7c5e1df3d30a1108a70d91724e69dd0c6783885",
+      "events": 0,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-traceb-q4",
+      "code_commit": "d7c5e1df3d30a1108a70d91724e69dd0c6783885",
+      "events": 0,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-traceb-q4",
+      "code_commit": "d7c5e1df3d30a1108a70d91724e69dd0c6783885",
+      "events": 1,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    },
+    {
+      "case_id": "b200-off-p1-m6-a2-tracea-q4",
+      "code_commit": "7b0388d25615bbee791bbe83f6fb3009367b1788",
+      "events": 1,
+      "succeeded_requests": 0,
+      "produced_output_tokens": 0,
+      "phase": "simulating"
+    }
+  ],
+  "collector": {
+    "epoch_s": 1790362682.7536592,
+    "exit_code": 0,
+    "stdout_tail": "{\"case_count\": 512, \"next_incomplete_wave\": \"b200_prefix_off_v1\", \"totals\": {\"capacity_limited\": 0, \"failed\": 0, \"review_passed\": 3, \"running\": 39, \"validating\": 0, \"waiting\": 470}}\n",
+    "stderr_tail": ""
+  },
+  "alerts": [],
+  "inventory_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/reports/approved_512_inventory_04d602e4ccd388d67c2751c2371aa4d4c197e7aab6e2d50af0187d93b92143a2.json",
+  "inventory_sha256": "31cd6258d20f3d2c7443852e59079ea13acd2c661407e0b06b4565e58c42a05b",
+  "home_free_bytes": 100128952320
+}

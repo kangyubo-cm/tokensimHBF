@@ -1,0 +1,131 @@
+{
+  "at": "2026-09-30T19:27:06.180065+00:00",
+  "files": {
+    "ram_final_receipt.json": {
+      "size": 24218,
+      "sha256": "d141d0db92a0a2b64f69a720b9cb4064b1d5029669d8c284e7a89f6729941aca"
+    },
+    "ram_retry_manifest.json": {
+      "size": 3240,
+      "sha256": "fb05e67cc4b4121a1a786e053fbfc9a07793c0ce4dc2dfaf87e7476db819c165"
+    },
+    "failover_dispatcher.py": {
+      "size": 7498,
+      "sha256": "fafc297d15af793243c641c87712207026a925255fe678419c41d08cfde9fa00"
+    },
+    "failover_manifest.json": {
+      "size": 17842,
+      "sha256": "83ee46583f6a72c956d6eaeed368f28fee06bf88fb843ba925dd5cdd55e8458b"
+    },
+    "m78_wait_queue.py": {
+      "size": 5003,
+      "sha256": "b6c1a1a5048d90672b8f8a61cf195add29d84b37f50b6fa413653076c687f8e0"
+    },
+    "ram_watchdog.py": {
+      "size": 2770,
+      "sha256": "1db9f732b9cf7cfba4f4e2d928e7bb6f3fb4247d7498c6cf6686a891de606b90"
+    },
+    "affinity_compact_rpc.py": {
+      "size": 3779,
+      "sha256": "1dd79477aecc27056f71bdcd461536c11b84ee883c43cc2a82e1f8e520744ff2"
+    },
+    "compact_rpc_payload_bench.log": {
+      "size": 707,
+      "sha256": "1b9fef8621ef6716667191b1577988727fd581400145d06ca1c17e87a9dfa3e6"
+    },
+    "compact_rpc_comparison.json": {
+      "size": 388,
+      "sha256": "6659d812c92a52cce41c693b9c50b4e6f8ac35d7533aadb004a8ef1dcac297a1"
+    },
+    "m8_compact_rpc_cases_v1/m8-a3-coder.json": {
+      "size": 13629,
+      "sha256": "a7b0c782513312b9f31807f64a1a41b25f1617778515f6de6f0699991646bfee"
+    },
+    "m8_compact_rpc_cases_v1/approval.json": {
+      "size": 1072,
+      "sha256": "075c51061d3d5c144d5c38bf6f036294266fc32a602d5791f9ec4def45fb676b"
+    },
+    "m8_compact_rpc_cases_v1/m8-a3-traceb.json": {
+      "size": 13620,
+      "sha256": "763d5e90e0d1009989660867f63025807cc91679671b3605160e05a76fce05d9"
+    },
+    "m8_compact_rpc_cases_v1/controller.pid": {
+      "size": 7,
+      "sha256": "464669421eb1748e138b9c9cb87febf3291efd4a856c1343fec1e5980ca40c77"
+    },
+    "deferred_m2_after_urgent32_v1/static-p1-m2-a1-traceb-b200-off-q4-deferred-native-v1.json": {
+      "size": 14524,
+      "sha256": "28ded8c7f5d57acd8f474406581640a273e2ea3a9468ed0cae6b575c211740ae"
+    },
+    "deferred_m2_after_urgent32_v1/m2_a3_tensor_residency.json": {
+      "size": 785968,
+      "sha256": "02051d04f2d59d8c0eb4aac96a6b5d378b12619e701b42990995b2c3df82bf54"
+    },
+    "deferred_m2_after_urgent32_v1/static-p1-m2-a3-tracea-b200-off-q4-deferred-native-v1.json": {
+      "size": 13333,
+      "sha256": "c95f65a8f847ba0f7ff2857abb781cfb11d2f2c6335d317f88fb825e942bf5d9"
+    },
+    "deferred_m2_after_urgent32_v1/SCHEDULING.json": {
+      "size": 296,
+      "sha256": "bff41117c6a5bc2d2605b9bf82dfcaf8b9a7a59727f3349703845499e0fc333e"
+    },
+    "deferred_m2_after_urgent32_v1/dispatcher.lock": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "deferred_m2_after_urgent32_v1/static-p1-m2-a1-coder-b200-off-q4-deferred-native-v1.json": {
+      "size": 14538,
+      "sha256": "05a5954de1a0a34b20e1418937657d20dc9e1951607d617389b529f6b3ac7f6b"
+    },
+    "deferred_m2_after_urgent32_v1/dispatcher.py": {
+      "size": 3766,
+      "sha256": "2f3c7abcfc4523d690f43b0eb1bb8c4859bea786e428a006a5aa8db68a4aa090"
+    },
+    "deferred_m2_after_urgent32_v1/static-p1-m2-a3-traceb-b200-off-q4-deferred-native-v1.json": {
+      "size": 13293,
+      "sha256": "588e86c5269692621cd4f1b7e4d4459afe46fe887dc869c8d2a292c2fbfac671"
+    },
+    "deferred_m2_after_urgent32_v1/static-p1-m2-a1-thinking-b200-off-q4-deferred-native-v1.json": {
+      "size": 14576,
+      "sha256": "525954950679b6aab58cd9cf12e4a2101eb238268f1e53608c0969231204660e"
+    },
+    "deferred_m2_after_urgent32_v1/dispatcher.pid": {
+      "size": 7,
+      "sha256": "e7404756c284b71bb16ae17d59beadf59e79e826766d6bfc7135abb42c1db269"
+    },
+    "deferred_m2_after_urgent32_v1/static-p1-m2-a3-coder-b200-off-q4-deferred-native-v1.json": {
+      "size": 13307,
+      "sha256": "68afb0f916df339444d986a12846ec5c81c9e8e0b20355a45a6a790d5abedd2b"
+    },
+    "deferred_m2_after_urgent32_v1/IMPLEMENTATION.md": {
+      "size": 887,
+      "sha256": "44479c4c042dc9ce9874ce539872d6df8e18e92b4cc89bc68791f78fdc011499"
+    },
+    "deferred_m2_after_urgent32_v1/m2_a1_tensor_residency.json": {
+      "size": 771202,
+      "sha256": "dbbdd76f8fb24af5cb9d74f8ee770f4c11c7dc5ee39130037e701c1494c95d2f"
+    },
+    "deferred_m2_after_urgent32_v1/static-p1-m2-a1-tracea-b200-off-q4-deferred-native-v1.json": {
+      "size": 14564,
+      "sha256": "b49355f52b77793544d27363f61a4c09fd651c42bb7713901353f06df0f47690"
+    },
+    "deferred_m2_after_urgent32_v1/state.json": {
+      "size": 187,
+      "sha256": "5146fa276253676ac9a890ff32c2f27ca630022bebc8e4fc1d0fa2311e36a5b2"
+    },
+    "deferred_m2_after_urgent32_v1/static-p1-m2-a3-thinking-b200-off-q4-deferred-native-v1.json": {
+      "size": 13345,
+      "sha256": "af13c9edea5e965539f524dea45a9f46b6f8370089dc3a2ef1c5f50577a90baa"
+    },
+    "deferred_m2_after_urgent32_v1/manifest.json": {
+      "size": 5043,
+      "sha256": "55c1cc7bad55e942a66c6873183ed3749029779f0a7139270887ac9ddbc9fd3c"
+    },
+    "deferred_m2_after_urgent32_v1/dispatcher.log": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "scope64": true,
+  "science_fields_unchanged": true
+}

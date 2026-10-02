@@ -1,0 +1,2830 @@
+{
+  "schema_version": "hbf-prefix-profile-deltas-v1",
+  "status": "approved",
+  "code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+  "source_off_inventory_file_sha256": "d02676bd701b6e14fb165e85aa19ada8a94225583464dca769e9191d18144c43",
+  "comparison_interpretation": "whole_prefix_serving_strategy_on_vs_off_not_isolated_prefix_hit",
+  "case_differences": {
+    "h100-on-p1-m1-a2-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "128550680ad8618b8e60d3bcadb0de711405315e6e6d3d2cc65d583b971bd8e3",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "d1b833632b32ebebf68649c29586370afe1e18bcbab0124e4bd0ba3e3791f8f1",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "e346949acfed61c0cfbe5c30648524faa6cfd064a9487490481071151fde0d08",
+          "on": "2bc8f5ea3b9c58fb11e0b5184d652de404a493292aa6a834deb1a874c947d970"
+        }
+      }
+    },
+    "h100-on-p1-m1-a2-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "30dd30596098c0299c89824f3dd05444d52c1940a014ebe056ac17154c2d0df8",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "36c49ddee5cff295fc101212517252b0a17613fd34fef9f9998f0f20da216187",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "e346949acfed61c0cfbe5c30648524faa6cfd064a9487490481071151fde0d08",
+          "on": "2bc8f5ea3b9c58fb11e0b5184d652de404a493292aa6a834deb1a874c947d970"
+        }
+      }
+    },
+    "h100-on-p1-m1-a2-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "5dc65648792c11b1b3916c3fa74bb7485e2ed5c4299108cba7c049fb76618fab",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "ceb4d1d980b5e9b7a4c250fb27d469f18e3b846a64362ab61427013e58e0b57e",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "e346949acfed61c0cfbe5c30648524faa6cfd064a9487490481071151fde0d08",
+          "on": "2bc8f5ea3b9c58fb11e0b5184d652de404a493292aa6a834deb1a874c947d970"
+        }
+      }
+    },
+    "h100-on-p1-m1-a2-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "28332ef4e26be27aeeb325b608b3f5111a273bac2b8c250ad6391700308e384f",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "ebdac99ca809d81ec04625325a0aa6538b8fa8903c75479b6e4ce6476189b6ea",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "e346949acfed61c0cfbe5c30648524faa6cfd064a9487490481071151fde0d08",
+          "on": "2bc8f5ea3b9c58fb11e0b5184d652de404a493292aa6a834deb1a874c947d970"
+        }
+      }
+    },
+    "h100-on-p1-m1-a3-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "3771305b488f70e2bd3559b12db14c23ecebe9096b765ea25284cfb119604139",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "2fd264ebe8384e0c8174aa615e75a2e20d95f3f250edb31c4deec69851831a42",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "d8ba8fce29732650b2e07047e27209d4af00b4907b0d4974dc9203d6fa511f45",
+          "on": "3247b5c60da23981665b120a2a30b272e62378e1acf6366661013aa80d8c0120"
+        }
+      }
+    },
+    "h100-on-p1-m1-a3-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "d76ea6dd918949363e58a793a98c25a60af4023c0e81c115311a068aff33edb7",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "03feea39d6ac343038004308b4bb2c7d332dc0c18fa7e402445e4dec6b02aa33",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "d8ba8fce29732650b2e07047e27209d4af00b4907b0d4974dc9203d6fa511f45",
+          "on": "3247b5c60da23981665b120a2a30b272e62378e1acf6366661013aa80d8c0120"
+        }
+      }
+    },
+    "h100-on-p1-m1-a3-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "addbc329634b57c5cfa7874d765526aadff82136eac2ed7ead40f7dcb8ca5446",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "38d3888dc53dce83521f7ed061c8457a14548949b00b7c89151717e2d2591f85",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "d8ba8fce29732650b2e07047e27209d4af00b4907b0d4974dc9203d6fa511f45",
+          "on": "3247b5c60da23981665b120a2a30b272e62378e1acf6366661013aa80d8c0120"
+        }
+      }
+    },
+    "h100-on-p1-m1-a3-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "2effd6c4004adbe2dd64097d903651d33267c7bf48418c898884f6ccb87352f5",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "5a404b4664d13d08ebcde49a95a81ae0a4ddc88fcea1dd2b5bf6cccd9f070345",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "d8ba8fce29732650b2e07047e27209d4af00b4907b0d4974dc9203d6fa511f45",
+          "on": "3247b5c60da23981665b120a2a30b272e62378e1acf6366661013aa80d8c0120"
+        }
+      }
+    },
+    "h100-on-p1-m2-a2-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "9001e91984240641c847d0467ed1ec8d090e223c80ad804620479b7243e6ba89",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "1506812fa5482e9b2a5e2b17621e6c14ed64c86d18442e9b26355ed4aff0906e",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "08549a6c087298844c32ef4206898c2e69d0d901331270828971c7d507e186f0",
+          "on": "e3231f52763fa12d2bbf82e932eba0e05fe4685adde41f67aea34ff53b624360"
+        }
+      }
+    },
+    "h100-on-p1-m2-a2-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "00ac8893555cd4abc32daaaeec7138c4f5eab2bcc16a02f789cf39673aed9f54",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "f8789c6f2a10fd8551936de97c65bd37e757fb18ed094c97ac3865b5c763947d",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "08549a6c087298844c32ef4206898c2e69d0d901331270828971c7d507e186f0",
+          "on": "e3231f52763fa12d2bbf82e932eba0e05fe4685adde41f67aea34ff53b624360"
+        }
+      }
+    },
+    "h100-on-p1-m2-a2-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "7cf47bf09b183f26c58c401a1873d1714f1c376c721fe1fe4b76899411b06226",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "e50299116ba6c514a9cc17a165af7726c41ac061da40d871951786f7f9c1b95d",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "08549a6c087298844c32ef4206898c2e69d0d901331270828971c7d507e186f0",
+          "on": "e3231f52763fa12d2bbf82e932eba0e05fe4685adde41f67aea34ff53b624360"
+        }
+      }
+    },
+    "h100-on-p1-m2-a2-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "c4c863da6c8c6c73d01fb10ba0e02353ca062dc08fc16d7d8d4ee8260435f30f",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "ae8c996cd0c6e5c47d7f533b665cee67f8ef40dffe6139053972222caac435a2",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "08549a6c087298844c32ef4206898c2e69d0d901331270828971c7d507e186f0",
+          "on": "e3231f52763fa12d2bbf82e932eba0e05fe4685adde41f67aea34ff53b624360"
+        }
+      }
+    },
+    "h100-on-p1-m2-a3-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "27278da66af43487e6bae48aca1f9dd2958b208e860951faf4453b2da6363351",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "b303b2f5663a157b9c26cc6669b92f0197c977a1ee1156175e4ea44b4c3c3e81",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "1ac52d6c721b0826b3ddd761ff445520d73d50f56a33c8598c166205f4fe92ce",
+          "on": "c38f879c3bc7e157a3176e60129fda22268ee9c0448f1181317f562bc335baec"
+        }
+      }
+    },
+    "h100-on-p1-m2-a3-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "525a87253a7531e6fdf5ff207a2cf4dceb3f0ca6e091b18c4f14b8326b780773",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "c15eff759e3b55a68dda82aee4c043209533a4ec0cec2116618dfedef8d08d92",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "1ac52d6c721b0826b3ddd761ff445520d73d50f56a33c8598c166205f4fe92ce",
+          "on": "c38f879c3bc7e157a3176e60129fda22268ee9c0448f1181317f562bc335baec"
+        }
+      }
+    },
+    "h100-on-p1-m2-a3-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "572d64c94b0c07bc244d48d018ba1f003ec5c046f789f0f777f3ba9ad12ca5d1",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "4b0ff9f5d2929b691cef554811c104c33c30ba3f94c6996c10534d4ee2fad9ce",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "1ac52d6c721b0826b3ddd761ff445520d73d50f56a33c8598c166205f4fe92ce",
+          "on": "c38f879c3bc7e157a3176e60129fda22268ee9c0448f1181317f562bc335baec"
+        }
+      }
+    },
+    "h100-on-p1-m2-a3-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "d974ec4235a1f29cf83f7bf695ae940d9d4a6fc4e88964f036e94bd87e0f2a53",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "1cdea71f3d0a4a1d42783b0594ec6f1ffedc3c886013fb36631c757c38440cda",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "1ac52d6c721b0826b3ddd761ff445520d73d50f56a33c8598c166205f4fe92ce",
+          "on": "c38f879c3bc7e157a3176e60129fda22268ee9c0448f1181317f562bc335baec"
+        }
+      }
+    },
+    "h100-on-p1-m3-a2-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "0c67f407e7df9c5267b66ae0c7af3fa38dcaef2fe57c333bd5344eaf2b823902",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "140b6f250b5865a1f6de8e6945d8419210f9c70e8a21ca0e2786f1c194cf2535",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "93216ad5f71d4f3ef4e9ce08d1f78a9468bf6c58588c5215ce2c8878192a1b45",
+          "on": "06482129c7e282c3eafb8027ca85b49b6bc78f148f419dd56798a5e0a5f1f50c"
+        }
+      }
+    },
+    "h100-on-p1-m3-a2-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "12298985d410b9efe632a16d95a541bd1ffb00fa73d92d6ae91b04f3c2073dd9",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "f48534541b7400bdbd4d8769a1af45e05d8424705e778942f502fd9b067f1f62",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "93216ad5f71d4f3ef4e9ce08d1f78a9468bf6c58588c5215ce2c8878192a1b45",
+          "on": "06482129c7e282c3eafb8027ca85b49b6bc78f148f419dd56798a5e0a5f1f50c"
+        }
+      }
+    },
+    "h100-on-p1-m3-a2-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "990c0cbc65ef6accb264211a2492ce23a197a2e5152c136831013b1eaadfa898",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "6e219e6bc42c2e149b96ac1eb4de859632dbad8d11cadbe77ae40f7fd0ef11ac",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "93216ad5f71d4f3ef4e9ce08d1f78a9468bf6c58588c5215ce2c8878192a1b45",
+          "on": "06482129c7e282c3eafb8027ca85b49b6bc78f148f419dd56798a5e0a5f1f50c"
+        }
+      }
+    },
+    "h100-on-p1-m3-a2-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "223d0933fcf9c4fe8701cc44f46b0dc5a6cb4d8c6539d8ddcd96e809372fd73a",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "c0f1585f3c873b6e4a72c1f211a12457be3b53853fedd9d438beeed35d902bda",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "93216ad5f71d4f3ef4e9ce08d1f78a9468bf6c58588c5215ce2c8878192a1b45",
+          "on": "06482129c7e282c3eafb8027ca85b49b6bc78f148f419dd56798a5e0a5f1f50c"
+        }
+      }
+    },
+    "h100-on-p1-m3-a3-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "d7da40235717bef7e61a99d0228ff9c13a66e7c9df9cb7b91505247115f1460d",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "fa34fd59733ab8ad5dbceb281ac4613631bdececf0195b56486dbf4f38f66621",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "1e8a6c8111a527ec1a54ed7efc61a3d776cf7827dc977d366ad25c3cb4c24176",
+          "on": "d655a397156127da08c8896d269b2d8dc26b11d03295eb7d392af9b534446dee"
+        }
+      }
+    },
+    "h100-on-p1-m3-a3-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "06bef8d302132991fb4e8f558ddcc91fe2f2ef9b6d3ed3df7d80eaca9ebf381c",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "1086efd4f5d8fbabbf99e65ecfdef5387b20f697df78713ad436ee8e61f97f5a",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "1e8a6c8111a527ec1a54ed7efc61a3d776cf7827dc977d366ad25c3cb4c24176",
+          "on": "d655a397156127da08c8896d269b2d8dc26b11d03295eb7d392af9b534446dee"
+        }
+      }
+    },
+    "h100-on-p1-m3-a3-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "450e40a28a87b5dd3fe828b335993d6dbcb363881d9bb29ffd8feac052a72444",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "bddc86ddecf71ef7c8b1ca2fadc66e6739a750031ef19b6b0e6b9027cd90b56d",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "1e8a6c8111a527ec1a54ed7efc61a3d776cf7827dc977d366ad25c3cb4c24176",
+          "on": "d655a397156127da08c8896d269b2d8dc26b11d03295eb7d392af9b534446dee"
+        }
+      }
+    },
+    "h100-on-p1-m3-a3-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "179f987da164b019b7a44403517153e789925ac385e1ceb49abf2216e28acfee",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "a74cc833fa30a070456373de1e48365078438bb6771d6c685a2923e7155e5a7b",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "1e8a6c8111a527ec1a54ed7efc61a3d776cf7827dc977d366ad25c3cb4c24176",
+          "on": "d655a397156127da08c8896d269b2d8dc26b11d03295eb7d392af9b534446dee"
+        }
+      }
+    },
+    "h100-on-p1-m4-a2-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "33371f49f23c22bedca7a7fab1d0aef500d6baac7a49a0320c218d45fa069643",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "5f408501f535b0bfab6da381a90126c2b2485adeecacc0eb5a9724597ad05e77",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "ddb72ad80ca8dcca110b65b0308e99ce9dc9bc08b9f2692270177654f8f7a4b0",
+          "on": "0ebe4c6f9356fdf45232d0ac8312c549732f282d5767c80458fbfd3446e69c7a"
+        }
+      }
+    },
+    "h100-on-p1-m4-a2-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "37300bc50c39472f9e67adf38b799ee16f7f1b31394acde1d1bf3ac0eb643c50",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "8effcbb28bed38848eb25181870cb1c319b972bbb49f34aad703c49fd41265dc",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "ddb72ad80ca8dcca110b65b0308e99ce9dc9bc08b9f2692270177654f8f7a4b0",
+          "on": "0ebe4c6f9356fdf45232d0ac8312c549732f282d5767c80458fbfd3446e69c7a"
+        }
+      }
+    },
+    "h100-on-p1-m4-a2-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "53d165a40f0d9e69b4d962f63f03f2a596686171e1afde6ca3d91858d7545f5b",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "cc514656cb4bc651eb29204e9e6897d594e5283882a1dcbfbdb5fc38a093506e",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "ddb72ad80ca8dcca110b65b0308e99ce9dc9bc08b9f2692270177654f8f7a4b0",
+          "on": "0ebe4c6f9356fdf45232d0ac8312c549732f282d5767c80458fbfd3446e69c7a"
+        }
+      }
+    },
+    "h100-on-p1-m4-a2-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "7485187b2cc35ae3698e596af9bf74022c5ab1c35ff0bab0e29f45b81977fbbb",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "0eebdc918d1be3abdebcb145f146d2874ba67463c5b92b25ab89c335fbfb98be",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "ddb72ad80ca8dcca110b65b0308e99ce9dc9bc08b9f2692270177654f8f7a4b0",
+          "on": "0ebe4c6f9356fdf45232d0ac8312c549732f282d5767c80458fbfd3446e69c7a"
+        }
+      }
+    },
+    "h100-on-p1-m4-a3-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "a4db0b14a456d3c77896f74060a870ca80e591d427fcbd38bc742e4f4cab7430",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "951ed3445d94fb808e0193640c8122c920c42bd4fefa6e81fb30b8b674e859d1",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "33e17eb61f4fac4382529c5bc99f7264b4044d4f7909893586a62cf567d11339",
+          "on": "4de2fe4d8c492a2264720f5c04cb73019d9748efb4dd41c8a2ba35735d6f998b"
+        }
+      }
+    },
+    "h100-on-p1-m4-a3-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "b5ed4098705e8c19e85f162a009d2ac1156846799e88bb26c742f65cd9f0dcd0",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "f3bf4738a283297fe15f684371de5ede6ba1bfb60c7c013c1d83fe8cfd6ea1da",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "33e17eb61f4fac4382529c5bc99f7264b4044d4f7909893586a62cf567d11339",
+          "on": "4de2fe4d8c492a2264720f5c04cb73019d9748efb4dd41c8a2ba35735d6f998b"
+        }
+      }
+    },
+    "h100-on-p1-m4-a3-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "6ddf0d6107011173f3d264eeccbb2f444e35bfb0e1180ddd8aec2b113b89db23",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "f0906a4a681b2c9611e459210bdff358f2a630f297e6b6a4e5ef116577c3ba47",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "33e17eb61f4fac4382529c5bc99f7264b4044d4f7909893586a62cf567d11339",
+          "on": "4de2fe4d8c492a2264720f5c04cb73019d9748efb4dd41c8a2ba35735d6f998b"
+        }
+      }
+    },
+    "h100-on-p1-m4-a3-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "10b6d4a1c07d8df3bb4bfa0610b903902161e490bf3260ca3f03b3ac4b1a3d53",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "0d04b89455a22629f3e201255ccbf8c2a222c95371e4f86692ecf534830870c2",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "33e17eb61f4fac4382529c5bc99f7264b4044d4f7909893586a62cf567d11339",
+          "on": "4de2fe4d8c492a2264720f5c04cb73019d9748efb4dd41c8a2ba35735d6f998b"
+        }
+      }
+    },
+    "h100-on-p1-m5-a2-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "ff54b10ccbf2e16a3f12f467472e46f64e56aa8c09e55eb30063a0f705dc277a",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "195880ea270ce5c61bf812b5018eee3735a3655f012fe6f0eae0fffaf7f430a0",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "3e1c2153cea1692c500c6f7fd4429f965c341d57029c1ad798d6e2d0b296c996",
+          "on": "fe46fab5252a0b69ebe30e50258b567277105198edec08d768b82dcdc9f8d1db"
+        }
+      }
+    },
+    "h100-on-p1-m5-a2-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "0ffc2fa59a51b2b7ae519ab1346e541b898c9717624c165e75e0541a6052c606",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "583dbb6df8759dbcbc57328e3e0794497f8f58ca323401faa2a8534b4cc28273",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "3e1c2153cea1692c500c6f7fd4429f965c341d57029c1ad798d6e2d0b296c996",
+          "on": "fe46fab5252a0b69ebe30e50258b567277105198edec08d768b82dcdc9f8d1db"
+        }
+      }
+    },
+    "h100-on-p1-m5-a2-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "6fb6d51cbe47e9f156dc32cea9f790d208687d44492ac4e944613e4d394fd99b",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "8c22bb3e3a11bd9fdf77609b46334e2c21754fcd4de2dee4f580fe07810e9303",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "3e1c2153cea1692c500c6f7fd4429f965c341d57029c1ad798d6e2d0b296c996",
+          "on": "fe46fab5252a0b69ebe30e50258b567277105198edec08d768b82dcdc9f8d1db"
+        }
+      }
+    },
+    "h100-on-p1-m5-a2-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "4ddfa08796c7caeed8ecd89d7562cd80afde1c3c7e3d62a531d1074b59814633",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "a999aba6323c16f6d8a2f7333420494a59bc0f9f2d20bcf288d7384d9bdbe55d",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "3e1c2153cea1692c500c6f7fd4429f965c341d57029c1ad798d6e2d0b296c996",
+          "on": "fe46fab5252a0b69ebe30e50258b567277105198edec08d768b82dcdc9f8d1db"
+        }
+      }
+    },
+    "h100-on-p1-m5-a3-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "500eee5ef69a3b11d1a13587fbb87954731a487185a430f90508d359817488a7",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "fd1f39aaf123e1113e22ab311bfe87c831801c9933152e721e102dcab17dec3d",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "20400682a47cf070a46593c021cb6a529bba30fbdcecc82046a64fc008cbc6fd",
+          "on": "eb8420fc5404f28c2847ce3ea28171eebafc7d8c881774d1e6e59fe48355e15a"
+        }
+      }
+    },
+    "h100-on-p1-m5-a3-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "3f75ac7cf7a6791099ef6c4005eff74e7626ff55d0b6c89a4aad8c98407a37f3",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "2acc7af876ac15124ceefde1cdf7c7f1806681236b5eaf5b8c41a66d311e5a82",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "20400682a47cf070a46593c021cb6a529bba30fbdcecc82046a64fc008cbc6fd",
+          "on": "eb8420fc5404f28c2847ce3ea28171eebafc7d8c881774d1e6e59fe48355e15a"
+        }
+      }
+    },
+    "h100-on-p1-m5-a3-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "5f573ae7f60b2abdce9f180e6ff79beb8943242582f50f9c9a46ff9aa8bac6ec",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "b77d4562ed641afecce4f3a7a6b5c2ceef676b2e123431fdce518017da53b980",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "20400682a47cf070a46593c021cb6a529bba30fbdcecc82046a64fc008cbc6fd",
+          "on": "eb8420fc5404f28c2847ce3ea28171eebafc7d8c881774d1e6e59fe48355e15a"
+        }
+      }
+    },
+    "h100-on-p1-m5-a3-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "e5fe5e2805069aefd0428d70e17e1ae2d46c192b5363ba5586ead38a6d737e69",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "9da51de624e9d4559a0b60e3a07f9e7d30c5b1b94c8401b45b4b8b8cd7566724",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "20400682a47cf070a46593c021cb6a529bba30fbdcecc82046a64fc008cbc6fd",
+          "on": "eb8420fc5404f28c2847ce3ea28171eebafc7d8c881774d1e6e59fe48355e15a"
+        }
+      }
+    },
+    "h100-on-p1-m6-a2-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "e6e01e587c838cfd2e406b48acd99b1ee3fe85ac8dafdba7f8cdc77fb44bd4ed",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "730d82885bbed615222222ccb4beb18d20f93da587e91ec5d449cec18aa97411",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "5f9161bdb0ec0b94e61b51c6c609c2df12d1d6fea2afc4a807daa17c865fbff1",
+          "on": "8b6dc4b1ed2c195a1e4ef4a97501bd1277b80a6cc3e821d78dc1210ecfc788f9"
+        }
+      }
+    },
+    "h100-on-p1-m6-a2-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "a9e20a1c78a84aa6f485e68c37df6f2b189e41ffc009b409812f05dcfc8bb66a",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "ad7c5f00efca80df44d74f2cf089c3e59cb949b5f5cf052c2ea5ff6ab9eddf72",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "5f9161bdb0ec0b94e61b51c6c609c2df12d1d6fea2afc4a807daa17c865fbff1",
+          "on": "8b6dc4b1ed2c195a1e4ef4a97501bd1277b80a6cc3e821d78dc1210ecfc788f9"
+        }
+      }
+    },
+    "h100-on-p1-m6-a2-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "e94ae4822fc77c4d46b3000de4bf545f1f0cd3df2d020226c99e6dfed3002b72",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "13dd55e6613f23faeae1bcf27b54f73b5c8f883df4b550597c041284f8f66bd7",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "5f9161bdb0ec0b94e61b51c6c609c2df12d1d6fea2afc4a807daa17c865fbff1",
+          "on": "8b6dc4b1ed2c195a1e4ef4a97501bd1277b80a6cc3e821d78dc1210ecfc788f9"
+        }
+      }
+    },
+    "h100-on-p1-m6-a2-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "c687f000574cf70b50d8efc41fedbe68b0c8bdb08e6449e49d39aeba688b9e5e",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "c8f84310ab4692457b553eb2660a6fdcd04374e1a32895ecc6434cbd675488b7",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "5f9161bdb0ec0b94e61b51c6c609c2df12d1d6fea2afc4a807daa17c865fbff1",
+          "on": "8b6dc4b1ed2c195a1e4ef4a97501bd1277b80a6cc3e821d78dc1210ecfc788f9"
+        }
+      }
+    },
+    "h100-on-p1-m6-a3-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "1889ff89f8989c812ec2dd3a63633bdc7e3259365d8270f994853562871681cc",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "3f7b9795001f7edc1f81ce3734aa918a5ff41bc6f8c34ebf757598dcb3f8fd0a",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "c9e0591a43687e4db749d85d16f4f4be83c9ce16a85878628c062995ac1fcda9",
+          "on": "77de229ce570ea73839f017cda7bb90c5bfe51e0221c06c34a5ffec2594567c8"
+        }
+      }
+    },
+    "h100-on-p1-m6-a3-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "6e2c753ac0e47e356a167f51d2958992dc9376ca104a70605b9ac4a97e591752",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "e415f39e4673cbd2bf0195ac5c12f1dd85a37bf24889881da11ea9366b33b3a1",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "c9e0591a43687e4db749d85d16f4f4be83c9ce16a85878628c062995ac1fcda9",
+          "on": "77de229ce570ea73839f017cda7bb90c5bfe51e0221c06c34a5ffec2594567c8"
+        }
+      }
+    },
+    "h100-on-p1-m6-a3-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "b79d6f0df8ca6bb28cf49191de410b0594861cba9712f165496ca1a6d91e9568",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "d7de0634b24f96c14a0c01d11009513c6d261dc8e2e0a8c0ebc974ab6a606673",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "c9e0591a43687e4db749d85d16f4f4be83c9ce16a85878628c062995ac1fcda9",
+          "on": "77de229ce570ea73839f017cda7bb90c5bfe51e0221c06c34a5ffec2594567c8"
+        }
+      }
+    },
+    "h100-on-p1-m6-a3-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "1960e17b9dd27981a7cc1aa6eb0450b0ccd2e0436ba4a65955938caf26a26f71",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "6656561c276528f5662abddcaee928ea76549321f417f70ae519ee3102216e80",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "c9e0591a43687e4db749d85d16f4f4be83c9ce16a85878628c062995ac1fcda9",
+          "on": "77de229ce570ea73839f017cda7bb90c5bfe51e0221c06c34a5ffec2594567c8"
+        }
+      }
+    },
+    "h100-on-p2-m1-a0-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "f05c6e003547975b64e0bb681320fc6e82ed4e59d002acfefc0f2967c72ff3e1",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "48fc4bba6e38f467a853b82b10f6054da8559c3af9b5a8f7cd4a7d88cc6cf218",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "77767771fa9138384a2016895c3378218b71d6ead381f1e756f8d9849a2f746d",
+          "on": "24aa4900619bf0d77fd73448acbe542c889436376c95f45ce76263ae63c7c229"
+        }
+      }
+    },
+    "h100-on-p2-m1-a0-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "8b46563e1c08686f3f1c63adcb90bfaf9bbd3966bf950dac74193b6d06109f6c",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "d12360246d3026c9da52ad5c37e7aa2cf67ca2f0ceac76a5a7cd3d63ba86bef3",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "77767771fa9138384a2016895c3378218b71d6ead381f1e756f8d9849a2f746d",
+          "on": "24aa4900619bf0d77fd73448acbe542c889436376c95f45ce76263ae63c7c229"
+        }
+      }
+    },
+    "h100-on-p2-m1-a0-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "68101b43cab36b8459fb3f83825ba16d503976cfac3f12311c10caba56f3a06f",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "329c3f6396ccc8c236c850e2f9e764f3b8e0a178e8faf0a6855bdadd2e69c315",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "77767771fa9138384a2016895c3378218b71d6ead381f1e756f8d9849a2f746d",
+          "on": "24aa4900619bf0d77fd73448acbe542c889436376c95f45ce76263ae63c7c229"
+        }
+      }
+    },
+    "h100-on-p2-m1-a0-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "3639386def77aa47eeaa1b0d8da82272023db2caa70368745b9607bd681d9d5e",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "0af31e91c4630298ebc3779f7b6bf071d58631f538cf655851342bd023110a86",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "77767771fa9138384a2016895c3378218b71d6ead381f1e756f8d9849a2f746d",
+          "on": "24aa4900619bf0d77fd73448acbe542c889436376c95f45ce76263ae63c7c229"
+        }
+      }
+    },
+    "h100-on-p2-m1-a1-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "d944811b3738ce2cf18ac92e380214be8e850193985d34413c7e03fc716029d0",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "208d7a51cf04a3c917562b83f379c054845f1868402b3af8963ee2c68dbad6cb",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "86d739c06ccfc1e70ca911ac0d4f120128ae3a864b198fff765b266a4d4b4df1",
+          "on": "8a5017c96c3fca27a3b8cf47d7baa230382fae9449d22ecc7d38978fb001e2f0"
+        }
+      }
+    },
+    "h100-on-p2-m1-a1-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "3ba8894ea38d11dc4f75a6116f8a94e5804ec3bba895d30040efe4b4ade9a216",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "f166316feb67be6deb6dd747782177318b9a7ceb1ceb47f79ec123ffa1cdc7e1",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "86d739c06ccfc1e70ca911ac0d4f120128ae3a864b198fff765b266a4d4b4df1",
+          "on": "8a5017c96c3fca27a3b8cf47d7baa230382fae9449d22ecc7d38978fb001e2f0"
+        }
+      }
+    },
+    "h100-on-p2-m1-a1-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "ea59cd494e942561d20d0887a58273aa37b09dc4c4225cc386676bdfe7a72c1a",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "5d67ac7092f21559dac85a190a6168204bebb13aa5e27139a18f5e89407367c0",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "86d739c06ccfc1e70ca911ac0d4f120128ae3a864b198fff765b266a4d4b4df1",
+          "on": "8a5017c96c3fca27a3b8cf47d7baa230382fae9449d22ecc7d38978fb001e2f0"
+        }
+      }
+    },
+    "h100-on-p2-m1-a1-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "68656020d0783a4f975ab57c1925e100d2474336868831382fabd35390974f05",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "08caf7e4fa7b0f2bbfcec1c4cfb80203ee67b8f78b66e3f9559d2f1baa63f97e",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "86d739c06ccfc1e70ca911ac0d4f120128ae3a864b198fff765b266a4d4b4df1",
+          "on": "8a5017c96c3fca27a3b8cf47d7baa230382fae9449d22ecc7d38978fb001e2f0"
+        }
+      }
+    },
+    "h100-on-p2-m2-a0-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "b5aaed9787944687cd315cebc6aeffc66ae946cb66921bf25322c7c3dc50d6db",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "abb6e11951350bfbc08f5131a4a63909a220ff19c3fb3834fbdafda249752f9d",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "689975a8177de85746915a82de7ac01736141d7ad5ac50dbf2b41e100ebada0c",
+          "on": "c3c4fa8b7648f1255a890ff0720a4ec1c3e9468e709f9be4f7c9f7d11a337314"
+        }
+      }
+    },
+    "h100-on-p2-m2-a0-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "142dbae083cf409507c5311741cc0c0e7509c3c219b95e232849f5310502a872",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "f098ba9c1714fb5141d067d7938d38bbe39880e1ce01c9d49d854008d2f4b87c",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "689975a8177de85746915a82de7ac01736141d7ad5ac50dbf2b41e100ebada0c",
+          "on": "c3c4fa8b7648f1255a890ff0720a4ec1c3e9468e709f9be4f7c9f7d11a337314"
+        }
+      }
+    },
+    "h100-on-p2-m2-a0-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "b5c3b2b511f24ffdbe375805efe0135c7d13cb21da2530c895041195932ab768",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "062d0fd2e93a5a78404e74af75c40fa743252098a81a4653a588c985442031e6",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "689975a8177de85746915a82de7ac01736141d7ad5ac50dbf2b41e100ebada0c",
+          "on": "c3c4fa8b7648f1255a890ff0720a4ec1c3e9468e709f9be4f7c9f7d11a337314"
+        }
+      }
+    },
+    "h100-on-p2-m2-a0-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "6561f38e6961d2ee5e384873451802c7d1773711ba875717e5badd73d175920b",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "a551d9dcd607656f45d0a9aaa6e9138449c057d292b5a9b4983ce6661fc37ebb",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "689975a8177de85746915a82de7ac01736141d7ad5ac50dbf2b41e100ebada0c",
+          "on": "c3c4fa8b7648f1255a890ff0720a4ec1c3e9468e709f9be4f7c9f7d11a337314"
+        }
+      }
+    },
+    "h100-on-p2-m2-a1-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "680a20b1416590ad3d9ec262d6fdc2a9ba17f1f0acf635fea0022069b1f8f133",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "7cd7c649f4d5f72f0224d31a2861d0c048d105e3c214b6c8b899056b04721370",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "debe4a4990173ff9ebc4085eb13683277f015173e8fc28768c0f5e25abd3102e",
+          "on": "128c3b22af2e2355de0e283303471ecd6e2872e8a5b23a45b591ec9377b7e0b1"
+        }
+      }
+    },
+    "h100-on-p2-m2-a1-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "a9e7dd910cfbd546ad895af4430a928d1b879d142a519986f445f5c05c7adbcc",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "a6d0fa7c70425aa426fce568a25018ad9f940b3196892532a047f2fdab1a29ff",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "debe4a4990173ff9ebc4085eb13683277f015173e8fc28768c0f5e25abd3102e",
+          "on": "128c3b22af2e2355de0e283303471ecd6e2872e8a5b23a45b591ec9377b7e0b1"
+        }
+      }
+    },
+    "h100-on-p2-m2-a1-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "ef060d24a07595fc4a5b87336b046755854aa847f109cdcf0b45cb68933c8ff2",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "651e6d9015b6bbfe8c73a2eed9225ec99fefa79bb2425f33feb59677bcfe2fdb",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "debe4a4990173ff9ebc4085eb13683277f015173e8fc28768c0f5e25abd3102e",
+          "on": "128c3b22af2e2355de0e283303471ecd6e2872e8a5b23a45b591ec9377b7e0b1"
+        }
+      }
+    },
+    "h100-on-p2-m2-a1-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "de2efa95e66a9983b62f2287492ac4c44e0f2933cf840969ddade7cf58d2e5eb",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "f9d5bc99389a8b2c9cedba17799db927df3c567e01718c7b89367c77bdd31dcd",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "debe4a4990173ff9ebc4085eb13683277f015173e8fc28768c0f5e25abd3102e",
+          "on": "128c3b22af2e2355de0e283303471ecd6e2872e8a5b23a45b591ec9377b7e0b1"
+        }
+      }
+    },
+    "h100-on-p2-m3-a0-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "ac390c9990b4f3480488605c43de9a70c063f3f2e1001b4b7d4928827f5f6673",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "238568a1b55efdf142215f0f568c55c4311c9c5a2262438978d7017c5916460e",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "8f9fb229fc7aaa4be8a5bb59608089bf0790ff39c4e46b4860b5fe2fcd4aa894",
+          "on": "ff7ab0a311fbdbd97f3b18a2e9f6af64f00dfc4044891cb33063079855a2ffce"
+        }
+      }
+    },
+    "h100-on-p2-m3-a0-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "3c0a43cf075c2b4ccf103a7f8b7e5b8a4d4f8ae92d945206f22714fc5c4464bc",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "175b0016c77f3946ac1fb632507bdde83efad35c1d08bde5118061a77123e196",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "8f9fb229fc7aaa4be8a5bb59608089bf0790ff39c4e46b4860b5fe2fcd4aa894",
+          "on": "ff7ab0a311fbdbd97f3b18a2e9f6af64f00dfc4044891cb33063079855a2ffce"
+        }
+      }
+    },
+    "h100-on-p2-m3-a0-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "41a7486bb10843f4b7b77a8e82338eb620ae3b03b1433d2584800951f3063e2b",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "f7c84d728a9d28607d6499cbff67fb35a81951e5e229c9034ada78e6f282ed91",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "8f9fb229fc7aaa4be8a5bb59608089bf0790ff39c4e46b4860b5fe2fcd4aa894",
+          "on": "ff7ab0a311fbdbd97f3b18a2e9f6af64f00dfc4044891cb33063079855a2ffce"
+        }
+      }
+    },
+    "h100-on-p2-m3-a0-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "463ecdf348b3a5b4567229c293779f9618a8a7959e890738537672346c09eec5",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "c954602574809e6717e865268a018ebdecf715c4fae4be6659f505fc5f915ae5",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "8f9fb229fc7aaa4be8a5bb59608089bf0790ff39c4e46b4860b5fe2fcd4aa894",
+          "on": "ff7ab0a311fbdbd97f3b18a2e9f6af64f00dfc4044891cb33063079855a2ffce"
+        }
+      }
+    },
+    "h100-on-p2-m3-a1-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "4f6632821e1499df861b2ea59b34ad73187c9d26ce5ecc6727306c6e2544fcdb",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "19fddeceee950b7494cf8f9a39f3087ba72af55931d99ea68c489d6a8bcac949",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "273e4dc7b5be9c1dcac6401d4fb827a7b7aa14137871d79ac098740faf50122f",
+          "on": "cc09c7d0ba3a6d5d0ee710ed17bb82e6899aec24ee09f416ffcbe62505d7622a"
+        }
+      }
+    },
+    "h100-on-p2-m3-a1-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "4057c4e4209c48ebadd3f908086fa1f35b03e610bd46d6a82954da9d2388b960",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "3e0b8b776e1d02b34ff8364d1b0073b16954d21f1ad7b72479aca4212a101905",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "273e4dc7b5be9c1dcac6401d4fb827a7b7aa14137871d79ac098740faf50122f",
+          "on": "cc09c7d0ba3a6d5d0ee710ed17bb82e6899aec24ee09f416ffcbe62505d7622a"
+        }
+      }
+    },
+    "h100-on-p2-m3-a1-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "d8a79b52beb9d18fbb89351f15ceeb2617d8ad69035b0b940990870821f556b9",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "c750d0ca6af0b644573de0dd538a90527e560ff2ddc818506fbb162ddaeafa69",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "273e4dc7b5be9c1dcac6401d4fb827a7b7aa14137871d79ac098740faf50122f",
+          "on": "cc09c7d0ba3a6d5d0ee710ed17bb82e6899aec24ee09f416ffcbe62505d7622a"
+        }
+      }
+    },
+    "h100-on-p2-m3-a1-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "1997c73e28f0080eea0556ca94c186ccab3618590087cf68f7ebbbe7cc8165b2",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "d9746acf70aac6c0098d5cd0f83c38f7fdab8705d0ff6624cae22d5946ece7a0",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "273e4dc7b5be9c1dcac6401d4fb827a7b7aa14137871d79ac098740faf50122f",
+          "on": "cc09c7d0ba3a6d5d0ee710ed17bb82e6899aec24ee09f416ffcbe62505d7622a"
+        }
+      }
+    },
+    "h100-on-p2-m4-a0-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "7be42d94159d8ef2e7740d0f1e584034675768572502a714fca45f8fb1e0f36c",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "a1fe8c7eb86877054c80fdbdf797837afb8889ba534efb69b39f9f4e0b483ff1",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "1e90d2a6b1d97f940874d5a4b43a98bd0eb571b74d05227c2b1fc006e01e0efa",
+          "on": "0c3770f76347e7165e5ee77350808373172314cee580ccc5271a7be929168b73"
+        }
+      }
+    },
+    "h100-on-p2-m4-a0-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "ad92e16ca5f411ae393222121c542f8de8f83f20542f7e4647176c29b28e979a",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "3cf9b69b1165538b3c9bc0f06d9bf14276aed2c9885d8ab9a32d536f3d430b9a",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "1e90d2a6b1d97f940874d5a4b43a98bd0eb571b74d05227c2b1fc006e01e0efa",
+          "on": "0c3770f76347e7165e5ee77350808373172314cee580ccc5271a7be929168b73"
+        }
+      }
+    },
+    "h100-on-p2-m4-a0-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "b7cf3df483e3b2ba0d37bda11e4b165e8db7f667dcd86322110984638d7c6e78",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "982b407d639af42ec9555de3d874b4a74e1b8cd7cbdd699eefec92f73ce10fb4",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "1e90d2a6b1d97f940874d5a4b43a98bd0eb571b74d05227c2b1fc006e01e0efa",
+          "on": "0c3770f76347e7165e5ee77350808373172314cee580ccc5271a7be929168b73"
+        }
+      }
+    },
+    "h100-on-p2-m4-a0-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "9f8ddec004b01af3f76348be335da430be78fe5cc9050cdad4b91853527c632a",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "ea82e5b09252a8309c67411e8f9308fbd0bd629a91e93d303afbed8fa0f6cc6e",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "1e90d2a6b1d97f940874d5a4b43a98bd0eb571b74d05227c2b1fc006e01e0efa",
+          "on": "0c3770f76347e7165e5ee77350808373172314cee580ccc5271a7be929168b73"
+        }
+      }
+    },
+    "h100-on-p2-m4-a1-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "ac905f462e8240cb78684ac2abc43ccb9e9afee83e96179f7205260b0e6d5f1b",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "4a9aa68595006d41c5edf4a6a18c669f06e06de43200c9e1c3652eebe297dff1",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "0c300b20929999c5e84f222611ffcaf7f5b1ad9b2aea3449ef1b401fb9c3a3bc",
+          "on": "5177372f49d77e4b13965c8a1a65ae3c2749c429050e8ad83ea474290d4405ec"
+        }
+      }
+    },
+    "h100-on-p2-m4-a1-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "514af612af02e232e4d8b50dd7c5da9db5ccf1337f0dadb8dfb5b0b18435ae00",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "e9f5c04a20a10e41ed1d2b13bcce09dc3e37a49b68e6646c42c1426d1275704e",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "0c300b20929999c5e84f222611ffcaf7f5b1ad9b2aea3449ef1b401fb9c3a3bc",
+          "on": "5177372f49d77e4b13965c8a1a65ae3c2749c429050e8ad83ea474290d4405ec"
+        }
+      }
+    },
+    "h100-on-p2-m4-a1-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "a082698da181fe14dcda0ba1f7ec99a0c04a7bff611b10eb1e5b7b817e201b3d",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "00bbb5362db2fe5a20d5ee40c60b8b5af0e1bfb5ac780d865f2add5eee4ef59a",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "0c300b20929999c5e84f222611ffcaf7f5b1ad9b2aea3449ef1b401fb9c3a3bc",
+          "on": "5177372f49d77e4b13965c8a1a65ae3c2749c429050e8ad83ea474290d4405ec"
+        }
+      }
+    },
+    "h100-on-p2-m4-a1-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "e0068e8874058f0e31a596a18106b38e11006fcb58c00889fbef8839a9629404",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "932c337612d26b69fbe086e622c023a5d68592c37629a9d24348ca158b832cf3",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "0c300b20929999c5e84f222611ffcaf7f5b1ad9b2aea3449ef1b401fb9c3a3bc",
+          "on": "5177372f49d77e4b13965c8a1a65ae3c2749c429050e8ad83ea474290d4405ec"
+        }
+      }
+    },
+    "h100-on-p2-m5-a0-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "3b0ff0c52c70c058dd820e25843c598ae87c1a210f6da3102dd352f42b6b6552",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "05899c3992d1d73915edaaa88d0991933f1e18781585317a981f49e2e4b090cb",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "2610035a6fc72d1ce38eaa69c2e696170a4e27a7afb7715ccd1259586a602adc",
+          "on": "d098612198b5dae44f2e3da2a6faf572772c534a2973dd9cd01aab7ddca6d219"
+        }
+      }
+    },
+    "h100-on-p2-m5-a0-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "ef98d84e61a4c1f53156f5f45640caf4242d8a830e057292824637744d5223e7",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "87ca397afd6a00d97936633175e22a61664518bdcd8a9aff824a0e9d8cb5473b",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "2610035a6fc72d1ce38eaa69c2e696170a4e27a7afb7715ccd1259586a602adc",
+          "on": "d098612198b5dae44f2e3da2a6faf572772c534a2973dd9cd01aab7ddca6d219"
+        }
+      }
+    },
+    "h100-on-p2-m5-a0-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "245ee978fe561d9bc5bcd9d679322f42ccf0c2d6491b532e9b746c1a0da9893f",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "c6b0bebc7f64e28b0e36bf2c0066108ada81a488442cc75ecf0cad341963bb0d",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "2610035a6fc72d1ce38eaa69c2e696170a4e27a7afb7715ccd1259586a602adc",
+          "on": "d098612198b5dae44f2e3da2a6faf572772c534a2973dd9cd01aab7ddca6d219"
+        }
+      }
+    },
+    "h100-on-p2-m5-a0-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "d8f19a9f7bd22e5a035368b7a881fb734b24822d157ee337a4b6aa7058a0e1c2",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "e9b33c43e07e8738cf01cce63059c0abae09243c6eb64486f1a9ca543a27a7a1",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "2610035a6fc72d1ce38eaa69c2e696170a4e27a7afb7715ccd1259586a602adc",
+          "on": "d098612198b5dae44f2e3da2a6faf572772c534a2973dd9cd01aab7ddca6d219"
+        }
+      }
+    },
+    "h100-on-p2-m5-a1-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "aefab36a1decf3e865ef987395617ae3df53b91c0092d4f13ec0ef24c30d00a2",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "88dd97d3389d0d15ee0d442dd2c35a484246ba9d4e7ed7f66994c33b8764f80a",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "43dac9ba21b67108d1f2436c90bd5e478e42fa1a1dbd9aaa354c0d2dbdd194b6",
+          "on": "a9f21bf71d2409c60b5ac2685f5fabb1e7e19cac08d7160cd4e8fb883a1ccebb"
+        }
+      }
+    },
+    "h100-on-p2-m5-a1-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "2a08ac420ba5bc5f2eadfc46b87058d152ef825224caa8802b66c78a5813f572",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "9cbebf5487b4b83cf2ddfc1f55ee3207e8343cd67c021af80e966470b853bf81",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "43dac9ba21b67108d1f2436c90bd5e478e42fa1a1dbd9aaa354c0d2dbdd194b6",
+          "on": "a9f21bf71d2409c60b5ac2685f5fabb1e7e19cac08d7160cd4e8fb883a1ccebb"
+        }
+      }
+    },
+    "h100-on-p2-m5-a1-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "e07c900d54327f9f505906b0b0ef56c035bb706e5e6a323d3eef01259df77905",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "848a0471094c9843ef06a22ae6ca138a3acdee5027147034061f3f6c57216843",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "43dac9ba21b67108d1f2436c90bd5e478e42fa1a1dbd9aaa354c0d2dbdd194b6",
+          "on": "a9f21bf71d2409c60b5ac2685f5fabb1e7e19cac08d7160cd4e8fb883a1ccebb"
+        }
+      }
+    },
+    "h100-on-p2-m5-a1-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "83380d605b87e3b5ba8a44235830180bb326572f82dde44037b4c63ce36c7bb8",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "b1972f3638be26b3e992bb26226627ab342bbf916735369536a6dcf936373228",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "43dac9ba21b67108d1f2436c90bd5e478e42fa1a1dbd9aaa354c0d2dbdd194b6",
+          "on": "a9f21bf71d2409c60b5ac2685f5fabb1e7e19cac08d7160cd4e8fb883a1ccebb"
+        }
+      }
+    },
+    "h100-on-p2-m6-a0-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "630fe125b03f7b607d327e380dd2a3d3b07524f9b63b802936e968e55391cb70",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "413d9bc459a4f56a3b4f732b42a859e5bbb3b0783eb116464454ce6fd602170a",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "b58c2852dbdcddb1bd2ff575a52bb893b434b9b23b1631ec69f385126be50f03",
+          "on": "1854ee7fe6537b432f486db76f9b227b5baaee19dad32e658e4ed47ddbd1bb24"
+        }
+      }
+    },
+    "h100-on-p2-m6-a0-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "68018e2420420e86c959a3ab18e90aae5d3eb3c314cabddf63d87434137d5d66",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "49e9c3ca22914b68a5e028294bc888bdf843576ad21e0a5bd05d3c117da0a120",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "b58c2852dbdcddb1bd2ff575a52bb893b434b9b23b1631ec69f385126be50f03",
+          "on": "1854ee7fe6537b432f486db76f9b227b5baaee19dad32e658e4ed47ddbd1bb24"
+        }
+      }
+    },
+    "h100-on-p2-m6-a0-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "5e8f3188a1a9a452a8fc623a089b54eaab2a3f217862cdd591816d367bd615e2",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "027d16c8936026e2a75e4a385e30883c00559abc5aa23a07736ce9a987fbb96d",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "b58c2852dbdcddb1bd2ff575a52bb893b434b9b23b1631ec69f385126be50f03",
+          "on": "1854ee7fe6537b432f486db76f9b227b5baaee19dad32e658e4ed47ddbd1bb24"
+        }
+      }
+    },
+    "h100-on-p2-m6-a0-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "e5b16eca282b903083672a2ac8e62b41cfbb1e7bda065bb5bcd9aeb5842f1a88",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "cc47150c8a43d0ee51f86fe5499bab9e6d859c1d456b6f229f94ce98e62d595a",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "b58c2852dbdcddb1bd2ff575a52bb893b434b9b23b1631ec69f385126be50f03",
+          "on": "1854ee7fe6537b432f486db76f9b227b5baaee19dad32e658e4ed47ddbd1bb24"
+        }
+      }
+    },
+    "h100-on-p2-m6-a1-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "65797b991c0860073a9573dab44340bc38bbf3f89ea0a8530f7e21a4b97a07ae",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "71e0f06b213d33c7466ab8bae7336c9f773f39eed265ddc1a17199f40119aec6",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "71d61a536747e0d639dd294b64ccc78c216fe8cce67df4169a12579802dffedf",
+          "on": "b9a32393691b7d98c5bd2d1cef777fa113624000685445f6c679e525de17cf5f"
+        }
+      }
+    },
+    "h100-on-p2-m6-a1-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "32b0ab223ea9594fd2caa6c49141b0c64b5fc8ae6ab48a03f29ec57970c94d19",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "c42264619d214fbcd09f66c94eb9bd32c8031e498b51a9ea2f89648d46916261",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "71d61a536747e0d639dd294b64ccc78c216fe8cce67df4169a12579802dffedf",
+          "on": "b9a32393691b7d98c5bd2d1cef777fa113624000685445f6c679e525de17cf5f"
+        }
+      }
+    },
+    "h100-on-p2-m6-a1-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "4e2ecd45009d87e75b39ae2b1b7452cc441c8e8aa3e5f5023a7d2bd673a1fc2c",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "deafceae8032a7f592bb4adf55a0590575f58ac91e73ed0eb993a7653d5c763b",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "71d61a536747e0d639dd294b64ccc78c216fe8cce67df4169a12579802dffedf",
+          "on": "b9a32393691b7d98c5bd2d1cef777fa113624000685445f6c679e525de17cf5f"
+        }
+      }
+    },
+    "h100-on-p2-m6-a1-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "04df1a587522d27cb2d51b51a2278b3364daac9dd15b26b6b683dacf3614818d",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "fed26dc4eec9a84db219963d9a27291e8472bbcef8574092dd89a5ed13a5b3ad",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "71d61a536747e0d639dd294b64ccc78c216fe8cce67df4169a12579802dffedf",
+          "on": "b9a32393691b7d98c5bd2d1cef777fa113624000685445f6c679e525de17cf5f"
+        }
+      }
+    },
+    "h100-on-p3-m7-a0-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "d6c389f3d9fd062501a8cfbc60eb84ff542d30f59ad87ac0a8d60f109bfe7f99",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "07ef772b80ef16fbdf9da318288beb3e4c825a9037475beaaba379e89aa8293e",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "c050e14b560e2792ad615fd0332b6ecdcd82536e56db551d513abe2da984bfcd",
+          "on": "2ecaba5e6349f450508256a9847f9006e22d4eb8953787b5e4834b45137d3c95"
+        }
+      }
+    },
+    "h100-on-p3-m7-a0-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "97bc25a1993354654cecb9cb9f17664d5b209322b246c08752cbc113d073d6dd",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "129add1cceaa3ed9ecd81a6d7828b07dc960209edbfc935707fb23416e91b34a",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "c050e14b560e2792ad615fd0332b6ecdcd82536e56db551d513abe2da984bfcd",
+          "on": "2ecaba5e6349f450508256a9847f9006e22d4eb8953787b5e4834b45137d3c95"
+        }
+      }
+    },
+    "h100-on-p3-m7-a0-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "d21f4e317e23a01a0fedea4b75110e58458f2d0cfaafd2b2ffa8b6586550e7db",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "f39b286c9c852fc7ad25b3ff183036ac513da50f2db1525bd4b636f0c60cdc7d",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "c050e14b560e2792ad615fd0332b6ecdcd82536e56db551d513abe2da984bfcd",
+          "on": "2ecaba5e6349f450508256a9847f9006e22d4eb8953787b5e4834b45137d3c95"
+        }
+      }
+    },
+    "h100-on-p3-m7-a0-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "64b90060316faed4e233bf2277b19d0841ff2fca29ac37ad8479cbbfba812faf",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "c6ace5f33121e4ed1c1c9b3216abaaa56680ee5b58af518ef493b9c0ccf239e1",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "c050e14b560e2792ad615fd0332b6ecdcd82536e56db551d513abe2da984bfcd",
+          "on": "2ecaba5e6349f450508256a9847f9006e22d4eb8953787b5e4834b45137d3c95"
+        }
+      }
+    },
+    "h100-on-p3-m7-a1-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "691ba706019a2fc3f0b8461966904792747b8639f13cf6b87cf9084175a09525",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "1c862cad9ec65ef5a8731aa19d744fd046b1f510b3ab34e9b6d0048f327fe4bb",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "9e692430c874bc59d387248354b97673b91ac9e27dbfc79b20380da40d30048b",
+          "on": "dc1f94cdbec5da474b182c5a5999e9d8d81b7a534726b0bf8e9485eccd6f37a8"
+        }
+      }
+    },
+    "h100-on-p3-m7-a1-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "99e1c7fb77788d4b1862cc0324abc501b25c14375c62e07ec8ebfb9dcd392f95",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "714c951d0a2e86369e222a1335f606ef3fbbc49c6ecc5c6843750b3ed2e09171",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "9e692430c874bc59d387248354b97673b91ac9e27dbfc79b20380da40d30048b",
+          "on": "dc1f94cdbec5da474b182c5a5999e9d8d81b7a534726b0bf8e9485eccd6f37a8"
+        }
+      }
+    },
+    "h100-on-p3-m7-a1-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "6cf08ce842857e5742dcc461e3d7cee13c9ee1afd0806efb76f42d3f518a04dd",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "0129edc4ce9f36e76b48a7584f464a96d63b697ac93dfbb20ef28eb891eaf6ae",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "9e692430c874bc59d387248354b97673b91ac9e27dbfc79b20380da40d30048b",
+          "on": "dc1f94cdbec5da474b182c5a5999e9d8d81b7a534726b0bf8e9485eccd6f37a8"
+        }
+      }
+    },
+    "h100-on-p3-m7-a1-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "8d071a6c41e1272a11158bd564f9639f3910e50b8ed353d101da977b650da40c",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "701352be1bfa0656bc60f4d5565441c0887225a6ae82a7d4918e84dce8c276cc",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "9e692430c874bc59d387248354b97673b91ac9e27dbfc79b20380da40d30048b",
+          "on": "dc1f94cdbec5da474b182c5a5999e9d8d81b7a534726b0bf8e9485eccd6f37a8"
+        }
+      }
+    },
+    "h100-on-p3-m7-a2-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "48617274d606025448cbe7e4548fd4c92a6ec07613f5744e0e3ec2c7db1f8cbd",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "fdad3ab4ab6ae9b2220416902b5f664e08a47be8d1aee549972f49e7ad8ddc10",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "ac3445961e4845d1240e1fb4fa381ebd0a80ddb46d72a3e1d175655d9781f52f",
+          "on": "9fe06c445bd404bff964de2fa90977ebf5752e430f51d1b68bba2564ffaee1b9"
+        }
+      }
+    },
+    "h100-on-p3-m7-a2-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "fb7c49c31b244ea102f7da7faec1e5cbd976c0902ec912659afbd2776957203b",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "b79e8ceb98ca8e4633e1a4a3436b44cbc8fc7d496b6e62c7725103243abc6a0f",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "ac3445961e4845d1240e1fb4fa381ebd0a80ddb46d72a3e1d175655d9781f52f",
+          "on": "9fe06c445bd404bff964de2fa90977ebf5752e430f51d1b68bba2564ffaee1b9"
+        }
+      }
+    },
+    "h100-on-p3-m7-a2-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "9a8c938439912f4ab2af56a7bdc93e8da8ae31c0a3f2174614fdbc69f1b95f11",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "9b711aa7283b826244dc9d607f66a521050772220030cc9f16cb279db5de8ae0",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "ac3445961e4845d1240e1fb4fa381ebd0a80ddb46d72a3e1d175655d9781f52f",
+          "on": "9fe06c445bd404bff964de2fa90977ebf5752e430f51d1b68bba2564ffaee1b9"
+        }
+      }
+    },
+    "h100-on-p3-m7-a2-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "5f3377731bec1f9ac2c2eb3dfaffe7bd214a6068b49ad2ca1e445b9980329081",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "2e977788b5836d2d4bb34a8cdc4f2c9cf779d21f8242ed820a6df024ffe2864a",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "ac3445961e4845d1240e1fb4fa381ebd0a80ddb46d72a3e1d175655d9781f52f",
+          "on": "9fe06c445bd404bff964de2fa90977ebf5752e430f51d1b68bba2564ffaee1b9"
+        }
+      }
+    },
+    "h100-on-p3-m7-a3-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "d12c96e10d0b25aa8923c2dfbc396396e10a1d653fad2d9cb58c56bc9463407e",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "f3c89ed52b5235daf275bd0f0698afcd56f979930ddaea1bd0ad634cd687c236",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "20ab62486e6d37b08e6f59d1d31c2b56fa7f13fa9f48a5610a53999b6acdf139",
+          "on": "771c9099b515fd1f7538c575759aa957361faaf36a0be55adcd3113290afb01e"
+        }
+      }
+    },
+    "h100-on-p3-m7-a3-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "04c616febccec62236b7425e3e2dc0ca28ea628509415bec17860ae53f3da6a6",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "51a0250cbcd36ff443f2b0d4a2f6f0277fb6d25b7c4df5c898c373f64925453f",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "20ab62486e6d37b08e6f59d1d31c2b56fa7f13fa9f48a5610a53999b6acdf139",
+          "on": "771c9099b515fd1f7538c575759aa957361faaf36a0be55adcd3113290afb01e"
+        }
+      }
+    },
+    "h100-on-p3-m7-a3-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "ff69aaa45e0d1f5fb3a952d5ae2941003be6808c9637639ce4e30243ca129ccf",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "f613a85cdd399867c130ae5795f83cd219cba74af76094fd234bbe3a0c5c1836",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "20ab62486e6d37b08e6f59d1d31c2b56fa7f13fa9f48a5610a53999b6acdf139",
+          "on": "771c9099b515fd1f7538c575759aa957361faaf36a0be55adcd3113290afb01e"
+        }
+      }
+    },
+    "h100-on-p3-m7-a3-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "86aa8eb8c8045d8804700e1221f4981fdac66ac604d9830ec8c04eb168588f5c",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "7abab144b1b3f369115c6f2ad74b4e44cd43e79409db265af319f634452653ad",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "20ab62486e6d37b08e6f59d1d31c2b56fa7f13fa9f48a5610a53999b6acdf139",
+          "on": "771c9099b515fd1f7538c575759aa957361faaf36a0be55adcd3113290afb01e"
+        }
+      }
+    },
+    "h100-on-p3-m8-a0-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "93ca17a2725bff69cd656cf01496035d376d97746a3007a1a5b57d7ee4293e9b",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "ad948120264b02215298fa462124e877c815209947a0849693a751b5a95c8465",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "cd3fb50b1c869b0293916784a13e84ba49201841973cb56630a365a2904f2969",
+          "on": "c7a5b071a7f4035889cbaa6905f4b050b59f4f37007c8b65e416fad59fabef89"
+        }
+      }
+    },
+    "h100-on-p3-m8-a0-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "ac96c1d8080efc18c069b7222ad36cf2d0a735f422f8676863c66b05e98ce391",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "2d15a0ae30e3695b0de36666e4a142fb27843e102f10764d7fcbaf00858adf73",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "cd3fb50b1c869b0293916784a13e84ba49201841973cb56630a365a2904f2969",
+          "on": "c7a5b071a7f4035889cbaa6905f4b050b59f4f37007c8b65e416fad59fabef89"
+        }
+      }
+    },
+    "h100-on-p3-m8-a0-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "0e9f37d4ba145a4c33eb3a796505524671850548c84bc090f21a5ea7870c2013",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "6ffc163f122874c40db9fce5b1ee02c212b0d496401bce49d0b5a80b96ad0f17",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "cd3fb50b1c869b0293916784a13e84ba49201841973cb56630a365a2904f2969",
+          "on": "c7a5b071a7f4035889cbaa6905f4b050b59f4f37007c8b65e416fad59fabef89"
+        }
+      }
+    },
+    "h100-on-p3-m8-a0-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "d85bcae25fe293a4085f43954251a2d2f1360981d844c6c1470dcc0673df57fb",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "f7869742cde8409c5235eb86e9eda758bdcb5034d65bab04b5ea9fd21ed2d49b",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "397f2ec7f5ffd703d36f611b8b6520356f9487fcb315b900ec532c696cb1d7ac",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+          "on": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "cd3fb50b1c869b0293916784a13e84ba49201841973cb56630a365a2904f2969",
+          "on": "c7a5b071a7f4035889cbaa6905f4b050b59f4f37007c8b65e416fad59fabef89"
+        }
+      }
+    },
+    "h100-on-p3-m8-a1-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "6fe1baa4ed00754eb22db249ac93fc414e60816c1ff0dbd13f9348e8706e0e00",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "9572c29df0bbe1a67e797a70ebed2a97d40bf247f41677055431138e4de843f5",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "2f6b95a2bf6f7ab5b477eec49f706ee7b699cfc8b75abaf1f0e583064d24f91a",
+          "on": "f474c3e45f8e07214f097b630ba5d14ac23b2ab6a29505a13f6b82577d98505e"
+        }
+      }
+    },
+    "h100-on-p3-m8-a1-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "7da2a66c8f743e0411c06f37ff1b445795009d262f359fe50aa4ee7a0ada57bf",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "175a49af66e144fad3d0d19be4bc702735f06ccbcf4b95b7385469368540d3d5",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "2f6b95a2bf6f7ab5b477eec49f706ee7b699cfc8b75abaf1f0e583064d24f91a",
+          "on": "f474c3e45f8e07214f097b630ba5d14ac23b2ab6a29505a13f6b82577d98505e"
+        }
+      }
+    },
+    "h100-on-p3-m8-a1-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "dd07a9ca5278b1ecb9a4dff83c818a9dea907fe0b649a76017a9773082f26aed",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "1a7e70be56c2bea440d1d49a4e6530850fc22ab8c55832b6f7555a47cbd58404",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "2f6b95a2bf6f7ab5b477eec49f706ee7b699cfc8b75abaf1f0e583064d24f91a",
+          "on": "f474c3e45f8e07214f097b630ba5d14ac23b2ab6a29505a13f6b82577d98505e"
+        }
+      }
+    },
+    "h100-on-p3-m8-a1-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "6637cbc6f0353caecc45d327a1bf064ac5e8449b1c484001ee223482295bbde6",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "9e342753d01d9de389f3a1388c447a10000714d0597a1636e0077eb523a2c275",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "2018d8b82eb52fa8da4c5ed68a3f798247f33224accbe3ddc6f0dfa574069f19",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+          "on": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "2f6b95a2bf6f7ab5b477eec49f706ee7b699cfc8b75abaf1f0e583064d24f91a",
+          "on": "f474c3e45f8e07214f097b630ba5d14ac23b2ab6a29505a13f6b82577d98505e"
+        }
+      }
+    },
+    "h100-on-p3-m8-a2-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "84ec69aa0cfeba467907628706f2eca75c0d163a6e8e9924d3346bc695841a4c",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "8c1a0cd957f07862e273780d3958124819cfb23785df43b5546beb98a72f0363",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "e560c7ff5c950af06189ea41d8e7215c4f39f9d2083de5c99f8d9afd20744b52",
+          "on": "21bffdf2e8066277c8a573d1028cc3a62f6d06d8aeaadfbef389d22bda677b1e"
+        }
+      }
+    },
+    "h100-on-p3-m8-a2-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "4ad00d6dc6f5e64b0e7e538f88c7582b2ffad8de4b4f170b9d46731c7b5a5471",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "54a96120b8d3a27b4dbbee5446e7987490119b6068d83b08078cdde460642318",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "e560c7ff5c950af06189ea41d8e7215c4f39f9d2083de5c99f8d9afd20744b52",
+          "on": "21bffdf2e8066277c8a573d1028cc3a62f6d06d8aeaadfbef389d22bda677b1e"
+        }
+      }
+    },
+    "h100-on-p3-m8-a2-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "bad435a592717236911a6d102a3e72901f05c992eda4aad0b67676ae9db08313",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "d5c579fbb7caba0a9cca83baadc95fd91c8e5cb5cda86157883d8dde8b90d3a4",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "e560c7ff5c950af06189ea41d8e7215c4f39f9d2083de5c99f8d9afd20744b52",
+          "on": "21bffdf2e8066277c8a573d1028cc3a62f6d06d8aeaadfbef389d22bda677b1e"
+        }
+      }
+    },
+    "h100-on-p3-m8-a2-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "937b0d97a03fa0a614fc402232757e2f9d71ea96b2eaa69bc27a2ff2d323f99a",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "aaa4585e459e110360cc5cffc1eb0c51ddd8012c5bf25350f54bbd6b117a2cf3",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "8a76bed8f9665dd65b5bd57529d3f55206cd92dbaa38d7027eb20426c663a6ec",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+          "on": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "e560c7ff5c950af06189ea41d8e7215c4f39f9d2083de5c99f8d9afd20744b52",
+          "on": "21bffdf2e8066277c8a573d1028cc3a62f6d06d8aeaadfbef389d22bda677b1e"
+        }
+      }
+    },
+    "h100-on-p3-m8-a3-coder-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "1e2f033c18e28f8252439ce10ed7c8099d5f2db08d5fa1f3438f1002efd12dfb",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "6ce19c2c0ab6925ed8116f69c1ffc065410a51e41091043996b5b174ff4e6257",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "9b43879804aef85a864a3906c9eb5b982ac90264930855a349efe933d03c3bfe",
+          "on": "80012ae0dab952845cd83e2330fa2d38d867ac094182ed981207cf252294972b"
+        }
+      }
+    },
+    "h100-on-p3-m8-a3-thinking-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "9c979b56952e6ea810f46955ecb1073bd6d5dc456a45b18701adfb90bdfc5d0d",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "50b1677e976b23091dc7d475960f59f1d8525775a9dd231c73375803a28e1892",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "9b43879804aef85a864a3906c9eb5b982ac90264930855a349efe933d03c3bfe",
+          "on": "80012ae0dab952845cd83e2330fa2d38d867ac094182ed981207cf252294972b"
+        }
+      }
+    },
+    "h100-on-p3-m8-a3-tracea-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "117f2b5001ea299e761eaaf9893b3cbe91efcac6233cb8868fbf6da5f0f5e4fb",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "0065cbbfc40c2122b112a426080701e4a6c0b763cada93c10a819f83acc7b1ac",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "9b43879804aef85a864a3906c9eb5b982ac90264930855a349efe933d03c3bfe",
+          "on": "80012ae0dab952845cd83e2330fa2d38d867ac094182ed981207cf252294972b"
+        }
+      }
+    },
+    "h100-on-p3-m8-a3-traceb-q4": {
+      "off_manifest_file_sha256": "364a3b132a3287a0fef6e925c1e75251726d124aecf7cedac5c6a2069fbd2fdc",
+      "off_configuration_sha256": "fbfe8fba90aa9d8439faf5b2c9f8103b8215f93de147e6780078fff8d3f066e2",
+      "off_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "off_run_key": "93ff301eec087b0c9724cee2db13f19d4877755ced0bf3f4047b7b1635e465ef",
+      "on_code_commit": "ce25cacba97eb51ee5f9595835aa438f82d49f43",
+      "unchanged_architecture_spec_sha256": "9a86f1e2b6525032d97cea7a1eacfaf27bb8fea4b6016c7b253df39cb00d2232",
+      "unchanged_model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "unchanged_fabric_profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "approved_differences": {
+        "runtime.memory_system_profile_sha256": {
+          "off": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+          "on": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+        },
+        "tensor_residency_ledger.sha256": {
+          "off": "9b43879804aef85a864a3906c9eb5b982ac90264930855a349efe933d03c3bfe",
+          "on": "80012ae0dab952845cd83e2330fa2d38d867ac094182ed981207cf252294972b"
+        }
+      }
+    }
+  },
+  "reviewer": "manager",
+  "review_id": "h100_autonomous_cpu_on_v1-profile_delta",
+  "approved_on_case_ids": [
+    "h100-on-p1-m1-a2-coder-q4",
+    "h100-on-p1-m1-a2-thinking-q4",
+    "h100-on-p1-m1-a2-tracea-q4",
+    "h100-on-p1-m1-a2-traceb-q4",
+    "h100-on-p1-m1-a3-coder-q4",
+    "h100-on-p1-m1-a3-thinking-q4",
+    "h100-on-p1-m1-a3-tracea-q4",
+    "h100-on-p1-m1-a3-traceb-q4",
+    "h100-on-p1-m2-a2-coder-q4",
+    "h100-on-p1-m2-a2-thinking-q4",
+    "h100-on-p1-m2-a2-tracea-q4",
+    "h100-on-p1-m2-a2-traceb-q4",
+    "h100-on-p1-m2-a3-coder-q4",
+    "h100-on-p1-m2-a3-thinking-q4",
+    "h100-on-p1-m2-a3-tracea-q4",
+    "h100-on-p1-m2-a3-traceb-q4",
+    "h100-on-p1-m3-a2-coder-q4",
+    "h100-on-p1-m3-a2-thinking-q4",
+    "h100-on-p1-m3-a2-tracea-q4",
+    "h100-on-p1-m3-a2-traceb-q4",
+    "h100-on-p1-m3-a3-coder-q4",
+    "h100-on-p1-m3-a3-thinking-q4",
+    "h100-on-p1-m3-a3-tracea-q4",
+    "h100-on-p1-m3-a3-traceb-q4",
+    "h100-on-p1-m4-a2-coder-q4",
+    "h100-on-p1-m4-a2-thinking-q4",
+    "h100-on-p1-m4-a2-tracea-q4",
+    "h100-on-p1-m4-a2-traceb-q4",
+    "h100-on-p1-m4-a3-coder-q4",
+    "h100-on-p1-m4-a3-thinking-q4",
+    "h100-on-p1-m4-a3-tracea-q4",
+    "h100-on-p1-m4-a3-traceb-q4",
+    "h100-on-p1-m5-a2-coder-q4",
+    "h100-on-p1-m5-a2-thinking-q4",
+    "h100-on-p1-m5-a2-tracea-q4",
+    "h100-on-p1-m5-a2-traceb-q4",
+    "h100-on-p1-m5-a3-coder-q4",
+    "h100-on-p1-m5-a3-thinking-q4",
+    "h100-on-p1-m5-a3-tracea-q4",
+    "h100-on-p1-m5-a3-traceb-q4",
+    "h100-on-p1-m6-a2-coder-q4",
+    "h100-on-p1-m6-a2-thinking-q4",
+    "h100-on-p1-m6-a2-tracea-q4",
+    "h100-on-p1-m6-a2-traceb-q4",
+    "h100-on-p1-m6-a3-coder-q4",
+    "h100-on-p1-m6-a3-thinking-q4",
+    "h100-on-p1-m6-a3-tracea-q4",
+    "h100-on-p1-m6-a3-traceb-q4",
+    "h100-on-p2-m1-a0-coder-q4",
+    "h100-on-p2-m1-a0-thinking-q4",
+    "h100-on-p2-m1-a0-tracea-q4",
+    "h100-on-p2-m1-a0-traceb-q4",
+    "h100-on-p2-m1-a1-coder-q4",
+    "h100-on-p2-m1-a1-thinking-q4",
+    "h100-on-p2-m1-a1-tracea-q4",
+    "h100-on-p2-m1-a1-traceb-q4",
+    "h100-on-p2-m2-a0-coder-q4",
+    "h100-on-p2-m2-a0-thinking-q4",
+    "h100-on-p2-m2-a0-tracea-q4",
+    "h100-on-p2-m2-a0-traceb-q4",
+    "h100-on-p2-m2-a1-coder-q4",
+    "h100-on-p2-m2-a1-thinking-q4",
+    "h100-on-p2-m2-a1-tracea-q4",
+    "h100-on-p2-m2-a1-traceb-q4",
+    "h100-on-p2-m3-a0-coder-q4",
+    "h100-on-p2-m3-a0-thinking-q4",
+    "h100-on-p2-m3-a0-tracea-q4",
+    "h100-on-p2-m3-a0-traceb-q4",
+    "h100-on-p2-m3-a1-coder-q4",
+    "h100-on-p2-m3-a1-thinking-q4",
+    "h100-on-p2-m3-a1-tracea-q4",
+    "h100-on-p2-m3-a1-traceb-q4",
+    "h100-on-p2-m4-a0-coder-q4",
+    "h100-on-p2-m4-a0-thinking-q4",
+    "h100-on-p2-m4-a0-tracea-q4",
+    "h100-on-p2-m4-a0-traceb-q4",
+    "h100-on-p2-m4-a1-coder-q4",
+    "h100-on-p2-m4-a1-thinking-q4",
+    "h100-on-p2-m4-a1-tracea-q4",
+    "h100-on-p2-m4-a1-traceb-q4",
+    "h100-on-p2-m5-a0-coder-q4",
+    "h100-on-p2-m5-a0-thinking-q4",
+    "h100-on-p2-m5-a0-tracea-q4",
+    "h100-on-p2-m5-a0-traceb-q4",
+    "h100-on-p2-m5-a1-coder-q4",
+    "h100-on-p2-m5-a1-thinking-q4",
+    "h100-on-p2-m5-a1-tracea-q4",
+    "h100-on-p2-m5-a1-traceb-q4",
+    "h100-on-p2-m6-a0-coder-q4",
+    "h100-on-p2-m6-a0-thinking-q4",
+    "h100-on-p2-m6-a0-tracea-q4",
+    "h100-on-p2-m6-a0-traceb-q4",
+    "h100-on-p2-m6-a1-coder-q4",
+    "h100-on-p2-m6-a1-thinking-q4",
+    "h100-on-p2-m6-a1-tracea-q4",
+    "h100-on-p2-m6-a1-traceb-q4",
+    "h100-on-p3-m7-a0-coder-q4",
+    "h100-on-p3-m7-a0-thinking-q4",
+    "h100-on-p3-m7-a0-tracea-q4",
+    "h100-on-p3-m7-a0-traceb-q4",
+    "h100-on-p3-m7-a1-coder-q4",
+    "h100-on-p3-m7-a1-thinking-q4",
+    "h100-on-p3-m7-a1-tracea-q4",
+    "h100-on-p3-m7-a1-traceb-q4",
+    "h100-on-p3-m7-a2-coder-q4",
+    "h100-on-p3-m7-a2-thinking-q4",
+    "h100-on-p3-m7-a2-tracea-q4",
+    "h100-on-p3-m7-a2-traceb-q4",
+    "h100-on-p3-m7-a3-coder-q4",
+    "h100-on-p3-m7-a3-thinking-q4",
+    "h100-on-p3-m7-a3-tracea-q4",
+    "h100-on-p3-m7-a3-traceb-q4",
+    "h100-on-p3-m8-a0-coder-q4",
+    "h100-on-p3-m8-a0-thinking-q4",
+    "h100-on-p3-m8-a0-tracea-q4",
+    "h100-on-p3-m8-a0-traceb-q4",
+    "h100-on-p3-m8-a1-coder-q4",
+    "h100-on-p3-m8-a1-thinking-q4",
+    "h100-on-p3-m8-a1-tracea-q4",
+    "h100-on-p3-m8-a1-traceb-q4",
+    "h100-on-p3-m8-a2-coder-q4",
+    "h100-on-p3-m8-a2-thinking-q4",
+    "h100-on-p3-m8-a2-tracea-q4",
+    "h100-on-p3-m8-a2-traceb-q4",
+    "h100-on-p3-m8-a3-coder-q4",
+    "h100-on-p3-m8-a3-thinking-q4",
+    "h100-on-p3-m8-a3-tracea-q4",
+    "h100-on-p3-m8-a3-traceb-q4"
+  ],
+  "review_basis": "Old approved prefix policy and numeric bridge reused; only the accepted CPU-only commits and exact current off identities change. Physical model, traces, precision and prefix policy are asserted equal below."
+}

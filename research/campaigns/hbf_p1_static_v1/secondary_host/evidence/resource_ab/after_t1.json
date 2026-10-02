@@ -1,0 +1,14 @@
+{
+  "time": 1790609051.1622899,
+  "outputs": {
+    "static-p1-m1-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 34892875,
+    "static-p1-m1-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 32617150,
+    "static-p1-m1-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 10335290,
+    "static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 9101471,
+    "static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 14879408,
+    "static-p1-m3-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 13043062,
+    "static-p1-m1-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 13688254,
+    "static-p1-m1-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 12009604,
+    "static-p1-m3-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1": 17040263
+  }
+}

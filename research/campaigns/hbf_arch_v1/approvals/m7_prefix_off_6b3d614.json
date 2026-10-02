@@ -1,0 +1,63 @@
+{
+  "schema_version": "hbf-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "campaign_id": "hbf_arch_v1",
+  "phase": "b200_prefix_off_v1",
+  "configuration_schema_version": "hbf-campaign-v1",
+  "manifest_file_sha256": "30354376347c23cbe7df2c176451cff7bdb53646c03bd813ccc9644b9020a5a5",
+  "code_commit": "6b3d614726e5d523d3450ecbcfe48765dc9321bb",
+  "allowed_case_ids": [
+    "b200-off-p3-m7-a2-tracea-q4",
+    "b200-off-p3-m7-a3-tracea-q4",
+    "b200-off-p3-m7-a2-thinking-q4",
+    "b200-off-p3-m7-a3-thinking-q4",
+    "b200-off-p3-m7-a2-coder-q4",
+    "b200-off-p3-m7-a3-coder-q4",
+    "b200-off-p3-m7-a2-traceb-q4",
+    "b200-off-p3-m7-a3-traceb-q4"
+  ],
+  "case_configuration_sha256": {
+    "b200-off-p3-m7-a2-tracea-q4": "14d7e08ada14141d29850feb75c21f3ceeb79eee0adb493a307e49808313d2de",
+    "b200-off-p3-m7-a3-tracea-q4": "7742766860f0626a0d6aaaeae44acd8f88008f1644f49e91396df00f8d9c8c10",
+    "b200-off-p3-m7-a2-thinking-q4": "da56e66ebca29e96ec22711fedfa4dc77d7ebc9b6b05334f9fc9ddc529a85bce",
+    "b200-off-p3-m7-a3-thinking-q4": "82d08be36f97ea65c1f319de72a53884af953f864779663ff81efc7f1936f2d6",
+    "b200-off-p3-m7-a2-coder-q4": "0241c4a4689d7c028bcaeaaf5399c051c857406d2bd2a2dc8ee3ff932c9b3d71",
+    "b200-off-p3-m7-a3-coder-q4": "73f13892be4744a7971c8ed74cceced21bd710aed7f65592ee6359105f8b4b36",
+    "b200-off-p3-m7-a2-traceb-q4": "8cf4639ff77c2f37cd51f9797281fdf5a0816281fb6d68c02b59a64864c3fd74",
+    "b200-off-p3-m7-a3-traceb-q4": "6f9c53f488600aa7f10c08cb62a119c5ab58932e32339d4d1d42afcc1108b7c7"
+  },
+  "approval_id": "m7-prefix-off-6b3d614-20260925-01",
+  "approved_utc": "2026-09-25T01:24:05.605514+00:00",
+  "registration_after_operation": "dispatcher-24to40-user-resource-expansion-20260925-01",
+  "priority": 3,
+  "review_evidence": [
+    "reviews/M7_CORE_ACCEPTANCE.json",
+    "reviews/M7_INTEGRATED_FOCUSED_TESTS.log",
+    "reviews/M7_PILOT_ORIGIN_MANAGER_TEST.log",
+    "reviews/M7_FINAL_BINDING_REVIEW.json",
+    "reviews/M7_FINAL_8CASE_SELF_AUDIT_6b3d614.json",
+    "reviews/M7_A2_ROW61_FULL_PILOT_AUDIT_6b3d614.json"
+  ],
+  "scope": "Eight M7 A2/A3 full-trace prefix-off P3 controls; register only after current resource handoff. Do not precede runnable P1/P2 work.",
+  "assumptions": [
+    "Analytical target prediction, not measured B200/HBF latency",
+    "Exact mixed checkpoint bytes, TP8 DP1 EP1 research layout",
+    "Packed INT4 values/BF16 group32 scales/replicated I32 shape; weight-only FP16 ceiling and grade-D fused dequant",
+    "61-layer576-wide BF16 MLA latent replicated per TP rank; synthetic uniform top8",
+    "Pilot origin is predeclared and checked from plan; formal arrival validation remains strict",
+    "Prefix-off now; complete prefix-on state restoration and128 paired cases remain required",
+    "GC/endurance/component energy not modeled"
+  ],
+  "operational_limits": {
+    "single_dispatcher": true,
+    "max_workers": 40,
+    "initial_reservation_bytes": 4000000000,
+    "ram_budget_bytes": 192000000000,
+    "host_free_floor_bytes": 48000000000,
+    "minimum_free_disk_bytes": 21474836480,
+    "all_server_task_files_under": "/home/kyb/HBFidea",
+    "never_restart_started_case": true
+  },
+  "review_note": "Manager read pipeline delta and ran its focused origin fixture; TokenSim tree unchanged from accepted d2c839a. Independently checked all8case hashes and14release assets against Git and remote clean6b3 release, original776/65pilot columns and all observability requirements."
+}

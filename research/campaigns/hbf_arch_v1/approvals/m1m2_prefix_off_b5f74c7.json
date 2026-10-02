@@ -1,0 +1,57 @@
+{
+  "schema_version": "hbf-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "campaign_id": "hbf_arch_v1",
+  "phase": "b200_prefix_off_v1",
+  "configuration_schema_version": "hbf-campaign-v1",
+  "manifest_file_sha256": "bf634082470776e192ac183d8f74c1b5916aeaae54d0a42a1b9a4cd3d3056784",
+  "code_commit": "b5f74c718f784fe68b795dbc0d19d5a28a9e239f",
+  "allowed_case_ids": [
+    "b200-off-p1-m1-a2-tracea-q4",
+    "b200-off-p1-m1-a3-tracea-q4",
+    "b200-off-p1-m2-a2-tracea-q4",
+    "b200-off-p1-m2-a3-tracea-q4",
+    "b200-off-p1-m1-a2-thinking-q4",
+    "b200-off-p1-m1-a3-thinking-q4",
+    "b200-off-p1-m2-a2-thinking-q4",
+    "b200-off-p1-m2-a3-thinking-q4",
+    "b200-off-p1-m1-a2-coder-q4",
+    "b200-off-p1-m1-a3-coder-q4",
+    "b200-off-p1-m2-a2-coder-q4",
+    "b200-off-p1-m2-a3-coder-q4",
+    "b200-off-p1-m1-a2-traceb-q4",
+    "b200-off-p1-m1-a3-traceb-q4",
+    "b200-off-p1-m2-a2-traceb-q4",
+    "b200-off-p1-m2-a3-traceb-q4"
+  ],
+  "approval_id": "m1m2-prefix-off-b5f74c7-20260925-01",
+  "approved_utc": "2026-09-24T20:07:21.643507+00:00",
+  "review_evidence": [
+    "reviews/M1_M2_FINAL_BINDING_REVIEW.json",
+    "reviews/HYBRID_PHASE_REPAIR_TESTS.json",
+    "reviews/HYBRID_KV_STREAMING_FIXED_TESTS.json",
+    "reviews/M1_M2_16CASE_SELF_AUDIT_b5f.json",
+    "reviews/M1_M2_SHORT_PILOT_AUDIT_b5f.json",
+    "sources/QWEN_FP8_SOURCE_LOCK.json"
+  ],
+  "scope": "Sixteen complete M1/M2 B2008 prefix-off A2/A3 cases across four unchanged full traces. M1 TP2 DP4, M2 TP8 DP1. Existing M4 batch remains separately approved at a466.",
+  "assumptions": [
+    "Analytical prediction for hypothetical hardware, not empirical B200/HBF calibration",
+    "Text-only FP8/BF16/FP32 ledger excludes vision and MTP",
+    "Synthetic independent per-token uniform top-k and synthetic token embedding addresses",
+    "Quantization scales co-located with associated weight tiles",
+    "Finite stream phases and online attention accumulator in reserved workspace; no next-layer prefetch",
+    "All TP peer memory paths accounted, step latency exposes slowest rank; phase timing and kernels remain analytical",
+    "GC/endurance and HBF component energy not modeled"
+  ],
+  "operational_limits": {
+    "single_dispatcher": true,
+    "max_workers": 20,
+    "ram_budget_bytes": 192000000000,
+    "minimum_free_disk_bytes": 21474836480,
+    "archive_completed_results_to_local_before_freeing_server_copies": true,
+    "all_server_task_files_under": "/home/kyb/HBFidea"
+  },
+  "review_note": "Source tree equals reviewed manager core/pipeline. All sixteen configs and32 per-rank ledgers independently checked; both final short real-trace pilots directly read and accepted. Generator awaiting-review boilerplate is superseded by this completed review. Add to existing dispatcher registry, do not restart M4 workers."
+}

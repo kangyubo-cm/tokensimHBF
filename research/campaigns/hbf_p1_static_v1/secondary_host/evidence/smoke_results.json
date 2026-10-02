@@ -1,0 +1,466 @@
+[
+  {
+    "model": "m1",
+    "arch": "a3",
+    "mode": "bundle",
+    "pid": 24578,
+    "rc": 0,
+    "output": "/home/weipa/HBFidea/runs/smoke/m1_a3_bundle",
+    "postcheck": {
+      "case_id": "static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "traceB",
+      "scope": "smoke128_full_lengths_dp_bundle",
+      "postcheck": "passed",
+      "postchecked_utc": "2026-09-28T04:15:48.704495+00:00",
+      "counts": {
+        "requests": 128,
+        "input_tokens": 109919,
+        "output_tokens": 10750
+      },
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.007817790916676726,
+          "p50": 0.0070988391438447235,
+          "p90": 0.009443550895018759,
+          "p99": 0.02469767134350465,
+          "max": 0.03955801882675658
+        },
+        "tpot_s": {
+          "mean": 0.0026481358778394255,
+          "p50": 0.002619035468002736,
+          "p90": 0.0027114551829923216,
+          "p99": 0.002826738648442501,
+          "max": 0.0029313095801796357
+        },
+        "e2e_s": {
+          "mean": 0.22772150014206802,
+          "p50": 0.15836613908128205,
+          "p90": 0.4628047505512573,
+          "p99": 1.7375490612479538,
+          "max": 3.069746741217059
+        }
+      },
+      "virtual_duration_s": 32.23240234079444,
+      "output_tokens_per_simulated_s": 333.5153205876445,
+      "wall_s": 62.68022372700034,
+      "peak_rss_kib": 2913056,
+      "counter_sum_across_8_ranks": {
+        "logical_weight_read_bytes": 39299041031424,
+        "logical_state_read_bytes": 668341370880,
+        "logical_expert_weight_read_bytes": 14711174595840,
+        "logical_state_write_bytes": 676394434560,
+        "logical_embedding_read_bytes": 491048960,
+        "logical_conv_state_read_bytes": 15664250880,
+        "logical_conv_state_write_bytes": 15852994560,
+        "physical_page_read_bytes": 139748855808,
+        "physical_page_write_bytes": 0,
+        "h2f_read_bytes": 139440683008,
+        "h2f_write_bytes": 0,
+        "cache_hits": 20206516,
+        "cache_misses": 104968,
+        "dirty_writebacks": 0,
+        "exposed_stall_s": 0.18179509740533095,
+        "workspace_peak_bytes_per_stack": 230670336,
+        "internal_token_tiles": 19536,
+        "steps": 19536,
+        "synthetic_embedding_unique_rows": 119885,
+        "prefix_snapshot_write_bytes": 0,
+        "prefix_snapshot_padding_write_bytes": 0,
+        "prefix_snapshot_read_bytes": 0,
+        "prefix_snapshot_restores": 0,
+        "prefix_snapshot_publish_rejected": 0,
+        "w4a16_dequant_workspace_reserved_bytes_per_stack": 0,
+        "logical_kv_read_bytes": 342139064320.0,
+        "logical_kv_write_bytes": 2468679680.0,
+        "active_expert_union_sum": 9350830,
+        "int4_w4a16_dequant_fragment_consumptions": 0,
+        "logical_state_objects_invalidated": 15360,
+        "logical_kv_objects_invalidated": 4000,
+        "prefix_snapshot_used_bytes": 0,
+        "prefix_snapshot_capacity_bytes": 0,
+        "prefix_snapshot_evictions": 0,
+        "controller_sram_reserved_bytes_per_stack": 167772160,
+        "hbm_staging_reserved_bytes_per_stack": 0,
+        "gpu_shared_entry_busy_s": 5.14497919478409,
+        "resource_wave_template_hits": 108,
+        "resource_wave_template_misses": 492,
+        "resource_wave_busy_fallbacks": 0
+      },
+      "gc": {
+        "latency": null,
+        "reclamation": "not_modeled/accounting_only",
+        "gc_waf": null,
+        "wear_lifetime": null,
+        "physical_NAND_invalidations": null
+      },
+      "policy": {
+        "name": "existing_static_round_robin_plane_striped",
+        "runtime_rebalance": false,
+        "hot_plane_offload": false,
+        "lifetime_packing": false
+      },
+      "storage": {
+        "backing": "hbf",
+        "physical_page_counter_scope": "HBF page accounting"
+      },
+      "configuration_sha256": "aa541c69c5a3a6e2da23c4db962e804b85882cbc10e660e4e08473ae97c0a18e",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "windows": {
+        "dynamic_batch_windows": "/home/weipa/HBFidea/runs/smoke/m1_a3_bundle/dynamic_batch_windows.jsonl",
+        "operator_windows": "/home/weipa/HBFidea/runs/smoke/m1_a3_bundle/operator_windows.jsonl",
+        "memory_link_windows": "/home/weipa/HBFidea/runs/smoke/m1_a3_bundle/memory_link_windows.jsonl",
+        "counter_windows": "/home/weipa/HBFidea/runs/smoke/m1_a3_bundle/counter_windows.jsonl"
+      }
+    }
+  },
+  {
+    "model": "m1",
+    "arch": "a3",
+    "mode": "baseline",
+    "pid": 24579,
+    "rc": 0,
+    "output": "/home/weipa/HBFidea/runs/smoke/m1_a3_baseline",
+    "postcheck": {
+      "case_id": "static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1-reference128",
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "traceB",
+      "scope": "smoke128_full_lengths",
+      "postcheck": "passed",
+      "postchecked_utc": "2026-09-28T04:17:33.431939+00:00",
+      "counts": {
+        "requests": 128,
+        "input_tokens": 109919,
+        "output_tokens": 10750
+      },
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.007817790916676993,
+          "p50": 0.007098839143836064,
+          "p90": 0.009443550895018759,
+          "p99": 0.024697671343513455,
+          "max": 0.03955801882675658
+        },
+        "tpot_s": {
+          "mean": 0.0026481358778394537,
+          "p50": 0.002619035468002736,
+          "p90": 0.00271145518299229,
+          "p99": 0.002826738648443006,
+          "max": 0.0029313095801796357
+        },
+        "e2e_s": {
+          "mean": 0.22772150014206996,
+          "p50": 0.15836613908128205,
+          "p90": 0.4628047505512575,
+          "p99": 1.7375490612480058,
+          "max": 3.069746741217051
+        }
+      },
+      "virtual_duration_s": 32.23240234079444,
+      "output_tokens_per_simulated_s": 333.5153205876445,
+      "wall_s": 167.32577477699942,
+      "peak_rss_kib": 719960,
+      "counter_sum_across_8_ranks": {
+        "logical_weight_read_bytes": 39299041031424,
+        "logical_state_read_bytes": 668341370880,
+        "logical_expert_weight_read_bytes": 14711174595840,
+        "logical_state_write_bytes": 676394434560,
+        "logical_embedding_read_bytes": 491048960,
+        "logical_conv_state_read_bytes": 15664250880,
+        "logical_conv_state_write_bytes": 15852994560,
+        "physical_page_read_bytes": 139748855808,
+        "physical_page_write_bytes": 0,
+        "h2f_read_bytes": 139440683008,
+        "h2f_write_bytes": 0,
+        "cache_hits": 20206516,
+        "cache_misses": 104968,
+        "dirty_writebacks": 0,
+        "exposed_stall_s": 0.18179509740535865,
+        "workspace_peak_bytes_per_stack": 230670336,
+        "internal_token_tiles": 19536,
+        "steps": 19536,
+        "synthetic_embedding_unique_rows": 119885,
+        "prefix_snapshot_write_bytes": 0,
+        "prefix_snapshot_padding_write_bytes": 0,
+        "prefix_snapshot_read_bytes": 0,
+        "prefix_snapshot_restores": 0,
+        "prefix_snapshot_publish_rejected": 0,
+        "w4a16_dequant_workspace_reserved_bytes_per_stack": 0,
+        "logical_kv_read_bytes": 342139064320.0,
+        "logical_kv_write_bytes": 2468679680.0,
+        "active_expert_union_sum": 9350830,
+        "int4_w4a16_dequant_fragment_consumptions": 0,
+        "logical_state_objects_invalidated": 15360,
+        "logical_kv_objects_invalidated": 4000,
+        "prefix_snapshot_used_bytes": 0,
+        "prefix_snapshot_capacity_bytes": 0,
+        "prefix_snapshot_evictions": 0,
+        "controller_sram_reserved_bytes_per_stack": 167772160,
+        "hbm_staging_reserved_bytes_per_stack": 0,
+        "gpu_shared_entry_busy_s": 5.14497919478409,
+        "resource_wave_template_hits": 231,
+        "resource_wave_template_misses": 330,
+        "resource_wave_busy_fallbacks": 0
+      },
+      "gc": {
+        "latency": null,
+        "reclamation": "not_modeled/accounting_only",
+        "gc_waf": null,
+        "wear_lifetime": null,
+        "physical_NAND_invalidations": null
+      },
+      "policy": {
+        "name": "existing_static_round_robin_plane_striped",
+        "runtime_rebalance": false,
+        "hot_plane_offload": false,
+        "lifetime_packing": false
+      },
+      "storage": {
+        "backing": "hbf",
+        "physical_page_counter_scope": "HBF page accounting"
+      },
+      "configuration_sha256": "6f47532e15b838c7b0dee4e0145d32592161d9018aa1609ca4fcfb32fe880768",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "windows": {
+        "dynamic_batch_windows": "/home/weipa/HBFidea/runs/smoke/m1_a3_baseline/dynamic_batch_windows.jsonl",
+        "operator_windows": "/home/weipa/HBFidea/runs/smoke/m1_a3_baseline/operator_windows.jsonl",
+        "memory_link_windows": "/home/weipa/HBFidea/runs/smoke/m1_a3_baseline/memory_link_windows.jsonl",
+        "counter_windows": "/home/weipa/HBFidea/runs/smoke/m1_a3_baseline/counter_windows.jsonl"
+      }
+    }
+  },
+  {
+    "model": "m3",
+    "arch": "a1",
+    "mode": "bundle",
+    "pid": 24580,
+    "rc": 0,
+    "output": "/home/weipa/HBFidea/runs/smoke/m3_a1_bundle",
+    "postcheck": {
+      "case_id": "static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "traceB",
+      "scope": "smoke128_full_lengths_dp_bundle",
+      "postcheck": "passed",
+      "postchecked_utc": "2026-09-28T04:17:33.444336+00:00",
+      "counts": {
+        "requests": 128,
+        "input_tokens": 109919,
+        "output_tokens": 10750
+      },
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.13610899014220784,
+          "p50": 0.012397037172765302,
+          "p90": 0.04519365008580014,
+          "p99": 1.8083797240606623,
+          "max": 1.810599131164424
+        },
+        "tpot_s": {
+          "mean": 0.0022972670031770033,
+          "p50": 0.002174409141413237,
+          "p90": 0.002596039718280227,
+          "p99": 0.002851422790843231,
+          "max": 0.004035951763846524
+        },
+        "e2e_s": {
+          "mean": 0.3259694937283573,
+          "p50": 0.16965542588966542,
+          "p90": 0.696906228879481,
+          "p99": 2.5229814629595184,
+          "max": 3.7324326573655795
+        }
+      },
+      "virtual_duration_s": 32.12254220643228,
+      "output_tokens_per_simulated_s": 334.65595378212004,
+      "wall_s": 40.533932458999516,
+      "peak_rss_kib": 2912000,
+      "counter_sum_across_8_ranks": {
+        "logical_weight_read_bytes": 73237004889600,
+        "logical_state_read_bytes": 445560913920,
+        "logical_expert_weight_read_bytes": 42380085952512,
+        "logical_state_write_bytes": 450929623040,
+        "logical_embedding_read_bytes": 546458112,
+        "logical_conv_state_read_bytes": 15664250880,
+        "logical_conv_state_write_bytes": 15852994560,
+        "physical_page_read_bytes": 391224549376,
+        "physical_page_write_bytes": 0,
+        "h2f_read_bytes": 390801162752,
+        "h2f_write_bytes": 0,
+        "cache_hits": 15163332,
+        "cache_misses": 69720,
+        "dirty_writebacks": 0,
+        "exposed_stall_s": 15.223082140952618,
+        "workspace_peak_bytes_per_stack": 833575936,
+        "internal_token_tiles": 18462,
+        "steps": 18462,
+        "synthetic_embedding_unique_rows": 118589,
+        "prefix_snapshot_write_bytes": 0,
+        "prefix_snapshot_padding_write_bytes": 0,
+        "prefix_snapshot_read_bytes": 0,
+        "prefix_snapshot_restores": 0,
+        "prefix_snapshot_publish_rejected": 0,
+        "w4a16_dequant_workspace_reserved_bytes_per_stack": 0,
+        "logical_kv_read_bytes": 269434513152.0,
+        "logical_kv_write_bytes": 1944085248.0,
+        "active_expert_union_sum": 5987674,
+        "int4_w4a16_dequant_fragment_consumptions": 0,
+        "logical_state_objects_invalidated": 10240,
+        "logical_kv_objects_invalidated": 2800,
+        "prefix_snapshot_used_bytes": 0,
+        "prefix_snapshot_capacity_bytes": 0,
+        "prefix_snapshot_evictions": 0,
+        "controller_sram_reserved_bytes_per_stack": 0,
+        "hbm_staging_reserved_bytes_per_stack": 167772160,
+        "gpu_shared_entry_busy_s": 6.890754009009397,
+        "resource_wave_template_hits": 0,
+        "resource_wave_template_misses": 0,
+        "resource_wave_busy_fallbacks": 0
+      },
+      "gc": {
+        "latency": null,
+        "reclamation": "not_modeled/accounting_only",
+        "gc_waf": null,
+        "wear_lifetime": null,
+        "physical_NAND_invalidations": null
+      },
+      "policy": {
+        "name": "existing_finite_hbm_lru_ssd_backing",
+        "runtime_rebalance": false,
+        "hot_plane_offload": false,
+        "lifetime_packing": false
+      },
+      "storage": {
+        "backing": "ssd",
+        "physical_page_counter_scope": "page-rounded SSD interface IO; NAND internals not_modeled"
+      },
+      "configuration_sha256": "bd422c3ac050ec3985f299f356e0e999d7a380f323636c66aef6598452697c56",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "windows": {
+        "dynamic_batch_windows": "/home/weipa/HBFidea/runs/smoke/m3_a1_bundle/dynamic_batch_windows.jsonl",
+        "operator_windows": "/home/weipa/HBFidea/runs/smoke/m3_a1_bundle/operator_windows.jsonl",
+        "memory_link_windows": "/home/weipa/HBFidea/runs/smoke/m3_a1_bundle/memory_link_windows.jsonl",
+        "counter_windows": "/home/weipa/HBFidea/runs/smoke/m3_a1_bundle/counter_windows.jsonl"
+      }
+    }
+  },
+  {
+    "model": "m3",
+    "arch": "a1",
+    "mode": "baseline",
+    "pid": 24581,
+    "rc": 0,
+    "output": "/home/weipa/HBFidea/runs/smoke/m3_a1_baseline",
+    "postcheck": {
+      "case_id": "static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1-reference128",
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "traceB",
+      "scope": "smoke128_full_lengths",
+      "postcheck": "passed",
+      "postchecked_utc": "2026-09-28T04:17:33.456532+00:00",
+      "counts": {
+        "requests": 128,
+        "input_tokens": 109919,
+        "output_tokens": 10750
+      },
+      "latency_s": {
+        "ttft_s": {
+          "mean": 0.13610899014220992,
+          "p50": 0.012397037172765302,
+          "p90": 0.04519365008580014,
+          "p99": 1.8083797240606811,
+          "max": 1.810599131164424
+        },
+        "tpot_s": {
+          "mean": 0.002297267003177004,
+          "p50": 0.002174409141413237,
+          "p90": 0.002596039718280227,
+          "p99": 0.002851422790843231,
+          "max": 0.004035951763846524
+        },
+        "e2e_s": {
+          "mean": 0.3259694937283594,
+          "p50": 0.16965542588966542,
+          "p90": 0.696906228879485,
+          "p99": 2.5229814629595317,
+          "max": 3.732432657365601
+        }
+      },
+      "virtual_duration_s": 32.12254220643228,
+      "output_tokens_per_simulated_s": 334.65595378212004,
+      "wall_s": 102.46122852600001,
+      "peak_rss_kib": 719380,
+      "counter_sum_across_8_ranks": {
+        "logical_weight_read_bytes": 73237004889600,
+        "logical_state_read_bytes": 445560913920,
+        "logical_expert_weight_read_bytes": 42380085952512,
+        "logical_state_write_bytes": 450929623040,
+        "logical_embedding_read_bytes": 546458112,
+        "logical_conv_state_read_bytes": 15664250880,
+        "logical_conv_state_write_bytes": 15852994560,
+        "physical_page_read_bytes": 391224549376,
+        "physical_page_write_bytes": 0,
+        "h2f_read_bytes": 390801162752,
+        "h2f_write_bytes": 0,
+        "cache_hits": 15163332,
+        "cache_misses": 69720,
+        "dirty_writebacks": 0,
+        "exposed_stall_s": 15.223082140952714,
+        "workspace_peak_bytes_per_stack": 833575936,
+        "internal_token_tiles": 18462,
+        "steps": 18462,
+        "synthetic_embedding_unique_rows": 118589,
+        "prefix_snapshot_write_bytes": 0,
+        "prefix_snapshot_padding_write_bytes": 0,
+        "prefix_snapshot_read_bytes": 0,
+        "prefix_snapshot_restores": 0,
+        "prefix_snapshot_publish_rejected": 0,
+        "w4a16_dequant_workspace_reserved_bytes_per_stack": 0,
+        "logical_kv_read_bytes": 269434513152.0,
+        "logical_kv_write_bytes": 1944085248.0,
+        "active_expert_union_sum": 5987674,
+        "int4_w4a16_dequant_fragment_consumptions": 0,
+        "logical_state_objects_invalidated": 10240,
+        "logical_kv_objects_invalidated": 2800,
+        "prefix_snapshot_used_bytes": 0,
+        "prefix_snapshot_capacity_bytes": 0,
+        "prefix_snapshot_evictions": 0,
+        "controller_sram_reserved_bytes_per_stack": 0,
+        "hbm_staging_reserved_bytes_per_stack": 167772160,
+        "gpu_shared_entry_busy_s": 6.890754009009396,
+        "resource_wave_template_hits": 0,
+        "resource_wave_template_misses": 0,
+        "resource_wave_busy_fallbacks": 0
+      },
+      "gc": {
+        "latency": null,
+        "reclamation": "not_modeled/accounting_only",
+        "gc_waf": null,
+        "wear_lifetime": null,
+        "physical_NAND_invalidations": null
+      },
+      "policy": {
+        "name": "existing_finite_hbm_lru_ssd_backing",
+        "runtime_rebalance": false,
+        "hot_plane_offload": false,
+        "lifetime_packing": false
+      },
+      "storage": {
+        "backing": "ssd",
+        "physical_page_counter_scope": "page-rounded SSD interface IO; NAND internals not_modeled"
+      },
+      "configuration_sha256": "612d12bda219858534fb3b88a0e4952bfa1dcb7b1d8aa07adc9ae21dfc134727",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "windows": {
+        "dynamic_batch_windows": "/home/weipa/HBFidea/runs/smoke/m3_a1_baseline/dynamic_batch_windows.jsonl",
+        "operator_windows": "/home/weipa/HBFidea/runs/smoke/m3_a1_baseline/operator_windows.jsonl",
+        "memory_link_windows": "/home/weipa/HBFidea/runs/smoke/m3_a1_baseline/memory_link_windows.jsonl",
+        "counter_windows": "/home/weipa/HBFidea/runs/smoke/m3_a1_baseline/counter_windows.jsonl"
+      }
+    }
+  }
+]

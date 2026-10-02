@@ -1,0 +1,46 @@
+{
+  "review_id": "m7-corrected-off-to-prefix-base-bridge-20260925-01",
+  "status": "accepted_for_same_profile_nonprefix_code_bridge",
+  "off_code_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+  "new_code_commit": "358512bbfc256d67e0d663b44dbdad28cc43fec8",
+  "cases": [
+    {
+      "id": "M7_A2",
+      "off_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+      "differences": [],
+      "passed": true,
+      "wall_s": 8.565771341323853
+    },
+    {
+      "id": "M7_A3",
+      "off_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+      "differences": [],
+      "passed": true,
+      "wall_s": 7.544163942337036
+    },
+    {
+      "id": "M7_A0",
+      "off_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+      "differences": [],
+      "passed": true,
+      "wall_s": 2.081210136413574
+    },
+    {
+      "id": "M7_A1",
+      "off_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+      "differences": [],
+      "passed": true,
+      "wall_s": 14.493089437484741
+    }
+  ],
+  "checked_utc": "2026-09-25T06:51:27.331083+00:00",
+  "scope": "M7 A0-A3, frozen off profiles, cold8-token prefill + warm1-token decode; allrank numeric snapshots and resource events",
+  "comparison": "integer/byte fields exact; other floats rel1e-12/abs1e-12; newly introduced diagnostics allowed; template hit/miss CPU diagnostics omitted",
+  "related_cpu_module_review": "reviews/CPU_SHARED_IDLE_POOL_REVIEW.json",
+  "limitations": [
+    "Short analytical probes do not prove wholetrace accuracy",
+    "Prefix-on intentional physical/state profile deltas require separate batch review",
+    "Old128 inventory with oldM7 entries cannot authorize newpaired formal cases"
+  ],
+  "other_models": "reuse prior accepted32-profile bridge plusCPU module parity evidence; no rerun unchanged probes"
+}

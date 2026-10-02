@@ -1,0 +1,39 @@
+{
+  "files": [
+    {
+      "path": "dispatcher.py",
+      "bytes": 8354,
+      "sha256": "acdf8e61fd464b1f5008e71ca38cca3c55e1f48a967be277651f08e40a29b0dc"
+    },
+    {
+      "path": "CONSOLIDATED_QUEUE_20261001.json",
+      "bytes": 357,
+      "sha256": "54ac608026a7ad100e10c801b11764a2315b39ea367129db6c2a870b9b58adf7"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 31908,
+      "sha256": "63f848099db4398f88818b33cd95972f7b291299fd85c67e33ab028d78f54aec"
+    },
+    {
+      "path": "m5_binding_repair_v1/approval.json",
+      "bytes": 2675,
+      "sha256": "a288816ca8c7472a7cd7776828f288760d4fb74ffe55d57a8beaec848e04f7e7"
+    },
+    {
+      "path": "m5_binding_repair_v1/static-p1-m5-a1-traceb-b200-off-q4-wave820-followup-v1-binding-retry1.json",
+      "bytes": 13820,
+      "sha256": "cd60b80b0f2b8dfd39b36e2c14dc77534f3e83626164292a2bc73adc52c2c4e0"
+    },
+    {
+      "path": "m5_binding_repair_v1/static-p1-m5-a1-thinking-b200-off-q4-wave820-followup-v1-binding-retry1.json",
+      "bytes": 13874,
+      "sha256": "67d51c616ebd77647fe4fa5a4b305f861c292def09d6d6275cf93ae4fad00b20"
+    },
+    {
+      "path": "m5_binding_repair_v1/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1.json",
+      "bytes": 13833,
+      "sha256": "f0b0c61d5c580220b0e329fe4451b3449e2eed96de8af65bed3697c4b29acb70"
+    }
+  ]
+}

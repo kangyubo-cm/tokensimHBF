@@ -1,0 +1,17 @@
+{
+  "status": "accepted_pipeline_interfaces_before_M7_rebind",
+  "pipeline_source": "fe2b42640fa9713610acbf751abc702e922ca44c",
+  "integrated_core_and_pipeline": "cb615070696f27978ee151a8d7985e5afc936a40",
+  "campaign_tests_passed": 21,
+  "tests_wall_s": 1.873,
+  "actual_A0_evidence": "/home/kyb/HBFidea/session2/tmp/prefix_a0_tiny_770_output",
+  "direct_checks": [
+    "2 requests and4outputs,16 reusedtokens",
+    "8rank state restores,padding0,nonKV read null with explicitstatus",
+    "actual producer accepted byprefix resultvalidator andsummary",
+    "full128 on-schema actualentrypoint producesconfiguration_pending128 withoutnewexecution"
+  ],
+  "M7_old128_candidate_not_approved": true,
+  "next": "regenerate M7 baseline ledgers and16cases with generic boundedINT4 fix; newcurrentoffselection thenfinalprefix bindings",
+  "fullpilot_repeated": false
+}

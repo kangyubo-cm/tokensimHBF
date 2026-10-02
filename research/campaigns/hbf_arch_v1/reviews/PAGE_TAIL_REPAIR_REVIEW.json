@@ -1,0 +1,20 @@
+{
+  "source_commit": "c3c8d23ee0b8051bf662c4d08d8eb1af88b66766",
+  "scope": "independent amplified tail-page conservation reproducer",
+  "result": {
+    "logical_bytes": 1049088,
+    "physical_bytes": 2097152,
+    "chunks": [
+      [
+        1048576,
+        2088960
+      ],
+      [
+        512,
+        8192
+      ]
+    ],
+    "completion_s": 1.0787347293260473e-05,
+    "passed": true
+  }
+}

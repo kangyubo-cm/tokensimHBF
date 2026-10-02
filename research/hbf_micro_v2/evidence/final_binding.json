@@ -1,0 +1,8 @@
+{
+  "code_commit": "bacbf0c53302dd5623e690d48d727c8d2147ccd5",
+  "manifest_sha256": "bbbd5b63f5411fac17ebd09aaabec6443fb3c28d6a2bb6fcd1175555d9a7e952",
+  "service_table_sha256": "6bf170bc44820a90ca4bcdc6dbc8a77a4eff7dfedd76283207591d4d842f65c8",
+  "gc_curve_sha256": "c2e535ed9a0b33b675a28fb2f58a7561a82f218870da87962e791ec3cd74bb74",
+  "formal_execution_authorized": false,
+  "case_count": 32
+}

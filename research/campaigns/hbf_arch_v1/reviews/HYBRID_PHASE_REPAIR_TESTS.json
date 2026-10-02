@@ -1,0 +1,16 @@
+{
+  "source_commit": "1e925f5c849c00310887f62ccbc88a8e2d8f0ecd",
+  "manager_commit": "42a11c8",
+  "reviewed_utc": "2026-09-24T19:47:43.297853+00:00",
+  "command": [
+    "unittest",
+    "tests.test_hybrid_moe_memory_path",
+    "tests.test_qwen35_fp8_profiles",
+    "tests.test_campaign_memory_path",
+    "tests.test_mla_models",
+    "-q"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 9.855533643000058,
+  "remaining_related_path": "FULL attention historical KV tiles still fetch-all before aggregate consumption; session1 asked for narrow streaming delta"
+}

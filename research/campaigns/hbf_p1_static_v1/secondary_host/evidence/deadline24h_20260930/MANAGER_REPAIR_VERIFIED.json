@@ -1,0 +1,90 @@
+{
+  "verified_at": "2026-09-30T09:34:02.475254+00:00",
+  "head": "26b7f9037e8ccebdf25b51a541be01f0a6b0d8cf",
+  "tracked_source_unchanged": true,
+  "native_artifact_hash_verified": true,
+  "retry_configs_verified": [
+    {
+      "case_id": "static-p1-m6-a1-tracea-b200-off-q4-node04-failover-v1-immutable-retry1",
+      "config_sha256": "8481de8a7bf4747a730d55fc145f787474cab744936190114cba46688d52f3ea"
+    },
+    {
+      "case_id": "static-p1-m6-a1-traceb-b200-off-q4-node04-failover-v1-immutable-retry1",
+      "config_sha256": "9b45a9e1dc2f7c83f89dc3ab7c4c69ac4e951dfc3297be943fa181624ad560ba"
+    },
+    {
+      "case_id": "static-p1-m6-a1-coder-b200-off-q4-node04-failover-v1-immutable-retry1",
+      "config_sha256": "a549a4a306f52dff2bc4e0f3be18c3799c228d73743e48cbfe6f5662694642a3"
+    },
+    {
+      "case_id": "static-p1-m6-a1-thinking-b200-off-q4-node04-failover-v1-immutable-retry1",
+      "config_sha256": "142067adc834b1cccf7c9310c5a3411be26e33dc568b6e93acba635bb7f06f54"
+    },
+    {
+      "case_id": "static-p1-m6-a3-tracea-b200-off-q4-node04-failover-v1-immutable-retry1",
+      "config_sha256": "db446eb991d1c88e74dd1c498ec35ec512c8d2f035feffb408356404a812c4ea"
+    },
+    {
+      "case_id": "static-p1-m6-a3-thinking-b200-off-q4-node04-failover-v1-immutable-retry1",
+      "config_sha256": "d330c31f9c35cf785cb1e7d58150fe9743d3482ec021431e170d5c1c477826f0"
+    }
+  ],
+  "files": {
+    "_cpu_kernels.cpython-310-x86_64-linux-gnu.so": {
+      "size": 61296,
+      "sha256": "ed5508ab896e9a06c786c6ea1c91cfa921e87be1db74d5879d72b630c3b6835e"
+    },
+    "_fabric_scheduler.cpython-310-x86_64-linux-gnu.so": {
+      "size": 60256,
+      "sha256": "b6fd0e39483c73b1b9d8488a77b2fe218623f998f46df789e0351a35e0175ced"
+    },
+    "_wave_executor.cpython-310-x86_64-linux-gnu.so": {
+      "size": 100160,
+      "sha256": "f4caa9cca8d5477711b037da5b64e3cb14e795dbe6e2c4872dae60003e3ad425"
+    },
+    "amendment/manifest_before.json": {
+      "size": 14505,
+      "sha256": "328efd5e55f473b163b88e8b8f5c088f5f9f8dd2e662b57e52afa3f3698ae88e"
+    },
+    "amendment/repair.json": {
+      "size": 3096,
+      "sha256": "b0771fed9427d9ca4b730b73874f781d3df5533e0c4cc76b3d4c714e625d9333"
+    },
+    "amendment/state_before.json": {
+      "size": 27523,
+      "sha256": "03f34e7a3b1b32bcfb8dbc103b10921bb4a0d34e14734dd187fa8fdf5372b7d1"
+    },
+    "m6_source_26b7f.tar.gz": {
+      "size": 19528198,
+      "sha256": "7ba7da01c67819adde64376ab0e2f27070739dcee28d9d149eb1a59e44b4e343"
+    },
+    "manifest.json": {
+      "size": 14709,
+      "sha256": "8b0ae428735905beb9204267e36283b7a5e931ae50145fff8164433c4d90e257"
+    },
+    "static-p1-m6-a1-coder-b200-off-q4-node04-failover-v1-immutable-retry1.json": {
+      "size": 13164,
+      "sha256": "fc04c9117274ae4981d26f016f953c0927e5f2fa4e8ccadb38acf1208f81ac10"
+    },
+    "static-p1-m6-a1-thinking-b200-off-q4-node04-failover-v1-immutable-retry1.json": {
+      "size": 13211,
+      "sha256": "bcacebbdfbc61f3c2ee92d1c282c3618897d912dde748f3641e1368dde1f9bba"
+    },
+    "static-p1-m6-a1-tracea-b200-off-q4-node04-failover-v1-immutable-retry1.json": {
+      "size": 13193,
+      "sha256": "267be7901977e1c8bbd6c8d1e11c67895a48299dfb5f194eb6d61c6a7cfb85ef"
+    },
+    "static-p1-m6-a1-traceb-b200-off-q4-node04-failover-v1-immutable-retry1.json": {
+      "size": 13153,
+      "sha256": "63b408d83648fe039e33a0fdedfe505adbab45dc793434719e55218727e46902"
+    },
+    "static-p1-m6-a3-thinking-b200-off-q4-node04-failover-v1-immutable-retry1.json": {
+      "size": 12464,
+      "sha256": "5a76dbd914f3486e91510a71a45cadbc7e31872537ec8c283aea77280667c052"
+    },
+    "static-p1-m6-a3-tracea-b200-off-q4-node04-failover-v1-immutable-retry1.json": {
+      "size": 12448,
+      "sha256": "d25533745cc4710dcc41bbe8d8ade2054f0ff6972487ca12d82164bbbf6db88a"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "hbf-pending-only-cutover-review-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "approved_utc": "2026-09-24T22:26:03.434913+00:00",
+  "operation_id": "m3-unstarted-routecache-20260925-01",
+  "campaign_root": "/home/kyb/HBFidea/campaigns/hbf_arch_v1",
+  "controller_commit": "b2c2a22e71871c96cd1bd542ca1a23265b95ebbd",
+  "max_workers": 24,
+  "ram_budget_bytes": 192000000000,
+  "old_approval_id": "m3-prefix-off-7e41ae3-20260925-01",
+  "old_code_commit": "7e41ae31cb04e3de5f3a069848047e1f06e4035e",
+  "old_manifest_file_sha256": "6bdd2604af1918581f6ef2647c3899163673333e89168ce7422d2c5ff4130762",
+  "new_approval_id": "m3-prefix-off-5f6464b-routecache-20260925-01",
+  "new_approval_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/approvals/m3_prefix_off_5f6464b_routecache.json",
+  "new_code_commit": "5f6464be8f110681dff4c8c27e5bbc385874616e",
+  "new_manifest_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/queue/manifests/m3_pending_only_route_cache_5f6464b.json",
+  "new_manifest_file_sha256": "1a01ecfb0475f916ac996931cfa5858ea20134a78f876b1cc53ab8dcf4da6719",
+  "allowed_case_ids": [
+    "b200-off-p1-m3-a2-tracea-q4",
+    "b200-off-p1-m3-a3-tracea-q4",
+    "b200-off-p1-m3-a2-thinking-q4",
+    "b200-off-p1-m3-a3-thinking-q4",
+    "b200-off-p1-m3-a2-coder-q4",
+    "b200-off-p1-m3-a3-coder-q4",
+    "b200-off-p1-m3-a2-traceb-q4",
+    "b200-off-p1-m3-a3-traceb-q4"
+  ],
+  "only_allowed_signal_target": "Verified sole dispatcher PID; never any case worker",
+  "required_old_case_state": {
+    "state": "pending",
+    "attempt": 0,
+    "pid": null,
+    "output_dir": null
+  },
+  "allowed_database_transition": "Exact old8run keys: pending→superseded_unstarted, no attempt creation",
+  "requirements": [
+    "Snapshot current registry/DB/dispatcher/worker identities and old/new frozen artifacts",
+    "Verify old8 still unstarted and no live same-case PID both before pause and under sole flock",
+    "Abort before DB/registry mutation if any target state differs; no automatic subset expansion",
+    "CAS all8 exact rows in one transaction or rollback; retain old descriptors/manifests/approvals",
+    "Atomically append one new approved descriptor while same lock held",
+    "Restart same controller at24 slots and recover every live worker unchanged; renew existing leases",
+    "Only new never-started M3 versions may later enter free slots",
+    "No worker signals, started-case replacements or completed-case reruns permitted",
+    "Rollback only before newM3start; after start preserve it and report any problem"
+  ],
+  "review_evidence": [
+    "reviews/M3_PENDING_ROUTE_CACHE_BINDING_REVIEW.json",
+    "reviews/M3_PENDING_ONLY_HANDOFF_FIXTURE.json",
+    "reviews/ROUTE_CACHE_CORE_REVIEW.json"
+  ],
+  "procedure_reference": "/home/kyb/HBFidea/session2/reports/M3_PENDING_ONLY_ROUTE_CACHE_PLAN.md"
+}

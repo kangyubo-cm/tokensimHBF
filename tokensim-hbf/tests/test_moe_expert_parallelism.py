@@ -15,7 +15,7 @@ from TokenSim.errors import ConfigurationError, WorkloadValidationError
 from TokenSim.latency import OperatorTableLatencyBackend
 from TokenSim.llm.llm_engine import LLMEngine, Task
 from TokenSim.llm.llm_request import Request, g_time, reset_g_time
-from TokenSim.moe import ExpertRouting, build_expert_placement, normalize_expert_histogram
+from TokenSim.moe import ExpertRouting, MoEModelConfig, RoutingConfig, build_expert_placement, normalize_expert_histogram
 from benchmark import build_parallel_config, validate_moe_parallel_config
 from tests.hardware_fixtures import moe_test_model, test_device, test_hardware
 from util.request import LLMSource
@@ -210,6 +210,88 @@ class MoEPlacementRoutingTest(unittest.TestCase):
         )
         with self.assertRaises(WorkloadValidationError):
             normalize_expert_histogram({4: 1}, num_experts=4, request_id=7)
+
+    def test_stratified_routing_is_token_layer_stable_across_chunks(self):
+        moe = MoEModelConfig(
+            is_moe_model=True, num_experts=512, num_experts_per_tok=10,
+            num_moe_layers=1, moe_intermediate_size=128,
+            routing=RoutingConfig(distribution="uniform",
+                                  synthetic_mode="token_layer_stratified", seed=0),
+        )
+        routing = ExpertRouting(moe, seed=123)
+        req = Request(17, prefill_len=52, decode_len=2, block_size=16)
+        req.scheduled_tokens = 52
+        whole = routing.histogram_for_step([req], layer_index=3)
+        self.assertEqual(sum(whole.values()), 520)
+        self.assertEqual(sum(count == 2 for count in whole.values()), 8)
+        self.assertEqual(sum(count == 1 for count in whole.values()), 504)
+
+        req.scheduled_tokens = 17
+        first = routing.histogram_for_step([req], layer_index=3)
+        req.num_computed_tokens = 17
+        req.scheduled_tokens = 35
+        second = routing.histogram_for_step([req], layer_index=3)
+        self.assertEqual(whole, {expert: first.get(expert, 0) + second.get(expert, 0)
+                                 for expert in whole})
+
+        req.num_computed_tokens = 52
+        req.scheduled_tokens = 1
+        req.generation_idx = 1
+        decode = routing.histogram_for_step([req], layer_index=3)
+        self.assertEqual((sum(decode.values()), len(decode)), (10, 10))
+        self.assertEqual(decode, ExpertRouting(moe, seed=999).histogram_for_step([req], layer_index=3))
+        self.assertNotEqual(decode, routing.histogram_for_step([req], layer_index=4))
+        other = Request(99, prefill_len=52, decode_len=2, block_size=16)
+        other.num_computed_tokens = 52
+        other.scheduled_tokens = 1
+        other.generation_idx = 1
+        other_hist = routing.histogram_for_step([other], layer_index=3)
+        combined = routing.histogram_for_step([req, other], layer_index=3)
+        self.assertEqual(combined, {
+            expert: decode.get(expert, 0) + other_hist.get(expert, 0)
+            for expert in set(decode) | set(other_hist)
+        })
+
+    def test_uniform_route_has_independent_token_union_and_chunk_invariance(self):
+        moe = MoEModelConfig(
+            is_moe_model=True, num_experts=256, num_experts_per_tok=8,
+            num_moe_layers=1, moe_intermediate_size=128,
+            routing=RoutingConfig(distribution="uniform",
+                                  synthetic_mode="token_layer_uniform", seed=0),
+        )
+        router = ExpertRouting(moe, seed=999)
+        req = Request(17, prefill_len=32, decode_len=2, block_size=16)
+        req.scheduled_tokens = 32
+        whole = router.histogram_for_step([req], layer_index=4)
+        self.assertEqual(whole, router.synthetic_histogram_range(17, 0, 32, 4))
+        self.assertEqual(sum(whole.values()), 256)
+        # Independent top-k draws reuse experts across tokens; the old
+        # stratified mode forced all 256 active after exactly 32 tokens.
+        self.assertGreater(len(whole), 120)
+        self.assertLess(len(whole), 220)
+        req.scheduled_tokens = 13
+        first = router.histogram_for_step([req], layer_index=4)
+        req.num_computed_tokens = 13
+        req.scheduled_tokens = 19
+        second = router.histogram_for_step([req], layer_index=4)
+        self.assertEqual(whole, {expert: first.get(expert, 0) + second.get(expert, 0)
+                                 for expert in whole})
+        req.num_computed_tokens = 32
+        req.generation_idx = 1
+        req.scheduled_tokens = 1
+        decode = router.histogram_for_step([req], layer_index=4)
+        self.assertEqual((sum(decode.values()), len(decode)), (8, 8))
+        self.assertEqual(decode, ExpertRouting(moe, seed=123).histogram_for_step([req], layer_index=4))
+        other = Request(99, prefill_len=32, decode_len=2, block_size=16)
+        other.num_computed_tokens = 32
+        other.generation_idx = 1
+        other.scheduled_tokens = 1
+        other_hist = router.histogram_for_step([other], layer_index=4)
+        combined = router.histogram_for_step([req, other], layer_index=4)
+        self.assertEqual(combined, {
+            expert: decode.get(expert, 0) + other_hist.get(expert, 0)
+            for expert in set(decode) | set(other_hist)
+        })
 
     def test_json_pairs_loader_uses_and_validates_expert_histogram(self):
         with tempfile.TemporaryDirectory() as tmpdir:

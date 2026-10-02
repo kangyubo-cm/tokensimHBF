@@ -1,0 +1,29 @@
+{
+  "manifest_file_sha256": "d4756aeb48d1bc926e2ede74b62a4bd00eb411786f78d080e2ea7e60348cf942",
+  "parent_review": "G1_MANIFEST_INDEPENDENT.json",
+  "prior_manifest_file_sha256": "e106de6cde1045f30b2326462b19bd4e3d2af20c7d1962475938727b4caa7737",
+  "changes": {
+    "approved_spec_file": 128,
+    "approved_spec_sha256": 128,
+    "approved_spec": 16
+  },
+  "draft_code_before": {
+    "commit": "ad3f94d20e6b810741f26d2e2e636cbbec987c5f",
+    "dirty": true,
+    "root": "/home/kyb/HBFidea/session2/code"
+  },
+  "draft_code_after": {
+    "commit": "dfb31494dfe5310aee6cb9aa43a35bad3ef5c267",
+    "dirty": true,
+    "root": "/home/kyb/HBFidea/session2/code"
+  },
+  "draft_code_log": "dfb3149 Keep zero session roots in stable DP affinity\n89fd60e Preserve session root and source trace time through workload\n1ede318 Add bounded campaign event stream and stable DP affinity\n47fe9aa Add HBF campaign contracts, full trace plans, matrix, and streaming writer\n",
+  "case_count": 128,
+  "non_model_scientific_controls_and_trace_identities_unchanged": true,
+  "configuration_digests_checked": 128,
+  "source_trace_review_reused": true,
+  "roster_full_gdn2_weights_match_independent_sum": true,
+  "draft_review_passed": true,
+  "formal_execution_approved": false,
+  "reason": "M4 weight correction, roster identity and development code identity updated; runtime profiles still pending"
+}

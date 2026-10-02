@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "mismatches": 0,
+  "first_mismatches": [],
+  "row_counts": {
+    "requests": [
+      2,
+      2
+    ],
+    "dynamic_batch_windows": [
+      1,
+      1
+    ],
+    "operator_windows": [
+      3,
+      3
+    ],
+    "memory_link_windows": [
+      296,
+      296
+    ],
+    "counter_windows": [
+      8,
+      8
+    ],
+    "capabilities": [
+      64,
+      64
+    ]
+  }
+}

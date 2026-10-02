@@ -1,0 +1,166 @@
+{
+  "schema": "tokensimhbf-frozen-source-lock-v1",
+  "repository": "kangyubo-cm/tokensimHBF",
+  "visibility": "private",
+  "case_count": 24,
+  "commits": [
+    {
+      "sha": "4db010287e4f24ecf4c99fdd4ca759577a2b6068",
+      "verified_present_in_private_repo": true
+    },
+    {
+      "sha": "99a65e23de1a340fd4a2ef69ef70764a746d80a6",
+      "verified_present_in_private_repo": true
+    },
+    {
+      "sha": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "verified_present_in_private_repo": true
+    }
+  ],
+  "mapping": [
+    {
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "thinking",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "tracea",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "traceb",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "thinking",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "tracea",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "traceb",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "thinking",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "tracea",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "traceb",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "thinking",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "tracea",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "traceb",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "coder",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "coder",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "coder",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "coder",
+      "commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3"
+    },
+    {
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "thinking",
+      "commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+    },
+    {
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "tracea",
+      "commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+    },
+    {
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "traceb",
+      "commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+    },
+    {
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "coder",
+      "commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068"
+    },
+    {
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "thinking",
+      "commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6"
+    },
+    {
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "tracea",
+      "commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6"
+    },
+    {
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "traceb",
+      "commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6"
+    },
+    {
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "coder",
+      "commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6"
+    }
+  ]
+}

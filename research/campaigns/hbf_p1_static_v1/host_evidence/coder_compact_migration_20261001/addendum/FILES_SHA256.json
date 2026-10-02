@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "migration.corrected_catalog_paths.py",
+      "sha256": "9bb06ce893497990fffb5a78e7c51430e1066dc619da55403632f7d2c7068233",
+      "bytes": 7795
+    },
+    {
+      "path": "SCIENCE_OUTPUTS_SHA256.json",
+      "sha256": "73832df1167056f3cf1c090f98661a6edce4d2c80ef622c98e556bd54c98f0b4",
+      "bytes": 32209
+    },
+    {
+      "path": "latest_production_confirmation.json",
+      "sha256": "ac92644944b8345207c9d239bedb32d2ae30e6a5f26b8f0791ae146acab5a80e",
+      "bytes": 1258
+    },
+    {
+      "path": "RECOVERED_CATALOG_SHA256.json",
+      "sha256": "de3b6849ebd30486b42fd5bc26e5bf873b6840cc4d8d8ce2a97b2a5de95bd850",
+      "bytes": 2828
+    },
+    {
+      "path": "ARCHIVE_CORRECTION.json",
+      "sha256": "3b43d1bd2f367708b9d9cd1f5ebd676c0dc8ebf98afefa7cc46f5692bdb93ff5",
+      "bytes": 5384
+    }
+  ]
+}

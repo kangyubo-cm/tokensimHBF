@@ -1,0 +1,291 @@
+{
+  "requests": 32,
+  "input_tokens": 67295,
+  "output_tokens": 9606,
+  "simulation_duration_s": 37.756598532241945,
+  "simulation_wall_s": 0.22709394099365454,
+  "steps": 879,
+  "retained_step_rows": 0,
+  "backend": [
+    {
+      "steps": 879,
+      "component_seconds": {
+        "gpu_roofline": 0.0786355909245159,
+        "hbf_service": 35.4745490533175,
+        "host_ngram_transport": 0.006149520000000113,
+        "communication": 2.18847436799999,
+        "step_overhead": 0.00878999999999981
+      },
+      "bytes": {
+        "weight_read": 6026495006219,
+        "state_read": 139085807616,
+        "state_write": 139550588928,
+        "global_read": 1794788798208,
+        "global_write": 1003601664,
+        "activation_and_residual_bytes": 47228313600,
+        "ngram_host_read": 393569280
+      },
+      "table": {
+        "queries": 1810,
+        "cache": {
+          "hits": 5255,
+          "misses": 169,
+          "maxsize": 8192,
+          "currsize": 169
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "63de68772e323282876f60cbf4dcea9b22732ac01e9c7d1b019e68f283ca8860"
+      },
+      "operator_shape_cache": {
+        "hits": 827,
+        "misses": 52,
+        "maxsize": 4096,
+        "currsize": 52
+      },
+      "large_transfer_compositions": 1810,
+      "unbounded_logs": false,
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "long_run_GC_and_per_block_wear_in_fast_path",
+        "dynamic_HBM_replacement_policy",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling"
+      ]
+    },
+    {
+      "steps": 0,
+      "component_seconds": {},
+      "bytes": {},
+      "table": {
+        "queries": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "maxsize": 8192,
+          "currsize": 0
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "63de68772e323282876f60cbf4dcea9b22732ac01e9c7d1b019e68f283ca8860"
+      },
+      "operator_shape_cache": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 4096,
+        "currsize": 0
+      },
+      "large_transfer_compositions": 0,
+      "unbounded_logs": false,
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "long_run_GC_and_per_block_wear_in_fast_path",
+        "dynamic_HBM_replacement_policy",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling"
+      ]
+    },
+    {
+      "steps": 0,
+      "component_seconds": {},
+      "bytes": {},
+      "table": {
+        "queries": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "maxsize": 8192,
+          "currsize": 0
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "63de68772e323282876f60cbf4dcea9b22732ac01e9c7d1b019e68f283ca8860"
+      },
+      "operator_shape_cache": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 4096,
+        "currsize": 0
+      },
+      "large_transfer_compositions": 0,
+      "unbounded_logs": false,
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "long_run_GC_and_per_block_wear_in_fast_path",
+        "dynamic_HBM_replacement_policy",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling"
+      ]
+    },
+    {
+      "steps": 0,
+      "component_seconds": {},
+      "bytes": {},
+      "table": {
+        "queries": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "maxsize": 8192,
+          "currsize": 0
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "63de68772e323282876f60cbf4dcea9b22732ac01e9c7d1b019e68f283ca8860"
+      },
+      "operator_shape_cache": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 4096,
+        "currsize": 0
+      },
+      "large_transfer_compositions": 0,
+      "unbounded_logs": false,
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "long_run_GC_and_per_block_wear_in_fast_path",
+        "dynamic_HBM_replacement_policy",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling"
+      ]
+    },
+    {
+      "steps": 0,
+      "component_seconds": {},
+      "bytes": {},
+      "table": {
+        "queries": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "maxsize": 8192,
+          "currsize": 0
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "63de68772e323282876f60cbf4dcea9b22732ac01e9c7d1b019e68f283ca8860"
+      },
+      "operator_shape_cache": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 4096,
+        "currsize": 0
+      },
+      "large_transfer_compositions": 0,
+      "unbounded_logs": false,
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "long_run_GC_and_per_block_wear_in_fast_path",
+        "dynamic_HBM_replacement_policy",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling"
+      ]
+    },
+    {
+      "steps": 0,
+      "component_seconds": {},
+      "bytes": {},
+      "table": {
+        "queries": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "maxsize": 8192,
+          "currsize": 0
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "63de68772e323282876f60cbf4dcea9b22732ac01e9c7d1b019e68f283ca8860"
+      },
+      "operator_shape_cache": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 4096,
+        "currsize": 0
+      },
+      "large_transfer_compositions": 0,
+      "unbounded_logs": false,
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "long_run_GC_and_per_block_wear_in_fast_path",
+        "dynamic_HBM_replacement_policy",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling"
+      ]
+    },
+    {
+      "steps": 0,
+      "component_seconds": {},
+      "bytes": {},
+      "table": {
+        "queries": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "maxsize": 8192,
+          "currsize": 0
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "63de68772e323282876f60cbf4dcea9b22732ac01e9c7d1b019e68f283ca8860"
+      },
+      "operator_shape_cache": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 4096,
+        "currsize": 0
+      },
+      "large_transfer_compositions": 0,
+      "unbounded_logs": false,
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "long_run_GC_and_per_block_wear_in_fast_path",
+        "dynamic_HBM_replacement_policy",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling"
+      ]
+    },
+    {
+      "steps": 0,
+      "component_seconds": {},
+      "bytes": {},
+      "table": {
+        "queries": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "maxsize": 8192,
+          "currsize": 0
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "63de68772e323282876f60cbf4dcea9b22732ac01e9c7d1b019e68f283ca8860"
+      },
+      "operator_shape_cache": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 4096,
+        "currsize": 0
+      },
+      "large_transfer_compositions": 0,
+      "unbounded_logs": false,
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "long_run_GC_and_per_block_wear_in_fast_path",
+        "dynamic_HBM_replacement_policy",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling"
+      ]
+    }
+  ],
+  "completed": true,
+  "wall_s": 2.4124095309962286,
+  "cpu_s": 2.19301176,
+  "peak_rss_kib": 354392,
+  "case_id": "qwen38_flash_next-hbf_direct-traceA",
+  "full_trace": false,
+  "formal_experiment": false,
+  "cprofile_steps": 32,
+  "host_tokens_per_s": 338630.78716903663,
+  "profile_top": "         36702 function calls (35155 primitive calls) in 0.020 seconds\n\n   Ordered by: cumulative time\n   List reduced from 205 to 35 due to restriction <35>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n      128    0.000    0.000    0.021    0.000 /home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/core.py:183(step)\n       83    0.000    0.000    0.020    0.000 /home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/events.py:380(_resume)\n       83    0.000    0.000    0.020    0.000 {method 'send' of 'generator' objects}\n       69    0.000    0.000    0.020    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/llm/llm_engine.py:442(run)\n       31    0.000    0.000    0.010    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/llm/llm_scheduler.py:396(schedule_output)\n       31    0.000    0.000    0.009    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/llm/llm_scheduler.py:240(schedule)\n       32    0.001    0.000    0.008    0.000 /home/kyb/HBFidea/manager/code/hbf_micro/system_backend.py:48(estimate_step_latency)\n       31    0.000    0.000    0.008    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/llm/llm_engine.py:571(dynamic_batch)\n       31    0.000    0.000    0.008    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/llm/llm_engine.py:593(_dynamic_batch)\n       31    0.000    0.000    0.007    0.000 /home/kyb/HBFidea/manager/code/research/hbf_micro_v2/tools/profile_case.py:23(timed)\n       92    0.000    0.000    0.005    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/llm/llm_scheduler.py:350(_reserve_scheduled_tokens)\n       92    0.000    0.000    0.004    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/block/block_manager.py:265(append_tokens)\n       32    0.000    0.000    0.004    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/parallel.py:178(estimate_tp_collective)\n        7    0.000    0.000    0.004    0.001 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/llm/llm_scheduler.py:316(_admit)\n        7    0.000    0.000    0.004    0.001 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/block/block_manager.py:179(allocate)\n     1434    0.001    0.000    0.004    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/block/block_manager.py:32(allocate)\n       32    0.000    0.000    0.003    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/parallel.py:280(_collective)\n       70    0.000    0.000    0.002    0.000 /home/kyb/HBFidea/manager/code/hbf_micro/system_backend.py:28(_hbf)\n      540    0.002    0.000    0.002    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/block/block_table.py:14(add_block)\n     1547    0.000    0.000    0.002    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/block/block_manager.py:77(get_num_free_blocks)\n       70    0.000    0.000    0.002    0.000 /home/kyb/HBFidea/manager/code/hbf_micro/service.py:37(query)\n     1434    0.001    0.000    0.001    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/block/block_pool.py:27(pop_free_block)\n       32    0.000    0.000    0.001    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/hardware/topology.py:250(layout)\n     1547    0.000    0.000    0.001    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/block/block_pool.py:41(get_num_free_blocks)\n       32    0.000    0.000    0.001    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/comm/collectives.py:187(estimate)\n       32    0.000    0.000    0.001    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/hardware/topology.py:196(group_layout)\n4186/2639    0.001    0.000    0.001    0.000 {built-in method builtins.len}\n       34    0.001    0.000    0.001    0.000 /home/kyb/HBFidea/manager/code/hbf_micro/service.py:59(_uncached)\n       31    0.000    0.000    0.001    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/llm/llm_engine.py:418(step)\n       32    0.000    0.000    0.001    0.000 /home/kyb/HBFidea/manager/code/hbf_micro/models.py:92(aggregate)\n     4351    0.001    0.000    0.001    0.000 {method 'append' of 'list' objects}\n       32    0.000    0.000    0.001    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/parallel.py:286(_record)\n       64    0.000    0.000    0.001    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/hardware/topology.py:185(lowest_common_level)\n       92    0.000    0.000    0.001    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/llm/llm_request.py:372(advance)\n       32    0.000    0.000    0.001    0.000 /home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/comm/collectives.py:196(analytical)\n\n\n"
+}

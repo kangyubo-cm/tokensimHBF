@@ -1,0 +1,46 @@
+{
+  "utc": "2026-10-01T12:25:39.607594+00:00",
+  "running": [
+    {
+      "logical": "M6/A1/coder",
+      "pid": 48116,
+      "steps": 805,
+      "outputs": 167337,
+      "output_pct": 0.481,
+      "pss": 14.174267768859863,
+      "reserved_initial": 16,
+      "measured_peak": 14.174267768859863,
+      "reservation_phase": "measured_full_input_peak_plus50pct"
+    },
+    {
+      "logical": "M5/A1/coder",
+      "pid": 60645,
+      "steps": 12789,
+      "outputs": 176012,
+      "output_pct": 0.506,
+      "pss": 3.1610727310180664,
+      "reserved_initial": 16,
+      "measured_peak": 3.2199602127075195,
+      "reservation_phase": "measured_full_input_peak_plus50pct"
+    },
+    {
+      "logical": "M6/A3/coder",
+      "pid": 65936,
+      "steps": 2781,
+      "outputs": 45678,
+      "output_pct": 0.131,
+      "pss": 7.725271224975586,
+      "reserved_initial": 16,
+      "measured_peak": 7.725271224975586,
+      "reservation_phase": "measured_full_input_peak_plus50pct"
+    }
+  ],
+  "resource": {
+    "added_compute_slots": 24,
+    "reservation_gib": 37.67924880981445,
+    "host_available_gib": 64.70564651489258,
+    "home_free_gib": 42.872901916503906,
+    "unspent_reservation_gib": 12.618637084960938
+  },
+  "science_parameters_unchanged": true
+}

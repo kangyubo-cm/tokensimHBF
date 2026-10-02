@@ -1,0 +1,248 @@
+{
+  "schema": "static-p1-merged-scope-v1",
+  "created_utc": "2026-09-28T04:08:39.252429+00:00",
+  "mode": "merged_formal",
+  "source_manifest_sha256": "9bd2d50bd8aca8f729f3744ddf350efb32d11b57434ddcf987cc0016d049cf39",
+  "excluded_models": [],
+  "active_case_ids": [
+    "static-p1-m1-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m1-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m3-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m3-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m1-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m3-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m1-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m1-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m3-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m3-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m4-a1-thinking-b200-off-q4-secondary-final56-v1",
+    "static-p1-m4-a3-thinking-b200-off-q4-secondary-final56-v1",
+    "static-p1-m4-a1-tracea-b200-off-q4-secondary-final56-v1",
+    "static-p1-m4-a3-tracea-b200-off-q4-secondary-final56-v1",
+    "static-p1-m4-a1-traceb-b200-off-q4-secondary-final56-v1",
+    "static-p1-m4-a3-traceb-b200-off-q4-secondary-final56-v1"
+  ],
+  "priority_case_ids": [
+    "static-p1-m1-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m1-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m3-a1-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m3-a3-thinking-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m1-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m3-a3-traceb-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m1-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m1-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m3-a1-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m3-a3-tracea-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m4-a1-thinking-b200-off-q4-secondary-final56-v1",
+    "static-p1-m4-a3-thinking-b200-off-q4-secondary-final56-v1",
+    "static-p1-m4-a1-tracea-b200-off-q4-secondary-final56-v1",
+    "static-p1-m4-a3-tracea-b200-off-q4-secondary-final56-v1",
+    "static-p1-m4-a1-traceb-b200-off-q4-secondary-final56-v1",
+    "static-p1-m4-a3-traceb-b200-off-q4-secondary-final56-v1"
+  ],
+  "target_workers": 48,
+  "additional_manifests": [
+    {
+      "file": "/home/weipa/HBFidea/campaign/final56_m4_manifest.json",
+      "sha256": "bf4e0ef533ce21c3716e9af4bed8e169837569c30f10956c36c02853d2ad59aa"
+    }
+  ],
+  "controller_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+  "active_case_count": 18,
+  "host_cpu_priority": {
+    "enabled": true,
+    "priority_models": [
+      "M1",
+      "M3"
+    ],
+    "priority_architectures": [
+      "A1",
+      "A3"
+    ],
+    "preferred_traces": [
+      "thinking",
+      "traceB",
+      "traceA",
+      "coder"
+    ],
+    "one_worker_per_core": true,
+    "max_priority_physical_cores": 48,
+    "physical_core_groups": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ],
+      [
+        12
+      ],
+      [
+        13
+      ],
+      [
+        14
+      ],
+      [
+        15
+      ],
+      [
+        16
+      ],
+      [
+        17
+      ],
+      [
+        18
+      ],
+      [
+        19
+      ],
+      [
+        20
+      ],
+      [
+        21
+      ],
+      [
+        22
+      ],
+      [
+        23
+      ],
+      [
+        24
+      ],
+      [
+        25
+      ],
+      [
+        26
+      ],
+      [
+        27
+      ],
+      [
+        28
+      ],
+      [
+        29
+      ],
+      [
+        30
+      ],
+      [
+        31
+      ],
+      [
+        32
+      ],
+      [
+        33
+      ],
+      [
+        34
+      ],
+      [
+        35
+      ],
+      [
+        36
+      ],
+      [
+        37
+      ],
+      [
+        38
+      ],
+      [
+        39
+      ],
+      [
+        40
+      ],
+      [
+        41
+      ],
+      [
+        42
+      ],
+      [
+        43
+      ],
+      [
+        44
+      ],
+      [
+        45
+      ],
+      [
+        46
+      ],
+      [
+        47
+      ],
+      [
+        48
+      ],
+      [
+        49
+      ],
+      [
+        50
+      ],
+      [
+        51
+      ]
+    ]
+  },
+  "mature_reservations": {
+    "min_age_s": 900,
+    "progress_max_age_s": 90,
+    "min_gib": 12,
+    "factor": 1.25
+  },
+  "latest_authorization": "2026-09-28 final56 scope: M1/M3 P0, M4 P1, M5/M6 P2, M7/M8 P3; A1/A3 only. M1/M3 coder on node04; M4 coder on node04.",
+  "updated_utc": "2026-09-28T08:11:03.949039+00:00",
+  "excluded_case_ids": [
+    "static-p1-m1-a1-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m1-a3-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m3-a1-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1",
+    "static-p1-m3-a3-coder-b200-off-q4-cpu-native-v1-secondary-dpbundle-v1"
+  ],
+  "cpu_policy_note": "52 physical cores represented; at most 48 assigned to P0, four remain for P1/diagnostics. No science config change."
+}

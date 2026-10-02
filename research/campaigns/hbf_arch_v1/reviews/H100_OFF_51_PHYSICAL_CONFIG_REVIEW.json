@@ -1,0 +1,916 @@
+{
+  "status": "physical_controls_accepted_pending_capacity_result_pipeline_fix",
+  "code_commit": "51a45b79ae3254b03950b3db251777d3578aab4a",
+  "manifest_sha256": "ee3dac985f476bbe6a83275d4838bbbe4a6757a3c15cedc848c69da0e2ede993",
+  "case_count": 128,
+  "verified_git_asset_count": 93,
+  "source_index_sha256": "2d85ff293a5ca802b1ca75884f8b5cf30f49d4f748a922bc8e291ba3b0b75f35",
+  "unchanged_model_precision_TP_DP_fabric_trace_and_qps": true,
+  "H100_arch_specs_and32_ledgers_match_accepted_index": true,
+  "capacity_declarations": 1,
+  "scope": "data/configreview reusable after pipeline-only revision with unchanged physical assets; not formal execution approval",
+  "remaining": [
+    "capacity_limited aggregation must require sessioncheck and managerreview before paired conclusion",
+    "real engine-runner-check-aggregate preflight integration evidence",
+    "one futurecontroller upgrade for complete H100 off/on support"
+  ],
+  "cases": [
+    {
+      "case_id": "h100-off-p1-m1-a2-tracea-q4",
+      "configuration_sha256": "8224a840e4ff7a1038036f1f5597fef25596e63850045214b914f10087190d51",
+      "model": "M1",
+      "architecture": "A2",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p1-m1-a3-tracea-q4",
+      "configuration_sha256": "c1977ce33b16b96e88cac997c51e950b876faf3589ef7657217a7b93bf74bf21",
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p1-m2-a2-tracea-q4",
+      "configuration_sha256": "6518d8b918bcf96750b4b3b380c80f8b974a5c22111818ae2725e8083844074e",
+      "model": "M2",
+      "architecture": "A2",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p1-m2-a3-tracea-q4",
+      "configuration_sha256": "faf5a475a73a18229579a384dd7a6c217cb6a224c93d7cac25a136b305d4c2e7",
+      "model": "M2",
+      "architecture": "A3",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p1-m3-a2-tracea-q4",
+      "configuration_sha256": "0a0a2e31c62c78a7b6231c1c9f6347d410b97ce105e4c4c86d2de0cd92728ce3",
+      "model": "M3",
+      "architecture": "A2",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p1-m3-a3-tracea-q4",
+      "configuration_sha256": "e89eb829979464c8a7ec047740573a1ddcca7912ca68c606d5cb30721b261052",
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p1-m4-a2-tracea-q4",
+      "configuration_sha256": "c00b662479a9f57b3da2557d98991a308257154d239578d743dcad9ae2e3d7e5",
+      "model": "M4",
+      "architecture": "A2",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p1-m4-a3-tracea-q4",
+      "configuration_sha256": "b587f036faea690a30968f05e01575936d38ffeeaa6911e453f0d37b5ec5be40",
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p1-m5-a2-tracea-q4",
+      "configuration_sha256": "4c275244377b9f7478a9200e3353f3aef68a7ea0f9fa261600a992313160e18e",
+      "model": "M5",
+      "architecture": "A2",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p1-m5-a3-tracea-q4",
+      "configuration_sha256": "9bb3343b1b5dc4a785acd12a321e4cdd10d6c3269c1c60aad97d03b033416098",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p1-m6-a2-tracea-q4",
+      "configuration_sha256": "9bbf7a66d3a60be51d1df3352652646ab49396efb23707d5730a1e0cf563e511",
+      "model": "M6",
+      "architecture": "A2",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p1-m6-a3-tracea-q4",
+      "configuration_sha256": "796f9195131faecee2e31272c1dd0c12f22001722b13d8c294d021c2386cef51",
+      "model": "M6",
+      "architecture": "A3",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p1-m1-a2-thinking-q4",
+      "configuration_sha256": "fd05fa48c8352e451566b4740513ad516951c35d89e14f7d5e32bf24af9e88b1",
+      "model": "M1",
+      "architecture": "A2",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p1-m1-a3-thinking-q4",
+      "configuration_sha256": "f17b53812d0c9ed584155e33815dbccbefec5ab506d247fc6b69c838ce7ed267",
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p1-m2-a2-thinking-q4",
+      "configuration_sha256": "d2a1c1d631efe01095b758ff66969b76a6bf8bd62e3126dda48f796c53bcacf0",
+      "model": "M2",
+      "architecture": "A2",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p1-m2-a3-thinking-q4",
+      "configuration_sha256": "9b7683d044e019e8f19edca89a1dd11d82218eab1b75e5ae5853b437cf37ac02",
+      "model": "M2",
+      "architecture": "A3",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p1-m3-a2-thinking-q4",
+      "configuration_sha256": "43c41919922198f22d960e4d1da8f83852abef2a362f56c0757725f7f840cd36",
+      "model": "M3",
+      "architecture": "A2",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p1-m3-a3-thinking-q4",
+      "configuration_sha256": "49f20e80217fb63036be0a66c60164314dcf5e67cabb3063379a018218d438db",
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p1-m4-a2-thinking-q4",
+      "configuration_sha256": "adac261be1fe68ac56836b154ed8c6c4868a29a46f2c9eae0a4542c2c9690dea",
+      "model": "M4",
+      "architecture": "A2",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p1-m4-a3-thinking-q4",
+      "configuration_sha256": "5f766245f9b84ad2d7a983d2ccad0aac0fb13c35bd325a4b91863ab788db9151",
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p1-m5-a2-thinking-q4",
+      "configuration_sha256": "f11087da1d35a66c96b391de9eb1b54ea8eb8708a03fee23bca3f6891b29866c",
+      "model": "M5",
+      "architecture": "A2",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p1-m5-a3-thinking-q4",
+      "configuration_sha256": "2f1156afb7ca1ed7f52ee2276d31505090e905561b9f0bec61de3d467d335ccf",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p1-m6-a2-thinking-q4",
+      "configuration_sha256": "fb1bbb6a75ae305840a2f6ea9545e23ab036926e977d2f212b860e3fbfd1d099",
+      "model": "M6",
+      "architecture": "A2",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p1-m6-a3-thinking-q4",
+      "configuration_sha256": "782328c6acb267ee8770376e35b5b17801755141bbe939f8dd4b23defa7ae46f",
+      "model": "M6",
+      "architecture": "A3",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p1-m1-a2-coder-q4",
+      "configuration_sha256": "cfe1e5dd747782ed128bbfc8e7e7a54760751a2bc955cca9760c855afe207f86",
+      "model": "M1",
+      "architecture": "A2",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p1-m1-a3-coder-q4",
+      "configuration_sha256": "570de6684f5321d443d5ddfd9275c720f93b73b1ff61e1615fc8b28947a3772a",
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p1-m2-a2-coder-q4",
+      "configuration_sha256": "f7dd854137aaf8797d9d425ff49ce1db4a77a136c819956f07780b8658e7179c",
+      "model": "M2",
+      "architecture": "A2",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p1-m2-a3-coder-q4",
+      "configuration_sha256": "b09e72de286959bc04f4f1bd15e7cd30403ed5c4f755988225667727c3b52ff2",
+      "model": "M2",
+      "architecture": "A3",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p1-m3-a2-coder-q4",
+      "configuration_sha256": "ba053bcf91f9602ac99834eab39f5f5646cfdad723db09ed67ee476b0c3c8076",
+      "model": "M3",
+      "architecture": "A2",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p1-m3-a3-coder-q4",
+      "configuration_sha256": "241911dc3ea51f036764b9b41a636bb5320692e8b1e91f06d4496132b2444315",
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p1-m4-a2-coder-q4",
+      "configuration_sha256": "78b47f51658090e049582c12682360cfed81cf73c2bb88695d4aab836e72bcc6",
+      "model": "M4",
+      "architecture": "A2",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p1-m4-a3-coder-q4",
+      "configuration_sha256": "01016e16e7c637ce09e63c71454745c4546d6806ec973f5c122a2c2ad9c42ff3",
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p1-m5-a2-coder-q4",
+      "configuration_sha256": "f75800beb20060e9d0bae5504963ad935f63fa259bc66efd89e41473a48a07b2",
+      "model": "M5",
+      "architecture": "A2",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p1-m5-a3-coder-q4",
+      "configuration_sha256": "3861252a33b0f58e95f5e31583a7a86b8d5ef5ee6c1619950bb8fab19ab6e094",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p1-m6-a2-coder-q4",
+      "configuration_sha256": "293be17a08b6e9c1e57c032d10180e99f892edb1407a0a25f10f5effe1c58c0c",
+      "model": "M6",
+      "architecture": "A2",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p1-m6-a3-coder-q4",
+      "configuration_sha256": "d0b6a6dda4358938759136a66822427723f0f4005846c8d76f5d39ef78e5e8a4",
+      "model": "M6",
+      "architecture": "A3",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p1-m1-a2-traceb-q4",
+      "configuration_sha256": "886a0d1ff6b0f2cb1244ac52ed3693bf4993c51dcf5ee1108436bfd6348c008d",
+      "model": "M1",
+      "architecture": "A2",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p1-m1-a3-traceb-q4",
+      "configuration_sha256": "494704184f7bfeef351ea30f949dac0e52dd20cc935045828b003d211bde852c",
+      "model": "M1",
+      "architecture": "A3",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p1-m2-a2-traceb-q4",
+      "configuration_sha256": "72234725a77d1729aacc509942832cf39eafafc9756c40aadbb8ded570407d0f",
+      "model": "M2",
+      "architecture": "A2",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p1-m2-a3-traceb-q4",
+      "configuration_sha256": "7be3adfceddd090819d5bc44819ccd7333bbe907b58f2ebc7d60be57db123ef9",
+      "model": "M2",
+      "architecture": "A3",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p1-m3-a2-traceb-q4",
+      "configuration_sha256": "a00480914a6db2ed6bf3baa32dc994aed8ba48fadf10c925207242fafa3ab887",
+      "model": "M3",
+      "architecture": "A2",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p1-m3-a3-traceb-q4",
+      "configuration_sha256": "7efd73e1fda45ac03a227948494e1cf2062a0d107deb182037f52b1e96c22662",
+      "model": "M3",
+      "architecture": "A3",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p1-m4-a2-traceb-q4",
+      "configuration_sha256": "8d4e2538070552696c45d861a6276feb93d2e56f2af04f10a0b6259ad7a28229",
+      "model": "M4",
+      "architecture": "A2",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p1-m4-a3-traceb-q4",
+      "configuration_sha256": "b184d2b320af092797cc2ff7741e24e3b6011c7a8ab2e8bc5da4f62850b4c53e",
+      "model": "M4",
+      "architecture": "A3",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p1-m5-a2-traceb-q4",
+      "configuration_sha256": "92fa53e2631496e29e35d7c47d0e832d7b1416fc4baf0898d89001bb0dff6eec",
+      "model": "M5",
+      "architecture": "A2",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p1-m5-a3-traceb-q4",
+      "configuration_sha256": "f213821b6ae869c636bf6482281e01c95f3b5ad42b94adf3809dedfee1ea7ed9",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p1-m6-a2-traceb-q4",
+      "configuration_sha256": "c20b6a3ba311dae47d02683dae9714f698a65b240ad5cfa860de43bdaf22f424",
+      "model": "M6",
+      "architecture": "A2",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p1-m6-a3-traceb-q4",
+      "configuration_sha256": "c1f2d9db6bdb0defb8d24e5855d87d481d5e5dbdc36bfcb39401f2891a001862",
+      "model": "M6",
+      "architecture": "A3",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p2-m1-a0-tracea-q4",
+      "configuration_sha256": "50ae2f84182412a37c5ede36ac2a77483b8978a217a6f031b201909fe5d5361b",
+      "model": "M1",
+      "architecture": "A0",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p2-m1-a1-tracea-q4",
+      "configuration_sha256": "e5a0c6fe654b28ccfc30e12246d5b1d7eb2db85c0819435fd92dcf6747e3f4a2",
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p2-m2-a0-tracea-q4",
+      "configuration_sha256": "2db2466ae6db01c9fe6f0cbeedc50575b17e5f3031625e575b2b5e947a430c8a",
+      "model": "M2",
+      "architecture": "A0",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p2-m2-a1-tracea-q4",
+      "configuration_sha256": "dd1096ec0f99784c9b9d926b3bd3fb2e46eaec468649794012c00986a64fd9be",
+      "model": "M2",
+      "architecture": "A1",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p2-m3-a0-tracea-q4",
+      "configuration_sha256": "6beb953a7d432ce74781e81e83049e9a9e2fa97a910aea9afd1e94f164733d2c",
+      "model": "M3",
+      "architecture": "A0",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p2-m3-a1-tracea-q4",
+      "configuration_sha256": "5cfd4bafe0b5bf0bed62c4b8abb948d2f8fecab9ba0a9b41f940411dc9b16fcd",
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p2-m4-a0-tracea-q4",
+      "configuration_sha256": "14030c9d284b5298a8c0283b947f50c3e6b17a5f90bb46470f88cc4bef9c7533",
+      "model": "M4",
+      "architecture": "A0",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p2-m4-a1-tracea-q4",
+      "configuration_sha256": "94ef9e24df04d01be7a90bd1a806d3d4c49f0f7fcac09d8d6b482de348208b8a",
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p2-m5-a0-tracea-q4",
+      "configuration_sha256": "658d82960d0bf16319f88021cbfd6d1d138e2a9dbd83467173ff0e3ca4ad248f",
+      "model": "M5",
+      "architecture": "A0",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p2-m5-a1-tracea-q4",
+      "configuration_sha256": "392750f45afbe616a45fc363e0b85bd1f4a1529c129abeccd7c29392986492e1",
+      "model": "M5",
+      "architecture": "A1",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p2-m6-a0-tracea-q4",
+      "configuration_sha256": "2e26ccc1939503005a21a26b0caf8d00fa1a495a741b0a0660708b3cdd99ab3d",
+      "model": "M6",
+      "architecture": "A0",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p2-m6-a1-tracea-q4",
+      "configuration_sha256": "d6f921fc9341a2d002150df4a7d3aa044de037cbe5fef43a3698fc0e4b5c9ee7",
+      "model": "M6",
+      "architecture": "A1",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p2-m1-a0-thinking-q4",
+      "configuration_sha256": "c87068fff2144c356560a3831fcacd3a4df65d3b86aa65ff015368e4dda0ffba",
+      "model": "M1",
+      "architecture": "A0",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p2-m1-a1-thinking-q4",
+      "configuration_sha256": "8bb2b9b22ecbd8bf890e0030ef947ae4c7b0e41cd744aa3173180ba3b972da4d",
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p2-m2-a0-thinking-q4",
+      "configuration_sha256": "c4a04819effbb2c046c7c60f1311a087aed84f7a0ff5b7175399af488b7a384a",
+      "model": "M2",
+      "architecture": "A0",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p2-m2-a1-thinking-q4",
+      "configuration_sha256": "1bdf8ab5482e5953d729f16ddbfb074273a3966da336a85f8fd0f1ce85f6ffec",
+      "model": "M2",
+      "architecture": "A1",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p2-m3-a0-thinking-q4",
+      "configuration_sha256": "a415afe55ddb9d1c0564a3b5cfafac9223dc29cbf116312538652dd64d158681",
+      "model": "M3",
+      "architecture": "A0",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p2-m3-a1-thinking-q4",
+      "configuration_sha256": "967c62ad0e290e2259f5a57fe8c155a7747109a2c7ff3139977037abd6aef003",
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p2-m4-a0-thinking-q4",
+      "configuration_sha256": "7cab6206e1d843774d8e1cc3757e45e0b6c2a7de98106d800da46407aab1ccf1",
+      "model": "M4",
+      "architecture": "A0",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p2-m4-a1-thinking-q4",
+      "configuration_sha256": "dfceec7f1eb0cf0d5377cf5aa3fa5eb46a25dbdf454b00bac9d49d67ac002a31",
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p2-m5-a0-thinking-q4",
+      "configuration_sha256": "1993e9a38ba316d039a66207689119dbfcc59543af1c78370a79b85fe4fc8a77",
+      "model": "M5",
+      "architecture": "A0",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p2-m5-a1-thinking-q4",
+      "configuration_sha256": "f0905726f9488db0a57b6d3155285ba11e24f6d264db2564510d056add75a0a8",
+      "model": "M5",
+      "architecture": "A1",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p2-m6-a0-thinking-q4",
+      "configuration_sha256": "9b2c2c3850ab5882564c666d1f531a181908d4d908628b8dac037c297dcb698c",
+      "model": "M6",
+      "architecture": "A0",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p2-m6-a1-thinking-q4",
+      "configuration_sha256": "3ccbf9bf603163ea29d4b74f0524a3c3c98fb329c56be02fec40b403dedbf097",
+      "model": "M6",
+      "architecture": "A1",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p2-m1-a0-coder-q4",
+      "configuration_sha256": "ad00756ee25015a859c8c8e556e1aa81538e02f0103cac05d3c71b6d5336c291",
+      "model": "M1",
+      "architecture": "A0",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p2-m1-a1-coder-q4",
+      "configuration_sha256": "ea7f9517442abdee7f7ae6dc6d61bf08c4d3ab37500e815ff645d629efed66f2",
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p2-m2-a0-coder-q4",
+      "configuration_sha256": "c0c2cfeea3abe001821149dea5b6959636cb0f53c1cd35048d4f4c953f6202e6",
+      "model": "M2",
+      "architecture": "A0",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p2-m2-a1-coder-q4",
+      "configuration_sha256": "71cbb4df0c24042b12dca7e404b724deba2ff4952eab87f090f1efaf2cd74208",
+      "model": "M2",
+      "architecture": "A1",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p2-m3-a0-coder-q4",
+      "configuration_sha256": "72c8db0ef310107c4eed2e362a2ba3a3548e72c54711754ec6c8dfaa013b577d",
+      "model": "M3",
+      "architecture": "A0",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p2-m3-a1-coder-q4",
+      "configuration_sha256": "1b02651015868ef5571d5c53a039432c2901d7f04f4ee440ff871e0c30d78739",
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p2-m4-a0-coder-q4",
+      "configuration_sha256": "53a526fce4f1cebacc01b345f189217f44b852e7a9e69ff8d4b7cb8922d883b7",
+      "model": "M4",
+      "architecture": "A0",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p2-m4-a1-coder-q4",
+      "configuration_sha256": "36f0ec7bad92d03fc5d0d645caa0125623a1b0bc053857d93d6b30d246d74fa5",
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p2-m5-a0-coder-q4",
+      "configuration_sha256": "fbd27bfaed0fe9df4ffd9a99c67ee72e588ecd5f31b36d140fc73fb6b802b906",
+      "model": "M5",
+      "architecture": "A0",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p2-m5-a1-coder-q4",
+      "configuration_sha256": "9a72e737b1c392beca9b023529390144e2939b70e5c28ec6f870cca7b2a68579",
+      "model": "M5",
+      "architecture": "A1",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p2-m6-a0-coder-q4",
+      "configuration_sha256": "2dc43b5a3d5edc0fdd2c8c3954e3c526d1240b7a594c58da0daab42b2f3a2c5c",
+      "model": "M6",
+      "architecture": "A0",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p2-m6-a1-coder-q4",
+      "configuration_sha256": "e472af947429c6b43c0ab30dd9027a21ab63b990dc47fc95ad15284d37b54f99",
+      "model": "M6",
+      "architecture": "A1",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p2-m1-a0-traceb-q4",
+      "configuration_sha256": "3c4380c9cf19c4d0c588993a459305a5afffa21ff35a7933d2d473c8453e35f6",
+      "model": "M1",
+      "architecture": "A0",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p2-m1-a1-traceb-q4",
+      "configuration_sha256": "28f061d8c208b60372a98c470380f6d9c56424906670a06688dff549bd1668a9",
+      "model": "M1",
+      "architecture": "A1",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p2-m2-a0-traceb-q4",
+      "configuration_sha256": "4ed87a7ee703e028e64a3b40ac62840dc7e68eddf3955ec717d2173504eca667",
+      "model": "M2",
+      "architecture": "A0",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p2-m2-a1-traceb-q4",
+      "configuration_sha256": "652eba8cbf1fca89df849963f50a190c3d77948685f4ec4f3415c316d8a55ebd",
+      "model": "M2",
+      "architecture": "A1",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p2-m3-a0-traceb-q4",
+      "configuration_sha256": "9532c5946901da5bddf568928da15729d53e23f2aa1167efb9af889db202c2e5",
+      "model": "M3",
+      "architecture": "A0",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p2-m3-a1-traceb-q4",
+      "configuration_sha256": "351a998f2e29ca51ec76ca22bbdb2b54cb685e1054bb42295b9d7d1f627d3e65",
+      "model": "M3",
+      "architecture": "A1",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p2-m4-a0-traceb-q4",
+      "configuration_sha256": "e40c87539a372a16b29a5e1b029c1e2486e253fd3e6a84e08935f5fff168df3a",
+      "model": "M4",
+      "architecture": "A0",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p2-m4-a1-traceb-q4",
+      "configuration_sha256": "8ebc5877633e40d690a25da48aec30541569e6025befa0b9f8cfb351f6b1874a",
+      "model": "M4",
+      "architecture": "A1",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p2-m5-a0-traceb-q4",
+      "configuration_sha256": "91c2c94f8ce6411bd209cfad652817c513a5c9969b4cec1a788c868019195f83",
+      "model": "M5",
+      "architecture": "A0",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p2-m5-a1-traceb-q4",
+      "configuration_sha256": "d5d12578ca9d9ce6c23daeb893dbb1f7bdb19924e7128bfa4bba8c8760a12dc0",
+      "model": "M5",
+      "architecture": "A1",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p2-m6-a0-traceb-q4",
+      "configuration_sha256": "834c0d970d0e4bc1c56eb5f76d02a167332df7afd1269314a207ffd51a33bbf6",
+      "model": "M6",
+      "architecture": "A0",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p2-m6-a1-traceb-q4",
+      "configuration_sha256": "302ab2c1ab53001d62762526046c7d2324b47c8b590267f14cdd0af1307473b7",
+      "model": "M6",
+      "architecture": "A1",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a0-tracea-q4",
+      "configuration_sha256": "2010a95f973e51ffe848c185ac749ddd6788671d5786a1917814d8533512a0ea",
+      "model": "M7",
+      "architecture": "A0",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a1-tracea-q4",
+      "configuration_sha256": "2355ffd7ffd348b03e55fb19bc3fcd963e6e550e954405ebc8affa65ed61cc0b",
+      "model": "M7",
+      "architecture": "A1",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a2-tracea-q4",
+      "configuration_sha256": "a7c0c50d81546108353ecd6262306579d4d5afcc9866cf8ba4bededfa213b14a",
+      "model": "M7",
+      "architecture": "A2",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a3-tracea-q4",
+      "configuration_sha256": "f7b1da414f39c3e75cc08eb63c51d9a6221c09925c7542da0b5b6d1de30c9951",
+      "model": "M7",
+      "architecture": "A3",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a0-tracea-q4",
+      "configuration_sha256": "27cbd85a9f91ef5cb69101a51685e6d0c51e6e5d68f3aa545efdc4da2937ec94",
+      "model": "M8",
+      "architecture": "A0",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a1-tracea-q4",
+      "configuration_sha256": "072d57dd7da7bb3bc0faffb23b36ed5a91aab65cbde6887dd32576493986186c",
+      "model": "M8",
+      "architecture": "A1",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a2-tracea-q4",
+      "configuration_sha256": "8f0050e4e9303df982cd916f88a10012d3019c3026af9e6aeffd7319dd4fc64b",
+      "model": "M8",
+      "architecture": "A2",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a3-tracea-q4",
+      "configuration_sha256": "5b137a5b71b7b05583afa07e8489181a247cc311d496c14d2a8f3d339c10d5ca",
+      "model": "M8",
+      "architecture": "A3",
+      "trace": "traceA"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a0-thinking-q4",
+      "configuration_sha256": "41a1d572d01a323ca14a07875caf44a229111cb30fd34ac7eedc51e5d606e605",
+      "model": "M7",
+      "architecture": "A0",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a1-thinking-q4",
+      "configuration_sha256": "ab1a67e07ab4db53ae4b1b569ac3253221d94724d66a045e01d3770574e10ce8",
+      "model": "M7",
+      "architecture": "A1",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a2-thinking-q4",
+      "configuration_sha256": "e2e2d746d0cc49d4a8deb050ef905d6efcf65b6e6fcbfcb474a7391780263230",
+      "model": "M7",
+      "architecture": "A2",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a3-thinking-q4",
+      "configuration_sha256": "a1b8878f76df3ebc4e2a7518eca0ac5adf31fef06c9478989fe1d73ad0d24dae",
+      "model": "M7",
+      "architecture": "A3",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a0-thinking-q4",
+      "configuration_sha256": "74353cf38af196afc5648689dc0832c048c78ebff2a0ecb3dcba0234df085c6e",
+      "model": "M8",
+      "architecture": "A0",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a1-thinking-q4",
+      "configuration_sha256": "15fb814655cfb18df27c948eef21466f506d40d8d252b28c6f1927d957aabb5c",
+      "model": "M8",
+      "architecture": "A1",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a2-thinking-q4",
+      "configuration_sha256": "f65824066427ffd0047eec53a16ed8e622bd892102fa27ffbaf24fc64c4e6fc2",
+      "model": "M8",
+      "architecture": "A2",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a3-thinking-q4",
+      "configuration_sha256": "7af4fe73e9e7dabaace4db698c1b2f861dfb5e397b49c48ca56b3e0f0ab8bcf0",
+      "model": "M8",
+      "architecture": "A3",
+      "trace": "thinking"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a0-coder-q4",
+      "configuration_sha256": "53da761e21f25be1309a8cd301455ccef1e16278d30d7c532f4409ecafcd941d",
+      "model": "M7",
+      "architecture": "A0",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a1-coder-q4",
+      "configuration_sha256": "8a6608111aa08dd67954305477a3d641afd79d3ce342b3dd453bbd73f49075cc",
+      "model": "M7",
+      "architecture": "A1",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a2-coder-q4",
+      "configuration_sha256": "c11375d68fc47c459d0283d9d32458bc7a8ab01b7ba1518caf484ad8aed8b396",
+      "model": "M7",
+      "architecture": "A2",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a3-coder-q4",
+      "configuration_sha256": "81b3d01c82c4446c460162d50ef771041ffa859b6408e11c0080892c0de5c8dc",
+      "model": "M7",
+      "architecture": "A3",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a0-coder-q4",
+      "configuration_sha256": "7529255b58e6510bf1b5164d088b24a732ee2b6fcbc5691665ef2b1fc258a266",
+      "model": "M8",
+      "architecture": "A0",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a1-coder-q4",
+      "configuration_sha256": "fde30d17b85157b65daae2b8d41857be5bf595144f3b0b59b606566496d2d7f5",
+      "model": "M8",
+      "architecture": "A1",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a2-coder-q4",
+      "configuration_sha256": "c892764d576bfd2ee95adaba597864a7dbb366e3d2341efa99b2befc7184d7d5",
+      "model": "M8",
+      "architecture": "A2",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a3-coder-q4",
+      "configuration_sha256": "5b97d352498154185a3912c0f4922548bf7e67fbcec3f84c062b5aa611f60ea5",
+      "model": "M8",
+      "architecture": "A3",
+      "trace": "coder"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a0-traceb-q4",
+      "configuration_sha256": "1a311952e5bbc79760487b527e23b3f5f116ef2375d66854a81eb2430158cefc",
+      "model": "M7",
+      "architecture": "A0",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a1-traceb-q4",
+      "configuration_sha256": "7f2036bfb9795f9f6d609bf878b0c13a103c096c7c064e5a21096170786fc292",
+      "model": "M7",
+      "architecture": "A1",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a2-traceb-q4",
+      "configuration_sha256": "a1b5cd76bf8604fe4474ab187f085e8990c2230afca22407df95a4ee2af671f9",
+      "model": "M7",
+      "architecture": "A2",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p3-m7-a3-traceb-q4",
+      "configuration_sha256": "c52dfe1e09a2198b0ca6c7f324fde7656938625eff912ad12d07bc2721a5803b",
+      "model": "M7",
+      "architecture": "A3",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a0-traceb-q4",
+      "configuration_sha256": "aa5c05b6cb46b9bec4dcf32a7a1ef32f64a12236e21f349cb200b5d9443a9460",
+      "model": "M8",
+      "architecture": "A0",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a1-traceb-q4",
+      "configuration_sha256": "fdf95f5c81d3da7c5f26ccacabe739632219009aa11ff551e1ecb06f5bfd2326",
+      "model": "M8",
+      "architecture": "A1",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a2-traceb-q4",
+      "configuration_sha256": "fe78bd6a37c08d9609502fc7d66497fed21836444b74e20c503a6c202c62f35f",
+      "model": "M8",
+      "architecture": "A2",
+      "trace": "traceB"
+    },
+    {
+      "case_id": "h100-off-p3-m8-a3-traceb-q4",
+      "configuration_sha256": "1445dda613b0453bc3ea85faa4043b26b15bb9095a90041db7441b8534e0a322",
+      "model": "M8",
+      "architecture": "A3",
+      "trace": "traceB"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,169 @@
+{
+  "case_count": 32,
+  "unique_cases": 32,
+  "all_full_traces": true,
+  "formal_executed": 0,
+  "expected_capacity_failures": 4,
+  "cases": [
+    {
+      "case_id": "kimi_k3-hbm_only-traceA",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": true
+    },
+    {
+      "case_id": "kimi_k3-hbm_only-traceB",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": true
+    },
+    {
+      "case_id": "kimi_k3-hbm_only-coder",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": true
+    },
+    {
+      "case_id": "kimi_k3-hbm_only-thinking",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": true
+    },
+    {
+      "case_id": "kimi_k3-hbf_direct-traceA",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "kimi_k3-hbf_direct-traceB",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "kimi_k3-hbf_direct-coder",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "kimi_k3-hbf_direct-thinking",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "kimi_k3-co_located_hbm_hbf-traceA",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "kimi_k3-co_located_hbm_hbf-traceB",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "kimi_k3-co_located_hbm_hbf-coder",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "kimi_k3-co_located_hbm_hbf-thinking",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "kimi_k3-gpu_hbm_hbf_cascade-traceA",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "kimi_k3-gpu_hbm_hbf_cascade-traceB",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "kimi_k3-gpu_hbm_hbf_cascade-coder",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "kimi_k3-gpu_hbm_hbf_cascade-thinking",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-hbm_only-traceA",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-hbm_only-traceB",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-hbm_only-coder",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-hbm_only-thinking",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-hbf_direct-traceA",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-hbf_direct-traceB",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-hbf_direct-coder",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-hbf_direct-thinking",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-co_located_hbm_hbf-traceA",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-co_located_hbm_hbf-traceB",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-co_located_hbm_hbf-coder",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-co_located_hbm_hbf-thinking",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-gpu_hbm_hbf_cascade-traceA",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-gpu_hbm_hbf_cascade-traceB",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-gpu_hbm_hbf_cascade-coder",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    },
+    {
+      "case_id": "qwen38_flash_next-gpu_hbm_hbf_cascade-thinking",
+      "status": "configuration_bound_not_executed",
+      "expected_capacity_failure": false
+    }
+  ]
+}

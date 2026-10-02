@@ -1,0 +1,13 @@
+{
+  "old_controller_pid": 150540,
+  "new_controller_pid": 1432466,
+  "unchanged_production_pids": [
+    129005,
+    129016,
+    129017
+  ],
+  "owner_override": {
+    "M5/A1/thinking": "local_wsl_dp2_v1"
+  },
+  "reason": "prevent duplicate full-trace computation; no simulator change"
+}

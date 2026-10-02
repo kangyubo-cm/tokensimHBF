@@ -1,0 +1,361 @@
+{
+  "files": [
+    {
+      "case": "M6/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1/capabilities.jsonl",
+      "copy": "after_exit/M6_A1_coder/capabilities.jsonl",
+      "sha256": "510ec12bb3a83a9fb5ea84e2af5a31c5848860337dae0bb7ea97506351b3f9a0",
+      "bytes": 35624
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1/case.json",
+      "copy": "after_exit/M6_A1_coder/case.json",
+      "sha256": "63d9bed5dbac7af1154fc09d6b754ef201470f3175f888f2819b955acf60141d",
+      "bytes": 13727
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1/counter_windows.jsonl",
+      "copy": "after_exit/M6_A1_coder/counter_windows.jsonl",
+      "sha256": "9e417280a8ade642bd1c94996f99b02c5c8b83236547b3fabf6a3a53a0182119",
+      "bytes": 2243228
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1/dynamic_batch_windows.jsonl",
+      "copy": "after_exit/M6_A1_coder/dynamic_batch_windows.jsonl",
+      "sha256": "d27a77f0b0fcaddb678d08cc21f18466ad28cb4f03d56a351cbcb283f946dbca",
+      "bytes": 36827
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1/error.txt",
+      "copy": "after_exit/M6_A1_coder/error.txt",
+      "sha256": "4210555ab76a2c25515b9f1c6d79f77464d251e0630ec59fe653e64a1be03403",
+      "bytes": 2242
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1/memory_link_windows.jsonl",
+      "copy": "after_exit/M6_A1_coder/memory_link_windows.jsonl",
+      "sha256": "5cdb038bf1a26ec981de74ee2bdf80087bfb68c702f363308ba8efa7c1222f93",
+      "bytes": 22803358
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1/operator_windows.jsonl",
+      "copy": "after_exit/M6_A1_coder/operator_windows.jsonl",
+      "sha256": "f3c4c6f3deca30ff075c1f36dba80b0b58d2ba6ba401bba31716e5f2c289d1e7",
+      "bytes": 133774
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1/progress.json",
+      "copy": "after_exit/M6_A1_coder/progress.json",
+      "sha256": "30073a3bbfb9b8ce3bd8df10302d4c55b5af264eb4ffea32aa61e8c2d7c783f6",
+      "bytes": 368
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1/requests.jsonl",
+      "copy": "after_exit/M6_A1_coder/requests.jsonl",
+      "sha256": "1a375e7746c80e5ce965ff3343a50e2e0a2e114cc42423a579aab491f8079621",
+      "bytes": 1312805
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1/run.log",
+      "copy": "after_exit/M6_A1_coder/run.log",
+      "sha256": "e9d2ef4c950805a3944f55a38234aa82c5af762c496b257b5d6830458992bef2",
+      "bytes": 183
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1/status.json",
+      "copy": "after_exit/M6_A1_coder/status.json",
+      "sha256": "018d30e0a854891b464b113a49dd25f84e41b590fa0c0eefe0aae6cdce640c13",
+      "bytes": 206
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1/summary.json",
+      "copy": "after_exit/M6_A1_coder/summary.json",
+      "sha256": "df264475b9485dfa9ac2255432f34b90ea86f4d96b8ba5ecec3353a3540d1f20",
+      "bytes": 1514
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-0srrfoe3/keys.sqlite3",
+      "copy": "after_exit/host_catalog/M6_A1_coder/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-62od9fhq/keys.sqlite3",
+      "copy": "after_exit/host_catalog/M6_A1_coder/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-6yys7nth/keys.sqlite3",
+      "copy": "after_exit/host_catalog/M6_A1_coder/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-9w9tu4vx/keys.sqlite3",
+      "copy": "after_exit/host_catalog/M6_A1_coder/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-ofmjdh_a/keys.sqlite3",
+      "copy": "after_exit/host_catalog/M6_A1_coder/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-sdz2x1wn/keys.sqlite3",
+      "copy": "after_exit/host_catalog/M6_A1_coder/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-y574_93q/keys.sqlite3",
+      "copy": "after_exit/host_catalog/M6_A1_coder/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    },
+    {
+      "case": "M6/A1/coder",
+      "source": "/mnt/n0n1/kyb/tokensimHBF_final56_20260929/m6_host_catalog/keys-3868826-yodfa1kv/keys.sqlite3",
+      "copy": "after_exit/host_catalog/M6_A1_coder/keys.sqlite3",
+      "sha256": "851eb561875fb58fc43027b8f1e0c56460003cd14fe6270dd498e1a1de2e2717",
+      "bytes": 12288
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/case.json",
+      "copy": "after_exit/M5_A1_coder/case.json",
+      "sha256": "a6e29af1be46a7630d9a0fff97df9069dc8f6e0d10555591df482508b2c1c6d4",
+      "bytes": 13834
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/dp0.log",
+      "copy": "after_exit/M5_A1_coder/dp0.log",
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0",
+      "bytes": 380
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/dp1.log",
+      "copy": "after_exit/M5_A1_coder/dp1.log",
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0",
+      "bytes": 380
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/error.txt",
+      "copy": "after_exit/M5_A1_coder/error.txt",
+      "sha256": "c902798a3d1476e4d17d36ee5f78cbe2de7f4e04c6e7e40236ad90c9266ac15f",
+      "bytes": 199
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/host_workers.json",
+      "copy": "after_exit/M5_A1_coder/host_workers.json",
+      "sha256": "e4fe178468eb370ccf84e825e2cabead3e503dfedf8ba1831e6c99b88c085c8a",
+      "bytes": 434
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/partition_manifest.json",
+      "copy": "after_exit/M5_A1_coder/partition_manifest.json",
+      "sha256": "f9609e4bcd3416b42ae1a9729aa5ee2add48e4b52d384c6275cd50f2989b446d",
+      "bytes": 1496
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/progress.json",
+      "copy": "after_exit/M5_A1_coder/progress.json",
+      "sha256": "91cda4e4b8f38651e61aecb72ebe9b764cf3356c6c11d5d2202180854abdfead",
+      "bytes": 300
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shard_configs/dp0.json",
+      "copy": "after_exit/M5_A1_coder/shard_configs/dp0.json",
+      "sha256": "e51429b1023303016266c7e41240886c1b1c96ad69f8bd9db7fda4cf6ba5ffb2",
+      "bytes": 14279
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shard_configs/dp1.json",
+      "copy": "after_exit/M5_A1_coder/shard_configs/dp1.json",
+      "sha256": "27aec63b4983fad19e7624d6ef587133eb97a32162d290a1c19e62d45bcce10d",
+      "bytes": 14279
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/0/capabilities.jsonl",
+      "copy": "after_exit/M5_A1_coder/shards/0/capabilities.jsonl",
+      "sha256": "f483f8051445ec319002bed8a8f52905b3a75904e67b7a8f784f096bd6edac00",
+      "bytes": 15980
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/0/case.json",
+      "copy": "after_exit/M5_A1_coder/shards/0/case.json",
+      "sha256": "e51429b1023303016266c7e41240886c1b1c96ad69f8bd9db7fda4cf6ba5ffb2",
+      "bytes": 14279
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/0/counter_windows.jsonl",
+      "copy": "after_exit/M5_A1_coder/shards/0/counter_windows.jsonl",
+      "sha256": "63f5e87586a63f3926fb41eb292e7976bd40b004231c96446cea790f76451317",
+      "bytes": 601543
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/0/dynamic_batch_windows.jsonl",
+      "copy": "after_exit/M5_A1_coder/shards/0/dynamic_batch_windows.jsonl",
+      "sha256": "17564168dd7b54700291723d66d848349b462189f7c9f606788d29d3dcb7457e",
+      "bytes": 24916
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/0/memory_link_windows.jsonl",
+      "copy": "after_exit/M5_A1_coder/shards/0/memory_link_windows.jsonl",
+      "sha256": "7098f6ac53b5d885ba19993f0b33a325145f399cd0114b84dea59191ede2dffe",
+      "bytes": 5607673
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/0/operator_windows.jsonl",
+      "copy": "after_exit/M5_A1_coder/shards/0/operator_windows.jsonl",
+      "sha256": "cbe749708bdf313d2abac5376f4e4c0670d7df6afcc3eb4093efde180d38a00b",
+      "bytes": 94444
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/0/progress.json",
+      "copy": "after_exit/M5_A1_coder/shards/0/progress.json",
+      "sha256": "636e808522bfe931a88507cbeb5cd241fa89a44f942e2cb3ceae6dabb3251f06",
+      "bytes": 367
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/0/requests.jsonl",
+      "copy": "after_exit/M5_A1_coder/shards/0/requests.jsonl",
+      "sha256": "02ee009f779b5298d82d9354bc0d54ebbc762f28efce89a8b7dcc41a2ecf76ad",
+      "bytes": 463203
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/0/run.log",
+      "copy": "after_exit/M5_A1_coder/shards/0/run.log",
+      "sha256": "7a83fbd7d4815b3b328ae68010b6c86455849bc3129ef35ac1f0a1e9725f6d58",
+      "bytes": 187
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/0/status.json",
+      "copy": "after_exit/M5_A1_coder/shards/0/status.json",
+      "sha256": "312e4c9e5078a64569183f2258ed6937b7a3bdc22807cb3ea648036beb0ac29e",
+      "bytes": 185
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/1/capabilities.jsonl",
+      "copy": "after_exit/M5_A1_coder/shards/1/capabilities.jsonl",
+      "sha256": "7f9cea01551a02c22ec00d6977d7fc1aeade99435350fa30cdbaa0c34cbb760d",
+      "bytes": 15980
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/1/case.json",
+      "copy": "after_exit/M5_A1_coder/shards/1/case.json",
+      "sha256": "27aec63b4983fad19e7624d6ef587133eb97a32162d290a1c19e62d45bcce10d",
+      "bytes": 14279
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/1/counter_windows.jsonl",
+      "copy": "after_exit/M5_A1_coder/shards/1/counter_windows.jsonl",
+      "sha256": "94b5ba20feb648ec7ec4748da3aaaff1a7b9f11f27470f70af5e686aea1bb512",
+      "bytes": 583702
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/1/dynamic_batch_windows.jsonl",
+      "copy": "after_exit/M5_A1_coder/shards/1/dynamic_batch_windows.jsonl",
+      "sha256": "71be0500f2eb1e91f8b5fbb9e7f93196cdf1a3de152e968613ba62f75a3f75ea",
+      "bytes": 24205
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/1/memory_link_windows.jsonl",
+      "copy": "after_exit/M5_A1_coder/shards/1/memory_link_windows.jsonl",
+      "sha256": "5c954aad8ee6973797c9bad86be8a56e924c67e50a60c4142bc292431ce17246",
+      "bytes": 5448316
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/1/operator_windows.jsonl",
+      "copy": "after_exit/M5_A1_coder/shards/1/operator_windows.jsonl",
+      "sha256": "1fc881695ea3a3e9ecc6802f89f2ee03723decfe8a280f1e60ea10cfe2be5e4f",
+      "bytes": 91672
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/1/progress.json",
+      "copy": "after_exit/M5_A1_coder/shards/1/progress.json",
+      "sha256": "3ced278724f636137ee2e633e7473b019b04a2a6859147fd445b4f893a84457a",
+      "bytes": 363
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/1/requests.jsonl",
+      "copy": "after_exit/M5_A1_coder/shards/1/requests.jsonl",
+      "sha256": "2de1c77cd2341698fb88e8857d591a109bae06237c70cc9c5d806e5901c95f30",
+      "bytes": 431746
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/1/run.log",
+      "copy": "after_exit/M5_A1_coder/shards/1/run.log",
+      "sha256": "7a83fbd7d4815b3b328ae68010b6c86455849bc3129ef35ac1f0a1e9725f6d58",
+      "bytes": 187
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/1/status.json",
+      "copy": "after_exit/M5_A1_coder/shards/1/status.json",
+      "sha256": "14861e198f1dfebaf48713f387a5bbf9d526a40d41c773c6eab8bc73a66c6d7c",
+      "bytes": 185
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/status.json",
+      "copy": "after_exit/M5_A1_coder/status.json",
+      "sha256": "19a72575d1e9ffe048fc2046611dedec62bb8581118960fad466f62c03aa91c0",
+      "bytes": 199
+    },
+    {
+      "case": "M5/A1/coder",
+      "source": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/summary.json",
+      "copy": "after_exit/M5_A1_coder/summary.json",
+      "sha256": "e56b6572d82e5d5cf6ce3bf9c0084e0b3c55a4eb7bd208c7f9bfedf788cfd9b3",
+      "bytes": 176
+    }
+  ]
+}

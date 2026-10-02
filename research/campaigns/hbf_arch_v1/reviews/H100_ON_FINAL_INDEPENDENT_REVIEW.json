@@ -1,0 +1,24 @@
+{
+  "status": "accepted_H100on128_exact_same_code_pair",
+  "code_commit": "5708ce080d2b319aa7a23573e2dee62574d4e151",
+  "pending_manifest_sha256": "0e818b34ce255f72c6905702e07ed069163c5ac3cff5076c0fb68604d880c7cd",
+  "off_manifest_sha256": "552eea15d247f0c5109aeed072bac21ebe1769d676a09569a935e13592fc2d86",
+  "case_count": 128,
+  "verified_git_assets": 93,
+  "physical_model_device_trace_fabric_serving_controls_unchanged": true,
+  "differences": [
+    "prefix_cache enable",
+    "approvedon memoryprofile",
+    "approvedon residencyledger",
+    "exactexpectedcapacity caseid changes off to on"
+  ],
+  "same_off_on_code_no_numeric_version_delta": true,
+  "capacity_case_count": 1,
+  "comparison_scope": "whole prefix-serving strategy including statequota/placement/blockgeometry/cost; performance ratios require reviewed paired results",
+  "reused_reviews": [
+    "H100_CORE_PAIR_INTEGRATED_REVIEW.json",
+    "H100_OFF_5708_FINAL_REVIEW.json",
+    "H100_PIPELINE_TESTS.log"
+  ],
+  "errors": []
+}

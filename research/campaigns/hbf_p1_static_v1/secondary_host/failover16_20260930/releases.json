@@ -1,0 +1,23 @@
+{
+  "M6": {
+    "repo": "/home/kyb/HBFidea/releases/m6_native_failover_20260930",
+    "commit": "26b7f9037e8ccebdf25b51a541be01f0a6b0d8cf",
+    "validation_source": "/home/kyb/HBFidea/m6_fabricnative_v1/evidence/METADATA.json",
+    "validated_python_and_native_sources_equal": true
+  },
+  "M78A1": {
+    "repo": "/home/kyb/HBFidea/releases/m78_a1_failover_20260930",
+    "commit": "424c8ff7d055fb7209631a9f17e6a1c4169b199f",
+    "original_commit": "4ac53412ccd91f21af46248268160e3418218564",
+    "scope": {
+      "base_commit": "afe109a79fe530d431456387c516a33f9d3883e7",
+      "scope": "execution-only TP8 host rank-process for M7/M8 A1; A3 prohibited",
+      "science_change": false,
+      "validated": {
+        "M7_A1_128": "3.650957x; five streams + summary science EXACT",
+        "M8_A1_4": "6.673286x vs native; five streams + summary science EXACT"
+      }
+    },
+    "code_copied_byte_for_byte_from_rescue": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "source_request_id": 22,
+  "input_length": 7061,
+  "output_length": 129,
+  "probe": "exact original hashes and full prefill through repaired allocator",
+  "passed": true,
+  "internal_tiles": 3,
+  "physical_read_bytes": 8056823808,
+  "physical_write_bytes": 58613760,
+  "max_near_stack_occupancy": 41942656
+}

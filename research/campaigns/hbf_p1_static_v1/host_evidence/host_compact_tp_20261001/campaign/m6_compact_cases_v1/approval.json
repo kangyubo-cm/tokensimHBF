@@ -1,0 +1,98 @@
+{
+  "manager_review": "passed",
+  "cases": [
+    {
+      "logical_case": "M6/A1/thinking",
+      "case_id": "static-p1-m6-a1-thinking-b200-off-q4-node04-parallel-native-v1-host2735-retry1-gc-static-v1-compact-logical-v1",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_compact_cases_v1/M6_A1_thinking.json",
+      "configuration_sha256": "89a4c6863bb500b2cf58fe68576db6be29d2bb6e78ea52a469f569c0b3ccaef5",
+      "code_commit": "20fc7e4439e9509f8728311d34491db0484f8ca9",
+      "host_slots": 8,
+      "reservation_gib": 24,
+      "replaces": "static-p1-m6-a1-thinking-b200-off-q4-node04-parallel-native-v1-host2735-retry1-gc-static-v1"
+    },
+    {
+      "logical_case": "M6/A3/thinking",
+      "case_id": "static-p1-m6-a3-thinking-b200-off-q4-node04-clean26b7f-v1-host2735-retry1-gc-static-v1-compact-logical-v1",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_compact_cases_v1/M6_A3_thinking.json",
+      "configuration_sha256": "79935b7d9758251bc572b1f31c3a9a9fbef1267bd501c2953c0170cbf5a27940",
+      "code_commit": "20fc7e4439e9509f8728311d34491db0484f8ca9",
+      "host_slots": 8,
+      "reservation_gib": 24,
+      "replaces": "static-p1-m6-a3-thinking-b200-off-q4-node04-clean26b7f-v1-host2735-retry1-gc-static-v1"
+    },
+    {
+      "logical_case": "M6/A3/traceA",
+      "case_id": "static-p1-m6-a3-tracea-b200-off-q4-node04-clean26b7f-v1-host2735-retry1-gc-static-v1-compact-logical-v1",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_compact_cases_v1/M6_A3_traceA.json",
+      "configuration_sha256": "19a199034b8b9b62bd9127eec9e3448ad1e117a976c8840ee31166ec7ffeb585",
+      "code_commit": "20fc7e4439e9509f8728311d34491db0484f8ca9",
+      "host_slots": 8,
+      "reservation_gib": 24,
+      "replaces": "static-p1-m6-a3-tracea-b200-off-q4-node04-clean26b7f-v1-host2735-retry1-gc-static-v1"
+    },
+    {
+      "logical_case": "M6/A1/traceB",
+      "case_id": "static-p1-m6-a1-traceb-b200-off-q4-node04-parallel-native-v1-host2735-retry1-gc-static-v1-compact-logical-v1",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_compact_cases_v1/M6_A1_traceB.json",
+      "configuration_sha256": "c9bdeb5988708d67aa07b4c2f9ddf45ebfefabcfa69283013c856cf23210941e",
+      "code_commit": "20fc7e4439e9509f8728311d34491db0484f8ca9",
+      "host_slots": 8,
+      "reservation_gib": 24,
+      "replaces": "static-p1-m6-a1-traceb-b200-off-q4-node04-parallel-native-v1-host2735-retry1-gc-static-v1"
+    },
+    {
+      "logical_case": "M6/A3/coder",
+      "case_id": "static-p1-m6-a3-coder-b200-off-q4-node04-failover-v1-host2735-retry1-gc-static-v1-compact-logical-v1",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_compact_cases_v1/M6_A3_coder.json",
+      "configuration_sha256": "d88d7be3eb46d3c7c901175d873d2bdba7bdefacd5d6b3524effb22b50ca08bd",
+      "code_commit": "20fc7e4439e9509f8728311d34491db0484f8ca9",
+      "host_slots": 8,
+      "reservation_gib": 24,
+      "replaces": "static-p1-m6-a3-coder-b200-off-q4-node04-failover-v1-host2735-retry1-gc-static-v1"
+    },
+    {
+      "logical_case": "M6/A1/coder",
+      "case_id": "static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1-gc-static-v1-compact-logical-v1",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_compact_cases_v1/M6_A1_coder.json",
+      "configuration_sha256": "90f0df89cd81e355c46d853575b22c6cb151abdb502e8e47d13b4e93c4d34163",
+      "code_commit": "20fc7e4439e9509f8728311d34491db0484f8ca9",
+      "host_slots": 8,
+      "reservation_gib": 24,
+      "replaces": "static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1-gc-static-v1"
+    },
+    {
+      "logical_case": "M6/A3/traceB",
+      "case_id": "static-p1-m6-a3-traceb-b200-off-q4-node04-failover-v1-host2735-retry1-gc-static-v1-compact-logical-v1",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/m6_compact_cases_v1/M6_A3_traceB.json",
+      "configuration_sha256": "bf7a94a7051367165d82b25193f112eef22b3162b0578fe22b6abea5d2550ce4",
+      "code_commit": "20fc7e4439e9509f8728311d34491db0484f8ca9",
+      "host_slots": 8,
+      "reservation_gib": 24,
+      "replaces": "static-p1-m6-a3-traceb-b200-off-q4-node04-failover-v1-host2735-retry1-gc-static-v1"
+    }
+  ],
+  "science_fields_unchanged": [
+    "model",
+    "architecture",
+    "fabric",
+    "trace",
+    "serving",
+    "recording",
+    "required_observability",
+    "tensor_residency_ledger",
+    "policy",
+    "batch",
+    "capability"
+  ],
+  "full_stream_equivalence": [
+    "/home/kyb/HBFidea/diagnostics/compact_logical_blocks_20261001/matched_gate.json",
+    "/home/kyb/HBFidea/diagnostics/compact_logical_blocks_20261001/a1_gate.json",
+    "/home/kyb/HBFidea/diagnostics/compact_logical_blocks_20261001/a3_gate.json"
+  ],
+  "physical_invariants": "tests/test_compact_logical_blocks.py passed 3 tests; precise legacy block sizes/ids/token counts/materialization; physical block list untouched",
+  "memory_evidence": "/home/kyb/HBFidea/diagnostics/full_input_fork_memory_20261001/compact20step_memory.json",
+  "memory_peak_not_claimed": true,
+  "timestamp_utc": "2026-10-01T10:07:19.507887+00:00",
+  "active_workers_not_migrated_without_user_permission": true
+}

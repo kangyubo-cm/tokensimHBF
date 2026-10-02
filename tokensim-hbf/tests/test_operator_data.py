@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import tempfile
 import unittest
+import subprocess
+import sys
 from pathlib import Path
 
 from TokenSim.errors import ConfigurationError
@@ -75,6 +77,16 @@ class WorkloadFormulaTest(unittest.TestCase):
 
 
 class AnalyticalModelTest(unittest.TestCase):
+    def test_groq_family_loads_after_gpu_module_registered_first(self):
+        # Import order was previously able to leave the registry nonempty
+        # while Groq had never registered itself, silently selecting generic.
+        code = (
+            "from TokenSim.operator_data.analytical import gpu; "
+            "from TokenSim.operator_data.analytical.base import analytical_model_for; "
+            "assert analytical_model_for('groq_tsp').family == 'groq_tsp'"
+        )
+        subprocess.run([sys.executable, "-c", code], check=True)
+
     def test_gpu_and_groq_models_produce_bounded_estimates(self):
         catalog = DeviceCatalog.load("data/devices")
         for name in ("a100_sxm_80g", "groqchip_v1", "rtx_4090"):

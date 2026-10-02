@@ -1,0 +1,24 @@
+{
+  "source_commit": "7744902ae9f9997465d1c0afce8d7d67d2b8151c",
+  "review": "original two independent causal counterexamples rerun against changed code",
+  "passed": true,
+  "probe": {
+    "read": {
+      "first_downstream_start_s": 0.00391025,
+      "last_downstream_end_s": 1.0000041040960002,
+      "completion_s": 1.0000041081920001,
+      "lower_bound_s": 0.00390625,
+      "physical_media_bytes": 1048576,
+      "reservations": 1024
+    },
+    "write": {
+      "first_downstream_start_s": 0.0039063581920000005,
+      "last_downstream_end_s": 1.000075108192,
+      "completion_s": 1.000075108192,
+      "lower_bound_s": 0.00390625,
+      "physical_media_bytes": 1048576,
+      "reservations": 1024
+    }
+  },
+  "scope": "primitive only; staging bytes, chunk size, overlap of primary/remote paths and runtime adapter still require explicit final configuration"
+}

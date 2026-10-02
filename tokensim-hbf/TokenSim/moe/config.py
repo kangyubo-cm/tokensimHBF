@@ -13,6 +13,10 @@ class RoutingConfig:
     distribution: str = "uniform"
     hot_experts: list[int] | None = None
     hot_expert_fraction: float = 0.5
+    synthetic_mode: str = "legacy_histogram"
+    seed: int = 0
+    hash_router_layers: int = 0
+    synthetic_vocab_size: int = 0
 
     def __post_init__(self) -> None:
         if self.distribution not in {"uniform", "skew", "hot", "burst"}:
@@ -24,6 +28,20 @@ class RoutingConfig:
             raise ConfigurationError("moe_hot_expert_fraction must be in [0, 1]")
         if self.hot_experts is not None:
             self.hot_experts = [int(expert_id) for expert_id in self.hot_experts]
+        if self.synthetic_mode not in {"legacy_histogram", "token_layer_stratified", "token_layer_uniform", "token_hash_then_uniform"}:
+            raise ConfigurationError(
+                "moe synthetic_mode must be legacy_histogram, token_layer_stratified, "
+                "token_layer_uniform or token_hash_then_uniform"
+            )
+        self.seed = int(self.seed)
+        self.hash_router_layers = int(self.hash_router_layers)
+        self.synthetic_vocab_size = int(self.synthetic_vocab_size)
+        if self.hash_router_layers < 0 or self.synthetic_vocab_size < 0:
+            raise ConfigurationError("synthetic hash routing fields must be nonnegative")
+        if self.synthetic_mode == "token_hash_then_uniform" and (
+            self.hash_router_layers < 1 or self.synthetic_vocab_size < 1
+        ):
+            raise ConfigurationError("token_hash_then_uniform needs hash_router_layers and synthetic_vocab_size")
 
     @classmethod
     def from_value(cls, value: Any | None) -> "RoutingConfig":

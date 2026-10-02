@@ -1,0 +1,29 @@
+/home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+======================================================================
+ERROR: test_prefill_and_decode_records_use_wall_and_simulated_time (tests.test_architecture_boundaries.RequestCompletionDebugPrinterTest.test_prefill_and_decode_records_use_wall_and_simulated_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kyb/HBFidea/manager/code/tokensim-hbf/tests/test_architecture_boundaries.py", line 725, in test_prefill_and_decode_records_use_wall_and_simulated_time
+    LLMWorker.step(worker, [request], latency=0.1)
+  File "/home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/llm/llm_engine.py", line 349, in step
+    if self.memory_system is not None:
+       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'DebugWorkerStub' object has no attribute 'memory_system'
+
+======================================================================
+ERROR: test_single_token_request_emits_both_events (tests.test_architecture_boundaries.RequestCompletionDebugPrinterTest.test_single_token_request_emits_both_events)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kyb/HBFidea/manager/code/tokensim-hbf/tests/test_architecture_boundaries.py", line 750, in test_single_token_request_emits_both_events
+    LLMWorker.step(worker, [request], latency=0.1)
+  File "/home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/llm/llm_engine.py", line 349, in step
+    if self.memory_system is not None:
+       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'DebugWorkerStub' object has no attribute 'memory_system'
+
+----------------------------------------------------------------------
+Ran 73 tests in 3.532s
+
+FAILED (errors=2)
+[workload] Read 2 reqs from dataset "/tmp/tmp9k2iwqcq/two_turns.jsonl", prefill average 32.0, decode average 2.0

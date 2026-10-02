@@ -1,0 +1,184 @@
+{
+  "kimi_k3": {
+    "recurrent_prefill": {
+      "file": "kimi_k3_recurrent_prefill.json",
+      "operation_count": 5,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "GPU_compute_timing",
+        "kernel_scratch_materialization",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": false
+    },
+    "recurrent_decode": {
+      "file": "kimi_k3_recurrent_decode.json",
+      "operation_count": 4,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "GPU_compute_timing",
+        "kernel_scratch_materialization",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": false
+    },
+    "global_prefill": {
+      "file": "kimi_k3_global_prefill.json",
+      "operation_count": 2,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "exact_fused_kernel_tile_reuse",
+        "GPU_compute_timing",
+        "projection_and_gate_weight_bytes",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": false
+    },
+    "global_decode": {
+      "file": "kimi_k3_global_decode.json",
+      "operation_count": 2,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "GPU_compute_timing",
+        "kernel_scratch_materialization",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": false
+    },
+    "handoff": {
+      "file": "kimi_k3_handoff.json",
+      "operation_count": 1,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "GPU_compute_timing",
+        "kernel_scratch_materialization",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": true
+    },
+    "kda_to_gated_mla_nope": {
+      "file": "kimi_k3_kda_to_gated_mla_nope.json",
+      "operation_count": 2,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "GPU_compute_timing",
+        "kernel_scratch_materialization",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": true
+    },
+    "gated_mla_nope_to_kda": {
+      "file": "kimi_k3_gated_mla_nope_to_kda.json",
+      "operation_count": 2,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "GPU_compute_timing",
+        "kernel_scratch_materialization",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": true
+    },
+    "moe": {
+      "file": "kimi_k3_moe.json",
+      "operation_count": 16,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "GPU_compute_timing",
+        "kernel_scratch_materialization",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": false
+    }
+  },
+  "qwen38_flash_next": {
+    "recurrent_prefill": {
+      "file": "qwen38_flash_next_recurrent_prefill.json",
+      "operation_count": 5,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "GPU_compute_timing",
+        "kernel_scratch_materialization",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": false
+    },
+    "recurrent_decode": {
+      "file": "qwen38_flash_next_recurrent_decode.json",
+      "operation_count": 4,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "GPU_compute_timing",
+        "kernel_scratch_materialization",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": false
+    },
+    "global_prefill": {
+      "file": "qwen38_flash_next_global_prefill.json",
+      "operation_count": 607,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "GPU_compute_timing",
+        "actual_fused_kernel_read_tiling",
+        "projection_weight_bytes",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": false
+    },
+    "global_decode": {
+      "file": "qwen38_flash_next_global_decode.json",
+      "operation_count": 20,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "GPU_compute_timing",
+        "real_indexer_scores",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": false
+    },
+    "handoff": {
+      "file": "qwen38_flash_next_handoff.json",
+      "operation_count": 1,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "GPU_compute_timing",
+        "kernel_scratch_materialization",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": true
+    },
+    "gdn_to_qsa": {
+      "file": "qwen38_flash_next_gdn_to_qsa.json",
+      "operation_count": 2,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "GPU_compute_timing",
+        "kernel_scratch_materialization",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": true
+    },
+    "qsa_to_gdn": {
+      "file": "qwen38_flash_next_qsa_to_gdn.json",
+      "operation_count": 2,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "GPU_compute_timing",
+        "kernel_scratch_materialization",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": true
+    },
+    "moe": {
+      "file": "qwen38_flash_next_moe.json",
+      "operation_count": 10,
+      "scope": "semantic_traffic_fixture_not_full_model_prediction",
+      "not_modeled": [
+        "GPU_compute_timing",
+        "kernel_scratch_materialization",
+        "tier_placement"
+      ],
+      "external_dependencies_allowed": false
+    }
+  }
+}

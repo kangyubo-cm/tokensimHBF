@@ -1,0 +1,354 @@
+{
+  "utc": "2026-09-27T04:42:21.566805+00:00",
+  "progress": {
+    "stage": "formal_active",
+    "counts": {
+      "smoke": {
+        "reviewed": 8
+      },
+      "formal32": {
+        "running": 24,
+        "cancelled_by_user": 8
+      },
+      "followup16": {
+        "running": 8
+      }
+    },
+    "updated_utc": "2026-09-27T04:42:20.479559+00:00",
+    "resource": {
+      "running": 32,
+      "mem_available_gib": 152.43619537353516,
+      "disk_free_gib": 80.77290344238281,
+      "worker_reserved_gib": 110.02857685089111
+    },
+    "warnings": [],
+    "formal_first_batch_size": 24,
+    "followup_size": 16,
+    "active_case_count": 40,
+    "excluded_models": [
+      "M2"
+    ]
+  },
+  "preserved_exact_pids": 24,
+  "cancelled": 8,
+  "rows": [
+    {
+      "case": "static-p1-m5-a2-tracea-b200-off-q4",
+      "pid": 3921541,
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "steps": 36,
+      "tokens": 36,
+      "completed": 0,
+      "threads": "1"
+    },
+    {
+      "case": "static-p1-m6-a2-tracea-b200-off-q4",
+      "pid": 3921542,
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "steps": 1,
+      "tokens": 1,
+      "completed": 0,
+      "threads": "1"
+    },
+    {
+      "case": "static-p1-m5-a3-tracea-b200-off-q4",
+      "pid": 3921543,
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "steps": 128,
+      "tokens": 129,
+      "completed": 1,
+      "threads": "1"
+    },
+    {
+      "case": "static-p1-m6-a3-tracea-b200-off-q4",
+      "pid": 3921544,
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "steps": 53,
+      "tokens": 53,
+      "completed": 0,
+      "threads": "1"
+    },
+    {
+      "case": "static-p1-m5-a2-traceb-b200-off-q4",
+      "pid": 3921545,
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "steps": 0,
+      "tokens": 0,
+      "completed": 0,
+      "threads": "1"
+    },
+    {
+      "case": "static-p1-m6-a2-traceb-b200-off-q4",
+      "pid": 3921546,
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "steps": 0,
+      "tokens": 0,
+      "completed": 0,
+      "threads": "1"
+    },
+    {
+      "case": "static-p1-m5-a3-traceb-b200-off-q4",
+      "pid": 3921547,
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "steps": 0,
+      "tokens": 0,
+      "completed": 0,
+      "threads": "1"
+    },
+    {
+      "case": "static-p1-m6-a3-traceb-b200-off-q4",
+      "pid": 3921548,
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "steps": 0,
+      "tokens": 0,
+      "completed": 0,
+      "threads": "1"
+    }
+  ],
+  "service": "active",
+  "amendment": {
+    "schema": "static-p1-scope-amendment-v1",
+    "created_utc": "2026-09-27T04:38:41.622497+00:00",
+    "source_manifest_sha256": "3231ad4975e9e129aac943c151aa826fdbe800fe21da3e61d34b8f4af9b94fc4",
+    "authorization": "Latest direct user: cancel M2, retain M1 in same model class, replace freed slots with later experiments",
+    "mode": "merged_formal",
+    "excluded_models": [
+      "M2"
+    ],
+    "active_case_ids": [
+      "static-p1-m1-a2-tracea-b200-off-q4",
+      "static-p1-m1-a2-traceb-b200-off-q4",
+      "static-p1-m1-a2-coder-b200-off-q4",
+      "static-p1-m1-a2-thinking-b200-off-q4",
+      "static-p1-m1-a3-tracea-b200-off-q4",
+      "static-p1-m1-a3-traceb-b200-off-q4",
+      "static-p1-m1-a3-coder-b200-off-q4",
+      "static-p1-m1-a3-thinking-b200-off-q4",
+      "static-p1-m3-a2-tracea-b200-off-q4",
+      "static-p1-m3-a2-traceb-b200-off-q4",
+      "static-p1-m3-a2-coder-b200-off-q4",
+      "static-p1-m3-a2-thinking-b200-off-q4",
+      "static-p1-m3-a3-tracea-b200-off-q4",
+      "static-p1-m3-a3-traceb-b200-off-q4",
+      "static-p1-m3-a3-coder-b200-off-q4",
+      "static-p1-m3-a3-thinking-b200-off-q4",
+      "static-p1-m4-a2-tracea-b200-off-q4",
+      "static-p1-m4-a2-traceb-b200-off-q4",
+      "static-p1-m4-a2-coder-b200-off-q4",
+      "static-p1-m4-a2-thinking-b200-off-q4",
+      "static-p1-m4-a3-tracea-b200-off-q4",
+      "static-p1-m4-a3-traceb-b200-off-q4",
+      "static-p1-m4-a3-coder-b200-off-q4",
+      "static-p1-m4-a3-thinking-b200-off-q4",
+      "static-p1-m5-a2-tracea-b200-off-q4",
+      "static-p1-m5-a2-traceb-b200-off-q4",
+      "static-p1-m5-a2-coder-b200-off-q4",
+      "static-p1-m5-a2-thinking-b200-off-q4",
+      "static-p1-m5-a3-tracea-b200-off-q4",
+      "static-p1-m5-a3-traceb-b200-off-q4",
+      "static-p1-m5-a3-coder-b200-off-q4",
+      "static-p1-m5-a3-thinking-b200-off-q4",
+      "static-p1-m6-a2-tracea-b200-off-q4",
+      "static-p1-m6-a2-traceb-b200-off-q4",
+      "static-p1-m6-a2-coder-b200-off-q4",
+      "static-p1-m6-a2-thinking-b200-off-q4",
+      "static-p1-m6-a3-tracea-b200-off-q4",
+      "static-p1-m6-a3-traceb-b200-off-q4",
+      "static-p1-m6-a3-coder-b200-off-q4",
+      "static-p1-m6-a3-thinking-b200-off-q4"
+    ],
+    "priority_case_ids": [
+      "static-p1-m1-a2-tracea-b200-off-q4",
+      "static-p1-m1-a2-traceb-b200-off-q4",
+      "static-p1-m1-a2-coder-b200-off-q4",
+      "static-p1-m1-a2-thinking-b200-off-q4",
+      "static-p1-m1-a3-tracea-b200-off-q4",
+      "static-p1-m1-a3-traceb-b200-off-q4",
+      "static-p1-m1-a3-coder-b200-off-q4",
+      "static-p1-m1-a3-thinking-b200-off-q4",
+      "static-p1-m3-a2-tracea-b200-off-q4",
+      "static-p1-m3-a2-traceb-b200-off-q4",
+      "static-p1-m3-a2-coder-b200-off-q4",
+      "static-p1-m3-a2-thinking-b200-off-q4",
+      "static-p1-m3-a3-tracea-b200-off-q4",
+      "static-p1-m3-a3-traceb-b200-off-q4",
+      "static-p1-m3-a3-coder-b200-off-q4",
+      "static-p1-m3-a3-thinking-b200-off-q4",
+      "static-p1-m4-a2-tracea-b200-off-q4",
+      "static-p1-m4-a2-traceb-b200-off-q4",
+      "static-p1-m4-a2-coder-b200-off-q4",
+      "static-p1-m4-a2-thinking-b200-off-q4",
+      "static-p1-m4-a3-tracea-b200-off-q4",
+      "static-p1-m4-a3-traceb-b200-off-q4",
+      "static-p1-m4-a3-coder-b200-off-q4",
+      "static-p1-m4-a3-thinking-b200-off-q4",
+      "static-p1-m5-a2-tracea-b200-off-q4",
+      "static-p1-m6-a2-tracea-b200-off-q4",
+      "static-p1-m5-a3-tracea-b200-off-q4",
+      "static-p1-m6-a3-tracea-b200-off-q4",
+      "static-p1-m5-a2-traceb-b200-off-q4",
+      "static-p1-m6-a2-traceb-b200-off-q4",
+      "static-p1-m5-a3-traceb-b200-off-q4",
+      "static-p1-m6-a3-traceb-b200-off-q4",
+      "static-p1-m5-a2-coder-b200-off-q4",
+      "static-p1-m6-a2-coder-b200-off-q4",
+      "static-p1-m5-a3-coder-b200-off-q4",
+      "static-p1-m6-a3-coder-b200-off-q4",
+      "static-p1-m5-a2-thinking-b200-off-q4",
+      "static-p1-m6-a2-thinking-b200-off-q4",
+      "static-p1-m5-a3-thinking-b200-off-q4",
+      "static-p1-m6-a3-thinking-b200-off-q4"
+    ],
+    "target_workers": 32,
+    "cancelled_case_ids": [
+      "static-p1-m2-a2-tracea-b200-off-q4",
+      "static-p1-m2-a2-traceb-b200-off-q4",
+      "static-p1-m2-a2-coder-b200-off-q4",
+      "static-p1-m2-a2-thinking-b200-off-q4",
+      "static-p1-m2-a3-tracea-b200-off-q4",
+      "static-p1-m2-a3-traceb-b200-off-q4",
+      "static-p1-m2-a3-coder-b200-off-q4",
+      "static-p1-m2-a3-thinking-b200-off-q4"
+    ],
+    "preserved_workers": [
+      {
+        "case_id": "static-p1-m1-a2-tracea-b200-off-q4",
+        "pid": 3662993,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m1-a2-tracea-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m1-a2-traceb-b200-off-q4",
+        "pid": 3662994,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m1-a2-traceb-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m1-a2-coder-b200-off-q4",
+        "pid": 3662995,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m1-a2-coder-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m1-a2-thinking-b200-off-q4",
+        "pid": 3662996,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m1-a2-thinking-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m1-a3-tracea-b200-off-q4",
+        "pid": 3662997,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m1-a3-tracea-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m1-a3-traceb-b200-off-q4",
+        "pid": 3662998,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m1-a3-traceb-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m1-a3-coder-b200-off-q4",
+        "pid": 3662999,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m1-a3-coder-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m1-a3-thinking-b200-off-q4",
+        "pid": 3663000,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m1-a3-thinking-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m3-a2-tracea-b200-off-q4",
+        "pid": 3663010,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m3-a2-tracea-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m3-a2-traceb-b200-off-q4",
+        "pid": 3663012,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m3-a2-traceb-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m3-a2-coder-b200-off-q4",
+        "pid": 3663014,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m3-a2-coder-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m3-a2-thinking-b200-off-q4",
+        "pid": 3663016,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m3-a2-thinking-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m3-a3-tracea-b200-off-q4",
+        "pid": 3663018,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m3-a3-tracea-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m3-a3-traceb-b200-off-q4",
+        "pid": 3663020,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m3-a3-traceb-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m3-a3-coder-b200-off-q4",
+        "pid": 3663023,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m3-a3-coder-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m3-a3-thinking-b200-off-q4",
+        "pid": 3663025,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m3-a3-thinking-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m4-a2-tracea-b200-off-q4",
+        "pid": 3663027,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m4-a2-tracea-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m4-a2-traceb-b200-off-q4",
+        "pid": 3663028,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m4-a2-traceb-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m4-a2-coder-b200-off-q4",
+        "pid": 3663029,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m4-a2-coder-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m4-a2-thinking-b200-off-q4",
+        "pid": 3663031,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m4-a2-thinking-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m4-a3-tracea-b200-off-q4",
+        "pid": 3663033,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m4-a3-tracea-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m4-a3-traceb-b200-off-q4",
+        "pid": 3663035,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m4-a3-traceb-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m4-a3-coder-b200-off-q4",
+        "pid": 3663037,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m4-a3-coder-b200-off-q4"
+      },
+      {
+        "case_id": "static-p1-m4-a3-thinking-b200-off-q4",
+        "pid": 3663038,
+        "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/formal32/static-p1-m4-a3-thinking-b200-off-q4"
+      }
+    ],
+    "history_backup": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/amendments/drop_m2_20260927T043839Z",
+    "scientific_code_commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6"
+  }
+}

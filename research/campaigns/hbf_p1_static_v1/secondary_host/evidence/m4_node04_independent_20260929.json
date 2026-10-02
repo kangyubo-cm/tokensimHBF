@@ -1,0 +1,117 @@
+{
+  "reviewed_utc": "2026-09-28T16:44:26.722201+00:00",
+  "cases": [
+    {
+      "case_id": "static-p1-m4-a1-coder-b200-off-q4",
+      "architecture": "A1",
+      "trace": "coder",
+      "counts": {
+        "requests": 43011,
+        "input_tokens": 247212429,
+        "output_tokens": 34763950
+      },
+      "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068",
+      "archive_receipt": "node04_old_p1_static-p1-m4-a1-coder-b200-off-q4.json",
+      "original_postcheck": "pending_independent_review",
+      "independent_review": "passed"
+    },
+    {
+      "case_id": "static-p1-m4-a1-thinking-b200-off-q4",
+      "architecture": "A1",
+      "trace": "thinking",
+      "counts": {
+        "requests": 10812,
+        "input_tokens": 51496311,
+        "output_tokens": 39472157
+      },
+      "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068",
+      "archive_receipt": "node04_old_p1_static-p1-m4-a1-thinking-b200-off-q4.json",
+      "original_postcheck": "passed",
+      "independent_review": "passed"
+    },
+    {
+      "case_id": "static-p1-m4-a1-tracea-b200-off-q4",
+      "architecture": "A1",
+      "trace": "traceA",
+      "counts": {
+        "requests": 43058,
+        "input_tokens": 100382715,
+        "output_tokens": 18535289
+      },
+      "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068",
+      "archive_receipt": "node04_old_p1_static-p1-m4-a1-tracea-b200-off-q4.json",
+      "original_postcheck": "passed",
+      "independent_review": "passed"
+    },
+    {
+      "case_id": "static-p1-m4-a1-traceb-b200-off-q4",
+      "architecture": "A1",
+      "trace": "traceB",
+      "counts": {
+        "requests": 172800,
+        "input_tokens": 158029113,
+        "output_tokens": 15833228
+      },
+      "code_commit": "4db010287e4f24ecf4c99fdd4ca759577a2b6068",
+      "archive_receipt": "node04_old_p1_static-p1-m4-a1-traceb-b200-off-q4.json",
+      "original_postcheck": "passed",
+      "independent_review": "passed"
+    },
+    {
+      "case_id": "static-p1-m4-a3-coder-b200-off-q4",
+      "architecture": "A3",
+      "trace": "coder",
+      "counts": {
+        "requests": 43011,
+        "input_tokens": 247212429,
+        "output_tokens": 34763950
+      },
+      "code_commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6",
+      "archive_receipt": "node04_old_p1_static-p1-m4-a3-coder-b200-off-q4.json",
+      "original_postcheck": "pending_independent_review",
+      "independent_review": "passed"
+    },
+    {
+      "case_id": "static-p1-m4-a3-thinking-b200-off-q4",
+      "architecture": "A3",
+      "trace": "thinking",
+      "counts": {
+        "requests": 10812,
+        "input_tokens": 51496311,
+        "output_tokens": 39472157
+      },
+      "code_commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6",
+      "archive_receipt": "node04_old_p1_static-p1-m4-a3-thinking-b200-off-q4.json",
+      "original_postcheck": "passed",
+      "independent_review": "passed"
+    },
+    {
+      "case_id": "static-p1-m4-a3-tracea-b200-off-q4",
+      "architecture": "A3",
+      "trace": "traceA",
+      "counts": {
+        "requests": 43058,
+        "input_tokens": 100382715,
+        "output_tokens": 18535289
+      },
+      "code_commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6",
+      "archive_receipt": "node04_old_p1_static-p1-m4-a3-tracea-b200-off-q4.json",
+      "original_postcheck": "passed",
+      "independent_review": "passed"
+    },
+    {
+      "case_id": "static-p1-m4-a3-traceb-b200-off-q4",
+      "architecture": "A3",
+      "trace": "traceB",
+      "counts": {
+        "requests": 172800,
+        "input_tokens": 158029113,
+        "output_tokens": 15833228
+      },
+      "code_commit": "99a65e23de1a340fd4a2ef69ef70764a746d80a6",
+      "archive_receipt": "node04_old_p1_static-p1-m4-a3-traceb-b200-off-q4.json",
+      "original_postcheck": "passed",
+      "independent_review": "passed"
+    }
+  ]
+}

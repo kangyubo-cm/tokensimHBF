@@ -1,0 +1,390 @@
+{
+  "case_id": "discovery-axis-v2-m2-a1-thinking-c524288-q4-original-hbm-first-c7f7-hpc",
+  "priority": 4,
+  "model": {
+    "id": "M2",
+    "name": "qwen3.5-397b-a17b-fp8",
+    "group": "hybrid_gdn",
+    "repo": "Qwen/Qwen3.5-397B-A17B-FP8",
+    "precision": "FP8 mixed checkpoint",
+    "tp": 8,
+    "dp": 1,
+    "pp": 1,
+    "ep": 1,
+    "approved_spec_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6/research/hbf_campaign/profiles/model_roster_v1_1.json",
+    "profile_file": "/public/home/scnpaqqpka/HBFidea/code/tokensim-hbf/data/models/qwen3.5-397b-a17b-fp8.yaml",
+    "profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+    "revision": "ea5b4f81096f3901c91dea97f81324302495781d",
+    "not_modeled": [
+      "model-specific real B200 kernel calibration"
+    ]
+  },
+  "architecture": {
+    "id": "A1",
+    "platform": "B200",
+    "approved_spec_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/4db010287e4f24ecf4c99fdd4ca759577a2b6068/research/hbf_campaign/profiles/b200_architectures_v1_a1_cm7v.json",
+    "approved_spec_sha256": "502af0b935c2a22449e6d7528cc6b7a56762149e187c56ccf58497707b5b8a92",
+    "spec": {
+      "name": "HBM plus PCIe SSD",
+      "hbm_capacity_bytes_per_gpu": 193273528320,
+      "ssd_count_per_gpu": 4,
+      "ssd_nominal_capacity_bytes_each": 3200000000000,
+      "ssd_total_nominal_capacity_bytes_per_gpu": 12800000000000,
+      "ssd_aggregate_read_upper_Bps_per_gpu": 56000000000,
+      "ssd_aggregate_write_upper_Bps_per_gpu": 27000000000,
+      "host_link": "PCIe 5.0 x16 aggregate; four x4 SSD",
+      "ssd_small_io_curve": [
+        {
+          "size_bytes": 4096,
+          "qd1_read_latency_us_candidate": 80.37,
+          "qd1_write_latency_us_candidate": 41.667,
+          "grade": "D"
+        },
+        {
+          "size_bytes": 16384,
+          "qd1_read_latency_us_candidate": 81.17,
+          "qd1_write_latency_us_candidate": 42.427,
+          "grade": "D"
+        },
+        {
+          "size_bytes": 65536,
+          "qd1_read_latency_us_candidate": 84.681,
+          "qd1_write_latency_us_candidate": 49.709,
+          "grade": "D"
+        },
+        {
+          "size_bytes": 131072,
+          "qd1_read_latency_us_candidate": 89.362,
+          "qd1_write_latency_us_candidate": 59.418,
+          "grade": "D"
+        },
+        {
+          "size_bytes": 1048576,
+          "qd1_read_latency_us_candidate": 154.898,
+          "qd1_write_latency_us_candidate": 195.345,
+          "grade": "D"
+        }
+      ],
+      "ssd_small_io_status": "required_before_formal_A1_execution",
+      "host_dram_cache": false,
+      "placement_policy": "SSD backing; causal HBM tile/KV/state caching with DMA cost",
+      "ssd_small_io_curve_status": "derived_reference_not_direct_lookup",
+      "ssd_small_io_evidence_grade": "D",
+      "ssd_small_io_source_id": "a1-cm7v-source-assumptions",
+      "ssd_intrinsic_qd1_read_latency_s": 8e-05,
+      "ssd_intrinsic_qd1_write_latency_s": 4e-05,
+      "ssd_read_iops_per_drive": 2700000,
+      "ssd_write_iops_per_drive": 600000,
+      "ssd_mixed_iops_per_drive": 1049000,
+      "ssd_controller_slots_per_drive": 256,
+      "ssd_io_coalesce_bytes": 131072,
+      "hbm_no_host_dram_cache": true
+    },
+    "profile_file": "/home/kyb/HBFidea/releases/m2_native_frozen_66564c6/tokensim-hbf/data/memory_systems/hbf_arch_v1/a1_b200_hbm_cm7v_ssd_v1.json",
+    "profile_sha256": "43cb288ff8bf9aeb40b893a9eeeb3049e78ab6a8a79cc2db8b378f01ab219fc0"
+  },
+  "fabric": {
+    "id": "common_fabric_v1",
+    "spec": {
+      "schema_version": "hbf-fabric-profile-v1",
+      "id": "common_fabric_v1",
+      "scope": "research control, identical across B200/H100 and all memory architectures",
+      "endpoints": 8,
+      "topology": "single_nonblocking_switch_domain",
+      "per_endpoint_send_Bps": 450000000000,
+      "per_endpoint_receive_Bps": 450000000000,
+      "protocol_efficiency": 0.9,
+      "message_startup_s_per_stage": 1e-06,
+      "tensor_parallel_collective": "ring",
+      "dp_synchronization": false,
+      "source": "research/campaigns/hbf_arch_v1/PLAN.md v1.1 section 4.5",
+      "evidence_grade": "research_assumption"
+    },
+    "approved_spec_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6/research/hbf_campaign/profiles/common_fabric_v1.json",
+    "approved_spec_sha256": "c3f7f6a70aa0ba1ece86dd06914e4ff6c66cdf4bebbef6c7855fcd58322918aa",
+    "profile_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6/tokensim-hbf/data/topologies/common_fabric_v1.yaml",
+    "profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d"
+  },
+  "trace": {
+    "id": "thinking",
+    "trace_id": "thinking",
+    "plan_file": "/public/home/scnpaqqpka/HBFidea/expanded_axis/inputs/c524288-q4-original.jsonl",
+    "plan_sha256": "509d919c48738499eb8b0f2cb02eab42cb060bbcf096e21a0df71d1339a6a163",
+    "request_count": 16,
+    "input_tokens": 2953244,
+    "output_tokens": 17142,
+    "arrival_window_s": 4.0,
+    "target_qps_node": 4,
+    "discovery": {
+      "model_key": "M2",
+      "display_model": "M2",
+      "architecture": "A1",
+      "source_trace": "thinking",
+      "stage": "measured_context_cliff_one_axis_completion",
+      "axes": [
+        "context"
+      ],
+      "context_tokens": 524288,
+      "context_definition": "maximum_input_plus_original_output",
+      "native_context_limit": 262144,
+      "synthetic_stress": true,
+      "workload_context_transformed": true,
+      "input_scale": 25.893891312971043,
+      "output_lengths_unchanged": true,
+      "QPS": 4,
+      "arrival_pattern": "original",
+      "arrival": {
+        "mean_qps": 4,
+        "measurement_arrival_window_s": 4.0,
+        "arrival_last_s": 3.75,
+        "burst_size": null,
+        "order_preserved": true,
+        "original_gap_ratios_preserved": true
+      },
+      "request_count": 16,
+      "input_tokens": 2953244,
+      "output_tokens": 17142,
+      "source_selection": "fixed contiguous real-thinking window; all outputs retained, no internal request deletion",
+      "source_plan": "/home/kyb/HBFidea/session2/results/final56_archive_v1/inputs/thinking_q4_root_v1.jsonl",
+      "source_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "base_slice_sha256": "07b105050571782c2ace66245ce8f0423545ce86fd005bd73864004bb9db32d0",
+      "source_start_ordinal": 1886,
+      "source_end_ordinal": 1901,
+      "plan_file": "/public/home/scnpaqqpka/HBFidea/expanded_axis/inputs/c524288-q4-original.jsonl",
+      "plan_sha256": "509d919c48738499eb8b0f2cb02eab42cb060bbcf096e21a0df71d1339a6a163",
+      "request_order_preserved": true,
+      "session_ids_and_parent_ids_preserved": true,
+      "parents_outside_slice": [
+        "1878",
+        "1880"
+      ],
+      "session_reactivation_study": false,
+      "prefix_cache": false,
+      "science_result_required_from_simulator": true,
+      "model_adapter_status": "corrected_HBM_first_c7f7de9_science_gate_passed",
+      "formal_full_trace": false,
+      "host_time_budget_s": 1800,
+      "timeout_is_incomplete_not_performance_success": true,
+      "long_point_must_not_block_other_queue_cases": true,
+      "case_id": "discovery-axis-v2-m2-a1-thinking-c524288-q4-original"
+    }
+  },
+  "serving": {
+    "total_gpus": 8,
+    "target_qps_node": 4,
+    "open_loop": true,
+    "scheduler": "continuous_fcfs_decode_priority_nonstarving_prefill",
+    "kv_allocation_mode": "scheduled",
+    "block_tokens": 16,
+    "max_context_tokens": 524288,
+    "max_active_per_replica": 256,
+    "max_step_tokens": 8192,
+    "chunked_prefill": true,
+    "prefix_cache": false,
+    "ttl_s": null,
+    "seed": 0,
+    "dp_assignment": "stable_sha256_session_root_else_request_id_v1",
+    "moe_routing": "uniform_topk_counter_based_by_request_token_layer_seed0",
+    "initial_state": "weights_prepositioned; zero active requests; empty KV/state/hot cache",
+    "drain_after_arrival_window": true,
+    "trace_timestamp_scale": null,
+    "trace_target_qps": null
+  },
+  "runtime": {
+    "model_psla_file": "/public/home/scnpaqqpka/HBFidea/code/tokensim-hbf/data/psla/hbf_arch_v1/qwen3.5-397b-a17b-fp8.json",
+    "model_psla_sha256": "05fb6b7f59ac2690d93f59e474da298c55ec5814e552dd689684fb103eda11e8",
+    "cluster_file": "/public/home/scnpaqqpka/HBFidea/code/tokensim-hbf/data/clusters/hbf_arch_v1/m2_a1_b200_tp8.json",
+    "cluster_sha256": "4bb3ab191bc18084266df2f8b5e3a915aa0bd788b91981fa3c72efc89c221bff",
+    "memory_system_profile_file": "/public/home/scnpaqqpka/HBFidea/code/tokensim-hbf/data/memory_systems/hbf_arch_v1/a1_b200_hbm_cm7v_ssd_v1.json",
+    "memory_system_profile_sha256": "43cb288ff8bf9aeb40b893a9eeeb3049e78ab6a8a79cc2db8b378f01ab219fc0",
+    "data_root": "/public/home/scnpaqqpka/HBFidea/code/tokensim-hbf/data",
+    "latency_backend": "analytical",
+    "latency_fallback": "analytical_only",
+    "operator_backend": null,
+    "decode_attention_grouping": "ragged",
+    "cpu_acceleration": {
+      "enabled": true,
+      "binary_file": "/public/home/scnpaqqpka/HBFidea/code/tokensim-hbf/TokenSim/hardware/_cpu_kernels.cpython-310-x86_64-linux-gnu.so",
+      "binary_sha256": "e71de4554906127816c541868a0ffb7ff1eeb0c51126a8407ff74ccbd468a7e6",
+      "source_sha256": "f3f955dbe78ebfedb6edf7466123acd98dd3f65dbd25c33a9a570426cb64b63f",
+      "implementation": "source-bound pinned residency/native discovery",
+      "wave_executor": {
+        "enabled": true,
+        "binary_file": "/public/home/scnpaqqpka/HBFidea/code/tokensim-hbf/TokenSim/hardware/_wave_executor.cpython-310-x86_64-linux-gnu.so",
+        "binary_sha256": "ebb586c30637ca983880107175976b8a0da7e996b878ce46e5c0fe564582d014",
+        "source_sha256": "ca8d7d0de3772e2cc5fd10b14e89e42d4eb5df3b2c6369a0fc5f750064b18be3"
+      }
+    },
+    "discovery_rank_processes": {
+      "enabled": true,
+      "source_sha256": "f288997bbfde76434efe91243b646df682f7a5f0576511169713dc6e683a6f43"
+    },
+    "hbm_pinned_host_fast": true
+  },
+  "recording": {
+    "id": "static_p1_compact_v1",
+    "window_s": 10.0,
+    "requests": "every_final_request",
+    "operators": "window_sum_by_kind_phase_rank",
+    "memory_links": "window_sum_by_resource_tensor_phase_rank",
+    "dynamic_batch": "per_replica_window",
+    "gc_latency": null,
+    "gc_reclamation": "not_modeled/accounting_only",
+    "real_gc_waf": null,
+    "lifetime": null
+  },
+  "required_observability": {
+    "schema_version": "hbf-observability-v1",
+    "status": "frozen",
+    "event_types": [
+      "operator",
+      "resource",
+      "counter",
+      "capability"
+    ],
+    "operator_phases": [
+      "prefill",
+      "decode"
+    ],
+    "resource_kinds": [
+      "ssd_controller_ops",
+      "ssd_media_bus",
+      "pcie5_read",
+      "pcie5_x16_upstream",
+      "hbm_array",
+      "hbm_cache"
+    ],
+    "tensor_classes": [
+      "weights",
+      "expert_weights",
+      "shared_expert_weights",
+      "router_weights",
+      "kv_cache",
+      "linear_state",
+      "convolution_state",
+      "token_embedding",
+      "activation_workspace",
+      "weights_and_state"
+    ],
+    "counter_names": [
+      "logical_expert_weight_read_bytes",
+      "logical_kv_read_bytes",
+      "logical_kv_write_bytes",
+      "logical_state_read_bytes",
+      "logical_state_write_bytes",
+      "active_expert_union_sum",
+      "physical_page_read_bytes",
+      "controller_sram_reserved_bytes_per_stack"
+    ],
+    "required_capabilities": [
+      "hybrid_gdn_moe_kv",
+      "moe_token_layer_uniform",
+      "mixed_fp8_weight_components",
+      "scale_tile_colocation",
+      "embedding_page_access_model"
+    ],
+    "evidence_scope": "M2 original GDN/global-attention/MoE tensor geometry with approved A1 finite HBM + four PCIe SSD path; not source M5 sparse KV. Detailed native/reference A1/A3 step check passed. Full deferred smoke still required.",
+    "unmodeled_capabilities": [
+      "ssd_component_energy",
+      "ssd_gc"
+    ]
+  },
+  "code": {
+    "root": "/public/home/scnpaqqpka/HBFidea/code",
+    "commit": "c7f7de9e12b0de01513aaf99a3bc6d5e339b7ed4",
+    "dirty": false
+  },
+  "capability": {
+    "status": "prepared_deferred",
+    "detailed_memory_model": "original HybridMoeMemorySystem",
+    "original_tp": 8,
+    "original_dp": 1,
+    "native_reference_check": "A1+A3 prefill/decode/state/KV/expert/finite-cache passed",
+    "formal_ready": false,
+    "requires": "128/256 full-length smoke before post-urgent32 release"
+  },
+  "source_approved_manifest": "m1m2_16case_candidate_b5f74c7.json",
+  "source_approval": {
+    "manifest": "m1m2_16case_candidate_b5f74c7.json",
+    "commit": "b5f74c718f784fe68b795dbc0d19d5a28a9e239f",
+    "configuration_sha256": "20dc1a2fae10f13b41f5cea71f86fcfc1a06fbe8e4d1426fa2b36cace5cfa129"
+  },
+  "policy": {
+    "mapping": "existing_four_drive_striping_finite_hbm_lru",
+    "queue": "isolated_queue0_reference",
+    "backend": "original_exact_bulk_idle_memo_ssd",
+    "gc": "not_modeled/accounting_only",
+    "flashaccel_like": false,
+    "hbflex_like": false
+  },
+  "smoke_expected": {
+    "request_count": 16,
+    "input_tokens": 2953244,
+    "output_tokens": 17142
+  },
+  "batch": 1,
+  "scheduling": {
+    "deferred": true,
+    "launch_only_after": "urgent M5-M8 32 full cases completed and protected",
+    "within_48h_scope": false
+  },
+  "derivation_sources": {
+    "model_and_tp_dp": "original approved M2 TP8 DP1 profile",
+    "architecture": "original approved A1 HBM+PCIe SSD profile",
+    "authorization": "user restores deferred8 after urgent32,2026-09-30"
+  },
+  "discovery": {
+    "model_key": "M2",
+    "display_model": "M2",
+    "architecture": "A1",
+    "source_trace": "thinking",
+    "stage": "measured_context_cliff_one_axis_completion",
+    "axes": [
+      "context"
+    ],
+    "context_tokens": 524288,
+    "context_definition": "maximum_input_plus_original_output",
+    "native_context_limit": 262144,
+    "synthetic_stress": true,
+    "workload_context_transformed": true,
+    "input_scale": 25.893891312971043,
+    "output_lengths_unchanged": true,
+    "QPS": 4,
+    "arrival_pattern": "original",
+    "arrival": {
+      "mean_qps": 4,
+      "measurement_arrival_window_s": 4.0,
+      "arrival_last_s": 3.75,
+      "burst_size": null,
+      "order_preserved": true,
+      "original_gap_ratios_preserved": true
+    },
+    "request_count": 16,
+    "input_tokens": 2953244,
+    "output_tokens": 17142,
+    "source_selection": "fixed contiguous real-thinking window; all outputs retained, no internal request deletion",
+    "source_plan": "/home/kyb/HBFidea/session2/results/final56_archive_v1/inputs/thinking_q4_root_v1.jsonl",
+    "source_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+    "base_slice_sha256": "07b105050571782c2ace66245ce8f0423545ce86fd005bd73864004bb9db32d0",
+    "source_start_ordinal": 1886,
+    "source_end_ordinal": 1901,
+    "plan_file": "/public/home/scnpaqqpka/HBFidea/expanded_axis/inputs/c524288-q4-original.jsonl",
+    "plan_sha256": "509d919c48738499eb8b0f2cb02eab42cb060bbcf096e21a0df71d1339a6a163",
+    "request_order_preserved": true,
+    "session_ids_and_parent_ids_preserved": true,
+    "parents_outside_slice": [
+      "1878",
+      "1880"
+    ],
+    "session_reactivation_study": false,
+    "prefix_cache": false,
+    "science_result_required_from_simulator": true,
+    "model_adapter_status": "corrected_HBM_first_c7f7de9_science_gate_passed",
+    "formal_full_trace": false,
+    "host_time_budget_s": 1800,
+    "timeout_is_incomplete_not_performance_success": true,
+    "long_point_must_not_block_other_queue_cases": true,
+    "case_id": "discovery-axis-v2-m2-a1-thinking-c524288-q4-original"
+  },
+  "configuration_sha256": "bde2b6787ba479cb6b5471bdae70e2d43c611d302587543303db57969e25b52a"
+}

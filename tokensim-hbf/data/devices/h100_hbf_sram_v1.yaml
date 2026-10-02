@@ -1,0 +1,44 @@
+schema_version: 1
+device_id: h100_hbf_sram_v1
+base_device: h100_sxm
+display_name: H100 compute platform + 8-stack HBF and finite SRAM (research A2)
+sources:
+  hbf-arch-v1-h100-research:
+    grade: D
+    reference: research/campaigns/hbf_arch_v1/PLAN.md
+    notes: >
+      Hypothetical no-HBM H100 compute platform. The 3.35e12 B/s GPU shared
+      entry is a study cap; SRAM workspace is managed by the campaign memory
+      path. Fused W4A16 staging reserves 2 MiB per stack (grade D).
+  hbflex-organization:
+    grade: B
+    reference: HBFlex section on 8-stack, page, plane and 40 MiB per-stack controller SRAM
+    notes: Research starting point, not a manufactured H100 product.
+memory:
+  kind: hbf_controller_sram
+  capacity_bytes: {value: 335544320, source_id: hbflex-organization, grade: B}
+  bandwidth_bytes_per_s: {value: 3.35e12, source_id: hbf-arch-v1-h100-research, grade: D}
+  reserved_bytes: {value: 0, source_id: hbf-arch-v1-h100-research, grade: D}
+memory_tiers:
+  hbf:
+    kind: nand_hbf
+    capacity_bytes: {value: 4398046511104, source_id: hbflex-organization, grade: B}
+    bandwidth_bytes_per_s: {value: 3.904e12, source_id: hbflex-organization, grade: B}
+    access_latency_us: 4.0
+    attach:
+      link: hbf_h2f_v1
+      links: 8
+      shared_by: 1
+placement:
+  weights: hbf
+  kv_cache: hbf
+  linear_state: hbf
+interconnect:
+  scale_up_link: common_fabric_v1
+  scale_up_ports: 1
+analytical:
+  source_id: hbf-arch-v1-h100-research
+  grade: D
+  collective_launch_us: 0.0
+  memory_efficiency: 0.8
+  w4a16_dequant_workspace_bytes_per_stack: 2097152

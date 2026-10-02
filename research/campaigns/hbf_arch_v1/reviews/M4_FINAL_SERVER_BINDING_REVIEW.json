@@ -1,0 +1,118 @@
+{
+  "reviewer": "manager",
+  "manifest_file_sha256": "bb57caa60bec472f6ee473a28ddbc8f8f80293ef7ae3ee51994137ffe6011fcd",
+  "code_commit": "a109fb50b825baa6ffa620d7ca2e54a0b9b8c05f",
+  "clean_release": true,
+  "formal_case_count": 8,
+  "checked_unique_files": 14,
+  "cases": [
+    {
+      "case_id": "b200-off-p1-m4-a2-tracea-q4",
+      "configuration_sha256": "bc95eb0019b8151d77845430ad28bc932dc783ae2357614e41f3f406dad53ca9",
+      "architecture": "A2",
+      "trace": "traceA",
+      "passed": true,
+      "trace_source_sha256": "07cedc9ed8aff301994ac68ed4aede8123b7603673575eeba9dd677de663db17",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3"
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-tracea-q4",
+      "configuration_sha256": "936d8da0a95d88aed8adc4df5b3d9580ed2b3cd868601c04e5c8162cf679b439",
+      "architecture": "A3",
+      "trace": "traceA",
+      "passed": true,
+      "trace_source_sha256": "07cedc9ed8aff301994ac68ed4aede8123b7603673575eeba9dd677de663db17",
+      "trace_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3"
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-thinking-q4",
+      "configuration_sha256": "680e518ef670090b43ea9303005f913565815dcb960f639ca421f0064dccf038",
+      "architecture": "A2",
+      "trace": "thinking",
+      "passed": true,
+      "trace_source_sha256": "41ac36d9d1b54d084eeb6b05e9d142ba9d02f8bf79cfc9fff418d8ab7cdee906",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593"
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-thinking-q4",
+      "configuration_sha256": "f0cccb0997caeea8a3ac3dd6c85ec6d145522e267543e49a45027fdd4ef78976",
+      "architecture": "A3",
+      "trace": "thinking",
+      "passed": true,
+      "trace_source_sha256": "41ac36d9d1b54d084eeb6b05e9d142ba9d02f8bf79cfc9fff418d8ab7cdee906",
+      "trace_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593"
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-coder-q4",
+      "configuration_sha256": "8105926aa7244dbf0bbee28ea13d76d9ff700427c599e145254a00deeee20de8",
+      "architecture": "A2",
+      "trace": "coder",
+      "passed": true,
+      "trace_source_sha256": "3d74974cebb7bccb69b1ca6ea210a44d9a3033443c0271ed015327284dea1aff",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b"
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-coder-q4",
+      "configuration_sha256": "11c6323eb3bf798c1489f033da89eefa9a293dd7736b545a3be48cf537c8a9f2",
+      "architecture": "A3",
+      "trace": "coder",
+      "passed": true,
+      "trace_source_sha256": "3d74974cebb7bccb69b1ca6ea210a44d9a3033443c0271ed015327284dea1aff",
+      "trace_plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b"
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-traceb-q4",
+      "configuration_sha256": "e55fbb4c4afa0059b457302dfb46454a241347b8e7ee62cee276926197f9a336",
+      "architecture": "A2",
+      "trace": "traceB",
+      "passed": true,
+      "trace_source_sha256": "68e3f98e2d601d60d0abf4b89bc8a3654372abab7b1cde6373a13d0054379d59",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c"
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-traceb-q4",
+      "configuration_sha256": "d4e293a777aed789efea228dc9c7e931f67adf3048d355283bc8a9d1b41800d1",
+      "architecture": "A3",
+      "trace": "traceB",
+      "passed": true,
+      "trace_source_sha256": "68e3f98e2d601d60d0abf4b89bc8a3654372abab7b1cde6373a13d0054379d59",
+      "trace_plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c"
+    }
+  ],
+  "models": {
+    "A2": {
+      "workspace_bytes_per_token": 38656,
+      "max_internal_token_tile": 2604,
+      "ledger_top_keys": [
+        "schema_version",
+        "source_revision",
+        "source_model",
+        "source_device",
+        "source_memory_profile",
+        "source_cluster",
+        "scope",
+        "ranks"
+      ],
+      "state_bytes_per_request": 19537920,
+      "source_profile_sha256": "a0aa111d76020b5422a69ce0998c5c8483c09b7a577b71709073fe72fbdec7da"
+    },
+    "A3": {
+      "workspace_bytes_per_token": 38656,
+      "max_internal_token_tile": 5331418,
+      "ledger_top_keys": [
+        "schema_version",
+        "source_revision",
+        "source_model",
+        "source_device",
+        "source_memory_profile",
+        "source_cluster",
+        "scope",
+        "ranks"
+      ],
+      "state_bytes_per_request": 19537920,
+      "source_profile_sha256": "2f64e688022f35514064382f325b362c216d77309ba6a0fa91eecee9db3f4333"
+    }
+  },
+  "original_trace_row_review_reused": true,
+  "scope": "final M4 runtime binding and capacity/dataflow configuration; analytical/synthetic prediction, not HBF real-device calibration"
+}

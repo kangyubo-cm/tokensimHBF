@@ -1,0 +1,374 @@
+{
+  "utc": "2026-10-01T11:33:29.689340+00:00",
+  "scope": "running urgent32; full input/output production plus newest pending versions",
+  "running": [
+    {
+      "case": "M5/A1/traceA",
+      "pid": 129005,
+      "output_pct": 69.2,
+      "arrived": 30386,
+      "complete_requests": 30362,
+      "steps": 1813284,
+      "health": "advancing",
+      "progress_age_s": 10.282193422317505,
+      "exact_committed_code": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "output": "/home/kyb/HBFidea/m5_formal_accel_v1/results/formal_a1_tracea_accel"
+    },
+    {
+      "case": "M6/A1/traceA",
+      "pid": 2086776,
+      "output_pct": 42.69,
+      "arrived": 19159,
+      "complete_requests": 19146,
+      "steps": 585593,
+      "health": "advancing",
+      "progress_age_s": 28.11412787437439,
+      "exact_committed_code": "83ac4166628bfc23825efb29531edb67e40231e4",
+      "output": "/home/kyb/HBFidea/m6_a1_allrank_formal_v1/results/tracea"
+    },
+    {
+      "case": "M5/A3/traceA",
+      "pid": 2390533,
+      "output_pct": 34.64,
+      "arrived": 15514,
+      "complete_requests": 15495,
+      "steps": 1046972,
+      "health": "advancing",
+      "progress_age_s": 5.7980592250823975,
+      "exact_committed_code": "8205615a9b431a250e9d82a127e2dcab046a4073",
+      "output": "/home/kyb/HBFidea/m5_wave_formal_v1b/results/a3_tracea"
+    },
+    {
+      "case": "M5/A3/thinking",
+      "pid": 2407187,
+      "output_pct": 24.01,
+      "arrived": 7235,
+      "complete_requests": 2522,
+      "steps": 38321,
+      "health": "advancing",
+      "progress_age_s": 6.54608154296875,
+      "exact_committed_code": "8205615a9b431a250e9d82a127e2dcab046a4073",
+      "output": "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/thinking"
+    },
+    {
+      "case": "M5/A3/coder",
+      "pid": 2407188,
+      "output_pct": 23.64,
+      "arrived": 10234,
+      "complete_requests": 10070,
+      "steps": 266364,
+      "health": "advancing",
+      "progress_age_s": 4.742027759552002,
+      "exact_committed_code": "8205615a9b431a250e9d82a127e2dcab046a4073",
+      "output": "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/coder"
+    },
+    {
+      "case": "M5/A3/traceB",
+      "pid": 2407189,
+      "output_pct": 21.41,
+      "arrived": 40673,
+      "complete_requests": 40670,
+      "steps": 2114566,
+      "health": "advancing",
+      "progress_age_s": 0.5379033088684082,
+      "exact_committed_code": "8205615a9b431a250e9d82a127e2dcab046a4073",
+      "output": "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/traceb"
+    },
+    {
+      "case": "M6/A1/coder",
+      "pid": 3868826,
+      "output_pct": 6.35,
+      "arrived": 2804,
+      "complete_requests": 2656,
+      "steps": 12444,
+      "health": "advancing",
+      "progress_age_s": 26.494141340255737,
+      "exact_committed_code": "2735d479c42c491b9f90c9778243fb1d4f0553f1",
+      "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m6-a1-coder-b200-off-q4-node04-parallel-native-v1-host2735-retry1"
+    },
+    {
+      "case": "M5/A1/coder",
+      "pid": 3888535,
+      "output_pct": 4.34,
+      "arrived": 1854,
+      "complete_requests": 1818,
+      "steps": 75663,
+      "health": "advancing",
+      "progress_age_s": 7.446108341217041,
+      "exact_committed_code": "8205615a9b431a250e9d82a127e2dcab046a4073",
+      "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1"
+    },
+    {
+      "case": "M7/A3/traceA",
+      "pid": 4076832,
+      "output_pct": 31.4,
+      "arrived": 14179,
+      "complete_requests": 14161,
+      "steps": 309539,
+      "health": "advancing",
+      "progress_age_s": 23.202169179916382,
+      "exact_committed_code": "eb764a3d74652ce9683a6c07f328b7de91652364",
+      "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m7-a3-tracea"
+    },
+    {
+      "case": "M8/A3/thinking",
+      "pid": 4076834,
+      "output_pct": 19.49,
+      "arrived": 10812,
+      "complete_requests": 1931,
+      "steps": 30104,
+      "health": "advancing",
+      "progress_age_s": 47.825961112976074,
+      "exact_committed_code": "eb764a3d74652ce9683a6c07f328b7de91652364",
+      "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-thinking"
+    },
+    {
+      "case": "M8/A3/traceA",
+      "pid": 4076836,
+      "output_pct": 66.7,
+      "arrived": 31566,
+      "complete_requests": 29230,
+      "steps": 94849,
+      "health": "advancing",
+      "progress_age_s": 22.082178592681885,
+      "exact_committed_code": "eb764a3d74652ce9683a6c07f328b7de91652364",
+      "output": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/results/m78_rankproc_a3_v1/m8-a3-tracea"
+    }
+  ],
+  "active_log_errors": [],
+  "findings": [],
+  "profile_policies_passed": [
+    "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/4db010287e4f24ecf4c99fdd4ca759577a2b6068/tokensim-hbf/data/memory_systems/hbf_arch_v1/a1_b200_hbm_cm7v_ssd_v1.json",
+    "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/99a65e23de1a340fd4a2ef69ef70764a746d80a6/tokensim-hbf/data/memory_systems/hbf_arch_v1/a3_b200_h3_hbm_hbf_v1.json",
+    "/home/kyb/HBFidea/releases/m6_native_failover_20260930/tokensim-hbf/data/memory_systems/hbf_arch_v1/a1_b200_hbm_cm7v_ssd_v1.json",
+    "/home/kyb/HBFidea/releases/m78_rankproc_a3_v1/tokensim-hbf/data/memory_systems/hbf_arch_v1/a3_b200_h3_hbm_hbf_v1.json"
+  ],
+  "sole_dispatcher_pid": 17820,
+  "resource": {
+    "added_compute_slots": 10,
+    "reservation_gib": 57.75910949707031,
+    "host_available_gib": 51.117061614990234,
+    "home_free_gib": 42.91276168823242,
+    "unspent_reservation_gib": 17.41161060333252
+  },
+  "no_science_worker_terminated": true,
+  "migration_question_still_pending": true,
+  "DP_shard_streams_confirmed": [
+    {
+      "case": "M5/A1/traceA",
+      "stream": "dynamic_batch_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_formal_accel_v1/results/formal_a1_tracea_accel/shards/1/dynamic_batch_windows.jsonl",
+        "/home/kyb/HBFidea/m5_formal_accel_v1/results/formal_a1_tracea_accel/shards/0/dynamic_batch_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A1/traceA",
+      "stream": "operator_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_formal_accel_v1/results/formal_a1_tracea_accel/shards/1/operator_windows.jsonl",
+        "/home/kyb/HBFidea/m5_formal_accel_v1/results/formal_a1_tracea_accel/shards/0/operator_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A1/traceA",
+      "stream": "memory_link_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_formal_accel_v1/results/formal_a1_tracea_accel/shards/1/memory_link_windows.jsonl",
+        "/home/kyb/HBFidea/m5_formal_accel_v1/results/formal_a1_tracea_accel/shards/0/memory_link_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A1/traceA",
+      "stream": "counter_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_formal_accel_v1/results/formal_a1_tracea_accel/shards/1/counter_windows.jsonl",
+        "/home/kyb/HBFidea/m5_formal_accel_v1/results/formal_a1_tracea_accel/shards/0/counter_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/traceA",
+      "stream": "dynamic_batch_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave_formal_v1b/results/a3_tracea/shards/1/dynamic_batch_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave_formal_v1b/results/a3_tracea/shards/0/dynamic_batch_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/traceA",
+      "stream": "operator_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave_formal_v1b/results/a3_tracea/shards/1/operator_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave_formal_v1b/results/a3_tracea/shards/0/operator_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/traceA",
+      "stream": "memory_link_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave_formal_v1b/results/a3_tracea/shards/1/memory_link_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave_formal_v1b/results/a3_tracea/shards/0/memory_link_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/traceA",
+      "stream": "counter_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave_formal_v1b/results/a3_tracea/shards/1/counter_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave_formal_v1b/results/a3_tracea/shards/0/counter_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/thinking",
+      "stream": "dynamic_batch_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/thinking/shards/1/dynamic_batch_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/thinking/shards/0/dynamic_batch_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/thinking",
+      "stream": "operator_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/thinking/shards/1/operator_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/thinking/shards/0/operator_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/thinking",
+      "stream": "memory_link_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/thinking/shards/1/memory_link_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/thinking/shards/0/memory_link_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/thinking",
+      "stream": "counter_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/thinking/shards/1/counter_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/thinking/shards/0/counter_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/coder",
+      "stream": "dynamic_batch_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/coder/shards/1/dynamic_batch_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/coder/shards/0/dynamic_batch_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/coder",
+      "stream": "operator_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/coder/shards/1/operator_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/coder/shards/0/operator_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/coder",
+      "stream": "memory_link_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/coder/shards/1/memory_link_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/coder/shards/0/memory_link_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/coder",
+      "stream": "counter_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/coder/shards/1/counter_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/coder/shards/0/counter_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/traceB",
+      "stream": "dynamic_batch_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/traceb/shards/1/dynamic_batch_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/traceb/shards/0/dynamic_batch_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/traceB",
+      "stream": "operator_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/traceb/shards/1/operator_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/traceb/shards/0/operator_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/traceB",
+      "stream": "memory_link_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/traceb/shards/1/memory_link_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/traceb/shards/0/memory_link_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A3/traceB",
+      "stream": "counter_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/traceb/shards/1/counter_windows.jsonl",
+        "/home/kyb/HBFidea/m5_wave820_parallel_v1/results/traceb/shards/0/counter_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A1/coder",
+      "stream": "dynamic_batch_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/1/dynamic_batch_windows.jsonl",
+        "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/0/dynamic_batch_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A1/coder",
+      "stream": "operator_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/1/operator_windows.jsonl",
+        "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/0/operator_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A1/coder",
+      "stream": "memory_link_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/1/memory_link_windows.jsonl",
+        "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/0/memory_link_windows.jsonl"
+      ]
+    },
+    {
+      "case": "M5/A1/coder",
+      "stream": "counter_windows.jsonl",
+      "status": "recorded_in_two_DP_shards; top-level merge occurs at completion",
+      "paths": [
+        "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/1/counter_windows.jsonl",
+        "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/failover16_20260930/results/static-p1-m5-a1-coder-b200-off-q4-wave820-followup-v1-binding-retry1/shards/0/counter_windows.jsonl"
+      ]
+    }
+  ]
+}

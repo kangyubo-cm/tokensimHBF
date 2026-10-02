@@ -1,0 +1,23 @@
+{
+  "candidate": "f56f653",
+  "scope": "direct snapshot-store lifecycle probe; no formal execution",
+  "before": {
+    "active": true,
+    "history_entries": 16,
+    "snapshot_keys": [
+      "p16",
+      "p32"
+    ]
+  },
+  "after": {
+    "active": true,
+    "history_entries": 16,
+    "snapshot_keys": [
+      "p32",
+      "c16"
+    ],
+    "old_history_backing_present": false
+  },
+  "capacity_bytes": 1042336,
+  "problem": "active restored request retains compressed history count after its backing prefix delta has been evicted; no pins or copy recorded"
+}

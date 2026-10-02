@@ -1,0 +1,317 @@
+{
+  "schema_version": "hbf-m2-deferred-extension-v1",
+  "created_date": "2026-09-30",
+  "scope_change": {
+    "action": "restore_M2",
+    "reason": "explicit user scope amendment on 2026-09-30",
+    "relationship_to_final56": "extension; preserve FINAL56_MANIFEST.json unchanged as historical 56-case scope",
+    "resulting_total_logical_cases_after_extension": 64,
+    "m2_case_count": 8,
+    "priority": "after_current32",
+    "current32_definition": "M5/M6/M7/M8 x A1/A3 x traceA/traceB/coder/thinking",
+    "current32_must_not_be_delayed_by_m2": true
+  },
+  "logical_case_identity": "model x architecture x trace; executor variants/restarts are attempts and never additional scientific cases",
+  "model": {
+    "id": "M2",
+    "name": "Qwen3.5-397B-A17B-FP8",
+    "group": "GDN",
+    "repo": "Qwen/Qwen3.5-397B-A17B-FP8",
+    "tp": 8,
+    "dp": 1,
+    "pp": 1,
+    "ep": 1,
+    "precision": "mixed FP8",
+    "file_payload_gib_reference": 378.234,
+    "profile": {
+      "path": "tokensim-hbf/data/models/qwen3.5-397b-a17b-fp8.yaml",
+      "source_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "upstream_revision": "ea5b4f81096f3901c91dea97f81324302495781d"
+    },
+    "psla": {
+      "path": "tokensim-hbf/data/psla/hbf_arch_v1/qwen3.5-397b-a17b-fp8.json",
+      "sha256": "05fb6b7f59ac2690d93f59e474da298c55ec5814e552dd689684fb103eda11e8"
+    },
+    "architecture_detail": {
+      "hidden_size": 4096,
+      "intermediate_size": 1024,
+      "num_layers": 60,
+      "num_attention_heads": 32,
+      "num_key_value_heads": 2,
+      "head_dim": 256,
+      "vocab_size": 248320,
+      "max_position_embeddings": 262144,
+      "layer_pattern": "3 x GDN linear_attention + 1 x full_attention, repeated through 60 layers",
+      "linear_attention": {
+        "kind": "gdn",
+        "num_k_heads": 16,
+        "head_k_dim": 128,
+        "num_v_heads": 64,
+        "head_v_dim": 128,
+        "conv_kernel": 4,
+        "state_dtype": "fp32",
+        "chunk_size": 64
+      },
+      "dtype": "fp8_block",
+      "activation_dtype": "bf16",
+      "kv_cache_dtype": "bf16",
+      "moe": {
+        "num_experts": 512,
+        "num_experts_per_tok": 10,
+        "moe_intermediate_size": 1024,
+        "num_shared_experts": 1,
+        "num_moe_layers": 60,
+        "routing": "uniform token_layer_uniform seed0"
+      },
+      "note": "Use the pre-existing approved M2 profile. M1 is the structural reference family, but M2's approved tensor/weight accounting is authoritative; do not approximate M2 by scaling aggregate bytes only."
+    }
+  },
+  "sources": {
+    "roster": {
+      "path": "research/hbf_campaign/profiles/model_roster_v1_1.json",
+      "source_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "sha256": "0ee52f2ba487dc20d1376f84b91187f3db29fee2928e40e9d1bb61ecc4326509"
+    },
+    "historical_prepare": {
+      "path": "research/hbf_campaign/static_p1/prepare.py",
+      "source_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "note": "Historically generated M2 across all four traces; M2 was removed later by scope, not by capability."
+    },
+    "known_ledger_metadata_correction": "prepare.py explicitly permits M1/M2 routed-expert cache_object_bytes_max rounding 1573249 -> 1573248; state/KV/weight totals unchanged."
+  },
+  "architectures": {
+    "A1": {
+      "name": "HBM plus PCIe SSD",
+      "cluster_path": "tokensim-hbf/data/clusters/hbf_arch_v1/m2_a1_b200_tp8.json",
+      "cluster_sha256": "4bb3ab191bc18084266df2f8b5e3a915aa0bd788b91981fa3c72efc89c221bff",
+      "ledger_path": "research/hbf_campaign/profiles/a1_residency/m2_a1_tensor_residency.json",
+      "memory_semantics": "180 GiB B200 HBM per GPU; four PCIe SSDs/GPU; SSD backing with causal HBM tile/KV/state caching; no host DRAM cache",
+      "required_resource_kinds": [
+        "ssd_controller_ops",
+        "ssd_media_bus",
+        "pcie5_read",
+        "pcie5_x16_upstream",
+        "hbm_array",
+        "hbm_cache"
+      ]
+    },
+    "A3": {
+      "name": "H3 HBM plus HBF",
+      "cluster_path": "tokensim-hbf/data/clusters/hbf_arch_v1/m2_a3_b200_tp8.json",
+      "cluster_sha256": "6c84367d9d933f98c81c9fec9d8a1702151e51173d9ec5c57dde8a87991d7f14",
+      "ledger_path": "tokensim-hbf/data/memory_systems/hbf_arch_v1/m2_a3_tensor_residency.json",
+      "historical_approved_ledger_sha256": "bb3325e5c944e59ae20f84bcb47b1ed4884dfdb8066eb175818e0346d65ed09e",
+      "memory_semantics": "192 GiB HBM/GPU near cache plus 4 TiB HBF/GPU backing; finite controller SRAM; shared HBM and GPU-entry bandwidth constraints",
+      "required_resource_kinds": [
+        "hbf_planes",
+        "hbf_media_bus",
+        "h2f_read",
+        "h2f_write",
+        "gpu_shared_entry",
+        "sram",
+        "critical_path",
+        "hbm_cache"
+      ]
+    }
+  },
+  "fixed_serving_conditions": {
+    "total_gpus": 8,
+    "target_qps_node": 4,
+    "open_loop": true,
+    "scheduler": "continuous_fcfs_decode_priority_nonstarving_prefill",
+    "block_tokens": 16,
+    "max_context_tokens": 131072,
+    "max_active_per_replica": 256,
+    "max_step_tokens": 8192,
+    "chunked_prefill": true,
+    "prefix_cache": false,
+    "dp_assignment": "stable_sha256_session_root_else_request_id_v1",
+    "moe_routing": "uniform_topk_counter_based_by_request_token_layer_seed0",
+    "initial_state": "weights_prepositioned; zero active requests; empty KV/state/hot cache",
+    "drain_after_arrival_window": true
+  },
+  "traces": {
+    "traceA": {
+      "request_count": 43058,
+      "input_tokens": 100382715,
+      "output_tokens": 18535289,
+      "arrival_window_s": 10764.5
+    },
+    "traceB": {
+      "request_count": 172800,
+      "input_tokens": 158029113,
+      "output_tokens": 15833228,
+      "arrival_window_s": 43200
+    },
+    "coder": {
+      "request_count": 43011,
+      "input_tokens": 247212429,
+      "output_tokens": 34763950,
+      "arrival_window_s": 10752.75
+    },
+    "thinking": {
+      "request_count": 10812,
+      "input_tokens": 51496311,
+      "output_tokens": 39472157,
+      "arrival_window_s": 2703
+    }
+  },
+  "observability_contract": {
+    "must_preserve_raw_streams": true,
+    "raw_streams": [
+      "requests.jsonl",
+      "dynamic_batch_windows.jsonl",
+      "operator_windows.jsonl",
+      "memory_link_windows.jsonl",
+      "counter_windows.jsonl",
+      "capabilities.jsonl"
+    ],
+    "event_types": [
+      "operator",
+      "resource",
+      "counter",
+      "capability"
+    ],
+    "operator_phases": [
+      "prefill",
+      "decode"
+    ],
+    "tensor_classes": [
+      "weights",
+      "expert_weights",
+      "shared_expert_weights",
+      "router_weights",
+      "kv_cache",
+      "linear_state",
+      "convolution_state",
+      "token_embedding",
+      "activation_workspace",
+      "weights_and_state"
+    ],
+    "required_counters": [
+      "logical_weight_read_bytes",
+      "logical_expert_weight_read_bytes",
+      "logical_state_read_bytes",
+      "logical_state_write_bytes",
+      "logical_kv_read_bytes",
+      "logical_kv_write_bytes",
+      "physical_page_read_bytes",
+      "physical_page_write_bytes",
+      "h2f_read_bytes",
+      "h2f_write_bytes",
+      "cache_hits",
+      "cache_misses",
+      "dirty_writebacks",
+      "exposed_stall_s",
+      "gpu_shared_entry_busy_s",
+      "active_expert_union_sum",
+      "controller_sram_reserved_bytes_per_stack"
+    ],
+    "aggregate_latency_metrics_are_not_sufficient": true
+  },
+  "executor_optimization_contract": {
+    "allowed": [
+      "process-level parallelism",
+      "CPU affinity / physical-core placement",
+      "native/C++ execution of exact event semantics",
+      "compiled-wave replay only after exact gate",
+      "serialization/logging optimization",
+      "validation/merge/checksum optimization",
+      "elimination of duplicate executor attempts"
+    ],
+    "forbidden": [
+      "change request arrival order or timestamps",
+      "change scheduler decisions",
+      "change simulated batch composition",
+      "change MoE routing",
+      "change cache admission/eviction/hit-miss outcomes",
+      "change tensor bytes or page rounding",
+      "change resource queueing/contention/service time",
+      "change virtual time or stalls",
+      "drop/approximate/coarsen required scientific events or counters",
+      "replace exact storage path with analytical shortcut not present in baseline"
+    ],
+    "deployment_gate": "candidate must match baseline scientific JSONL/counters/event semantics; only execution-instrumentation fields and numerically negligible floating roundoff may differ, and wall time must improve materially"
+  },
+  "logical_cases": [
+    {
+      "logical_case_id": "M2-A1-traceA",
+      "model": "M2",
+      "architecture": "A1",
+      "trace": "traceA",
+      "execution_state": "deferred_not_started",
+      "launch_condition": "all_current32_M5_M6_M7_M8_cases_terminal_and_preserved",
+      "result_path": "research/experiments/results/M2/A1/traceA"
+    },
+    {
+      "logical_case_id": "M2-A1-traceB",
+      "model": "M2",
+      "architecture": "A1",
+      "trace": "traceB",
+      "execution_state": "deferred_not_started",
+      "launch_condition": "all_current32_M5_M6_M7_M8_cases_terminal_and_preserved",
+      "result_path": "research/experiments/results/M2/A1/traceB"
+    },
+    {
+      "logical_case_id": "M2-A1-coder",
+      "model": "M2",
+      "architecture": "A1",
+      "trace": "coder",
+      "execution_state": "deferred_not_started",
+      "launch_condition": "all_current32_M5_M6_M7_M8_cases_terminal_and_preserved",
+      "result_path": "research/experiments/results/M2/A1/coder"
+    },
+    {
+      "logical_case_id": "M2-A1-thinking",
+      "model": "M2",
+      "architecture": "A1",
+      "trace": "thinking",
+      "execution_state": "deferred_not_started",
+      "launch_condition": "all_current32_M5_M6_M7_M8_cases_terminal_and_preserved",
+      "result_path": "research/experiments/results/M2/A1/thinking"
+    },
+    {
+      "logical_case_id": "M2-A3-traceA",
+      "model": "M2",
+      "architecture": "A3",
+      "trace": "traceA",
+      "execution_state": "deferred_not_started",
+      "launch_condition": "all_current32_M5_M6_M7_M8_cases_terminal_and_preserved",
+      "result_path": "research/experiments/results/M2/A3/traceA"
+    },
+    {
+      "logical_case_id": "M2-A3-traceB",
+      "model": "M2",
+      "architecture": "A3",
+      "trace": "traceB",
+      "execution_state": "deferred_not_started",
+      "launch_condition": "all_current32_M5_M6_M7_M8_cases_terminal_and_preserved",
+      "result_path": "research/experiments/results/M2/A3/traceB"
+    },
+    {
+      "logical_case_id": "M2-A3-coder",
+      "model": "M2",
+      "architecture": "A3",
+      "trace": "coder",
+      "execution_state": "deferred_not_started",
+      "launch_condition": "all_current32_M5_M6_M7_M8_cases_terminal_and_preserved",
+      "result_path": "research/experiments/results/M2/A3/coder"
+    },
+    {
+      "logical_case_id": "M2-A3-thinking",
+      "model": "M2",
+      "architecture": "A3",
+      "trace": "thinking",
+      "execution_state": "deferred_not_started",
+      "launch_condition": "all_current32_M5_M6_M7_M8_cases_terminal_and_preserved",
+      "result_path": "research/experiments/results/M2/A3/thinking"
+    }
+  ],
+  "execution_policy": {
+    "launch_now": false,
+    "generate_and_validate_configs_now": true,
+    "formal_execution_after": "current32 complete and authoritative raw results preserved",
+    "no_resource_steal_from_current32": true
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "reason": "user in library; release local4CPU and move two thinking cases to node04",
+  "queued_cases": [
+    {
+      "logical_case": "M5/A1/thinking",
+      "case_id": "static-p1-m5-a1-thinking-b200-off-q4-m5dp2native-v1",
+      "configuration_sha256": "3339e7edd58016fc302f37a71401ad85293b3ba7ddc4c8247ea616f03089534b",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "science_equal_except_locations": {
+        "model": true,
+        "architecture": true,
+        "fabric": true,
+        "trace": true,
+        "serving": true,
+        "recording": true,
+        "required_observability": true,
+        "tensor_residency_ledger": true,
+        "policy": true,
+        "batch": true
+      }
+    },
+    {
+      "logical_case": "M5/A3/thinking",
+      "case_id": "static-p1-m5-a3-thinking-b200-off-q4-m5dp2native-v1",
+      "configuration_sha256": "66f50e261398a3983ef0e4cff6bd64df0599a372bd8b052ad9e301edef7a534c",
+      "code_commit": "eb6b2f09a6298a9c7b23da559249ca4c3da071b3",
+      "science_equal_except_locations": {
+        "model": true,
+        "architecture": true,
+        "fabric": true,
+        "trace": true,
+        "serving": true,
+        "recording": true,
+        "required_observability": true,
+        "tensor_residency_ledger": true,
+        "policy": true,
+        "batch": true
+      }
+    }
+  ],
+  "new_waiting_controllers": [
+    {
+      "script": "run_remaining_a1_queue.sh",
+      "pid": 2123635
+    },
+    {
+      "script": "run_a3_queue.sh",
+      "pid": 2123639
+    }
+  ],
+  "existing_server_science_pids_preserved": [
+    129005,
+    1894860
+  ],
+  "resume_supported": false,
+  "local_partial_preserved": true,
+  "restart_full_trace_on_server": true
+}

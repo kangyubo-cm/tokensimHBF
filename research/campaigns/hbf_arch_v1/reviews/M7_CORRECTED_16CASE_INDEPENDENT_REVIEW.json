@@ -1,0 +1,156 @@
+{
+  "status": "accepted_pending_remote_registration",
+  "code_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+  "manifest_file_sha256": "e9af88513f2f8f756c37f6e268c94f906cdcf3a4c0d11dba7f26bb661e9b6e66",
+  "case_count": 16,
+  "verified_git_assets": 22,
+  "changed_configuration_paths": [
+    ".architecture.approved_spec_file",
+    ".architecture.approved_spec_sha256",
+    ".code.commit",
+    ".required_observability.counter_names",
+    ".required_observability.evidence_scope",
+    ".required_observability.required_capabilities",
+    ".tensor_residency_ledger.sha256"
+  ],
+  "architecture_bundle_note": "A0/A2/A3 bind the later accepted A1-inclusive roster; their individual architecture.spec objects are identical to old approved versions",
+  "cases": [
+    {
+      "case_id": "b200-off-p3-m7-a0-tracea-q4",
+      "configuration_sha256": "a7dd8ed95e7e6fb031f3de33982cd448dd64f4750d570b483f85cb8936887b14",
+      "old_run_key": "f4eceef94f8cb0ab64193b5b3eb247e6afd04d27161a3788c700577a863ed36e",
+      "new_run_key": "2db969f65a7b311baad88f667e49148ba1c4bee7d88d3c100df11ea9c87daa51"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a1-tracea-q4",
+      "configuration_sha256": "3b7cd8e79a61616f185e2716d108afc3cded95385052c60ffaae8204f391a59f",
+      "old_run_key": "d4db5371d303adbb26f5a29fb518e5d84702480b0f8d2d391e67734b546404d0",
+      "new_run_key": "f64a289463a2f7aded7beb5b33ca1a84d3215d220902337168f037b5405b3212"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a2-tracea-q4",
+      "configuration_sha256": "ef4edd272400210832c3c1c75e6376948bbbc1c5c8e32ee5701b75a6a91b1788",
+      "old_run_key": "d1e17f225a40cb25560c27cdaf1b5221d15b0ec504c4ee485ceef9943e3dbe1b",
+      "new_run_key": "8a8e860314057802098581deadda8d5cfafb5a9834c978d3fa10be52ec975c6b"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a3-tracea-q4",
+      "configuration_sha256": "50ba2c895bcc63743b152304ee59e22ecb632855ee22b9b4175b65a8552e0a14",
+      "old_run_key": "184595165a0faa5326e952a3af8c5e2694a91cdb28a3b0f54a53ac6250978f28",
+      "new_run_key": "045071423c1a4af1a8d04dace0199ef2ba0dda0e950bba0f183dbd6545a7907d"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a0-thinking-q4",
+      "configuration_sha256": "8bb0104c9a4faecefb897dba19b312ba0b6b0dd46c40f89fe99304085020909d",
+      "old_run_key": "977a0457dca299b783616647338be334051f431bc312fc448a7397fb174b9078",
+      "new_run_key": "468005265bdb9284fc00bf02e7dec8c9c36dab8127d59ca36a8be158fed151b2"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a1-thinking-q4",
+      "configuration_sha256": "d4b7b36e733aca4f40564f523882c6e739da174c1135e9d5dc86ff4603ba5b52",
+      "old_run_key": "911df92464307344f0a5aa431b518307f79222b10db22673993cfd3e7e5a8994",
+      "new_run_key": "91897a9ebc68a4f454ec27127dbe01b78905f15d630b0abc1aca83fe54ad4aa9"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a2-thinking-q4",
+      "configuration_sha256": "feb45d3093e50504e6732c7e9d14d2b06f2eaded7d5275ed15cd4bf8bbd3e0ae",
+      "old_run_key": "f69c33750f17400fe22b2de9a97ba051dd6b24d77e4371296e573cb884b477e2",
+      "new_run_key": "6531c22569f521047a4758d24e3dbc8ebdac580d23becf3aca3066c371824e35"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a3-thinking-q4",
+      "configuration_sha256": "ecf4e3efd34e040117fbe8a94dcf9de350878a6ead1c0d7cfec703efcf8dcf03",
+      "old_run_key": "6d44fff0896b52814ccdf7452d2800c63a010af2f6176755265a025e25bf6c2a",
+      "new_run_key": "58d762d220909cbd89b360ae0ff5816737cd3fdb476136a3a96e6d552acfa53a"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a0-coder-q4",
+      "configuration_sha256": "678c981df5d616248068f66d8efaa703ba868706839c7eba4d33149ee05b7851",
+      "old_run_key": "b6ac3ae062a24a88e3539be363ca45e7e911e786149504f2d5f761421f9ee521",
+      "new_run_key": "4d697a690e3c92c28b4eb1700bd7ae83b9bfab28c6263a9e3967ebc301d02128"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a1-coder-q4",
+      "configuration_sha256": "c973e47d57f24a5ee43307d4471714c1dcc9aca516c2710a3e24a4008118cdd5",
+      "old_run_key": "8b2678513a9672d36661402055fec06564acb7399ae302d68a3672e678be453d",
+      "new_run_key": "06540561b7fc22424522cededefe1aa674478cb14a18d806767e251d0e1a8057"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a2-coder-q4",
+      "configuration_sha256": "ca10c8e8ba2d3a5b7e9f14162c4210c28acfd8ea46479434f2e276199ea2318a",
+      "old_run_key": "c570d4a8a0a5208347e519b184ad8a0a52087aa1678cc5f42f2b329b43e21bb1",
+      "new_run_key": "2105c6e3e4f3779cc3c40735ef0404277ce801ee6f2949bf8e26af01db14a1ed"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a3-coder-q4",
+      "configuration_sha256": "ad77b5cd44356b779475ddd5906dfda1e442ba63464c362c28bb878088e3cf9e",
+      "old_run_key": "b44e7bd8f6fa476c1b0c891cb21910a718fa65a7002e1bb4402caa8c8be3ef0f",
+      "new_run_key": "db8ae3205a8515aa552ac6b5c7f2a03b5314a9e6182966a75db61a4f7ede22e8"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a0-traceb-q4",
+      "configuration_sha256": "7217a53ce3199ebade050f0aec645d65949ff5e2390664badf28724a807f5193",
+      "old_run_key": "4f57cd0645bc6dfef0a1c815e89a85d4430da014d7fb23d266cdecb46e66065a",
+      "new_run_key": "2ff3e050f827b9c56d53447690a3cc93be050b7bb5b8da131f2ad5fb2e697355"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a1-traceb-q4",
+      "configuration_sha256": "3ad5a2c0ddee5015493296879c2f4fdcb01a66e0f94406576c1f2b20e013a8e1",
+      "old_run_key": "c737dd1ad4ee8e808c84cefd758830a74ade9df46e8ea6950b1b917e7920ec22",
+      "new_run_key": "26cc671fd68d2189212370f6b30a00678713336a1e5003848576644a26a3e433"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a2-traceb-q4",
+      "configuration_sha256": "c45f62717a6ae343995477a2da268d83c9b64abca8222dbc5b9f7af4b78aa1fd",
+      "old_run_key": "af76247206f078a1866eca40a17d1fde00ac2ae36e8a36d0e9997e690263eb41",
+      "new_run_key": "78d080565b590322566563356f860d36d886bd7ce330a1bd55fb27a7c5617bb2"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a3-traceb-q4",
+      "configuration_sha256": "4bee8785c34c8c51133972307a3d9116eed607efac2305d7c943dd7e0231195b",
+      "old_run_key": "033ee099b7a678ae0e3152f3c9ee61ad98ed9bac06f36ce72b696a5e6e0cd918",
+      "new_run_key": "f440602ab146b342f1eb152784ad2716bb20631470d952f71b77c541cb1af54d"
+    }
+  ],
+  "pilot": {
+    "source_row": 24577,
+    "original_raw_row_identical": true,
+    "inputs": 556,
+    "outputs": 11,
+    "steps": 11,
+    "first_prefill_bins": 2,
+    "moe_layers_with_two_positive_dequant_bins": 60,
+    "ranks": 8,
+    "max_actual_near_occupancy_peak_bytes": 41941192,
+    "per_stack_limit_bytes": 41943040
+  },
+  "evidence_reused": [
+    "M7_AND_PREFIX_CORE_INTEGRATED_REVIEW.json",
+    "M7_INT4_BIN_SCOPE_COUNTEREXAMPLE.json",
+    "unchanged model/device/trace/fabric controls"
+  ],
+  "no_full_formal_result_in_this_pilot": true,
+  "errors": [],
+  "identity_metadata_correction": {
+    "reason": "Manager review metadata initially omitted formal namespace when deriving new_run_key. Science approval was bound to correct exact manifest/code/config and runtime derived the correct formal keys; no queue/case identity was changed by this correction.",
+    "old_non_runtime_values": {
+      "b200-off-p3-m7-a0-tracea-q4": "e845f35528dc4af8f0e09b6e811144d81e751675ce41cbeddd84d95b38eb16c3",
+      "b200-off-p3-m7-a1-tracea-q4": "89aacde97afc27223a7f1f62113c3c4be894192a36872287bce3e75b15e1548f",
+      "b200-off-p3-m7-a2-tracea-q4": "b61d7c869f17834c3ddea1f48b716237d5570e5488c1eaf2a18dc5f09411bc66",
+      "b200-off-p3-m7-a3-tracea-q4": "a835098546949429e6be7bf4ec242a686499f8faa60f09443ed1f70d1d044a65",
+      "b200-off-p3-m7-a0-thinking-q4": "3bf484a54d28cf7a4eb2d032f29d462a73c967d70900043a4e9b32dbe1dc42fa",
+      "b200-off-p3-m7-a1-thinking-q4": "229a3450e88decc2613726c590d7e9fc4cfd8d49714eb8898292d9a9a01155e3",
+      "b200-off-p3-m7-a2-thinking-q4": "0c2f932c3194efd43cd0a8c6be026582fd5265dfb9d537999ed20bec0c32d612",
+      "b200-off-p3-m7-a3-thinking-q4": "16bcf86ef4ed174b4b4c652777558c6e4fcaf665c3c0c61cd584144aceb159c1",
+      "b200-off-p3-m7-a0-coder-q4": "d82aaebe65de4c70a0bef332b2efb8ff3633e0e7ef75b5d2e2d69f1befcfe339",
+      "b200-off-p3-m7-a1-coder-q4": "d9ee10bbb4b363cf3b3780a5942fd787c1a8ca10b19e42690eaf645ca29ad89a",
+      "b200-off-p3-m7-a2-coder-q4": "564df08bc4d2682148e46b5ba50a762c41d5bc337cb125f7c982fc346ffae2e3",
+      "b200-off-p3-m7-a3-coder-q4": "2526e79f71c37f5b90c7a5cc324c8f794ac68d65d1aac8d3429a3d9ea46a79f4",
+      "b200-off-p3-m7-a0-traceb-q4": "5d592ec7b104254926aa96ccf6219fa9286049f33e5fe3e548edb55ad21a62c8",
+      "b200-off-p3-m7-a1-traceb-q4": "a6f5b8ebce765d980d15f9366e4a0b5cc02c03a66fd840728c356e6e2a621d78",
+      "b200-off-p3-m7-a2-traceb-q4": "f1388b6f9667f60c62918b81f5cb206fcf7827caccc6e9c868a3fdfdb8ffc0a9",
+      "b200-off-p3-m7-a3-traceb-q4": "626c55037f982ddcb81378842f4ac5ad35f7aa26aae428420e1299d8b772cfc4"
+    },
+    "corrected_against": "m7-540f670-approved-registration-after.json"
+  }
+}

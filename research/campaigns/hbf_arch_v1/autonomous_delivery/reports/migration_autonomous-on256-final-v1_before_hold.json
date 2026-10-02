@@ -1,0 +1,19 @@
+{
+  "operation_id": "autonomous-on256-final-v1",
+  "stage": "on",
+  "action": "before_hold",
+  "captured_epoch_s": 1790346937.096516,
+  "old_pending_count": 256,
+  "companion_hold_count": 0,
+  "started_untouched_count": 52,
+  "new_batch_count": 2,
+  "new_run_key_count": 256,
+  "registry_sha256": "39efb4ae5d1bf48d949d0e89626121ed3d55da9326891ddec49c3c60ba44775d",
+  "hold_sha256": "efed2506e37bbd5598eeec8c5997e89cc09f1cb1a46fd8be588667dc660ae428",
+  "admission_control_sha256": "50a3a4051a0aa2fe134442d01bbd154c80f1820c771e51224ae4e8f2cba94331",
+  "dispatcher_pid": 977882,
+  "home_free_bytes": 87238086656,
+  "mem_available_bytes": 100011978752,
+  "old_hold_bytes_sha256": "efed2506e37bbd5598eeec8c5997e89cc09f1cb1a46fd8be588667dc660ae428",
+  "worker_signal_sent": false
+}

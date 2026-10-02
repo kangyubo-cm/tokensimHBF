@@ -1,0 +1,203 @@
+[
+  {
+    "utc": "2026-09-27T09:05:22.397713+00:00",
+    "progress": {
+      "stage": "formal_active",
+      "counts": {
+        "smoke": {
+          "reviewed": 8
+        },
+        "formal32": {
+          "running": 24
+        },
+        "followup16": {
+          "running": 8,
+          "running_external": 4,
+          "assigned_local": 4
+        },
+        "ssd20": {
+          "running": 16
+        }
+      },
+      "historical_counts": {
+        "superseded_for_cpu_upgrade": 22,
+        "cancelled_by_user": 8
+      },
+      "updated_utc": "2026-09-27T09:05:18.210071+00:00",
+      "resource": {
+        "running": 48,
+        "mem_available_gib": 80.33183288574219,
+        "disk_free_gib": 79.23402786254883,
+        "worker_reserved_gib": 187.53914642333984
+      },
+      "warnings": [],
+      "host_cpu_priority": {
+        "priority_models": [
+          "M1",
+          "M3"
+        ],
+        "max_priority_physical_cores": 20,
+        "applied_running_workers": 48,
+        "rule": "disjoint physical-core pools; unused priority cores return to other cases"
+      },
+      "formal_first_batch_size": 24,
+      "followup_size": 16,
+      "ssd_case_count": 20,
+      "active_case_count": 60,
+      "excluded_models": [
+        "M2"
+      ]
+    },
+    "native": [
+      {
+        "id": "static-p1-m1-a2-tracea-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 20117
+      },
+      {
+        "id": "static-p1-m1-a2-traceb-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 16128
+      },
+      {
+        "id": "static-p1-m1-a2-coder-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 34339
+      },
+      {
+        "id": "static-p1-m1-a3-tracea-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 55568
+      },
+      {
+        "id": "static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 44433
+      },
+      {
+        "id": "static-p1-m1-a3-coder-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 65475
+      },
+      {
+        "id": "static-p1-m1-a3-thinking-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 83894
+      },
+      {
+        "id": "static-p1-m3-a2-tracea-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 38302
+      },
+      {
+        "id": "static-p1-m3-a2-traceb-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 28577
+      },
+      {
+        "id": "static-p1-m3-a2-coder-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 28666
+      },
+      {
+        "id": "static-p1-m3-a3-tracea-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 73831
+      },
+      {
+        "id": "static-p1-m3-a3-traceb-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 60759
+      },
+      {
+        "id": "static-p1-m3-a3-coder-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 85973
+      },
+      {
+        "id": "static-p1-m3-a3-thinking-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 216439
+      },
+      {
+        "id": "static-p1-m1-a1-tracea-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 54514
+      },
+      {
+        "id": "static-p1-m1-a1-traceb-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 26340
+      },
+      {
+        "id": "static-p1-m1-a1-coder-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 40881
+      },
+      {
+        "id": "static-p1-m1-a1-thinking-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 196217
+      },
+      {
+        "id": "static-p1-m3-a1-tracea-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 75867
+      },
+      {
+        "id": "static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 69712
+      },
+      {
+        "id": "static-p1-m3-a1-coder-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 89201
+      },
+      {
+        "id": "static-p1-m3-a1-thinking-b200-off-q4-cpu-native-v1",
+        "state": "running",
+        "tokens": 4405
+      }
+    ],
+    "errors": [],
+    "fastest_reference": [
+      {
+        "id": "static-p1-m4-a3-traceb-b200-off-q4",
+        "tokens": 9611959,
+        "target": 15833228
+      }
+    ]
+  },
+  {
+    "local_progress": {
+      "stage": "formal_active",
+      "counts": {
+        "smoke": {},
+        "formal32": {},
+        "followup16": {
+          "running": 4
+        },
+        "ssd20": {}
+      },
+      "updated_utc": "2026-09-27T09:05:22.393262+00:00",
+      "resource": {
+        "running": 4,
+        "mem_available_gib": 12.628456115722656,
+        "disk_free_gib": 475.3982582092285,
+        "worker_reserved_gib": 16.75269317626953
+      },
+      "warnings": [],
+      "formal_first_batch_size": 0,
+      "followup_size": 16,
+      "ssd_case_count": 0,
+      "active_case_count": 8,
+      "excluded_models": []
+    },
+    "export": {
+      "uploaded": {},
+      "last_success_utc": "2026-09-27T09:04:40.175369+00:00",
+      "last_error": null
+    }
+  }
+]

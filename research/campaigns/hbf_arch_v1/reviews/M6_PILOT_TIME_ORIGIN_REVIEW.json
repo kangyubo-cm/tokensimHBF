@@ -1,0 +1,82 @@
+{
+  "reviewed_utc": "2026-09-25T00:34:16.120073+00:00",
+  "status": "accepted_functional_pilot_with_explained_time_origin_validator_mismatch",
+  "code_commit": "792e72ae69694bd62028df2f66d83919b56e4103",
+  "raw_pilot_status_retained": "failed",
+  "raw_session_check_retained": {
+    "valid": false,
+    "error_count": 1,
+    "errors": [
+      "request 60 scaled arrival mismatch"
+    ],
+    "planned_requests": 1,
+    "arrived_requests": 1,
+    "final_requests": 1,
+    "unreached_requests": 0,
+    "succeeded_requests": 1,
+    "arrived_input_tokens": 776,
+    "arrived_output_tokens": 65,
+    "produced_output_tokens": 65,
+    "step_count": 65,
+    "visible_output_tokens_total": 65,
+    "visible_output_tokens_within_arrival_window": 0,
+    "last_visible_output_s": 1.21262422711682,
+    "terminal_status": "succeeded",
+    "observed_operator_phases": [],
+    "observed_resource_kinds": [],
+    "observed_tensor_classes": [],
+    "observed_counter_names": [],
+    "observed_capabilities": []
+  },
+  "source_plan": "/home/kyb/HBFidea/session2/results/plans/traceA_q4_root_v1.jsonl",
+  "source_row_1based": 61,
+  "source_raw_sha256": "b26a5501862154f79490b94f8e8ae1d4994de0f10d83679bec1737e15d1ed63a",
+  "raw_subset_byte_identical": true,
+  "source_arrival_timestamp_s": 20.668,
+  "scaled_plan_origin_s": 30.900095277777776,
+  "engine_arrival_s": 0.0,
+  "time_mapping": "original_plan_time = engine_time + 30.900095277777776 seconds; durations unchanged",
+  "source_code_evidence": [
+    "tokensim-hbf/TokenSim/workload/loaders.py:182-192 normalizes earliest selected timestamp",
+    "research/hbf_campaign/validate_result.py:127 compares raw plan timestamp"
+  ],
+  "manager_direct_checks": {
+    "request_id": 60,
+    "input_tokens": 776,
+    "output_tokens": 65,
+    "step_count": 65,
+    "causal_times": true,
+    "step_latency_sum_matches_duration": true,
+    "simulated_request_duration_s": 1.21262422711682,
+    "initial_internal_token_bins_by_rank": {
+      "0": 2.0,
+      "1": 2.0,
+      "2": 2.0,
+      "3": 2.0,
+      "4": 2.0,
+      "5": 2.0,
+      "6": 2.0,
+      "7": 2.0
+    },
+    "resource_rank_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "workspace_peak_B_per_stack": 33550432.0,
+    "resource_times_nonnegative": true
+  },
+  "full_formal_trace_first_timestamps": {
+    "traceA": 0.0,
+    "traceB": 0.0,
+    "thinking": 0.0,
+    "coder": 0.0
+  },
+  "decision": "Reuse existing immutable pilot for mechanism gate. This is an extraction/validator time-origin mismatch, not a demonstrated core failure. No rerun; do not relabel raw failed status. Formal full-plan validator remains unchanged and strict. Final8case binding still needs approval.",
+  "scientific_performance_evidence": false
+}

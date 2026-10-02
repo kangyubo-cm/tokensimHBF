@@ -1,0 +1,567 @@
+{
+  "commit": "dfe54a24bccc87f81e2817bbdb8d6440027e25d0",
+  "files": [
+    {
+      "path": "source.tar.gz",
+      "bytes": 19533732,
+      "sha256": "80ec8618ee3a5e0f7e21c3d2088d6ec19ab02c0a0139c91465e07508852af42b"
+    },
+    {
+      "path": "hardware_sources_and_binaries/campaign_memory.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 5287944,
+      "sha256": "f1e5e93455af507b0aa6c7f38aa8791f59ebaabd5c1c2cf74c96d29609b40d4c"
+    },
+    {
+      "path": "hardware_sources_and_binaries/dense_attention_memory.py",
+      "bytes": 6188,
+      "sha256": "6b0fdb58cd136458eb02b3e3469468c67c4aab3e9dcd8b102f9270e8c3dae2cd"
+    },
+    {
+      "path": "hardware_sources_and_binaries/cpu_layouts.py",
+      "bytes": 1244,
+      "sha256": "0da513fb03f1c1c2a4031c61fb837a236a3e3161d7636c18f614a5cd27520b97"
+    },
+    {
+      "path": "hardware_sources_and_binaries/host_template_store.py",
+      "bytes": 5114,
+      "sha256": "23fb56b9c80c7d96753612e527d86d27d985f91e48eaf79f0b998720b50822bf"
+    },
+    {
+      "path": "hardware_sources_and_binaries/memory_fabric.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 4496744,
+      "sha256": "2e6ca630472a89399aaaeec867d8491a7f408a83a983a9858e20dc229efe5613"
+    },
+    {
+      "path": "hardware_sources_and_binaries/hybrid_moe_memory.py",
+      "bytes": 48032,
+      "sha256": "3642fc2758035c4a4daa9c8ffef7a87dd6272bd8ae4a1bf78cf3206f6d4604c5"
+    },
+    {
+      "path": "hardware_sources_and_binaries/prefix_state.py",
+      "bytes": 10871,
+      "sha256": "f9504624ad0b6d5ccb4966057110251c9503e4c5041666802eaaacd32b58a21e"
+    },
+    {
+      "path": "hardware_sources_and_binaries/sparse_moe_memory.py",
+      "bytes": 48792,
+      "sha256": "34c19ca89d87088e2bf62df51841369d9d6c4ec351f5db6712fbe5687652bd54"
+    },
+    {
+      "path": "hardware_sources_and_binaries/ced_engram_memory.py",
+      "bytes": 13775,
+      "sha256": "b4c2f33882d9d14b150b2d4001fed7a7b78cb6a35c932b3137a1ab97597d27c3"
+    },
+    {
+      "path": "hardware_sources_and_binaries/_cpu_kernels.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 69968,
+      "sha256": "4926e9abcef38d9dfdc4def33e8aa3a6170d711c179c0a1af569d86bc129f380"
+    },
+    {
+      "path": "hardware_sources_and_binaries/mla_moe_memory.py",
+      "bytes": 897,
+      "sha256": "cecd66fd36394b7bc6519f5f0c24a2c38fb9cc6e7e4e1649b6dbdc83114527f0"
+    },
+    {
+      "path": "hardware_sources_and_binaries/cpu_service_packets.py",
+      "bytes": 4999,
+      "sha256": "36991aa9a4a166c04875dd693c66666b2d81d7438210ee39b259aa3d4356f376"
+    },
+    {
+      "path": "hardware_sources_and_binaries/hbm_resident.py",
+      "bytes": 24748,
+      "sha256": "1c97b730ad1d0f336c85c7f9fae505a06a8a1c0ca03f59c8d233f65d6ab115db"
+    },
+    {
+      "path": "hardware_sources_and_binaries/_cpu_kernels.c",
+      "bytes": 39931,
+      "sha256": "2b2358ff2fc5c36a1ec5c0a2811d21eca5510d27f0ec55c270e4926daf1e5c0a"
+    },
+    {
+      "path": "hardware_sources_and_binaries/_yaml.py",
+      "bytes": 1460,
+      "sha256": "69200c5811c8fc8a9b07a47105374e6165b3f046a383253e806ba573d386c73c"
+    },
+    {
+      "path": "hardware_sources_and_binaries/__init__.py",
+      "bytes": 1471,
+      "sha256": "bc5d6d58df65a8ab705774eba0e81eda15c5ffedc705fd61078bf5124e9b059f"
+    },
+    {
+      "path": "hardware_sources_and_binaries/ced_selection.py",
+      "bytes": 7626,
+      "sha256": "19697d7614ed38176a258ac38006f8c8e7e2bada1d3ab392eed030af2117cb43"
+    },
+    {
+      "path": "hardware_sources_and_binaries/dense_attention_memory.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 843632,
+      "sha256": "043f22ebd8cf6dd3f632981876969f82633cf7f49639c4b57a71974515eae8dd"
+    },
+    {
+      "path": "hardware_sources_and_binaries/campaign_memory.py",
+      "bytes": 88361,
+      "sha256": "43cff280edc46536679a11a3e83f2234e520176aec365b9407c2d6ec2d3e29f0"
+    },
+    {
+      "path": "hardware_sources_and_binaries/engram_access.py",
+      "bytes": 5818,
+      "sha256": "e5364992eed760435aee444936280d17fa96932bbe6194fb26c41be387adc4c7"
+    },
+    {
+      "path": "hardware_sources_and_binaries/compiled_waves.py",
+      "bytes": 619,
+      "sha256": "59840f0c269172b6b8dfeb054c3db4f2ae2fa81bc8904d2477ec16923e866bdf"
+    },
+    {
+      "path": "hardware_sources_and_binaries/placement.py",
+      "bytes": 4831,
+      "sha256": "6530fd96fad692e17f6c05315e7f3040b479a64518984b8d0c3160784af517b4"
+    },
+    {
+      "path": "hardware_sources_and_binaries/rank_processes.py",
+      "bytes": 15587,
+      "sha256": "bd0232ff6cafea347764a02e335df61084732aff2d0bee4b636bd32ff3641065"
+    },
+    {
+      "path": "hardware_sources_and_binaries/_wave_executor.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 100160,
+      "sha256": "e8165c47b9fbd760597021e64fabbe089c6e007231100036c2d39aeb440e2b84"
+    },
+    {
+      "path": "hardware_sources_and_binaries/ssd_media.py",
+      "bytes": 3956,
+      "sha256": "f8f716f00f5a505c9bebbf3829fc3ef975e8ac14687ea2db0dc750d2d52cf5cf"
+    },
+    {
+      "path": "hardware_sources_and_binaries/hybrid_moe_memory.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 3788800,
+      "sha256": "742910fe3878775a5dab56d2b3fe313e398c490a842f9630a53bc5d07c15ecb5"
+    },
+    {
+      "path": "hardware_sources_and_binaries/links.py",
+      "bytes": 4874,
+      "sha256": "81dcb9d95f246fe923d288a1e372391230310115a4546cb636591ad5e126b607"
+    },
+    {
+      "path": "hardware_sources_and_binaries/_wave_executor.cpp",
+      "bytes": 20049,
+      "sha256": "7a76bebae5db3f95670614b72e8e31dbdd25c54fb768b8353cfb5c01e233ec2f"
+    },
+    {
+      "path": "hardware_sources_and_binaries/context.py",
+      "bytes": 7148,
+      "sha256": "ef2ac917a7ef787c0e1cf41816033e8cfcdc2fd0b630e5a0b600b4bfd7ba490e"
+    },
+    {
+      "path": "hardware_sources_and_binaries/README.md",
+      "bytes": 5206,
+      "sha256": "6b844084b8df53ea74d9b6634bcc99c44dafc4c56a67e02d37e68519c11adb57"
+    },
+    {
+      "path": "hardware_sources_and_binaries/memory_fabric.py",
+      "bytes": 55208,
+      "sha256": "c6aa00e0adc94738a473bc3796a215765da1541f1c6077e01817381ed4569e55"
+    },
+    {
+      "path": "hardware_sources_and_binaries/topology.py",
+      "bytes": 11950,
+      "sha256": "87eb826438b5bfb09c8d5240e57d477d8cf021f7a8d8a06f479916cca6569674"
+    },
+    {
+      "path": "hardware_sources_and_binaries/device/dtypes.py",
+      "bytes": 3904,
+      "sha256": "6d535bf44a7048a9e20b9f26df047ca8a09a4110283da880f1c3d369cff40a2e"
+    },
+    {
+      "path": "hardware_sources_and_binaries/device/spec.py",
+      "bytes": 23518,
+      "sha256": "22969585bf98f4e66ab0c0b081ff09e488adee657ccc08c96293dc6a264dc56d"
+    },
+    {
+      "path": "hardware_sources_and_binaries/device/derive.py",
+      "bytes": 4335,
+      "sha256": "724a18871afa4d3b93703d75d25e12e8b23be564e419e0b7de1eb1d0fbc0a92d"
+    },
+    {
+      "path": "hardware_sources_and_binaries/device/sourced_value.py",
+      "bytes": 2629,
+      "sha256": "42b6631d03e8925d2c0a0875ecee2e3e5a59681ef3e93a87cb2517ad65b77444"
+    },
+    {
+      "path": "hardware_sources_and_binaries/device/catalog.py",
+      "bytes": 5476,
+      "sha256": "084200c5762f0045a70c31bdcf22613df98d3e979e8540ce99ed26e43314d363"
+    },
+    {
+      "path": "hardware_sources_and_binaries/device/__init__.py",
+      "bytes": 1040,
+      "sha256": "432d455394a5304edd9cc47692ca1ae84505662beddbe8bbe7551bb95c492ea9"
+    },
+    {
+      "path": "controls/rank_affinity_pool_lifecycle_20261001.py",
+      "bytes": 4132,
+      "sha256": "b01ab25ab3dd5d6c8f4eac48a7cd52b413004a795252085252daeada373de4b6"
+    },
+    {
+      "path": "controls/m78_node04_queue.py",
+      "bytes": 5325,
+      "sha256": "397a00dcfb4b2bc6498d7df0f1e71e8bd109b03a9940ec0e789dc145af5485d5"
+    },
+    {
+      "path": "controls/final32_live_health_20261001.py",
+      "bytes": 4052,
+      "sha256": "e40036bab712e275e54bbef66eab5dfccd297199d6f335f6ae91418a7f86e2fd"
+    },
+    {
+      "path": "controls/ram_pressure_watchdog_20261001.py",
+      "bytes": 3562,
+      "sha256": "0b919bb2c243553ba0030a0b33b33e03985f723b261a39ee79d64438580eb764"
+    },
+    {
+      "path": "approved_cases/m8-a3-coder.json",
+      "bytes": 13988,
+      "sha256": "0110d4a8f694d7dcb2245dbc9d94d632dc66c0ce06d1457d08c2902e5ef67b79"
+    },
+    {
+      "path": "approved_cases/approval.json",
+      "bytes": 3863,
+      "sha256": "e8281015543dd2357881447f18b75c93a7a53ea4800fa67dae0fe2891db71027"
+    },
+    {
+      "path": "approved_cases/m8-a3-traceb.json",
+      "bytes": 13979,
+      "sha256": "b7e32b1bc071b2dd30789f3f8fb7fc030d1ffb7e7d8dabaf17703216b00ad005"
+    },
+    {
+      "path": "approved_cases/m7-a3-coder.json",
+      "bytes": 14257,
+      "sha256": "083bc9fdd45991a127364436c97d4e7d649cd67a67d4c39b4112f3c5ca993bfa"
+    },
+    {
+      "path": "approved_cases/m7-a3-traceb.json",
+      "bytes": 14242,
+      "sha256": "7c47bf7476c8d3ca359369cc20de34e18caf0ba43a898636f869247259037ac5"
+    },
+    {
+      "path": "approved_cases/m7-a3-thinking-ramretry1.json",
+      "bytes": 14280,
+      "sha256": "01a8f7522ffd16cd44b5f5c239c2cbfc8fce46c35aadfafb82366de34c0ac3eb"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_exact_gate.json",
+      "bytes": 1522,
+      "sha256": "8b5a8b5ccd77372ce87178f9c7df2c2825c1ed69677dc0e8ce29decc48506530"
+    },
+    {
+      "path": "diagnostic_and_validation/diagnostic_host_affinity.json",
+      "bytes": 2002,
+      "sha256": "bdd251c627a47ac8cbacb8eeca37dfc1acfa285422363e1cd85f71c339a7fa60"
+    },
+    {
+      "path": "diagnostic_and_validation/m7_template_store.json",
+      "bytes": 13839,
+      "sha256": "f75427ae85713df414f48f79aeedaa67a780a01401a036ebeec608b8962106ff"
+    },
+    {
+      "path": "diagnostic_and_validation/stall_after_repair_baseline.json",
+      "bytes": 26339,
+      "sha256": "2ee99f2aecbf74d75b587e73663994ed140abf031b0613640259c19bc3eb4dd0"
+    },
+    {
+      "path": "diagnostic_and_validation/m7_exact_gate.json",
+      "bytes": 1538,
+      "sha256": "77f6e9b3d7eefa7360bb219c608dd78b082629af3efa65c9752d6f19719a1f34"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_v2.pid",
+      "bytes": 7,
+      "sha256": "93b7e510feec1c0a4c9339adfad45c3e8938f7c514a00114c88800399981a1de"
+    },
+    {
+      "path": "diagnostic_and_validation/stall_interval_original_affinity.json",
+      "bytes": 3503,
+      "sha256": "c480ac261182c155174cdd13cf3f5fcb422c0ba3976f1145004c5a5fee8dabbc"
+    },
+    {
+      "path": "diagnostic_and_validation/template_growth_bench.py",
+      "bytes": 1327,
+      "sha256": "7ec55f67ce7f183bf0da0f9a6fce735f81e6be517eb984a898fa335a15a0078f"
+    },
+    {
+      "path": "diagnostic_and_validation/live_groups.json",
+      "bytes": 8156,
+      "sha256": "0aa40ce53e89e7e1c22b756cb2ad994d52ddf40be16ce72abe223f2c708ffe80"
+    },
+    {
+      "path": "diagnostic_and_validation/diagnostic_host_affinity_final.json",
+      "bytes": 766,
+      "sha256": "8c6be14f97461c5daa7881d15ef4c83cfad3cde63c334b473bfa9e7af05f4b2f"
+    },
+    {
+      "path": "diagnostic_and_validation/m7_template_store.pid",
+      "bytes": 7,
+      "sha256": "6ab7fa060518c74d7b7ab158d1e3880f7e140ece5edc01d3f3da8d033b3c4f75"
+    },
+    {
+      "path": "diagnostic_and_validation/queue_after_template_fix.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "diagnostic_and_validation/health_monitor.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_v2.json",
+      "bytes": 13714,
+      "sha256": "b7cb0bec335fd1634ef8082747d35bc8564168736a85f4fd80b59e93d0d7e565"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill.pid",
+      "bytes": 7,
+      "sha256": "7d166901c97e3e9cf1167d5c8a0a5436018dbeb44a62abdaa789cb9cca8b17de"
+    },
+    {
+      "path": "diagnostic_and_validation/affinity_lifecycle.log",
+      "bytes": 432,
+      "sha256": "d84cc0a332b90adb31b765b52cc8630ead13fc3272e9f3f359e9fd2a76baa156"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill.json",
+      "bytes": 13715,
+      "sha256": "43541317f3964c494f3481bacee21b1a707c33e262bdf22f49bffff9beb96b61"
+    },
+    {
+      "path": "diagnostic_and_validation/queue_pid",
+      "bytes": 7,
+      "sha256": "afd4f227ab9c34a6bef37e70b18ba7d9a48d5c8883d22e380e2881dd482b35e0"
+    },
+    {
+      "path": "diagnostic_and_validation/stress_disk.json",
+      "bytes": 318,
+      "sha256": "90e1179ea3922467c190805d01a3d520d811044609f405e66f7cdb974a2da95d"
+    },
+    {
+      "path": "diagnostic_and_validation/stall_interval_pooled_affinity.json",
+      "bytes": 474,
+      "sha256": "3d888ec100f69eb7df835a0e2dd04ce78157951d09f7904f30c282b4235d03a9"
+    },
+    {
+      "path": "diagnostic_and_validation/health_monitor.pid",
+      "bytes": 7,
+      "sha256": "cf6807c02089780a52d4a80a4ecb5d22cf10d67c38abc2413761327ab9ebcc66"
+    },
+    {
+      "path": "diagnostic_and_validation/stall_baseline.json",
+      "bytes": 26340,
+      "sha256": "c43af28420de735928e4ed9eced8bf08d858d6238611f3cac6e679b4f5166aef"
+    },
+    {
+      "path": "diagnostic_and_validation/stress_memory.json",
+      "bytes": 316,
+      "sha256": "8df83ba31e96d33a42c2588d819437a07a184ff8b42a865015e845d2b0dbd0b2"
+    },
+    {
+      "path": "diagnostic_and_validation/m7_template_store.log",
+      "bytes": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "diagnostic_and_validation/paused_case.json",
+      "bytes": 3842,
+      "sha256": "4cd40aedcc1713d430df3454adc251c1cad1164c499745142f1c614c903e0121"
+    },
+    {
+      "path": "diagnostic_and_validation/stress_disk.log",
+      "bytes": 677,
+      "sha256": "3d0f45c7f40c9d73e6e262a252e207cbccb248f4534104963fd7cf19e181b0f9"
+    },
+    {
+      "path": "diagnostic_and_validation/unit.log",
+      "bytes": 902,
+      "sha256": "f2d98d8e68fddad0752cab30145580c7154e193251dc66edfb5588636b5e1fe7"
+    },
+    {
+      "path": "diagnostic_and_validation/stress_memory.log",
+      "bytes": 675,
+      "sha256": "315f5a204f3776e2c754be6a608b4aa2afc4ad6ddd5a460d63c18bd1b02bb2f2"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_v2.log",
+      "bytes": 380,
+      "sha256": "326245d99716338fa381185873d4e9c0a583cb48a1f3c2175a42d1c38242b4a0"
+    },
+    {
+      "path": "diagnostic_and_validation/affinity_lifecycle.pid",
+      "bytes": 7,
+      "sha256": "fc4be616d8729fe6daba55b70ea4e38f619f6f0efc9f3790bf34d03059c5bca0"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_v2_result/requests.jsonl",
+      "bytes": 880,
+      "sha256": "57513687cffe3e7632df8a01934ce1baaa05eadfba9afa69f7da5da7542e9e7b"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_v2_result/operator_windows.jsonl",
+      "bytes": 1944,
+      "sha256": "b5f52403e532a02f5cb6cc0ef347ac4dd8cd557d6c5d9671fb3852b48c7ed7cf"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_v2_result/progress.json",
+      "bytes": 342,
+      "sha256": "c1b8654099655bc921c99b301c2eef05af95d63477071ac0c8dd2045511ebfc5"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_v2_result/counter_windows.jsonl",
+      "bytes": 13747,
+      "sha256": "5844a794a976c34732bb035d7ca975e1ac7f77d6c871fb39c6487ce42d190de0"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_v2_result/status.json",
+      "bytes": 167,
+      "sha256": "72954df1138e6feb53f61ae66660c18d6c453cea8c4f859f46bb07d11357361f"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_v2_result/run.log",
+      "bytes": 161,
+      "sha256": "76bd4d20839349478ea1507c13b854ecbf2516e16eec5905ab251651db0760f9"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_v2_result/dynamic_batch_windows.jsonl",
+      "bytes": 343,
+      "sha256": "662df43a3180b3c6c52082ac34e00508066c47f94c931c16630a1ad2b3068161"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_v2_result/capabilities.jsonl",
+      "bytes": 23584,
+      "sha256": "a2e6e35513b8ba4e1777c83a6e08b9cd11f82f3002adb018f71f409ed31c53a2"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_v2_result/case.json",
+      "bytes": 13715,
+      "sha256": "9020edfb11f2cda330d86088f00ae894ecb3024cd582d81d823e6e740b345526"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_v2_result/memory_link_windows.jsonl",
+      "bytes": 143947,
+      "sha256": "fd89610b82f50799451748dfacc9f31305f3b6fd420d5d055ae1fa0751ab009d"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_v2_result/summary.json",
+      "bytes": 1140161,
+      "sha256": "b0294b0d48f871ca9f69d1cfad890d3cbb22083fc1233387ae607d23a703217b"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_result/error.txt",
+      "bytes": 297,
+      "sha256": "e277144f134d708e28c2dd83519f815bfc385a332d341fe187fd509a43be2b6f"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_result/requests.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_result/operator_windows.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_result/counter_windows.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_result/status.json",
+      "bytes": 204,
+      "sha256": "f24809b823e84da2ca6a4444796893c711630bd5b72bfd3ace9981e0e5b0546f"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_result/dynamic_batch_windows.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_result/capabilities.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_result/case.json",
+      "bytes": 13716,
+      "sha256": "3700c44e7989eeec3668b5cae868b14bb2f5efc5b2f3d660ae47927a779b406f"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_result/memory_link_windows.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "diagnostic_and_validation/m8_forced_spill_result/summary.json",
+      "bytes": 589,
+      "sha256": "eac0382650d2d4962176bbe9bf3b8ac79b48effa66839de9a5288d38fcbfd47f"
+    },
+    {
+      "path": "diagnostic_and_validation/m7_template_store_result/requests.jsonl",
+      "bytes": 1814,
+      "sha256": "4dbabb86487d3c57d740af18b3245a23264371300dcc02194de55a697d723539"
+    },
+    {
+      "path": "diagnostic_and_validation/m7_template_store_result/operator_windows.jsonl",
+      "bytes": 1948,
+      "sha256": "a6eba4a48e9e562f96ff3fa6dc0f5ed0d34f2f7bc3d9dc21ce7e8baefeafd53b"
+    },
+    {
+      "path": "diagnostic_and_validation/m7_template_store_result/progress.json",
+      "bytes": 343,
+      "sha256": "0c3eedba5cecd2ff783a28564473d7e0ba621b7e6d4048f9f3fd4876e2b21987"
+    },
+    {
+      "path": "diagnostic_and_validation/m7_template_store_result/counter_windows.jsonl",
+      "bytes": 13237,
+      "sha256": "b2cc228ed1556bda98ff43e79c44f138112d491bffecab39e2727df423c2fffe"
+    },
+    {
+      "path": "diagnostic_and_validation/m7_template_store_result/status.json",
+      "bytes": 152,
+      "sha256": "95c84d560a1b7bf86d71363bcfe0f034ea60c8f0f46f08efeb41282bd9024ebd"
+    },
+    {
+      "path": "diagnostic_and_validation/m7_template_store_result/run.log",
+      "bytes": 163,
+      "sha256": "305ac6cae0f795c32a2cd5a1b3f7c70b3d834f856835393d490ff3840722d277"
+    },
+    {
+      "path": "diagnostic_and_validation/m7_template_store_result/dynamic_batch_windows.jsonl",
+      "bytes": 345,
+      "sha256": "dcddc76186f7bc97ad017fcd9a353ba3769e9f2291711706e03d9d17d3038404"
+    },
+    {
+      "path": "diagnostic_and_validation/m7_template_store_result/capabilities.jsonl",
+      "bytes": 30352,
+      "sha256": "9d4bf9f4153b31d38e803fea8d86ca769eea9efdd7e940b138314f61c3d374aa"
+    },
+    {
+      "path": "diagnostic_and_validation/m7_template_store_result/case.json",
+      "bytes": 13840,
+      "sha256": "290ea0a3db145bdfe45bf97ba8f553f1de78b3aa0cc81f54ef25db7340134f05"
+    },
+    {
+      "path": "diagnostic_and_validation/m7_template_store_result/memory_link_windows.jsonl",
+      "bytes": 189185,
+      "sha256": "0be8050e1892f2a77a483fe2c08a4f385f76cbc679ab8572aed6574329a445f4"
+    },
+    {
+      "path": "diagnostic_and_validation/m7_template_store_result/summary.json",
+      "bytes": 746200,
+      "sha256": "38d55060b51408f6b7a39066b7ef0f2c0e6bc0fd9fe8459e17113452f37635f5"
+    }
+  ],
+  "scientific_full_samples_passed": true,
+  "active_science_PIDs_preserved": true
+}

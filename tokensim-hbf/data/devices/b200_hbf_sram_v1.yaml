@@ -1,0 +1,40 @@
+schema_version: 1
+device_id: b200_hbf_sram_v1
+base_device: b200_sxm
+display_name: B200 compute platform + 8-stack HBF and finite SRAM (research A2)
+sources:
+  hbf-arch-v1-research-assumption:
+    grade: D
+    reference: research/campaigns/hbf_arch_v1/PLAN.md
+    notes: Hypothetical no-HBM configuration. SRAM workspace is managed by the campaign memory path, not by a vLLM HBM reserve.
+  hbflex-organization:
+    grade: B
+    reference: HBFlex section on 8-stack, page, plane and 40 MiB per-stack controller SRAM
+    notes: Parameter starting point, not a manufactured B200 product.
+memory:
+  kind: hbf_controller_sram
+  capacity_bytes: {value: 335544320, source_id: hbflex-organization, grade: B}   # 8 x 40 MiB
+  bandwidth_bytes_per_s: {value: 8.0e12, source_id: hbf-arch-v1-research-assumption, grade: D}
+  reserved_bytes: {value: 0, source_id: hbf-arch-v1-research-assumption, grade: D}
+memory_tiers:
+  hbf:
+    kind: nand_hbf
+    capacity_bytes: {value: 4398046511104, source_id: hbflex-organization, grade: B}  # 8 x 512 GiB
+    bandwidth_bytes_per_s: {value: 3.904e12, source_id: hbflex-organization, grade: B}
+    access_latency_us: 4.0
+    attach:
+      link: hbf_h2f_v1
+      links: 8
+      shared_by: 1
+placement:
+  weights: hbf
+  kv_cache: hbf
+  linear_state: hbf
+interconnect:
+  scale_up_link: common_fabric_v1
+  scale_up_ports: 1
+analytical:
+  source_id: hbf-arch-v1-research-assumption
+  grade: D
+  collective_launch_us: 0.0
+  memory_efficiency: 0.8

@@ -1,0 +1,54 @@
+{
+  "reviewed_utc": "2026-09-25T00:25:30.839514+00:00",
+  "source_commits": [
+    "8be02ed",
+    "5e589d9",
+    "40bf814",
+    "3cffaa4",
+    "b5a57aa",
+    "1c4a6c3"
+  ],
+  "integrated_source_head": "05230fe",
+  "status": "core_accepted_for_one_original_request_nonformal_pilot",
+  "formal_cases_authorized": false,
+  "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+  "closed_source_findings": [
+    "FP4 stored weights with W4A8 effective compute",
+    "compressor and pool or ratio1 norm precede dependent index-key projection and publication",
+    "paired Engram weight/scale consumption and dequant precede BF16 allreduce and projection",
+    "48 official prime buckets retained with synthetic hash contents",
+    "bounded candidate/topk state; source20 selection then mask/reuse; pinned latest block and candidate-constrained synthetic membership"
+  ],
+  "manager_followup_fixes": [
+    {
+      "issue": "seen-stage flag bypassed projection fetch after unrelated cache eviction",
+      "fix": "Use finite LRU on every modeled request-fragment stage; only resident weights can hit",
+      "test": "projection weights fetched again after each stack is filled by unrelated resident data"
+    },
+    {
+      "issue": "identity candidate filter changed physical page estimate despite retaining every block",
+      "fix": "Return baseline page model when groups <= max_blocks * block_size; retain analytical estimate only when blocks are pruned",
+      "test": "4096/16384 group identity masks preserve baseline;20001 group pruned case retains explicit estimate"
+    }
+  ],
+  "verification": {
+    "tests": 42,
+    "result": "PASS",
+    "log": "reviews/M6_INTEGRATED_FOCUSED_TESTS.log",
+    "scope": "M6 CED/Engram stage/capacity, source profile, prime buckets, A2/A3 engines; affected M5 sparse and route-cache paths"
+  },
+  "storage_bytes_reused": {
+    "text_global": 501382611408,
+    "text_max_tp8_rank": 64818563336,
+    "engram_max_tp8_rank": 25344754248,
+    "compressed_main_plus_index_B_per_token": 890
+  },
+  "limitations": [
+    "Analytical B200/HBF target; no new hardware calibration",
+    "Packed288/68/528B deployed storage is an explicit research serving assumption",
+    "Synthetic ngrams and candidate/topk values; block-aware page occupancy is approximate",
+    "Selected KV uses explicit stream-bypass; shared selection metadata is separately resident",
+    "Per-request dependent projection scheduling rechecks finite LRU residency; no free weight reuse",
+    "Prefix-on full state restoration and paired128 remain mandatory; unsupported in this batch"
+  ]
+}

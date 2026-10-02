@@ -1,0 +1,25 @@
+schema_version: 1
+device_id: h100_hbm_ssd_control_v1
+base_device: h100_hbm_control_v1
+display_name: H100 80 GiB HBM + four CM7-V PCIe SSDs (research A1)
+sources:
+  a1-cm7v-source-assumptions:
+    grade: D
+    reference: session2/reports/A1_CM7V_SSD_SOURCE_ASSUMPTIONS.md
+    notes: >
+      Same four-drive media, PCIe 5.0 x16 shared upstream and grade-D small-I/O
+      assumptions as the accepted B200 A1 control. Native HBM remains 80 GiB.
+memory_tiers:
+  ssd:
+    kind: nvme_ssd
+    capacity_bytes: {value: 12800000000000, source_id: a1-cm7v-source-assumptions, grade: D}
+    bandwidth_bytes_per_s: {value: 56000000000, source_id: a1-cm7v-source-assumptions, grade: D}
+    access_latency_us: 80.0
+    attach:
+      link: pcie5_x16
+      links: 1
+      shared_by: 1
+placement:
+  weights: ssd
+  kv_cache: ssd
+  linear_state: ssd

@@ -1,0 +1,52 @@
+{
+  "status": "accepted_original_pair_functional_evidence",
+  "code_commit": "21791a843d3f3a6118865841e3cbf8a98b25463c",
+  "original_plan_rows": [
+    42952,
+    42989
+  ],
+  "row_bytes_sha256": [
+    "336b5cbca5829bf6a3fa1b3390545e28177be0b7eb20672b3581fc657fef617f",
+    "f8c27faf80265e28a61e65382f00fbff8bcd6f14032762326fe10afd962931a9"
+  ],
+  "plan_file_sha256": "273272818265cf45b08c8570fe9e32de58dd3672970be0d94ca8a9f87c6b2cf5",
+  "results": [
+    {
+      "mode": "off",
+      "output_dir": "/home/kyb/HBFidea/session2/tmp/prefix_m6_a2_pair_off_217_output",
+      "completed_requests": 2,
+      "input_tokens": 136,
+      "output_tokens": 10,
+      "steps": 10,
+      "reused_tokens": 0,
+      "effective_prefill_tokens": 136,
+      "snapshot_resource_count": 0,
+      "rank_count": 8,
+      "arrival_gap_s": 8.535351458333025
+    },
+    {
+      "mode": "on",
+      "output_dir": "/home/kyb/HBFidea/session2/tmp/prefix_m6_a2_pair_on_217_output",
+      "completed_requests": 2,
+      "input_tokens": 136,
+      "output_tokens": 10,
+      "steps": 10,
+      "reused_tokens": 48,
+      "effective_prefill_tokens": 88,
+      "snapshot_resource_count": 496,
+      "rank_count": 8,
+      "arrival_gap_s": 8.535351458333025
+    }
+  ],
+  "checks": [
+    "raw rows unchanged including lengths/hashes/timestamps",
+    "same engine code both phases",
+    "both complete2requests/10outputs/10steps; original interarrival gap preserved",
+    "on48token reuse with exact48prefill work reduction",
+    "8rank full nonKV restore",
+    "perrank snapshot payload+padding equals stored bytes and actual media write bytes",
+    "whole-page media reads/writes and quota bound"
+  ],
+  "scope": "one functional original pair; does not predict full-trace performance or physical hardware accuracy; prefix policy contains explicit non-hit changes",
+  "formal_prefix_on_execution_approved": false
+}

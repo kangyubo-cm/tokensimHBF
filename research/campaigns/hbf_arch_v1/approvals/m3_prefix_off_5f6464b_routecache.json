@@ -1,0 +1,57 @@
+{
+  "schema_version": "hbf-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "campaign_id": "hbf_arch_v1",
+  "phase": "b200_prefix_off_v1",
+  "configuration_schema_version": "hbf-campaign-v1",
+  "manifest_file_sha256": "1a01ecfb0475f916ac996931cfa5858ea20134a78f876b1cc53ab8dcf4da6719",
+  "code_commit": "5f6464be8f110681dff4c8c27e5bbc385874616e",
+  "allowed_case_ids": [
+    "b200-off-p1-m3-a2-tracea-q4",
+    "b200-off-p1-m3-a3-tracea-q4",
+    "b200-off-p1-m3-a2-thinking-q4",
+    "b200-off-p1-m3-a3-thinking-q4",
+    "b200-off-p1-m3-a2-coder-q4",
+    "b200-off-p1-m3-a3-coder-q4",
+    "b200-off-p1-m3-a2-traceb-q4",
+    "b200-off-p1-m3-a3-traceb-q4"
+  ],
+  "approval_id": "m3-prefix-off-5f6464b-routecache-20260925-01",
+  "approved_utc": "2026-09-24T22:26:03.434913+00:00",
+  "review_evidence": [
+    "reviews/M3_FINAL_BINDING_REVIEW.json",
+    "reviews/M3_CORE_BATCH_REVIEW.json",
+    "reviews/M3_FINAL_CORE_TESTS.json",
+    "reviews/M3_METADATA_AND_PILOT_REUSE_REVIEW.json",
+    "reviews/M3_8CASE_SELF_AUDIT_7e41ae3.json",
+    "reviews/M3_TINY_METADATA_AUDIT_7e41ae3.json",
+    "sources/M3_KIMI_SOURCE_LOCK.json",
+    "reviews/ROUTE_CACHE_CORE_REVIEW.json",
+    "reviews/M3_PENDING_ROUTE_CACHE_BINDING_REVIEW.json",
+    "reviews/M3_PENDING_ONLY_HANDOFF_FIXTURE.json"
+  ],
+  "scope": "Same eight M3 cases, only if never started. Exact step-scoped route reuse changes CPU work only. No running or completed case may be stopped, replaced or rerun.",
+  "assumptions": [
+    "Analytical target-hardware prediction, not measured B200/HBF validation",
+    "Official BF16/FP32 stored tensor bytes; TP partition is explicit research serving mapping",
+    "Compressed MLA latent512+64 BF16 retained per TP rank; official Transformers expanded DynamicCache is not this serving path",
+    "KDA chunk64, finite online-attention accumulator workspace and staged tiled kernels are analytical serving assumptions",
+    "Synthetic independent per-token uniform top-k and synthetic token embedding addresses",
+    "All TP memory peers accounted; step exposes slowest rank",
+    "Prefix cache off; later complete state snapshots and prefix-on paired campaign remain mandatory",
+    "GC/endurance and HBF component energy not modeled"
+  ],
+  "operational_limits": {
+    "single_dispatcher": true,
+    "max_workers": 24,
+    "ram_budget_bytes": 192000000000,
+    "minimum_free_disk_bytes": 21474836480,
+    "archive_completed_results_to_local_before_freeing_server_copies": true,
+    "all_server_task_files_under": "/home/kyb/HBFidea",
+    "never_restart_started_case": true,
+    "require_pending_only_admission_guard": true
+  },
+  "review_note": "Manager independently compared all8 full scientific case objects after release-path normalization and code/config identity removal; reviewed code tree equals6c6147c. Remote5f HEAD clean and exactSHA verified. All8 old M3 currentlypending attempt0 PIDnull outputnull; locked recheck mandatory before registration. Existing24 workers retain their versions/attempts.",
+  "supersedes_only_unstarted_approval_id": "m3-prefix-off-7e41ae3-20260925-01"
+}

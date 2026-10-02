@@ -1,0 +1,17 @@
+{
+  "commit": "7fa79d235d1ce91ddf68bc8984cee0b2e18e94c8",
+  "scope": "pure sliding attention regression from zero_token_kv predicate",
+  "snapshot": "/home/kyb/HBFidea/manager/tmp/review-gdn2-7fa79d2",
+  "probe": {
+    "full_layers": 0,
+    "sliding_layers": 2,
+    "size_per_token": 0,
+    "sliding_bytes_per_token": 512.0,
+    "prefix_caching": true,
+    "error": {
+      "type": "SimulationStateError",
+      "message": "zero-KV requests cannot use KV-block prefix caching"
+    }
+  },
+  "fix_required": "Distinguish no growing full-attention KV from no historical KV. Pure SWA still has KV and cannot be classified as GDN2 zero-KV."
+}

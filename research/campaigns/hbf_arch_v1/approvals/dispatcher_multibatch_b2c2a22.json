@@ -1,0 +1,22 @@
+{
+  "schema_version": "hbf-dispatcher-operation-review-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "approved_utc": "2026-09-24T19:01:39.113747+00:00",
+  "source_commit": "b2c2a22e71871c96cd1bd542ca1a23265b95ebbd",
+  "manager_integrated_commit": "e2b01b5a0f3c139d20c4a2ce5538401f31751006",
+  "operation": "one dispatcher handoff to immutable multi-batch registry",
+  "campaign_root": "/home/kyb/HBFidea/campaigns/hbf_arch_v1",
+  "initial_registry_scope": "Only existing approved a4664f2 M4 batch; no new scientific case authorized here",
+  "old_dispatcher_pid_observed": 3441956,
+  "requirements": [
+    "Verify old dispatcher process identity before signaling only that PID, never worker PIDs/process group",
+    "Prepare new clean controller release and initial registry first",
+    "Record all old running run_key, PID, start ticks, uid, attempt and output directory before handoff",
+    "Wait for old dispatcher to exit and lease lock release before starting successor",
+    "Successor must adopt same live workers and attempts; compare before/after and confirm progress continues",
+    "On launch failure restore original dispatcher to adopt same workers, do not restart cases",
+    "Retain original case code a4664f2, manifests, approval and outputs; future batches require separate manager approval"
+  ],
+  "evidence": "reviews/MULTIBATCH_QUEUE_TESTS.json"
+}

@@ -67,6 +67,7 @@ class AnalyticalEstimate:
             "weight_bytes": self.work.weight_bytes,
             "activation_bytes": self.work.activation_bytes,
             "kv_bytes": self.work.kv_bytes,
+            "state_bytes": self.work.state_bytes,
             "compute_time_us": self.compute_time_us,
             "memory_time_us": self.memory_time_us,
             "overhead_us": self.overhead_us,
@@ -107,7 +108,7 @@ def roofline_estimate(
 ) -> AnalyticalEstimate:
     """Roofline of one operator.
 
-    ``class_bandwidths`` (weights / kv_cache / activations -> bytes/s) prices
+    ``class_bandwidths`` (weights / kv_cache / linear_state / activations -> bytes/s) prices
     each byte class at the bandwidth of the memory tier that holds it; without
     it every byte moves at ``bandwidth_bytes_per_s``.
     """
@@ -122,6 +123,7 @@ def roofline_estimate(
         memory_time_us = (
             work.weight_bytes / class_bandwidths["weights"]
             + work.kv_bytes / class_bandwidths["kv_cache"]
+            + work.state_bytes / class_bandwidths["linear_state"]
             + work.activation_bytes / class_bandwidths["activations"]
         ) / efficiency * 1e6
     bottleneck = "compute" if compute_time_us >= memory_time_us else "memory"
@@ -129,7 +131,7 @@ def roofline_estimate(
         # Access latency of each memory tier the operator reads (paid once, pipelined).
         overhead_us += (class_latencies_us.get("weights", 0.0) if work.weight_bytes > 0 else 0.0) + (
             class_latencies_us.get("kv_cache", 0.0) if work.kv_bytes > 0 else 0.0
-        )
+        ) + (class_latencies_us.get("linear_state", 0.0) if work.state_bytes > 0 else 0.0)
     roofline_us = max(compute_time_us, memory_time_us) + overhead_us
     return AnalyticalEstimate(
         latency_us=calibration.apply(roofline_us),
@@ -152,8 +154,10 @@ def register_model(model: AnalyticalModel) -> None:
 
 
 def analytical_model_for(family: str) -> AnalyticalModel:
-    # Import lazily so that the family modules can import this one.
-    if not _MODELS:
+    # One family module may have registered itself before this lookup. Load
+    # the remaining modules whenever the requested family is absent; an
+    # already populated registry alone does not prove every family is ready.
+    if family not in _MODELS:
         from TokenSim.operator_data.analytical import gpu, groq  # noqa: F401
 
     try:

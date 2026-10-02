@@ -1,0 +1,297 @@
+{
+  "status": "formal_candidate_pending_manager_approval_not_dispatched",
+  "code_commit": "6b3d614726e5d523d3450ecbcfe48765dc9321bb",
+  "accepted_core_parent": "d2c839a04146f7b8f0af1ef77188d918a5895ae0",
+  "candidate_manifest_sha256": "30354376347c23cbe7df2c176451cff7bdb53646c03bd813ccc9644b9020a5a5",
+  "case_count": 128,
+  "formal_ready_count": 8,
+  "priority_counts": {
+    "1": 48,
+    "2": 48,
+    "3": 32
+  },
+  "model_revision": "74797c9c62378b951a1f6fcf5c4631024e9b8bef",
+  "architectures": {
+    "A2": {
+      "mode": "hbf_sram",
+      "ledger_sha256": "9b860b0bd04cc34ea2a8d88d9aed0d1ae87b6c34429df8e3f8293df2f0a4ead3",
+      "cluster_sha256": "68ba780feb95528294880bbc42b93accea32204f42cc3cc337aeefc81ba3476b",
+      "memory_profile_sha256": "a0aa111d76020b5422a69ce0998c5c8483c09b7a577b71709073fe72fbdec7da",
+      "ranks": [
+        {
+          "rank_id": 0,
+          "tp_rank": 0,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 664
+        },
+        {
+          "rank_id": 1,
+          "tp_rank": 1,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 664
+        },
+        {
+          "rank_id": 2,
+          "tp_rank": 2,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 664
+        },
+        {
+          "rank_id": 3,
+          "tp_rank": 3,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 664
+        },
+        {
+          "rank_id": 4,
+          "tp_rank": 4,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 664
+        },
+        {
+          "rank_id": 5,
+          "tp_rank": 5,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 664
+        },
+        {
+          "rank_id": 6,
+          "tp_rank": 6,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 664
+        },
+        {
+          "rank_id": 7,
+          "tp_rank": 7,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 664
+        }
+      ]
+    },
+    "A3": {
+      "mode": "h3_hbm_hbf",
+      "ledger_sha256": "e2fda4ff750c51487dbc51cb316e6d5f6e7cc99113434168f157488f323b4736",
+      "cluster_sha256": "17aaff0dff53961e2fe475d4db94ff848999e4092e24f32784a15e27c9bef8c9",
+      "memory_profile_sha256": "2f64e688022f35514064382f325b362c216d77309ba6a0fa91eecee9db3f4333",
+      "ranks": [
+        {
+          "rank_id": 0,
+          "tp_rank": 0,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 1359872
+        },
+        {
+          "rank_id": 1,
+          "tp_rank": 1,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 1359872
+        },
+        {
+          "rank_id": 2,
+          "tp_rank": 2,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 1359872
+        },
+        {
+          "rank_id": 3,
+          "tp_rank": 3,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 1359872
+        },
+        {
+          "rank_id": 4,
+          "tp_rank": 4,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 1359872
+        },
+        {
+          "rank_id": 5,
+          "tp_rank": 5,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 1359872
+        },
+        {
+          "rank_id": 6,
+          "tp_rank": 6,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 1359872
+        },
+        {
+          "rank_id": 7,
+          "tp_rank": 7,
+          "dp_rank": 0,
+          "stored_weight_bytes": 76183146496,
+          "expert_scale_bytes": 7927234560,
+          "expert_shape_metadata_bytes": 552960,
+          "compressed_mla_kv_B_per_token": 70272,
+          "maximum_internal_token_tile": 1359872
+        }
+      ]
+    }
+  },
+  "fabric_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+  "pilot_receipt": "/home/kyb/HBFidea/session2/reports/M7_A2_ROW61_FULL_PILOT_AUDIT_6b3d614.json",
+  "pilot_declared_origin_s": 30.900095277777776,
+  "pilot_required_A2_observability_present": true,
+  "A3_observability_basis": "manager-accepted same-core tiny eight-TP A3 engine; no second long pilot",
+  "unique_release_assets_checked": 11,
+  "pilot_origin_fixture": "test_pilot_time_origin.py correct/wrong/formal checks passed",
+  "scientific_core_files_changed_from_parent": false,
+  "source_row_audit_reused": true,
+  "cases": [
+    {
+      "case_id": "b200-off-p3-m7-a2-tracea-q4",
+      "architecture": "A2",
+      "trace": "traceA",
+      "configuration_sha256": "14d7e08ada14141d29850feb75c21f3ceeb79eee0adb493a307e49808313d2de",
+      "plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "source_sha256": "07cedc9ed8aff301994ac68ed4aede8123b7603673575eeba9dd677de663db17",
+      "request_count": 43058,
+      "input_tokens": 100382715,
+      "output_tokens": 18535289
+    },
+    {
+      "case_id": "b200-off-p3-m7-a3-tracea-q4",
+      "architecture": "A3",
+      "trace": "traceA",
+      "configuration_sha256": "7742766860f0626a0d6aaaeae44acd8f88008f1644f49e91396df00f8d9c8c10",
+      "plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "source_sha256": "07cedc9ed8aff301994ac68ed4aede8123b7603673575eeba9dd677de663db17",
+      "request_count": 43058,
+      "input_tokens": 100382715,
+      "output_tokens": 18535289
+    },
+    {
+      "case_id": "b200-off-p3-m7-a2-thinking-q4",
+      "architecture": "A2",
+      "trace": "thinking",
+      "configuration_sha256": "da56e66ebca29e96ec22711fedfa4dc77d7ebc9b6b05334f9fc9ddc529a85bce",
+      "plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "source_sha256": "41ac36d9d1b54d084eeb6b05e9d142ba9d02f8bf79cfc9fff418d8ab7cdee906",
+      "request_count": 10812,
+      "input_tokens": 51496311,
+      "output_tokens": 39472157
+    },
+    {
+      "case_id": "b200-off-p3-m7-a3-thinking-q4",
+      "architecture": "A3",
+      "trace": "thinking",
+      "configuration_sha256": "82d08be36f97ea65c1f319de72a53884af953f864779663ff81efc7f1936f2d6",
+      "plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "source_sha256": "41ac36d9d1b54d084eeb6b05e9d142ba9d02f8bf79cfc9fff418d8ab7cdee906",
+      "request_count": 10812,
+      "input_tokens": 51496311,
+      "output_tokens": 39472157
+    },
+    {
+      "case_id": "b200-off-p3-m7-a2-coder-q4",
+      "architecture": "A2",
+      "trace": "coder",
+      "configuration_sha256": "0241c4a4689d7c028bcaeaaf5399c051c857406d2bd2a2dc8ee3ff932c9b3d71",
+      "plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "source_sha256": "3d74974cebb7bccb69b1ca6ea210a44d9a3033443c0271ed015327284dea1aff",
+      "request_count": 43011,
+      "input_tokens": 247212429,
+      "output_tokens": 34763950
+    },
+    {
+      "case_id": "b200-off-p3-m7-a3-coder-q4",
+      "architecture": "A3",
+      "trace": "coder",
+      "configuration_sha256": "73f13892be4744a7971c8ed74cceced21bd710aed7f65592ee6359105f8b4b36",
+      "plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "source_sha256": "3d74974cebb7bccb69b1ca6ea210a44d9a3033443c0271ed015327284dea1aff",
+      "request_count": 43011,
+      "input_tokens": 247212429,
+      "output_tokens": 34763950
+    },
+    {
+      "case_id": "b200-off-p3-m7-a2-traceb-q4",
+      "architecture": "A2",
+      "trace": "traceB",
+      "configuration_sha256": "8cf4639ff77c2f37cd51f9797281fdf5a0816281fb6d68c02b59a64864c3fd74",
+      "plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "source_sha256": "68e3f98e2d601d60d0abf4b89bc8a3654372abab7b1cde6373a13d0054379d59",
+      "request_count": 172800,
+      "input_tokens": 158029113,
+      "output_tokens": 15833228
+    },
+    {
+      "case_id": "b200-off-p3-m7-a3-traceb-q4",
+      "architecture": "A3",
+      "trace": "traceB",
+      "configuration_sha256": "6f9c53f488600aa7f10c08cb62a119c5ab58932e32339d4d1d42afcc1108b7c7",
+      "plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "source_sha256": "68e3f98e2d601d60d0abf4b89bc8a3654372abab7b1cde6373a13d0054379d59",
+      "request_count": 172800,
+      "input_tokens": 158029113,
+      "output_tokens": 15833228
+    }
+  ],
+  "limitations": [
+    "analytical B200/HBF target without measured kernel accuracy",
+    "synthetic uniform top8 routes; actual router scores unknown",
+    "A0/A1 and prefix-on unsupported"
+  ],
+  "errors": []
+}

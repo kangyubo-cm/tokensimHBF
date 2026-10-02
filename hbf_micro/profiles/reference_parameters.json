@@ -1,0 +1,144 @@
+{
+  "flashaccel_reference": {
+    "status": "paper_reference_not_calibrated_device",
+    "source": "flashaccel",
+    "pages": [
+      3,
+      5,
+      9
+    ],
+    "geometry": {
+      "stacks": 1,
+      "dies_per_stack": 8,
+      "planes_per_die": 96,
+      "blocks_per_plane": 256,
+      "pages_per_block": 256,
+      "page_bytes": 4096
+    },
+    "media": {
+      "read_s": 4e-06,
+      "program_s": 7.5e-05,
+      "erase_s": null
+    },
+    "reported": {
+      "peak_read_Bps_per_stack": 768000000000.0,
+      "capacity_label": "192 GB",
+      "per_plane_SRAM_label": "32 KB",
+      "base_die_SRAM_label": "8 MB",
+      "total_SRAM_label": "32 MB"
+    },
+    "assumptions": [
+      "KB/MB interpreted as binary when converting geometry; original printed units retained"
+    ],
+    "unresolved": [
+      "erase_latency",
+      "TSV_bandwidth",
+      "PHY_latency",
+      "actual_page_and_cache_register_counts",
+      "NAND_command_restrictions",
+      "peripheral_channel_counts"
+    ],
+    "calibration_target_not_bus_parameter": [
+      "peak_read_Bps_per_stack"
+    ]
+  },
+  "hbflex_reference": {
+    "status": "paper_reference_not_calibrated_device",
+    "source": "hbflex",
+    "pages": [
+      4,
+      6,
+      7,
+      9
+    ],
+    "geometry": {
+      "stacks": 6,
+      "dies_per_stack": 16,
+      "planes_per_die": 32,
+      "blocks_per_plane": 512,
+      "pages_per_block": 512,
+      "page_bytes": 4096
+    },
+    "media": {
+      "read_s": 4e-06,
+      "program_s": 7.5e-05,
+      "erase_s": null
+    },
+    "reported": {
+      "peak_read_Bps_per_stack": 488000000000.0,
+      "peak_write_Bps_per_stack": 27200000000.0,
+      "base_die_SRAM_label": "40 MB",
+      "eviction_utilization": 0.9,
+      "GC_utilization": 0.95
+    },
+    "derived": {
+      "capacity_bytes_per_stack": 549755813888
+    },
+    "unresolved": [
+      "erase_latency",
+      "MB_vs_MiB_for_SRAM",
+      "TSV_bandwidth",
+      "PHY_bandwidth_and_latency",
+      "peripheral_channel_counts",
+      "page_cache_register_details"
+    ],
+    "calibration_target_not_bus_parameter": [
+      "peak_read_Bps_per_stack",
+      "peak_write_Bps_per_stack"
+    ]
+  },
+  "roadmap_organizations": {
+    "source": "roadmap",
+    "pages": [
+      24,
+      25,
+      42,
+      44,
+      45,
+      74,
+      75
+    ],
+    "status": "topology_reference_no_unique_timing_profile",
+    "organizations": [
+      "per_die",
+      "base_die"
+    ],
+    "warning": "p24/p25 titles and figure captions interchange Type I/II; use semantic names",
+    "package_paths": [
+      "gpu_hbf_direct",
+      "gpu_hbm_hbf_cascaded",
+      "co_located_hbm_hbf"
+    ],
+    "GPU_HBM_interface": "parallel or proposed D2D variant; not universally UCIe",
+    "base_die_light_preprocessing": {
+      "value": null,
+      "status": "not_modeled_proposed_logic_without_timing_data"
+    }
+  },
+  "unit_test_fixture": {
+    "status": "research_assumption_only",
+    "geometry": {
+      "stacks": 1,
+      "dies_per_stack": 1,
+      "planes_per_die": 1,
+      "blocks_per_plane": 4,
+      "pages_per_block": 4,
+      "page_bytes": 4096
+    },
+    "media": {
+      "read_s": 4e-06,
+      "program_s": 7.5e-05,
+      "erase_s": 0.001
+    },
+    "page_buffers_per_plane": 1,
+    "cache_buffers_per_plane": 1,
+    "array_busy_domain": "plane",
+    "GC": "blocking_greedy",
+    "reserve_blocks": 1,
+    "notes": [
+      "read/program latencies borrow paper reference numbers",
+      "erase1ms and tiny geometry are test assumptions",
+      "no calibration or lifetime claim"
+    ]
+  }
+}

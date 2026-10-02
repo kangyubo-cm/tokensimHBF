@@ -1,0 +1,9 @@
+{
+  "schema_version": "hbf-pending-migration-operation-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "operation_id": "autonomous-on256-final-v1",
+  "plan_sha256": "e5d2dff857194f1fa5f4084de7b66fb9d1705937677317f02bdecf2c1a2b374d",
+  "worker_signals_allowed": false,
+  "scope": "Guarded replacement ofexact256neverstartedon cases after assertions ofunchanged science; preserveallstartedattempts."
+}

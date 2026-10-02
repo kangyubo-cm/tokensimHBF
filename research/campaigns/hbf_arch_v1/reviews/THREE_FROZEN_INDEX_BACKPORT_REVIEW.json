@@ -1,0 +1,44 @@
+{
+  "status": "accepted_core_backports_for_pending_only_integration",
+  "original_accepted_patch": "48dbf63",
+  "comparison_note": "Full stable patch ID differs because original48 alsoadds historical correction document andsurrounding context differs. Direct added/removed code/test lines ofall3files identical; human diff inspected. No scientific differences introduced.",
+  "evidence_reused": "URGENT_CPU_ONLY_INTEGRATED_REVIEW.json; no repeated unchanged numeric or throughput probes",
+  "session_targeted_tests": "3 per frozenbase; M6 prefix restore on979/570",
+  "backports": [
+    {
+      "base": "411dd43102d79dcd34fad05952bde2bcbfac877e",
+      "commit": "4d3553ef2d0d1bbc367d2f19b64f135f8612f405",
+      "exact_parent_verified": true,
+      "added_removed_code_lines_identical_to_48dbf63": true,
+      "changed_files": [
+        "tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+        "tokensim-hbf/TokenSim/hardware/sparse_moe_memory.py",
+        "tokensim-hbf/tests/test_sparse_moe_memory_path.py"
+      ]
+    },
+    {
+      "base": "979784ec1c3be4ea573c020aba77d35c03713ff4",
+      "commit": "f52b0d684d3d4fe9005d8796219747faf2ec2632",
+      "exact_parent_verified": true,
+      "added_removed_code_lines_identical_to_48dbf63": true,
+      "changed_files": [
+        "tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+        "tokensim-hbf/TokenSim/hardware/sparse_moe_memory.py",
+        "tokensim-hbf/tests/test_sparse_moe_memory_path.py"
+      ]
+    },
+    {
+      "base": "5708ce080d2b319aa7a23573e2dee62574d4e151",
+      "commit": "4cde88f31c5f8daa27a5c69f92cb956718a8131a",
+      "exact_parent_verified": true,
+      "added_removed_code_lines_identical_to_48dbf63": true,
+      "changed_files": [
+        "tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+        "tokensim-hbf/TokenSim/hardware/sparse_moe_memory.py",
+        "tokensim-hbf/tests/test_sparse_moe_memory_path.py"
+      ]
+    }
+  ],
+  "formal_case_execution_approved": false,
+  "server_changed": false
+}

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Callable
 
 from TokenSim.block.block import Device, PhysicalTokenBlock
 from TokenSim.block.free_queue import FreeBlockQueue
@@ -56,6 +57,8 @@ class KVCacheManager:
         # attempt; cache the sha256 key chain per live request.
         self._input_keys_cache: dict[int, tuple[PrefixCacheKey, ...]] = {}
         self._context_keys_cache: dict[int, list[PrefixCacheKey]] = {}
+        self.snapshot_available: Callable[[PrefixCacheKey], bool] | None = None
+        self.snapshot_evicted: Callable[[PrefixCacheKey], None] | None = None
 
     def context_keys(self, req: Request, count: int, start: int = 0) -> tuple[PrefixCacheKey, ...]:
         if not self.enabled:
@@ -90,11 +93,18 @@ class KVCacheManager:
             self.context_keys(req, max(0, (req.context_len - 1) // self.block_size))
             if self.cache_computed_context else input_keys
         )
+        if self.snapshot_available is not None:
+            # Stateful restore is defined at complete block boundaries. Even
+            # a fully cached prompt must recompute its final block for the
+            # current logits, rather than start one token before a snapshot.
+            lookup_keys = lookup_keys[:max(0, (req.context_len - 1) // self.block_size)]
 
         hit_blocks: list[PhysicalTokenBlock] = []
         for key in lookup_keys:
             block = self._cache.get(key)
-            if not self._is_gpu_hit(block):
+            if (not self._is_gpu_hit(block)
+                    or (self.snapshot_available is not None
+                        and not self.snapshot_available(key))):
                 break
             hit_blocks.append(block)
 
@@ -233,6 +243,9 @@ class KVCacheManager:
                 self._cache.pop(key, None)
         elif key is not None and self._cache.get(key) is block:
             self._cache.pop(key, None)
+        if (key is not None and key not in self._cache
+                and self.snapshot_evicted is not None):
+            self.snapshot_evicted(key)
         block.clear_cache_metadata()
 
     def touch(self, block: PhysicalTokenBlock) -> None:

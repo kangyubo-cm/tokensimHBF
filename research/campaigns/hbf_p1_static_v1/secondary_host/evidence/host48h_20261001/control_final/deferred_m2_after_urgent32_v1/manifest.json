@@ -1,0 +1,104 @@
+{
+  "scope": 8,
+  "active_launch_enabled": true,
+  "priority_after_urgent32": true,
+  "cases": [
+    {
+      "case_id": "static-p1-m2-a1-thinking-b200-off-q4-deferred-native-v1",
+      "model": "M2",
+      "architecture": "A1",
+      "trace": "thinking",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/deferred_m2_after_urgent32_v1/static-p1-m2-a1-thinking-b200-off-q4-deferred-native-v1.json",
+      "configuration_sha256": "e310d3039a3b2ea5618503e5712890e7ef218eb6d9e967b77547a6e01ed75109",
+      "full_request_count": 10812,
+      "code_commit": "66564c64d3f8456a199d0a750f0430c511fb4722",
+      "priority": 4,
+      "state": "prepared_deferred_needs_full_smoke_before_launch"
+    },
+    {
+      "case_id": "static-p1-m2-a1-tracea-b200-off-q4-deferred-native-v1",
+      "model": "M2",
+      "architecture": "A1",
+      "trace": "traceA",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/deferred_m2_after_urgent32_v1/static-p1-m2-a1-tracea-b200-off-q4-deferred-native-v1.json",
+      "configuration_sha256": "8a5deab9e50599ce38b7355469c55a8e451a596a8b9371c9f92bdf0081f4cbc0",
+      "full_request_count": 43058,
+      "code_commit": "66564c64d3f8456a199d0a750f0430c511fb4722",
+      "priority": 4,
+      "state": "prepared_deferred_needs_full_smoke_before_launch"
+    },
+    {
+      "case_id": "static-p1-m2-a1-traceb-b200-off-q4-deferred-native-v1",
+      "model": "M2",
+      "architecture": "A1",
+      "trace": "traceB",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/deferred_m2_after_urgent32_v1/static-p1-m2-a1-traceb-b200-off-q4-deferred-native-v1.json",
+      "configuration_sha256": "a0120d0e2b2738f21e64e656c6cdd6b98aa0a0077d4fc5095e2ad6c30160dc44",
+      "full_request_count": 172800,
+      "code_commit": "66564c64d3f8456a199d0a750f0430c511fb4722",
+      "priority": 4,
+      "state": "prepared_deferred_needs_full_smoke_before_launch"
+    },
+    {
+      "case_id": "static-p1-m2-a1-coder-b200-off-q4-deferred-native-v1",
+      "model": "M2",
+      "architecture": "A1",
+      "trace": "coder",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/deferred_m2_after_urgent32_v1/static-p1-m2-a1-coder-b200-off-q4-deferred-native-v1.json",
+      "configuration_sha256": "d14949c8c050898750d5a52e16a7e0fc9cff7745d4a1de1f2e438c732cea8724",
+      "full_request_count": 43011,
+      "code_commit": "66564c64d3f8456a199d0a750f0430c511fb4722",
+      "priority": 4,
+      "state": "prepared_deferred_needs_full_smoke_before_launch"
+    },
+    {
+      "case_id": "static-p1-m2-a3-thinking-b200-off-q4-deferred-native-v1",
+      "model": "M2",
+      "architecture": "A3",
+      "trace": "thinking",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/deferred_m2_after_urgent32_v1/static-p1-m2-a3-thinking-b200-off-q4-deferred-native-v1.json",
+      "configuration_sha256": "010e7fafb545ba69cf3c7f351e13962172105626f3e518c63783aa8347d022f1",
+      "full_request_count": 10812,
+      "code_commit": "66564c64d3f8456a199d0a750f0430c511fb4722",
+      "priority": 4,
+      "state": "prepared_deferred_needs_full_smoke_before_launch"
+    },
+    {
+      "case_id": "static-p1-m2-a3-tracea-b200-off-q4-deferred-native-v1",
+      "model": "M2",
+      "architecture": "A3",
+      "trace": "traceA",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/deferred_m2_after_urgent32_v1/static-p1-m2-a3-tracea-b200-off-q4-deferred-native-v1.json",
+      "configuration_sha256": "f8f8a14ef1efc4f63baa89a4b4f3a678e27960bc08cedbbd4fa60c55554a7e7a",
+      "full_request_count": 43058,
+      "code_commit": "66564c64d3f8456a199d0a750f0430c511fb4722",
+      "priority": 4,
+      "state": "prepared_deferred_needs_full_smoke_before_launch"
+    },
+    {
+      "case_id": "static-p1-m2-a3-traceb-b200-off-q4-deferred-native-v1",
+      "model": "M2",
+      "architecture": "A3",
+      "trace": "traceB",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/deferred_m2_after_urgent32_v1/static-p1-m2-a3-traceb-b200-off-q4-deferred-native-v1.json",
+      "configuration_sha256": "da14d30f694bde150d6ea986c087f44821584e990da0a2df963592620debbca0",
+      "full_request_count": 172800,
+      "code_commit": "66564c64d3f8456a199d0a750f0430c511fb4722",
+      "priority": 4,
+      "state": "prepared_deferred_needs_full_smoke_before_launch"
+    },
+    {
+      "case_id": "static-p1-m2-a3-coder-b200-off-q4-deferred-native-v1",
+      "model": "M2",
+      "architecture": "A3",
+      "trace": "coder",
+      "case_file": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/deferred_m2_after_urgent32_v1/static-p1-m2-a3-coder-b200-off-q4-deferred-native-v1.json",
+      "configuration_sha256": "bdb202d876d3289faab22304a0532b96ce12ec44022631324861375b5c6cf326",
+      "full_request_count": 43011,
+      "code_commit": "66564c64d3f8456a199d0a750f0430c511fb4722",
+      "priority": 4,
+      "state": "prepared_deferred_needs_full_smoke_before_launch"
+    }
+  ],
+  "launch_gate": "after2026-10-02T10:55Z AND all urgent32 independently reviewed, hash-archived and mirrored to lab"
+}

@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "mismatches": 0,
+  "first_mismatches": [],
+  "rows": {
+    "requests": 4,
+    "dynamic_batch_windows": 1,
+    "operator_windows": 3,
+    "memory_link_windows": 384,
+    "counter_windows": 8
+  },
+  "baseline_real_wall_s": 52.045517859980464,
+  "candidate_real_wall_s": 52.57329991296865,
+  "real_wall_speed_ratio": 0.9899610248194066,
+  "real_wall_reduction_pct": -1.0140778201267908,
+  "criteria": "every request and all science windows; all8rank physics; integers exact,floats rel1e-9/abs1e-12; no field exclusions"
+}

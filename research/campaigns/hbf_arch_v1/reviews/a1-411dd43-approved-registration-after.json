@@ -1,0 +1,528 @@
+{
+  "captured_epoch_s": 1790310332.7817945,
+  "approval_id": "a1-prefix-off-411dd43-20260925-01",
+  "manifest_sha256": "29d431ff056b279c694dfa7cc1e78d6afe2b3fd5de5049f68c34e8720d7b3e4c",
+  "registry_sha256_before": "e52425c28417489a107bf98a9b2c80c1a432cc7180cc1dd2d5d2b1278f223ba0",
+  "registry_sha256_after": "5db4cc90996cbf353a69253dd3dc5f23bb8dd2011155c6147831544f592080b5",
+  "dispatcher_pid_before_after": [
+    10242,
+    10242
+  ],
+  "dispatcher_start_ticks_before_after": [
+    111397686,
+    111397686
+  ],
+  "queue_counts": {
+    "blocked": 1264,
+    "running": 40,
+    "superseded_unstarted": 16,
+    "pending": 88
+  },
+  "old_attempted_case_count": 48,
+  "old_cases_restarted": [],
+  "old_running_before": 40,
+  "old_running_identity_or_natural_terminal": [
+    {
+      "case_id": "b200-off-p1-m4-a2-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    }
+  ],
+  "old_natural_terminal_since_before": [],
+  "terminal_attempt_counts_current_including_historical": {
+    "M4": {
+      "failed": 8
+    }
+  },
+  "A1_approved_cases": [
+    {
+      "case_id": "b200-off-p2-m1-a1-tracea-q4",
+      "run_key": "e02d3bf78bce96789eb56780ac405056a9e4f9fe34af05127b5f16268a351951",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "fa423d9c170150301d17a4c6573949a08c52927df55eb74b7c6444e624a45e60"
+    },
+    {
+      "case_id": "b200-off-p2-m2-a1-tracea-q4",
+      "run_key": "0467fb8ee4852090a403285f539bea2b777f2a7cbeedd60e315d07a5565d5b48",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "69b8f7d83c889f36a6520a75bcfcb5031b82e059fdf977f5e03b73a1def9b007"
+    },
+    {
+      "case_id": "b200-off-p2-m3-a1-tracea-q4",
+      "run_key": "d6e2d0729c906e0f97f9068899dd3c7b58774ac3e23eb98255ec574c855a065e",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "8e7e64220147972c5e55c8105681ed4a3fc8260a458298b6eb1dc5bbc5d69030"
+    },
+    {
+      "case_id": "b200-off-p2-m4-a1-tracea-q4",
+      "run_key": "01cebf3e46aefcf8090cdf95a833b0466fd1a77952079debdf15a961ff38b1bf",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "64012e351c67c31ba57bb96d9e93dcf7aa21b6197fc1768c11231edd043e3c93"
+    },
+    {
+      "case_id": "b200-off-p2-m5-a1-tracea-q4",
+      "run_key": "1e776931d5b6b0f7c34660d2a8b48165729c81b344450a74869756643bbba8c7",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "d7448fc61664529cf824afc68869559fb7addb18785baa121d6bfce17b762826"
+    },
+    {
+      "case_id": "b200-off-p2-m6-a1-tracea-q4",
+      "run_key": "da4fb7815f73af7ae60b7894172f4ec61072e9991654dbff06bd79889cc3bec5",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "23fd6af704e0b69d52ccb4a4c0155fd583787ab660b6f006f9f75f3dca9ed386"
+    },
+    {
+      "case_id": "b200-off-p2-m1-a1-thinking-q4",
+      "run_key": "af47d57624ecedaa353a1dc4cb2bab00bad9a6f29c64652bfa4a5ce89d7bdbce",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "ae866c2ed64e1aab4af9a7aef113d173ca736aec1720b4faeb8e005549e53750"
+    },
+    {
+      "case_id": "b200-off-p2-m2-a1-thinking-q4",
+      "run_key": "83f644782324be7abb006cc905b871d36234452b86786765f6011659f63cd62e",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "59d727eb6c0da04f9fe80e4f3d85ea6689a1293f090f491098c2436d42d34051"
+    },
+    {
+      "case_id": "b200-off-p2-m3-a1-thinking-q4",
+      "run_key": "13107b138622747c3a80c81df3e7bf10e79b4a945f6791b37d6f088282d390c3",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "0b4b69a31b848831398f3c090f0299263bc55e0b4e67db8206727c60742d2473"
+    },
+    {
+      "case_id": "b200-off-p2-m4-a1-thinking-q4",
+      "run_key": "ff123802e24fd63028de646e1aea96dac18160d5fd1d073c8169e2ffae5b8131",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "d9f5cdc413e4c7866c6d8b3c79dce9de063a17eb386bb3d03224bd38985d2b14"
+    },
+    {
+      "case_id": "b200-off-p2-m5-a1-thinking-q4",
+      "run_key": "86018af5374123eae3b506e2f76569de8012c35826d5062e27261ad56a8fde2b",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "e8fb1585f8d0a473ab2ab06b1b6aa95e961a99fc8ab06127e821e4c1fb073ff6"
+    },
+    {
+      "case_id": "b200-off-p2-m6-a1-thinking-q4",
+      "run_key": "1894321f3f226ed3204f0e0f9626587afa4ea8690eb62fd54122356a4b298a86",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "3d4640d2f3f93089773de2187b8dfaea856ffe310199dafd1fbb33ec881418eb"
+    },
+    {
+      "case_id": "b200-off-p2-m1-a1-coder-q4",
+      "run_key": "69809f6e3fe86020bf115951f99567e5c8c98e6ea0d9e6c6e6255e393e40a1c3",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "66e8a3b7b9635e74665f08664189b37082aee16fe972bfb807de5a4943cd00be"
+    },
+    {
+      "case_id": "b200-off-p2-m2-a1-coder-q4",
+      "run_key": "64bc9e2e2174020a4e26d79eae3695321ca9672aa89823296bf23d934dc1eca2",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "2fa96788d5c5a996bd37a2c095c9ae35822b2a549c3b98f78574c80cdf022bb9"
+    },
+    {
+      "case_id": "b200-off-p2-m3-a1-coder-q4",
+      "run_key": "f643cb857ca1171267983430db480b95461486b3841ec96bffeba386cf14c28c",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "12e49c5a84b3ce8fe41453c498c302a0e25b43f1188c51dddcf2aba522ac1fa3"
+    },
+    {
+      "case_id": "b200-off-p2-m4-a1-coder-q4",
+      "run_key": "e80a77fcbdfb3cf9ed92ce49fb474216978f2f18db06b0dcc02545746e12dea8",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "e702f8cdf8395f89d3d71fb2c760fae4adffc512dbe8f958300b3d8512ad3ee6"
+    },
+    {
+      "case_id": "b200-off-p2-m5-a1-coder-q4",
+      "run_key": "416050d56437283b30b0b513f42d9ac5f0258c9e8e65ff64c1484ff61eb3c03e",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "0abd22b343719b65ac33ef022f2e23368fe23983f47d7f4ccd559de40aca3699"
+    },
+    {
+      "case_id": "b200-off-p2-m6-a1-coder-q4",
+      "run_key": "ecd68a5cc3459e8b4365d9ab63ef9ed84715fa7904d7044f960c9fe04d143e41",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "50aa4f4589c42e6f8d2352e6c15cd01c627b01f59cdd771d0e54bc12c37cab93"
+    },
+    {
+      "case_id": "b200-off-p2-m1-a1-traceb-q4",
+      "run_key": "d36285f165e612aef2f4d7afe8b8b2dd9542945ffaee102cbeb24a4865592cb9",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "184a2e009beeb8927c9661e2007a5d12197503311d7ae88ab1803151cb41afba"
+    },
+    {
+      "case_id": "b200-off-p2-m2-a1-traceb-q4",
+      "run_key": "430471ba94cde388b08cf3c11d3f142a081f90cd670ef6c9880aa974cf7b1588",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "d9783743125dcd51a56b180628e90f57494dafdff1d3a86551f7dc3b849a0ff6"
+    },
+    {
+      "case_id": "b200-off-p2-m3-a1-traceb-q4",
+      "run_key": "dc3ba0e27d6d05e7c594a8177e297122eca2cbaf6212d0d4201739c84efd707e",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "68f608026b643b18c59a465211e7b67be0bd54577258ce7fe47ba03144526b17"
+    },
+    {
+      "case_id": "b200-off-p2-m4-a1-traceb-q4",
+      "run_key": "ccef7208ac762a793580e9d9546a67678e4137d146c6a70c304546dd747404e7",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "8bcdaa9d61c4be4ec72a62b8530422728a3fac22161beeec644d0c2ed4180e96"
+    },
+    {
+      "case_id": "b200-off-p2-m5-a1-traceb-q4",
+      "run_key": "878687f9894ddb166824f95a725db71b0ab6e099a064751be8c49b402b09eb31",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "087078bb963f24938865c86a9245dc8da0ac8dbbd1993a95c53757f512268f4a"
+    },
+    {
+      "case_id": "b200-off-p2-m6-a1-traceb-q4",
+      "run_key": "36a0c17cb1e094e4747369b6d97842c6bcfd4283fee35092c1a5567bb3803c8b",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "b2f2aa7dac34af075b3ed5f691db06ccab63f5d09dd303cb056d292ecdc581ee"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a1-tracea-q4",
+      "run_key": "d4db5371d303adbb26f5a29fb518e5d84702480b0f8d2d391e67734b546404d0",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "1b7349b147077d55eed489407a9a2d8b56e4f955e364c55f6a20b5c4d34902fd"
+    },
+    {
+      "case_id": "b200-off-p3-m8-a1-tracea-q4",
+      "run_key": "8d8c9031c6896d1243a59a1a5c69e5279171f7e23931326f647ccdeb6dad6957",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "c9b99f40f39f0184f512a1859b8e5baa69fb76a066b615ea55177efe0d302369"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a1-thinking-q4",
+      "run_key": "911df92464307344f0a5aa431b518307f79222b10db22673993cfd3e7e5a8994",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "98d9e4d212ff762b4ae431891a728d2094baa83ccdfb602387e2719bfe9a0534"
+    },
+    {
+      "case_id": "b200-off-p3-m8-a1-thinking-q4",
+      "run_key": "88080d40e237848338933055d9c1341725d8de7298eae8bce4fc98265eb33737",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "3f85ce350d92c9492467a09fe0967a70d7e0750b0292c52321db0a0d5f3897de"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a1-coder-q4",
+      "run_key": "8b2678513a9672d36661402055fec06564acb7399ae302d68a3672e678be453d",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "ef3de694d5329062713f4440cb240f909f7e6333b63a0c37bd625f9d5c040cc9"
+    },
+    {
+      "case_id": "b200-off-p3-m8-a1-coder-q4",
+      "run_key": "ef112a383d36a490c430006b8d3159b139d95ef701dba17d248087a772ae54ec",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "7f8e50095e305e53c6b1539145c717e6f62228bf823a1ff187677635c2753f64"
+    },
+    {
+      "case_id": "b200-off-p3-m7-a1-traceb-q4",
+      "run_key": "c737dd1ad4ee8e808c84cefd758830a74ade9df46e8ea6950b1b917e7920ec22",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "b01f37a8566797dac66059251c2ee2abe807bc037cf683a85f0e61ae9db4c5af"
+    },
+    {
+      "case_id": "b200-off-p3-m8-a1-traceb-q4",
+      "run_key": "4f9f4e5d7a4862f40217f69fd32fe42dd9f0f63c29b1806cfcc19b0f29bb72ae",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null,
+      "configuration_sha256": "a3cd9c74e3c56774e009a848b647dda3c82d0d5fb8a84a57ef4a314f78f6d61a"
+    }
+  ],
+  "A1_status_counts": {
+    "pending": 32,
+    "running": 0
+  },
+  "worker_signal_sent": false,
+  "dispatcher_restarted": false
+}

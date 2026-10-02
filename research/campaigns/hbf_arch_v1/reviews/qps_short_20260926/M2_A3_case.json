@@ -1,0 +1,234 @@
+{
+  "case_id": "b200-off-p1-m2-a3-traceb-q4",
+  "priority": 1,
+  "model": {
+    "id": "M2",
+    "name": "Qwen3.5-397B-A17B-FP8",
+    "group": "GDN",
+    "repo": "Qwen/Qwen3.5-397B-A17B-FP8",
+    "precision": "mixed FP8",
+    "tp": 8,
+    "dp": 1,
+    "pp": 1,
+    "ep": 1,
+    "approved_spec_file": "/home/kyb/HBFidea/manager/route_reuse_backport/research/hbf_campaign/profiles/model_roster_v1_1.json",
+    "approved_spec_sha256": "0ee52f2ba487dc20d1376f84b91187f3db29fee2928e40e9d1bb61ecc4326509",
+    "approved_spec": {
+      "group": "GDN",
+      "name": "Qwen3.5-397B-A17B-FP8",
+      "repo": "Qwen/Qwen3.5-397B-A17B-FP8",
+      "tp": 8,
+      "dp": 1,
+      "pp": 1,
+      "ep": 1,
+      "precision": "mixed FP8",
+      "file_payload_gib_reference": 378.234
+    },
+    "profile_file": "/home/kyb/HBFidea/manager/route_reuse_backport/tokensim-hbf/data/models/qwen3.5-397b-a17b-fp8.yaml",
+    "profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+    "revision": "ea5b4f81096f3901c91dea97f81324302495781d"
+  },
+  "architecture": {
+    "id": "A3",
+    "platform": "B200",
+    "approved_spec_file": "/home/kyb/HBFidea/manager/route_reuse_backport/research/hbf_campaign/profiles/b200_architectures_v1.json",
+    "approved_spec_sha256": "14f661d7db58ff75446a59f293896c542023113e59eb51c7c2d5c0a1c797f7a2",
+    "spec": {
+      "name": "H3 HBM plus HBF",
+      "hbm_stacks_per_gpu": 8,
+      "hbm_capacity_bytes_per_stack": 25769803776,
+      "hbm_capacity_bytes_per_gpu": 206158430208,
+      "hbm_array_read_Bps_per_gpu": 8000000000000,
+      "hbm_array_write_Bps_per_gpu": 8000000000000,
+      "hbm_array_shared_read_write_Bps_per_gpu": 8000000000000,
+      "hbm_array_bus_semantics": "shared_read_write_total_cap",
+      "hbm_array_bandwidth_status": "research_assumption_grade_D_not_measured_H3",
+      "hbf_stacks_per_gpu": 8,
+      "hbf_capacity_bytes_per_stack": 549755813888,
+      "hbf_capacity_bytes_per_gpu": 4398046511104,
+      "controller_sram_bytes_per_stack": 41943040,
+      "controller_sram_bytes_per_gpu": 335544320,
+      "nand_page_bytes": 4096,
+      "nand_read_Bps_per_stack": 488000000000,
+      "nand_write_Bps_per_stack": 27200000000,
+      "nand_read_latency_s": 4e-06,
+      "nand_program_latency_s": 7.5e-05,
+      "h2f_nominal_Bps_per_stack_per_direction": 512000000000,
+      "h2f_efficiency": 0.9,
+      "h2f_traversal_s": 1e-07,
+      "shared_gpu_entry_Bps_per_direction": 8000000000000,
+      "shared_gpu_entry_shared_read_write_Bps": 8000000000000,
+      "shared_gpu_entry_bus_semantics": "shared_read_write_total_cap_distinct_from_HBM_array",
+      "gc_extra_write_multiplier": 1.0,
+      "gc_status": "not_modeled_conditional_lower_bound",
+      "placement_policy": "HBM near cache plus HBF backing via shared entrance and H2F; controller SRAM finite"
+    },
+    "profile_file": "/home/kyb/HBFidea/manager/route_reuse_backport/tokensim-hbf/data/devices/b200_h3_hbm_hbf_v1.yaml",
+    "profile_sha256": "03ab8b11215a4b8115ca66a067c87e1a3f0a63a9fe535659fa8693f94b3a1601"
+  },
+  "fabric": {
+    "id": "common_fabric_v1",
+    "spec": {
+      "schema_version": "hbf-fabric-profile-v1",
+      "id": "common_fabric_v1",
+      "scope": "research control, identical across B200/H100 and all memory architectures",
+      "endpoints": 8,
+      "topology": "single_nonblocking_switch_domain",
+      "per_endpoint_send_Bps": 450000000000,
+      "per_endpoint_receive_Bps": 450000000000,
+      "protocol_efficiency": 0.9,
+      "message_startup_s_per_stage": 1e-06,
+      "tensor_parallel_collective": "ring",
+      "dp_synchronization": false,
+      "source": "research/campaigns/hbf_arch_v1/PLAN.md v1.1 section 4.5",
+      "evidence_grade": "research_assumption"
+    },
+    "approved_spec_file": "/home/kyb/HBFidea/manager/route_reuse_backport/research/hbf_campaign/profiles/common_fabric_v1.json",
+    "approved_spec_sha256": "c3f7f6a70aa0ba1ece86dd06914e4ff6c66cdf4bebbef6c7855fcd58322918aa",
+    "profile_file": "/home/kyb/HBFidea/manager/route_reuse_backport/tokensim-hbf/data/topologies/common_fabric_v1.yaml",
+    "profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d"
+  },
+  "trace": {
+    "id": "traceB",
+    "source_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/qwen_traceB_blksz_16.jsonl",
+    "source_sha256": "68e3f98e2d601d60d0abf4b89bc8a3654372abab7b1cde6373a13d0054379d59",
+    "plan_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/traceB_q4_root_v1.jsonl",
+    "plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+    "plan_metadata_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/traceB_q4_root_v1.jsonl.meta.json",
+    "request_count": 172800,
+    "input_tokens": 158029113,
+    "output_tokens": 15833228,
+    "max_total_tokens": 68606,
+    "source_t0_s": 0.0,
+    "source_t_last_s": 7199.97,
+    "source_window_s": 7200,
+    "source_active_span_s": 7199.97,
+    "scale": 6.0,
+    "arrival_window_s": 43200.0,
+    "arrival_last_s": 43199.82,
+    "session_count": 172800,
+    "order_preserved": true,
+    "lengths_preserved": true,
+    "hashes_preserved": true
+  },
+  "serving": {
+    "total_gpus": 8,
+    "target_qps_node": 4,
+    "open_loop": true,
+    "scheduler": "continuous_fcfs_decode_priority_nonstarving_prefill",
+    "kv_allocation_mode": "scheduled",
+    "block_tokens": 16,
+    "max_context_tokens": 131072,
+    "max_active_per_replica": 256,
+    "max_step_tokens": 8192,
+    "chunked_prefill": true,
+    "prefix_cache": false,
+    "ttl_s": null,
+    "seed": 0,
+    "dp_assignment": "stable_sha256_session_root_else_request_id_v1",
+    "moe_routing": "uniform_topk_counter_based_by_request_token_layer_seed0",
+    "initial_state": "weights_prepositioned; zero active requests; empty KV/state/hot cache",
+    "drain_after_arrival_window": true,
+    "trace_timestamp_scale": null,
+    "trace_target_qps": null
+  },
+  "runtime": {
+    "model_psla_file": "/home/kyb/HBFidea/manager/route_reuse_backport/tokensim-hbf/data/psla/hbf_arch_v1/qwen3.5-397b-a17b-fp8.json",
+    "model_psla_sha256": "05fb6b7f59ac2690d93f59e474da298c55ec5814e552dd689684fb103eda11e8",
+    "cluster_file": "/home/kyb/HBFidea/manager/route_reuse_backport/tokensim-hbf/data/clusters/hbf_arch_v1/m2_a3_b200_tp8.json",
+    "cluster_sha256": "6c84367d9d933f98c81c9fec9d8a1702151e51173d9ec5c57dde8a87991d7f14",
+    "memory_system_profile_file": "/home/kyb/HBFidea/manager/route_reuse_backport/tokensim-hbf/data/memory_systems/hbf_arch_v1/a3_b200_h3_hbm_hbf_v1.json",
+    "memory_system_profile_sha256": "2f64e688022f35514064382f325b362c216d77309ba6a0fa91eecee9db3f4333",
+    "data_root": "/home/kyb/HBFidea/manager/route_reuse_backport/tokensim-hbf/data",
+    "latency_backend": "analytical",
+    "latency_fallback": "analytical_only",
+    "operator_backend": null,
+    "decode_attention_grouping": "ragged"
+  },
+  "recording": {
+    "id": "stream_complete_v1",
+    "requests": "all_including_rejected_and_censored",
+    "steps": "all_compact",
+    "operators": "all_aggregated_by_layer_shape_rank",
+    "memory_links": "all_cumulative_plus_fixed_time_windows",
+    "detailed_windows": [
+      "first_arrival_segment",
+      "first_high_batch_segment",
+      "first_spill_segment",
+      "long_tail_request_segment"
+    ],
+    "arrival_phases": [
+      "first_10_percent_of_arrival_window",
+      "remaining_90_percent"
+    ],
+    "compression": "zstd_parquet",
+    "logging_schema": "hbf-event-v1"
+  },
+  "required_observability": {
+    "schema_version": "hbf-observability-v1",
+    "status": "frozen",
+    "event_types": [
+      "operator",
+      "resource",
+      "counter",
+      "capability"
+    ],
+    "operator_phases": [
+      "prefill",
+      "decode"
+    ],
+    "resource_kinds": [
+      "hbf_planes",
+      "hbf_media_bus",
+      "h2f_read",
+      "gpu_shared_entry",
+      "sram",
+      "critical_path",
+      "hbm_cache"
+    ],
+    "tensor_classes": [
+      "weights",
+      "expert_weights",
+      "shared_expert_weights",
+      "router_weights",
+      "kv_cache",
+      "linear_state",
+      "convolution_state",
+      "token_embedding",
+      "activation_workspace",
+      "weights_and_state"
+    ],
+    "counter_names": [
+      "logical_expert_weight_read_bytes",
+      "logical_kv_read_bytes",
+      "logical_kv_write_bytes",
+      "logical_state_read_bytes",
+      "logical_state_write_bytes",
+      "active_expert_union_sum",
+      "physical_page_read_bytes",
+      "controller_sram_reserved_bytes_per_stack"
+    ],
+    "required_capabilities": [
+      "hybrid_gdn_moe_kv",
+      "moe_token_layer_uniform",
+      "mixed_fp8_weight_components",
+      "scale_tile_colocation",
+      "embedding_page_access_model"
+    ],
+    "evidence_scope": "analytical_prediction_with_counter_based_uniform_expert_route_and_synthetic_embedding_rows; real_route_token_IDs_GC_energy_not_modeled"
+  },
+  "tensor_residency_ledger": {
+    "file": "/home/kyb/HBFidea/manager/route_reuse_backport/tokensim-hbf/data/memory_systems/hbf_arch_v1/m2_a3_tensor_residency.json",
+    "sha256": "bb3325e5c944e59ae20f84bcb47b1ed4884dfdb8066eb175818e0346d65ed09e"
+  },
+  "code": {
+    "commit": "3e9b3cfb073a4cdbd3df0b617a0dd3da901fc7fa",
+    "root": "/home/kyb/HBFidea/manager/route_reuse_backport",
+    "dirty": false
+  },
+  "capability": {
+    "state": "supported",
+    "reason": "awaiting core model/storage path and tensor ledger review"
+  },
+  "configuration_sha256": "b0c6430d4e5faf6db0bb2a87a302435c1f3a746fde5bb2fc0a7d0dfa0a043711"
+}

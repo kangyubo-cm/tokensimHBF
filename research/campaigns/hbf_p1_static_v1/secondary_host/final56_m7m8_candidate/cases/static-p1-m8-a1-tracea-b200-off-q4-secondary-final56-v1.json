@@ -1,0 +1,269 @@
+{
+  "case_id": "static-p1-m8-a1-tracea-b200-off-q4-secondary-final56-v1",
+  "priority": 3,
+  "model": {
+    "id": "M8",
+    "name": "Llama-3.1-405B-FP8",
+    "group": "Dense blank",
+    "repo": "meta-llama/Llama-3.1-405B-FP8",
+    "precision": "module-specific FP8/BF16/F32",
+    "tp": 8,
+    "dp": 1,
+    "pp": 1,
+    "ep": 1,
+    "approved_spec_file": "/home/weipa/HBFidea/releases/afe109a79fe530d431456387c516a33f9d3883e7/research/hbf_campaign/profiles/model_roster_v1_1.json",
+    "approved_spec_sha256": "0ee52f2ba487dc20d1376f84b91187f3db29fee2928e40e9d1bb61ecc4326509",
+    "approved_spec": {
+      "group": "Dense blank",
+      "name": "Llama-3.1-405B-FP8",
+      "repo": "meta-llama/Llama-3.1-405B-FP8",
+      "tp": 8,
+      "dp": 1,
+      "pp": 1,
+      "ep": 1,
+      "precision": "module-specific FP8/BF16/F32",
+      "file_payload_gib_reference": 453.768
+    },
+    "profile_file": "/home/weipa/HBFidea/releases/afe109a79fe530d431456387c516a33f9d3883e7/tokensim-hbf/data/models/llama-3.1-405b-fp8.yaml",
+    "profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+    "revision": "cb4739810a51170037906b5daa2bb78ed13cd43c"
+  },
+  "architecture": {
+    "id": "A1",
+    "platform": "B200",
+    "approved_spec_file": "/home/weipa/HBFidea/releases/afe109a79fe530d431456387c516a33f9d3883e7/research/hbf_campaign/profiles/b200_architectures_v1_a1_cm7v.json",
+    "approved_spec_sha256": "502af0b935c2a22449e6d7528cc6b7a56762149e187c56ccf58497707b5b8a92",
+    "spec": {
+      "name": "HBM plus PCIe SSD",
+      "hbm_capacity_bytes_per_gpu": 193273528320,
+      "ssd_count_per_gpu": 4,
+      "ssd_nominal_capacity_bytes_each": 3200000000000,
+      "ssd_total_nominal_capacity_bytes_per_gpu": 12800000000000,
+      "ssd_aggregate_read_upper_Bps_per_gpu": 56000000000,
+      "ssd_aggregate_write_upper_Bps_per_gpu": 27000000000,
+      "host_link": "PCIe 5.0 x16 aggregate; four x4 SSD",
+      "ssd_small_io_curve": [
+        {
+          "size_bytes": 4096,
+          "qd1_read_latency_us_candidate": 80.37,
+          "qd1_write_latency_us_candidate": 41.667,
+          "grade": "D"
+        },
+        {
+          "size_bytes": 16384,
+          "qd1_read_latency_us_candidate": 81.17,
+          "qd1_write_latency_us_candidate": 42.427,
+          "grade": "D"
+        },
+        {
+          "size_bytes": 65536,
+          "qd1_read_latency_us_candidate": 84.681,
+          "qd1_write_latency_us_candidate": 49.709,
+          "grade": "D"
+        },
+        {
+          "size_bytes": 131072,
+          "qd1_read_latency_us_candidate": 89.362,
+          "qd1_write_latency_us_candidate": 59.418,
+          "grade": "D"
+        },
+        {
+          "size_bytes": 1048576,
+          "qd1_read_latency_us_candidate": 154.898,
+          "qd1_write_latency_us_candidate": 195.345,
+          "grade": "D"
+        }
+      ],
+      "ssd_small_io_status": "required_before_formal_A1_execution",
+      "host_dram_cache": false,
+      "placement_policy": "SSD backing; causal HBM tile/KV/state caching with DMA cost",
+      "ssd_small_io_curve_status": "derived_reference_not_direct_lookup",
+      "ssd_small_io_evidence_grade": "D",
+      "ssd_small_io_source_id": "a1-cm7v-source-assumptions",
+      "ssd_intrinsic_qd1_read_latency_s": 8e-05,
+      "ssd_intrinsic_qd1_write_latency_s": 4e-05,
+      "ssd_read_iops_per_drive": 2700000,
+      "ssd_write_iops_per_drive": 600000,
+      "ssd_mixed_iops_per_drive": 1049000,
+      "ssd_controller_slots_per_drive": 256,
+      "ssd_io_coalesce_bytes": 131072,
+      "hbm_no_host_dram_cache": true
+    },
+    "profile_file": "/home/weipa/HBFidea/releases/afe109a79fe530d431456387c516a33f9d3883e7/tokensim-hbf/data/devices/b200_hbm_ssd_control_v1.yaml",
+    "profile_sha256": "eb41f3e706847fa3cfa873697436a13e77cda4526f850e0e606916d44839defe"
+  },
+  "fabric": {
+    "id": "common_fabric_v1",
+    "spec": {
+      "schema_version": "hbf-fabric-profile-v1",
+      "id": "common_fabric_v1",
+      "scope": "research control, identical across B200/H100 and all memory architectures",
+      "endpoints": 8,
+      "topology": "single_nonblocking_switch_domain",
+      "per_endpoint_send_Bps": 450000000000,
+      "per_endpoint_receive_Bps": 450000000000,
+      "protocol_efficiency": 0.9,
+      "message_startup_s_per_stage": 1e-06,
+      "tensor_parallel_collective": "ring",
+      "dp_synchronization": false,
+      "source": "research/campaigns/hbf_arch_v1/PLAN.md v1.1 section 4.5",
+      "evidence_grade": "research_assumption"
+    },
+    "approved_spec_file": "/home/weipa/HBFidea/releases/afe109a79fe530d431456387c516a33f9d3883e7/research/hbf_campaign/profiles/common_fabric_v1.json",
+    "approved_spec_sha256": "c3f7f6a70aa0ba1ece86dd06914e4ff6c66cdf4bebbef6c7855fcd58322918aa",
+    "profile_file": "/home/weipa/HBFidea/releases/afe109a79fe530d431456387c516a33f9d3883e7/tokensim-hbf/data/topologies/common_fabric_v1.yaml",
+    "profile_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d"
+  },
+  "trace": {
+    "id": "traceA",
+    "source_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/inputs/traces/qwen_traceA_blksz_16.jsonl",
+    "source_sha256": "07cedc9ed8aff301994ac68ed4aede8123b7603673575eeba9dd677de663db17",
+    "plan_file": "/home/weipa/HBFidea/plans/traceA_q4_root_v1.jsonl",
+    "plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+    "plan_metadata_file": "/home/weipa/HBFidea/plans/traceA_q4_root_v1.jsonl.meta.json",
+    "request_count": 43058,
+    "input_tokens": 100382715,
+    "output_tokens": 18535289,
+    "max_total_tokens": 89968,
+    "source_t0_s": 0.0,
+    "source_t_last_s": 7199.464,
+    "source_window_s": 7200,
+    "source_active_span_s": 7199.464,
+    "scale": 1.4950694444444443,
+    "arrival_window_s": 10764.5,
+    "arrival_last_s": 10763.698642777777,
+    "session_count": 23101,
+    "order_preserved": true,
+    "lengths_preserved": true,
+    "hashes_preserved": true
+  },
+  "serving": {
+    "total_gpus": 8,
+    "target_qps_node": 4,
+    "open_loop": true,
+    "scheduler": "continuous_fcfs_decode_priority_nonstarving_prefill",
+    "kv_allocation_mode": "scheduled",
+    "block_tokens": 16,
+    "max_context_tokens": 131072,
+    "max_active_per_replica": 256,
+    "max_step_tokens": 8192,
+    "chunked_prefill": true,
+    "prefix_cache": false,
+    "ttl_s": null,
+    "seed": 0,
+    "dp_assignment": "stable_sha256_session_root_else_request_id_v1",
+    "moe_routing": "uniform_topk_counter_based_by_request_token_layer_seed0",
+    "initial_state": "weights_prepositioned; zero active requests; empty KV/state/hot cache",
+    "drain_after_arrival_window": true,
+    "trace_timestamp_scale": null,
+    "trace_target_qps": null
+  },
+  "runtime": {
+    "model_psla_file": "/home/weipa/HBFidea/releases/afe109a79fe530d431456387c516a33f9d3883e7/tokensim-hbf/data/psla/hbf_arch_v1/llama-3.1-405b-fp8.json",
+    "model_psla_sha256": "93a885e39fd163ee835d884f1bf232123632d6e4c6ec84b60c2dd75659d42705",
+    "cluster_file": "/home/weipa/HBFidea/releases/afe109a79fe530d431456387c516a33f9d3883e7/tokensim-hbf/data/clusters/hbf_arch_v1/m8_a1_b200_tp8.json",
+    "cluster_sha256": "fb9ca8fd9b737d129cac21b3f9a9a160cfafad2f9c3869df5c29b673e28c3880",
+    "memory_system_profile_file": "/home/weipa/HBFidea/releases/afe109a79fe530d431456387c516a33f9d3883e7/tokensim-hbf/data/memory_systems/hbf_arch_v1/a1_b200_hbm_cm7v_ssd_v1.json",
+    "memory_system_profile_sha256": "43cb288ff8bf9aeb40b893a9eeeb3049e78ab6a8a79cc2db8b378f01ab219fc0",
+    "data_root": "/home/weipa/HBFidea/releases/afe109a79fe530d431456387c516a33f9d3883e7/tokensim-hbf/data",
+    "latency_backend": "analytical",
+    "latency_fallback": "analytical_only",
+    "operator_backend": null,
+    "decode_attention_grouping": "ragged"
+  },
+  "recording": {
+    "id": "static_p1_compact_v1",
+    "window_s": 10.0,
+    "requests": "every_final_request",
+    "operators": "window_sum_by_kind_phase_rank",
+    "memory_links": "window_sum_by_resource_tensor_phase_rank",
+    "dynamic_batch": "per_replica_window",
+    "gc_latency": null,
+    "gc_reclamation": "not_modeled/accounting_only",
+    "real_gc_waf": null,
+    "lifetime": null
+  },
+  "required_observability": {
+    "schema_version": "hbf-observability-v1",
+    "status": "frozen",
+    "event_types": [
+      "operator",
+      "resource",
+      "counter",
+      "capability"
+    ],
+    "operator_phases": [
+      "prefill",
+      "decode"
+    ],
+    "resource_kinds": [
+      "ssd_controller_ops",
+      "ssd_media_bus",
+      "pcie5_read",
+      "pcie5_x16_upstream",
+      "hbm_array",
+      "hbm_cache"
+    ],
+    "tensor_classes": [
+      "weights",
+      "weights_and_state"
+    ],
+    "counter_names": [
+      "steps",
+      "h2f_read_bytes",
+      "physical_page_read_bytes",
+      "internal_token_tiles"
+    ],
+    "required_capabilities": [
+      "dense_gqa_full_kv",
+      "embedding_page_access_model"
+    ],
+    "unmodeled_capabilities": [
+      "ssd_gc",
+      "ssd_component_energy",
+      "embedding_real_token_ids",
+      "prefix_state_snapshot"
+    ],
+    "evidence_scope": "M8 A1 four CM7-V SSDs with finite 180GiB B200 HBM cache and shared PCIe5 x16. SSD intrinsic QD1 latency/controller slots/IOPS/mixed-QD cap are grade-D research hypotheses, not matching hardware measurements. No free host DRAM; SSD GC/endurance and component energy not modeled. Original complete M8 A1 request pilot and accepted 27 focused mechanism checks cover shared path; individual other-model complete traces are not yet executed."
+  },
+  "tensor_residency_ledger": {
+    "file": "/home/weipa/HBFidea/releases/afe109a79fe530d431456387c516a33f9d3883e7/research/hbf_campaign/profiles/a1_residency/m8_a1_tensor_residency.json",
+    "sha256": "bed635b353b50137b138dc6c4d1f4495107db6384f25078a69ebd85eff1beb28",
+    "current_metadata_sha256": "bed635b353b50137b138dc6c4d1f4495107db6384f25078a69ebd85eff1beb28"
+  },
+  "code": {
+    "root": "/home/weipa/HBFidea/releases/afe109a79fe530d431456387c516a33f9d3883e7",
+    "commit": "afe109a79fe530d431456387c516a33f9d3883e7",
+    "dirty": false
+  },
+  "capability": {
+    "state": "supported",
+    "reason": "awaiting core model/storage path and tensor ledger review"
+  },
+  "policy": {
+    "mapping": "existing_static_round_robin_plane_striped",
+    "queue": "isolated_queue0_reference",
+    "backend": "original_exact_bulk_idle_memo",
+    "gc": "not_modeled/accounting_only",
+    "flashaccel_like": false,
+    "hbflex_like": false
+  },
+  "smoke_expected": {
+    "request_count": 128,
+    "input_tokens": 207663,
+    "output_tokens": 42844
+  },
+  "logical_experiment_id": "b200-off-p3-m8-a1-tracea-q4",
+  "replaces": {
+    "case_id": "b200-off-p3-m8-a1-tracea-q4",
+    "configuration_sha256": "c739b093595b239ed14ef08084bfd1fd26f1d81ed03bf7df388482196516de71",
+    "scientific_parameters": "unchanged; approved model/architecture/trace relocated to compact host wrapper"
+  },
+  "source_approval": {
+    "manifest": "a1_32case_411dd43_cpu_8a27e150.json",
+    "commit": "8a27e150ff15e768ff34e27e229ac1f37972a432",
+    "configuration_sha256": "c739b093595b239ed14ef08084bfd1fd26f1d81ed03bf7df388482196516de71"
+  },
+  "batch": 2,
+  "configuration_sha256": "7fe42f8213263ad223887b58d2554f0505579549b2cf8e4e0f2de25b3c9fa55d"
+}

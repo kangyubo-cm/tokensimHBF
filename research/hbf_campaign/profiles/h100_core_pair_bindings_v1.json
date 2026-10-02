@@ -1,0 +1,412 @@
+{
+  "schema_version": "hbf-h100-core-pair-bindings-v1",
+  "status": "candidate_core_and_ledger_inputs_pending_S2_manifest_generation",
+  "platform": "H100",
+  "fixed_node_qps": 4,
+  "model_roster_file": "research/hbf_campaign/profiles/model_roster_v1_1.json",
+  "model_roster_sha256": "0ee52f2ba487dc20d1376f84b91187f3db29fee2928e40e9d1bb61ecc4326509",
+  "architecture_catalog_file": "research/hbf_campaign/profiles/h100_architectures_v1.json",
+  "architecture_catalog_sha256": "4d1e4147ac3fe0f2d64b7009b6fd4cf47061d370ed25736f4b5e38efe5116639",
+  "fabric_profile_file": "research/hbf_campaign/profiles/common_fabric_v1.json",
+  "fabric_profile_sha256": "c3f7f6a70aa0ba1ece86dd06914e4ff6c66cdf4bebbef6c7855fcd58322918aa",
+  "audit_file": "research/hbf_campaign/profiles/h100_model_hardware_pair_audit.json",
+  "audit_sha256": "c284aa8c6ebc0e92fa6bc7f591ff2a0927fd87c3c587725ff88c5166db9b6520",
+  "models": {
+    "M1": {
+      "model_id": "qwen3.5-35b-a3b-fp8",
+      "group": "GDN",
+      "tp": 2,
+      "dp": 4,
+      "pp": 1,
+      "ep": 1,
+      "revision": "9d1823d2dee688a6b25e77009dc727688c44936e",
+      "model_profile_file": "tokensim-hbf/data/models/qwen3.5-35b-a3b-fp8.yaml",
+      "model_profile_sha256": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+      "psla_file": "tokensim-hbf/data/psla/hbf_arch_v1/qwen3.5-35b-a3b-fp8.json",
+      "psla_sha256": "fdd63f6ed70f577657f97935083ed90312635184dad29f086086a8fff0460b50"
+    },
+    "M2": {
+      "model_id": "qwen3.5-397b-a17b-fp8",
+      "group": "GDN",
+      "tp": 8,
+      "dp": 1,
+      "pp": 1,
+      "ep": 1,
+      "revision": "ea5b4f81096f3901c91dea97f81324302495781d",
+      "model_profile_file": "tokensim-hbf/data/models/qwen3.5-397b-a17b-fp8.yaml",
+      "model_profile_sha256": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+      "psla_file": "tokensim-hbf/data/psla/hbf_arch_v1/qwen3.5-397b-a17b-fp8.json",
+      "psla_sha256": "05fb6b7f59ac2690d93f59e474da298c55ec5814e552dd689684fb103eda11e8"
+    },
+    "M3": {
+      "model_id": "kimi-linear-48b-a3b-bf16",
+      "group": "GDN",
+      "tp": 2,
+      "dp": 4,
+      "pp": 1,
+      "ep": 1,
+      "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+      "model_profile_file": "tokensim-hbf/data/models/kimi-linear-48b-a3b-bf16.yaml",
+      "model_profile_sha256": "650bb60912a91b356bbd0322211ec7ae4200b72d1f00ebdb7bc91438fd84d438",
+      "psla_file": "tokensim-hbf/data/psla/hbf_arch_v1/kimi-linear-48b-a3b-bf16.json",
+      "psla_sha256": "742a44be376c4e8778b07a4155b5bd461fbd375089a07ad1c48258904dad52b8"
+    },
+    "M4": {
+      "model_id": "gdn2-1.3b-pure",
+      "group": "GDN2",
+      "tp": 1,
+      "dp": 8,
+      "pp": 1,
+      "ep": 1,
+      "revision": "a5552fe3c67e0ebc7ef1220df68ae8896ec62d56",
+      "model_profile_file": "tokensim-hbf/data/models/gdn2-1.3b-pure.yaml",
+      "model_profile_sha256": "7ff0a5b460e25f2202cc3b1d586553ff665e01feb70444da04756daf03144760",
+      "psla_file": "tokensim-hbf/data/psla/hbf_arch_v1/gdn2-1.3b-pure.json",
+      "psla_sha256": "9bb048a48186017097d21dad558cc479172954dab9d8dc940bd2b23929da15cb"
+    },
+    "M5": {
+      "model_id": "deepseek-v4-flash-fp4",
+      "group": "ds",
+      "tp": 4,
+      "dp": 2,
+      "pp": 1,
+      "ep": 1,
+      "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+      "model_profile_file": "tokensim-hbf/data/models/deepseek-v4-flash-fp4.yaml",
+      "model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+      "psla_file": "tokensim-hbf/data/psla/hbf_arch_v1/deepseek-v4-flash-fp4.json",
+      "psla_sha256": "857acdd6858870ab059c1aef9d3d36c1b71b677259f5084061958e40a9bf0061"
+    },
+    "M6": {
+      "model_id": "deepseek-v4.1-flash-fp4",
+      "group": "ds",
+      "tp": 8,
+      "dp": 1,
+      "pp": 1,
+      "ep": 1,
+      "revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "model_profile_file": "tokensim-hbf/data/models/deepseek-v4.1-flash-fp4.yaml",
+      "model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+      "psla_file": "tokensim-hbf/data/psla/hbf_arch_v1/deepseek-v4.1-flash-fp4.json",
+      "psla_sha256": "ebf8595ccfa299303ff9ba22c99100fa4d55c92a1c562294c4b446ec99a94a7b"
+    },
+    "M7": {
+      "model_id": "kimi-k2.7-code-int4",
+      "group": "MoE blank",
+      "tp": 8,
+      "dp": 1,
+      "pp": 1,
+      "ep": 1,
+      "revision": "74797c9c62378b951a1f6fcf5c4631024e9b8bef",
+      "model_profile_file": "tokensim-hbf/data/models/kimi-k2.7-code-int4.yaml",
+      "model_profile_sha256": "82d32566498ac95c4df52b4c3ee262c00243e71e52d1ad7262ea2e601528f8e9",
+      "psla_file": "tokensim-hbf/data/psla/hbf_arch_v1/kimi-k2.7-code-int4.json",
+      "psla_sha256": "2d32beecd421030659a29b23d6510ad5176ecd22487c597c2b26e591129325d0"
+    },
+    "M8": {
+      "model_id": "llama-3.1-405b-fp8",
+      "group": "Dense blank",
+      "tp": 8,
+      "dp": 1,
+      "pp": 1,
+      "ep": 1,
+      "revision": "cb4739810a51170037906b5daa2bb78ed13cd43c",
+      "model_profile_file": "tokensim-hbf/data/models/llama-3.1-405b-fp8.yaml",
+      "model_profile_sha256": "78d622d76101cea593a5da55625794ad59693f44698e23f5e4477f54c1f0b8a4",
+      "psla_file": "tokensim-hbf/data/psla/hbf_arch_v1/llama-3.1-405b-fp8.json",
+      "psla_sha256": "93a885e39fd163ee835d884f1bf232123632d6e4c6ec84b60c2dd75659d42705"
+    }
+  },
+  "architectures": {
+    "A0": {
+      "device_file": "tokensim-hbf/data/devices/h100_hbm_control_v1.yaml",
+      "device_sha256": "ad1b598fae11de483f6aea058659af81c3f92438e17385b7b5eeb6e2d7f00912",
+      "prefix_off_memory_profile_file": "tokensim-hbf/data/memory_systems/hbf_arch_v1/a0_h100_hbm_resident_v1.json",
+      "prefix_off_memory_profile_sha256": "9dbaaae1e7e7e7417946451f49452a81c2c0c95b440493707987c2bf6f5e14f4",
+      "prefix_on_memory_profile_file": "tokensim-hbf/data/memory_systems/hbf_arch_v1/a0_h100_hbm_resident_prefix_on_v1.json",
+      "prefix_on_memory_profile_sha256": "d59fd39768996a024e9203c663777da87be0dadbc9008e9ab50bdd0422dca8ef"
+    },
+    "A1": {
+      "device_file": "tokensim-hbf/data/devices/h100_hbm_ssd_control_v1.yaml",
+      "device_sha256": "4130c0a0c0342fb4ae7caf4ce1fac41f99340fb9ce28058bf51b2d85ffc815a5",
+      "prefix_off_memory_profile_file": "tokensim-hbf/data/memory_systems/hbf_arch_v1/a1_h100_hbm_cm7v_ssd_v1.json",
+      "prefix_off_memory_profile_sha256": "9daadda3726f9f24bc57600116cf465a79fc2899ca334cc11601eb85e8e25f37",
+      "prefix_on_memory_profile_file": "tokensim-hbf/data/memory_systems/hbf_arch_v1/a1_h100_hbm_cm7v_ssd_prefix_on_v1.json",
+      "prefix_on_memory_profile_sha256": "f75bc065fce5387c7292a1e4a02a3807a08ffde159e89c6d7ec8ad5819f26906"
+    },
+    "A2": {
+      "device_file": "tokensim-hbf/data/devices/h100_hbf_sram_v1.yaml",
+      "device_sha256": "db9296942da70d1db594f9bf98e16ba32d4195bb6e969f6e65d0638c74df8aca",
+      "prefix_off_memory_profile_file": "tokensim-hbf/data/memory_systems/hbf_arch_v1/a2_h100_hbf_sram_v1.json",
+      "prefix_off_memory_profile_sha256": "55cfc976074e6042d9eb257e980c47becb9e1b4f31b7e55b332be1337db99df1",
+      "prefix_on_memory_profile_file": "tokensim-hbf/data/memory_systems/hbf_arch_v1/a2_h100_hbf_sram_prefix_on_v1.json",
+      "prefix_on_memory_profile_sha256": "e5e708afc52d721cf8912e267a5abfab248f7336a5c04e00e092f7c88fa6d3d9"
+    },
+    "A3": {
+      "device_file": "tokensim-hbf/data/devices/h100_h3_hbm_hbf_v1.yaml",
+      "device_sha256": "5de66232942809bc0a67b2d703c86cf08389a30ea7e1ac45e5e31cee6710c13e",
+      "prefix_off_memory_profile_file": "tokensim-hbf/data/memory_systems/hbf_arch_v1/a3_h100_h3_hbm_hbf_v1.json",
+      "prefix_off_memory_profile_sha256": "db3345f69dee86220162f5dc49432b8c7a03bdbec9988fd5f584b8abb062a7b4",
+      "prefix_on_memory_profile_file": "tokensim-hbf/data/memory_systems/hbf_arch_v1/a3_h100_h3_hbm_hbf_prefix_on_v1.json",
+      "prefix_on_memory_profile_sha256": "10712f817f2de481f339e5049a6499f3c1640879002855dbdba93aa9b53d4997"
+    }
+  },
+  "pairs": {
+    "M1:A0": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m1_a0_h100_tp2_dp4.json",
+      "cluster_sha256": "86a49123f02a55c50b3a218d76dd673f2201215e66dae9f1b8e90df3bf923e7d",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m1_a0_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "77767771fa9138384a2016895c3378218b71d6ead381f1e756f8d9849a2f746d",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m1_a0_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "24aa4900619bf0d77fd73448acbe542c889436376c95f45ce76263ae63c7c229"
+    },
+    "M1:A1": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m1_a1_h100_tp2_dp4.json",
+      "cluster_sha256": "36cb195670f588bb2811d66c148c6580162779d29070df257c5b4d406e805ac4",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m1_a1_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "86d739c06ccfc1e70ca911ac0d4f120128ae3a864b198fff765b266a4d4b4df1",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m1_a1_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "8a5017c96c3fca27a3b8cf47d7baa230382fae9449d22ecc7d38978fb001e2f0"
+    },
+    "M1:A2": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m1_a2_h100_tp2_dp4.json",
+      "cluster_sha256": "dcd5b7adbc2d6acd4dd675d4441d01adea0881d5c5bc7c51c0aeae26d139f5ac",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m1_a2_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "e346949acfed61c0cfbe5c30648524faa6cfd064a9487490481071151fde0d08",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m1_a2_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "2bc8f5ea3b9c58fb11e0b5184d652de404a493292aa6a834deb1a874c947d970"
+    },
+    "M1:A3": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m1_a3_h100_tp2_dp4.json",
+      "cluster_sha256": "44d4841b4519d48589ff3e5cb1d1ba3f6e7b0ac45653e0384ddccb1385a93966",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m1_a3_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "d8ba8fce29732650b2e07047e27209d4af00b4907b0d4974dc9203d6fa511f45",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m1_a3_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "3247b5c60da23981665b120a2a30b272e62378e1acf6366661013aa80d8c0120"
+    },
+    "M2:A0": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m2_a0_h100_tp8.json",
+      "cluster_sha256": "42c079fa7adb4b67c4baad6863d3272e1cec7b78084829678046621e2cea3f4e",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m2_a0_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "689975a8177de85746915a82de7ac01736141d7ad5ac50dbf2b41e100ebada0c",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m2_a0_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "c3c4fa8b7648f1255a890ff0720a4ec1c3e9468e709f9be4f7c9f7d11a337314"
+    },
+    "M2:A1": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m2_a1_h100_tp8.json",
+      "cluster_sha256": "7f31b2e2a9902602b19fb2e2fcc50e66a5c236aba2ac2c3a76ab962f426db6c6",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m2_a1_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "debe4a4990173ff9ebc4085eb13683277f015173e8fc28768c0f5e25abd3102e",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m2_a1_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "128c3b22af2e2355de0e283303471ecd6e2872e8a5b23a45b591ec9377b7e0b1"
+    },
+    "M2:A2": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m2_a2_h100_tp8.json",
+      "cluster_sha256": "442d44ac3403b59a9e076ee7d95e12b79508b805977ea3eb168003ab9cfea791",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m2_a2_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "08549a6c087298844c32ef4206898c2e69d0d901331270828971c7d507e186f0",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m2_a2_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "e3231f52763fa12d2bbf82e932eba0e05fe4685adde41f67aea34ff53b624360"
+    },
+    "M2:A3": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m2_a3_h100_tp8.json",
+      "cluster_sha256": "80068c5b137fd1b5783bb3a63238d4b7056d9ec1ee6fd7a039b282757b47086f",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m2_a3_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "1ac52d6c721b0826b3ddd761ff445520d73d50f56a33c8598c166205f4fe92ce",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m2_a3_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "c38f879c3bc7e157a3176e60129fda22268ee9c0448f1181317f562bc335baec"
+    },
+    "M3:A0": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m3_a0_h100_tp2_dp4.json",
+      "cluster_sha256": "86a49123f02a55c50b3a218d76dd673f2201215e66dae9f1b8e90df3bf923e7d",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m3_a0_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "8f9fb229fc7aaa4be8a5bb59608089bf0790ff39c4e46b4860b5fe2fcd4aa894",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m3_a0_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "ff7ab0a311fbdbd97f3b18a2e9f6af64f00dfc4044891cb33063079855a2ffce"
+    },
+    "M3:A1": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m3_a1_h100_tp2_dp4.json",
+      "cluster_sha256": "36cb195670f588bb2811d66c148c6580162779d29070df257c5b4d406e805ac4",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m3_a1_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "273e4dc7b5be9c1dcac6401d4fb827a7b7aa14137871d79ac098740faf50122f",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m3_a1_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "cc09c7d0ba3a6d5d0ee710ed17bb82e6899aec24ee09f416ffcbe62505d7622a"
+    },
+    "M3:A2": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m3_a2_h100_tp2_dp4.json",
+      "cluster_sha256": "dcd5b7adbc2d6acd4dd675d4441d01adea0881d5c5bc7c51c0aeae26d139f5ac",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m3_a2_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "93216ad5f71d4f3ef4e9ce08d1f78a9468bf6c58588c5215ce2c8878192a1b45",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m3_a2_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "06482129c7e282c3eafb8027ca85b49b6bc78f148f419dd56798a5e0a5f1f50c"
+    },
+    "M3:A3": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m3_a3_h100_tp2_dp4.json",
+      "cluster_sha256": "44d4841b4519d48589ff3e5cb1d1ba3f6e7b0ac45653e0384ddccb1385a93966",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m3_a3_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "1e8a6c8111a527ec1a54ed7efc61a3d776cf7827dc977d366ad25c3cb4c24176",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m3_a3_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "d655a397156127da08c8896d269b2d8dc26b11d03295eb7d392af9b534446dee"
+    },
+    "M4:A0": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m4_a0_h100_tp1_dp8.json",
+      "cluster_sha256": "c6de80915a7d60dc2bd6371dea32a6de715a2aa8723585a9f60bd2473faf115e",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m4_a0_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "1e90d2a6b1d97f940874d5a4b43a98bd0eb571b74d05227c2b1fc006e01e0efa",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m4_a0_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "0c3770f76347e7165e5ee77350808373172314cee580ccc5271a7be929168b73"
+    },
+    "M4:A1": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m4_a1_h100_tp1_dp8.json",
+      "cluster_sha256": "4347759431d8433b58dc1be5f27d4b5fc436e7681f31f8a0516f16573212f126",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m4_a1_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "0c300b20929999c5e84f222611ffcaf7f5b1ad9b2aea3449ef1b401fb9c3a3bc",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m4_a1_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "5177372f49d77e4b13965c8a1a65ae3c2749c429050e8ad83ea474290d4405ec"
+    },
+    "M4:A2": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m4_a2_h100_dp8.json",
+      "cluster_sha256": "739af613849e89388f9fbb6e5caa25114dfef7a9c60fed1de9f07fecea921b76",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m4_a2_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "ddb72ad80ca8dcca110b65b0308e99ce9dc9bc08b9f2692270177654f8f7a4b0",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m4_a2_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "0ebe4c6f9356fdf45232d0ac8312c549732f282d5767c80458fbfd3446e69c7a"
+    },
+    "M4:A3": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m4_a3_h100_dp8.json",
+      "cluster_sha256": "95cd246f7ebf45e2bb6900885df1290a3badcda7753a48eaf507654339315c63",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m4_a3_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "33e17eb61f4fac4382529c5bc99f7264b4044d4f7909893586a62cf567d11339",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m4_a3_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "4de2fe4d8c492a2264720f5c04cb73019d9748efb4dd41c8a2ba35735d6f998b"
+    },
+    "M5:A0": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m5_a0_h100_tp4_dp2.json",
+      "cluster_sha256": "450766120f71fc1fde85c068b5a70bff4e2626123681144aeb3c6352026ef471",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m5_a0_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "2610035a6fc72d1ce38eaa69c2e696170a4e27a7afb7715ccd1259586a602adc",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m5_a0_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "d098612198b5dae44f2e3da2a6faf572772c534a2973dd9cd01aab7ddca6d219"
+    },
+    "M5:A1": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m5_a1_h100_tp4_dp2.json",
+      "cluster_sha256": "310e54bac307d60db2f4cce9906d92c7d8ac15396c9e18681cdafa1481f6285d",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m5_a1_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "43dac9ba21b67108d1f2436c90bd5e478e42fa1a1dbd9aaa354c0d2dbdd194b6",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m5_a1_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "a9f21bf71d2409c60b5ac2685f5fabb1e7e19cac08d7160cd4e8fb883a1ccebb"
+    },
+    "M5:A2": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m5_a2_h100_tp4_dp2.json",
+      "cluster_sha256": "4703da27546fbded94b829471b421f577b967a887319e1a4b15f3b7684895f03",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m5_a2_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "3e1c2153cea1692c500c6f7fd4429f965c341d57029c1ad798d6e2d0b296c996",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m5_a2_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "fe46fab5252a0b69ebe30e50258b567277105198edec08d768b82dcdc9f8d1db"
+    },
+    "M5:A3": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m5_a3_h100_tp4_dp2.json",
+      "cluster_sha256": "39e25c815f78fcce25a2004f93ad5627f91d9a2c4dbcfc07ac4090e3300c606a",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m5_a3_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "20400682a47cf070a46593c021cb6a529bba30fbdcecc82046a64fc008cbc6fd",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m5_a3_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "eb8420fc5404f28c2847ce3ea28171eebafc7d8c881774d1e6e59fe48355e15a"
+    },
+    "M6:A0": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m6_a0_h100_tp8.json",
+      "cluster_sha256": "42c079fa7adb4b67c4baad6863d3272e1cec7b78084829678046621e2cea3f4e",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m6_a0_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "b58c2852dbdcddb1bd2ff575a52bb893b434b9b23b1631ec69f385126be50f03",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m6_a0_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "1854ee7fe6537b432f486db76f9b227b5baaee19dad32e658e4ed47ddbd1bb24"
+    },
+    "M6:A1": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m6_a1_h100_tp8.json",
+      "cluster_sha256": "7f31b2e2a9902602b19fb2e2fcc50e66a5c236aba2ac2c3a76ab962f426db6c6",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m6_a1_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "71d61a536747e0d639dd294b64ccc78c216fe8cce67df4169a12579802dffedf",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m6_a1_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "b9a32393691b7d98c5bd2d1cef777fa113624000685445f6c679e525de17cf5f"
+    },
+    "M6:A2": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m6_a2_h100_tp8.json",
+      "cluster_sha256": "442d44ac3403b59a9e076ee7d95e12b79508b805977ea3eb168003ab9cfea791",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m6_a2_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "5f9161bdb0ec0b94e61b51c6c609c2df12d1d6fea2afc4a807daa17c865fbff1",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m6_a2_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "8b6dc4b1ed2c195a1e4ef4a97501bd1277b80a6cc3e821d78dc1210ecfc788f9"
+    },
+    "M6:A3": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m6_a3_h100_tp8.json",
+      "cluster_sha256": "80068c5b137fd1b5783bb3a63238d4b7056d9ec1ee6fd7a039b282757b47086f",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m6_a3_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "c9e0591a43687e4db749d85d16f4f4be83c9ce16a85878628c062995ac1fcda9",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m6_a3_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "77de229ce570ea73839f017cda7bb90c5bfe51e0221c06c34a5ffec2594567c8"
+    },
+    "M7:A0": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m7_a0_h100_tp8.json",
+      "cluster_sha256": "42c079fa7adb4b67c4baad6863d3272e1cec7b78084829678046621e2cea3f4e",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m7_a0_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "c050e14b560e2792ad615fd0332b6ecdcd82536e56db551d513abe2da984bfcd",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m7_a0_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "2ecaba5e6349f450508256a9847f9006e22d4eb8953787b5e4834b45137d3c95"
+    },
+    "M7:A1": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m7_a1_h100_tp8.json",
+      "cluster_sha256": "7f31b2e2a9902602b19fb2e2fcc50e66a5c236aba2ac2c3a76ab962f426db6c6",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m7_a1_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "9e692430c874bc59d387248354b97673b91ac9e27dbfc79b20380da40d30048b",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m7_a1_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "dc1f94cdbec5da474b182c5a5999e9d8d81b7a534726b0bf8e9485eccd6f37a8"
+    },
+    "M7:A2": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m7_a2_h100_tp8.json",
+      "cluster_sha256": "442d44ac3403b59a9e076ee7d95e12b79508b805977ea3eb168003ab9cfea791",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m7_a2_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "ac3445961e4845d1240e1fb4fa381ebd0a80ddb46d72a3e1d175655d9781f52f",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m7_a2_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "9fe06c445bd404bff964de2fa90977ebf5752e430f51d1b68bba2564ffaee1b9"
+    },
+    "M7:A3": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m7_a3_h100_tp8.json",
+      "cluster_sha256": "80068c5b137fd1b5783bb3a63238d4b7056d9ec1ee6fd7a039b282757b47086f",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m7_a3_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "20ab62486e6d37b08e6f59d1d31c2b56fa7f13fa9f48a5610a53999b6acdf139",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m7_a3_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "771c9099b515fd1f7538c575759aa957361faaf36a0be55adcd3113290afb01e"
+    },
+    "M8:A0": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m8_a0_h100_tp8.json",
+      "cluster_sha256": "42c079fa7adb4b67c4baad6863d3272e1cec7b78084829678046621e2cea3f4e",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m8_a0_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "cd3fb50b1c869b0293916784a13e84ba49201841973cb56630a365a2904f2969",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m8_a0_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "c7a5b071a7f4035889cbaa6905f4b050b59f4f37007c8b65e416fad59fabef89"
+    },
+    "M8:A1": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m8_a1_h100_tp8.json",
+      "cluster_sha256": "7f31b2e2a9902602b19fb2e2fcc50e66a5c236aba2ac2c3a76ab962f426db6c6",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m8_a1_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "2f6b95a2bf6f7ab5b477eec49f706ee7b699cfc8b75abaf1f0e583064d24f91a",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m8_a1_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "f474c3e45f8e07214f097b630ba5d14ac23b2ab6a29505a13f6b82577d98505e"
+    },
+    "M8:A2": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m8_a2_h100_tp8.json",
+      "cluster_sha256": "442d44ac3403b59a9e076ee7d95e12b79508b805977ea3eb168003ab9cfea791",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m8_a2_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "e560c7ff5c950af06189ea41d8e7215c4f39f9d2083de5c99f8d9afd20744b52",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m8_a2_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "21bffdf2e8066277c8a573d1028cc3a62f6d06d8aeaadfbef389d22bda677b1e"
+    },
+    "M8:A3": {
+      "cluster_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m8_a3_h100_tp8.json",
+      "cluster_sha256": "80068c5b137fd1b5783bb3a63238d4b7056d9ec1ee6fd7a039b282757b47086f",
+      "prefix_off_ledger_file": "research/hbf_campaign/profiles/h100_off_residency/m8_a3_h100_tensor_residency.json",
+      "prefix_off_ledger_sha256": "9b43879804aef85a864a3906c9eb5b982ac90264930855a349efe933d03c3bfe",
+      "prefix_on_overlay_file": "research/hbf_campaign/profiles/h100_prefix_on_residency/m8_a3_h100_prefix_on_residency.json",
+      "prefix_on_overlay_sha256": "80012ae0dab952845cd83e2330fa2d38d867ac094182ed981207cf252294972b"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MemoryOp",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "timestamp",
+    "request_id",
+    "phase",
+    "layer_id",
+    "layer_type",
+    "object_type",
+    "operation",
+    "logical_object_id",
+    "offset",
+    "size",
+    "precision",
+    "priority",
+    "op_id"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "layer_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "object_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "logical_object_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "precision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "op_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "number",
+      "minimum": 0
+    },
+    "layer_id": {
+      "type": "integer"
+    },
+    "priority": {
+      "type": "integer"
+    },
+    "operation": {
+      "enum": [
+        "read",
+        "write",
+        "discard",
+        "fence"
+      ]
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "object_version": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "token_boundary": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "access_group_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "hbf-memory-op/0.1"
+    }
+  }
+}
