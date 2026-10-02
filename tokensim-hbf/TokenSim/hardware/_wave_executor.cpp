@@ -207,7 +207,22 @@ PyObject *execute(PyObject*,PyObject *args){
         }else{temporary=std::make_unique<Frame>(m);ptr=temporary.get();}
         Frame &frame=*ptr;frame.refresh();
         Obj current=attr(m,"_step_resources");require(current.p==frame.rows.p,"step resources replaced with an active frame");
-        Obj native=attr(m,"_cpu_kernels"),fn=attr(native,"cache_phases"),phases(PyObject_CallFunctionObjArgs(fn,m,units,count_weights?Py_True:Py_False,nullptr));require(phases.p,"ordered cache phases");
+        bool empty_tiles=true;
+        for(Py_ssize_t i=0;i<PySequence_Size(units);i++){
+            Obj unit(PySequence_GetItem(units,i));require(unit.p,"wave unit");
+            if(PySequence_Size(PyTuple_GET_ITEM(unit.p,0))!=0){empty_tiles=false;break;}
+        }
+        Obj phases;
+        if(empty_tiles){
+            // HBM-resident model: no cache admission, no indexed-cache hooks.
+            Obj empty(PyTuple_New(0)),phase(PyTuple_Pack(3,empty.p,empty.p,empty.p));
+            phases.p=PyList_New(PySequence_Size(units));require(phases.p&&phase.p,"empty phases");
+            for(Py_ssize_t i=0;i<PySequence_Size(units);i++){Py_INCREF(phase.p);PyList_SET_ITEM(phases.p,i,phase.p);}
+        }else{
+            Obj native=attr(m,"_cpu_kernels"),fn=attr(native,"cache_phases");
+            phases.p=PyObject_CallFunctionObjArgs(fn,m,units,count_weights?Py_True:Py_False,nullptr);
+        }
+        require(phases.p,"ordered cache phases");
         add_attribute(m,"_cpu_cache_batches",1);
         PyObject *previous=nullptr;Obj previous_owner;
         long long hits=0,misses=0;
