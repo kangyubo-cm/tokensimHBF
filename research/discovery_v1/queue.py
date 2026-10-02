@@ -41,7 +41,9 @@ def main():
                     try:proc.wait(timeout=5)
                     except subprocess.TimeoutExpired:os.killpg(proc.pid,signal.SIGKILL);proc.wait()
                 kind='incomplete_host_time_budget'
-            else:kind='simulator_finished_pending_result_check' if exitcode==0 else 'failed_output_preserved'
+            else:
+                review=Path(row['output'])/'review.json'
+                kind='reviewed_discovery_complete' if exitcode==0 and review.is_file() else 'failed_output_preserved'
             state['cases'][cid].update(state=kind,exit_code=proc.returncode,host_elapsed_s=elapsed)
             row['log'].close();del running[cid];save(statusfile,state)
         for case in cases:
@@ -55,14 +57,15 @@ def main():
             except ValueError as err:state['models_waiting'][case['model_key']]=str(err);continue
             free=int(next(l.split()[1] for l in Path('/proc/meminfo').read_text().splitlines() if l.startswith('MemAvailable:')))/2**20
             reserve=binding.get('host_ram_reservation_gib',16)
-            if free-reserve<48:continue
+            committed=sum(x['reservation'] for x in running.values())
+            if free-reserve-committed<48:continue
             out=root/'results'/cid
             if out.exists():raise RuntimeError('never overwrite frozen attempt '+str(out))
             out.mkdir(parents=True);save(out/'discovery_case.json',case);save(out/'model_binding.json',binding)
             cmd=[str(x).replace('{case}',str(out/'discovery_case.json')).replace('{output}',str(out)) for x in binding['command']]
             env={**os.environ,**{name:'1' for name in ['OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','NUMEXPR_NUM_THREADS']},'TMPDIR':str(root/'tmp')};(root/'tmp').mkdir(exist_ok=True)
             log=(out/'run.log').open('ab');proc=subprocess.Popen(cmd,cwd=binding['code_root'],env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=log,start_new_session=True)
-            running[cid]={'process':proc,'start':time.monotonic(),'budget':case['host_time_budget_s'],'log':log}
+            running[cid]={'process':proc,'start':time.monotonic(),'budget':case['host_time_budget_s'],'log':log,'output':str(out),'reservation':reserve}
             state['cases'][cid]={'state':'running','pid':proc.pid,'output':str(out),'case':case,'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()};save(statusfile,state)
         state['updated_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat();save(statusfile,state)
         if len(state['cases'])==len(cases) and not running:break
