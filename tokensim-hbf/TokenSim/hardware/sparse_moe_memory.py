@@ -64,6 +64,13 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
             "w4a16_dequant_fragment_consumptions": 0,
         })
 
+        self._initialize_sparse_residency()
+
+    # Re-plan only after the sparse score workspace has been reserved.
+    def _initialize_sparse_residency(self):
+        from TokenSim.hardware.hbm_residency import initialize_hbm_first
+        initialize_hbm_first(self)
+
     def _track_compressed_cache_entry(self, stack: int, entry, inserted: bool) -> None:
         key = entry.key
         if not isinstance(key, tuple) or len(key) != 4 or key[0] != "compressed_kv":
@@ -129,7 +136,11 @@ class SparseMoeMemorySystem(HybridMoeMemorySystem):
         for page, logical_bytes in sorted(by_page.items()):
             stack = page % self.profile.stacks
             key = ("hash_table", layer, page)
-            cursor = self._fetch(stack, key, page_size, cursor)
+            if self.pin_model_weights_in_hbm:
+                self.stats.setdefault('pinned_hash_table_read_bytes',0)
+                self.stats['pinned_hash_table_read_bytes'] += logical_bytes
+            else:
+                cursor = self._fetch(stack, key, page_size, cursor)
             cursor = self._consume_phase(cursor, 0.0, "hash_table",
                                          read_bytes=logical_bytes)
             self.stats["logical_hash_table_read_bytes"] += logical_bytes

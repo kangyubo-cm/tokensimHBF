@@ -1010,7 +1010,7 @@ class HbfSramMemorySystem:
                 stats["logical_weight_read_bytes"] += bytes_
             if count_weights and tensor_class == "expert_weights":
                 stats["logical_expert_weight_read_bytes"] += bytes_
-            if count_weights and self.pin_model_weights_in_hbm:
+            if count_weights and self._weight_is_hbm_pinned(stack,key):
                 stats["pinned_weight_read_bytes"] += bytes_
                 continue
             cache = self.caches[stack]
@@ -1170,6 +1170,12 @@ class HbfSramMemorySystem:
                 stats[name] = value + rest * (value - stats_before[name])
         return end + rest * period
 
+    def _weight_is_hbm_pinned(self,stack,key):
+        from TokenSim.hardware.hbm_residency import is_pinned
+        if not hasattr(self,'_hbm_weight_keys'):
+            return self.pin_model_weights_in_hbm
+        return is_pinned(self,stack,key)
+
     def _run_wave_units(self, units, cursor: float, *, count_weights: bool = True,
                         serial_writebacks: bool = False) -> float:
         """Fetch-and-consume weight waves in order.
@@ -1180,11 +1186,24 @@ class HbfSramMemorySystem:
         per-wave path. Only the fabric work of consecutive identical,
         writeback-free units starting on an idle fabric is aggregated.
         """
+        if count_weights and hasattr(self,'_hbm_weight_keys') and __import__('os').environ.get('TOKENSIM_HBM_PINNED_HOST_FAST','1')=='1':
+            if self._compiled_frame is not None:self._compiled_waves.flush(self,True)
+            filtered=[]
+            for tiles,kind,consume in units:
+                remote=[]
+                for stack,key,amount in tiles:
+                    self.stats['logical_weight_read_bytes']+=amount
+                    if kind=='expert_weights':self.stats['logical_expert_weight_read_bytes']+=amount
+                    if self._weight_is_hbm_pinned(stack,key):self.stats['pinned_weight_read_bytes']+=amount
+                    else:remote.append((stack,key,amount))
+                filtered.append((tuple(remote),kind,consume))
+            units=filtered;count_weights=False
+        empty_units=all(not u[0] for u in units)
         if (self._compiled_waves is not None and self._service_packets is None and self._periodic_enabled
-                and not self.pin_model_weights_in_hbm
+                and (not count_weights or not self.pin_model_weights_in_hbm)
                 and self.fabric.lazy and self.fabric.static_queue0
                 and self.fabric._journal is None and self.fabric.idle_at(cursor)
-                and all(cache.on_entry_change is None for cache in self.caches)):
+                and (empty_units or all(cache.on_entry_change is None for cache in self.caches))):
             return self._compiled_waves.execute(self, units, cursor, count_weights, serial_writebacks)
         if self._compiled_frame is not None:
             # A reference fallback may journal/reset rows; publish preceding
@@ -1206,7 +1225,7 @@ class HbfSramMemorySystem:
             return cursor
         phases = None
         if (self._cpu_kernels is not None and len(units) >= 4
-                and not self.pin_model_weights_in_hbm
+                and (not count_weights or not self.pin_model_weights_in_hbm)
                 and all(cache.on_entry_change is None for cache in self.caches)):
             phases = self._cpu_kernels.cache_phases(self, units, count_weights)
             self._cpu_cache_batches += 1
@@ -1483,6 +1502,7 @@ class HbfSramMemorySystem:
             self._compiled_waves.flush(self)
         self.fabric.materialize()
         return {
+            "hbm_weight_deployment": getattr(self,"hbm_weight_deployment",None),
             **self.stats,
             "prefix_snapshot_used_bytes": self.prefix_store.used_bytes,
             "prefix_snapshot_capacity_bytes": self.prefix_store.capacity_bytes,

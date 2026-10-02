@@ -22,7 +22,7 @@ def configure_cpu_acceleration(case, repo):
         if sha(wave['binary_file']) != wave['binary_sha256']:raise ValueError('wave executor binary mismatch')
         if sha(repo/'tokensim-hbf/TokenSim/hardware/_wave_executor.cpp') != wave['source_sha256']:raise ValueError('wave executor source mismatch')
     if enabled:
-        if case['model']['id'] not in ['M1','M2','M3','M6_KIMI_K3']:raise ValueError('native discovery model scope')
+        if case['model']['id'] not in ['M1','M2','M3','M5','M6_KIMI_K3']:raise ValueError('native discovery model scope')
         if sha(acceleration['binary_file'])!=acceleration['binary_sha256']:raise ValueError('native CPU binary mismatch')
         if sha(repo/'tokensim-hbf/TokenSim/hardware/_cpu_kernels.c')!=acceleration['source_sha256']:raise ValueError('native CPU source mismatch')
     return enabled, acceleration
@@ -43,6 +43,7 @@ def run(case_file,output,repo,smoke=False):
         if subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()!=case['code']['commit']:raise ValueError('code commit mismatch')
         enabled, acceleration = configure_cpu_acceleration(case, repo)
         os.environ['TOKENSIM_COMPACT_LOGICAL_BLOCKS']='1'
+        os.environ['TOKENSIM_HBM_PINNED_HOST_FAST']='1' if case['runtime'].get('hbm_pinned_host_fast',True) else '0'
         parallel = case['runtime'].get('discovery_rank_processes', {})
         parallel_enabled = bool(parallel.get('enabled', False))
         os.environ['TOKENSIM_DISCOVERY_RANK_PROCESSES'] = '1' if parallel_enabled else '0'
@@ -72,7 +73,7 @@ def run(case_file,output,repo,smoke=False):
         shard_source=None;old_source=benchmark.LLMSource
         if shard_rank is not None:
             from .dp_partition import ShardSource,request_rank
-            if case['model']['id'] not in ['M1','M3'] or case['model']['dp']!=4 or case['model']['tp']!=2:raise ValueError('unvalidated DP shard model geometry')
+            if not ((case['model']['id'] in ['M1','M3'] and (case['model']['tp'],case['model']['dp'])==(2,4)) or (case['model']['id']=='M5' and (case['model']['tp'],case['model']['dp'])==(4,2))):raise ValueError('unvalidated DP shard model geometry')
             if case['fabric']['spec'].get('dp_synchronization') is not False:raise ValueError('DP synchronization prevents independent partitioning')
             source_count=host['source_request_count']
             if not smoke and source_count!=case['trace']['request_count']:raise ValueError('formal source trace may not be shortened')

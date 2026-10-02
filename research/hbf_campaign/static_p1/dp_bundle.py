@@ -12,7 +12,7 @@ def _seal(case):
 
 def prepare_shards(case,root,smoke):
     dp=case['model']['dp'];source_count=case['smoke_expected']['request_count'] if smoke else case['trace']['request_count']
-    if case['model']['id'] not in ['M1','M3'] or dp!=4 or case['model']['tp']!=2 or case['serving']['prefix_cache']:raise ValueError('unvalidated bundle geometry')
+    if not ((case['model']['id'] in ['M1','M3'] and (case['model']['tp'],dp)==(2,4)) or (case['model']['id']=='M5' and (case['model']['tp'],dp)==(4,2))) or case['serving']['prefix_cache']:raise ValueError('unvalidated bundle geometry')
     if case['fabric']['spec'].get('dp_synchronization') is not False:raise ValueError('coupled DP fabric')
     if sha(case['trace']['plan_file'])!=case['trace']['plan_sha256']:raise ValueError('source plan changed')
     expected=case['smoke_expected'] if smoke else case['trace']
@@ -40,7 +40,7 @@ def _rss(pid):
 def _parent_guard(parent_pid,cpu):
     ctypes.CDLL(None).prctl(1,signal.SIGTERM,0,0,0)
     if os.getppid()!=parent_pid:os._exit(1)
-    os.sched_setaffinity(0,{cpu})
+    os.sched_setaffinity(0,set(cpu) if isinstance(cpu,list) else {cpu})
 
 def run_bundle(case_file,output,repo,smoke=False):
     from .queue import postcheck
@@ -52,7 +52,8 @@ def run_bundle(case_file,output,repo,smoke=False):
     try:
         if subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()!=case['code']['commit']:raise ValueError('bundle code identity differs')
         parts=prepare_shards(case,output,smoke)
-        cpus=case['runtime']['host_execution'].get('cpu_affinity') or sorted(os.sched_getaffinity(0))
+        granted=sorted(os.sched_getaffinity(0))
+        cpus=case['runtime']['host_execution'].get('cpu_affinity') or [granted[i::len(parts)] for i in range(len(parts))]
         if len(cpus)<len(parts):raise ValueError('bundle needs one granted CPU per DP shard')
         for part in parts:
             out=output/'shards'/str(part['dp_rank']);out.parent.mkdir(exist_ok=True)

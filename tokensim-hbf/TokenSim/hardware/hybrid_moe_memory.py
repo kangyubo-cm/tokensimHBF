@@ -125,6 +125,8 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             "int4_w4a16_dequant_fragment_consumptions": 0,
         })
         self._fixed_cpu_layout = None
+        from TokenSim.hardware.hbm_residency import initialize_hbm_first
+        initialize_hbm_first(self)
         self._expert_cpu_layout = None
         if self._cpu_layouts_enabled:
             from TokenSim.hardware.cpu_layouts import fixed_layout, expert_layout
@@ -798,7 +800,12 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
             rank_bytes = int(round(component.rank_stored_bytes(self.tp, 1)))
             tensor_class = self._component_tensor_class(component)
             pinned_component = self.pin_model_weights_in_hbm or (component.access_pattern == "token_embedding" and self.pin_embedding_in_hbm)
+            pin_bytes=getattr(self,'hbm_component_pinned_bytes',{}).get(component.name,0)
+            pinned_component=pin_bytes==rank_bytes and component.access_pattern!='inactive_checkpoint'
             rows.append({
+                "rank_hbm_static_bytes": pin_bytes,
+                "rank_spilled_static_bytes": rank_bytes-pin_bytes if pin_bytes is not None else None,
+                "deployment_policy": getattr(self,'hbm_weight_deployment',{}).get('policy'),
                 "rank_id": rank_id, "tp_rank": self.tp_rank,
                 "tensor_class": tensor_class, "tensor": component.name,
                 "logical_parameters": component.parameters,
@@ -814,7 +821,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                 "cache_tier": ("not_active_text_workload" if component.access_pattern == "inactive_checkpoint" else "hbm_pinned" if pinned_component
                                else "hbm_staging_only" if self.profile.mode == "hbm_ssd"
                                and component.access_pattern == "token_embedding"
-                               else "hbm_cache" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"}
+                               else "hbm_static_partial_and_overflow_cache" if pin_bytes else "hbm_cache" if self.profile.mode in {"h3_hbm_hbf", "hbm_ssd"}
                                else "controller_sram"),
                 "cache_object_bytes_max": (
                     None if component.access_pattern == "token_embedding"
@@ -822,7 +829,7 @@ class HybridMoeMemorySystem(HbfSramMemorySystem):
                     if component.access_pattern == "routed_expert"
                     else self.profile.weight_tile_bytes
                 ),
-                "live_interval": ("model_service_lifetime; pinned in HBM"
+                "live_interval": ("model_service_lifetime; static HBM subset never evicted"
                                   if self.pin_model_weights_in_hbm
                                   else "model_service_lifetime; tiles resident only while cache retains them"),
                 "dirty_writeback": "never_read_only",
