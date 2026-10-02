@@ -1,6 +1,6 @@
 """Post-run review and immutable archive, including diagnostic failed attempts."""
 from pathlib import Path
-import json,hashlib,subprocess,csv
+import json,hashlib,subprocess,csv,tarfile
 from review_complete import review
 R=Path('/public/home/scnpaqqpka/HBFidea')
 subprocess.run([str(R/'envs/cpu310/bin/python'),str(R/'jobs/review_discovery.py')],check=True)
@@ -28,7 +28,9 @@ for row in json.loads((R/'SHORT4_MANIFEST.json').read_text())['cases']:
 # Do not delete any server copy after archiving.
 archive=R/'completed_discovery_20261002.tar.gz';part=R/'completed_discovery_20261002.tar.gz.partial'
 include=['results','cases','inputs','jobs','code','M2_DISCOVERY_MANIFEST.json','K3_DISCOVERY_MANIFEST.json','SHORT4_MANIFEST.json','DISCOVERY_REVIEW.json','DISCOVERY_REVIEW.csv','SHORT4_REVIEW.json','DISCOVERY_METADATA_CORRECTIONS.json','BUDGET.json','ACCOUNT_CORE_HOURS.json']
-subprocess.run(['tar','-I','gzip -1','-cf',str(part),'-C',str(R)]+include,check=True)
+with tarfile.open(part,'w:gz',compresslevel=1) as tar:
+    for name in include:
+        tar.add(R/name,arcname=name)
 h=hashlib.sha256()
 with part.open('rb') as f:
     for b in iter(lambda:f.read(4*1024*1024),b''):h.update(b)
