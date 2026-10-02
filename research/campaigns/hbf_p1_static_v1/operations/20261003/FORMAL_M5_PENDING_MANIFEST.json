@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "case": "/public/home/scnpaqqpka/HBFidea/m5_full_pending_20261003/portable_cases/A1_traceB-host6e8.json",
+      "case_id": "static-p1-m5-a1-traceb-b200-off-q4-wave820-followup-v1-binding-retry1-tp-host-v1-compact-logical-v1-cpu23-priority-v1-hbm-first-c7f7-v1-hpc",
+      "lab_original_case_id": "static-p1-m5-a1-traceb-b200-off-q4-wave820-followup-v1-binding-retry1-tp-host-v1-compact-logical-v1-cpu23-priority-v1-hbm-first-c7f7-v1",
+      "output": "/public/home/scnpaqqpka/HBFidea/m5_full_pending_20261003/results/static-p1-m5-a1-traceb-b200-off-q4-wave820-followup-v1-binding-retry1-tp-host-v1-compact-logical-v1-cpu23-priority-v1-hbm-first-c7f7-v1-hpc",
+      "full_official": true,
+      "config_sha256": "26401eda341e8fa7c2e2cd1c7063119bf31fa4d6934bbca94495784afa69ab86",
+      "repo": "/public/home/scnpaqqpka/HBFidea/hostopt_fixedweights_20261003",
+      "commit": "6e8b6de136882e8b132d0175d218922d34d6fe58"
+    },
+    {
+      "case": "/public/home/scnpaqqpka/HBFidea/m5_full_pending_20261003/portable_cases/A1_thinking.json",
+      "case_id": "static-p1-m5-a1-thinking-b200-off-q4-wave820-followup-v1-binding-retry1-tp-host-v1-compact-logical-v1-cpu23-priority-v1-hbm-first-c7f7-v1-hpc",
+      "lab_original_case_id": "static-p1-m5-a1-thinking-b200-off-q4-wave820-followup-v1-binding-retry1-tp-host-v1-compact-logical-v1-cpu23-priority-v1-hbm-first-c7f7-v1",
+      "output": "/public/home/scnpaqqpka/HBFidea/m5_full_pending_20261003/results/static-p1-m5-a1-thinking-b200-off-q4-wave820-followup-v1-binding-retry1-tp-host-v1-compact-logical-v1-cpu23-priority-v1-hbm-first-c7f7-v1-hpc",
+      "full_official": true,
+      "config_sha256": "5f65bec9b3a8f012691faea8418691d0e39b1a1510f54a38628aaecdc938982f"
+    },
+    {
+      "case": "/public/home/scnpaqqpka/HBFidea/m5_full_pending_20261003/portable_cases/A3_traceA-host6e8.json",
+      "case_id": "static-p1-m5-a3-tracea-b200-off-q4-dp2-wave820-v1-hbm-first-c7f7-v1-hpc",
+      "lab_original_case_id": "static-p1-m5-a3-tracea-b200-off-q4-dp2-wave820-v1-hbm-first-c7f7-v1",
+      "output": "/public/home/scnpaqqpka/HBFidea/m5_full_pending_20261003/results/static-p1-m5-a3-tracea-b200-off-q4-dp2-wave820-v1-hbm-first-c7f7-v1-hpc",
+      "full_official": true,
+      "config_sha256": "b7bba2caa77e7baf5a3b346080ddbbe0f0f3e9d25613cef6774ea4c98531bf7c",
+      "repo": "/public/home/scnpaqqpka/HBFidea/hostopt_fixedweights_20261003",
+      "commit": "6e8b6de136882e8b132d0175d218922d34d6fe58"
+    },
+    {
+      "case": "/public/home/scnpaqqpka/HBFidea/m5_full_pending_20261003/portable_cases/A3_thinking-host6e8.json",
+      "case_id": "static-p1-m5-a3-thinking-b200-off-q4-wave820-parallel-v1-hbm-first-c7f7-v1-hpc",
+      "lab_original_case_id": "static-p1-m5-a3-thinking-b200-off-q4-wave820-parallel-v1-hbm-first-c7f7-v1",
+      "output": "/public/home/scnpaqqpka/HBFidea/m5_full_pending_20261003/results/static-p1-m5-a3-thinking-b200-off-q4-wave820-parallel-v1-hbm-first-c7f7-v1-hpc",
+      "full_official": true,
+      "config_sha256": "53aade566449fa31a75bb0774a455108c3c0ae1fc85433c49b331c228c1dd859",
+      "repo": "/public/home/scnpaqqpka/HBFidea/hostopt_fixedweights_20261003",
+      "commit": "6e8b6de136882e8b132d0175d218922d34d6fe58"
+    },
+    {
+      "case": "/public/home/scnpaqqpka/HBFidea/m5_full_pending_20261003/portable_cases/A3_traceB-host6e8.json",
+      "case_id": "static-p1-m5-a3-traceb-b200-off-q4-wave820-parallel-v1-hbm-first-c7f7-v1-hpc",
+      "lab_original_case_id": "static-p1-m5-a3-traceb-b200-off-q4-wave820-parallel-v1-hbm-first-c7f7-v1",
+      "output": "/public/home/scnpaqqpka/HBFidea/m5_full_pending_20261003/results/static-p1-m5-a3-traceb-b200-off-q4-wave820-parallel-v1-hbm-first-c7f7-v1-hpc",
+      "full_official": true,
+      "config_sha256": "8f640b275e39e59861e975b34fb6750923fe05dbbe527399517fcb046329537e",
+      "repo": "/public/home/scnpaqqpka/HBFidea/hostopt_fixedweights_20261003",
+      "commit": "6e8b6de136882e8b132d0175d218922d34d6fe58"
+    }
+  ],
+  "science_unchanged_except_hostexecution": true,
+  "all_bound_files_match": true,
+  "needs_unique_lab_claim_before_start": true
+}

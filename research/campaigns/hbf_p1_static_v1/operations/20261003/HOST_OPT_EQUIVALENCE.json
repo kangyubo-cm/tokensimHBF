@@ -1,0 +1,9 @@
+{
+  "science_equivalence": "passed",
+  "technical_not_a_research_result": true,
+  "complete_original_request_output": true,
+  "baseline_host_s": 31.782135354354978,
+  "optimized_host_s": 27.038032611832023,
+  "speedup": 1.1754603528529994,
+  "source_commit": "6e8b6de136882e8b132d0175d218922d34d6fe58"
+}
