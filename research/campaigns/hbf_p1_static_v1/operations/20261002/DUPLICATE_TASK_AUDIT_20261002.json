@@ -1,0 +1,42 @@
+{
+  "rows": [
+    {
+      "case": "m1-a1-thinking",
+      "same_frozen_science_and_code": true,
+      "different_keys": [],
+      "scratch_job": "123498445",
+      "scratch_outputs": 3550745,
+      "iso_job": "123498852",
+      "iso_outputs": 2687234,
+      "iso_ratio_to_more_advanced_scratch": 0.7568085007512508,
+      "complete_output_tokens": 39472157,
+      "trace_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "code_commit": "241ae4eca611e134783b690b92475e6ea9042281"
+    },
+    {
+      "case": "m1-a3-thinking",
+      "same_frozen_science_and_code": true,
+      "different_keys": [],
+      "scratch_job": "123498445",
+      "scratch_outputs": 3503826,
+      "iso_job": "123498853",
+      "iso_outputs": 1550573,
+      "iso_ratio_to_more_advanced_scratch": 0.4425371008720182,
+      "complete_output_tokens": 39472157,
+      "trace_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "code_commit": "241ae4eca611e134783b690b92475e6ea9042281"
+    }
+  ],
+  "dp_shards_not_counted_as_duplicate_cases": true,
+  "frozen_executed_case_used_not_mutable_input": true,
+  "not_stopped": true,
+  "zombies": 0,
+  "nodes_checked": 7,
+  "dp_shards_not_duplicates": true,
+  "unused_allocated_cores": {
+    "123491414": 16,
+    "123491417": 8
+  },
+  "snapshots": "/public/home/scnpaqqpka/HBFidea/PROCESS_INSPECTION_20261002.json",
+  "all_worker_processes_preserved": true
+}

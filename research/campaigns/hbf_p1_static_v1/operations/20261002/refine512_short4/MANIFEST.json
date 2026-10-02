@@ -1,0 +1,87 @@
+{
+  "protocol": "matched_short4_context_resolution_v1",
+  "reason": "K3 original16-request512K exceeded1800s after76.86%outputs; same4-request cohort has complete32K/256K controls; resolve512K without mixing4/16 curves",
+  "context_tokens": 524288,
+  "QPS": 4,
+  "source_ordinals": [
+    1892,
+    1893,
+    1894,
+    1895
+  ],
+  "request_count": 4,
+  "input_tokens": 1406632,
+  "output_tokens": 3834,
+  "source_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+  "original_output_lengths_preserved": true,
+  "case_models": [
+    "M2",
+    "M6_KIMI_K3"
+  ],
+  "input_scale": 25.893891312971043,
+  "not_matched_to_initial16": true,
+  "cases": [
+    {
+      "protocol": "matched_short4_context_resolution_v1",
+      "reason": "K3 original16-request512K exceeded1800s after76.86%outputs; same4-request cohort has complete32K/256K controls; resolve512K without mixing4/16 curves",
+      "context_tokens": 524288,
+      "QPS": 4,
+      "source_ordinals": [
+        1892,
+        1893,
+        1894,
+        1895
+      ],
+      "request_count": 4,
+      "input_tokens": 1406632,
+      "output_tokens": 3834,
+      "source_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "original_output_lengths_preserved": true,
+      "input_scale": 25.893891312971043,
+      "not_matched_to_initial16": true,
+      "model": "M2",
+      "synthetic_stress": true,
+      "native_context_limit": 262144,
+      "arrival_pattern": "sameexacttimestampsasexistingmatchedshort4controls",
+      "plan_sha256": "a1b7d4f34e52cfabf468958c180edef08c7dbd042782e74ec848315fcb2b1192",
+      "plan_file": "/public/home/scnpaqqpka/HBFidea/refine512_short4/plan.jsonl",
+      "host_budget_s": 2400,
+      "case": "/public/home/scnpaqqpka/HBFidea/refine512_short4_startup_retry1/cases/matched-short4-m2-c524288-q4-refine-v1.json",
+      "output": "/public/home/scnpaqqpka/HBFidea/refine512_short4_startup_retry1/results/matched-short4-m2-c524288-q4-refine-v1",
+      "code_commit": "c7f7de9e12b0de01513aaf99a3bc6d5e339b7ed4",
+      "configuration_sha256": "890911382dab19e9e5a39ca1c7ed8eeff2ffc2b883f41e407002961a334e13af",
+      "startup_retry_reason": "missingmodulepath before simulator import; previousattemptpreserved"
+    },
+    {
+      "protocol": "matched_short4_context_resolution_v1",
+      "reason": "K3 original16-request512K exceeded1800s after76.86%outputs; same4-request cohort has complete32K/256K controls; resolve512K without mixing4/16 curves",
+      "context_tokens": 524288,
+      "QPS": 4,
+      "source_ordinals": [
+        1892,
+        1893,
+        1894,
+        1895
+      ],
+      "request_count": 4,
+      "input_tokens": 1406632,
+      "output_tokens": 3834,
+      "source_plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "original_output_lengths_preserved": true,
+      "input_scale": 25.893891312971043,
+      "not_matched_to_initial16": true,
+      "model": "M6_KIMI_K3",
+      "synthetic_stress": false,
+      "native_context_limit": 1048576,
+      "arrival_pattern": "sameexacttimestampsasexistingmatchedshort4controls",
+      "plan_sha256": "a1b7d4f34e52cfabf468958c180edef08c7dbd042782e74ec848315fcb2b1192",
+      "plan_file": "/public/home/scnpaqqpka/HBFidea/refine512_short4/plan.jsonl",
+      "host_budget_s": 2400,
+      "case": "/public/home/scnpaqqpka/HBFidea/refine512_short4_startup_retry1/cases/matched-short4-m6_kimi_k3-c524288-q4-refine-v1.json",
+      "output": "/public/home/scnpaqqpka/HBFidea/refine512_short4_startup_retry1/results/matched-short4-m6_kimi_k3-c524288-q4-refine-v1",
+      "code_commit": "c7f7de9e12b0de01513aaf99a3bc6d5e339b7ed4",
+      "configuration_sha256": "4251e7ba0a7de700fd9b7ef57c1514241af902aa2ca4415a150de4a568a3a0b0",
+      "startup_retry_reason": "missingmodulepath before simulator import; previousattemptpreserved"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "archive": "/public/home/scnpaqqpka/HBFidea/approved_duplicate_outputs_20261002.tar.gz",
+  "sha256": "808508bcd712d074ab75b22ecb34dd608dc38ed91a8de8c53466e3a4df643122",
+  "bytes": 31862904,
+  "approved_cancelled_jobs": [
+    "123498852",
+    "123498853"
+  ],
+  "all_output_and_shard_files_included": true,
+  "source_and_bound_inputs_included": true,
+  "partial_not_performance_success": true,
+  "winner_job_untouched": "123498445",
+  "source_outputs_retained": true
+}

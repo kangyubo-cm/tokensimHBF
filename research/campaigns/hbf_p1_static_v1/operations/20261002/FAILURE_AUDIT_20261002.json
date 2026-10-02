@@ -1,0 +1,100 @@
+{
+  "timestamp": 1790944131.5144527,
+  "own_failed_job_count": 6,
+  "own_OOM_count": 0,
+  "own_failures": [
+    {
+      "job_id": "123492509",
+      "classification": "early_host_template_path_wrong_for_new_account",
+      "fixed_by": "explicitownhome_template_path",
+      "successful_replacement": "123492709",
+      "scientific_results_not_published_from_failed_gate": true
+    },
+    {
+      "job_id": "123493043_2",
+      "slurm_state": "FAILED",
+      "exit_code": "124:0",
+      "classification": "host_time_budget_exceeded_incomplete",
+      "host_budget_s": 900,
+      "slurm_elapsed_s": 902,
+      "model": "M6_KIMI_K3",
+      "context": 1048576,
+      "expected_requests": 16,
+      "expected_output_tokens": 17142,
+      "observed_completed_requests": 0,
+      "observed_output_tokens": 2749,
+      "output_fraction": 0.16036635165091587,
+      "performance": null,
+      "raw_outputs_and_original_status_retained": true,
+      "not_an_OOM": true
+    },
+    {
+      "job_id": "123493157_2",
+      "slurm_state": "FAILED",
+      "exit_code": "124:0",
+      "classification": "host_time_budget_exceeded_incomplete",
+      "host_budget_s": 900,
+      "slurm_elapsed_s": 904,
+      "model": "M2",
+      "context": 1048576,
+      "expected_requests": 16,
+      "expected_output_tokens": 17142,
+      "observed_completed_requests": 7,
+      "observed_output_tokens": 9594,
+      "output_fraction": 0.559677983899195,
+      "performance": null,
+      "raw_outputs_and_original_status_retained": true,
+      "not_an_OOM": true
+    },
+    {
+      "job_id": "123494781_5",
+      "slurm_state": "FAILED",
+      "exit_code": "1:0",
+      "classification": "host_time_budget_exceeded_incomplete",
+      "host_budget_s": 1800,
+      "slurm_elapsed_s": 1804,
+      "model": "M6_KIMI_K3",
+      "context": 1048576,
+      "expected_requests": 4,
+      "expected_output_tokens": 3834,
+      "observed_completed_requests": 3,
+      "observed_output_tokens": 3758,
+      "output_fraction": 0.9801773604590506,
+      "performance": null,
+      "raw_outputs_and_original_status_retained": true,
+      "not_an_OOM": true
+    },
+    {
+      "job_id": "123495319",
+      "classification": "CentOS_tar_compressor_argument_compatibility",
+      "fixed_by": "portablePython_tarfile",
+      "successful_replacement": "123498207",
+      "verified_local_and_lab_full_archive": true
+    },
+    {
+      "job_id": "123498203_3",
+      "slurm_state": "FAILED",
+      "exit_code": "124:0",
+      "classification": "host_time_budget_exceeded_incomplete",
+      "host_budget_s": 1800,
+      "slurm_elapsed_s": 1803,
+      "model": "M6_KIMI_K3",
+      "context": 524288,
+      "expected_requests": 16,
+      "expected_output_tokens": 17142,
+      "observed_completed_requests": 10,
+      "observed_output_tokens": 13175,
+      "output_fraction": 0.7685800956714502,
+      "performance": null,
+      "raw_outputs_and_original_status_retained": true,
+      "not_an_OOM": true
+    }
+  ],
+  "other_owner_notifications_by_state": {
+    "OUT_OF_MEMORY": 7,
+    "CANCELLED by 275538": 25,
+    "FAILED": 1
+  },
+  "scope": "onlyregisteredownjobsdiagnosed;repairownerhandlesotherjobs",
+  "no_frozen_raw_output_overwritten": true
+}

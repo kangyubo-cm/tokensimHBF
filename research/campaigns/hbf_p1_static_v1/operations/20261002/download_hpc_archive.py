@@ -6,7 +6,7 @@ HPC=['ssh','-i','/home/kyb/.ssh/hbfidea_hpccube_20261002.pem','-p','65023','-o',
 SCP=['scp','-i','/home/kyb/.ssh/hbfidea_hpccube_20261002.pem','-P','65023','-o','BatchMode=yes','-o','ConnectTimeout=8','-o','HostName=58.240.173.20','-o','HostKeyAlias=[cancon.hpccube.com]:65023']
 REMOTE='/public/home/scnpaqqpka/HBFidea'
 RECEIPT=sys.argv[1] if len(sys.argv)>1 else 'ARCHIVE_COMPLETE.json'
-TAG='expanded' if RECEIPT.startswith('EXPANDED') else 'initial'
+TAG=RECEIPT.removesuffix('_ARCHIVE_COMPLETE.json').lower() if RECEIPT!='ARCHIVE_COMPLETE.json' else 'initial'
 os.nice(10)
 for attempt in range(145):
     probe=subprocess.run(HPC+['cat '+REMOTE+'/'+RECEIPT],capture_output=True,text=True,timeout=30)
