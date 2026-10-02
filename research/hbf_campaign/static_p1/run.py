@@ -43,6 +43,12 @@ def run(case_file,output,repo,smoke=False):
         if subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()!=case['code']['commit']:raise ValueError('code commit mismatch')
         enabled, acceleration = configure_cpu_acceleration(case, repo)
         os.environ['TOKENSIM_COMPACT_LOGICAL_BLOCKS']='1'
+        parallel = case['runtime'].get('discovery_rank_processes', {})
+        parallel_enabled = bool(parallel.get('enabled', False))
+        os.environ['TOKENSIM_DISCOVERY_RANK_PROCESSES'] = '1' if parallel_enabled else '0'
+        if parallel_enabled:
+            if sha(repo/'tokensim-hbf/TokenSim/hardware/rank_processes.py') != parallel['source_sha256']:
+                raise ValueError('rank executor source mismatch')
 
         if sha(case['trace']['plan_file'])!=case['trace']['plan_sha256']:raise ValueError('plan mismatch')
         if case['model']['id'] not in ['M1','M2','M3','M4','M5','M6','M6_KIMI_K3'] or case['architecture']['id'] not in ['A1','A2','A3']:raise ValueError('case outside authorized P1')

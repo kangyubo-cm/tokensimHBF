@@ -178,6 +178,10 @@ def main(args: argparse.Namespace, campaign_event_sink=None):
         effective_max_context_tokens=getattr(args, "effective_max_context_tokens", None),
     )
     engine.export_steps = bool(getattr(args, "export_steps", False))
+    rank_processes = None
+    if os.environ.get("TOKENSIM_DISCOVERY_RANK_PROCESSES") == "1":
+        from TokenSim.hardware.rank_processes import RankProcesses
+        rank_processes = RankProcesses(engine)
     if latency_backend_type == "hbf_service":
         engine.retain_step_log = False
     if campaign_event_sink is not None:
@@ -223,6 +227,8 @@ def main(args: argparse.Namespace, campaign_event_sink=None):
         decode_lens,
         simulator_wall_time,
     )
+    if rank_processes is not None:
+        rank_processes.close()
 
 
 LATENCY_BACKEND_KEYWORDS = ("operator_table", "analytical", "hbf_service")
