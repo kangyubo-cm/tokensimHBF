@@ -1,0 +1,7 @@
+{
+  "cross_process_exclusive_claims": true,
+  "zero_duplicate_cases": true,
+  "scope_partition": true,
+  "already_claimed_cases_not_restarted": true,
+  "tested_cases": 13
+}

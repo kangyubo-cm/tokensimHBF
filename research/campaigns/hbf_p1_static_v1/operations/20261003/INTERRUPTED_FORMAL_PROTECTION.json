@@ -1,0 +1,9 @@
+{
+  "local": "/home/kyb/HBFidea/manager/hpccube_20261002/results/formal_budget_halt_20261003/formal_interrupted_all_files.tar.gz",
+  "lab": "/mnt/n0n1/kyb/tokensimHBF_hbm_first_repair_20261002/completed/formal_budget_halt_20261003/formal_interrupted_all_files.tar.gz",
+  "bytes": 111861056,
+  "sha256": "9efea51daa2a2c0d5049931b7c3f45016f5026c94f2876e5fa0fc4e067d528d6",
+  "two_complete_copies_verified": true,
+  "partial_performance_valid": false,
+  "original_results_retained_on_hpc": true
+}

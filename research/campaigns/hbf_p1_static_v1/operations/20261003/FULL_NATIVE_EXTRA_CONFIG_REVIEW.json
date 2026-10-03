@@ -1,0 +1,16 @@
+{
+  "configuration_review": "passed",
+  "cases": 26,
+  "main_plus_extras": 74,
+  "counts_by_model": {
+    "M2": 12,
+    "M6_KIMI_K3": 14
+  },
+  "source_cohort_all_10812": true,
+  "outputs_per_case": 39472157,
+  "complete_input_generation_selfcheck": "all records inspected during build",
+  "science_bindings_reused": "6e8/c7 validated existing models/static HBM-first/common fabric",
+  "unsupported_M2_512K_1M_not_executed": true,
+  "new_context_interpretation": "native maximum total window; prompt-length nominal lower points",
+  "derived_workload_not_unmodified_input_lengths": true
+}

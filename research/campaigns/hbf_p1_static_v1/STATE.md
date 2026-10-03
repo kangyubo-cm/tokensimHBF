@@ -1,3 +1,18 @@
+# 当前权威状态 — 2026-10-03T10:48:20.741072+08:00
+
+最新要求：同一个24小时目标包含主矩阵48项及完整context/QPS/burstiness追加实验。禁止短研究窗口替代正式结果，禁止笛卡尔积。用户随后明确上下文只需达到模型原生上限：M2为262144，完整Kimi K3（显示M6、内部M6_KIMI_K3）为1048576。因此M2超过原生的512K/1M不再重复跑；主48+追加26=74。M2追加10个去重单变量点+2个burst对照=12；K3为12+2=14。所有追加点都使用完整thinking的10812请求和39472157原始输出token。低档context是名义输入最大值；统一输入比例另受原生输入+完整输出总上限约束。每项记录实际最大输入/总长度、比例、到达模式、请求数和来源SHA；没有静默过滤、裁输出或随机生成请求。
+
+预算纠正：用户明确平台当前只用不到1000核时。旧程序计算1901是全账户Slurm分配CPU×时间，未验证与平台扣费等价，不能当余额消耗。旧守护09:17误停我方123508871/123511644，5个partial不能续跑，性能null；原文件保留，新增EXTERNAL_TERMINATION标记。1.39GB完整代码/配置/日志/结果压缩111861056字节，SHA9efea51daa2a2c0d5049931b7c3f45016f5026c94f2876e5fa0fc4e067d528d6，WSL和lab两份校验成功。旧未经确认的核时kill判定已从watch_formal_results.py撤掉，原代码另存before_billing_correction。预算仍2000，未获批4000；没有证据证明50%折算。新规划按用户当前1000保守上界，64个我方核×10h加现有外部24核×10h，总规划1880；只是预算估计，不是平台账单。Slurm10h时限及当前吞吐仍可能妨碍24h完整交付。
+
+真正执行：超算/public/home/scnpaqqpka/HBFidea/formal_followup_full_20261003/MANIFEST.json是共享47项队列（21主矩阵+26追加）。主job123539097与追加job123539347各32CPU/96GB、4个8核槽，均RUNNING。初始主矩阵M2/M5各A1/A3 traceB、追加M2输入32K/256K和K3输入32K/1M共8项均产生真实steps及输出，没有启动失败；后续自动补位。共享文件锁和claims防重复，四进程13项技术测试通过。旧partial不拼接，新attempt从完整输入开始。科学源码6e8b6de136882e8b132d0175d218922d34d6fe58；仅host分类缓存优化，native源码/二进制未改，既有9不变量和完整请求对照通过。代表请求31.78→27.04秒约14.9%墙钟下降，不保证全trace同幅度。
+
+实验室原3项M5（1428498/1456677/1456678）保持C7和既有进度；旧admission1456676保持STOP防止重复派发已移超算的5项。只读外部修复者状态，不改M1/M3/M4代码/任务。外部HPC4个6核coder仍运行；我方64核+外部24核=88。我们的lab池避开23/24及49/50，不声称其他owner也空出这些核。
+
+保护和自动化：追加76文件约7.78GB完整输入/配置已本机/HPC/lab校验保存，压缩1244474397字节，SHA15b43dc26482de423cf0c820aec5c47e1f3c2ccb3e927da1297a9adf4252b26d。生成器逐记录检查及独立配置复核通过；操作源码和两个manifest在operations/20261003。每项完整结果先simulator自查，再独立全部ID/长度/totals/GCnull/细粒度流复核，在分配的计算节点归档；失败保留并继续其他项。本机网络collector90716每120秒转存完整归档并校验lab第二份，不跑模拟器、不唤醒GPT；lab archive watcher1973603继续保护现有3项。不要重启旧预算guard，不重复启动case，不覆盖冻结结果。
+
+M4八项完整修复结果已私有发布，release/results-m4-corrected-2026-10-03-241ae4与main/CURRENT_M4.md不变，不再重传。外部M3三个status曾显示succeeded，但尚未由本会话独立升级验收；外部其他旧running状态可能已过时。主48或全74尚未完成。原截止10月3日约21:58北京时间不重置。下一步只处理新失败/真实瓶颈和完整新结果；继续host提速，保留所有细粒度访存、state/KV/expert及时间窗，绝不通过改科学参数或短trace制造完工。
+
+--- Previous checkpoint ---
 # CURRENT AUTHORITATIVE CHECKPOINT — 2026-10-03, formal-only
 Newestuser: stopresearchshortwindows, runformalcompletecases, uploadallcorrectedM4data/privateGitHub, targetALLwithin24h. Main48default(M1–M5+fullKimiK3newM6)×A1/A3×fourcompleteofficialtraces,4QPS/prefixoff/B200. Optionalscopequestionextrascontext/QPS/burstsfullwithin24hstillpending; main48continues. DoNOTcallhistorical33shortpointsformal. Noactiveshortresearchtasksremain.
 DONE M4privatepublished13assets: https://github.com/kangyubo-cm/tokensimHBF/releases/tag/results-m4-corrected-2026-10-03-241ae4. UniqueCURRENT_M4.mdmainpointercommit49163c6b9ba2253e84867a3008f4ac4744ccc0db. EightfullcorrectedM4A1/A3fourtraces,source241ae4. Allmerged+DPshard/finegrainfiles,source+wholeplans/configs;9archives384716565bytes,raw2.37GB. DownloadD:/HBFidea/正式实验/m4_formal_release_241ae4/allSHAs+GitHubassetavailabledigestsandsizesverified. Excludepollutedhistorical24/A2/discovery. NoadditionalM4verificationneededunlessartifactchanges.

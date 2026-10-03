@@ -1,0 +1,11 @@
+{
+  "axis_deduplication": true,
+  "no_cartesian_product": true,
+  "native_total_context_conservation": true,
+  "original_outputs_and_parent_links_preserved": true,
+  "block_count_and_int64_namespace": true,
+  "qps_gap_scaling": true,
+  "paired_burst_shape": true,
+  "extra_cases": 26,
+  "total_formal_cases": 74
+}
