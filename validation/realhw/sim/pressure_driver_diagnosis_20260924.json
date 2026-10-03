@@ -1,0 +1,127 @@
+{
+  "real_trace": "/home/kyb/HBFidea/validation/realhw/runs/rechecks_20260924/thinking_s600_n150_x4/scheduler_trace.jsonl",
+  "simulation": "/home/kyb/HBFidea/validation/realhw/sim/scheduler_alignment_20260924/thinking_s600_n150_x4",
+  "gpu_clock_proxy_offset_mad_ms": 6.047967472113669,
+  "scope": "GPU start/end use async schedule+1/+2 proxies normalized by median client-first-token offset; this is not a hardware timestamp. Stable-step cost decomposition is a fixed-real-batch counterfactual, not an additive causal identity.",
+  "rows": [
+    {
+      "queued_request": 91,
+      "real_gpu_start_proxy_s": 605.7227349054301,
+      "sim_gpu_start_s": 607.2573726165322,
+      "admission_delay_s": 1.5346377111020502,
+      "preceding_completions": [
+        {
+          "request_id": 66,
+          "final_context_tokens": 20596,
+          "real_finish_s": 605.6469437340274,
+          "sim_finish_s": 607.2728061885322,
+          "finish_delay_s": 1.6258624545047269,
+          "stable_real_steps": 1184,
+          "cost_model_excess_on_identical_real_steps_s": 2.0214508817764045
+        }
+      ]
+    },
+    {
+      "queued_request": 92,
+      "real_gpu_start_proxy_s": 638.9266133204801,
+      "sim_gpu_start_s": 640.0431831155686,
+      "admission_delay_s": 1.1165697950884805,
+      "preceding_completions": [
+        {
+          "request_id": 88,
+          "final_context_tokens": 20399,
+          "real_finish_s": 638.8511542059714,
+          "sim_finish_s": 640.0599854975686,
+          "finish_delay_s": 1.208831291597221,
+          "stable_real_steps": 533,
+          "cost_model_excess_on_identical_real_steps_s": 1.2562342716417476
+        }
+      ]
+    },
+    {
+      "queued_request": 95,
+      "real_gpu_start_proxy_s": 648.1502337484853,
+      "sim_gpu_start_s": 649.7021937501556,
+      "admission_delay_s": 1.5519600016702952,
+      "preceding_completions": [
+        {
+          "request_id": 47,
+          "final_context_tokens": 16441,
+          "real_finish_s": 648.0750032239594,
+          "sim_finish_s": 649.7170797981556,
+          "finish_delay_s": 1.6420765741962668,
+          "stable_real_steps": 3696,
+          "cost_model_excess_on_identical_real_steps_s": 2.9905432040044007
+        }
+      ]
+    },
+    {
+      "queued_request": 99,
+      "real_gpu_start_proxy_s": 659.9768908704864,
+      "sim_gpu_start_s": 661.3678075424407,
+      "admission_delay_s": 1.390916671954301,
+      "preceding_completions": [
+        {
+          "request_id": 42,
+          "final_context_tokens": 12619,
+          "real_finish_s": 659.9011102069635,
+          "sim_finish_s": 661.3832411144407,
+          "finish_delay_s": 1.4821309074771989,
+          "stable_real_steps": 5112,
+          "cost_model_excess_on_identical_real_steps_s": 3.213867184857757
+        }
+      ]
+    },
+    {
+      "queued_request": 103,
+      "real_gpu_start_proxy_s": 697.0136846384266,
+      "sim_gpu_start_s": 700.2157635236065,
+      "admission_delay_s": 3.2020788851798443,
+      "preceding_completions": [
+        {
+          "request_id": 82,
+          "final_context_tokens": 21216,
+          "real_finish_s": 696.9403479050379,
+          "sim_finish_s": 700.2325659056065,
+          "finish_delay_s": 3.292218000568596,
+          "stable_real_steps": 1516,
+          "cost_model_excess_on_identical_real_steps_s": 3.4251952377035715
+        }
+      ]
+    },
+    {
+      "queued_request": 107,
+      "real_gpu_start_proxy_s": 700.3133921554545,
+      "sim_gpu_start_s": 703.483448785593,
+      "admission_delay_s": 3.1700566301385606,
+      "preceding_completions": [
+        {
+          "request_id": 82,
+          "final_context_tokens": 21216,
+          "real_finish_s": 696.9403479050379,
+          "sim_finish_s": 700.2325659056065,
+          "finish_delay_s": 3.292218000568596,
+          "stable_real_steps": 1516,
+          "cost_model_excess_on_identical_real_steps_s": 3.4251952377035715
+        }
+      ]
+    },
+    {
+      "queued_request": 110,
+      "real_gpu_start_proxy_s": 706.3856932194903,
+      "sim_gpu_start_s": 709.449336934757,
+      "admission_delay_s": 3.0636437152666076,
+      "preceding_completions": [
+        {
+          "request_id": 91,
+          "final_context_tokens": 17391,
+          "real_finish_s": 706.310813121032,
+          "sim_finish_s": 709.466139316757,
+          "finish_delay_s": 3.1553261957250243,
+          "stable_real_steps": 1038,
+          "cost_model_excess_on_identical_real_steps_s": 1.607340835338888
+        }
+      ]
+    }
+  ]
+}

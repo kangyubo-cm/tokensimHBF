@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+schema_version: 2
+runtime:
+  framework: vllm
+  version: 0.24.0
+  image: vllm/vllm-openai:v0.24.0
+  image_digest: sha256:251eba5cc7c12fed0b75da22a9240e582b1c9e39f6fbc064f86781b963bd814f
+tables:
+  context_attention_perf:
+    rows: 697
+    status: complete
+    collections:
+    - collector_ref: unknown
+      collector_hash: sha256:6e81a56d7b1ed67c6619718b8c50d9f74f381c2fa2ecbd1a54aad6a3ee6471c5
+      case_plan_hash: sha256:5dc3fb6e562e22f44d425402c15615d6d7072a8000daea786854bae523f40129
+      collected_at: '2026-09-23'
+      rows: 697
+      status: complete
+  gemm_perf:
+    rows: 12326
+    status: complete
+    collections:
+    - collector_ref: unknown
+      collector_hash: sha256:c4339464eaf94e3eab5dc9d78171001a7b638aa88ae2e1f2ef166d6b70bca473
+      case_plan_hash: sha256:267fe9171786188783e8d5f9838cc306372c3b4f0404fb9203016f57cba71a4c
+      collected_at: '2026-09-23'
+      rows: 12178
+      status: complete
+    - collector_ref: unknown
+      collector_hash: sha256:db88b775be683ea4ce93ae46d374a6665eb0a9e4122299d4831a20896d879f04
+      case_plan_hash: sha256:99d5294404577f4af35f6e93bab0faffb27755c929945bf3525864826739c843
+      collected_at: '2026-09-23'
+      rows: 370
+      status: complete
+  generation_attention_perf:
+    rows: 1037
+    status: complete
+    collections:
+    - collector_ref: unknown
+      collector_hash: sha256:6e81a56d7b1ed67c6619718b8c50d9f74f381c2fa2ecbd1a54aad6a3ee6471c5
+      case_plan_hash: sha256:d7ac23c2996ecabff6b01565fa993d4d163d79a9e63a97b93faa22c296565ebb
+      collected_at: '2026-09-23'
+      rows: 1037
+      status: complete

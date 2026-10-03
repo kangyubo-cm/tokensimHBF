@@ -1,0 +1,17 @@
+{
+  "guard_rejects_started_terminal_or_pid_bearing_old_m3": true,
+  "registry_sha_before": "69a5ca792c9cdbeb4d09dd60597ddc0c97a2e79dbdc45a509596aecda1a7e051",
+  "registry_sha_after": "ea6a4ea12cfaa407bf16368591d67ed4cba3f00a59a4ee92becf49eb37bd55b4",
+  "old_m3_manifest_sha": "6d62d50f0a21982c26f1fa8a2dbe0ebc96f12b569382f7bc29cdf2bf003c9b67",
+  "new_m3_manifest_sha": "5babc1f19410d4c0d9059b21cc673622ab7ad8f7dbc1eb397caeb525f94dfa35",
+  "old_m3_superseded_attempt0_not_reactivated": true,
+  "new_m3_only_runnable_same_case": true,
+  "m4_and_m2_worker_identities_preserved": true,
+  "running_worker_count_before_after": [
+    2,
+    2
+  ],
+  "old_m3_run_key": "91486e7c267ecbb701c7c90bb5d8a196d888d9891fd4236b761dc9cf217ee939",
+  "new_m3_run_key": "276c891d71e7a6227034baced7b8dbd5e87d7cf3cff858e5c5fbd7dc686735cd",
+  "scope": "local dummy-process fixture; no server dispatcher, approval, worker, DB or registry changed"
+}

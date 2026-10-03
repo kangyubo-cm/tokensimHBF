@@ -1,0 +1,18 @@
+# Example derived device: an H100 SXM whose 80 GB HBM3 is replaced by 48 GiB of
+# HBM3e at 1.5 TB/s (the "HBF2" accelerator memory assumed in the HBF paper,
+# arXiv:2608.11668). Everything not listed here is inherited from h100_sxm;
+# operator tables are borrowed from h100_sxm and rescaled by the analytical
+# model (see docs/hbf.md).
+schema_version: 1
+device_id: h100_sxm_hbm3e_48g
+base_device: h100_sxm
+display_name: H100 SXM with 48 GiB HBM3e (HBF2 accelerator memory)
+sources:
+  hbf-paper-assumption:
+    grade: D
+    reference: https://arxiv.org/abs/2608.11668
+    notes: Accelerator-memory variant used by the HBF characterization study; not a shipping product.
+memory:
+  kind: hbm3e
+  capacity_bytes: {value: 51539607552, source_id: hbf-paper-assumption, grade: D}
+  bandwidth_bytes_per_s: {value: 1.5e12, source_id: hbf-paper-assumption, grade: D}

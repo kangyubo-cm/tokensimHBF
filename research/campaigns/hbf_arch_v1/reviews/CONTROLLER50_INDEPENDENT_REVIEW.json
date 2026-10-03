@@ -1,0 +1,21 @@
+{
+  "status": "accepted_controller_only",
+  "source_commit": "24ff232bb7569928c6744708195f2ba13cccdcd4",
+  "focused_tests_passed": 9,
+  "checks": [
+    "cap50 and fourphase priority",
+    "newjob4GB floor retained in explicit launch arguments",
+    "saved progress ru_maxrss recovered on adoption plus currentRSS",
+    "mature>=900s fresh<=900s eventevidence; stale/missing keepsfloor",
+    "peak1.25 margin and192GB/hostfree48GB gates preserved",
+    "oldworker identity/attempt/output lifecycle unchanged"
+  ],
+  "full_suite_note": "Session reported32/33; unchanged approval test fixture missing schema_version is outside this controller delta. Nine affected queue tests independently pass.",
+  "resource_evidence": {
+    "40worker_peak_or_current_total_B": 120342818816,
+    "with25percent_B": 150428523520,
+    "plus10new4GB_B": 190428523520,
+    "budget_B": 192000000000,
+    "actual_admission_must_use_fresh_values": true
+  }
+}

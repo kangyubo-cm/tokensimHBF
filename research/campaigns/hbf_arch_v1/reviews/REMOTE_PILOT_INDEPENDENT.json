@@ -1,0 +1,91 @@
+{
+  "reviewer": "manager",
+  "scope": "completed non-scientific pipeline/resource pilots only, independent Parquet versus plan validation",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "executable": "/mnt/n0n1/kyb/envs/vllm024/bin/python",
+  "packages": {
+    "simpy": "4.0.2",
+    "pyarrow": "25.0.1",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "pydantic": "2.13.5",
+    "PyYAML": "6.0.3",
+    "scipy": null,
+    "setuptools": "59.6.0"
+  },
+  "pilots": [
+    {
+      "path": "/mnt/n0n1/kyb/work/hbfidea_campaigns/hbf_arch_v1/tmp/pilots/fixture/attempt-0001",
+      "code_commit": "fb47c9fc167cd65817db70b2ee25271b374038ac",
+      "requests": 3,
+      "input_tokens": 96,
+      "output_tokens": 7,
+      "steps": 4,
+      "wall_s": 0.7467039700131863,
+      "rss_kib": 133452,
+      "output_bytes": 42207,
+      "independent_plan_rows_and_time_metrics_passed": true
+    },
+    {
+      "path": "/mnt/n0n1/kyb/work/hbfidea_campaigns/hbf_arch_v1/tmp/pilots/traceA1000_direct_attempt01",
+      "code_commit": "ace805a577acf27b2dc4e905fac21aa4b5f2ce26",
+      "requests": 1000,
+      "input_tokens": 1694761,
+      "output_tokens": 358310,
+      "steps": 33376,
+      "wall_s": 12.746192952850834,
+      "rss_kib": 324308,
+      "output_bytes": 4999906,
+      "independent_plan_rows_and_time_metrics_passed": true
+    },
+    {
+      "path": "/mnt/n0n1/kyb/work/hbfidea_campaigns/hbf_arch_v1/tmp/pilots/worker1/38d73cb721e4b6cd974a629984bf0ee0aba2f467697b654a87ba172d48f8c3fc/attempt-0001",
+      "code_commit": "ace805a577acf27b2dc4e905fac21aa4b5f2ce26",
+      "requests": 1000,
+      "input_tokens": 1694761,
+      "output_tokens": 358310,
+      "steps": 33376,
+      "wall_s": 12.783466609893367,
+      "rss_kib": 324416,
+      "output_bytes": 5000012,
+      "independent_plan_rows_and_time_metrics_passed": true
+    },
+    {
+      "path": "/mnt/n0n1/kyb/work/hbfidea_campaigns/hbf_arch_v1/tmp/pilots/worker2/cdfbb5c612092714119c8007cd54e02785b319b437d80793a5ccd016c1a43616/attempt-0001",
+      "code_commit": "ace805a577acf27b2dc4e905fac21aa4b5f2ce26",
+      "requests": 1000,
+      "input_tokens": 1694761,
+      "output_tokens": 358310,
+      "steps": 33376,
+      "wall_s": 12.889073967002332,
+      "rss_kib": 323812,
+      "output_bytes": 5000034,
+      "independent_plan_rows_and_time_metrics_passed": true
+    },
+    {
+      "path": "/mnt/n0n1/kyb/work/hbfidea_campaigns/hbf_arch_v1/tmp/pilots/worker3/b081a8845f49d3444e1dc328783ab92a826406aa9997e610ce1da0c043145846/attempt-0001",
+      "code_commit": "ace805a577acf27b2dc4e905fac21aa4b5f2ce26",
+      "requests": 1000,
+      "input_tokens": 1694761,
+      "output_tokens": 358310,
+      "steps": 33376,
+      "wall_s": 13.310248689027503,
+      "rss_kib": 324472,
+      "output_bytes": 5000013,
+      "independent_plan_rows_and_time_metrics_passed": true
+    },
+    {
+      "path": "/mnt/n0n1/kyb/work/hbfidea_campaigns/hbf_arch_v1/tmp/pilots/worker4/2f89872c233ae525f32f2af35c90a785a7536b4133a3bbc032d896ff73a4c01d/attempt-0001",
+      "code_commit": "ace805a577acf27b2dc4e905fac21aa4b5f2ce26",
+      "requests": 1000,
+      "input_tokens": 1694761,
+      "output_tokens": 358310,
+      "steps": 33376,
+      "wall_s": 12.995603966992348,
+      "rss_kib": 323872,
+      "output_bytes": 5000013,
+      "independent_plan_rows_and_time_metrics_passed": true
+    }
+  ],
+  "formal_cases_run": 0
+}

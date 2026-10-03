@@ -1,0 +1,41 @@
+schema_version: 1
+model_id: deepseek-v3.2
+display_name: deepseek-v3.2
+aliases:
+- DeepSeek-V3.2-685B
+- deepseek-v3.2-685b
+sources:
+  hf-config:
+    grade: B
+    reference: data/models/hf_configs/deepseek-v3.2-685b-a37b-config.json
+    notes: Transcribed by scripts/hf_config_to_model_yaml.py; re-check against the model card before publishing.
+hidden_size: 7168
+intermediate_size: 18432
+num_layers: 61
+num_attention_heads: 128
+num_key_value_heads: 128
+head_dim: 192
+vocab_size: 129280
+max_position_embeddings: 163840
+tie_word_embeddings: false
+activation: swiglu
+kv_lora_rank: 512
+q_lora_rank: 1536
+qk_rope_head_dim: 64
+qk_nope_head_dim: 128
+v_head_dim: 128
+dtype: fp8_block
+activation_dtype: bf16
+kv_cache_dtype: bf16
+moe:
+  num_experts: 256
+  num_experts_per_tok: 8
+  moe_intermediate_size: 2048
+  num_shared_experts: 1
+  num_moe_layers: 58
+  first_k_dense_replace: 3
+  moe_layer_freq: 1
+notes:
+- 'DeepSeek sparse attention (index_topk=2048) is not modeled: attention reads the whole context and the
+  indexer cache is not counted'
+- multi-token-prediction layers are not modeled

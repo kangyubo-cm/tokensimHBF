@@ -1,0 +1,1668 @@
+{
+  "utc": "2026-09-27T08:50:37.267578+00:00",
+  "progress": {
+    "stage": "formal_active",
+    "counts": {
+      "smoke": {
+        "reviewed": 8
+      },
+      "formal32": {
+        "superseded_for_cpu_upgrade": 14,
+        "running": 24,
+        "cancelled_by_user": 8
+      },
+      "followup16": {
+        "running": 8,
+        "running_external": 4,
+        "assigned_local": 4
+      },
+      "ssd20": {
+        "superseded_for_cpu_upgrade": 8,
+        "running": 15
+      }
+    },
+    "updated_utc": "2026-09-27T08:50:30.470941+00:00",
+    "resource": {
+      "running": 47,
+      "mem_available_gib": 85.49812316894531,
+      "disk_free_gib": 79.28958511352539,
+      "worker_reserved_gib": 197.45876693725586
+    },
+    "warnings": [
+      "resource admission paused; existing workers preserved"
+    ],
+    "host_cpu_priority": {
+      "priority_models": [
+        "M1",
+        "M3"
+      ],
+      "max_priority_physical_cores": 20,
+      "applied_running_workers": 47,
+      "rule": "disjoint physical-core pools; unused priority cores return to other cases"
+    },
+    "formal_first_batch_size": 24,
+    "followup_size": 16,
+    "ssd_case_count": 28,
+    "active_case_count": 60,
+    "excluded_models": [
+      "M2"
+    ]
+  },
+  "native_rows": [
+    {
+      "id": "static-p1-m1-a2-tracea-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72010,
+      "steps": 48,
+      "tokens": 46,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m1-a2-traceb-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72011,
+      "steps": 0,
+      "tokens": 0,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m1-a2-coder-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72012,
+      "steps": 0,
+      "tokens": 0,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m1-a3-tracea-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72013,
+      "steps": 208,
+      "tokens": 206,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m1-a3-traceb-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72014,
+      "steps": null,
+      "tokens": null,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m1-a3-coder-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72015,
+      "steps": 0,
+      "tokens": 0,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m1-a3-thinking-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72016,
+      "steps": 277,
+      "tokens": 590,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m3-a2-tracea-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72017,
+      "steps": 75,
+      "tokens": 73,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m3-a2-traceb-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72018,
+      "steps": 0,
+      "tokens": 0,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m3-a2-coder-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72019,
+      "steps": 0,
+      "tokens": 0,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m3-a3-tracea-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72020,
+      "steps": 278,
+      "tokens": 276,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m3-a3-traceb-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72023,
+      "steps": null,
+      "tokens": null,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m3-a3-coder-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72025,
+      "steps": 0,
+      "tokens": 0,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m3-a3-thinking-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72028,
+      "steps": 688,
+      "tokens": 1579,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m1-a1-tracea-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72031,
+      "steps": 204,
+      "tokens": 202,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m1-a1-traceb-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72032,
+      "steps": null,
+      "tokens": null,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m1-a1-coder-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72034,
+      "steps": 0,
+      "tokens": 0,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m1-a1-thinking-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72035,
+      "steps": 168,
+      "tokens": 950,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m3-a1-tracea-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72037,
+      "steps": 291,
+      "tokens": 303,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m3-a1-traceb-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72039,
+      "steps": 0,
+      "tokens": 0,
+      "native_config": true,
+      "threads": "1"
+    },
+    {
+      "id": "static-p1-m3-a1-coder-b200-off-q4-cpu-native-v1",
+      "state": "running",
+      "worker_state": "running",
+      "reason": null,
+      "pid": 72042,
+      "steps": 0,
+      "tokens": 0,
+      "native_config": true,
+      "threads": "1"
+    }
+  ],
+  "benchmark": {
+    "scope": "non_formal_fixed_core_steps",
+    "utc": "2026-09-27T08:44:50.939366+00:00",
+    "relative_tolerance": 1e-09,
+    "absolute_tolerance": 1e-12,
+    "records": [
+      {
+        "model": "M1",
+        "arch": "A1",
+        "batch": 8,
+        "prompt": 128,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.21206815099999998,
+        "decode_cpu_s": 0.9862334710000007,
+        "cpu_s": 1.1983016220000007,
+        "wall_s": 1.1982539086602628,
+        "rss_kib": 70804,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "57f0bb685f1b8d0a372ad7d848cdf52277701936095d37d48893bef78af720fe"
+      },
+      {
+        "model": "M1",
+        "arch": "A1",
+        "batch": 8,
+        "prompt": 128,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.1563074120000001,
+        "decode_cpu_s": 0.6633330549999998,
+        "cpu_s": 0.8196404669999999,
+        "wall_s": 0.8195868155453354,
+        "rss_kib": 67892,
+        "native_cache_batches": 2754,
+        "native_kv_batches": 0,
+        "science_sha256": "57f0bb685f1b8d0a372ad7d848cdf52277701936095d37d48893bef78af720fe"
+      },
+      {
+        "model": "M1",
+        "arch": "A2",
+        "batch": 8,
+        "prompt": 128,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.2780132289999999,
+        "decode_cpu_s": 3.9557324519999986,
+        "cpu_s": 4.2337456809999985,
+        "wall_s": 4.2337125728372484,
+        "rss_kib": 105184,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "eea7e6ebc6cb080bbc6b26b1191d373a2283e344b58e2b1ce4f03c903599816d"
+      },
+      {
+        "model": "M1",
+        "arch": "A2",
+        "batch": 8,
+        "prompt": 128,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.202505312,
+        "decode_cpu_s": 3.4893438270000003,
+        "cpu_s": 3.6918491390000003,
+        "wall_s": 3.6918129017576575,
+        "rss_kib": 106200,
+        "native_cache_batches": 2754,
+        "native_kv_batches": 0,
+        "science_sha256": "eea7e6ebc6cb080bbc6b26b1191d373a2283e344b58e2b1ce4f03c903599816d"
+      },
+      {
+        "model": "M1",
+        "arch": "A3",
+        "batch": 8,
+        "prompt": 128,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.22032385600000004,
+        "decode_cpu_s": 1.0179352800000003,
+        "cpu_s": 1.2382591360000004,
+        "wall_s": 1.2382007993292063,
+        "rss_kib": 71364,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "b1a93d7a42e30c7b213cafa143d8076a3c13972de36e701efb3c4bbd4a662ee3"
+      },
+      {
+        "model": "M1",
+        "arch": "A3",
+        "batch": 8,
+        "prompt": 128,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.16112719100000006,
+        "decode_cpu_s": 0.6902714100000003,
+        "cpu_s": 0.8513986010000003,
+        "wall_s": 0.851335251936689,
+        "rss_kib": 68268,
+        "native_cache_batches": 2754,
+        "native_kv_batches": 0,
+        "science_sha256": "b1a93d7a42e30c7b213cafa143d8076a3c13972de36e701efb3c4bbd4a662ee3"
+      },
+      {
+        "model": "M3",
+        "arch": "A1",
+        "batch": 8,
+        "prompt": 128,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.17433137999999992,
+        "decode_cpu_s": 0.6665061370000003,
+        "cpu_s": 0.8408375170000002,
+        "wall_s": 0.8407727878075093,
+        "rss_kib": 66060,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "85aae0c5e8cb21c0ba561834edd0ba8825622002f99c1ec2632906628762c1a5"
+      },
+      {
+        "model": "M3",
+        "arch": "A1",
+        "batch": 8,
+        "prompt": 128,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.12185064800000012,
+        "decode_cpu_s": 0.46022123400000003,
+        "cpu_s": 0.5820718820000002,
+        "wall_s": 0.581999114016071,
+        "rss_kib": 64988,
+        "native_cache_batches": 1836,
+        "native_kv_batches": 0,
+        "science_sha256": "85aae0c5e8cb21c0ba561834edd0ba8825622002f99c1ec2632906628762c1a5"
+      },
+      {
+        "model": "M3",
+        "arch": "A2",
+        "batch": 8,
+        "prompt": 128,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.190807964,
+        "decode_cpu_s": 2.4668754740000005,
+        "cpu_s": 2.6576834380000003,
+        "wall_s": 2.6576363511849195,
+        "rss_kib": 90384,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "105eab562092f6146af9d10164904701c638762c5503b4c6c6c5a9404f54004f"
+      },
+      {
+        "model": "M3",
+        "arch": "A2",
+        "batch": 8,
+        "prompt": 128,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.14704714900000004,
+        "decode_cpu_s": 2.1696785139999997,
+        "cpu_s": 2.3167256629999997,
+        "wall_s": 2.3166923683602363,
+        "rss_kib": 91616,
+        "native_cache_batches": 1836,
+        "native_kv_batches": 0,
+        "science_sha256": "105eab562092f6146af9d10164904701c638762c5503b4c6c6c5a9404f54004f"
+      },
+      {
+        "model": "M3",
+        "arch": "A3",
+        "batch": 8,
+        "prompt": 128,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.16979401100000002,
+        "decode_cpu_s": 0.7161906350000002,
+        "cpu_s": 0.8859846460000003,
+        "wall_s": 0.8859208896756172,
+        "rss_kib": 67732,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "0db64695650984b15af86a04e4d2df0474fca69454c477ea48fe0a73d648e615"
+      },
+      {
+        "model": "M3",
+        "arch": "A3",
+        "batch": 8,
+        "prompt": 128,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.13137035099999994,
+        "decode_cpu_s": 0.500870747,
+        "cpu_s": 0.632241098,
+        "wall_s": 0.6321792535018176,
+        "rss_kib": 66816,
+        "native_cache_batches": 1836,
+        "native_kv_batches": 0,
+        "science_sha256": "0db64695650984b15af86a04e4d2df0474fca69454c477ea48fe0a73d648e615"
+      },
+      {
+        "model": "M1",
+        "arch": "A1",
+        "batch": 2,
+        "prompt": 4096,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.38369228199999994,
+        "decode_cpu_s": 0.2705941089999997,
+        "cpu_s": 0.6542863909999996,
+        "wall_s": 0.6542501079384238,
+        "rss_kib": 109416,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "1d7d3d62c413d4d79b57e1cd90e41f7f422f5ae41aeda9859591ddcf0566affe"
+      },
+      {
+        "model": "M1",
+        "arch": "A1",
+        "batch": 2,
+        "prompt": 4096,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.236211972,
+        "decode_cpu_s": 0.20088438399999986,
+        "cpu_s": 0.43709635599999985,
+        "wall_s": 0.4370684998575598,
+        "rss_kib": 84152,
+        "native_cache_batches": 1458,
+        "native_kv_batches": 320,
+        "science_sha256": "1d7d3d62c413d4d79b57e1cd90e41f7f422f5ae41aeda9859591ddcf0566affe"
+      },
+      {
+        "model": "M1",
+        "arch": "A2",
+        "batch": 2,
+        "prompt": 4096,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.9430521169999999,
+        "decode_cpu_s": 1.0549007599999995,
+        "cpu_s": 1.9979528769999995,
+        "wall_s": 1.997927286894992,
+        "rss_kib": 110332,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "826c9d6d551d7beab177812fadad90afb6fe35184730fa91f11f91d339a58d00"
+      },
+      {
+        "model": "M1",
+        "arch": "A2",
+        "batch": 2,
+        "prompt": 4096,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.6022876079999999,
+        "decode_cpu_s": 0.9581345100000003,
+        "cpu_s": 1.5604221180000002,
+        "wall_s": 1.5603966885246336,
+        "rss_kib": 85232,
+        "native_cache_batches": 1776,
+        "native_kv_batches": 0,
+        "science_sha256": "826c9d6d551d7beab177812fadad90afb6fe35184730fa91f11f91d339a58d00"
+      },
+      {
+        "model": "M1",
+        "arch": "A3",
+        "batch": 2,
+        "prompt": 4096,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.39035198000000015,
+        "decode_cpu_s": 0.2566302130000002,
+        "cpu_s": 0.6469821930000004,
+        "wall_s": 0.6469612643122673,
+        "rss_kib": 110292,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "534cf445868b58a80a1898f1013d245e045da63b966df1ed5d658362232e77d7"
+      },
+      {
+        "model": "M1",
+        "arch": "A3",
+        "batch": 2,
+        "prompt": 4096,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.24178019000000006,
+        "decode_cpu_s": 0.193708486,
+        "cpu_s": 0.4354886760000001,
+        "wall_s": 0.4354471529368311,
+        "rss_kib": 85508,
+        "native_cache_batches": 1294,
+        "native_kv_batches": 320,
+        "science_sha256": "534cf445868b58a80a1898f1013d245e045da63b966df1ed5d658362232e77d7"
+      },
+      {
+        "model": "M3",
+        "arch": "A1",
+        "batch": 2,
+        "prompt": 4096,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.284480284,
+        "decode_cpu_s": 0.19803780999999998,
+        "cpu_s": 0.482518094,
+        "wall_s": 0.4824842147063464,
+        "rss_kib": 90992,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "cf4782a1f32710e0f662bc3533249f907af8c8eadee98fb405a4ce87e5d2f6fc"
+      },
+      {
+        "model": "M3",
+        "arch": "A1",
+        "batch": 2,
+        "prompt": 4096,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.19705228500000005,
+        "decode_cpu_s": 0.14606843599999952,
+        "cpu_s": 0.3431207209999996,
+        "wall_s": 0.34308204683475196,
+        "rss_kib": 75156,
+        "native_cache_batches": 972,
+        "native_kv_batches": 224,
+        "science_sha256": "cf4782a1f32710e0f662bc3533249f907af8c8eadee98fb405a4ce87e5d2f6fc"
+      },
+      {
+        "model": "M3",
+        "arch": "A2",
+        "batch": 2,
+        "prompt": 4096,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.9874999800000002,
+        "decode_cpu_s": 0.8583962990000003,
+        "cpu_s": 1.8458962790000004,
+        "wall_s": 1.845866246148944,
+        "rss_kib": 90736,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "d3315ce954a1fde07cfcf9852e441faf7b1acc2d468db45b1088ddbcfd8cbf8d"
+      },
+      {
+        "model": "M3",
+        "arch": "A2",
+        "batch": 2,
+        "prompt": 4096,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.6958645149999998,
+        "decode_cpu_s": 0.8056221559999994,
+        "cpu_s": 1.5014866709999992,
+        "wall_s": 1.5014500999823213,
+        "rss_kib": 81620,
+        "native_cache_batches": 1386,
+        "native_kv_batches": 0,
+        "science_sha256": "d3315ce954a1fde07cfcf9852e441faf7b1acc2d468db45b1088ddbcfd8cbf8d"
+      },
+      {
+        "model": "M3",
+        "arch": "A3",
+        "batch": 2,
+        "prompt": 4096,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.28970769400000007,
+        "decode_cpu_s": 0.19271375600000007,
+        "cpu_s": 0.48242145000000014,
+        "wall_s": 0.4823959218338132,
+        "rss_kib": 90736,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "c674fadc2384622b1aca363a0244d3ed03a9cd10f31b9a1d83a6e5d93fd45435"
+      },
+      {
+        "model": "M3",
+        "arch": "A3",
+        "batch": 2,
+        "prompt": 4096,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.20573002499999982,
+        "decode_cpu_s": 0.1526975180000001,
+        "cpu_s": 0.3584275429999999,
+        "wall_s": 0.3583910029847175,
+        "rss_kib": 76096,
+        "native_cache_batches": 854,
+        "native_kv_batches": 224,
+        "science_sha256": "c674fadc2384622b1aca363a0244d3ed03a9cd10f31b9a1d83a6e5d93fd45435"
+      },
+      {
+        "model": "M1",
+        "arch": "A1",
+        "batch": 8,
+        "prompt": 1024,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.40789309900000004,
+        "decode_cpu_s": 3.9522448840000006,
+        "cpu_s": 4.360137983000001,
+        "wall_s": 4.359935462940484,
+        "rss_kib": 109424,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "5718f1448f5ff9f97523f237a11d7325a840878135e368028f4304b4893c8f70"
+      },
+      {
+        "model": "M1",
+        "arch": "A1",
+        "batch": 8,
+        "prompt": 1024,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.2600490230000001,
+        "decode_cpu_s": 2.6885451220000003,
+        "cpu_s": 2.948594145000001,
+        "wall_s": 2.9483457352034748,
+        "rss_kib": 86800,
+        "native_cache_batches": 10530,
+        "native_kv_batches": 10080,
+        "science_sha256": "5718f1448f5ff9f97523f237a11d7325a840878135e368028f4304b4893c8f70"
+      },
+      {
+        "model": "M1",
+        "arch": "A2",
+        "batch": 8,
+        "prompt": 1024,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.9740234890000001,
+        "decode_cpu_s": 14.877592648999993,
+        "cpu_s": 15.851616137999994,
+        "wall_s": 15.851535112829879,
+        "rss_kib": 118200,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "94d37f84136320f2c86e4a94989c61f4d1a6d397f71527c6745150ce1e2fe124"
+      },
+      {
+        "model": "M1",
+        "arch": "A2",
+        "batch": 8,
+        "prompt": 1024,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.6254245199999999,
+        "decode_cpu_s": 12.897990629999999,
+        "cpu_s": 13.52341515,
+        "wall_s": 13.52328871213831,
+        "rss_kib": 118816,
+        "native_cache_batches": 11016,
+        "native_kv_batches": 0,
+        "science_sha256": "37606212f74f378cd487b4eaff3c1db42d44a71f0765c89900586c46fc361001"
+      },
+      {
+        "model": "M1",
+        "arch": "A3",
+        "batch": 8,
+        "prompt": 1024,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.419373303,
+        "decode_cpu_s": 4.0667291349999966,
+        "cpu_s": 4.486102437999996,
+        "wall_s": 4.485968970693648,
+        "rss_kib": 110568,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "20891d9cd9a9aa258268f5b0ab1c643cc2370b4a5e87abad97128dcf179d5039"
+      },
+      {
+        "model": "M1",
+        "arch": "A3",
+        "batch": 8,
+        "prompt": 1024,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.2633627810000001,
+        "decode_cpu_s": 2.8439104250000007,
+        "cpu_s": 3.107273206000001,
+        "wall_s": 3.107053355081007,
+        "rss_kib": 87260,
+        "native_cache_batches": 10530,
+        "native_kv_batches": 10080,
+        "science_sha256": "20891d9cd9a9aa258268f5b0ab1c643cc2370b4a5e87abad97128dcf179d5039"
+      },
+      {
+        "model": "M3",
+        "arch": "A1",
+        "batch": 8,
+        "prompt": 1024,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.30336968600000014,
+        "decode_cpu_s": 2.774100092999999,
+        "cpu_s": 3.0774697789999994,
+        "wall_s": 3.0773128420114517,
+        "rss_kib": 90260,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "446572eb8642e80488f873d2bfa4aa8a5a385ed11258b0fa87baca3893253d20"
+      },
+      {
+        "model": "M3",
+        "arch": "A1",
+        "batch": 8,
+        "prompt": 1024,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.211956131,
+        "decode_cpu_s": 1.8920106609999998,
+        "cpu_s": 2.103966792,
+        "wall_s": 2.103757672943175,
+        "rss_kib": 76452,
+        "native_cache_batches": 7020,
+        "native_kv_batches": 7056,
+        "science_sha256": "446572eb8642e80488f873d2bfa4aa8a5a385ed11258b0fa87baca3893253d20"
+      },
+      {
+        "model": "M3",
+        "arch": "A2",
+        "batch": 8,
+        "prompt": 1024,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 1.0206900399999999,
+        "decode_cpu_s": 8.594055056,
+        "cpu_s": 9.614745095999998,
+        "wall_s": 9.614750164328143,
+        "rss_kib": 109464,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "96ce5ffc6d1f5dbb9c64dc0a14a3ba10c754830e4ac7e400b6c0f81ce3694136"
+      },
+      {
+        "model": "M3",
+        "arch": "A2",
+        "batch": 8,
+        "prompt": 1024,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.747279153,
+        "decode_cpu_s": 7.467164666000007,
+        "cpu_s": 8.214443819000007,
+        "wall_s": 8.21431694063358,
+        "rss_kib": 110640,
+        "native_cache_batches": 7560,
+        "native_kv_batches": 0,
+        "science_sha256": "96ce5ffc6d1f5dbb9c64dc0a14a3ba10c754830e4ac7e400b6c0f81ce3694136"
+      },
+      {
+        "model": "M3",
+        "arch": "A3",
+        "batch": 8,
+        "prompt": 1024,
+        "rep": 0,
+        "mode": "reference",
+        "prefill_cpu_s": 0.308775877,
+        "decode_cpu_s": 2.9217102799999974,
+        "cpu_s": 3.230486156999998,
+        "wall_s": 3.2303661585319787,
+        "rss_kib": 90900,
+        "native_cache_batches": 0,
+        "native_kv_batches": 0,
+        "science_sha256": "b8efc8d649c341b62bbde85bee35ee8dde68a8d3998fedddd393055bf1f98ce1"
+      },
+      {
+        "model": "M3",
+        "arch": "A3",
+        "batch": 8,
+        "prompt": 1024,
+        "rep": 0,
+        "mode": "native",
+        "prefill_cpu_s": 0.21957266099999995,
+        "decode_cpu_s": 2.0453818319999995,
+        "cpu_s": 2.2649544929999994,
+        "wall_s": 2.2647405872121453,
+        "rss_kib": 77592,
+        "native_cache_batches": 7020,
+        "native_kv_batches": 7056,
+        "science_sha256": "b8efc8d649c341b62bbde85bee35ee8dde68a8d3998fedddd393055bf1f98ce1"
+      },
+      {
+        "model": "M1",
+        "arch": "A1",
+        "mode": "reference",
+        "scope": "validation_four_complete_official_requests_not_formal_result",
+        "native": false,
+        "case_id": "static-p1-m1-a1-tracea-b200-off-q4",
+        "requests": 4,
+        "output_tokens": 1202,
+        "input_tokens": 18271,
+        "cpu_s": 34.967417489999995,
+        "wall_s": 34.96868689311668,
+        "rss_kib": 364164,
+        "science_sha256": "e8a2763cf9016219ef56dba1245b91aa764d78ad7b17919d0aa3368c9f3bc718",
+        "cpu_paths": [
+          {
+            "rank": 0,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 1,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 2,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 3,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 4,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 5,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 6,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 7,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          }
+        ]
+      },
+      {
+        "model": "M1",
+        "arch": "A1",
+        "mode": "native",
+        "scope": "validation_four_complete_official_requests_not_formal_result",
+        "native": true,
+        "case_id": "static-p1-m1-a1-tracea-b200-off-q4",
+        "requests": 4,
+        "output_tokens": 1202,
+        "input_tokens": 18271,
+        "cpu_s": 26.775248002,
+        "wall_s": 26.77578095998615,
+        "rss_kib": 364176,
+        "science_sha256": "e8a2763cf9016219ef56dba1245b91aa764d78ad7b17919d0aa3368c9f3bc718",
+        "cpu_paths": [
+          {
+            "rank": 0,
+            "cache_batches": 31025,
+            "kv_batches": 2970,
+            "native": true
+          },
+          {
+            "rank": 1,
+            "cache_batches": 31025,
+            "kv_batches": 2970,
+            "native": true
+          },
+          {
+            "rank": 2,
+            "cache_batches": 4490,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 3,
+            "cache_batches": 4490,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 4,
+            "cache_batches": 31652,
+            "kv_batches": 5410,
+            "native": true
+          },
+          {
+            "rank": 5,
+            "cache_batches": 31652,
+            "kv_batches": 5410,
+            "native": true
+          },
+          {
+            "rank": 6,
+            "cache_batches": 3269,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 7,
+            "cache_batches": 3269,
+            "kv_batches": 0,
+            "native": true
+          }
+        ]
+      },
+      {
+        "model": "M1",
+        "arch": "A2",
+        "mode": "reference",
+        "scope": "validation_four_complete_official_requests_not_formal_result",
+        "native": false,
+        "case_id": "static-p1-m1-a2-tracea-b200-off-q4",
+        "requests": 4,
+        "output_tokens": 1202,
+        "input_tokens": 18271,
+        "cpu_s": 89.862580443,
+        "wall_s": 89.86497584008612,
+        "rss_kib": 364060,
+        "science_sha256": "de265e6d57d0007a0731e2f353ffb4bc41cdfc57ada66579df99ab774ff0ad9d",
+        "cpu_paths": [
+          {
+            "rank": 0,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 1,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 2,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 3,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 4,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 5,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 6,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 7,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          }
+        ]
+      },
+      {
+        "model": "M1",
+        "arch": "A2",
+        "mode": "native",
+        "scope": "validation_four_complete_official_requests_not_formal_result",
+        "native": true,
+        "case_id": "static-p1-m1-a2-tracea-b200-off-q4",
+        "requests": 4,
+        "output_tokens": 1202,
+        "input_tokens": 18271,
+        "cpu_s": 81.57355481,
+        "wall_s": 81.58438347815536,
+        "rss_kib": 364028,
+        "science_sha256": "fd3614a568f88dff3959793d3898ad29073080910ee41dfd754ef77ac4e81b97",
+        "cpu_paths": [
+          {
+            "rank": 0,
+            "cache_batches": 23471,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 1,
+            "cache_batches": 23471,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 2,
+            "cache_batches": 3423,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 3,
+            "cache_batches": 3423,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 4,
+            "cache_batches": 24529,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 5,
+            "cache_batches": 24529,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 6,
+            "cache_batches": 2474,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 7,
+            "cache_batches": 2474,
+            "kv_batches": 0,
+            "native": true
+          }
+        ]
+      },
+      {
+        "model": "M1",
+        "arch": "A3",
+        "mode": "reference",
+        "scope": "validation_four_complete_official_requests_not_formal_result",
+        "native": false,
+        "case_id": "static-p1-m1-a3-tracea-b200-off-q4",
+        "requests": 4,
+        "output_tokens": 1202,
+        "input_tokens": 18271,
+        "cpu_s": 34.143657064,
+        "wall_s": 34.14448231714778,
+        "rss_kib": 363684,
+        "science_sha256": "5890cec90fc60749e791723c33325b7b7b2428172bdbe279671debdc068741a7",
+        "cpu_paths": [
+          {
+            "rank": 0,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 1,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 2,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 3,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 4,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 5,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 6,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 7,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          }
+        ]
+      },
+      {
+        "model": "M1",
+        "arch": "A3",
+        "mode": "native",
+        "scope": "validation_four_complete_official_requests_not_formal_result",
+        "native": true,
+        "case_id": "static-p1-m1-a3-tracea-b200-off-q4",
+        "requests": 4,
+        "output_tokens": 1202,
+        "input_tokens": 18271,
+        "cpu_s": 26.447262674,
+        "wall_s": 26.448018580907956,
+        "rss_kib": 364100,
+        "science_sha256": "5890cec90fc60749e791723c33325b7b7b2428172bdbe279671debdc068741a7",
+        "cpu_paths": [
+          {
+            "rank": 0,
+            "cache_batches": 23471,
+            "kv_batches": 2970,
+            "native": true
+          },
+          {
+            "rank": 1,
+            "cache_batches": 23471,
+            "kv_batches": 2970,
+            "native": true
+          },
+          {
+            "rank": 2,
+            "cache_batches": 3423,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 3,
+            "cache_batches": 3423,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 4,
+            "cache_batches": 24049,
+            "kv_batches": 5410,
+            "native": true
+          },
+          {
+            "rank": 5,
+            "cache_batches": 24049,
+            "kv_batches": 5410,
+            "native": true
+          },
+          {
+            "rank": 6,
+            "cache_batches": 2474,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 7,
+            "cache_batches": 2474,
+            "kv_batches": 0,
+            "native": true
+          }
+        ]
+      },
+      {
+        "model": "M3",
+        "arch": "A1",
+        "mode": "reference",
+        "scope": "validation_four_complete_official_requests_not_formal_result",
+        "native": false,
+        "case_id": "static-p1-m3-a1-tracea-b200-off-q4",
+        "requests": 4,
+        "output_tokens": 1202,
+        "input_tokens": 18271,
+        "cpu_s": 25.91861004,
+        "wall_s": 25.9194661679212,
+        "rss_kib": 363856,
+        "science_sha256": "cd0463cb6d5fc28cde27dd1a4e7c1d8c45cc5c51407d72f76fda24bcbdc7e275",
+        "cpu_paths": [
+          {
+            "rank": 0,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 1,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 2,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 3,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 4,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 5,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 6,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 7,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          }
+        ]
+      },
+      {
+        "model": "M3",
+        "arch": "A1",
+        "mode": "native",
+        "scope": "validation_four_complete_official_requests_not_formal_result",
+        "native": true,
+        "case_id": "static-p1-m3-a1-tracea-b200-off-q4",
+        "requests": 4,
+        "output_tokens": 1202,
+        "input_tokens": 18271,
+        "cpu_s": 19.645580652,
+        "wall_s": 19.646142722805962,
+        "rss_kib": 363964,
+        "science_sha256": "cd0463cb6d5fc28cde27dd1a4e7c1d8c45cc5c51407d72f76fda24bcbdc7e275",
+        "cpu_paths": [
+          {
+            "rank": 0,
+            "cache_batches": 20904,
+            "kv_batches": 2079,
+            "native": true
+          },
+          {
+            "rank": 1,
+            "cache_batches": 20904,
+            "kv_batches": 2079,
+            "native": true
+          },
+          {
+            "rank": 2,
+            "cache_batches": 3008,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 3,
+            "cache_batches": 3008,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 4,
+            "cache_batches": 21293,
+            "kv_batches": 3787,
+            "native": true
+          },
+          {
+            "rank": 5,
+            "cache_batches": 21293,
+            "kv_batches": 3787,
+            "native": true
+          },
+          {
+            "rank": 6,
+            "cache_batches": 2204,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 7,
+            "cache_batches": 2204,
+            "kv_batches": 0,
+            "native": true
+          }
+        ]
+      },
+      {
+        "model": "M3",
+        "arch": "A2",
+        "mode": "reference",
+        "scope": "validation_four_complete_official_requests_not_formal_result",
+        "native": false,
+        "case_id": "static-p1-m3-a2-tracea-b200-off-q4",
+        "requests": 4,
+        "output_tokens": 1202,
+        "input_tokens": 18271,
+        "cpu_s": 68.161757912,
+        "wall_s": 68.16358898207545,
+        "rss_kib": 364068,
+        "science_sha256": "f952040d84dea94c3fe624483647417537f8549839c15e3da965a06d9b994408",
+        "cpu_paths": [
+          {
+            "rank": 0,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 1,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 2,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 3,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 4,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 5,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 6,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 7,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          }
+        ]
+      },
+      {
+        "model": "M3",
+        "arch": "A2",
+        "mode": "native",
+        "scope": "validation_four_complete_official_requests_not_formal_result",
+        "native": true,
+        "case_id": "static-p1-m3-a2-tracea-b200-off-q4",
+        "requests": 4,
+        "output_tokens": 1202,
+        "input_tokens": 18271,
+        "cpu_s": 60.625606307,
+        "wall_s": 60.63612971501425,
+        "rss_kib": 363624,
+        "science_sha256": "9b3b77fb52a47e222844a2145c90ac89b2afdad06699116bd02db5ad23697257",
+        "cpu_paths": [
+          {
+            "rank": 0,
+            "cache_batches": 15971,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 1,
+            "cache_batches": 15971,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 2,
+            "cache_batches": 2326,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 3,
+            "cache_batches": 2326,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 4,
+            "cache_batches": 16894,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 5,
+            "cache_batches": 16894,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 6,
+            "cache_batches": 1685,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 7,
+            "cache_batches": 1685,
+            "kv_batches": 0,
+            "native": true
+          }
+        ]
+      },
+      {
+        "model": "M3",
+        "arch": "A3",
+        "mode": "reference",
+        "scope": "validation_four_complete_official_requests_not_formal_result",
+        "native": false,
+        "case_id": "static-p1-m3-a3-tracea-b200-off-q4",
+        "requests": 4,
+        "output_tokens": 1202,
+        "input_tokens": 18271,
+        "cpu_s": 25.527928919999997,
+        "wall_s": 25.528796914964914,
+        "rss_kib": 363680,
+        "science_sha256": "15d1ee72b7fccf2f6e8fac9ded500014f1ac639ed58635744563004c3af04a1a",
+        "cpu_paths": [
+          {
+            "rank": 0,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 1,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 2,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 3,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 4,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 5,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 6,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          },
+          {
+            "rank": 7,
+            "cache_batches": 0,
+            "kv_batches": 0,
+            "native": false
+          }
+        ]
+      },
+      {
+        "model": "M3",
+        "arch": "A3",
+        "mode": "native",
+        "scope": "validation_four_complete_official_requests_not_formal_result",
+        "native": true,
+        "case_id": "static-p1-m3-a3-tracea-b200-off-q4",
+        "requests": 4,
+        "output_tokens": 1202,
+        "input_tokens": 18271,
+        "cpu_s": 19.989539463,
+        "wall_s": 19.99017687398009,
+        "rss_kib": 363996,
+        "science_sha256": "15d1ee72b7fccf2f6e8fac9ded500014f1ac639ed58635744563004c3af04a1a",
+        "cpu_paths": [
+          {
+            "rank": 0,
+            "cache_batches": 15971,
+            "kv_batches": 2079,
+            "native": true
+          },
+          {
+            "rank": 1,
+            "cache_batches": 15971,
+            "kv_batches": 2079,
+            "native": true
+          },
+          {
+            "rank": 2,
+            "cache_batches": 2326,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 3,
+            "cache_batches": 2326,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 4,
+            "cache_batches": 16364,
+            "kv_batches": 3787,
+            "native": true
+          },
+          {
+            "rank": 5,
+            "cache_batches": 16364,
+            "kv_batches": 3787,
+            "native": true
+          },
+          {
+            "rank": 6,
+            "cache_batches": 1685,
+            "kv_batches": 0,
+            "native": true
+          },
+          {
+            "rank": 7,
+            "cache_batches": 1685,
+            "kv_batches": 0,
+            "native": true
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "production_affinities_restored": 48
+  },
+  "build": {
+    "binary": "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/76ad286f42b6fb27a80105d2521a89c75df63c22/tokensim-hbf/TokenSim/hardware/_cpu_kernels.cpython-310-x86_64-linux-gnu.so",
+    "binary_sha256": "b52afe4fe0bae27f5eae38882a6204efaa14117ba7412e5b16673249f13018a9",
+    "source_sha256": "a16d31a88abdf98ad64cabcb1f98801c124ccf1de8b98fc1b187dc08a1ead725",
+    "python": "3.10.12",
+    "command": [
+      "x86_64-linux-gnu-gcc",
+      "-O3",
+      "-shared",
+      "-fPIC",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/usr/include/python3.10",
+      "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/76ad286f42b6fb27a80105d2521a89c75df63c22/tokensim-hbf/TokenSim/hardware/_cpu_kernels.c",
+      "-o",
+      "/home/kyb/HBFidea/campaigns/hbf_p1_static_v1/releases/76ad286f42b6fb27a80105d2521a89c75df63c22/tokensim-hbf/TokenSim/hardware/_cpu_kernels.cpython-310-x86_64-linux-gnu.so"
+    ]
+  }
+}

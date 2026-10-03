@@ -1,0 +1,18 @@
+{
+  "source_sha256": "7a76bebae5db3f95670614b72e8e31dbdd25c54fb768b8353cfb5c01e233ec2f",
+  "binary_sha256": "b7511284d462e8c06bb0db3a1b5193bc01d026574a0bba831da0e52b82aba755",
+  "python": "3.12.10",
+  "command": [
+    "g++",
+    "-std=c++17",
+    "-O3",
+    "-shared",
+    "-fPIC",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-I/home/kyb/.pyenv/versions/3.12.10/include/python3.12",
+    "/home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/hardware/_wave_executor.cpp",
+    "-o",
+    "/home/kyb/HBFidea/manager/code/tokensim-hbf/TokenSim/hardware/_wave_executor.cpython-312-x86_64-linux-gnu.so.build-322674"
+  ]
+}

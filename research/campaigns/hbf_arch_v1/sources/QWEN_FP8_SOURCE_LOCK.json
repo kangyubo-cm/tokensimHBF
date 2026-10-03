@@ -1,0 +1,48 @@
+{
+  "source": "Official Hugging Face public model repositories; pinned files semantically equal to local cached config/index, which were serialized differently",
+  "models": [
+    {
+      "model_id": "M1",
+      "repository": "Qwen/Qwen3.5-35B-A3B-FP8",
+      "revision": "9d1823d2dee688a6b25e77009dc727688c44936e",
+      "files": [
+        {
+          "file": "config.json",
+          "remote_sha256": "236c373b0682a4f40c2fa49ef8e5f722a87a8dbfe265286b6d5260b23d7cb229",
+          "cached_sha256": "ec3a72a2bb6210ba68d5d4e513f516def19cb79283411dca9dbd2211916ce720",
+          "semantic_equal": true,
+          "differing_top_keys": []
+        },
+        {
+          "file": "model.safetensors.index.json",
+          "remote_sha256": "b009f7a49c442fce959a2ff6fee41c69248879b90d7ff5636ec6d2068ac4876d",
+          "cached_sha256": "f92cc3d3a875af1377b94976749a5aea72b9a43ff933911c4af2181ccd14e5d9",
+          "semantic_equal": true,
+          "differing_top_keys": []
+        }
+      ]
+    },
+    {
+      "model_id": "M2",
+      "repository": "Qwen/Qwen3.5-397B-A17B-FP8",
+      "revision": "ea5b4f81096f3901c91dea97f81324302495781d",
+      "files": [
+        {
+          "file": "config.json",
+          "remote_sha256": "9a142fc6c2d67703255ce6120ee04c4c720ec58dba6ae44bebb29c4a2d6e5db8",
+          "cached_sha256": "ffb91ffc3d4223503359b86fcd200f6f39859045c98b55e3067f5791817d9052",
+          "semantic_equal": true,
+          "differing_top_keys": []
+        },
+        {
+          "file": "model.safetensors.index.json",
+          "remote_sha256": "5a0489df2921265612613cd9b212842d2ba3af693eac1cf33d35f04fb9c15a9e",
+          "cached_sha256": "e4abd74eaf2011df705c09c802537c5a2b4c6bcdd1906b26ef98a369c2a97b4f",
+          "semantic_equal": true,
+          "differing_top_keys": []
+        }
+      ]
+    }
+  ],
+  "scope": "Source identity only; text-only TP runtime precision ledger reviewed separately"
+}

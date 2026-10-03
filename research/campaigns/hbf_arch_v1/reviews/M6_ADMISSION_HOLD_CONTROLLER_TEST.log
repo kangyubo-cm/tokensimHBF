@@ -1,0 +1,6 @@
+test_exact_admission_hold_preserves_running_and_prioritizes_p2_before_p3 (research.hbf_campaign.tests.test_queue.QueueTests.test_exact_admission_hold_preserves_running_and_prioritizes_p2_before_p3) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+OK

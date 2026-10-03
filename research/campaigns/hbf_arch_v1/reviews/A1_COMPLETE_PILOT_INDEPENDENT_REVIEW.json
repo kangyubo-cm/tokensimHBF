@@ -1,0 +1,32 @@
+{
+  "status": "accepted_complete_original_functional_pilot",
+  "code_commit": "fa2a0dceef29c4a7a31cd2c47597aa3818231e40",
+  "plan_original_row": 46,
+  "input_tokens": 68,
+  "output_tokens": 10,
+  "steps": 10,
+  "ranks": 8,
+  "resource_kinds": [
+    "critical_path",
+    "hbm_array",
+    "hbm_cache",
+    "pcie5_read",
+    "pcie5_x16_upstream",
+    "ssd_controller_ops",
+    "ssd_media_bus"
+  ],
+  "capacity_rows_checked": 0,
+  "source_row_with_newline_sha256": "6275cc2974d492b1c24bf48c07d1117a7f7f143cb6c2717b8886830b506839a1",
+  "output_dir": "/home/kyb/HBFidea/session2/tmp/a1_m8_row46_fa2_output",
+  "checks": [
+    "complete original row including newline matches plan row46",
+    "10 steps and exactly10 outputs, causal request times",
+    "8 rank SSD/controller/PCIe/HBM resource coverage, no HBF resource kinds",
+    "session_check valid and terminal succeeded"
+  ],
+  "scope": "A1 finite HBM/PCIe/SSD functional execution only; no target accuracy claim",
+  "next": "metadata-only SSD capability ID correction may reuse this numeric evidence without rerun",
+  "capacity_snapshot_stacks_checked": 32,
+  "maximum_near_peak_bytes_per_drive": 17243926528,
+  "capacity_bytes_per_drive": 48318382080
+}

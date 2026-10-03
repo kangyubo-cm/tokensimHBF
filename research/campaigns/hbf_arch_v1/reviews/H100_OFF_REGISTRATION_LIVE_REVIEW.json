@@ -1,0 +1,20 @@
+{
+  "status": "verified_H100off128_registered_and_controller_handoff",
+  "checked_epoch_s": 1790325567.9179254,
+  "registry_sha256": "582b03ad4ba690e7e10c8c63e812cfd68c79c176a4660effad9b29c699b6c3e8",
+  "batch_count": 14,
+  "controller_pid": 520164,
+  "controller_start_ticks": 113356633,
+  "controller_code": "5708ce080d2b319aa7a23573e2dee62574d4e151",
+  "prior_workers_preserved": 50,
+  "H100off_counts": {
+    "pending": 128
+  },
+  "inventory_raw_sha256": "dab5915565bbd2ca7bb6b23b002b15554aaef55dcf9b5b7a433c2742a5b24151",
+  "worker_signals_sent": false,
+  "resource": {
+    "rss_bytes": 144110649344,
+    "committed_bytes_total": 184599859200,
+    "memory_available_bytes": 100579053568
+  }
+}

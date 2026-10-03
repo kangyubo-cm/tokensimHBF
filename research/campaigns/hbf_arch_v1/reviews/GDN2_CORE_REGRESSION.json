@@ -1,0 +1,21 @@
+{
+  "reviewer": "manager",
+  "integrated_commit": "2de333bda753727f2faf75846d8c4d9068b1a949",
+  "source_commits": [
+    "7fa79d235d1ce91ddf68bc8984cee0b2e18e94c8",
+    "789b378512cd57b174a4d2777e038778fa8f7b18"
+  ],
+  "command": [
+    "/home/kyb/HBFidea/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "exit_code": 1,
+  "log": "GDN2_CORE_REGRESSION.log",
+  "scope": "core unit regressions after allocator, model/weight, analytical work changes; not HBF formal validation",
+  "at": "2026-09-24T16:12:50.075213+00:00"
+}

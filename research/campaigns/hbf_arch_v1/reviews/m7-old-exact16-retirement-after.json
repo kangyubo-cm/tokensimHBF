@@ -1,0 +1,530 @@
+{
+  "captured_epoch_s": 1790319071.9501264,
+  "registry_sha256": "b4b7a20d2d2d741e578a74c096f9c55aee63c7e06f70758f13dc2f062a4d636f",
+  "dispatcher_pid_before_after": [
+    10242,
+    10242
+  ],
+  "old_hold_sha256": "d9e9d7f0b3513cd5efde7844cb2f3bfe8e8039ec7b14bb454594bb07e955bdde",
+  "post_retirement_hold_sha256": "3f1f2393ae3ddcdd69977e92b6b9933e68b310cedbcb0bc60217a0bace8ef68a",
+  "old_exact16_retired": [
+    {
+      "run_key": "033ee099b7a678ae0e3152f3c9ee61ad98ed9bac06f36ce72b696a5e6e0cd918",
+      "case_id": "b200-off-p3-m7-a3-traceb-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    },
+    {
+      "run_key": "184595165a0faa5326e952a3af8c5e2694a91cdb28a3b0f54a53ac6250978f28",
+      "case_id": "b200-off-p3-m7-a3-tracea-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    },
+    {
+      "run_key": "4f57cd0645bc6dfef0a1c815e89a85d4430da014d7fb23d266cdecb46e66065a",
+      "case_id": "b200-off-p3-m7-a0-traceb-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    },
+    {
+      "run_key": "6d44fff0896b52814ccdf7452d2800c63a010af2f6176755265a025e25bf6c2a",
+      "case_id": "b200-off-p3-m7-a3-thinking-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    },
+    {
+      "run_key": "8b2678513a9672d36661402055fec06564acb7399ae302d68a3672e678be453d",
+      "case_id": "b200-off-p3-m7-a1-coder-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    },
+    {
+      "run_key": "911df92464307344f0a5aa431b518307f79222b10db22673993cfd3e7e5a8994",
+      "case_id": "b200-off-p3-m7-a1-thinking-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    },
+    {
+      "run_key": "977a0457dca299b783616647338be334051f431bc312fc448a7397fb174b9078",
+      "case_id": "b200-off-p3-m7-a0-thinking-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    },
+    {
+      "run_key": "af76247206f078a1866eca40a17d1fde00ac2ae36e8a36d0e9997e690263eb41",
+      "case_id": "b200-off-p3-m7-a2-traceb-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    },
+    {
+      "run_key": "b44e7bd8f6fa476c1b0c891cb21910a718fa65a7002e1bb4402caa8c8be3ef0f",
+      "case_id": "b200-off-p3-m7-a3-coder-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    },
+    {
+      "run_key": "b6ac3ae062a24a88e3539be363ca45e7e911e786149504f2d5f761421f9ee521",
+      "case_id": "b200-off-p3-m7-a0-coder-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    },
+    {
+      "run_key": "c570d4a8a0a5208347e519b184ad8a0a52087aa1678cc5f42f2b329b43e21bb1",
+      "case_id": "b200-off-p3-m7-a2-coder-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    },
+    {
+      "run_key": "c737dd1ad4ee8e808c84cefd758830a74ade9df46e8ea6950b1b917e7920ec22",
+      "case_id": "b200-off-p3-m7-a1-traceb-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    },
+    {
+      "run_key": "d1e17f225a40cb25560c27cdaf1b5221d15b0ec504c4ee485ceef9943e3dbe1b",
+      "case_id": "b200-off-p3-m7-a2-tracea-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    },
+    {
+      "run_key": "d4db5371d303adbb26f5a29fb518e5d84702480b0f8d2d391e67734b546404d0",
+      "case_id": "b200-off-p3-m7-a1-tracea-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    },
+    {
+      "run_key": "f4eceef94f8cb0ab64193b5b3eb247e6afd04d27161a3788c700577a863ed36e",
+      "case_id": "b200-off-p3-m7-a0-tracea-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    },
+    {
+      "run_key": "f69c33750f17400fe22b2de9a97ba051dd6b24d77e4371296e573cb884b477e2",
+      "case_id": "b200-off-p3-m7-a2-thinking-q4",
+      "state": "superseded_unstarted",
+      "attempt": 0,
+      "pid": null,
+      "pid_start_ticks": null,
+      "uid": null,
+      "output_dir": null,
+      "reason": "replaced by approved M7 per-internal-bin INT4 fix 540f670"
+    }
+  ],
+  "new_approved16": [
+    {
+      "run_key": "2db969f65a7b311baad88f667e49148ba1c4bee7d88d3c100df11ea9c87daa51",
+      "case_id": "b200-off-p3-m7-a0-tracea-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "f64a289463a2f7aded7beb5b33ca1a84d3215d220902337168f037b5405b3212",
+      "case_id": "b200-off-p3-m7-a1-tracea-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "8a8e860314057802098581deadda8d5cfafb5a9834c978d3fa10be52ec975c6b",
+      "case_id": "b200-off-p3-m7-a2-tracea-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "045071423c1a4af1a8d04dace0199ef2ba0dda0e950bba0f183dbd6545a7907d",
+      "case_id": "b200-off-p3-m7-a3-tracea-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "468005265bdb9284fc00bf02e7dec8c9c36dab8127d59ca36a8be158fed151b2",
+      "case_id": "b200-off-p3-m7-a0-thinking-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "91897a9ebc68a4f454ec27127dbe01b78905f15d630b0abc1aca83fe54ad4aa9",
+      "case_id": "b200-off-p3-m7-a1-thinking-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "6531c22569f521047a4758d24e3dbc8ebdac580d23becf3aca3066c371824e35",
+      "case_id": "b200-off-p3-m7-a2-thinking-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "58d762d220909cbd89b360ae0ff5816737cd3fdb476136a3a96e6d552acfa53a",
+      "case_id": "b200-off-p3-m7-a3-thinking-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "4d697a690e3c92c28b4eb1700bd7ae83b9bfab28c6263a9e3967ebc301d02128",
+      "case_id": "b200-off-p3-m7-a0-coder-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "06540561b7fc22424522cededefe1aa674478cb14a18d806767e251d0e1a8057",
+      "case_id": "b200-off-p3-m7-a1-coder-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "2105c6e3e4f3779cc3c40735ef0404277ce801ee6f2949bf8e26af01db14a1ed",
+      "case_id": "b200-off-p3-m7-a2-coder-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "db8ae3205a8515aa552ac6b5c7f2a03b5314a9e6182966a75db61a4f7ede22e8",
+      "case_id": "b200-off-p3-m7-a3-coder-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "2ff3e050f827b9c56d53447690a3cc93be050b7bb5b8da131f2ad5fb2e697355",
+      "case_id": "b200-off-p3-m7-a0-traceb-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "26cc671fd68d2189212370f6b30a00678713336a1e5003848576644a26a3e433",
+      "case_id": "b200-off-p3-m7-a1-traceb-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "78d080565b590322566563356f860d36d886bd7ce330a1bd55fb27a7c5617bb2",
+      "case_id": "b200-off-p3-m7-a2-traceb-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    },
+    {
+      "run_key": "f440602ab146b342f1eb152784ad2716bb20631470d952f71b77c541cb1af54d",
+      "case_id": "b200-off-p3-m7-a3-traceb-q4",
+      "state": "pending",
+      "attempt": 0,
+      "pid": null,
+      "output_dir": null
+    }
+  ],
+  "old_running_before": 40,
+  "old_running_identity_or_natural_terminal": [
+    {
+      "case_id": "b200-off-p1-m4-a2-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a2-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m4-a3-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-tracea-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-thinking-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-coder-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-traceb-q4",
+      "state": "running",
+      "identity_same": true
+    }
+  ],
+  "old_attempts_restarted": [],
+  "worker_signal_sent": false,
+  "dispatcher_restarted": false,
+  "queue_counts": {
+    "blocked": 1376,
+    "running": 40,
+    "superseded_unstarted": 32,
+    "pending": 88
+  }
+}

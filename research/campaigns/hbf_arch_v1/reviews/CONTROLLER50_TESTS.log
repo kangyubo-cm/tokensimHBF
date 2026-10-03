@@ -1,0 +1,14 @@
+test_dead_worker_never_remains_running_with_null_pid (research.hbf_campaign.tests.test_queue.QueueTests.test_dead_worker_never_remains_running_with_null_pid) ... ok
+test_exact_admission_hold_preserves_running_and_prioritizes_p2_before_p3 (research.hbf_campaign.tests.test_queue.QueueTests.test_exact_admission_hold_preserves_running_and_prioritizes_p2_before_p3) ... ok
+test_formal_worker_cap_is_50 (research.hbf_campaign.tests.test_queue.QueueTests.test_formal_worker_cap_is_50) ... ok
+test_four_phase_order_precedes_priority_and_later_phase_fills_idle_slots (research.hbf_campaign.tests.test_queue.QueueTests.test_four_phase_order_precedes_priority_and_later_phase_fills_idle_slots) ... ok
+test_handoff_keeps_old_pid_and_attempt_then_starts_only_new_batch (research.hbf_campaign.tests.test_queue.QueueTests.test_handoff_keeps_old_pid_and_attempt_then_starts_only_new_batch) ... ok
+test_mature_progress_uses_saved_peak_without_permanent_startup_floor (research.hbf_campaign.tests.test_queue.QueueTests.test_mature_progress_uses_saved_peak_without_permanent_startup_floor) ... ok
+test_recovery_rejects_reused_pid_and_dead_running_status (research.hbf_campaign.tests.test_queue.QueueTests.test_recovery_rejects_reused_pid_and_dead_running_status) ... ok
+test_same_case_id_new_config_gets_new_task_identity (research.hbf_campaign.tests.test_queue.QueueTests.test_same_case_id_new_config_gets_new_task_identity) ... ok
+test_second_dispatcher_cannot_take_same_lease (research.hbf_campaign.tests.test_queue.QueueTests.test_second_dispatcher_cannot_take_same_lease) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.201s
+
+OK

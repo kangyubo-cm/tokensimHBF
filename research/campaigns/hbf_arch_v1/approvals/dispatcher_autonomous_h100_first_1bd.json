@@ -1,0 +1,48 @@
+{
+  "schema_version": "hbf-operational-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "approval_id": "dispatcher-autonomous-h100-first-1bd-20260925-01",
+  "previous_controller_commit": "a1ff9f6b97ac20966b8799f28326dbc1941c63b2",
+  "controller_commit": "1bd329d83564d65005388d1fc2fea43448521de6",
+  "expected_old_pid": 838963,
+  "expected_old_start_ticks": 114617985,
+  "expected_old_uid": 1013,
+  "expected_registry_sha256": "b02e0e884b57893ba0d9748b7da477afbd72410ccee7129e1295975892346fae",
+  "expected_hold_sha256": "3f1f2393ae3ddcdd69977e92b6b9933e68b310cedbcb0bc60217a0bace8ef68a",
+  "expected_running_workers_before": "snapshot_all_live",
+  "max_workers_before": 50,
+  "max_workers_after": 50,
+  "initial_reservation_bytes_before": 4000000000,
+  "initial_reservation_bytes_after": 4000000000,
+  "ram_budget_bytes": 192000000000,
+  "host_free_floor_bytes": 48000000000,
+  "minimum_free_disk_bytes": 21474836480,
+  "phase_order": [
+    "h100_prefix_off_v1",
+    "h100_prefix_on_v1",
+    "b200_prefix_off_v1",
+    "b200_prefix_on_v1"
+  ],
+  "worker_signals_allowed": false,
+  "script": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/tmp/controller_handoff_autonomous_1bd.py",
+  "expected_admission_control_sha256": "50a3a4051a0aa2fe134442d01bbd154c80f1820c771e51224ae4e8f2cba94331",
+  "admission_control_pause_proposal": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/tmp/autonomous_control_proposals_1bd/admission_control_PAUSE_PROPOSAL.json",
+  "required_order": [
+    "prepare-pause",
+    "preflight",
+    "execute"
+  ],
+  "new_starts_resume_condition": "after signed off/on replacement, final512 inventory and supervisor service accepted",
+  "approved_utc": "2026-09-25T13:46:29.557694+00:00",
+  "approved_action": "One exact pause-new-starts install then 50-to-50 dispatcher-only handoff; new controller must report paused_by_operator, preserve every live worker/attempt/output/lease, no science or registry change",
+  "reviewed_script_sha256_with_approval_placeholder": "4087fbfa9276e394bdfa51ac4ac5799b1121f91719b03e80b29a1723a0172025",
+  "script_review": "All delta fromprevious acceptedwatchdoghandoff read. AuthorizeonlyEXPECTED_APPROVAL_SHA substitution; pausefile exactSHA checked before atomiclink, newcontrolmustpaused andnew_started0; worker identity/attempt/output/lease preservation andallregistry/hold checks retained.",
+  "review_evidence": [
+    "reviews/AUTONOMOUS_CONTROL_FINAL_REVIEW.json",
+    "reviews/AUTONOMOUS_RESULTS_INTEGRATED_REVIEW.json",
+    "/home/kyb/HBFidea/manager/tmp/autonomous_control_1bd_tests.log"
+  ],
+  "recovery": "Ifnewcontroller launch fails afteroldstops, restoreold a1ff onlyifsolecontrollerabsent, never signalworkers. Olda1ff ignoresglobalpausefile; reportfailure immediately anddo notassume pending replacementsetstillunchanged. No blind retries.",
+  "following_action": "Return actualnewPID/start andpreservationreceipts; filloff206 operationalproposal withnewcontrolleridentity. This approvaldoesnotregister/retirecases orinstallservice/resumeadmission."
+}

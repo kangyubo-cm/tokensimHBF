@@ -1,0 +1,42 @@
+[
+  {
+    "id": "M7_A2",
+    "model": "M7",
+    "arch": "A2",
+    "off_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+    "old_root": "/home/kyb/HBFidea/session2/m7_bin_fixed_base/tokensim-hbf",
+    "cluster": "data/clusters/hbf_arch_v1/m7_a2_b200_tp8.json",
+    "psla": "data/psla/hbf_arch_v1/kimi-k2.7-code-int4.json",
+    "memory": "data/memory_systems/hbf_arch_v1/a2_b200_hbf_sram_v1.json"
+  },
+  {
+    "id": "M7_A3",
+    "model": "M7",
+    "arch": "A3",
+    "off_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+    "old_root": "/home/kyb/HBFidea/session2/m7_bin_fixed_base/tokensim-hbf",
+    "cluster": "data/clusters/hbf_arch_v1/m7_a3_b200_tp8.json",
+    "psla": "data/psla/hbf_arch_v1/kimi-k2.7-code-int4.json",
+    "memory": "data/memory_systems/hbf_arch_v1/a3_b200_h3_hbm_hbf_v1.json"
+  },
+  {
+    "id": "M7_A0",
+    "model": "M7",
+    "arch": "A0",
+    "off_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+    "old_root": "/home/kyb/HBFidea/session2/m7_bin_fixed_base/tokensim-hbf",
+    "cluster": "data/clusters/hbf_arch_v1/m7_a0_b200_tp8.json",
+    "psla": "data/psla/hbf_arch_v1/kimi-k2.7-code-int4.json",
+    "memory": "data/memory_systems/hbf_arch_v1/a0_b200_hbm_resident_v1.json"
+  },
+  {
+    "id": "M7_A1",
+    "model": "M7",
+    "arch": "A1",
+    "off_commit": "540f670dea7575cd4a4fab48a2f11fb6654f6117",
+    "old_root": "/home/kyb/HBFidea/session2/m7_bin_fixed_base/tokensim-hbf",
+    "cluster": "data/clusters/hbf_arch_v1/m7_a1_b200_tp8.json",
+    "psla": "data/psla/hbf_arch_v1/kimi-k2.7-code-int4.json",
+    "memory": "data/memory_systems/hbf_arch_v1/a1_b200_hbm_cm7v_ssd_v1.json"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "fix_source_commit": "ace805a577acf27b2dc4e905fac21aa4b5f2ce26",
+  "scope": "independent repetitions of prior three queue counterexamples, no worker launched/signalled",
+  "passed": true,
+  "probe": {
+    "old_success_preserved": true,
+    "changed_config_pending_under_new_key": true,
+    "real_nonworker_pid_rejected_even_with_matching_start_uid": true,
+    "dead_running_becomes_failed": true,
+    "signals_sent": false,
+    "simulations_run": 0
+  }
+}

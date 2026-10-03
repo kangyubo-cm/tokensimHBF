@@ -1,0 +1,28 @@
+{
+  "reviewer": "manager",
+  "reviewed_utc": "2026-09-24T20:28:44.019815+00:00",
+  "source_commit": "d0c81ab0531b37324bf4c73fa4313898d89dbbd2",
+  "manager_commit": "6967b58",
+  "tests": [
+    "tests.test_kimi_linear_bf16_profile.KimiLinearBF16ProfileTest.test_a2_a3_engine_fixture_covers_all_tp_ranks",
+    "tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_m1_a2_runs_both_tp_ranks"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 2.720524899999873,
+  "reused_pilot": {
+    "code_commit": "488529240260188157d13d4852e56a0e2fbc0af1",
+    "path": "/home/kyb/HBFidea/session2/tmp/m3_a2_first_full_output",
+    "requests": 1,
+    "input_tokens": 791,
+    "output_tokens": 532,
+    "steps": 532,
+    "request_parquet_directly_read": true,
+    "successful_complete_generation": true,
+    "arrival_s": 0.0,
+    "first_token_s": 0.04831540745838428,
+    "completion_s": 6.3220830131579495,
+    "scope": "mechanism/pipeline proof only; not full-trace performance"
+  },
+  "reuse_basis": "git diff4885292..6967b58 touches only event-label/capability emission in llm_engine plus fixture assertions; no timing/resource/ledger/model/trace/serving changes. Original pilot metadata labels remain historical and are not used as final precision claims.",
+  "disposition": "metadata correction accepted if exit0; final manifest will bind corrected code and accurate required capabilities without repeating full pilot"
+}

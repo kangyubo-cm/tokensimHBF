@@ -1,0 +1,24 @@
+{
+  "status": "confirmed_M7_common_INT4_dequant_scope_defect",
+  "code_under_review": "1e27b372260b5eaa79b4a0275ed2eab81dc68655",
+  "scope": "direct16-token analyticalwork partitioned into two8-token execution bins; component conversion only,not whole-request error claim",
+  "rows": [
+    {
+      "device": "b200_hbf_sram_v1",
+      "whole_step_union_count_sum": 6587,
+      "two_bin_union_count_sum": 7181,
+      "legacy_unpack_us": 1208.7197696,
+      "two_bin_unpack_us": 1317.7192448,
+      "undercharge_fraction_of_conversion": 0.08271828436150952
+    },
+    {
+      "device": "h100_hbf_sram_v1",
+      "whole_step_union_count_sum": 6587,
+      "two_bin_union_count_sum": 7181,
+      "legacy_unpack_us": 1353.0445182089552,
+      "two_bin_unpack_us": 1475.058856119403,
+      "undercharge_fraction_of_conversion": 0.08271828436150952
+    }
+  ],
+  "formal_B200_effect": "M7A2 has finite inner tile below8192 scheduler budget. A0 hasno such inner tiling; A1/A3 maximum tiles exceed8192, sofirst-roundcases there are singlebin. No running M7 case was observed inlatest queue snapshot."
+}

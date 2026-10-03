@@ -1,0 +1,20 @@
+{
+  "candidate_only": true,
+  "production_deployment": false,
+  "compiled_tests_passed": 14,
+  "binding_tests_passed": 4,
+  "packet_regression_tests_passed": 14,
+  "tests_overlap": true,
+  "official_request_pairs": 2,
+  "requests_each": 32,
+  "all_output_tokens_preserved": true,
+  "integer_equality": true,
+  "default_float_tolerance": {
+    "rel": 1e-09,
+    "abs": 1e-12
+  },
+  "additive_window_busy_only_absolute_s": 1e-10,
+  "maximum_observed_busy_roundoff_s": 4.263239240798189e-11,
+  "full_trace_speedup_validated": false,
+  "server_speedup_validated": false
+}

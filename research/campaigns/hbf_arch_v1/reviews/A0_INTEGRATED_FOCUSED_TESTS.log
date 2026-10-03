@@ -1,0 +1,15 @@
+/home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+test_all_eight_selected_models_fit_a_causal_a0_step (tests.test_hbm_resident_a0.HBMResidentA0Test.test_all_eight_selected_models_fit_a_causal_a0_step) ... ok
+test_hbm_resident_set_rejects_oversubscribed_long_context_batch (tests.test_hbm_resident_a0.HBMResidentA0Test.test_hbm_resident_set_rejects_oversubscribed_long_context_batch) ... ok
+test_one_request_dense_and_ced_emit_all_tp_hbm_resources (tests.test_hbm_resident_a0.HBMResidentA0Test.test_one_request_dense_and_ced_emit_all_tp_hbm_resources) ... ok
+test_profile_capacity_and_shared_array_source (tests.test_hbm_resident_a0.HBMResidentA0Test.test_profile_capacity_and_shared_array_source) ... ok
+test_real_scheduler_preempts_recomputes_and_releases_a0_residency (tests.test_hbm_resident_a0.HBMResidentA0Test.test_real_scheduler_preempts_recomputes_and_releases_a0_residency) ... ok
+test_structural_kv_writes_and_unknown_directions_are_separate (tests.test_hbm_resident_a0.HBMResidentA0Test.test_structural_kv_writes_and_unknown_directions_are_separate) ... ok
+test_m1_a2_runs_both_tp_ranks (tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_m1_a2_runs_both_tp_ranks) ... ok
+test_a2_a3_single_request_through_engine (tests.test_ced_engram_runtime.CEDEngramRuntimeTest.test_a2_a3_single_request_through_engine) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 16.353s
+
+OK

@@ -1,0 +1,29 @@
+{
+  "scope": "pilot-only declared trace-origin pipeline change; formal validation unchanged",
+  "accepted_core_parent": "d2c839a04146f7b8f0af1ef77188d918a5895ae0",
+  "candidate_commit": "6b3d614726e5d523d3450ecbcfe48765dc9321bb",
+  "changed_files": [
+    "research/hbf_campaign/run_case.py",
+    "research/hbf_campaign/validate_result.py",
+    "research/hbf_campaign/tests/test_pilot_time_origin.py"
+  ],
+  "tokensim_core_or_data_diff_from_parent": false,
+  "preflight_rule": "pilot config explicitly declares loader_time_origin_s; before execution it must equal the minimum timestamp of the exact unsliced qwen_jsonl input plan, whose row count and dataset_path match the pilot configuration",
+  "pilot_expected_arrival_rule": "plan.timestamp - declared_loader_time_origin_s",
+  "formal_expected_arrival_rule": "plan.timestamp exactly; formal case with pilot origin argument raises ValueError",
+  "fixture": {
+    "test_file": "research/hbf_campaign/tests/test_pilot_time_origin.py",
+    "cases": [
+      "correct declared plan origin plus arrival zero passes",
+      "wrong declared origin fails before execution",
+      "wrong validator origin fails arrival check",
+      "wrong emitted arrival fails despite correct origin",
+      "formal case refuses origin argument and remains strict without it"
+    ],
+    "focused_unittest_result": "1 test passed",
+    "existing_result_validation_regression": "2 tests passed"
+  },
+  "original_M6_raw_failed_attempt_unchanged": true,
+  "M7_original_row61_pilot": "M7_A2_ROW61_FULL_PILOT_AUDIT_6b3d614.json",
+  "status": "verified_local_not_formal_case_approval"
+}

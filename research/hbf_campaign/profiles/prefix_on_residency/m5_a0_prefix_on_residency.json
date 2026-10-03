@@ -1,0 +1,191 @@
+{
+  "schema_version": "hbf-prefix-on-residency-overlay-v1",
+  "status": "candidate_pending_manager_prefix_case_review",
+  "model_id": "M5",
+  "architecture_id": "A0",
+  "model_revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+  "model_profile_file": "tokensim-hbf/data/models/deepseek-v4-flash-fp4.yaml",
+  "model_profile_sha256": "f46092c4606e9e0785d4eb127ffe0c9820c5fbac325f0f3c26549bc3540928b5",
+  "device_profile_file": "tokensim-hbf/data/devices/b200_hbm_control_v1.yaml",
+  "device_profile_sha256": "afb33e2b53e827711c18a59f991e909b8fb01cea7d09ee85060cc627b1ad243d",
+  "cluster_profile_file": "tokensim-hbf/data/clusters/hbf_arch_v1/m5_a0_b200_tp4_dp2.json",
+  "cluster_profile_sha256": "611d312504d03d39e6e639b49343749b175a6b4715853fd842b1a9a64ff815a8",
+  "prefix_memory_profile_file": "tokensim-hbf/data/memory_systems/hbf_arch_v1/a0_b200_hbm_resident_prefix_on_v1.json",
+  "prefix_memory_profile_sha256": "6a7bba4b313ee7dad3864da399c03cba7e1fd0656938d47f1c547a29cd2f5927",
+  "base_off_ledger_sha256": "0284acbd469282ce9d67d5e15825a477c874373a132a04c340b71a91732f4afa",
+  "base_off_manifest_file_sha256s": [
+    "c54b5f74f7b4a0182e8cfe8678b932e08be73469ae13fa37dad3592f2c18b64d"
+  ],
+  "comparison_interpretation": "whole_prefix_serving_strategy_on_vs_off_not_isolated_prefix_hit",
+  "prefix_policy_differences": [
+    "full_KV_block_and_snapshot_boundary_16_with_capacity_bounded_execution_tile",
+    "content_based_state_placement",
+    "finite_non_KV_snapshot_quota",
+    "active_ancestor_pin_retention_until_release_or_preemption",
+    "snapshot_read_write_and_page_padding_charge"
+  ],
+  "required_state_classes_provisional": [
+    "prefix_block_mapping",
+    "reuse_token_boundary",
+    "local_window_kv",
+    "compressed_history",
+    "indexer_cache",
+    "compressor_partial_state",
+    "candidate_selection_state"
+  ],
+  "profile_snapshot_quota_bytes_per_rank": 17179869184,
+  "effective_snapshot_quota_bytes_per_rank": 17179869184,
+  "non_kv_snapshot_required": true,
+  "snapshot_piece_page_bytes": 0,
+  "internal_token_tile_policy": "not_applicable_hbm_resident",
+  "internal_token_tile_limit_tokens": null,
+  "snapshot_layout_samples": [
+    {
+      "previous_tokens": 0,
+      "boundary_tokens": 16,
+      "layout": {
+        "tokens": 16,
+        "linear_state_bytes": 0,
+        "window_bytes": 704512,
+        "compressor_partial_bytes": 2170880,
+        "compressed_history_delta_bytes": 107520,
+        "engram_ngram_context_bytes": 0,
+        "allocated_bytes": null
+      },
+      "checkpoint_bytes": 2875392,
+      "stored_bytes": 2982912,
+      "piece_count": 147,
+      "piece_payload_bytes": 2982912.0,
+      "page_aligned_charge_bytes": 2982912,
+      "page_padding_bytes": 0,
+      "piece_kinds": [
+        "compressed_kv",
+        "compressor_state",
+        "indexer_cache",
+        "indexer_compressor_state",
+        "window_kv"
+      ]
+    },
+    {
+      "previous_tokens": 16,
+      "boundary_tokens": 32,
+      "layout": {
+        "tokens": 32,
+        "linear_state_bytes": 0,
+        "window_bytes": 1409024,
+        "compressor_partial_bytes": 3481600,
+        "compressed_history_delta_bytes": 107520,
+        "engram_ngram_context_bytes": 0,
+        "allocated_bytes": null
+      },
+      "checkpoint_bytes": 4890624,
+      "stored_bytes": 4998144,
+      "piece_count": 147,
+      "piece_payload_bytes": 4998144.0,
+      "page_aligned_charge_bytes": 4998144,
+      "page_padding_bytes": 0,
+      "piece_kinds": [
+        "compressed_kv",
+        "compressor_state",
+        "indexer_cache",
+        "indexer_compressor_state",
+        "window_kv"
+      ]
+    }
+  ],
+  "tp": 4,
+  "dp": 2,
+  "pp": 1,
+  "ep": 1,
+  "ranks": [
+    {
+      "rank_id": 0,
+      "tp_rank": 0,
+      "dp_rank": 0,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 17179869184,
+      "snapshot_backing_tier": "hbm",
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
+    },
+    {
+      "rank_id": 1,
+      "tp_rank": 1,
+      "dp_rank": 0,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 17179869184,
+      "snapshot_backing_tier": "hbm",
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
+    },
+    {
+      "rank_id": 2,
+      "tp_rank": 2,
+      "dp_rank": 0,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 17179869184,
+      "snapshot_backing_tier": "hbm",
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
+    },
+    {
+      "rank_id": 3,
+      "tp_rank": 3,
+      "dp_rank": 0,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 17179869184,
+      "snapshot_backing_tier": "hbm",
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
+    },
+    {
+      "rank_id": 4,
+      "tp_rank": 0,
+      "dp_rank": 1,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 17179869184,
+      "snapshot_backing_tier": "hbm",
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
+    },
+    {
+      "rank_id": 5,
+      "tp_rank": 1,
+      "dp_rank": 1,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 17179869184,
+      "snapshot_backing_tier": "hbm",
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
+    },
+    {
+      "rank_id": 6,
+      "tp_rank": 2,
+      "dp_rank": 1,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 17179869184,
+      "snapshot_backing_tier": "hbm",
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
+    },
+    {
+      "rank_id": 7,
+      "tp_rank": 3,
+      "dp_rank": 1,
+      "non_kv_snapshot_required": true,
+      "effective_snapshot_quota_bytes": 17179869184,
+      "snapshot_backing_tier": "hbm",
+      "snapshot_piece_page_bytes": 0,
+      "internal_token_tile_policy": "not_applicable_hbm_resident",
+      "internal_token_tile_limit_tokens": null
+    }
+  ],
+  "evidence_grade": "D_analytical_state_geometry_and_quota_not_measured"
+}

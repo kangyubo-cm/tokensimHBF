@@ -1,0 +1,15 @@
+{
+  "schema_version": "hbf-autonomous-supervisor-v1",
+  "campaign_root": "/home/kyb/HBFidea/campaigns/hbf_arch_v1",
+  "controller_release": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/REVIEWED_CONTROL_COMMIT",
+  "collector_release": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/releases/REVIEWED_CONTROL_COMMIT",
+  "inventory_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/reports/approved_512_inventory_REVIEWED_REGISTRY_SHA.json",
+  "inventory_sha256": "REPLACE_WITH_EXACT_INVENTORY_RAW_SHA256",
+  "python": "/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python",
+  "collector_output_dir": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/reports/autonomous_results",
+  "supervisor_output_dir": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/reports/autonomous_supervisor",
+  "poll_s": 30,
+  "collector_interval_s": 600,
+  "collector_timeout_s": 900,
+  "restart_backoff_s": 60
+}

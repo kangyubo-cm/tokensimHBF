@@ -1,0 +1,283 @@
+{
+  "status": "paired_original_request_functional_pilot_passed",
+  "code_commit": "21791a843d3f3a6118865841e3cbf8a98b25463c",
+  "model": "M6 DeepSeek-V4.1-Flash",
+  "architecture": "A2 HBF+controller SRAM",
+  "selection_receipt": "/home/kyb/HBFidea/session2/reports/PREFIX_M6_A2_ORIGINAL_PAIR_SELECTION.json",
+  "shared_leading_hash_blocks": 3,
+  "comparison_interpretation": "whole_prefix_serving_strategy_on_vs_off_not_isolated_prefix_hit",
+  "on_off": {
+    "off": {
+      "terminal_state": "succeeded",
+      "code_commit": "21791a843d3f3a6118865841e3cbf8a98b25463c",
+      "session_check_valid": true,
+      "session_check_errors": [],
+      "planned_requests": 2,
+      "succeeded_requests": 2,
+      "input_tokens": 136,
+      "output_tokens": 10,
+      "step_count": 10,
+      "request_ids": [
+        42951,
+        42988
+      ],
+      "request_output_lengths": [
+        2,
+        8
+      ],
+      "request_e2e_s": [
+        0.06075305134243621,
+        0.1645312917734163
+      ],
+      "reuse_hit_blocks": 0,
+      "reuse_hit_tokens": 0,
+      "reuse_miss_blocks": 8,
+      "prefix_cache_hit_rate": 0.0,
+      "per_rank_snapshot": [
+        {
+          "rank": 0,
+          "write_bytes": 0,
+          "padding_write_bytes": 0,
+          "read_bytes": 0,
+          "restores": 0,
+          "publish_rejected": 0,
+          "used_bytes": 0,
+          "capacity_bytes": 0,
+          "evictions": 0,
+          "status": "disabled"
+        },
+        {
+          "rank": 1,
+          "write_bytes": 0,
+          "padding_write_bytes": 0,
+          "read_bytes": 0,
+          "restores": 0,
+          "publish_rejected": 0,
+          "used_bytes": 0,
+          "capacity_bytes": 0,
+          "evictions": 0,
+          "status": "disabled"
+        },
+        {
+          "rank": 2,
+          "write_bytes": 0,
+          "padding_write_bytes": 0,
+          "read_bytes": 0,
+          "restores": 0,
+          "publish_rejected": 0,
+          "used_bytes": 0,
+          "capacity_bytes": 0,
+          "evictions": 0,
+          "status": "disabled"
+        },
+        {
+          "rank": 3,
+          "write_bytes": 0,
+          "padding_write_bytes": 0,
+          "read_bytes": 0,
+          "restores": 0,
+          "publish_rejected": 0,
+          "used_bytes": 0,
+          "capacity_bytes": 0,
+          "evictions": 0,
+          "status": "disabled"
+        },
+        {
+          "rank": 4,
+          "write_bytes": 0,
+          "padding_write_bytes": 0,
+          "read_bytes": 0,
+          "restores": 0,
+          "publish_rejected": 0,
+          "used_bytes": 0,
+          "capacity_bytes": 0,
+          "evictions": 0,
+          "status": "disabled"
+        },
+        {
+          "rank": 5,
+          "write_bytes": 0,
+          "padding_write_bytes": 0,
+          "read_bytes": 0,
+          "restores": 0,
+          "publish_rejected": 0,
+          "used_bytes": 0,
+          "capacity_bytes": 0,
+          "evictions": 0,
+          "status": "disabled"
+        },
+        {
+          "rank": 6,
+          "write_bytes": 0,
+          "padding_write_bytes": 0,
+          "read_bytes": 0,
+          "restores": 0,
+          "publish_rejected": 0,
+          "used_bytes": 0,
+          "capacity_bytes": 0,
+          "evictions": 0,
+          "status": "disabled"
+        },
+        {
+          "rank": 7,
+          "write_bytes": 0,
+          "padding_write_bytes": 0,
+          "read_bytes": 0,
+          "restores": 0,
+          "publish_rejected": 0,
+          "used_bytes": 0,
+          "capacity_bytes": 0,
+          "evictions": 0,
+          "status": "disabled"
+        }
+      ],
+      "snapshot_resource_events": 0,
+      "snapshot_resource_phases": [],
+      "snapshot_media_page_aligned": true,
+      "snapshot_link_can_carry_unaligned_logical_bytes": false,
+      "wall_time_s": 16.931155810999996,
+      "output_directory": "/home/kyb/HBFidea/session2/tmp/prefix_m6_a2_pair_off_217_output"
+    },
+    "on": {
+      "terminal_state": "succeeded",
+      "code_commit": "21791a843d3f3a6118865841e3cbf8a98b25463c",
+      "session_check_valid": true,
+      "session_check_errors": [],
+      "planned_requests": 2,
+      "succeeded_requests": 2,
+      "input_tokens": 136,
+      "output_tokens": 10,
+      "step_count": 10,
+      "request_ids": [
+        42951,
+        42988
+      ],
+      "request_output_lengths": [
+        2,
+        8
+      ],
+      "request_e2e_s": [
+        0.06063617484322379,
+        0.14922885939577313
+      ],
+      "reuse_hit_blocks": 3,
+      "reuse_hit_tokens": 48,
+      "reuse_miss_blocks": 5,
+      "prefix_cache_hit_rate": 0.375,
+      "per_rank_snapshot": [
+        {
+          "rank": 0,
+          "write_bytes": 4802320,
+          "padding_write_bytes": 829680,
+          "read_bytes": 1013808,
+          "restores": 1,
+          "publish_rejected": 0,
+          "used_bytes": 5632000,
+          "capacity_bytes": 137438953472,
+          "evictions": 0,
+          "status": "finite_non_kv_state"
+        },
+        {
+          "rank": 1,
+          "write_bytes": 4802320,
+          "padding_write_bytes": 829680,
+          "read_bytes": 1013808,
+          "restores": 1,
+          "publish_rejected": 0,
+          "used_bytes": 5632000,
+          "capacity_bytes": 137438953472,
+          "evictions": 0,
+          "status": "finite_non_kv_state"
+        },
+        {
+          "rank": 2,
+          "write_bytes": 4802320,
+          "padding_write_bytes": 829680,
+          "read_bytes": 1013808,
+          "restores": 1,
+          "publish_rejected": 0,
+          "used_bytes": 5632000,
+          "capacity_bytes": 137438953472,
+          "evictions": 0,
+          "status": "finite_non_kv_state"
+        },
+        {
+          "rank": 3,
+          "write_bytes": 4802320,
+          "padding_write_bytes": 829680,
+          "read_bytes": 1013808,
+          "restores": 1,
+          "publish_rejected": 0,
+          "used_bytes": 5632000,
+          "capacity_bytes": 137438953472,
+          "evictions": 0,
+          "status": "finite_non_kv_state"
+        },
+        {
+          "rank": 4,
+          "write_bytes": 4802320,
+          "padding_write_bytes": 829680,
+          "read_bytes": 1013808,
+          "restores": 1,
+          "publish_rejected": 0,
+          "used_bytes": 5632000,
+          "capacity_bytes": 137438953472,
+          "evictions": 0,
+          "status": "finite_non_kv_state"
+        },
+        {
+          "rank": 5,
+          "write_bytes": 4802320,
+          "padding_write_bytes": 829680,
+          "read_bytes": 1013808,
+          "restores": 1,
+          "publish_rejected": 0,
+          "used_bytes": 5632000,
+          "capacity_bytes": 137438953472,
+          "evictions": 0,
+          "status": "finite_non_kv_state"
+        },
+        {
+          "rank": 6,
+          "write_bytes": 4802320,
+          "padding_write_bytes": 829680,
+          "read_bytes": 1013808,
+          "restores": 1,
+          "publish_rejected": 0,
+          "used_bytes": 5632000,
+          "capacity_bytes": 137438953472,
+          "evictions": 0,
+          "status": "finite_non_kv_state"
+        },
+        {
+          "rank": 7,
+          "write_bytes": 4802320,
+          "padding_write_bytes": 829680,
+          "read_bytes": 1013808,
+          "restores": 1,
+          "publish_rejected": 0,
+          "used_bytes": 5632000,
+          "capacity_bytes": 137438953472,
+          "evictions": 0,
+          "status": "finite_non_kv_state"
+        }
+      ],
+      "snapshot_resource_events": 496,
+      "snapshot_resource_phases": [
+        "prefill",
+        "snapshot_commit",
+        "snapshot_restore"
+      ],
+      "snapshot_media_page_aligned": true,
+      "snapshot_link_can_carry_unaligned_logical_bytes": true,
+      "wall_time_s": 15.672973385000034,
+      "output_directory": "/home/kyb/HBFidea/session2/tmp/prefix_m6_a2_pair_on_217_output"
+    }
+  },
+  "limits": [
+    "analytical B200/HBF target, no matching hardware measurement",
+    "synthetic token values derived from block hash IDs",
+    "two selected original requests, not representative full-trace performance"
+  ],
+  "errors": []
+}

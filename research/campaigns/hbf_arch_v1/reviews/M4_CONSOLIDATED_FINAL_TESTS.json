@@ -1,0 +1,28 @@
+{
+  "reviewer": "manager",
+  "source_commits": [
+    "77107b9",
+    "904f5fd",
+    "e80163d",
+    "36a3cd3",
+    "e98f0f6"
+  ],
+  "integrated_commit": "d501304365e1324f93b75e6fe44b6acb771a322a",
+  "command": [
+    "/home/kyb/HBFidea/.venv/bin/python",
+    "-m",
+    "unittest",
+    "tests.test_campaign_memory_path",
+    "tests.test_memory_fabric",
+    "tests.test_campaign_core_hooks",
+    "tests.test_gdn2_path",
+    "tests.test_serving_overheads",
+    "tests.test_architecture_boundaries",
+    "tests.test_operator_data.AnalyticalModelTest",
+    "-q"
+  ],
+  "exit_code": 0,
+  "wall_s": 3.0058021690001624,
+  "scope": "one consolidated changed-path review; previous unchanged trace audits reused",
+  "at": "2026-09-24T18:00:41.910531+00:00"
+}

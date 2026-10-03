@@ -1,0 +1,113 @@
+{
+  "scope": "one complete original traceA row61 M7 A2 nonformal functionality pilot",
+  "code_commit": "6b3d614726e5d523d3450ecbcfe48765dc9321bb",
+  "core_base_commit": "d2c839a04146f7b8f0af1ef77188d918a5895ae0",
+  "pipeline_change_only": [
+    "research/hbf_campaign/run_case.py",
+    "research/hbf_campaign/validate_result.py",
+    "research/hbf_campaign/tests/test_pilot_time_origin.py"
+  ],
+  "source_plan_row_one_based": 61,
+  "selection_rule": "first64; input>664 and output>=2; minimum input+output with row tie break",
+  "eligible_count_in_first64": 37,
+  "A2_internal_token_tile_limit": 664,
+  "raw_row_sha256": "b26a5501862154f79490b94f8e8ae1d4994de0f10d83679bec1737e15d1ed63a",
+  "raw_row_byte_identical_to_full_plan": true,
+  "request_id": 60,
+  "source_index": 60,
+  "source_timestamp_s": 20.668,
+  "scaled_plan_timestamp_s": 30.900095277777776,
+  "declared_loader_time_origin_s": 30.900095277777776,
+  "recorded_arrival_s": 0.0,
+  "requested_input_tokens": 776,
+  "requested_output_tokens": 65,
+  "completed_output_tokens": 65,
+  "hash_id_count": 49,
+  "step_count": 65,
+  "first_prefill_internal_token_tiles_by_tp_rank": {
+    "0": 2.0,
+    "1": 2.0,
+    "2": 2.0,
+    "3": 2.0,
+    "4": 2.0,
+    "5": 2.0,
+    "6": 2.0,
+    "7": 2.0
+  },
+  "wall_time_s": 96.96094577700023,
+  "peak_rss_kib": 334264,
+  "event_counts": {
+    "capability": 80,
+    "request_arrival": 1,
+    "step": 65,
+    "operator": 65,
+    "resource": 12248,
+    "counter": 520,
+    "request_final": 1
+  },
+  "operator_kinds": [
+    "mla_int4_moe"
+  ],
+  "operator_phases": [
+    "decode",
+    "prefill"
+  ],
+  "active_resource_kinds": [
+    "critical_path",
+    "gpu_shared_entry",
+    "h2f_read",
+    "h2f_write",
+    "hbf_media_bus",
+    "hbf_planes",
+    "sram"
+  ],
+  "active_tensor_classes": [
+    "activation_workspace",
+    "all",
+    "expert_weights",
+    "kv_cache",
+    "router_weights",
+    "shared_expert_weights",
+    "token_embedding",
+    "weights"
+  ],
+  "modeled_counter_names": [
+    "active_expert_union_sum",
+    "cache_hits",
+    "cache_misses",
+    "controller_sram_reserved_bytes_per_stack",
+    "dirty_writebacks",
+    "exposed_stall_s",
+    "gpu_shared_entry_busy_s",
+    "h2f_read_bytes",
+    "h2f_write_bytes",
+    "internal_token_tiles",
+    "logical_conv_state_read_bytes",
+    "logical_conv_state_write_bytes",
+    "logical_embedding_read_bytes",
+    "logical_expert_weight_read_bytes",
+    "logical_kv_read_bytes",
+    "logical_kv_write_bytes",
+    "logical_state_read_bytes",
+    "logical_state_write_bytes",
+    "logical_weight_read_bytes",
+    "physical_page_read_bytes",
+    "physical_page_write_bytes",
+    "resource_wave_busy_fallbacks",
+    "resource_wave_template_hits",
+    "resource_wave_template_misses",
+    "steps",
+    "synthetic_embedding_unique_rows",
+    "workspace_peak_bytes_per_stack"
+  ],
+  "modeled_capabilities": [
+    "embedding_page_access_model",
+    "int4_weight_only_dequant",
+    "mla_compressed_latent",
+    "mla_int4_moe_compressed_kv",
+    "module_weight_components",
+    "synthetic_expert_routes"
+  ],
+  "session_check_valid": true,
+  "errors": []
+}

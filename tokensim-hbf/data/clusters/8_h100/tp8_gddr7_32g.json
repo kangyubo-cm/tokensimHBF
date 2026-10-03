@@ -1,0 +1,28 @@
+{
+    "num_workers": 8,
+    "topology": "hgx_h100_8x_ndr",
+    "networks": {
+        "netw1": "ib_ndr400"
+    },
+    "parallel_config": {
+        "tensor_parallel_size": 8,
+        "pipeline_parallel_size": 1,
+        "data_parallel_size": 1
+    },
+    "worker_groups": [
+        {
+            "role": "hybrid",
+            "hardware": "h100_sxm",
+            "num_workers": 8,
+            "network": "netw1",
+            "hardware_overrides": {
+                "display_name": "H100 SXM with 32 GiB GDDR7 (HBF1 accelerator memory, HBF paper assumption)",
+                "memory": {
+                    "kind": "gddr7",
+                    "capacity_bytes": 34359738368,
+                    "bandwidth_bytes_per_s": 1792000000000.0
+                }
+            }
+        }
+    ]
+}

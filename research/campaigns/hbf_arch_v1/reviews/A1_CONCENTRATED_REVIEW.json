@@ -1,0 +1,22 @@
+{
+  "reviewed_utc": "2026-09-25T03:03:01.137707+00:00",
+  "source_commit": "13bd74a22f2756aea245d874265ab27d7abc4f8e",
+  "status": "changes_requested_SSD_IO_contract",
+  "formal_or_pilot_authorized": false,
+  "findings": [
+    {
+      "issue": "SSD latency/concurrency inherits4KiB page-plane units while IOPS use128KiB coalesced commands",
+      "required": "One coherent NVMe command geometry for command slots/latency/IOPS; preserve separate requests and do not coalesce scatter selected pages into fictitious contiguous runs. Existing transfer_many preserves normal individual request boundaries; focus scatter aggregates and per-command units."
+    },
+    {
+      "issue": "Mixed arbitration looks only at last_direction and media-bus availability",
+      "required": "Either track actual pending opposite-direction command intervals for the declared overlap rule or explicitly narrow/remove the unsupported adaptive claim; do not silently lose mixed status on consecutive same-direction submissions."
+    },
+    {
+      "issue": "Configured small_io_curve is validated but not consumed by service path",
+      "required": "Make it an explicitly derived reference with consistency validation, or actually use it; active scalar latency/IOPS/BW and printed curve must agree."
+    }
+  ],
+  "shared_issue": "Physical staging split is handled separately by60e6482, do not mix unapprovedA1 into M6 repair.",
+  "source_limits": "Manufacturer up-to points and gradeD QD/curve/controller assumptions remain distinguished; no request to download weights or build cycle-accurate SSD firmware."
+}

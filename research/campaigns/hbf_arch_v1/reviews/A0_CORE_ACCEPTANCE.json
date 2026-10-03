@@ -1,0 +1,34 @@
+{
+  "reviewed_utc": "2026-09-25T02:20:35.997683+00:00",
+  "status": "core_accepted_for_A0_configuration_and_short_pilots",
+  "code_commit": "0923eedb7f9753b64f73c38fbc89aab7a7b45eab",
+  "source_commits": [
+    "db09898308222f66185b28f97b63ff444ef61e80",
+    "c40d99351690b13fa64f8ad6e647c3a7de7db588"
+  ],
+  "formal_cases_authorized": false,
+  "scope": "B200 native180GiB HBM resident path for eight selected models and existing TP/DP mappings",
+  "closed_findings": [
+    "scheduler preemption callback frees all relevant TP memory peers before recompute",
+    "monotonic causal extent enforced and fresh/recomputed request cannot skip missing state",
+    "known model-derived persistent full/window/compressed/index writes separated from non-directional traffic",
+    "unavailable state/activation/sparse directions explicitly null,total-only; derived write annotations nonadditive",
+    "pure GDN2 KV remains0; allocator compatibility units not manufactured as real KV"
+  ],
+  "work_counter_source_check": "operator_data/workload.py context/generation attention kv_bytes includes cache writes; full-KV split has structural basis. Sparse/state/activation remain total-only rather than invented halves.",
+  "verification": {
+    "tests": 8,
+    "result": "PASS",
+    "log": "reviews/A0_INTEGRATED_FOCUSED_TESTS.log",
+    "scope": "all8model causal first steps, M8/M6 fullTP engines, real finite-block preempt-recompute-complete, capacity oversubscription, unknown-direction contract and affected existing paths",
+    "local_affinity": [
+      4
+    ]
+  },
+  "limitations": [
+    "Whole-step shared HBM array lower bound overlapping already memory-priced analytical baseline, not exact per-kernel bus arbitration",
+    "No added SSD/HBF costs in A0",
+    "Source-specific precision and TP maps retain existing provenance grades",
+    "Complete production traces and prefix-on state restoration remain pending"
+  ]
+}

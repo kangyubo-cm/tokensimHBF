@@ -1,0 +1,10 @@
+/home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+test_shared_idle_templates_keep_rank_state_and_structure_isolated (tests.test_memory_fabric.MemoryFabricTest.test_shared_idle_templates_keep_rank_state_and_structure_isolated) ... ok
+test_hbf_peers_share_one_bounded_pool_and_a1_ssd_stays_disabled (tests.test_idle_template_pool_engine.IdleTemplatePoolEngineTest.test_hbf_peers_share_one_bounded_pool_and_a1_ssd_stays_disabled) ... ok
+test_m6_cold_and_warm_rank_science_matches_local_templates (tests.test_idle_template_pool_engine.IdleTemplatePoolEngineTest.test_m6_cold_and_warm_rank_science_matches_local_templates) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.993s
+
+OK

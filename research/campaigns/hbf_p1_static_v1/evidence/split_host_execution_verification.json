@@ -1,0 +1,243 @@
+{
+  "local": {
+    "local_progress": {
+      "stage": "formal_active",
+      "counts": {
+        "smoke": {},
+        "formal32": {},
+        "followup16": {
+          "running": 4
+        },
+        "ssd20": {}
+      },
+      "updated_utc": "2026-09-27T05:49:27.413269+00:00",
+      "resource": {
+        "running": 4,
+        "mem_available_gib": 16.216846466064453,
+        "disk_free_gib": 475.51020431518555,
+        "worker_reserved_gib": 16
+      },
+      "warnings": [],
+      "formal_first_batch_size": 0,
+      "followup_size": 16,
+      "ssd_case_count": 0,
+      "active_case_count": 8,
+      "excluded_models": []
+    },
+    "rows": [
+      {
+        "case": "static-p1-m5-a3-thinking-b200-off-q4",
+        "state": "running",
+        "worker_state": "running",
+        "reason": null,
+        "pid": 308462,
+        "steps": 148,
+        "output_tokens": 1035,
+        "threads": "1",
+        "affinity": "0,2,4,6",
+        "rss_gib": 0.6733436584472656
+      },
+      {
+        "case": "static-p1-m5-a2-thinking-b200-off-q4",
+        "state": "running",
+        "worker_state": "running",
+        "reason": null,
+        "pid": 308463,
+        "steps": 21,
+        "output_tokens": 157,
+        "threads": "1",
+        "affinity": "0,2,4,6",
+        "rss_gib": 0.6955718994140625
+      },
+      {
+        "case": "static-p1-m5-a3-coder-b200-off-q4",
+        "state": "running",
+        "worker_state": "running",
+        "reason": null,
+        "pid": 308464,
+        "steps": 185,
+        "output_tokens": 185,
+        "threads": "1",
+        "affinity": "0,2,4,6",
+        "rss_gib": 2.5380706787109375
+      },
+      {
+        "case": "static-p1-m5-a2-coder-b200-off-q4",
+        "state": "running",
+        "worker_state": "running",
+        "reason": null,
+        "pid": 308465,
+        "steps": 62,
+        "output_tokens": 62,
+        "threads": "1",
+        "affinity": "0,2,4,6",
+        "rss_gib": 2.591632843017578
+      }
+    ],
+    "export_state": {
+      "uploaded": {},
+      "last_success_utc": "2026-09-27T05:49:14.264331+00:00",
+      "last_error": null
+    },
+    "services": "active\nactive\n"
+  },
+  "server": {
+    "server_progress": {
+      "stage": "formal_active",
+      "counts": {
+        "smoke": {
+          "reviewed": 8
+        },
+        "formal32": {
+          "running": 24,
+          "cancelled_by_user": 8
+        },
+        "followup16": {
+          "running": 8,
+          "running_external": 4,
+          "assigned_local": 4
+        },
+        "ssd20": {
+          "running": 12
+        }
+      },
+      "updated_utc": "2026-09-27T05:49:28.364876+00:00",
+      "resource": {
+        "running": 44,
+        "mem_available_gib": 103.02207946777344,
+        "disk_free_gib": 80.46539306640625,
+        "worker_reserved_gib": 178.83291625976562
+      },
+      "warnings": [],
+      "formal_first_batch_size": 24,
+      "followup_size": 16,
+      "ssd_case_count": 20,
+      "active_case_count": 60,
+      "excluded_models": [
+        "M2"
+      ]
+    },
+    "external": [
+      {
+        "case_id": "static-p1-m5-a2-coder-b200-off-q4",
+        "state": "running_external",
+        "host": "local_wsl",
+        "executor_pid": 308465,
+        "external_updated_utc": "2026-09-27T05:49:13.494873+00:00",
+        "external_progress": {
+          "phase": "simulating",
+          "sim_time_s": 0,
+          "arrived_requests": 0,
+          "succeeded_requests": 0,
+          "produced_output_tokens": 0,
+          "steps": 0,
+          "event_counts": {
+            "capability": 1
+          }
+        }
+      },
+      {
+        "case_id": "static-p1-m5-a2-thinking-b200-off-q4",
+        "state": "running_external",
+        "host": "local_wsl",
+        "executor_pid": 308463,
+        "external_updated_utc": "2026-09-27T05:49:13.494729+00:00",
+        "external_progress": {
+          "phase": "simulating",
+          "sim_time_s": 0.6584770239319182,
+          "arrived_requests": 21,
+          "succeeded_requests": 0,
+          "produced_output_tokens": 55,
+          "steps": 12,
+          "event_counts": {
+            "capability": 88,
+            "request_arrival": 21,
+            "step": 12,
+            "operator": 11,
+            "resource": 2720,
+            "counter": 44
+          }
+        }
+      },
+      {
+        "case_id": "static-p1-m5-a3-coder-b200-off-q4",
+        "state": "running_external",
+        "host": "local_wsl",
+        "executor_pid": 308464,
+        "external_updated_utc": "2026-09-27T05:49:13.494805+00:00",
+        "external_progress": {
+          "phase": "simulating",
+          "sim_time_s": 0,
+          "arrived_requests": 0,
+          "succeeded_requests": 0,
+          "produced_output_tokens": 0,
+          "steps": 0,
+          "event_counts": {
+            "capability": 1
+          }
+        }
+      },
+      {
+        "case_id": "static-p1-m5-a3-thinking-b200-off-q4",
+        "state": "running_external",
+        "host": "local_wsl",
+        "executor_pid": 308462,
+        "external_updated_utc": "2026-09-27T05:49:13.494603+00:00",
+        "external_progress": {
+          "phase": "simulating",
+          "sim_time_s": 0.4439531216360886,
+          "arrived_requests": 10,
+          "succeeded_requests": 0,
+          "produced_output_tokens": 313,
+          "steps": 65,
+          "event_counts": {
+            "capability": 88,
+            "request_arrival": 10,
+            "step": 65,
+            "operator": 64,
+            "resource": 5740,
+            "counter": 256
+          }
+        }
+      },
+      {
+        "case_id": "static-p1-m6-a2-coder-b200-off-q4",
+        "state": "assigned_local",
+        "host": "local_wsl",
+        "executor_pid": null,
+        "external_updated_utc": null,
+        "external_progress": null
+      },
+      {
+        "case_id": "static-p1-m6-a2-thinking-b200-off-q4",
+        "state": "assigned_local",
+        "host": "local_wsl",
+        "executor_pid": null,
+        "external_updated_utc": null,
+        "external_progress": null
+      },
+      {
+        "case_id": "static-p1-m6-a3-coder-b200-off-q4",
+        "state": "assigned_local",
+        "host": "local_wsl",
+        "executor_pid": null,
+        "external_updated_utc": null,
+        "external_progress": null
+      },
+      {
+        "case_id": "static-p1-m6-a3-thinking-b200-off-q4",
+        "state": "assigned_local",
+        "host": "local_wsl",
+        "executor_pid": null,
+        "external_updated_utc": null,
+        "external_progress": null
+      }
+    ]
+  },
+  "controller_commit": "cf3552dbe71fb5e18df6513a53773fcbe0a27799",
+  "user_scope": "Local four cores only for original HBF M5/M6 A2/A3 coder/thinking eight; SSD M5/M6 eight remain server",
+  "tests": {
+    "queue_and_ownership": 6,
+    "archive_and_postcheck": 1
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "one two-request original complete traceA shared-prefix functional pilot",
+  "full_plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+  "selected_rows_one_based": [
+    42952,
+    42989
+  ],
+  "raw_row_sha256": [
+    "336b5cbca5829bf6a3fa1b3390545e28177be0b7eb20672b3581fc657fef617f",
+    "f8c27faf80265e28a61e65382f00fbff8bcd6f14032762326fe10afd962931a9"
+  ],
+  "request_ids": [
+    42951,
+    42988
+  ],
+  "input_lengths": [
+    70,
+    66
+  ],
+  "output_lengths": [
+    2,
+    8
+  ],
+  "scaled_timestamps_s": [
+    10743.531651041667,
+    10752.0670025
+  ],
+  "source_timestamps_s": [
+    7185.975,
+    7191.684
+  ],
+  "loader_time_origin_s": 10743.531651041667,
+  "relative_interarrival_s": 8.535351458333025,
+  "common_leading_hash_blocks": 3,
+  "block_tokens": 16,
+  "common_leading_hash_tokens": 48,
+  "hash_ids_preserved": true,
+  "lengths_timestamps_rows_byte_identical": true,
+  "plan_file": "/home/kyb/HBFidea/session2/tmp/prefix_m6_traceA_rows42952_42989_original.jsonl"
+}

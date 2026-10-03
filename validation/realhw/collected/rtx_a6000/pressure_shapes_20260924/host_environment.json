@@ -1,0 +1,7 @@
+{
+  "platform": "Linux-5.15.0-160-generic-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "cpu_count": 52,
+  "cpu_model": "Intel(R) Xeon(R) Gold 5320 CPU @ 2.20GHz",
+  "cpu0_governor": "schedutil"
+}

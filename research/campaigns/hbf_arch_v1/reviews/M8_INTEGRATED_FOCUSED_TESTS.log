@@ -1,0 +1,25 @@
+/home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+test_a2_a3_one_request_engine_resource_events (tests.test_llama405_fp8_runtime.Llama405FP8RuntimeTest.test_a2_a3_one_request_engine_resource_events) ... ok
+test_a2_a3_residency_ledgers_preserve_scales_and_one_kv_head (tests.test_llama405_fp8_runtime.Llama405FP8RuntimeTest.test_a2_a3_residency_ledgers_preserve_scales_and_one_kv_head) ... ok
+test_analytical_layer_precision_and_scale_cost (tests.test_llama405_fp8_runtime.Llama405FP8RuntimeTest.test_analytical_layer_precision_and_scale_cost) ... ok
+test_fp8_scale_buffer_precedes_weight_compute_under_cache_pressure (tests.test_llama405_fp8_runtime.Llama405FP8RuntimeTest.test_fp8_scale_buffer_precedes_weight_compute_under_cache_pressure) ... ok
+test_public_dtype_totals_module_exceptions_and_rank_capacity (tests.test_llama405_fp8_runtime.Llama405FP8RuntimeTest.test_public_dtype_totals_module_exceptions_and_rank_capacity) ... ok
+test_tp8_gqa_kv_and_dense_ffn_cross_prefill_decode (tests.test_dense_attention_memory_path.DenseAttentionMemoryPathTest.test_tp8_gqa_kv_and_dense_ffn_cross_prefill_decode) ... ok
+test_a2_expert_wave_is_consumed_before_eviction (tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_a2_expert_wave_is_consumed_before_eviction) ... ok
+test_a2_full_kv_streams_beyond_one_stack_capacity (tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_a2_full_kv_streams_beyond_one_stack_capacity) ... ok
+test_a2_long_prefill_tiles_then_decode (tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_a2_long_prefill_tiles_then_decode) ... ok
+test_m1_a2_runs_both_tp_ranks (tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_m1_a2_runs_both_tp_ranks) ... ok
+test_m2_a3_runs_all_eight_tp_ranks (tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_m2_a3_runs_all_eight_tp_ranks) ... ok
+test_one_token_kv_uses_valid_bytes_not_whole_megabyte (tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_one_token_kv_uses_valid_bytes_not_whole_megabyte) ... ok
+test_remaining_m1_a3_and_m2_a2_architecture_pairs (tests.test_hybrid_moe_memory_path.HybridMoeMemoryPathTest.test_remaining_m1_a3_and_m2_a2_architecture_pairs) ... ok
+test_a2_a3_one_request_engine_resource_events (tests.test_kimi_k27_code_runtime.KimiK27CodeRuntimeTest.test_a2_a3_one_request_engine_resource_events) ... ok
+test_a2_a3_single_request_through_engine (tests.test_ced_engram_runtime.CEDEngramRuntimeTest.test_a2_a3_single_request_through_engine) ... ok
+test_a2_a3_small_engine_fixture_has_sparse_resource_events (tests.test_deepseek_v4_flash_profile.DeepSeekV4FlashProfileTest.test_a2_a3_small_engine_fixture_has_sparse_resource_events) ... ok
+test_engine_unbinds_shared_cache_after_memory_failure (tests.test_step_route_cache.StepRouteCacheTest.test_engine_unbinds_shared_cache_after_memory_failure) ... ok
+test_shared_result_is_immutable_and_keys_keep_bin_and_model_identity (tests.test_step_route_cache.StepRouteCacheTest.test_shared_result_is_immutable_and_keys_keep_bin_and_model_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 32.162s
+
+OK

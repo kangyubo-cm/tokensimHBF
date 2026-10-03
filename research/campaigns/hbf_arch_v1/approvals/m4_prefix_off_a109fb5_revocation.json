@@ -1,0 +1,10 @@
+{
+  "schema_version": "hbf-approval-revocation-v1",
+  "approval_id": "m4-prefix-off-a109fb5-20260925-01",
+  "reviewer": "manager",
+  "state": "revoked_for_new_dispatch",
+  "code_commit": "a109fb50b825baa6ffa620d7ca2e54a0b9b8c05f",
+  "manifest_file_sha256": "bb57caa60bec472f6ee473a28ddbc8f8f80293ef7ae3ee51994137ffe6011fcd",
+  "reason": "Integer page distribution gives ceil share to leading chunk and starves trailing chunk; stop affected run, preserve all attempts, repair then versioned restart",
+  "at": "2026-09-24T18:27:35.006978+00:00"
+}

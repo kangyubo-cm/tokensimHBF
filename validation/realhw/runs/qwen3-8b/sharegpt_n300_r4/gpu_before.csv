@@ -1,0 +1,2 @@
+name, driver_version, memory.used [MiB], clocks.current.sm [MHz], clocks.max.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA RTX A6000, 580.173.02, 15 MiB, 210 MHz, 2100 MHz, 405 MHz, 53, 15.41 W

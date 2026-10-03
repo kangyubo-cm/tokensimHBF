@@ -1,0 +1,8 @@
+/home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+test_final_rank_snapshot_exports_only_actual_a0_counters (tests.test_hbm_resident_a0.HBMResidentA0Test.test_final_rank_snapshot_exports_only_actual_a0_counters) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.493s
+
+OK

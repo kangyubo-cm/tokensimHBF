@@ -1,0 +1,71 @@
+{
+  "schema_version": "hbf-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "campaign_id": "hbf_arch_v1",
+  "phase": "b200_prefix_off_v1",
+  "configuration_schema_version": "hbf-campaign-v1",
+  "manifest_file_sha256": "a5a3e1a55c513c1d73ec22e8c7bdb5564a3a7f83e3296919599131ed70ea9099",
+  "code_commit": "93a967329e624e8b9e2977b3302ff2ebb4bfa53b",
+  "allowed_case_ids": [
+    "b200-off-p3-m8-a2-tracea-q4",
+    "b200-off-p3-m8-a3-tracea-q4",
+    "b200-off-p3-m8-a2-thinking-q4",
+    "b200-off-p3-m8-a3-thinking-q4",
+    "b200-off-p3-m8-a2-coder-q4",
+    "b200-off-p3-m8-a3-coder-q4",
+    "b200-off-p3-m8-a2-traceb-q4",
+    "b200-off-p3-m8-a3-traceb-q4"
+  ],
+  "case_configuration_sha256": {
+    "b200-off-p3-m8-a2-tracea-q4": "8112cdeda69d0f958e9217a6f65420580731ff93650fc389affe949487e31c36",
+    "b200-off-p3-m8-a3-tracea-q4": "bf0588ad35891fc16c21da68f91a315d7bd3bc100c731326afcf64e05678edf5",
+    "b200-off-p3-m8-a2-thinking-q4": "59343dc9bf53c8a088c3bde022b7ad50a1c5ed4f35d04b290c548e106db124cf",
+    "b200-off-p3-m8-a3-thinking-q4": "8d3abbfbb9d40d88fa939de4019c64b31f7d8581bfd34701e2f79417a95f2413",
+    "b200-off-p3-m8-a2-coder-q4": "138d5590b3336d246dd8b66056c69bb0a57e9195531842a687b4e03147fe563a",
+    "b200-off-p3-m8-a3-coder-q4": "009820b8f3917331f5ea14cc7494b9a06f1e38465203e70b4d6f68e4e0d3a0d7",
+    "b200-off-p3-m8-a2-traceb-q4": "f36e49b98f132a1f953af217c5cbfbb933a32fec6827310c59b00335fccc48d0",
+    "b200-off-p3-m8-a3-traceb-q4": "02882087aab3580feb764a8883769d8573fdbc506c2d1142f71505a7c3e75bdc"
+  },
+  "approval_id": "cpu-off-93a96732-20260925-01",
+  "priority": 3,
+  "scope": "Exact unstarted source-specific CPU-only replacement for the listed cases. Preserve full trace, science, original started cases and outputs. Queue migration requires its separate guarded operational approval.",
+  "assumptions": [
+    "Public dtype totals and511exceptions support mixed module layout; individual109headers unavailable",
+    "F32 per-output scales and TP placement are explicit gradeD inference",
+    "Dense TP8 local FFN scratch124928B/token and finite118784B/stack scale buffer; A2tile798",
+    "Analytical target costs, not measured B200/HBF accuracy",
+    "Text-only,prefix-off; complete prefix-on128 remains mandatory",
+    "GC/endurance/component energy not modeled"
+  ],
+  "operational_limits": {
+    "single_dispatcher": true,
+    "max_workers": 50,
+    "initial_reservation_bytes": 4000000000,
+    "ram_budget_bytes": 192000000000,
+    "host_free_floor_bytes": 48000000000,
+    "minimum_free_disk_bytes": 21474836480,
+    "all_server_task_files_under": "/home/kyb/HBFidea",
+    "never_restart_started_case": true
+  },
+  "review_note": "Independent manager comparison of all approved rows after normalizing only exact code commit/release paths found zero science/config/trace differences. Source-specific code deltas match accepted writer/checker/progress/index modules; reuse prior numerical proof and session11tests per source. No new real-hardware accuracy claim.",
+  "source_approval_file_sha256": "2e6648af5a56f98c48a654584af0bdaaa46003fd3c1847a503567d6f9b93fcde",
+  "source_manifest_file_sha256": "ee58119f68e5eecf875f5ca8f941a4679b4ce34b33de9a413251e69d13515ebd",
+  "approved_utc": "2026-09-25T13:18:54.208931+00:00",
+  "review_evidence": [
+    "reviews/SIX_FROZEN_CPU_BACKPORTS_AND_OFF206_REVIEW.json",
+    "reviews/URGENT_CPU_ONLY_INTEGRATED_REVIEW.json",
+    "reviews/THREE_FROZEN_INDEX_BACKPORT_REVIEW.json"
+  ],
+  "replacement_old_run_keys": {
+    "b200-off-p3-m8-a2-tracea-q4": "88c947dd0ede9cb377250bbed5345f0215180d37f935e4e3cd45261c5791aded",
+    "b200-off-p3-m8-a3-tracea-q4": "baac997d99833afa0a672e4acb5534c917371d96756510631969799963bdd8be",
+    "b200-off-p3-m8-a2-thinking-q4": "970c37ec34ed140fb33ed8ab4135c9865dea6bf9c3eee22f5b6ac2e967b85117",
+    "b200-off-p3-m8-a3-thinking-q4": "5efa4144de36dabb623276c04aa85e4e98b39509a59a7b1acbd105ace410dbd5",
+    "b200-off-p3-m8-a2-coder-q4": "97b0534aac8e15b1dad0e790125abc09763c2a702ea587c8a8db54d64bc3504f",
+    "b200-off-p3-m8-a3-coder-q4": "aed4d4cf391ef9ad38bc0fe7079a3585b1b060086561dcc7fa86d70754931c0b",
+    "b200-off-p3-m8-a2-traceb-q4": "efe93805e03a3f7bf75aaea44d59325e4fbc71db41505c9ae48a10a27cd99bb4",
+    "b200-off-p3-m8-a3-traceb-q4": "2accf5a7b3e9fcaa5f1facd606e47c09dc1e131bff273e98a5c816eac2dac844"
+  },
+  "replacement_requires_never_started_guard": true
+}

@@ -1,0 +1,18 @@
+{
+  "git_only_export_restored": true,
+  "restored_files": 6495,
+  "checks": {
+    "verify-files": {
+      "returncode": 0,
+      "expected": 0
+    },
+    "smoke": {
+      "returncode": 0,
+      "expected": 0
+    },
+    "results": {
+      "returncode": 2,
+      "expected": 2
+    }
+  }
+}

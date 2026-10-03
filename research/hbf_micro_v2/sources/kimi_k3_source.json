@@ -1,0 +1,16 @@
+{
+  "repo": "moonshotai/Kimi-K3",
+  "revision": "f831ab66814297da540d832a5235f8e904f29d06",
+  "url": "https://huggingface.co/moonshotai/Kimi-K3/resolve/f831ab66814297da540d832a5235f8e904f29d06/config.json",
+  "sha256": "9710e121a58d03ac92c8d6da287a19541994319afbbe6d6202af001ffd379213",
+  "files": [
+    "configuration_kimi_k3.py",
+    "encoding_k3.py",
+    "kimi_k3_processor.py",
+    "kimi_k3_vision_processing.py",
+    "media_utils.py",
+    "modeling_kimi_k3.py",
+    "modeling_kimi_linear.py",
+    "tokenization_kimi.py"
+  ]
+}

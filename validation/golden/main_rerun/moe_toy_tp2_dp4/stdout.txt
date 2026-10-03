@@ -1,0 +1,30 @@
+request_time=MetricData(p50=0.009037137744827173, p99=0.009037137744827242, max=0.009037137744827242)
+prefill_time=MetricData(p50=0.002262667678619934, p99=0.002262667678619934, max=0.002262667678619934)
+decode_time=MetricData(p50=0.0022581566887357463, p99=0.002258156688735774, max=0.002258156688735774)
+decode_max_time=MetricData(p50=0.0022581566887357463, p99=0.002258156688735774, max=0.002258156688735774)
+prefill_idle_time=MetricData(p50=8.215650382226158e-15, p99=8.215650382226158e-15, max=8.215650382226158e-15)
+decode_idle_time=MetricData(p50=-1.199040866595169e-14, p99=3.3306690738754696e-16, max=3.3306690738754696e-16)
+Average prefill latency: 0.0022626676786199266
+Max prefill latency: 0.002262667678619934
+Min prefill latency: 0.0022626676786199063
+Average decode latency: 0.0022581566887357567
+Max decode latency: 0.002258156688735774
+Min decode latency: 0.0022581566887357463
+total time: 0.7999999999999999
+Thoughput: 10.0 r/s, 320.0 token/s
+Total preemptions: 0
+Prefix cache: hit_blocks=0, miss_blocks=0, hit_tokens=0, effective_prefill_tokens=256, hit_rate=0
+KV connector: transfers=0, blocks=0, bytes=0, latency=0.0, load_wait=0.0, save_wait=0.0
+Parallel: config={'tensor_parallel_size': 2, 'pipeline_parallel_size': 1, 'data_parallel_size': 4, 'data_parallel_rank': 0, 'data_parallel_size_local': 4, 'tensor_parallel_collective_latency_scale': 1.0, 'pipeline_parallel_activation_latency_scale': 1.0, 'enable_expert_parallel': True, 'expert_parallel_scope': 'global', 'expert_parallel_size': None, 'expert_placement_strategy': 'linear', 'all2all_backend': 'allgather_reducescatter'}, ranks=8/8, dp_placements={0: 2, 1: 2, 2: 2, 3: 2}, tp_group=[2, 1]@node, ep_group=8x1@cluster, sync_events=64, sync_latency=0.06766198328888887
+MoE: experts=4, top_k=2, ep_ranks=8, imbalance=1.0857142857142856, compute_latency=0.0005789320643086816, all2all_latency=0.0, straggler_latency=4.72488745980712e-07
+Latency: backends={'a100_sxm_40g': 'operator_table:analytical'}, queries=512, match_types={'analytical': 512}, missing_shapes=8 in 3 groups
+Latency WARNING analytical share per table: {'context_attention': '100%', 'elementwise': '100%', 'gemm': '100%', 'generation_attention': '100%', 'comm': '100%'}
+  missing moe {'dtype': 'fp16', 'hidden_size': 128, 'inter_size': 64, 'top_k': 2, 'num_experts': 4, 'tp_size': 1, 'ep_size': 8, 'distribution': 'uniform'} axes={'num_tokens': [4, 256]} queries=64 kinds={'table_absent': 64}
+  missing collective {'dtype': 'fp16', 'operation': 'all_reduce', 'group_size': 2, 'nodes': 1} axes={'message_bytes': [256, 8192]} queries=32 kinds={'table_absent': 32}
+  missing ep_all2all {'dtype': 'fp16', 'phase': 'dispatch', 'mode': 'allgather_reducescatter', 'ep_size': 8, 'nodes': 2} axes={'hidden_size': [128, 128], 'num_experts': [4, 4], 'num_tokens': [1, 32], 'top_k': [2, 2]} queries=32 kinds={'no_measured_mode': 32}
+Latency breakdown (s): gemm=0.0014, attention=0.0004, moe=0.0006, elementwise=0.0021, lm_head=0.0002, comm=0.0677, overhead=0.0000
+Prefill SLO Good Throughput: 8 r, 10.0 r/s
+Max-Decode SLO Good Throughput: 8 r, 10.0 r/s
+Prefill and Max-Decode SLO Good Throughput: 8 r, 10.0 r/s
+Decode SLO Good Throughput: 8 r, 10.0 r/s
+Prefill and Decode SLO Good Throughput: 8 r, 10.0 r/s

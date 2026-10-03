@@ -1,0 +1,10 @@
+{
+  "steps": "/home/kyb/HBFidea/validation/realhw/runs/qwen3-8b/step_bench/steps.jsonl",
+  "model": "qwen3-8b",
+  "cluster": "/home/kyb/HBFidea/tokensim-hbf/data/clusters/1_a6000/vllm024_qwen3_8b.json",
+  "operator_backend": "vllm_runtime_v3",
+  "step_overhead_us": 0.0,
+  "offset": 1,
+  "trim": 3,
+  "cuda_graphs": true
+}

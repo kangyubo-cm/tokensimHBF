@@ -1,0 +1,60 @@
+{
+  "reviewed_utc": "2026-09-24T23:50:44.100151+00:00",
+  "source_commit": "b5a57aa67c87b273cbce805488bef1a4843a6d7a",
+  "decision": "changes_requested_concentrated_source_semantics_batch",
+  "pilot_or_formal_authorized": false,
+  "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+  "evidence_reused": [
+    "exact source-only weights and text exclusions",
+    "40 backbone layers in both phases",
+    "four owning compressed KV/index sources and packed528/288/68B entries",
+    "accepted M5 core3ad54a2; no regression claim for older immutable releases"
+  ],
+  "findings": [
+    {
+      "id": "M6-W4A8",
+      "source": "inference_model.py181-195",
+      "implementation": "module_dtypes.routed_expert=nvfp4 in M6 generated YAML",
+      "impact": "Uses W4A4 peak for official FP4-weight/FP8-activation expert compute",
+      "required": "Retain stored nvfp4 tensor sizes, select effective nvfp4_a8 throughput and quant path."
+    },
+    {
+      "id": "M6-latent-index-phase",
+      "source": "inference_model.py462,537-547,739-761",
+      "implementation": "inherited indexer_projection stage includes wk(latent) before compressor projection/pool",
+      "impact": "Consumes dependent index-key work before latent exists; ratio1 compressor norm omitted",
+      "required": "Split independent query projection and dependent key conversion/publication after compression, with bounded latent lifetime."
+    },
+    {
+      "id": "M6-Engram-dequant-liveness",
+      "source": "inference_model.py317-324,353-365",
+      "implementation": "all weight page waves then all scale page waves; communication before combined dequant/projection/gate budget",
+      "impact": "Weight/scale pairing and BF16 pre-collective gather lifetime not represented",
+      "required": "Pair finite weight/scale waves, consume/dequant before BF16 allreduce, then projection/gate; bound gather buffer."
+    },
+    {
+      "id": "M6-Engram-bucket-geometry",
+      "source": "inference_engram.py87-123,148-184",
+      "implementation": "SyntheticEngramHash uses each head hash modulo whole layer table",
+      "impact": "Discards known disjoint prime bucket ranges, changing TP rank load and page locality",
+      "required": "Retain synthetic token/hash contents but use pinned per-head prime modulus and offset geometry."
+    },
+    {
+      "id": "M6-shared-selection-state",
+      "source": "inference_model.py569-580,583-610,722-737",
+      "implementation": "common candidate filter proxy and no finite published top-k/candidate state",
+      "impact": "Source20 block selection versus later mask/reuse not distinguished; candidate-constrained access and cross-layer state lifetime absent",
+      "required": "Bound shared per-query topk/candidate publication/consumption, select blocks once then apply masks; synthetic membership allowed, source newest-block rule and candidate domain retained. Selected KV stream-bypass may remain explicit."
+    }
+  ],
+  "direct_probe": {
+    "scope": "current selected-KV data policy, not a mandated new cache optimization",
+    "same_cold_source20_one_group_two_consumers_physical_B": [
+      4096,
+      4096
+    ],
+    "near_cache_entries_after": 0,
+    "interpretation": "Document stream-bypass separately from required shared topk/candidate metadata."
+  },
+  "next_actions": "session1 fixes complete batch; session2 prepares8 non-executable M6 configurations in parallel; no repeat of unchanged headers/M5 long pilots."
+}

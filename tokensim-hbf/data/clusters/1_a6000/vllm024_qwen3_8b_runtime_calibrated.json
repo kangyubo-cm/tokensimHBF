@@ -1,0 +1,51 @@
+{
+    "num_workers": 1,
+    "networks": {
+        "netw1": "ethernet100Gb"
+    },
+    "worker_groups": [
+        {
+            "role": "hybrid",
+            "hardware": "rtx_a6000",
+            "num_workers": 1,
+            "network": "netw1",
+            "hardware_overrides": {
+                "sources": {
+                    "calibrated-vllm-0.24-qwen3-8b": {
+                        "grade": "C",
+                        "reference": "validation/realhw/runtime_capacities_20260924.json; all ten original vLLM server startup logs: GPU KV cache size 193,376 tokens",
+                        "notes": "Runtime reserve matches 12,086 blocks of 16 tokens, observed in the original benchmark runs; corrects prior use of an unrelated 11,846-block startup."
+                    },
+                    "measured-a6000-power-traceA-x8": {
+                        "grade": "C",
+                        "reference": "validation/realhw runs/qwen3-8b/traceA_s600_n400_x8/power.csv (nvidia-smi 200 ms samples)",
+                        "notes": "Mean board power 288.6 W over samples with GPU utilization >= 50 %, 116.4 W with utilization 0 (engine up, no step); the A6000 sits at its 300 W cap whenever it runs a step."
+                    },
+                    "calibrated-serving-constants": {
+                        "grade": "C",
+                        "reference": "validation/realhw/calibrate.py",
+                        "notes": "Per-step overhead fitted on the calibration workloads (mean TPOT)."
+                    }
+                },
+                "memory": {
+                    "reserved_bytes": {
+                        "value": 6000803840,
+                        "source_id": "calibrated-vllm-0.24-qwen3-8b",
+                        "grade": "C"
+                    }
+                },
+                "power": {
+                    "tdp_w": 300,
+                    "idle_w": 116.4,
+                    "active_w": 288.6,
+                    "saturation_utilization": 0
+                },
+                "step_overhead_us": {
+                    "value": 0.0,
+                    "source_id": "calibrated-serving-constants",
+                    "grade": "C"
+                }
+            }
+        }
+    ]
+}

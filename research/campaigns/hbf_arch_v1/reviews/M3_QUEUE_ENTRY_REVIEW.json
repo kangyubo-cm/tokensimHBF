@@ -1,0 +1,18 @@
+{
+  "reviewer": "manager",
+  "observed_utc": "2026-09-24T20:39:13.581660+00:00",
+  "source": "Direct dispatcher_status and read-only SQLite query",
+  "dispatcher_pid": 3577119,
+  "registry_batch_count": 3,
+  "registry_error": null,
+  "running_total": 24,
+  "M3_enqueued": 8,
+  "M3_pending": 8,
+  "M3_attempts": 0,
+  "M3_code_commit": "7e41ae31cb04e3de5f3a069848047e1f06e4035e",
+  "M3_manifest_sha256": "6bdd2604af1918581f6ef2647c3899163673333e89168ce7422d2c5ff4130762",
+  "logical_approved_case_count": 32,
+  "logical_campaign_case_count": 128,
+  "raw_blocked352_note": "Three manifest views include repeated unapproved cells; not extra research cases",
+  "not_a_result_acceptance": true
+}

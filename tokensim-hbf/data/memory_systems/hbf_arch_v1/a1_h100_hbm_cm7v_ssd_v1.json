@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "architecture_id": "A1",
+  "mode": "hbm_ssd",
+  "device_id": "h100_hbm_ssd_control_v1",
+  "source_id": "a1-cm7v-source-assumptions",
+  "stacks": 4,
+  "media_capacity_bytes_per_stack": 3200000000000,
+  "controller_sram_bytes_per_stack": 0,
+  "weight_tile_bytes": 8388608,
+  "staging_reserved_bytes_per_stack": 20971520,
+  "pipeline_chunk_bytes": 1048576,
+  "staging_slots_per_stack": 2,
+  "staging_buffer_bytes_per_slot": 1048576,
+  "page_bytes": 4096,
+  "planes_per_stack": 256,
+  "media_read_bytes_per_s_per_stack": 14000000000,
+  "media_write_bytes_per_s_per_stack": 6750000000,
+  "read_page_latency_s": 8e-05,
+  "write_page_latency_s": 4e-05,
+  "h2f_read_bytes_per_s_per_stack": 14178461538.5,
+  "h2f_write_bytes_per_s_per_stack": 14178461538.5,
+  "h2f_latency_s": 1e-07,
+  "gpu_shared_entry_bytes_per_s": 56713846154,
+  "primary_shared_bus_bytes_per_s": 3350000000000,
+  "share_primary_entry": false,
+  "cache_policy": "lru",
+  "activation_schedule": "token_tile_through_all_layers",
+  "prefetch_policy": "none",
+  "overlap_policy": "current_layer_fetch_before_compute",
+  "plane_mapping": "synthetic_round_robin",
+  "initial_weights": "backing_ssd",
+  "initial_request_state": "zero_initialized",
+  "embedding_access_model": "deterministic_hash_rows_from_block_ids",
+  "embedding_cache_policy": "none",
+  "embedding_seed": 0,
+  "extra_gc_write_amplification": 1.0,
+  "gc_status": "not_modeled",
+  "hbm_cache_bytes_per_stack": 21474836480,
+  "hbm_array_read_bytes_per_s": 3350000000000,
+  "hbm_array_write_bytes_per_s": 3350000000000,
+  "ssd_read_iops_per_stack": 2700000,
+  "ssd_write_iops_per_stack": 600000,
+  "ssd_mixed_iops_per_stack": 1049000,
+  "ssd_io_coalesce_bytes": 131072,
+  "ssd_small_io_curve_status": "derived_reference_not_direct_lookup",
+  "ssd_small_io_curve": [
+    {
+      "size_bytes": 4096,
+      "qd1_read_latency_us_candidate": 80.37,
+      "qd1_write_latency_us_candidate": 41.667,
+      "grade": "D"
+    },
+    {
+      "size_bytes": 16384,
+      "qd1_read_latency_us_candidate": 81.17,
+      "qd1_write_latency_us_candidate": 42.427,
+      "grade": "D"
+    },
+    {
+      "size_bytes": 65536,
+      "qd1_read_latency_us_candidate": 84.681,
+      "qd1_write_latency_us_candidate": 49.709,
+      "grade": "D"
+    },
+    {
+      "size_bytes": 131072,
+      "qd1_read_latency_us_candidate": 89.362,
+      "qd1_write_latency_us_candidate": 59.418,
+      "grade": "D"
+    },
+    {
+      "size_bytes": 1048576,
+      "qd1_read_latency_us_candidate": 154.898,
+      "qd1_write_latency_us_candidate": 195.345,
+      "grade": "D"
+    }
+  ],
+  "notes": "KIOXIA CM7-V E3.S 3.2 TB x4: 14/6.75 GB/s and 2.7M/600k 4KiB IOPS per drive are manufacturer up-to ceilings. Intrinsic QD1 80/40 us, mixed-QD32 1.049M IOPS and four-drive PCIe 5.0 x16 effective 0.90 payload are grade-D assumptions. The listed intermediate-size curve is a derived reference (latency + max(bytes/bandwidth, commands/IOPS)), not a separately measured lookup table. HBM is finite; no host DRAM cache, SSD GC or endurance model. H100 variant keeps the same four CM7-V media/controller/PCIe ceilings and grade-D small-I/O curve; installed HBM is 80 GiB (20 GiB installed per stack) with a 3.35e12 B/s grade-D shared array. A1 keeps the accepted B200 raw near-cache budget convention: no extra catalog runtime reserve is subtracted from the profile cache; staging/workspace still is.",
+  "hbm_runtime_reserved_bytes_per_stack": 0
+}

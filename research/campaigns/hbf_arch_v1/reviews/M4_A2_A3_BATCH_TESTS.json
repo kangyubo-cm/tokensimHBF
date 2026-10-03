@@ -1,0 +1,21 @@
+{
+  "source_commits": [
+    "77107b994d3d2d98f127e6748546a7919006d4de",
+    "904f5fdb7b84732c5800dee488350d7a5cf1cbe1"
+  ],
+  "exit_code": 1,
+  "wall_s": 4.360791006999989,
+  "command": [
+    "/home/kyb/HBFidea/.venv/bin/python",
+    "-m",
+    "unittest",
+    "tests.test_campaign_memory_path",
+    "tests.test_memory_fabric",
+    "tests.test_campaign_core_hooks",
+    "tests.test_gdn2_path",
+    "tests.test_serving_overheads",
+    "tests.test_architecture_boundaries",
+    "-q"
+  ],
+  "scope": "one concentrated M4 A2/A3 batch and affected adapter regression"
+}

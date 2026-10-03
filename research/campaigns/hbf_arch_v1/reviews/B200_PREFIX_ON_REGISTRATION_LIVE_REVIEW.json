@@ -1,0 +1,21 @@
+{
+  "checked_epoch_s": 1790322157.5121205,
+  "status": "independently_verified_B200256_registered",
+  "registry_sha256": "44644a652fc8bd7731f76d2b10e4c18058229fbe9515753cc0ee79ff8d47e85a",
+  "batch_count": 13,
+  "controller_pid": 421874,
+  "controller_commit": "24ff232bb7569928c6744708195f2ba13cccdcd4",
+  "on_science_commit": "979784ec1c3be4ea573c020aba77d35c03713ff4",
+  "on_manifest_sha256": "b01e64246fc19914921d2b5c0d03ad32ba27de4ef148d129d63fc7e6b7d85fb1",
+  "B200off_states": {
+    "running": 50,
+    "pending": 78
+  },
+  "B200on_states": {
+    "pending": 128
+  },
+  "previous_running_identity_preserved_count": 50,
+  "on_cases_never_started": 128,
+  "no_registry_errors": true,
+  "current_terminal_off_cases": []
+}

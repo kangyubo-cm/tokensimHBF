@@ -1,0 +1,8 @@
+{
+  "plan": "traceA_s600_n400_x4",
+  "kv_tokens": 193376,
+  "block_size": 16,
+  "kv_blocks": 12086,
+  "source": "vllm_server.log",
+  "source_line": "(EngineCore pid=464984) INFO 09-23 15:53:50 [kv_cache_utils.py:2146] GPU KV cache size: 193,376 tokens"
+}

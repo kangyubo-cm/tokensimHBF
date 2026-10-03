@@ -1,0 +1,31 @@
+test_a_missing_reason_remains_explicit_when_another_is_inactive (test_measurement_health.MeasurementHealthTest.test_a_missing_reason_remains_explicit_when_another_is_inactive) ... ok
+test_high_end_snapshot_does_not_prove_a_thermal_reason (test_measurement_health.MeasurementHealthTest.test_high_end_snapshot_does_not_prove_a_thermal_reason) ... ok
+test_idle_low_clock_is_not_thermal_throttling (test_measurement_health.MeasurementHealthTest.test_idle_low_clock_is_not_thermal_throttling) ... ok
+test_legacy_frequency_variation_remains_unknown_not_clean (test_measurement_health.MeasurementHealthTest.test_legacy_frequency_variation_remains_unknown_not_clean) ... ok
+test_monitor_error_is_not_reported_as_a_clean_measurement (test_measurement_health.MeasurementHealthTest.test_monitor_error_is_not_reported_as_a_clean_measurement) ... ok
+test_new_reason_names_and_unavailable_sensor_values (test_measurement_health.MeasurementHealthTest.test_new_reason_names_and_unavailable_sensor_values) ... ok
+test_complete (test_replay_contract.ReplayContractTest.test_complete) ... ok
+test_disconnect_and_short_stream (test_replay_contract.ReplayContractTest.test_disconnect_and_short_stream) ... ok
+test_empty_is_not_success (test_replay_contract.ReplayContractTest.test_empty_is_not_success) ... ok
+test_missing_and_duplicate (test_replay_contract.ReplayContractTest.test_missing_and_duplicate) ... ok
+test_does_not_add_positive_overhead_when_steps_are_already_slow (test_validation.IndependentCalibrationTest.test_does_not_add_positive_overhead_when_steps_are_already_slow) ... ok
+test_missing_measured_decode_is_rejected (test_validation.IndependentCalibrationTest.test_missing_measured_decode_is_rejected) ... ok
+test_uses_residual_above_the_existing_baseline_and_excludes_prefill (test_validation.IndependentCalibrationTest.test_uses_residual_above_the_existing_baseline_and_excludes_prefill) ... ok
+test_missing_send_cannot_silently_use_planned_time (test_validation.ObservedArrivalTest.test_missing_send_cannot_silently_use_planned_time) ... ok
+test_plan_mismatch_rejected (test_validation.ObservedArrivalTest.test_plan_mismatch_rejected) ... ok
+test_preserves_ids_and_failed_request_load_when_sends_reorder (test_validation.ObservedArrivalTest.test_preserves_ids_and_failed_request_load_when_sends_reorder) ... ok
+test_duplicate_ids_cannot_silently_overwrite_observations (test_validation.PairedValidationTest.test_duplicate_ids_cannot_silently_overwrite_observations) ... ok
+test_empty_overlap_is_an_error (test_validation.PairedValidationTest.test_empty_overlap_is_an_error) ... ok
+test_failed_request_keeps_sample_incomplete (test_validation.PairedValidationTest.test_failed_request_keeps_sample_incomplete) ... ok
+test_identical_complete_run_passes_distribution_checks (test_validation.PairedValidationTest.test_identical_complete_run_passes_distribution_checks) ... ok
+test_matching_ids_with_different_lengths_cannot_pass (test_validation.PairedValidationTest.test_matching_ids_with_different_lengths_cannot_pass) ... ok
+test_tail_regression_is_not_hidden_by_a_good_mean (test_validation.PairedValidationTest.test_tail_regression_is_not_hidden_by_a_good_mean) ... ok
+test_throughput_uses_recorded_send_times (test_validation.PairedValidationTest.test_throughput_uses_recorded_send_times) ... ok
+test_ambiguous_log_does_not_select_a_convenient_capacity (test_validation.RuntimeCapacityTest.test_ambiguous_log_does_not_select_a_convenient_capacity) ... ok
+test_reads_capacity_from_the_actual_run_log (test_validation.RuntimeCapacityTest.test_reads_capacity_from_the_actual_run_log) ... ok
+test_wrong_memory_pool_cannot_pass_with_matching_timings (test_validation.RuntimeCapacityTest.test_wrong_memory_pool_cannot_pass_with_matching_timings) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.022s
+
+OK

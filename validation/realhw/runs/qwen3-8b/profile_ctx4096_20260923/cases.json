@@ -1,0 +1,35 @@
+[
+ {
+  "case": "decode_B8_L4096",
+  "kind": "decode",
+  "B": 8,
+  "L": 4096,
+  "steps": 8
+ },
+ {
+  "case": "decode_B16_L4096",
+  "kind": "decode",
+  "B": 16,
+  "L": 4096,
+  "steps": 8
+ },
+ {
+  "case": "decode_B24_L4096",
+  "kind": "decode",
+  "B": 24,
+  "L": 4096,
+  "steps": 8
+ },
+ {
+  "case": "mixed_B1_L4096_S256",
+  "kind": "mixed",
+  "B": 1,
+  "L": 4096,
+  "S": 256
+ },
+ {
+  "case": "packed_S8192",
+  "kind": "packed",
+  "S": 8192
+ }
+]

@@ -1,0 +1,42 @@
+{
+  "base_commit": "792e72ae69694bd62028df2f66d83919b56e4103",
+  "status": "local_direct_fixture_passed_manager_review_pending",
+  "cases": [
+    {
+      "case": "m5_88000_context_q8",
+      "slot_bytes": 2097152,
+      "wave_count": 6,
+      "maximum_physical_wave_bytes": 2097152,
+      "total_logical_remote_bytes": 3868672,
+      "total_physical_page_bytes": 11198464,
+      "nominal_unique_page_bytes": 11194368,
+      "page_rounding_extra_bytes": 4096,
+      "logical_selected_gpu_read_bytes": 4194304,
+      "completion_s": 5.6951099686703103e-05
+    },
+    {
+      "case": "m5_88000_context_q1_1mib_slot",
+      "slot_bytes": 1048576,
+      "wave_count": 2,
+      "maximum_physical_wave_bytes": 1048576,
+      "total_logical_remote_bytes": 524288,
+      "total_physical_page_bytes": 2007040,
+      "nominal_unique_page_bytes": 2002944,
+      "page_rounding_extra_bytes": 4096,
+      "logical_selected_gpu_read_bytes": 524288,
+      "completion_s": 1.3581636663023678e-05
+    },
+    {
+      "case": "fitting_one_group",
+      "slot_bytes": 2097152,
+      "wave_count": 1,
+      "maximum_physical_wave_bytes": 4096,
+      "total_logical_remote_bytes": 1024,
+      "total_physical_page_bytes": 4096,
+      "nominal_unique_page_bytes": 4096,
+      "page_rounding_extra_bytes": 0,
+      "logical_selected_gpu_read_bytes": 1024,
+      "completion_s": 4.110871664845173e-06
+    }
+  ]
+}

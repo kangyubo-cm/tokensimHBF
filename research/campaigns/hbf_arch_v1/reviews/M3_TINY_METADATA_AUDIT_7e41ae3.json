@@ -1,0 +1,22 @@
+{
+  "code_commit": "7e41ae31cb04e3de5f3a069848047e1f06e4035e",
+  "check_valid": true,
+  "check_errors": [],
+  "labels_correct": true,
+  "capabilities": [
+    "embedding_page_access_model",
+    "embedding_real_token_ids",
+    "hbf_component_energy",
+    "hbf_gc",
+    "hybrid_kda_mla_moe_kv",
+    "module_weight_components",
+    "moe_token_layer_uniform",
+    "prefix_state_snapshot"
+  ],
+  "operator_kinds": [
+    "hybrid_kda_mla_moe"
+  ],
+  "request_count": 1,
+  "output_tokens": 2,
+  "scope": "tiny synthetic metadata fixture, numeric full real-trace pilot retained under predecessor488"
+}

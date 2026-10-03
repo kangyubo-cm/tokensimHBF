@@ -1,0 +1,368 @@
+{
+  "reviewer": "manager",
+  "reviewed_utc": "2026-09-24T20:05:59.430781+00:00",
+  "manifest_sha256": "bf634082470776e192ac183d8f74c1b5916aeaae54d0a42a1b9a4cd3d3056784",
+  "code_commit": "b5f74c718f784fe68b795dbc0d19d5a28a9e239f",
+  "status": "passed",
+  "selected_cases": [
+    {
+      "case_id": "b200-off-p1-m1-a2-tracea-q4",
+      "configuration_sha256": "0af203ef7e027624224a76304dad86c3b60a55820f4917819a370f568feada13",
+      "tp": 2,
+      "dp": 4,
+      "prefix_cache": false,
+      "trace_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3"
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-tracea-q4",
+      "configuration_sha256": "f1bb6855b5cb2e366b38a8e93f8faba7ef770d1a187bcc7a503a4b32a15969bb",
+      "tp": 2,
+      "dp": 4,
+      "prefix_cache": false,
+      "trace_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-tracea-q4",
+      "configuration_sha256": "c6bfb89fc7c278a79bc288a51940ef4d61f5642dca58605d3c2fcd5229ab60a9",
+      "tp": 8,
+      "dp": 1,
+      "prefix_cache": false,
+      "trace_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-tracea-q4",
+      "configuration_sha256": "20dc1a2fae10f13b41f5cea71f86fcfc1a06fbe8e4d1426fa2b36cace5cfa129",
+      "tp": 8,
+      "dp": 1,
+      "prefix_cache": false,
+      "trace_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3"
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-thinking-q4",
+      "configuration_sha256": "fe83917d4e967e7d7b308beb337369c3c8b86c9e9eaa8149afab02631412d2b0",
+      "tp": 2,
+      "dp": 4,
+      "prefix_cache": false,
+      "trace_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593"
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-thinking-q4",
+      "configuration_sha256": "d333716c67bea5e7d4afb783a4bcfde390701c483a920d3534fbcc6bdc7cd1b6",
+      "tp": 2,
+      "dp": 4,
+      "prefix_cache": false,
+      "trace_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-thinking-q4",
+      "configuration_sha256": "6e5b5bb5e6746cce83d362c7fe5a8133f908c07610611cd1d2cf5e299d835021",
+      "tp": 8,
+      "dp": 1,
+      "prefix_cache": false,
+      "trace_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-thinking-q4",
+      "configuration_sha256": "e8892a80b246491e8b2f9890e5331291f7d70cbf97a54ec1c60a134bee9979bd",
+      "tp": 8,
+      "dp": 1,
+      "prefix_cache": false,
+      "trace_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593"
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-coder-q4",
+      "configuration_sha256": "9ea93184a4bfcaadac6f0967822e714687f08032ffd5a8183959e66bd52d8b99",
+      "tp": 2,
+      "dp": 4,
+      "prefix_cache": false,
+      "trace_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b"
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-coder-q4",
+      "configuration_sha256": "8c80ac5c4cde354c56548ad108892ec5cd565140068d17e3470ad3a8a2033065",
+      "tp": 2,
+      "dp": 4,
+      "prefix_cache": false,
+      "trace_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-coder-q4",
+      "configuration_sha256": "0856d55737c729ca17d2bd9ed02a396793fa37ab4d389f5acd1a2b4f948c8d84",
+      "tp": 8,
+      "dp": 1,
+      "prefix_cache": false,
+      "trace_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-coder-q4",
+      "configuration_sha256": "91bd681d65304135f48b7110ee2d2bc8ce4a1d09e7535341ca14248012e3f055",
+      "tp": 8,
+      "dp": 1,
+      "prefix_cache": false,
+      "trace_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b"
+    },
+    {
+      "case_id": "b200-off-p1-m1-a2-traceb-q4",
+      "configuration_sha256": "3a3c827f833f145694bebdc75a260cd52e7e237f7d2a817435f07cae2ba32fcd",
+      "tp": 2,
+      "dp": 4,
+      "prefix_cache": false,
+      "trace_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c"
+    },
+    {
+      "case_id": "b200-off-p1-m1-a3-traceb-q4",
+      "configuration_sha256": "3c869eab9358c459852a1925c3ea7ceba68d85195775244cca515c9ebd6da3c6",
+      "tp": 2,
+      "dp": 4,
+      "prefix_cache": false,
+      "trace_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a2-traceb-q4",
+      "configuration_sha256": "891e5f662aeac3484f968c7a1787fa8e00855a212f3914225cf9d53637b01199",
+      "tp": 8,
+      "dp": 1,
+      "prefix_cache": false,
+      "trace_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c"
+    },
+    {
+      "case_id": "b200-off-p1-m2-a3-traceb-q4",
+      "configuration_sha256": "768a7a05740e08c57c910b99c05a36b0a3167de78c11f573174a0b9844592011",
+      "tp": 8,
+      "dp": 1,
+      "prefix_cache": false,
+      "trace_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c"
+    }
+  ],
+  "case_count": 16,
+  "all_128_control_parameters_preserved": true,
+  "all_case_hashes_checked": true,
+  "trace_identity_reused": "All original trace dictionaries/SHAs unchanged from previously independently reviewed a466 manifest; no expensive source rehash",
+  "reviewed_unique_asset_hashes": {
+    "research/hbf_campaign/profiles/model_roster_v1_1.json": "0ee52f2ba487dc20d1376f84b91187f3db29fee2928e40e9d1bb61ecc4326509",
+    "tokensim-hbf/data/models/qwen3.5-35b-a3b-fp8.yaml": "ea611c112f8d36dfed0649901001ec609e9d3b831e847f15d5e43bda37e43e23",
+    "research/hbf_campaign/profiles/b200_architectures_v1.json": "14f661d7db58ff75446a59f293896c542023113e59eb51c7c2d5c0a1c797f7a2",
+    "tokensim-hbf/data/devices/b200_hbf_sram_v1.yaml": "879f9ab532893f93f5c939dc27e23d1d5f6f7d96b38e6f5d7df5f6d3ea84bc8e",
+    "research/hbf_campaign/profiles/common_fabric_v1.json": "c3f7f6a70aa0ba1ece86dd06914e4ff6c66cdf4bebbef6c7855fcd58322918aa",
+    "tokensim-hbf/data/topologies/common_fabric_v1.yaml": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+    "tokensim-hbf/data/psla/hbf_arch_v1/qwen3.5-35b-a3b-fp8.json": "fdd63f6ed70f577657f97935083ed90312635184dad29f086086a8fff0460b50",
+    "tokensim-hbf/data/clusters/hbf_arch_v1/m1_a2_b200_tp2_dp4.json": "25d3c4f7476881f9fe31a7dae326bdd7f34b0689edbc29cfad817ec692ff370b",
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/a2_b200_hbf_sram_v1.json": "a0aa111d76020b5422a69ce0998c5c8483c09b7a577b71709073fe72fbdec7da",
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/m1_a2_tensor_residency.json": "efd75a63dae8e369fc79c5a5b1eedbfea283a3d134d7e92f2737b71da078e670",
+    "tokensim-hbf/data/devices/b200_h3_hbm_hbf_v1.yaml": "03ab8b11215a4b8115ca66a067c87e1a3f0a63a9fe535659fa8693f94b3a1601",
+    "tokensim-hbf/data/clusters/hbf_arch_v1/m1_a3_b200_tp2_dp4.json": "55886b8b6b65221fd7e815eb2cd0f22b8e43598e247c2aa09e0b4636b7e8d0b7",
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/a3_b200_h3_hbm_hbf_v1.json": "2f64e688022f35514064382f325b362c216d77309ba6a0fa91eecee9db3f4333",
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/m1_a3_tensor_residency.json": "56513b1725f44b6507cdd4c46907f8bfbc78fafedd3cb211f5eb1ded880745b0",
+    "tokensim-hbf/data/models/qwen3.5-397b-a17b-fp8.yaml": "fde7e7be87107c70c797993a84f2e223cebdd70ddd0c0ce23cabab7246995fac",
+    "tokensim-hbf/data/psla/hbf_arch_v1/qwen3.5-397b-a17b-fp8.json": "05fb6b7f59ac2690d93f59e474da298c55ec5814e552dd689684fb103eda11e8",
+    "tokensim-hbf/data/clusters/hbf_arch_v1/m2_a2_b200_tp8.json": "2a1301e00eeb4e43d2b1aee942141ac0f5b5ea63c57cea98c602f30873af60ce",
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/m2_a2_tensor_residency.json": "5d4cea4d064bdc49d907b6bb0035ab49548d6bf9879676cbd8f9541c45c3079b",
+    "tokensim-hbf/data/clusters/hbf_arch_v1/m2_a3_b200_tp8.json": "6c84367d9d933f98c81c9fec9d8a1702151e51173d9ec5c57dde8a87991d7f14",
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/m2_a3_tensor_residency.json": "bb3325e5c944e59ae20f84bcb47b1ed4884dfdb8066eb175818e0346d65ed09e"
+  },
+  "all_32_rank_ledger_checks": {
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/m1_a2_tensor_residency.json": [
+      {
+        "rank_id": 0,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      },
+      {
+        "rank_id": 1,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      },
+      {
+        "rank_id": 2,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      },
+      {
+        "rank_id": 3,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      },
+      {
+        "rank_id": 4,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      },
+      {
+        "rank_id": 5,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      },
+      {
+        "rank_id": 6,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      },
+      {
+        "rank_id": 7,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      }
+    ],
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/m1_a3_tensor_residency.json": [
+      {
+        "rank_id": 0,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      },
+      {
+        "rank_id": 1,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      },
+      {
+        "rank_id": 2,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      },
+      {
+        "rank_id": 3,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      },
+      {
+        "rank_id": 4,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      },
+      {
+        "rank_id": 5,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      },
+      {
+        "rank_id": 6,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      },
+      {
+        "rank_id": 7,
+        "weight_bytes": 17877263616,
+        "kv_bytes_per_token": 10240,
+        "state_and_conv_bytes_per_request": 32194560
+      }
+    ],
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/m2_a2_tensor_residency.json": [
+      {
+        "rank_id": 0,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      },
+      {
+        "rank_id": 1,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      },
+      {
+        "rank_id": 2,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      },
+      {
+        "rank_id": 3,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      },
+      {
+        "rank_id": 4,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      },
+      {
+        "rank_id": 5,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      },
+      {
+        "rank_id": 6,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      },
+      {
+        "rank_id": 7,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      }
+    ],
+    "tokensim-hbf/data/memory_systems/hbf_arch_v1/m2_a3_tensor_residency.json": [
+      {
+        "rank_id": 0,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      },
+      {
+        "rank_id": 1,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      },
+      {
+        "rank_id": 2,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      },
+      {
+        "rank_id": 3,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      },
+      {
+        "rank_id": 4,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      },
+      {
+        "rank_id": 5,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      },
+      {
+        "rank_id": 6,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      },
+      {
+        "rank_id": 7,
+        "weight_bytes": 50073762112,
+        "kv_bytes_per_token": 15360,
+        "state_and_conv_bytes_per_request": 24007680
+      }
+    ]
+  },
+  "code_identity": "git diff of all tokensim-hbf and research/hbf_campaign source versus manager reviewed tree was empty; remote HEAD exact and clean verified",
+  "capability_reason_note": "Generator reason says awaiting review; this manager review and approval complete that step",
+  "pilot_scope": "Read both finalkv output statuses and six request Parquet records directly: exactb5 code; all3 IDs/timestamps/17913 input/1148 output preserved for each; valid time ordering and successful complete generation. Full-trace result acceptance remains pending."
+}

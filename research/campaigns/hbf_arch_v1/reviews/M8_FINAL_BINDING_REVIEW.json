@@ -1,0 +1,77 @@
+{
+  "reviewed_utc": "2026-09-25T03:11:17.086963+00:00",
+  "status": "accepted_corrected_M8_eight_P3_cases",
+  "code_commit": "049b81a5d58aecc5cd185f4fbd0732e4bd51f316",
+  "manifest_file_sha256": "ee58119f68e5eecf875f5ca8f941a4679b4ce34b33de9a413251e69d13515ebd",
+  "cases": [
+    {
+      "case_id": "b200-off-p3-m8-a2-tracea-q4",
+      "configuration_sha256": "4a134e305214b74e6036ec9f84e86a4e78e7da2f50893d4061a3e95062309aa6",
+      "priority": 3,
+      "validated": true
+    },
+    {
+      "case_id": "b200-off-p3-m8-a3-tracea-q4",
+      "configuration_sha256": "0cc0d1047aa3a2e3d7f8f28aa6b012bf19899e8d163bafd9bafffc625eed11b5",
+      "priority": 3,
+      "validated": true
+    },
+    {
+      "case_id": "b200-off-p3-m8-a2-thinking-q4",
+      "configuration_sha256": "0de7919580401cb2ee66777c0911d854ffcc6de7ca6b2a19293dbb36f9b88028",
+      "priority": 3,
+      "validated": true
+    },
+    {
+      "case_id": "b200-off-p3-m8-a3-thinking-q4",
+      "configuration_sha256": "db0c937c8fba533560b9c84b5f4df23e9a762de29b70c6a9fb7a4c1ca6272fe7",
+      "priority": 3,
+      "validated": true
+    },
+    {
+      "case_id": "b200-off-p3-m8-a2-coder-q4",
+      "configuration_sha256": "2f0d627684ec9757c030a80e2e17f2726ce96fd80c04abed2782265234af2934",
+      "priority": 3,
+      "validated": true
+    },
+    {
+      "case_id": "b200-off-p3-m8-a3-coder-q4",
+      "configuration_sha256": "bc69d6b42cd836e2ee12c97c7a7ff34b91a8229bf5804d7dc32bb0aa5dbec16b",
+      "priority": 3,
+      "validated": true
+    },
+    {
+      "case_id": "b200-off-p3-m8-a2-traceb-q4",
+      "configuration_sha256": "27c7b7040b17d00df5970eb834365c47da74ade4ce5c75ca0997ecab15e0f454",
+      "priority": 3,
+      "validated": true
+    },
+    {
+      "case_id": "b200-off-p3-m8-a3-traceb-q4",
+      "configuration_sha256": "eeef05f59372f5d80190a4fe2eecaa52b694f7fa7167130fb6ebe1b3a87d8e82",
+      "priority": 3,
+      "validated": true
+    }
+  ],
+  "assets_checked_against_Git": 14,
+  "pilot_second_review": {
+    "raw_original_row20_byte_identical": true,
+    "input_tokens": 859,
+    "output_tokens": 93,
+    "steps": 93,
+    "all8TP_initial_bins": 2,
+    "workspace_peak_B_per_stack": 33551872.0,
+    "session_check_valid": true,
+    "causal_times_and_step_sum": true,
+    "frozen_observability_present": true
+  },
+  "core_review": "reviews/M8_TP_WORKSPACE_REVIEW.json",
+  "A3_evidence_reused": "samecorrectedcore tinyengine",
+  "superseded_unapproved_version": "2fbb327/d61e9/row59 preserved and excluded",
+  "limitations": [
+    "Public aggregate/511exceptions supported; individual109headers unavailable",
+    "F32 scale layout and TP placement gradeD inference",
+    "Analytical target latency, no measured B200/HBF accuracy claim",
+    "Prefix-off; A0/A1 and prefix-on follow separately"
+  ]
+}

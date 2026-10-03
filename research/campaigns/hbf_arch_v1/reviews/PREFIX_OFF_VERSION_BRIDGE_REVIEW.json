@@ -1,0 +1,168 @@
+{
+  "status": "bridge_evidence_accepted_with_metric_qualifications",
+  "on_core_before_label_fix": "21791a843d3f3a6118865841e3cbf8a98b25463c",
+  "case_count": 32,
+  "scope": "same frozen profile,data,TPDP for old code andnew code;8 models x4architectures,cold8prefill thenwarm1decode; nofulltrace rerun",
+  "latency_and_snapshot_numeric_probe_matches": 32,
+  "resource_category_matches_before_label_fix": 31,
+  "sole_category_mismatch": "M4A2 olda466 correct weight labels vs new shadowing defect; variable renamed,forced dirty-eviction regression catches bothweights/expert_weights,9 tests pass; corrected M4A2 common fields now match",
+  "metadata_fix_changes_timing_or_total_bytes": false,
+  "known_nonnumeric_differences": [
+    "new model-specific classes andreport fields behind structural gates",
+    "step-local route reuse andidle-template CPU optimization",
+    "prefix implementation gated off in these probes",
+    "corrected tensor read attribution is a reporting change"
+  ],
+  "numeric_scope_caveat": "Small paired probes support source review; they are not proof of all possible workload equality or newhardware accuracy",
+  "energy_comparison_caveat": "Later operator_table._step_energy includes scale_bytes in roofline utilization; early lowprecision off releases did not. Old-to-on energy not certified by these probes andmust remain qualified/not-comparable unless reviewed separately. Component energy is unmodeled.",
+  "preemption_scope": "New scheduler callback releases memory state. HBF first-roundoff configurations cannot exhaust the backing allocator within max_active256,max_context131072 as conservative bounds below show; A0/A1 frozen releases already include callback. Prefix-on may preempt due snapshot quota andis treatedas policy change.",
+  "hbf_capacity_bounds": [
+    {
+      "model": "M1",
+      "architecture": "A2",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 2147585,
+      "available_blocks": 26734431,
+      "fraction": 0.08033030514096223
+    },
+    {
+      "model": "M1",
+      "architecture": "A3",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 2147585,
+      "available_blocks": 26734431,
+      "fraction": 0.08033030514096223
+    },
+    {
+      "model": "M2",
+      "architecture": "A2",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 2122241,
+      "available_blocks": 17691946,
+      "fraction": 0.11995520447552802
+    },
+    {
+      "model": "M2",
+      "architecture": "A3",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 2122241,
+      "available_blocks": 17691946,
+      "fraction": 0.11995520447552802
+    },
+    {
+      "model": "M3",
+      "architecture": "A2",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 2140417,
+      "available_blocks": 33706032,
+      "fraction": 0.06350249118614733
+    },
+    {
+      "model": "M3",
+      "architecture": "A3",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 2140417,
+      "available_blocks": 33706032,
+      "fraction": 0.06350249118614733
+    },
+    {
+      "model": "M4",
+      "architecture": "A2",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 312606721,
+      "available_blocks": 274696640248,
+      "fraction": 0.001138007078345677
+    },
+    {
+      "model": "M4",
+      "architecture": "A3",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 312606721,
+      "available_blocks": 274696640248,
+      "fraction": 0.001138007078345677
+    },
+    {
+      "model": "M5",
+      "architecture": "A2",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 14727249921,
+      "available_blocks": 272336480846,
+      "fraction": 0.054077404082077125
+    },
+    {
+      "model": "M5",
+      "architecture": "A3",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 14727249921,
+      "available_blocks": 272336480846,
+      "fraction": 0.054077404082077125
+    },
+    {
+      "model": "M6",
+      "architecture": "A2",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 1917616129,
+      "available_blocks": 270826746735,
+      "fraction": 0.007080600982429403
+    },
+    {
+      "model": "M6",
+      "architecture": "A3",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 1917616129,
+      "available_blocks": 270826746735,
+      "fraction": 0.007080600982429403
+    },
+    {
+      "model": "M7",
+      "architecture": "A2",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 2097153,
+      "available_blocks": 3843870,
+      "fraction": 0.5455837476293423
+    },
+    {
+      "model": "M7",
+      "architecture": "A3",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 2097153,
+      "available_blocks": 3843870,
+      "fraction": 0.5455837476293423
+    },
+    {
+      "model": "M8",
+      "architecture": "A2",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 2097153,
+      "available_blocks": 4201862,
+      "fraction": 0.49910087480264703
+    },
+    {
+      "model": "M8",
+      "architecture": "A3",
+      "max_context": 131072,
+      "max_active": 256,
+      "blocks_including_fixed_state_and_null": 2097153,
+      "available_blocks": 4201862,
+      "fraction": 0.49910087480264703
+    }
+  ],
+  "raw_evidence_directory": "/home/kyb/HBFidea/manager/tmp/prefix_version_bridge",
+  "attribution_finding": "WEIGHT_WAVE_ATTRIBUTION_FINDING.json",
+  "formal_on_approval": "pending exacton manifest andpipeline review"
+}

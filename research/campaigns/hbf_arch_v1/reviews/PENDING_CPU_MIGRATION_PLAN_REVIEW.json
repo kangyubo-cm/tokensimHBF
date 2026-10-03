@@ -1,0 +1,20 @@
+{
+  "status": "plan_reviewed_not_execution_approval",
+  "source": "/home/kyb/HBFidea/session2/reports/CPU_ONLY_PENDING_MIGRATION_PLAN_20260925.md",
+  "accepted": [
+    "preserve all started attempts andM4 fullengine output",
+    "strict fresh pending-attempt0 retirement guards",
+    "off replacement before actual mixedoffselection before onrebind",
+    "same fulltrace/model/QPS/physical profiles andresourcebudgets",
+    "no three-day guarantee"
+  ],
+  "corrections_before_execution": [
+    "Final progress phases are committed in23f272c, no longer dirty; controllerwatchdoga1ff is a separate5708-based control-only upgrade.",
+    "A common latest code C is not automatically CPU-only relative to all six frozen source commits. Existing later scientific/attribution/energy changes require an explicit reused code-bridge andmetric qualification, or minimal fourfixes backported onto each frozen source. Do not infer semantic equality from identical config values."
+  ],
+  "execution_approved": false,
+  "scope_question": "Awaiting user response on fulltrace vs three-day scope; no silent sampling",
+  "unstarted_snapshot": 462,
+  "new_cache_index_applicable_unstarted": 80,
+  "already_running_sparse_untouched": 16
+}

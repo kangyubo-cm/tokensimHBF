@@ -1,0 +1,534 @@
+{
+  "requests": 43058,
+  "input_tokens": 100382715,
+  "output_tokens": 18535289,
+  "simulation_duration_s": 255076.77358105866,
+  "simulation_wall_s": 221.24735403014347,
+  "steps": 77371,
+  "retained_step_rows": 0,
+  "backend": [
+    {
+      "steps": 77371,
+      "component_seconds": {
+        "gpu_roofline": 137.51480270360798,
+        "hbf_service": 17688.80194289322,
+        "gc_reference": 236809.4375713564,
+        "host_ngram_transport": 9.509995679996017,
+        "communication": 430.73555820097596,
+        "step_overhead": 0.7737099999991136
+      },
+      "bytes": {
+        "weight_read": 2321081281065479,
+        "state_read": 268738632588288,
+        "state_write": 269364223865856,
+        "global_read": 2441801448622080,
+        "global_write": 1551981551616,
+        "activation_and_residual_bytes": 73036766822400,
+        "ngram_host_read": 608639723520
+      },
+      "table": {
+        "queries": 319706,
+        "cache": {
+          "hits": 480314,
+          "misses": 1024,
+          "maxsize": 8192,
+          "currsize": 1024
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "6bf170bc44820a90ca4bcdc6dbc8a77a4eff7dfedd76283207591d4d842f65c8"
+      },
+      "operator_shape_cache": {
+        "hits": 67148,
+        "misses": 10223,
+        "maxsize": 4096,
+        "currsize": 4096
+      },
+      "large_transfer_compositions": 158224,
+      "unbounded_logs": false,
+      "gc": {
+        "status": "coarse_GC_under_explicit_victim_live_fraction_assumption",
+        "host_write_bytes": 270916205417472,
+        "foreground_program_bytes": 270918312443904,
+        "gc_read_bytes": 88850547867648,
+        "gc_program_bytes": 88850547867648,
+        "physical_program_bytes": 359768860311552,
+        "erases": 169468971,
+        "erase_bytes": 355402191470592,
+        "initial_occupied_bytes": 31377588224,
+        "free_erased_bytes": 81920,
+        "remaining_programmed_bytes": 4398046429184,
+        "total_waf": 1.3279709855568118,
+        "controller_scope": "one_copy_buffer_per_stack_striped_GC_waves_reference",
+        "gc_service_s": 236809.4375713564,
+        "per_block_wear": null,
+        "victim_live_pages": 128,
+        "not_modeled": [
+          "fast_per_block_wear",
+          "actual_policy_specific_steady_state_victim_distribution"
+        ]
+      },
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "thermal_coupling",
+        "retention_refresh",
+        "read_disturb_ECC_retry",
+        "actual_GC_victim_distribution_and_per_block_fast_wear",
+        "dynamic_HBM_replacement_policy",
+        "asynchronous_cross_layer_prefetch_overlap",
+        "exact_cross_request_object_layout_in_fast_aggregation",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling",
+        "ngram_CPU_hash_DRAM_random_latency_and_prefetch_overlap",
+        "QSA_topk_selection_kernel_latency",
+        "quantization_conversion_kernel_latency"
+      ]
+    },
+    {
+      "steps": 0,
+      "component_seconds": {},
+      "bytes": {},
+      "table": {
+        "queries": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "maxsize": 8192,
+          "currsize": 0
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "6bf170bc44820a90ca4bcdc6dbc8a77a4eff7dfedd76283207591d4d842f65c8"
+      },
+      "operator_shape_cache": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 4096,
+        "currsize": 0
+      },
+      "large_transfer_compositions": 0,
+      "unbounded_logs": false,
+      "gc": {
+        "status": "coarse_GC_under_explicit_victim_live_fraction_assumption",
+        "host_write_bytes": 0,
+        "foreground_program_bytes": 0,
+        "gc_read_bytes": 0,
+        "gc_program_bytes": 0,
+        "physical_program_bytes": 0,
+        "erases": 0,
+        "erase_bytes": 0,
+        "initial_occupied_bytes": 31377588224,
+        "free_erased_bytes": 4366668922880,
+        "remaining_programmed_bytes": 31377588224,
+        "total_waf": null,
+        "controller_scope": "one_copy_buffer_per_stack_striped_GC_waves_reference",
+        "gc_service_s": 0,
+        "per_block_wear": null,
+        "victim_live_pages": 128,
+        "not_modeled": [
+          "fast_per_block_wear",
+          "actual_policy_specific_steady_state_victim_distribution"
+        ]
+      },
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "thermal_coupling",
+        "retention_refresh",
+        "read_disturb_ECC_retry",
+        "actual_GC_victim_distribution_and_per_block_fast_wear",
+        "dynamic_HBM_replacement_policy",
+        "asynchronous_cross_layer_prefetch_overlap",
+        "exact_cross_request_object_layout_in_fast_aggregation",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling",
+        "ngram_CPU_hash_DRAM_random_latency_and_prefetch_overlap",
+        "QSA_topk_selection_kernel_latency",
+        "quantization_conversion_kernel_latency"
+      ]
+    },
+    {
+      "steps": 0,
+      "component_seconds": {},
+      "bytes": {},
+      "table": {
+        "queries": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "maxsize": 8192,
+          "currsize": 0
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "6bf170bc44820a90ca4bcdc6dbc8a77a4eff7dfedd76283207591d4d842f65c8"
+      },
+      "operator_shape_cache": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 4096,
+        "currsize": 0
+      },
+      "large_transfer_compositions": 0,
+      "unbounded_logs": false,
+      "gc": {
+        "status": "coarse_GC_under_explicit_victim_live_fraction_assumption",
+        "host_write_bytes": 0,
+        "foreground_program_bytes": 0,
+        "gc_read_bytes": 0,
+        "gc_program_bytes": 0,
+        "physical_program_bytes": 0,
+        "erases": 0,
+        "erase_bytes": 0,
+        "initial_occupied_bytes": 31377588224,
+        "free_erased_bytes": 4366668922880,
+        "remaining_programmed_bytes": 31377588224,
+        "total_waf": null,
+        "controller_scope": "one_copy_buffer_per_stack_striped_GC_waves_reference",
+        "gc_service_s": 0,
+        "per_block_wear": null,
+        "victim_live_pages": 128,
+        "not_modeled": [
+          "fast_per_block_wear",
+          "actual_policy_specific_steady_state_victim_distribution"
+        ]
+      },
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "thermal_coupling",
+        "retention_refresh",
+        "read_disturb_ECC_retry",
+        "actual_GC_victim_distribution_and_per_block_fast_wear",
+        "dynamic_HBM_replacement_policy",
+        "asynchronous_cross_layer_prefetch_overlap",
+        "exact_cross_request_object_layout_in_fast_aggregation",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling",
+        "ngram_CPU_hash_DRAM_random_latency_and_prefetch_overlap",
+        "QSA_topk_selection_kernel_latency",
+        "quantization_conversion_kernel_latency"
+      ]
+    },
+    {
+      "steps": 0,
+      "component_seconds": {},
+      "bytes": {},
+      "table": {
+        "queries": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "maxsize": 8192,
+          "currsize": 0
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "6bf170bc44820a90ca4bcdc6dbc8a77a4eff7dfedd76283207591d4d842f65c8"
+      },
+      "operator_shape_cache": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 4096,
+        "currsize": 0
+      },
+      "large_transfer_compositions": 0,
+      "unbounded_logs": false,
+      "gc": {
+        "status": "coarse_GC_under_explicit_victim_live_fraction_assumption",
+        "host_write_bytes": 0,
+        "foreground_program_bytes": 0,
+        "gc_read_bytes": 0,
+        "gc_program_bytes": 0,
+        "physical_program_bytes": 0,
+        "erases": 0,
+        "erase_bytes": 0,
+        "initial_occupied_bytes": 31377588224,
+        "free_erased_bytes": 4366668922880,
+        "remaining_programmed_bytes": 31377588224,
+        "total_waf": null,
+        "controller_scope": "one_copy_buffer_per_stack_striped_GC_waves_reference",
+        "gc_service_s": 0,
+        "per_block_wear": null,
+        "victim_live_pages": 128,
+        "not_modeled": [
+          "fast_per_block_wear",
+          "actual_policy_specific_steady_state_victim_distribution"
+        ]
+      },
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "thermal_coupling",
+        "retention_refresh",
+        "read_disturb_ECC_retry",
+        "actual_GC_victim_distribution_and_per_block_fast_wear",
+        "dynamic_HBM_replacement_policy",
+        "asynchronous_cross_layer_prefetch_overlap",
+        "exact_cross_request_object_layout_in_fast_aggregation",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling",
+        "ngram_CPU_hash_DRAM_random_latency_and_prefetch_overlap",
+        "QSA_topk_selection_kernel_latency",
+        "quantization_conversion_kernel_latency"
+      ]
+    },
+    {
+      "steps": 0,
+      "component_seconds": {},
+      "bytes": {},
+      "table": {
+        "queries": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "maxsize": 8192,
+          "currsize": 0
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "6bf170bc44820a90ca4bcdc6dbc8a77a4eff7dfedd76283207591d4d842f65c8"
+      },
+      "operator_shape_cache": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 4096,
+        "currsize": 0
+      },
+      "large_transfer_compositions": 0,
+      "unbounded_logs": false,
+      "gc": {
+        "status": "coarse_GC_under_explicit_victim_live_fraction_assumption",
+        "host_write_bytes": 0,
+        "foreground_program_bytes": 0,
+        "gc_read_bytes": 0,
+        "gc_program_bytes": 0,
+        "physical_program_bytes": 0,
+        "erases": 0,
+        "erase_bytes": 0,
+        "initial_occupied_bytes": 31377588224,
+        "free_erased_bytes": 4366668922880,
+        "remaining_programmed_bytes": 31377588224,
+        "total_waf": null,
+        "controller_scope": "one_copy_buffer_per_stack_striped_GC_waves_reference",
+        "gc_service_s": 0,
+        "per_block_wear": null,
+        "victim_live_pages": 128,
+        "not_modeled": [
+          "fast_per_block_wear",
+          "actual_policy_specific_steady_state_victim_distribution"
+        ]
+      },
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "thermal_coupling",
+        "retention_refresh",
+        "read_disturb_ECC_retry",
+        "actual_GC_victim_distribution_and_per_block_fast_wear",
+        "dynamic_HBM_replacement_policy",
+        "asynchronous_cross_layer_prefetch_overlap",
+        "exact_cross_request_object_layout_in_fast_aggregation",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling",
+        "ngram_CPU_hash_DRAM_random_latency_and_prefetch_overlap",
+        "QSA_topk_selection_kernel_latency",
+        "quantization_conversion_kernel_latency"
+      ]
+    },
+    {
+      "steps": 0,
+      "component_seconds": {},
+      "bytes": {},
+      "table": {
+        "queries": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "maxsize": 8192,
+          "currsize": 0
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "6bf170bc44820a90ca4bcdc6dbc8a77a4eff7dfedd76283207591d4d842f65c8"
+      },
+      "operator_shape_cache": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 4096,
+        "currsize": 0
+      },
+      "large_transfer_compositions": 0,
+      "unbounded_logs": false,
+      "gc": {
+        "status": "coarse_GC_under_explicit_victim_live_fraction_assumption",
+        "host_write_bytes": 0,
+        "foreground_program_bytes": 0,
+        "gc_read_bytes": 0,
+        "gc_program_bytes": 0,
+        "physical_program_bytes": 0,
+        "erases": 0,
+        "erase_bytes": 0,
+        "initial_occupied_bytes": 31377588224,
+        "free_erased_bytes": 4366668922880,
+        "remaining_programmed_bytes": 31377588224,
+        "total_waf": null,
+        "controller_scope": "one_copy_buffer_per_stack_striped_GC_waves_reference",
+        "gc_service_s": 0,
+        "per_block_wear": null,
+        "victim_live_pages": 128,
+        "not_modeled": [
+          "fast_per_block_wear",
+          "actual_policy_specific_steady_state_victim_distribution"
+        ]
+      },
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "thermal_coupling",
+        "retention_refresh",
+        "read_disturb_ECC_retry",
+        "actual_GC_victim_distribution_and_per_block_fast_wear",
+        "dynamic_HBM_replacement_policy",
+        "asynchronous_cross_layer_prefetch_overlap",
+        "exact_cross_request_object_layout_in_fast_aggregation",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling",
+        "ngram_CPU_hash_DRAM_random_latency_and_prefetch_overlap",
+        "QSA_topk_selection_kernel_latency",
+        "quantization_conversion_kernel_latency"
+      ]
+    },
+    {
+      "steps": 0,
+      "component_seconds": {},
+      "bytes": {},
+      "table": {
+        "queries": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "maxsize": 8192,
+          "currsize": 0
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "6bf170bc44820a90ca4bcdc6dbc8a77a4eff7dfedd76283207591d4d842f65c8"
+      },
+      "operator_shape_cache": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 4096,
+        "currsize": 0
+      },
+      "large_transfer_compositions": 0,
+      "unbounded_logs": false,
+      "gc": {
+        "status": "coarse_GC_under_explicit_victim_live_fraction_assumption",
+        "host_write_bytes": 0,
+        "foreground_program_bytes": 0,
+        "gc_read_bytes": 0,
+        "gc_program_bytes": 0,
+        "physical_program_bytes": 0,
+        "erases": 0,
+        "erase_bytes": 0,
+        "initial_occupied_bytes": 31377588224,
+        "free_erased_bytes": 4366668922880,
+        "remaining_programmed_bytes": 31377588224,
+        "total_waf": null,
+        "controller_scope": "one_copy_buffer_per_stack_striped_GC_waves_reference",
+        "gc_service_s": 0,
+        "per_block_wear": null,
+        "victim_live_pages": 128,
+        "not_modeled": [
+          "fast_per_block_wear",
+          "actual_policy_specific_steady_state_victim_distribution"
+        ]
+      },
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "thermal_coupling",
+        "retention_refresh",
+        "read_disturb_ECC_retry",
+        "actual_GC_victim_distribution_and_per_block_fast_wear",
+        "dynamic_HBM_replacement_policy",
+        "asynchronous_cross_layer_prefetch_overlap",
+        "exact_cross_request_object_layout_in_fast_aggregation",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling",
+        "ngram_CPU_hash_DRAM_random_latency_and_prefetch_overlap",
+        "QSA_topk_selection_kernel_latency",
+        "quantization_conversion_kernel_latency"
+      ]
+    },
+    {
+      "steps": 0,
+      "component_seconds": {},
+      "bytes": {},
+      "table": {
+        "queries": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "maxsize": 8192,
+          "currsize": 0
+        },
+        "detailed_replay_calls": 0,
+        "table_sha256": "6bf170bc44820a90ca4bcdc6dbc8a77a4eff7dfedd76283207591d4d842f65c8"
+      },
+      "operator_shape_cache": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 4096,
+        "currsize": 0
+      },
+      "large_transfer_compositions": 0,
+      "unbounded_logs": false,
+      "gc": {
+        "status": "coarse_GC_under_explicit_victim_live_fraction_assumption",
+        "host_write_bytes": 0,
+        "foreground_program_bytes": 0,
+        "gc_read_bytes": 0,
+        "gc_program_bytes": 0,
+        "physical_program_bytes": 0,
+        "erases": 0,
+        "erase_bytes": 0,
+        "initial_occupied_bytes": 31377588224,
+        "free_erased_bytes": 4366668922880,
+        "remaining_programmed_bytes": 31377588224,
+        "total_waf": null,
+        "controller_scope": "one_copy_buffer_per_stack_striped_GC_waves_reference",
+        "gc_service_s": 0,
+        "per_block_wear": null,
+        "victim_live_pages": 128,
+        "not_modeled": [
+          "fast_per_block_wear",
+          "actual_policy_specific_steady_state_victim_distribution"
+        ]
+      },
+      "not_modeled": [
+        "true_expert_routes_and_QSA_indices_from_anonymous_trace",
+        "calibrated_GPU_kernel_timing",
+        "thermal_coupling",
+        "retention_refresh",
+        "read_disturb_ECC_retry",
+        "actual_GC_victim_distribution_and_per_block_fast_wear",
+        "dynamic_HBM_replacement_policy",
+        "asynchronous_cross_layer_prefetch_overlap",
+        "exact_cross_request_object_layout_in_fast_aggregation",
+        "vision_and_MTP",
+        "exact_GR_and_AttnRes_kernel_tiling",
+        "ngram_CPU_hash_DRAM_random_latency_and_prefetch_overlap",
+        "QSA_topk_selection_kernel_latency",
+        "quantization_conversion_kernel_latency"
+      ]
+    }
+  ],
+  "completed": true,
+  "measured_start": 1269779.232581671,
+  "measured_end": 1270001.111820196,
+  "wall_s": 236.09685414796695,
+  "cpu_s": 236.081445584,
+  "peak_rss_kib": 4491332,
+  "case_id": "qwen38_flash_next-hbf_direct-traceA",
+  "full_trace": true,
+  "formal_experiment": false,
+  "cprofile_steps": 512,
+  "host_tokens_per_s": 537488.9318848,
+  "profile_top": "         1101936 function calls (1081913 primitive calls) in 0.472 seconds\n\n   Ordered by: cumulative time\n   List reduced from 285 to 35 due to restriction <35>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n     1858    0.002    0.000    0.481    0.000 /home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/lib/python3.10/site-packages/simpy/core.py:183(step)\n     1217    0.002    0.000    0.477    0.000 /home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/lib/python3.10/site-packages/simpy/events.py:380(_resume)\n     1217    0.001    0.000    0.475    0.000 {method 'send' of 'generator' objects}\n     1087    0.009    0.000    0.472    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/llm/llm_engine.py:442(run)\n      511    0.002    0.000    0.175    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/llm/llm_scheduler.py:396(schedule_output)\n      511    0.017    0.000    0.158    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/llm/llm_scheduler.py:240(schedule)\n      511    0.001    0.000    0.141    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/llm/llm_engine.py:571(dynamic_batch)\n      511    0.001    0.000    0.140    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/llm/llm_engine.py:593(_dynamic_batch)\n      511    0.001    0.000    0.138    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/research/hbf_micro_v2/tools/profile_case.py:28(timed)\n      512    0.034    0.000    0.138    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/hbf_micro/system_backend.py:67(estimate_step_latency)\n    11392    0.007    0.000    0.092    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/llm/llm_scheduler.py:350(_reserve_scheduled_tokens)\n      511    0.013    0.000    0.090    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/llm/llm_engine.py:418(step)\n    11413    0.016    0.000    0.071    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/llm/llm_request.py:372(advance)\n      512    0.001    0.000    0.050    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/parallel.py:178(estimate_tp_collective)\n    11406    0.019    0.000    0.049    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/llm/llm_request.py:403(step)\n    11392    0.006    0.000    0.047    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/block/block_manager.py:262(can_append_tokens)\n    22784    0.022    0.000    0.044    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/block/block_manager.py:255(_new_blocks_for_tokens)\n      511    0.004    0.000    0.039    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/llm/llm_scheduler.py:414(update)\n    11392    0.007    0.000    0.038    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/block/block_manager.py:265(append_tokens)\n      512    0.001    0.000    0.036    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/parallel.py:280(_collective)\n     2120    0.004    0.000    0.028    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/hbf_micro/system_backend.py:45(_hbf)\n    11406    0.013    0.000    0.025    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/llm/llm_request.py:349(_append_tokens)\n       65    0.000    0.000    0.025    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/llm/llm_scheduler.py:316(_admit)\n       65    0.004    0.000    0.024    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/block/block_manager.py:179(allocate)\n     8436    0.005    0.000    0.023    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/block/block_manager.py:32(allocate)\n    20023    0.006    0.000    0.022    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/block/block_manager.py:77(get_num_free_blocks)\n     2120    0.011    0.000    0.022    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/hbf_micro/service.py:37(query)\n    11392    0.007    0.000    0.020    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/llm/llm_scheduler.py:345(_step_tokens)\n      512    0.001    0.000    0.019    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/hardware/topology.py:250(layout)\n    11434    0.009    0.000    0.019    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/block/block_manager.py:373(commit_computed_context)\n    11457    0.004    0.000    0.018    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/block/block_manager.py:148(_free_gpu_blocks)\n      511    0.002    0.000    0.017    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/llm/llm_scheduler.py:87(update)\n    20023    0.006    0.000    0.016    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/block/block_pool.py:41(get_num_free_blocks)\n      512    0.004    0.000    0.016    0.000 /home/kyb/HBFidea/research/hbf_micro_v2/system_candidate/tokensim-hbf/TokenSim/hardware/topology.py:196(group_layout)\n86652/66629    0.011    0.000    0.015    0.000 {built-in method builtins.len}\n\n\n"
+}

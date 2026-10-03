@@ -1,0 +1,10 @@
+/home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+test_engine_unbinds_shared_cache_after_memory_failure (tests.test_step_route_cache.StepRouteCacheTest.test_engine_unbinds_shared_cache_after_memory_failure) ... ok
+test_shared_result_is_immutable_and_keys_keep_bin_and_model_identity (tests.test_step_route_cache.StepRouteCacheTest.test_shared_result_is_immutable_and_keys_keep_bin_and_model_identity) ... ok
+test_a2_a3_engine_fixture_covers_all_tp_ranks (tests.test_kimi_linear_bf16_profile.KimiLinearBF16ProfileTest.test_a2_a3_engine_fixture_covers_all_tp_ranks) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.418s
+
+OK

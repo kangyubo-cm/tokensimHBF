@@ -1,0 +1,30 @@
+{
+  "code_commit": "aa28ab0",
+  "purpose": "Manager diagnostic; not a workload result",
+  "finding": {
+    "model": "qwen3.5-35b-a3b-fp8",
+    "architecture": "A2",
+    "prompt_tokens": 32,
+    "layer": 0,
+    "active_experts": 168,
+    "expert_objects_still_resident_before_mixer_state": 104,
+    "already_evicted_expert_objects_before_mixer_state": 64,
+    "examples": [
+      1,
+      2,
+      3,
+      6,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      19
+    ],
+    "per_expert_rank_bytes": 1573248,
+    "total_cache_budget_bytes": 166199296,
+    "evidence": "Intercepted immediately before first _touch_linear_state; source schedules all expert waves before this and first primary/compute stage only afterwards"
+  }
+}

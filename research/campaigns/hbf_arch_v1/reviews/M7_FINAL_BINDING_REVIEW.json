@@ -1,0 +1,79 @@
+{
+  "reviewed_utc": "2026-09-25T01:22:22.572650+00:00",
+  "status": "accepted_for_eight_M7_P3_formal_cases_registration_after_resource_handoff",
+  "code_commit": "6b3d614726e5d523d3450ecbcfe48765dc9321bb",
+  "manifest_file_sha256": "30354376347c23cbe7df2c176451cff7bdb53646c03bd813ccc9644b9020a5a5",
+  "cases": [
+    {
+      "case_id": "b200-off-p3-m7-a2-tracea-q4",
+      "configuration_sha256": "14d7e08ada14141d29850feb75c21f3ceeb79eee0adb493a307e49808313d2de",
+      "priority": 3,
+      "validated": true
+    },
+    {
+      "case_id": "b200-off-p3-m7-a3-tracea-q4",
+      "configuration_sha256": "7742766860f0626a0d6aaaeae44acd8f88008f1644f49e91396df00f8d9c8c10",
+      "priority": 3,
+      "validated": true
+    },
+    {
+      "case_id": "b200-off-p3-m7-a2-thinking-q4",
+      "configuration_sha256": "da56e66ebca29e96ec22711fedfa4dc77d7ebc9b6b05334f9fc9ddc529a85bce",
+      "priority": 3,
+      "validated": true
+    },
+    {
+      "case_id": "b200-off-p3-m7-a3-thinking-q4",
+      "configuration_sha256": "82d08be36f97ea65c1f319de72a53884af953f864779663ff81efc7f1936f2d6",
+      "priority": 3,
+      "validated": true
+    },
+    {
+      "case_id": "b200-off-p3-m7-a2-coder-q4",
+      "configuration_sha256": "0241c4a4689d7c028bcaeaaf5399c051c857406d2bd2a2dc8ee3ff932c9b3d71",
+      "priority": 3,
+      "validated": true
+    },
+    {
+      "case_id": "b200-off-p3-m7-a3-coder-q4",
+      "configuration_sha256": "73f13892be4744a7971c8ed74cceced21bd710aed7f65592ee6359105f8b4b36",
+      "priority": 3,
+      "validated": true
+    },
+    {
+      "case_id": "b200-off-p3-m7-a2-traceb-q4",
+      "configuration_sha256": "8cf4639ff77c2f37cd51f9797281fdf5a0816281fb6d68c02b59a64864c3fd74",
+      "priority": 3,
+      "validated": true
+    },
+    {
+      "case_id": "b200-off-p3-m7-a3-traceb-q4",
+      "configuration_sha256": "6f9c53f488600aa7f10c08cb62a119c5ab58932e32339d4d1d42afcc1108b7c7",
+      "priority": 3,
+      "validated": true
+    }
+  ],
+  "unique_release_assets": 14,
+  "TokenSim_tree_identical_to_accepted_d2c839a": true,
+  "pipeline_review": "pilot origin declared/verified from plan before execution; wrong origin/arrival and formal exception rejection fixture independently passed",
+  "pilot_second_review": {
+    "path": "/home/kyb/HBFidea/session2/tmp/m7_a2_row61_full_6b3d614_output",
+    "request_id": 60,
+    "input_tokens": 776,
+    "output_tokens": 65,
+    "steps": 65,
+    "causal_times": true,
+    "steps_sum_matches_duration": true,
+    "declared_origin_s": 30.900095277777776,
+    "all8TP_first_prefill_bins": 2,
+    "workspace_peak_B_per_stack": 33550336.0,
+    "required_capabilities_resources_and_counters_present": true,
+    "session_check_valid": true
+  },
+  "A3_evidence_reused": "same-core tiny eight-TP engine",
+  "priority": "P3 after runnable P1/P2",
+  "limitations": [
+    "Analytical target costs and fused dequant proxy, not new hardware measurements",
+    "Synthetic routes; prefix-on/A0/A1 later"
+  ]
+}

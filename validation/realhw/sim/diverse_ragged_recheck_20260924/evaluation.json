@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-09-24T03:41:41.702211+00:00",
+  "mode": "fresh_simulations",
+  "real_root": "/home/kyb/HBFidea/validation/realhw/runs/rechecks_20260924",
+  "variant": "diverse_ragged_recheck_20260924",
+  "cluster": "data/clusters/1_a6000/vllm024_qwen3_8b_independent_calibrated.json",
+  "model": "data/psla/qwen3-8b.json",
+  "sim_args": [
+    "--admission_lag_steps",
+    "1",
+    "--cuda_graph_sizes",
+    "vllm",
+    "--decode_attention_grouping",
+    "ragged",
+    "--operator_backend",
+    "vllm_runtime_v6",
+    "--kv_allocation_mode",
+    "scheduled",
+    "--output_delay_ms",
+    "13.791",
+    "--output_delay_per_running_us",
+    "136.881",
+    "--export_steps"
+  ],
+  "arrival_mode": "observed",
+  "requested_plans": [
+    "thinking_s600_n150_x4"
+  ],
+  "errors": {},
+  "threshold_percent": 5.0,
+  "passed": false,
+  "note": "Reusing artifacts does not establish that they were produced by the current source/configuration."
+}

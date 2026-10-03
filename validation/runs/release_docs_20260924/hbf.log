@@ -1,0 +1,39 @@
+[workload] Read 20 reqs from dataset "dataset/qwen_example.jsonl", prefill average 64.8, decode average 6.4
+request_time=MetricData(p50=0.08609472673428768, p99=0.11602693769273124, max=0.11602693769273124)
+prefill_time=MetricData(p50=0.023603385753207876, p99=0.023640124836682905, max=0.023640124836682905)
+decode_time=MetricData(p50=0.012490920379520955, p99=0.013562204908410095, max=0.013562204908410095)
+decode_max_time=MetricData(p50=0.019591431949268413, p99=0.022548621502822323, max=0.022548621502822323)
+prefill_idle_time=MetricData(p50=0.08167059115394182, p99=0.16997365741879644, max=0.16997365741879644)
+decode_idle_time=MetricData(p50=0.017143695389905678, p99=0.020117907713098293, max=0.020117907713098293)
+Average prefill latency: 0.022737085585652583
+Max prefill latency: 0.023640124836682905
+Min prefill latency: 0.021091503333860583
+Average decode latency: 0.01230036024624012
+Max decode latency: 0.013562204908410095
+Min decode latency: 0.010605887984880841
+total time: 0.11602693769273124
+Thoughput: 172.37376421124785 r/s, 11169.81992088886 token/s
+Total preemptions: 0
+Prefix cache: hit_blocks=14, miss_blocks=67, hit_tokens=224, effective_prefill_tokens=1072, hit_rate=0.1728395061728395
+KV connector: transfers=20, blocks=60, bytes=31457280, latency=0.0019099023071346482, load_wait=0.0, save_wait=0.0019099023071346482
+Mooncake: gets=0, puts=20, hits=7, misses=13, mem_hits=0, disk_hits=7, ssd_read_blocks=0, ssd_write_blocks=0, bytes=31457280, latency=0.0019099023071346482
+Parallel: config={'tensor_parallel_size': 8, 'pipeline_parallel_size': 1, 'data_parallel_size': 1, 'data_parallel_rank': 0, 'data_parallel_size_local': 1, 'tensor_parallel_collective_latency_scale': 1.0, 'pipeline_parallel_activation_latency_scale': 1.0, 'enable_expert_parallel': False, 'expert_parallel_scope': 'global', 'expert_parallel_size': None, 'expert_placement_strategy': 'linear', 'all2all_backend': 'allgather_reducescatter'}, ranks=8/8, dp_placements={}, tp_group=[8, 1]@node, ep_group=1x8@local, sync_events=8, sync_latency=0.025614288171967134
+MoE: disabled
+Latency: backends={'h100_sxm+100341b2': 'operator_table:vllm'}, queries=122, match_types={'interpolated': 48, 'analytical': 72, 'exact': 2}, missing_shapes=37 in 4 groups
+Latency WARNING analytical share per table: {'elementwise': '100%'}
+  missing elementwise {'op_name': 'rmsnorm', 'dtype': 'bf16'} axes={'hidden_size': [128, 5120], 'num_tokens': [7, 448]} queries=19 kinds={'table_absent': 19}
+  missing elementwise {'op_name': 'residual_add', 'dtype': 'bf16'} axes={'hidden_size': [5120, 5120], 'num_tokens': [13, 448]} queries=6 kinds={'table_absent': 6}
+  missing elementwise {'op_name': 'rope', 'dtype': 'bf16'} axes={'hidden_size': [1152, 1152], 'num_tokens': [13, 448]} queries=6 kinds={'table_absent': 6}
+  missing elementwise {'op_name': 'swiglu', 'dtype': 'bf16'} axes={'hidden_size': [3200, 3200], 'num_tokens': [13, 448]} queries=6 kinds={'table_absent': 6}
+Latency breakdown (s): gemm=0.0567, attention=0.0104, moe=0.0000, elementwise=0.0202, lm_head=0.0012, comm=0.0256, overhead=0.0000
+Prefill SLO Good Throughput: 20 r, 172.37376421124785 r/s
+Max-Decode SLO Good Throughput: 20 r, 172.37376421124785 r/s
+Prefill and Max-Decode SLO Good Throughput: 20 r, 172.37376421124785 r/s
+Decode SLO Good Throughput: 20 r, 172.37376421124785 r/s
+Prefill and Decode SLO Good Throughput: 20 r, 172.37376421124785 r/s
+/home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+
+  0%|          | 0/20 [00:00<?, ?it/s]
+  5%|▌         | 1/20 [00:02<00:43,  2.30s/it]
+100%|██████████| 20/20 [00:02<00:00,  8.51it/s]

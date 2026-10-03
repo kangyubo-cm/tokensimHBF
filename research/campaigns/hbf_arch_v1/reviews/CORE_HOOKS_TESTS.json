@@ -1,0 +1,23 @@
+{
+  "reviewer": "manager",
+  "integrated_commit": "bce5698b4fab87737cbf8b9e97a97e22bb8eb299",
+  "source_commits": [
+    "4b9e202f4fca107122c8cdb595801841f8b7ac6f",
+    "282ab13189b5c38f3191d6fd49a5f597fca1def7",
+    "2936adbf245d58d98561ca7f0b5416400f2afe26"
+  ],
+  "command": [
+    "/home/kyb/HBFidea/.venv/bin/python",
+    "-m",
+    "unittest",
+    "tests.test_campaign_core_hooks",
+    "tests.test_workload_validation",
+    "tests.test_parallel_simulation",
+    "tests.test_hybrid_models",
+    "-v"
+  ],
+  "exit_code": 0,
+  "log": "CORE_HOOKS_TESTS.log",
+  "review_scope": "core hook/trace metadata/stable DP/prefix-off integration, not formal physics validation",
+  "at": "2026-09-24T15:53:19.804416+00:00"
+}

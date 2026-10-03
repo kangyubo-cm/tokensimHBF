@@ -1,0 +1,7 @@
+# 执行管线与队列主会话复核
+
+已集成47fe9aa/c4148a2/4dd95cf/ace805a，manager代码快照9f4534d。14项pipeline测试通过；主会话另行重做原3个状态机反例，确认同case换配置保留旧成功并产生新pending，真实非worker进程即使starttick/uid吻合也不会被恢复，死worker不再留下running+NULL pid。见PIPELINE_TESTS.json/.log与PIPELINE_QUEUE_REPRO_FIXED.json。旧失败收据保留。
+
+主会话独立通过SSH读取6个完成pilot的Parquet，与对应计划逐ID核对输入/输出、原/缩放时间、时序、TTFT/E2E/TPOT，共5003请求全部一致。包括3请求fixture、单worker1000和四并发各1000。全部non_scientific，不进入128正式矩阵；环境是远端Python3.10.12，与本地3.12集成回归有区别，正式环境仍须一次回归确认。详见REMOTE_PILOT_INDEPENDENT.json。
+
+接受该批作为管线组件/非正式执行基础，正式approval仍未签。下一补丁要求operator聚合保留prefill/decode/mixed phase、具体来源及weight/KV/state/activation字节，正式检查要求模型/架构必需的resource/operator证据，且验证多输出TPOT与时间戳一致。未绑定runtime profiles/ledger的case继续pending。

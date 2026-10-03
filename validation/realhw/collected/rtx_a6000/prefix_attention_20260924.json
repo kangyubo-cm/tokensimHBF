@@ -1,0 +1,778 @@
+{
+ "environment": {
+  "device_name": "NVIDIA RTX A6000",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "python": "3.10.12",
+  "driver": "580.173.02, 1800 MHz, 7601 MHz"
+ },
+ "block_size": 16,
+ "geometry": {
+  "attn_dtype": "bf16",
+  "kv_cache_dtype": "bf16",
+  "num_heads": 32,
+  "num_kv_heads": 8,
+  "head_dim": 128,
+  "window_size": 0
+ },
+ "measurements": [
+  {
+   "batch_size": 1,
+   "input_seq_len": 2,
+   "cached_seq_len": 0,
+   "latency_us": 8.883199840784073,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2,
+   "cached_seq_len": 128,
+   "latency_us": 12.492799758911133,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2,
+   "cached_seq_len": 512,
+   "latency_us": 23.344000428915024,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2,
+   "cached_seq_len": 1024,
+   "latency_us": 36.74879968166351,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2,
+   "cached_seq_len": 2048,
+   "latency_us": 66.13759994506836,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2,
+   "cached_seq_len": 4096,
+   "latency_us": 122.06079959869385,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2,
+   "cached_seq_len": 8192,
+   "latency_us": 234.49280261993408,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2,
+   "cached_seq_len": 16384,
+   "latency_us": 458.34240913391113,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2,
+   "cached_seq_len": 24576,
+   "latency_us": 665.7760143280029,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8,
+   "cached_seq_len": 0,
+   "latency_us": 8.601599931716919,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8,
+   "cached_seq_len": 128,
+   "latency_us": 13.926400244235992,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8,
+   "cached_seq_len": 512,
+   "latency_us": 22.220800071954727,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8,
+   "cached_seq_len": 1024,
+   "latency_us": 34.98560041189194,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8,
+   "cached_seq_len": 2048,
+   "latency_us": 61.849600076675415,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8,
+   "cached_seq_len": 4096,
+   "latency_us": 115.08479714393616,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8,
+   "cached_seq_len": 8192,
+   "latency_us": 221.18399143218994,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8,
+   "cached_seq_len": 16384,
+   "latency_us": 434.553599357605,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8,
+   "cached_seq_len": 24576,
+   "latency_us": 647.9872226715088,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 16,
+   "cached_seq_len": 0,
+   "latency_us": 8.601599931716919,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 16,
+   "cached_seq_len": 128,
+   "latency_us": 12.080000340938568,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 16,
+   "cached_seq_len": 512,
+   "latency_us": 22.313600033521652,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 16,
+   "cached_seq_len": 1024,
+   "latency_us": 34.9823996424675,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 16,
+   "cached_seq_len": 2048,
+   "latency_us": 61.823999881744385,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 16,
+   "cached_seq_len": 4096,
+   "latency_us": 114.88960385322571,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 16,
+   "cached_seq_len": 8192,
+   "latency_us": 222.0031976699829,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 16,
+   "cached_seq_len": 16384,
+   "latency_us": 433.35680961608887,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 16,
+   "cached_seq_len": 24576,
+   "latency_us": 644.9151992797852,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 32,
+   "cached_seq_len": 0,
+   "latency_us": 8.883199840784073,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 32,
+   "cached_seq_len": 128,
+   "latency_us": 12.28799968957901,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 32,
+   "cached_seq_len": 512,
+   "latency_us": 22.32320010662079,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 32,
+   "cached_seq_len": 1024,
+   "latency_us": 35.020801424980164,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 32,
+   "cached_seq_len": 2048,
+   "latency_us": 63.155198097229004,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 32,
+   "cached_seq_len": 4096,
+   "latency_us": 116.07999801635742,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 32,
+   "cached_seq_len": 8192,
+   "latency_us": 221.16479873657227,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 32,
+   "cached_seq_len": 16384,
+   "latency_us": 431.19359016418457,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 32,
+   "cached_seq_len": 24576,
+   "latency_us": 644.5055961608887,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 64,
+   "cached_seq_len": 0,
+   "latency_us": 9.42080020904541,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 64,
+   "cached_seq_len": 128,
+   "latency_us": 12.902399897575378,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 64,
+   "cached_seq_len": 512,
+   "latency_us": 22.809600085020065,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 64,
+   "cached_seq_len": 1024,
+   "latency_us": 37.4783992767334,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 64,
+   "cached_seq_len": 2048,
+   "latency_us": 64.49600160121918,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 64,
+   "cached_seq_len": 4096,
+   "latency_us": 117.76000261306763,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 64,
+   "cached_seq_len": 8192,
+   "latency_us": 223.4368085861206,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 64,
+   "cached_seq_len": 16384,
+   "latency_us": 434.37440395355225,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 64,
+   "cached_seq_len": 24576,
+   "latency_us": 644.812798500061,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 128,
+   "cached_seq_len": 0,
+   "latency_us": 10.444799810647964,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 128,
+   "cached_seq_len": 128,
+   "latency_us": 14.131200313568115,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 128,
+   "cached_seq_len": 512,
+   "latency_us": 24.57599937915802,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 128,
+   "cached_seq_len": 1024,
+   "latency_us": 39.052799344062805,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 128,
+   "cached_seq_len": 2048,
+   "latency_us": 64.51200246810913,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 128,
+   "cached_seq_len": 4096,
+   "latency_us": 117.50079989433289,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 128,
+   "cached_seq_len": 8192,
+   "latency_us": 222.4128007888794,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 128,
+   "cached_seq_len": 16384,
+   "latency_us": 438.27199935913086,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 128,
+   "cached_seq_len": 24576,
+   "latency_us": 670.412802696228,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 256,
+   "cached_seq_len": 0,
+   "latency_us": 24.57599937915802,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 256,
+   "cached_seq_len": 128,
+   "latency_us": 31.539198756217957,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 256,
+   "cached_seq_len": 512,
+   "latency_us": 51.910400390625,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 256,
+   "cached_seq_len": 1024,
+   "latency_us": 77.69280076026917,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 256,
+   "cached_seq_len": 2048,
+   "latency_us": 129.1263997554779,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 256,
+   "cached_seq_len": 4096,
+   "latency_us": 231.40159845352173,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 256,
+   "cached_seq_len": 8192,
+   "latency_us": 437.21280097961426,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 256,
+   "cached_seq_len": 16384,
+   "latency_us": 927.9359817504883,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 256,
+   "cached_seq_len": 24576,
+   "latency_us": 1370.3904151916504,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 512,
+   "cached_seq_len": 0,
+   "latency_us": 56.7296028137207,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 512,
+   "cached_seq_len": 128,
+   "latency_us": 66.15039706230164,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 512,
+   "cached_seq_len": 512,
+   "latency_us": 100.9440004825592,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 512,
+   "cached_seq_len": 1024,
+   "latency_us": 151.01760029792786,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 512,
+   "cached_seq_len": 2048,
+   "latency_us": 253.23519706726074,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 512,
+   "cached_seq_len": 4096,
+   "latency_us": 462.33599185943604,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 512,
+   "cached_seq_len": 8192,
+   "latency_us": 942.3871994018555,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 512,
+   "cached_seq_len": 16384,
+   "latency_us": 1808.8959693908691,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 512,
+   "cached_seq_len": 24576,
+   "latency_us": 2703.3599853515625,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 1024,
+   "cached_seq_len": 0,
+   "latency_us": 147.12640047073364,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 1024,
+   "cached_seq_len": 128,
+   "latency_us": 162.91840076446533,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 1024,
+   "cached_seq_len": 512,
+   "latency_us": 225.8944034576416,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 1024,
+   "cached_seq_len": 1024,
+   "latency_us": 313.753604888916,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 1024,
+   "cached_seq_len": 2048,
+   "latency_us": 508.8160037994385,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 1024,
+   "cached_seq_len": 4096,
+   "latency_us": 929.9744129180908,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 1024,
+   "cached_seq_len": 8192,
+   "latency_us": 1734.6559524536133,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 1024,
+   "cached_seq_len": 16384,
+   "latency_us": 3336.982536315918,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 1024,
+   "cached_seq_len": 24576,
+   "latency_us": 4847.910308837891,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2048,
+   "cached_seq_len": 0,
+   "latency_us": 448.4096050262451,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2048,
+   "cached_seq_len": 128,
+   "latency_us": 476.71360969543457,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2048,
+   "cached_seq_len": 512,
+   "latency_us": 622.6720094680786,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2048,
+   "cached_seq_len": 1024,
+   "latency_us": 822.3743915557861,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2048,
+   "cached_seq_len": 2048,
+   "latency_us": 1203.8143634796143,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2048,
+   "cached_seq_len": 4096,
+   "latency_us": 1933.1071853637695,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2048,
+   "cached_seq_len": 8192,
+   "latency_us": 3427.94246673584,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2048,
+   "cached_seq_len": 16384,
+   "latency_us": 6445.05615234375,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 2048,
+   "cached_seq_len": 24576,
+   "latency_us": 9447.21908569336,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 4096,
+   "cached_seq_len": 0,
+   "latency_us": 1657.5488090515137,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 4096,
+   "cached_seq_len": 128,
+   "latency_us": 1736.5983963012695,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 4096,
+   "cached_seq_len": 512,
+   "latency_us": 2017.4848556518555,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 4096,
+   "cached_seq_len": 1024,
+   "latency_us": 2371.27685546875,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 4096,
+   "cached_seq_len": 2048,
+   "latency_us": 3102.7199745178223,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 4096,
+   "cached_seq_len": 4096,
+   "latency_us": 4543.89762878418,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 4096,
+   "cached_seq_len": 8192,
+   "latency_us": 7620.895767211914,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 4096,
+   "cached_seq_len": 16384,
+   "latency_us": 13981.487274169922,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 4096,
+   "cached_seq_len": 24576,
+   "latency_us": 20194.20166015625,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8192,
+   "cached_seq_len": 0,
+   "latency_us": 6183.219337463379,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8192,
+   "cached_seq_len": 128,
+   "latency_us": 6373.5809326171875,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8192,
+   "cached_seq_len": 512,
+   "latency_us": 6944.050979614258,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8192,
+   "cached_seq_len": 1024,
+   "latency_us": 7684.60807800293,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8192,
+   "cached_seq_len": 2048,
+   "latency_us": 9114.009857177734,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8192,
+   "cached_seq_len": 4096,
+   "latency_us": 12225.331115722656,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8192,
+   "cached_seq_len": 8192,
+   "latency_us": 18812.006378173828,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8192,
+   "cached_seq_len": 16384,
+   "latency_us": 32228.652954101562,
+   "kernel": "FLASH_ATTN"
+  },
+  {
+   "batch_size": 1,
+   "input_seq_len": 8192,
+   "cached_seq_len": 24576,
+   "latency_us": 45038.36669921875,
+   "kernel": "FLASH_ATTN"
+  }
+ ],
+ "failures": [],
+ "protocol": "vLLM paged attention plus cache update; CUDA graph replay; non-uniform query metadata; randomized blocks"
+}

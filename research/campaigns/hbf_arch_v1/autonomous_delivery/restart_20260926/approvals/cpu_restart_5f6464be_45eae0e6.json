@@ -1,0 +1,67 @@
+{
+  "schema_version": "hbf-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "campaign_id": "hbf_arch_v1",
+  "phase": "b200_prefix_off_v1",
+  "configuration_schema_version": "hbf-campaign-v1",
+  "manifest_file_sha256": "faecfbbbe2d570791970883f2873b99d3b8435e281edb2aa31500fd9a723477b",
+  "code_commit": "45eae0e6e0e6dedbcaf2e422588eb74aa868f3e2",
+  "allowed_case_ids": [
+    "b200-off-p1-m3-a2-tracea-q4",
+    "b200-off-p1-m3-a3-tracea-q4",
+    "b200-off-p1-m3-a3-thinking-q4",
+    "b200-off-p1-m3-a2-coder-q4",
+    "b200-off-p1-m3-a3-coder-q4",
+    "b200-off-p1-m3-a2-traceb-q4",
+    "b200-off-p1-m3-a3-traceb-q4"
+  ],
+  "approval_id": "cpu_restart_5f6464be_45eae0e6",
+  "approved_utc": "2026-09-24T22:26:03.434913+00:00",
+  "review_evidence": [
+    "reviews/M3_FINAL_BINDING_REVIEW.json",
+    "reviews/M3_CORE_BATCH_REVIEW.json",
+    "reviews/M3_FINAL_CORE_TESTS.json",
+    "reviews/M3_METADATA_AND_PILOT_REUSE_REVIEW.json",
+    "reviews/M3_8CASE_SELF_AUDIT_7e41ae3.json",
+    "reviews/M3_TINY_METADATA_AUDIT_7e41ae3.json",
+    "sources/M3_KIMI_SOURCE_LOCK.json",
+    "reviews/ROUTE_CACHE_CORE_REVIEW.json",
+    "reviews/M3_PENDING_ROUTE_CACHE_BINDING_REVIEW.json",
+    "reviews/M3_PENDING_ONLY_HANDOFF_FIXTURE.json"
+  ],
+  "scope": "Same eight M3 cases, only if never started. Exact step-scoped route reuse changes CPU work only. No running or completed case may be stopped, replaced or rerun.",
+  "assumptions": [
+    "Analytical target-hardware prediction, not measured B200/HBF validation",
+    "Official BF16/FP32 stored tensor bytes; TP partition is explicit research serving mapping",
+    "Compressed MLA latent512+64 BF16 retained per TP rank; official Transformers expanded DynamicCache is not this serving path",
+    "KDA chunk64, finite online-attention accumulator workspace and staged tiled kernels are analytical serving assumptions",
+    "Synthetic independent per-token uniform top-k and synthetic token embedding addresses",
+    "All TP memory peers accounted; step exposes slowest rank",
+    "Prefix cache off; later complete state snapshots and prefix-on paired campaign remain mandatory",
+    "GC/endurance and HBF component energy not modeled"
+  ],
+  "operational_limits": {
+    "single_dispatcher": true,
+    "max_workers": 24,
+    "ram_budget_bytes": 192000000000,
+    "minimum_free_disk_bytes": 21474836480,
+    "archive_completed_results_to_local_before_freeing_server_copies": true,
+    "all_server_task_files_under": "/home/kyb/HBFidea",
+    "never_restart_started_case": true,
+    "require_pending_only_admission_guard": true
+  },
+  "review_note": "User authorized low-progress restart. Same frozen source plus reviewed CPU-only writer/checker/progress and sparse index where applicable. Source-normalized case equality and all bound asset hashes verified.",
+  "supersedes_only_unstarted_approval_id": "m3-prefix-off-7e41ae3-20260925-01",
+  "case_configuration_sha256": {
+    "b200-off-p1-m3-a2-tracea-q4": "36bb34322ef73f9d375ff987b443943001ec395e3e7bd682820708586d1766f1",
+    "b200-off-p1-m3-a3-tracea-q4": "ebb1a42dc354a548113ef132736a1414424dea79b676eea97f5587f0629b844b",
+    "b200-off-p1-m3-a3-thinking-q4": "748b3d1c278ff76ecb90859b06f84dad2ca8652dc4a7a6f213bfc7bf7c4c7161",
+    "b200-off-p1-m3-a2-coder-q4": "14dff79f9931f61dc2c294834b1c124e9f3a905163490d9e6bdf816d3511fcb4",
+    "b200-off-p1-m3-a3-coder-q4": "7054052d4d79d34ef11ed1190e59f4e2217e0c62ac3cfe8c657fa57f75bc664b",
+    "b200-off-p1-m3-a2-traceb-q4": "7d79fd88d3119d034469d9a7a3afababd9a8b1cd7b3b47cdc7b7870e3b631a2b",
+    "b200-off-p1-m3-a3-traceb-q4": "0e70b4f53bee50cdfa5cea41da769d471abca12da665ec965f6cd0a57f4a6da1"
+  },
+  "source_code_commit": "5f6464be8f110681dff4c8c27e5bbc385874616e",
+  "source_manifest_sha256": "1a01ecfb0475f916ac996931cfa5858ea20134a78f876b1cc53ab8dcf4da6719"
+}

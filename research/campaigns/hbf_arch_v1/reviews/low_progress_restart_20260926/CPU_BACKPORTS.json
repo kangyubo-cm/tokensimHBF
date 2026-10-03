@@ -1,0 +1,81 @@
+[
+  {
+    "old": "a4664f2d018cc17c26f5fb647f36d27ee8770427",
+    "new": "9968a4d2610f798ffd9ca7576289f9c8463daf43",
+    "path": "/home/kyb/HBFidea/manager/cpu_restart_backports/a4664f2d",
+    "changed_files": [
+      "research/hbf_campaign/run_case.py",
+      "research/hbf_campaign/tests/test_result_validation.py",
+      "research/hbf_campaign/tests/test_writer.py",
+      "research/hbf_campaign/validate_result.py",
+      "research/hbf_campaign/writer.py"
+    ],
+    "validation": "writer and result validation unit tests passed; original source CPU-only parity evidence reused",
+    "bundle": "a4664f2d.bundle",
+    "bundle_sha256": "807d175ff38803cc3cbcec37d3575f5ddf9eba32ce41d21408c423ed13681bc5"
+  },
+  {
+    "old": "b5f74c718f784fe68b795dbc0d19d5a28a9e239f",
+    "new": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+    "path": "/home/kyb/HBFidea/manager/cpu_restart_backports/b5f74c71",
+    "changed_files": [
+      "research/hbf_campaign/run_case.py",
+      "research/hbf_campaign/tests/test_result_validation.py",
+      "research/hbf_campaign/tests/test_writer.py",
+      "research/hbf_campaign/validate_result.py",
+      "research/hbf_campaign/writer.py"
+    ],
+    "validation": "writer and result validation unit tests passed; original source CPU-only parity evidence reused",
+    "bundle": "b5f74c71.bundle",
+    "bundle_sha256": "d2bc2715b2abc586643817e34c0e2fe15518311cfa504f3b4322036b5d4b2ed5"
+  },
+  {
+    "old": "5f6464be8f110681dff4c8c27e5bbc385874616e",
+    "new": "45eae0e6e0e6dedbcaf2e422588eb74aa868f3e2",
+    "path": "/home/kyb/HBFidea/manager/cpu_restart_backports/5f6464be",
+    "changed_files": [
+      "research/hbf_campaign/run_case.py",
+      "research/hbf_campaign/tests/test_result_validation.py",
+      "research/hbf_campaign/tests/test_writer.py",
+      "research/hbf_campaign/validate_result.py",
+      "research/hbf_campaign/writer.py"
+    ],
+    "validation": "writer and result validation unit tests passed; original source CPU-only parity evidence reused",
+    "bundle": "5f6464be.bundle",
+    "bundle_sha256": "730cf7705ef9863d010d83b29f8a0dd6c0b6adf6e9b766f31e482a3fda413fef"
+  },
+  {
+    "old": "3ad54a292b27639e9cc0f0b843db0a919cc04d84",
+    "new": "d7c5e1df3d30a1108a70d91724e69dd0c6783885",
+    "path": "/home/kyb/HBFidea/manager/cpu_restart_backports/3ad54a29",
+    "changed_files": [
+      "research/hbf_campaign/run_case.py",
+      "research/hbf_campaign/tests/test_result_validation.py",
+      "research/hbf_campaign/tests/test_writer.py",
+      "research/hbf_campaign/validate_result.py",
+      "research/hbf_campaign/writer.py",
+      "tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+      "tokensim-hbf/TokenSim/hardware/sparse_moe_memory.py"
+    ],
+    "validation": "writer and result validation unit tests passed; original source CPU-only parity evidence reused",
+    "bundle": "3ad54a29.bundle",
+    "bundle_sha256": "d703bd9650ffa7dd9140073f3b613874e6df00752b5ca38b6002ce7a91ff45a8"
+  },
+  {
+    "old": "60e648234c9ab90ae925ec58e22775108e5ce158",
+    "new": "7b0388d25615bbee791bbe83f6fb3009367b1788",
+    "path": "/home/kyb/HBFidea/manager/cpu_restart_backports/60e64823",
+    "changed_files": [
+      "research/hbf_campaign/run_case.py",
+      "research/hbf_campaign/tests/test_result_validation.py",
+      "research/hbf_campaign/tests/test_writer.py",
+      "research/hbf_campaign/validate_result.py",
+      "research/hbf_campaign/writer.py",
+      "tokensim-hbf/TokenSim/hardware/memory_fabric.py",
+      "tokensim-hbf/TokenSim/hardware/sparse_moe_memory.py"
+    ],
+    "validation": "writer and result validation unit tests passed; original source CPU-only parity evidence reused",
+    "bundle": "60e64823.bundle",
+    "bundle_sha256": "14c653cca89b0c7201bdaa33d7009234d6057c136c352c9ac4936b5e81aed3f9"
+  }
+]

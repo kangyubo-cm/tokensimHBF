@@ -1,0 +1,38 @@
+{
+  "ragged:traceA4_t80_B25 B=25": {
+    "real_ms": 55.83333096001297,
+    "sim_ms": 51.10857594127295,
+    "error_percent": -8.46224815446498,
+    "steps": 63
+  },
+  "uniform:traceA4_t80_B25 B=25": {
+    "real_ms": 46.83500505052507,
+    "sim_ms": 51.11327021761261,
+    "error_percent": 9.134759700510742,
+    "steps": 61
+  },
+  "ragged:traceA4_t150_B36 B=36": {
+    "real_ms": 66.21379748685285,
+    "sim_ms": 61.37368013047978,
+    "error_percent": -7.309831998888317,
+    "steps": 60
+  },
+  "uniform:traceA4_t150_B36 B=36": {
+    "real_ms": 54.57595799816772,
+    "sim_ms": 61.381177881754525,
+    "error_percent": 12.469263267564212,
+    "steps": 58
+  },
+  "ragged:traceA4_t220_B40 B=40": {
+    "real_ms": 57.102232007309794,
+    "sim_ms": 55.7625378093651,
+    "error_percent": -2.346132805760026,
+    "steps": 61
+  },
+  "uniform:traceA4_t220_B40 B=40": {
+    "real_ms": 49.05138094909489,
+    "sim_ms": 55.7625378093651,
+    "error_percent": 13.681891784524858,
+    "steps": 61
+  }
+}

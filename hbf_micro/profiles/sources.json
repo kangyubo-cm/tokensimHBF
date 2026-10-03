@@ -1,0 +1,27 @@
+{
+  "roadmap": {
+    "file": "D:/HBFidea/文献/HBF相关科研文献/HBF_Workload_and_Roadmap_Joungho_Kim.pdf",
+    "sha256": "7e4af8289b1a9fac887ba42e464bcb90149e84a3c97b130b5a923b020e49de9c",
+    "pages": 95
+  },
+  "flashaccel": {
+    "file": "D:/HBFidea/文献/HBF相关科研文献/2026-07_FlashAccel_ Leveraging High-Bandwidth Flash for High-Throughput LLM Inference_2607.10186v1.pdf",
+    "sha256": "9a1021441048c570cb998bcef6b19c60ad1b8ae1a47867bd23df5ba864618fb3",
+    "pages": 16
+  },
+  "hbflex": {
+    "file": "D:/HBFidea/文献/HBF相关科研文献/HBFlex.pdf",
+    "sha256": "012e559e4577dd295febc8ed8500ca03bd4d4e95b58ab396a079a768b5a1bdfa",
+    "pages": 13
+  },
+  "kimi_k3": {
+    "file": "D:/HBFidea/文献/最新的LLM相关文献/kimi_k3_tech_report.pdf",
+    "sha256": "86fb82a63ced501f0c3f4f404c0c6fa88a7a6cfac17aae81fd1a8f455998067c",
+    "pages": 47
+  },
+  "qwen38": {
+    "file": "D:/HBFidea/文献/最新的LLM相关文献/qwen3.8-next.pdf",
+    "sha256": "17db868acaa0b86caaf89cd9516e0a92f79d7e161431e5e274b70a3123d60ef7",
+    "pages": 28
+  }
+}

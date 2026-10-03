@@ -1,0 +1,102 @@
+{
+  "code_commit": "aa28ab0",
+  "purpose": "Controlled diagnostic with all weights, states and existing KV resident in finite A3 cache; no formal workload claim",
+  "rows": [
+    {
+      "model": "qwen3.5-35b-a3b-fp8",
+      "context": 16,
+      "baseline_us": 2452.342475357142,
+      "uniform_per_layer_us": 59.1709610267857,
+      "mixer_us": {
+        "full_attention": 3.02192,
+        "linear_attention": 6.33729
+      },
+      "components_us": {
+        "gemm": 557.2331,
+        "attention": 220.33790000000002,
+        "elementwise": 660.4580571428572,
+        "moe": 438.8863999999996,
+        "shared_expert": 489.92298392857145,
+        "lm_head": 85.50403428571428,
+        "overhead": 0.0,
+        "comm": 0.0
+      },
+      "additional_memory_stall_us": 2.6020852139652106e-12,
+      "physical_read_bytes": 0,
+      "physical_write_bytes": 0,
+      "kv_logical_read_bytes": 163840.0
+    },
+    {
+      "model": "qwen3.5-35b-a3b-fp8",
+      "context": 120000,
+      "baseline_us": 2644.2400753571424,
+      "uniform_per_layer_us": 63.968401026785706,
+      "mixer_us": {
+        "full_attention": 22.21168,
+        "linear_attention": 6.33729
+      },
+      "components_us": {
+        "gemm": 557.2331,
+        "attention": 412.2355,
+        "elementwise": 660.4580571428572,
+        "moe": 438.8863999999996,
+        "shared_expert": 489.92298392857145,
+        "lm_head": 85.50403428571428,
+        "overhead": 0.0,
+        "comm": 0.0
+      },
+      "additional_memory_stall_us": 4.117794331512989,
+      "physical_read_bytes": 4096,
+      "physical_write_bytes": 0,
+      "kv_logical_read_bytes": 1228800000.0
+    },
+    {
+      "model": "qwen3.5-397b-a17b-fp8",
+      "context": 16,
+      "baseline_us": 3636.112580178572,
+      "uniform_per_layer_us": 59.83943352678572,
+      "mixer_us": {
+        "full_attention": 3.02128,
+        "linear_attention": 6.167525
+      },
+      "components_us": {
+        "gemm": 853.123425,
+        "attention": 322.85782500000005,
+        "elementwise": 991.1369142857143,
+        "moe": 688.2600000000001,
+        "shared_expert": 734.9878473214286,
+        "lm_head": 45.74656857142857,
+        "overhead": 0.0,
+        "comm": 0.0
+      },
+      "additional_memory_stall_us": 0.0,
+      "physical_read_bytes": 0,
+      "physical_write_bytes": 0,
+      "kv_logical_read_bytes": 245760.0
+    },
+    {
+      "model": "qwen3.5-397b-a17b-fp8",
+      "context": 120000,
+      "baseline_us": 3923.958980178571,
+      "uniform_per_layer_us": 64.6368735267857,
+      "mixer_us": {
+        "full_attention": 22.21104,
+        "linear_attention": 6.167525
+      },
+      "components_us": {
+        "gemm": 853.123425,
+        "attention": 610.704225,
+        "elementwise": 991.1369142857143,
+        "moe": 688.2600000000001,
+        "shared_expert": 734.9878473214286,
+        "lm_head": 45.74656857142857,
+        "overhead": 0.0,
+        "comm": 0.0
+      },
+      "additional_memory_stall_us": 6.071532165918825e-12,
+      "physical_read_bytes": 0,
+      "physical_write_bytes": 0,
+      "kv_logical_read_bytes": 1843200000.0
+    }
+  ]
+}

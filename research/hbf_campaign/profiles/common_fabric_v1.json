@@ -1,0 +1,15 @@
+{
+  "schema_version": "hbf-fabric-profile-v1",
+  "id": "common_fabric_v1",
+  "scope": "research control, identical across B200/H100 and all memory architectures",
+  "endpoints": 8,
+  "topology": "single_nonblocking_switch_domain",
+  "per_endpoint_send_Bps": 450000000000,
+  "per_endpoint_receive_Bps": 450000000000,
+  "protocol_efficiency": 0.9,
+  "message_startup_s_per_stage": 0.000001,
+  "tensor_parallel_collective": "ring",
+  "dp_synchronization": false,
+  "source": "research/campaigns/hbf_arch_v1/PLAN.md v1.1 section 4.5",
+  "evidence_grade": "research_assumption"
+}

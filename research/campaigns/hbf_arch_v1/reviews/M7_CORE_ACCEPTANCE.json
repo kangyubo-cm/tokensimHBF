@@ -1,0 +1,41 @@
+{
+  "reviewed_utc": "2026-09-25T00:52:20.374509+00:00",
+  "status": "core_accepted_for_one_short_nonformal_original_request_pilot",
+  "code_commit": "d2c839a04146f7b8f0af1ef77188d918a5895ae0",
+  "source_commits": [
+    "f6ef1809a7e83b33be17645af5962226c8cac12d",
+    "ff93f91476e331036c52deedc8676456cc5eba51"
+  ],
+  "source_revision": "74797c9c62378b951a1f6fcf5c4631024e9b8bef",
+  "formal_cases_authorized": false,
+  "review_focus": [
+    "all61MLA plus first dense and60MoE stage mapping",
+    "mixed INT4 packed/BF16 group32 scales/I32 shape and BF16 nonexperts",
+    "all routed components in finite per-expert object rather than only first component",
+    "TP8 replicated compressed576-wide BF16 latent",
+    "explicit analytical weight-only FP16 ceiling plus grade-D unpack/scale and FP32 correction",
+    "finite long KV/expert wave consumption and all TP memory peers"
+  ],
+  "verified_arithmetic": {
+    "text_global_B": 594205904896,
+    "excluded_vision_projector_B": 942287840,
+    "rank_weight_B": 76183146496,
+    "packed_expert_B_per_rank_instance": 2752512,
+    "scale_B_per_rank_instance": 344064,
+    "shape_B_per_rank_instance": 24,
+    "combined_expert_B_per_rank_instance": 3096600,
+    "MLA_B_per_token_per_rank": 70272
+  },
+  "tests": {
+    "count": 19,
+    "result": "PASS",
+    "log": "reviews/M7_INTEGRATED_FOCUSED_TESTS.log",
+    "scope": "M7 source/runtime, long KV/expert liveness and engine coverage for affected M1/M2/M3/M5/M6 and route cache"
+  },
+  "limitations": [
+    "Analytical B200/HBF with no matching weight-only kernel measurements",
+    "TP tensor layout is explicit research mapping",
+    "Synthetic uniform top8; no true router choices",
+    "Text-only, prefix-off; A0/A1 and prefix snapshots remain later work"
+  ]
+}

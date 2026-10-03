@@ -1,0 +1,19 @@
+{
+  "captured_epoch_s": 1790319242.2632527,
+  "registry_sha256": "b4b7a20d2d2d741e578a74c096f9c55aee63c7e06f70758f13dc2f062a4d636f",
+  "batch_count": 12,
+  "hold_sha256": "3f1f2393ae3ddcdd69977e92b6b9933e68b310cedbcb0bc60217a0bace8ef68a",
+  "held_count": 0,
+  "states": {
+    "running": 40,
+    "pending": 88
+  },
+  "current_case_count": 128,
+  "old_m7_retired_count": 16,
+  "old_worker_identity_preserved_count": 40,
+  "rss_bytes": 116980174848,
+  "memory_available_bytes": 127143968768,
+  "home_free_bytes": 101309161472,
+  "max_progress_age_s": 174.09778928756714,
+  "terminal_current_cases": []
+}

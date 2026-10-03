@@ -1,0 +1,5 @@
+# 存储资源组件复核与适用范围
+
+旧a4f5712的提前传输/释放错误已被7744902的有界chunk就绪事件修复。主会话从冻结Git源重新运行原两个慢上游反例，首下游服务不早于第一4KiB实际到达，完整传输不早于1秒；11项组件测试通过。证据MEMORY_FABRIC_CAUSALITY_FIXED.json与MEMORY_FABRIC_TESTS.log。旧失败收据保留作修复依据，不代表当前版本仍有同一失败。
+
+接入正式架构仍需显式配置/验证：staging_slots×chunk字节预算从每stack 40MiB扣除；数值chunk与实际buffer容量不能混淆；primary/remote应按共同ready事件安排允许的并行；link传播latency与独占bus启动成本区分；头部旧max说明更新为实际array/bus阶段模型。当前是组件验收，不是HBF物理实测校准或A2/A3运行通过。

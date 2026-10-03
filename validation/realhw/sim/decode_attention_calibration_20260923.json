@@ -1,0 +1,18 @@
+{
+  "source_table": "/home/kyb/HBFidea/validation/realhw/collected/rtx_a6000/inengine_calibration_backups/generation_attention_perf.parquet",
+  "profile_reports": [
+    "/home/kyb/HBFidea/validation/realhw/sim/kernel_breakdown_original_20260923.json",
+    "/home/kyb/HBFidea/validation/realhw/sim/kernel_breakdown_ctx4096_20260923.json"
+  ],
+  "batch_size_ratios": {
+    "8": 0.8858533238164747,
+    "16": 0.9090566371770867,
+    "24": 0.8589721037853852,
+    "64": 0.9272481263850745,
+    "128": 0.9200070223005238
+  },
+  "adjusted_rows": 22,
+  "selection": "bf16 FA2, heads=32, kv_heads=8, dim=128, window=0, batch 8..128, context 1024..16384",
+  "method": "median per-batch in-engine attention-kernel / standalone-table ratio; log-batch interpolation",
+  "limitations": "A6000/vLLM 0.24.0 local calibration; unmeasured shapes use interpolated ratios"
+}

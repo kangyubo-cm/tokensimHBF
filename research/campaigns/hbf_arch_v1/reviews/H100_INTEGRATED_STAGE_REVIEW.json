@@ -1,0 +1,23 @@
+{
+  "status": "integrated_candidate_pending_M7_same_issue",
+  "source_commits": [
+    "1551e49d2cc5d052d1e354b5c5d84f2d8d035eab",
+    "7ebdd8ec5278ba9b1cc7d09283fce18a3aeca700"
+  ],
+  "integrated_commit": "1e27b372260b5eaa79b4a0275ed2eab81dc68655",
+  "closed_findings": [
+    "M5/M6 W4A16 per-bin activeexpert/fragment budgets and memory conservation",
+    "M6 packed index-key decode once per query subtile; noFP4 unpack forM5BF16 sizedkeys",
+    "indexer unpack is nonadditive subset ofindexer cost",
+    "H100A1zeroextra catalogreserve matchesB200A1study convention"
+  ],
+  "remaining": "M7 INT4 backend still whole-step dequant union whileHybridMemory distributes bytokenfraction; repeated internalbins need proper bounded conversion accounting. MoE ledgers must expose actualdequantworkspace reserved.",
+  "formal_H100_approved": false,
+  "frozen_B200_versions_changed": false,
+  "integrated_checks": {
+    "module": "tests.test_h100_arch_v1",
+    "passed": 7,
+    "wall_s": 13.432,
+    "scope": "32 cluster/rank construction,precision/capacity,representative4architectures andchangedbin fixtures; M7 repeatedINT4 issue separate"
+  }
+}

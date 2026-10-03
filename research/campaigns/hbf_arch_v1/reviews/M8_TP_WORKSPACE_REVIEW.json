@@ -1,0 +1,45 @@
+{
+  "reviewed_utc": "2026-09-25T02:06:20.166452+00:00",
+  "status": "corrected_Dense_TP_workspace_accepted_for_replacement_pilot",
+  "supersedes_m8_core_commit": "2fbb3273f4ca42f192389ce9591e7d21aef30e2d",
+  "formal_M8_cases_affected": 0,
+  "reason": "Inherited TP1 GDN base workspace used global dense FFN width even for TP8. M8 pilot input356 needing2bins exposed this contradiction with local GEMM width6656.",
+  "old": {
+    "workspace_B_per_token": 311296,
+    "A2_token_tile": 320
+  },
+  "corrected": {
+    "local_FFN_width": 6656,
+    "formula": "(2*16384 +2*6656 +16384)*2",
+    "workspace_B_per_token": 124928,
+    "reserved_scale_buffer_B_per_stack": 118784,
+    "A2_token_tile": 798
+  },
+  "scope": "DenseAttentionMemorySystem only; generic HBF/GDN/MoE classes unchanged",
+  "independent_nonimpact_checks": {
+    "M3": {
+      "old_and_actual_B_per_token": 62464,
+      "old_and_actual_tile": 1611,
+      "reason": "larger MoE scratch dominates"
+    },
+    "M7": {
+      "old_and_actual_B_per_token": 151552,
+      "old_and_actual_tile": 664,
+      "reason": "larger MoE scratch dominates"
+    }
+  },
+  "storage_unchanged": {
+    "global_stored_B": 487229259776,
+    "rank_stored_B": 60918022144,
+    "GQA_KV_B_per_token_per_rank": 64512
+  },
+  "verification": {
+    "test_count": 7,
+    "result": "PASS",
+    "log": "reviews/M8_TP_WORKSPACE_FIX_TESTS.log",
+    "source_global_dtype_counts_conserved": true,
+    "A2_A3_rank_ledgers_regenerated": true
+  },
+  "pilot_disposition": "Preserve old row59/2f pilot and candidate as historical. Changed numerical implementation requires a single replacement complete-row pilot under the new code; never dispatch old2f candidate.",
+  "unchanged_evidence": "Reuse public metadata511exceptions, scalar/scale/source arithmetic, prior source review, unchanged non-Dense tests; no header download or full trace rescan."
+}

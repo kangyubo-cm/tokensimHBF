@@ -1,0 +1,289 @@
+{
+  "scope": "new off/on code comparability probes only; no full trace rerun",
+  "old_profiles_used_on_both": true,
+  "cases": [
+    {
+      "id": "M4_A2",
+      "off_commit": "a4664f2d018cc17c26f5fb647f36d27ee8770427",
+      "differences": [
+        "/rows/0/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|convolution_state|prefill/logical_read_bytes: 0 -> 1027680896",
+        "/rows/0/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|convolution_state|prefill/physical_read_bytes: 0 -> 1027680896",
+        "/rows/0/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|convolution_state|prefill/queue_wait_s: 2.228224000000304e-06 -> 0.00011285299199999995",
+        "/rows/0/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|convolution_state|prefill/service_busy_s: 7.833599999945186e-08 -> 0.00012853844799999903",
+        "/rows/0/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|weights|prefill/logical_read_bytes: 2900271744 -> 1872590848",
+        "/rows/0/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|weights|prefill/physical_read_bytes: 2900271744 -> 1872590848",
+        "/rows/0/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|weights|prefill/queue_wait_s: 0.00028390195199999986 -> 0.00017327718399999973",
+        "/rows/0/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|weights|prefill/service_busy_s: 0.0003625339680000004 -> 0.00023407385600000095",
+        "/rows/0/resources/0/h2f_read:all_stacks|h2f_read|weights|prefill/logical_read_bytes: 2752811136 -> 1725130240",
+        "/rows/0/resources/0/h2f_read:all_stacks|h2f_read|weights|prefill/physical_read_bytes: 2752811136 -> 1725130240",
+        "/rows/0/resources/0/h2f_read:all_stacks|h2f_read|weights|prefill/queue_wait_s: 4.337731147541015e-05 -> 2.7649865209472195e-05",
+        "/rows/0/resources/0/h2f_read:all_stacks|h2f_read|weights|prefill/service_busy_s: 0.005973982500000001 -> 0.0037437722222222244",
+        "/rows/0/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|convolution_state|prefill/logical_read_bytes: 0 -> 1027680896",
+        "/rows/0/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|convolution_state|prefill/physical_read_bytes: 0 -> 1027686400",
+        "/rows/0/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|convolution_state|prefill/queue_wait_s: 0.0006540000000000007 -> 0.0009204414426229519",
+        "/rows/0/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|convolution_state|prefill/service_busy_s: 2.3040000000000484e-05 -> 0.002128954754098361",
+        "/rows/0/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|weights|prefill/logical_read_bytes: 2752811136 -> 1725130240",
+        "/rows/0/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|weights|prefill/physical_read_bytes: 2752864256 -> 1725177856",
+        "/rows/0/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|weights|prefill/queue_wait_s: 0.0007348626885245909 -> 0.00046842124590163966",
+        "/rows/0/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|weights|prefill/service_busy_s: 0.005641115278688525 -> 0.0035352005245901643",
+        "/rows/0/resources/0/hbf_planes:all_stacks|hbf_planes|convolution_state|prefill/logical_read_bytes: 0 -> 1027680896",
+        "/rows/0/resources/0/hbf_planes:all_stacks|hbf_planes|convolution_state|prefill/physical_read_bytes: 0 -> 1027686400",
+        "/rows/0/resources/0/hbf_planes:all_stacks|hbf_planes|convolution_state|prefill/service_busy_s: 0.001275 -> 0.005203000000000001",
+        "/rows/0/resources/0/hbf_planes:all_stacks|hbf_planes|weights|prefill/logical_read_bytes: 2752811136 -> 1725130240",
+        "/rows/0/resources/0/hbf_planes:all_stacks|hbf_planes|weights|prefill/physical_read_bytes: 2752864256 -> 1725177856",
+        "/rows/0/resources/0/hbf_planes:all_stacks|hbf_planes|weights|prefill/service_busy_s: 0.010571999999999993 -> 0.006643999999999998",
+        "/rows/1/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|convolution_state|decode/logical_read_bytes: 663552 -> 1095453312",
+        "/rows/1/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|convolution_state|decode/physical_read_bytes: 663552 -> 1095453312",
+        "/rows/1/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|convolution_state|decode/queue_wait_s: 2.3592960000003442e-06 -> 0.00012032409599999996",
+        "/rows/1/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|convolution_state|decode/service_busy_s: 1.658879999959055e-07 -> 0.00013701460799999546",
+        "/rows/1/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|weights|decode/logical_read_bytes: 2900271744 -> 1805481984",
+        "/rows/1/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|weights|decode/physical_read_bytes: 2900271744 -> 1805481984",
+        "/rows/1/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|weights|decode/queue_wait_s: 0.00028390195199999986 -> 0.00016593715199999975",
+        "/rows/1/resources/0/gpu_shared_entry:all_stacks|gpu_shared_entry|weights|decode/service_busy_s: 0.0003625339680000004 -> 0.00022568524800000098",
+        "/rows/1/resources/0/h2f_read:all_stacks|h2f_read|convolution_state|decode/logical_read_bytes: 663552 -> 1095453312",
+        "/rows/1/resources/0/h2f_read:all_stacks|h2f_read|convolution_state|decode/physical_read_bytes: 663552 -> 1095453312",
+        "/rows/1/resources/0/h2f_read:all_stacks|h2f_read|convolution_state|decode/queue_wait_s: 0.0 -> 1.6742120218579107e-05",
+        "/rows/1/resources/0/h2f_read:all_stacks|h2f_read|convolution_state|decode/service_busy_s: 1.4400000000070606e-06 -> 0.0023772858333333388",
+        "/rows/1/resources/0/h2f_read:all_stacks|h2f_read|weights|decode/logical_read_bytes: 2752811136 -> 1658021376",
+        "/rows/1/resources/0/h2f_read:all_stacks|h2f_read|weights|decode/physical_read_bytes: 2752811136 -> 1658021376",
+        "/rows/1/resources/0/h2f_read:all_stacks|h2f_read|weights|decode/queue_wait_s: 4.337731147541015e-05 -> 2.6635191256831043e-05",
+        "/rows/1/resources/0/h2f_read:all_stacks|h2f_read|weights|decode/service_busy_s: 0.005973982500000001 -> 0.0035981366666666694",
+        "/rows/1/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|convolution_state|decode/logical_read_bytes: 663552 -> 1095453312",
+        "/rows/1/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|convolution_state|decode/physical_read_bytes: 663552 -> 1095458816",
+        "/rows/1/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|convolution_state|decode/queue_wait_s: 0.0006924705882352948 -> 0.0009761018013500493",
+        "/rows/1/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|convolution_state|decode/service_busy_s: 2.575503182256322e-05 -> 0.00226918794985535",
+        "/rows/1/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|weights|decode/logical_read_bytes: 2752811136 -> 1658021376",
+        "/rows/1/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|weights|decode/physical_read_bytes: 2752864256 -> 1658068992",
+        "/rows/1/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|weights|decode/queue_wait_s: 0.0007348626885245909 -> 0.0004512314754098364",
+        "/rows/1/resources/0/hbf_media_bus:all_stacks|hbf_media_bus|weights|decode/service_busy_s: 0.005641115278688525 -> 0.003397682360655737",
+        "/rows/1/resources/0/hbf_planes:all_stacks|hbf_planes|convolution_state|decode/logical_read_bytes: 663552 -> 1095453312",
+        "/rows/1/resources/0/hbf_planes:all_stacks|hbf_planes|convolution_state|decode/physical_read_bytes: 663552 -> 1095458816",
+        "/rows/1/resources/0/hbf_planes:all_stacks|hbf_planes|convolution_state|decode/service_busy_s: 0.001421999999999994 -> 0.0056059999999999955",
+        "/rows/1/resources/0/hbf_planes:all_stacks|hbf_planes|weights|decode/logical_read_bytes: 2752811136 -> 1658021376",
+        "/rows/1/resources/0/hbf_planes:all_stacks|hbf_planes|weights|decode/physical_read_bytes: 2752864256 -> 1658068992",
+        "/rows/1/resources/0/hbf_planes:all_stacks|hbf_planes|weights|decode/service_busy_s: 0.010571999999999993 -> 0.006387999999999996"
+      ],
+      "passed": false,
+      "wall_s": 1.6920273303985596
+    },
+    {
+      "id": "M4_A3",
+      "off_commit": "a4664f2d018cc17c26f5fb647f36d27ee8770427",
+      "differences": [],
+      "passed": true,
+      "wall_s": 1.6308445930480957
+    },
+    {
+      "id": "M1_A2",
+      "off_commit": "b5f74c718f784fe68b795dbc0d19d5a28a9e239f",
+      "differences": [],
+      "passed": true,
+      "wall_s": 3.293898344039917
+    },
+    {
+      "id": "M1_A3",
+      "off_commit": "b5f74c718f784fe68b795dbc0d19d5a28a9e239f",
+      "differences": [],
+      "passed": true,
+      "wall_s": 2.8903462886810303
+    },
+    {
+      "id": "M2_A2",
+      "off_commit": "b5f74c718f784fe68b795dbc0d19d5a28a9e239f",
+      "differences": [],
+      "passed": true,
+      "wall_s": 11.232827425003052
+    },
+    {
+      "id": "M2_A3",
+      "off_commit": "b5f74c718f784fe68b795dbc0d19d5a28a9e239f",
+      "differences": [],
+      "passed": true,
+      "wall_s": 8.727228164672852
+    },
+    {
+      "id": "M3_A2",
+      "off_commit": "5f6464be8f110681dff4c8c27e5bbc385874616e",
+      "differences": [],
+      "passed": true,
+      "wall_s": 3.1421823501586914
+    },
+    {
+      "id": "M3_A3",
+      "off_commit": "5f6464be8f110681dff4c8c27e5bbc385874616e",
+      "differences": [],
+      "passed": true,
+      "wall_s": 4.02207350730896
+    },
+    {
+      "id": "M5_A2",
+      "off_commit": "3ad54a292b27639e9cc0f0b843db0a919cc04d84",
+      "differences": [],
+      "passed": true,
+      "wall_s": 5.937100648880005
+    },
+    {
+      "id": "M5_A3",
+      "off_commit": "3ad54a292b27639e9cc0f0b843db0a919cc04d84",
+      "differences": [],
+      "passed": true,
+      "wall_s": 5.190339088439941
+    },
+    {
+      "id": "M7_A2",
+      "off_commit": "6b3d614726e5d523d3450ecbcfe48765dc9321bb",
+      "differences": [],
+      "passed": true,
+      "wall_s": 9.99605917930603
+    },
+    {
+      "id": "M7_A3",
+      "off_commit": "6b3d614726e5d523d3450ecbcfe48765dc9321bb",
+      "differences": [],
+      "passed": true,
+      "wall_s": 9.665689468383789
+    },
+    {
+      "id": "M8_A2",
+      "off_commit": "049b81a5d58aecc5cd185f4fbd0732e4bd51f316",
+      "differences": [],
+      "passed": true,
+      "wall_s": 13.110958099365234
+    },
+    {
+      "id": "M8_A3",
+      "off_commit": "049b81a5d58aecc5cd185f4fbd0732e4bd51f316",
+      "differences": [],
+      "passed": true,
+      "wall_s": 6.853713035583496
+    },
+    {
+      "id": "M6_A2",
+      "off_commit": "60e648234c9ab90ae925ec58e22775108e5ce158",
+      "differences": [],
+      "passed": true,
+      "wall_s": 8.79680848121643
+    },
+    {
+      "id": "M6_A3",
+      "off_commit": "60e648234c9ab90ae925ec58e22775108e5ce158",
+      "differences": [],
+      "passed": true,
+      "wall_s": 7.79635214805603
+    },
+    {
+      "id": "M1_A0",
+      "off_commit": "6fb23f33a91e277eaa8b4c738776f760af68b60b",
+      "differences": [],
+      "passed": true,
+      "wall_s": 2.1160600185394287
+    },
+    {
+      "id": "M2_A0",
+      "off_commit": "6fb23f33a91e277eaa8b4c738776f760af68b60b",
+      "differences": [],
+      "passed": true,
+      "wall_s": 2.0739004611968994
+    },
+    {
+      "id": "M3_A0",
+      "off_commit": "6fb23f33a91e277eaa8b4c738776f760af68b60b",
+      "differences": [],
+      "passed": true,
+      "wall_s": 1.9349312782287598
+    },
+    {
+      "id": "M4_A0",
+      "off_commit": "6fb23f33a91e277eaa8b4c738776f760af68b60b",
+      "differences": [],
+      "passed": true,
+      "wall_s": 1.8764333724975586
+    },
+    {
+      "id": "M5_A0",
+      "off_commit": "6fb23f33a91e277eaa8b4c738776f760af68b60b",
+      "differences": [],
+      "passed": true,
+      "wall_s": 1.9878692626953125
+    },
+    {
+      "id": "M6_A0",
+      "off_commit": "6fb23f33a91e277eaa8b4c738776f760af68b60b",
+      "differences": [],
+      "passed": true,
+      "wall_s": 1.9475388526916504
+    },
+    {
+      "id": "M7_A0",
+      "off_commit": "6fb23f33a91e277eaa8b4c738776f760af68b60b",
+      "differences": [],
+      "passed": true,
+      "wall_s": 1.9876949787139893
+    },
+    {
+      "id": "M8_A0",
+      "off_commit": "6fb23f33a91e277eaa8b4c738776f760af68b60b",
+      "differences": [],
+      "passed": true,
+      "wall_s": 0.8105790615081787
+    },
+    {
+      "id": "M1_A1",
+      "off_commit": "411dd43102d79dcd34fad05952bde2bcbfac877e",
+      "differences": [],
+      "passed": true,
+      "wall_s": 3.713209629058838
+    },
+    {
+      "id": "M2_A1",
+      "off_commit": "411dd43102d79dcd34fad05952bde2bcbfac877e",
+      "differences": [],
+      "passed": true,
+      "wall_s": 13.126333951950073
+    },
+    {
+      "id": "M3_A1",
+      "off_commit": "411dd43102d79dcd34fad05952bde2bcbfac877e",
+      "differences": [],
+      "passed": true,
+      "wall_s": 4.337086200714111
+    },
+    {
+      "id": "M4_A1",
+      "off_commit": "411dd43102d79dcd34fad05952bde2bcbfac877e",
+      "differences": [],
+      "passed": true,
+      "wall_s": 2.1316823959350586
+    },
+    {
+      "id": "M5_A1",
+      "off_commit": "411dd43102d79dcd34fad05952bde2bcbfac877e",
+      "differences": [],
+      "passed": true,
+      "wall_s": 7.53032922744751
+    },
+    {
+      "id": "M6_A1",
+      "off_commit": "411dd43102d79dcd34fad05952bde2bcbfac877e",
+      "differences": [],
+      "passed": true,
+      "wall_s": 10.120495319366455
+    },
+    {
+      "id": "M7_A1",
+      "off_commit": "411dd43102d79dcd34fad05952bde2bcbfac877e",
+      "differences": [],
+      "passed": true,
+      "wall_s": 16.07558846473694
+    },
+    {
+      "id": "M8_A1",
+      "off_commit": "411dd43102d79dcd34fad05952bde2bcbfac877e",
+      "differences": [],
+      "passed": true,
+      "wall_s": 39.60631585121155
+    }
+  ],
+  "passed": 31,
+  "failed": 1
+}

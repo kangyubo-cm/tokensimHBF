@@ -1,0 +1,22 @@
+{
+  "vllm_runtime_v3": {
+    "training_samples": 312,
+    "heldout_permutations": 324,
+    "mape": 0.055048964452418046,
+    "p90_abs_error": 0.12165957885222878,
+    "coverage": {
+      "measured_interpolation": 216,
+      "outside_measured_domain": 108
+    }
+  },
+  "vllm_runtime_v6": {
+    "training_samples": 636,
+    "heldout_permutations": 324,
+    "mape": 0.01030090286930306,
+    "p90_abs_error": 0.019469210351884314,
+    "coverage": {
+      "measured_refined_interpolation": 324
+    }
+  },
+  "scope": "Independent synthetic bimodal repeat 1 held out from all model fitting; repeat 0 training includes the same distribution families with different row permutations. Workload-derived validation cases are never imported."
+}

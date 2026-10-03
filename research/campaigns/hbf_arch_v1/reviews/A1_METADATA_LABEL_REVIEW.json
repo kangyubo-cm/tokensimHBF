@@ -1,0 +1,9 @@
+{
+  "status": "accepted_metadata_only",
+  "source_commit": "411dd43102d79dcd34fad05952bde2bcbfac877e",
+  "integrated_commit": "1faf5ca",
+  "numeric_parent": "fa2a0dceef29c4a7a31cd2c47597aa3818231e40",
+  "independent_source_review": "Only capability labels/descriptions under exact SSD backing guard; no cost/state/queue arithmetic changes",
+  "session_verification": "Four 8-rank engine initializations, A1 SSD labels and unchanged A0/A2/A3 labels; no simulation rerun",
+  "numeric_evidence": "reviews/A1_COMPLETE_PILOT_INDEPENDENT_REVIEW.json"
+}

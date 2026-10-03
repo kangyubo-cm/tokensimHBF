@@ -1,0 +1,66 @@
+{
+  "reviewer": "manager",
+  "reviewed_utc": "2026-09-24T22:23:50.601388+00:00",
+  "status": "passed_binding_delta",
+  "code_commit": "5f6464be8f110681dff4c8c27e5bbc385874616e",
+  "manifest_file_sha256": "1a01ecfb0475f916ac996931cfa5858ea20134a78f876b1cc53ab8dcf4da6719",
+  "case_count": 8,
+  "cases": [
+    {
+      "case_id": "b200-off-p1-m3-a2-tracea-q4",
+      "old_configuration_sha256": "8af4f01926e5a834d7e1694324d2a5b9dc2276f751b53912ff609c5f0a5f6914",
+      "new_configuration_sha256": "8055dfeadc9fb0948ca99c80629c1bca895ddd7cdae0f0c4fb033a0ee0300d81",
+      "science_identical_after_release_path_normalization": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-tracea-q4",
+      "old_configuration_sha256": "7d8e4195777ece17f7a1226537e4d0865024547835213df7c0850d5d509da5c6",
+      "new_configuration_sha256": "d378b33b9ef17375776fd63608837c06df976a8af54441dc2194c505ba904305",
+      "science_identical_after_release_path_normalization": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-thinking-q4",
+      "old_configuration_sha256": "6221fe0b37d86052639fdda56f9c7d9665e8dded36ac5d312f7a7ceb77676f22",
+      "new_configuration_sha256": "a941e84e4259d4bc47f505db1d67571f337c36b77cd8f6344358b6f8041156b9",
+      "science_identical_after_release_path_normalization": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-thinking-q4",
+      "old_configuration_sha256": "365c1bc9df7dfd7468533e34a8b7f4697d15275884768b3f2d66e31fb4e304c7",
+      "new_configuration_sha256": "401eb988f24637bb158241e8691781eb2a153821352defb41289c6cf935edc4e",
+      "science_identical_after_release_path_normalization": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-coder-q4",
+      "old_configuration_sha256": "9697de2aec4bed5fef89496e504cb186632a2c105183940a28d6b61e0e2e6a0d",
+      "new_configuration_sha256": "fd4d96a9d3ec81035afd4707b475036de5785cbe780d91d11b3e1ac6118e813a",
+      "science_identical_after_release_path_normalization": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-coder-q4",
+      "old_configuration_sha256": "252a35182878027e48a74e7bb3410fdc26d037a26e5b8a4270ddafbb7b482be9",
+      "new_configuration_sha256": "b31648fc9c73da5a3aac23bab7648f61a2f8175ed9c10aa8d075ecf037cd80fe",
+      "science_identical_after_release_path_normalization": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a2-traceb-q4",
+      "old_configuration_sha256": "a76d8fe5fa356fe7e8f20bb1bafc3a8c654eb8840e75253a70b2327ca5166520",
+      "new_configuration_sha256": "a808a371d5bd400015ff7574184caa5d2150e575835fffa2c69a8ce67bb906f2",
+      "science_identical_after_release_path_normalization": true
+    },
+    {
+      "case_id": "b200-off-p1-m3-a3-traceb-q4",
+      "old_configuration_sha256": "c57fbe2c1083bfc6d1db1a3c3782457909d4c1087836b86e1334d184101a5c06",
+      "new_configuration_sha256": "f7ee77be335511e2481b6592ca04542c65b080c64d7c6d9d2e53d6c27cc1b33c",
+      "science_identical_after_release_path_normalization": true
+    }
+  ],
+  "running_case_changes_permitted": false,
+  "exact_reviewed_code_tree": true,
+  "reused_scientific_reviews": [
+    "reviews/M3_FINAL_BINDING_REVIEW.json",
+    "reviews/ROUTE_CACHE_CORE_REVIEW.json"
+  ],
+  "operational_guard": "Only old M3 pending,attempt0,pidNULL,outputNULL may be superseded; stop dispatcher only; preserve all workers; local fixture and controller populate/recovery logic reviewed",
+  "pending_live_state_check": true
+}

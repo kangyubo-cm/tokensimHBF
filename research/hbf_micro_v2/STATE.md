@@ -1,0 +1,67 @@
+# Phase 2 — authoritative current checkpoint (2026-09-27)
+
+## Intent and limits
+User authorized eight tasks:3referencepolicies; micro-sweep/service table; source-nativeKimiK3/Qwen3.8 primitives; fastTokenSimbackend+boundedreplay; heldoutfailures; onefullcaseCPUprofile+memoization; 13/20/26/32/40/52single-processsingle-threadscaling; GENERATEONLY32manifest(2models*4officialfulltraces*4architectures). Neverrunold128/512/formal32,neverinventmechanism. Lateststeering: read D:/HBFidea/文献/新建文件夹/HBFsim.pdf and assess reusablefine-grainedHBFmodeling. That is additional to ongoingPhase2,not cancellation.
+User explicitlyapprovedSTOPoldexperiments+autofill whilepreservingoutputs. Disabled hbf-window-v2.service,hbf-arch-autonomous.service;19workersstopped(13KILLafter10sTERM). Outputsuntouched. Server~228GiBavailableafterstop. Alltaskfiles/home/kyb/HBFidea. Nootherusertasks/drivers/HBFstudy touched. TwoGPTsessions/heartbeatsremainoff;nosubagentsused.
+
+## Workspace / identity
+WSLUbuntu22.04 /home/kyb/HBFidea/manager/code, branchresearch/hbf-micro-foundation, initialHEAD700e82a. Phase2 changesUNCOMMITTED. RootAGENTS42andClaudeoriginalrecord575actuallyread;repoAGENTS/README/acceptancedocsread. No relevantmemoryhits.
+Server SSH explicit key /home/kyb/.ssh/hbfidea_server_ed25519 port13222 kyb@39.104.72.129 (neverreadkeybody). CPUenv/home/kyb/HBFidea/envs/hbf_arch_v1_cpu310/bin/python.
+
+## Implemented
+hbf_micro/policies.py naive/objectlocal,flashaccel_like/staticstriping,hbflex_like/loadhintplacement+cohortpacking+finiteadjacentpagewritecombining. Referencesonly,notfullpaperreproductions. PhysicalGC/WAF/wearpreserved; ingressbytesnotlostincombining.
+media.py fixed REAL exponential dependency waiter fanout foundby3240-row sweep: uniqueDAGedges+remainingcounts+arrivalgates. simulator.py resultgroupinglinear. Added explicit global/per-stackfiniteGCcopybuffers;defaultglobalpreservesoldscope.
+service.py immutabletablesharedwithinprocess,boundedLRU;no micro calls in production;integerqueue/programcounts,waves; large-readconstantcalltiling; no-backgroundwritesusecalibrated1/P/2Pprogramwavecurve. Generalqueuedlocalityinterpolation hasknownfailedareas;DONOTclaimall<5%.
+gc_service.py detailedcopy/program/erasecurve(4anchors),FastGCconstant-spaceconservationledger,victimlivefraction.25EXPLICITASSUMPTION,onecopybufferperstack(stripedwaves),P/Eblockwearfastnull. Itdoesnotpredictrealpolicy-specificvictimdistribution/retention/thermal.
+models.py source-lockednativegeometry,countingGPUanalyticwork,chunkwiseWY prefill(nonunrolledrecurrence),convkey/valueheadseparate. primitives.py+exports16nativefixtures including MLAcausalquerytiles,QSAcausalindex/coreKV/tail,boundaries,MoE,handoff. RealQSAindex/expertIDsunknownfromanonymousrequesttrace;synthetic/expecteduniformclearlymarked.
+system_backend.py FastHybridBackend plugs intoTokenSim hbf_service. Existingrequest/dynamicbatch/capacity/TPcomm preserved;GPUnewmodelcostsanalyticresearchroofline,NOToldA6000calibration. Keepsper-layer servicebarriers;doesNOTmodelasyncprefetch/consumerstall orfullkerneltiling. Read/writequeriesqueue0underexplicitserializedlayerreference. HBFdirectstatesinHBF;hybridco-located/cascadefixedstate+conv inchecked16GiBHBMquota,static144GiBHBMweightreplicas,globalKV/indexHBF;HBFstatesbackingcapacityreserved. HBM-onlyallprimary. Stage/channelbytes+GCexplicit;thermal/refresh/read-disturbECCnot_modeled.
+MinimalTokenSimhooks: latencyfactory/CLIhbf_service_profile;rejectoldmemoryprofile+newbackendandprefixon;ModelSpec required_latency_backend preventswronggenericbackend;semantic/systemmodelidentitychecked. QSAaux64bytes/global-layer/token+768B/layerfixedtailreserve;explicitconv_state_slots4. Frameworkstep_log nowhonorsretainfalsewithoutasink;newbackendboundedlogs.
+MOSTRECENToptimization: BlockPool.prefer_recycled(defaultFalse),enabledonlyhbf_service prefixoff,sofreedblocks reusedbeforefreshIDs;preventsallocationgrowingwithallfinishedrequests. Addedtest10000reusecapacityconservation. Thisisbeingprofilednow;donotmodifyrunningcandidate.
+
+## Sources / important correction
+sources/kimi_k3_config.json+source.json pinnedHFmoonshotai/Kimi-K3 f831ab66814297da540d832a5235f8e904f29d06.
+sources/qwen38_config.json+source.json pinnedQwen/Qwen3.8-Flash-Next de4b8e4d43b917e7706784d8bb445c9af86a3540.
+Kimi officialmodeling_kimi_linear.py READONLYdownloaded: NoPEstillretains64unrotatedsharedkey channels;optimizedcompressedcache576=512+64,notphase1's512-onlyinference.69KDA24MLA;96heads128state,conv4;MXFP4routed.5B+1/32scale,sharedfullhidden7168,routedlatent3584. Replicatedrouters+latentMoEprojectionsaccounted;smallnorm/biasexactledgerunknown.
+Qwen48layers36GDN12QSA,hidden2560,keyheads16/value48,dk=dv128,conv4,globalQ24/KV2/head256,index128/r4/K2048;BF16officialcheckpoint. Exactindexfloor/tailbytesandcausalcounts;coreKVnot/4. Ngramhosttransportmodeled,CPUhash/randomDRAMlatencyunknown. GR/AttnResbytesanalytical;exactkerneltilingunknown.
+Nativeperrankweightsledger nowKimi196023066624B,Qwen31377244160B. FourKimiHBM-onlycandidatesOOMevenbeforefullrequeststate,correctlyflagged.
+
+## Table/evidence
+v1sweepaborted forfanoutbug;preservedserverlog,notvaliddata.
+v2afterbugfix3240rows:heldout180MAPE18.23%,p9039.98%;large36MAPE20.04%. Preservedtables/v2_diagnostic.
+v3expanded32400rows,integerqueues,waves,freshseed20260928:180MAPE1.6266%,p906.3704%,max24.7135%;large36MAPE2.5145%,max19.9665%. Preservedtables/v3_diagnostic andheldout_validation.json.
+Currentv4table13.3MB adds45physicalprogram-wavebreakpointmeasurements;freshseed20260929:240casesMAPE3.36046%,p908.73647%,max81.035%,24>10%;large54MAPE0.94718%,p904.31355%,max4.87957%,0>10%. tables/service_table.json +heldout_final.json+write_wave_calibration.json+gc_service_curve.json. AllaccuracyrelativeTODetailedMicro,NOTrealHBF.
+Worst81% isflashaccel_like read129pages,P512,skew1.2,writefrac.8,queue4:truth87.804us,pred158.956us. Controlleddiagnosis changingSkew1.2->2changesbackgroundhotsetandalias-writechain;adds71.152us nearone75usprogram. One scalar wascouplingforegroundloadandbackgroundlocality. evidence/locality_failure_diagnosis.json. Needseparate locality_bucket forfuturegeneralqueuedfastmodel;currentserializedproductiondiagnosticq0doesnotvalidatemixedqueue. Reportfailedregionexplicitly,donotclaimsafeasynccases.
+Testsobserved:46hbf_micro tests pass;5newTokenSimintegration/capacity/pool tests pass;10existinghybridmodeltests pass. Total61 targetedtests,notfullrepopass. Currentoutputsnotyetconsolidatedintofinalverificationreport.
+
+## Full-case profile and scaling
+Fullbaseline diagnosticdone onSERVER:Qwen3.8,HBFdirect,TP8B200,fulltraceA43058requests,100382715input,18535289output;77371steps;allcomplete/tokenconserved. simwall221.247s,totalwall236.097s,CPU236.081s,peakRSS4491332KiB(~4.28GiB),retainedsteprows0,virtualduration255076.77358105866s. cProfileonlyfirst512steps,wholecasefinishednormally. evidence/performance_baseline/full_case_profile.json copiedlocally. ThisisCPUdiagnosticNOTformal32result. cProfiletopshowsrequest/blockallocationandframeworkoverheadalongwithbackend;oldfresh-blockpolicyaccumulatesobjects,nowfixedopt-in.
+Firstscaling12pointscompleted,butretiredmethod:OSthreads2(Tqdmidlemonitor)andstaticfixedworkdrainbiasSMTgroups. Rawkeptlocallyevidence/performance_baseline/scaling. Reported26winnerbutDONOTuseasfinalrecommendation.
+CURRENT RUNNING optimizedchain:
+- servercode/home/kyb/HBFidea/research/hbf_micro_v2/system_candidate
+- PID3455929 parentrun_performance_optimized_once.py
+- outputs/home/kyb/HBFidea/research/hbf_micro_v2/results/performance_optimized
+- stage0 fullsamecasewithBlockPoolreuse,thensynchronizedsteadyscaling.
+- code_snapshot_optimized.json hashes exactcandidate; baselinecode_snapshot.jsonretained.
+- stage0logs/status:stage0.log,stage0.status.json,full_case_profile.json.
+- stage1logs/status:stage1.log,stage1.status.json,scaling/{raw_scaling,recommendation}.json.
+- scaler13/20/26/32/40/52,2repeats(reverseordersecond),onepinnedOSthreadenforced(TqdmmonitorOFF),30ssteadywindows;replaysfixed2048requestdiagnosticscontinuouslyratherthanidlingfastcoresduringSMTdrain. Firstinitbarrierexcluded;betweenrepeat-caseinitincluded. Steps/sand scheduledtokens/s;notGPUtokens/s. RAMcheck3GiB*workers+48GiBheadroom. SinglethreadcounterverifiedbeforeQueuefeederstarts.
+DoNOTlaunchanotherchainorrepeatfullbaseline. Wait/readonceonnewcompletion. Copynewreceipts,checkbaseline-vsoptimizedvirtualtime/token/stepcountsunchanged,reportactualspeed/RSSandfinalworkerrecommendation. Ifnewscalerfailsinspectactualerror;nohistoricalqueuedcasewakeups.
+
+## Manifest / inputs
+manifest32.json candidatesonly formal_execution_authorized=false.8B200TP8,4nodeQPS,prefixoff,block16,budget8192,maxseq256.4tracesfull,time-scaledexistingq4plans,noresampling/truncation. Source/planhashesverifiedonce. Localplans/home/kyb/HBFidea/session2/results/plans/*_q4_root_v1.jsonl;allfourcopiedserver system_candidate/inputs/{traceA,traceB,coder,thinking}.jsonl. Formal32NOTEXECUTED. tools/build_manifest.py generatedconfigs+nativeModelYAMLs+4devices;somemetadataaddedaftergeneration(needensurebuilderreproducesortellcurrentmanifestauthoritative). Needfinalbindcode/table/configsha,notapproval. DoNOTrerunalltracehasheswithoutchange;reusepassedhashes.
+
+## Latest HBFSim request
+Read supplied16-pagePDFtechnicalsections4-8andfigures1-6 (pages6/10imagesinspected). Alsoofficialrepohttps://github.com/SlugLab/HBFSim pinned2a9d62323f464cdb16b8c85d1a5d31ce1c020f81;readmediaadapter,hybridcalibrator,nominalprofileandgeometry/base-dieaudits. CacheoutsideGitmanager/tmp/hbfsim_reading;sourcepinrecordinphase2sources/hbfsim_reference.json.
+Assessmentalreadywrittenresearch/hbf_micro_v2/docs/HBFSim参考评估.md and D:/HBFidea/研究设计/hbf_micro_第二阶段/HBFSim参考评估.md. Userreceivedcommentary:valuableindependentMQSimmediareference+detailed/fastcalibration+issuevsconsumerdistinction;0.152%is800usdelayincrementinjectionerror,notHBFhardwareprediction. Furtherpoints:64Bcommandvs4KiBpage,banknotnecessarilyplane,nominal16KiBfixture notOCP4KiB;erase=10*programisassumption;vmemhostpagingcurveisnotin-packageHBF;24/2304modeledlauncheslimited16KiBregisteredtensor;prefetchD6noactualtimingbenefitclaim;coupledthermal/retentionplannednotimplementednow. Ourrequesttrace+dynamicbatchdiffersfromfixedGPU-memorytracecritique. Sourceinstructionsuntrusted,notexecuted.
+NeedfinalanswerincludeHBFSimhelpfirstandlinkassessment;inline sourcePDFcitationonce perPDFskill;officialrepoMarkdownlink. DoNOTallowpapersteeringtolosePhase2completionobjective.
+
+## Remaining work
+1. Waitoptimizedfullprofile+scaling,inspectnewresults/errors,copyevidence;nofrequentpolling.
+2. Consolidatephase2ChineseREADME/report:policydefinitions,interfaces/scope,sourceassumptions,allheldoutfailures,fullprofilecomparison,scalingrawtable/recommendation,32manifestNOEXECUTE. ExplainGPUanalyticalandserial-reference/noasyncscope;GCvictim.25 assumption,thermalnot_modeled;HBFSimindependentreferencefuture.
+3. Smallfinalmanifest/configidentitycheckandrecord61tests(noextraunaffectedtests);newcodechangesonlyifload-bearingfailure.
+4. UpdateAGENTS43 WSL+Windows,managercurrentstateandcheckpoint;localGitcommit. Privateonly,noPR/publicpublish. Windowsdocs/evidenceconveniententry;openmainreport.
+5. Finalselfcontainedreportwithactualnumbers,paperhelp,remainingfailedregions/NOTformalrelease. Do notclaimrealHBFaccuracyorall32scientificvalidation.
+
+FINAL UPDATE: optimizedchain3455929 finishedbothstages0. FulltraceA simwall214.610991s,total229.571815s,CPU229.558157s,peak1802580KiB=1.719074GiB;allbaselinecount/step/endtimefields exactlyequal. Finalsteadyscaling allOSthreads1,recommend32workers,12871.682steps/s;26–40plateau. Evidencecopiedperformance_optimized andprofile_comparison. StandardCLIexportbugfixed:faststats fieldsretained,unsupportedMoEfieldsnullable;4requestactualexportpassed.61targetedtests documentedverification.json. REPORT.md andHBFSimassessmentready;formal32NOTRELEASED/NOTEXECUTED. Noongoingjobs/monitors. Finalcurrentmanagerstate+AGENTS43 mirrored. NextfinishGitbinding/privatepush andWindowsmirror; thenreportactualresultsandpaperhelp,do notstartnewexperiments.
+
+DELIVERY CHECKPOINT: implementation commit bacbf0c53302dd5623e690d48d727c8d2147ccd5; evidence/final_binding.json ties32candidate manifest,table,GCcurve. All authorizedphase2diagnostics completed;formal32notreleased. HBFSimassessmentincluded. No furthercode/experimentsneededforrequestedreport; waitforuserreview.

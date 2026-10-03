@@ -1,0 +1,27 @@
+[workload] Read 300 reqs from dataset "/home/kyb/HBFidea/validation/realhw/sim/diverse_ragged_20260924/sharegpt_n300_r4/observed_plan.jsonl", prefill average 211.42, decode average 219.08666666666667
+request_time=MetricData(p50=6.010467686663827, p99=25.97720727240241, max=26.94192100410946)
+prefill_time=MetricData(p50=0.12193268746155185, p99=0.32144355550669135, max=0.34323991667142567)
+decode_time=MetricData(p50=0.03201381221846515, p99=0.053303556722116605, max=0.06274683368222493)
+decode_max_time=MetricData(p50=0.1265227733844796, p99=0.20227303138243968, max=0.20227303138243968)
+prefill_idle_time=MetricData(p50=0.5834499931595232, p99=0.802285757563173, max=0.8518339878818422)
+decode_idle_time=MetricData(p50=0.0, p99=2.4107382756710635e-14, max=3.352873534367973e-14)
+Average prefill latency: 0.137618505323297
+Max prefill latency: 0.34323991667142567
+Min prefill latency: 0.03813932150337545
+Average decode latency: 0.032699753064759814
+Max decode latency: 0.06274683368222493
+Min decode latency: 0.024102438742406824
+total time: 81.54536796685582
+Thoughput: 3.6789336718909067 r/s, 777.8001569111755 token/s
+Total preemptions: 0
+Prefix cache: hit_blocks=0, miss_blocks=3819, hit_tokens=0, effective_prefill_tokens=63426, hit_rate=0.0
+KV connector: transfers=0, blocks=0, bytes=0, latency=0.0, load_wait=0.0, save_wait=0.0
+Parallel: config={'tensor_parallel_size': 1, 'pipeline_parallel_size': 1, 'data_parallel_size': 1, 'data_parallel_rank': 0, 'data_parallel_size_local': 1, 'tensor_parallel_collective_latency_scale': 1.0, 'pipeline_parallel_activation_latency_scale': 1.0, 'enable_expert_parallel': False, 'expert_parallel_scope': 'global', 'expert_parallel_size': None, 'expert_placement_strategy': 'linear', 'all2all_backend': 'allgather_reducescatter'}, ranks=1/1, dp_placements={}, tp_group=[1, 1]@local, ep_group=1x1@local, sync_events=0, sync_latency=0.0
+MoE: disabled
+Latency: backends={'rtx_a6000+0e6c8126': 'operator_table:vllm_runtime_v6'}, queries=34748, match_types={'interpolated': 15290, 'exact': 19311, 'extrapolated': 147}, missing_shapes=0 in 0 groups
+Latency breakdown (s): gemm=65.5087, attention=8.8733, moe=0.0000, elementwise=2.3998, lm_head=4.7635, comm=0.0000, overhead=0.0000
+Prefill SLO Good Throughput: 300 r, 3.6789336718909067 r/s
+Max-Decode SLO Good Throughput: 195 r, 2.3913068867290894 r/s
+Prefill and Max-Decode SLO Good Throughput: 195 r, 2.3913068867290894 r/s
+Decode SLO Good Throughput: 300 r, 3.6789336718909067 r/s
+Prefill and Decode SLO Good Throughput: 300 r, 3.6789336718909067 r/s

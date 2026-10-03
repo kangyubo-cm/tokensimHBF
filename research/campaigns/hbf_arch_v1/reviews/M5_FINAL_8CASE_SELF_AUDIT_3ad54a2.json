@@ -1,0 +1,284 @@
+{
+  "status": "formal_candidate_pending_manager_approval_not_dispatched",
+  "code_commit": "3ad54a292b27639e9cc0f0b843db0a919cc04d84",
+  "manifest_file_sha256": "24a860e44f7aa45bb2eed36f63377701d80a1588939864f866a607d08c1bdb2b",
+  "case_count": 128,
+  "formal_ready_count": 8,
+  "priority_counts": {
+    "1": 48,
+    "2": 48,
+    "3": 32
+  },
+  "model_revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+  "fabric_sha256": "9c25d6e541c15b7ffb87059a220fff15cc6a49e1d9ed784f2a3092b09a4d838d",
+  "A2_complete_pilot_receipt": "/home/kyb/HBFidea/session2/reports/M5_A2_FIRST_FULL_PILOT_AUDIT_3ad54a2.json",
+  "A2_observability_required_fields_present_in_pilot": true,
+  "A3_observability_basis": "accepted tiny A3 engine mechanism; no second complete A3 pilot",
+  "architecture": {
+    "A2": {
+      "mode": "hbf_sram",
+      "ledger_sha256": "7aeb538b30317f8a99165e2134631fbf049dd1528f3b948e09597ab2a4e3783f",
+      "cluster_sha256": "d10939c21566dafc830bc7df87e9f9594cf5b7099a5f347910ab323d11a7b939",
+      "memory_profile_sha256": "a0aa111d76020b5422a69ce0998c5c8483c09b7a577b71709073fe72fbdec7da",
+      "ranks": [
+        {
+          "rank_id": 0,
+          "tp_rank": 0,
+          "dp_rank": 0,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        },
+        {
+          "rank_id": 1,
+          "tp_rank": 1,
+          "dp_rank": 0,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        },
+        {
+          "rank_id": 2,
+          "tp_rank": 2,
+          "dp_rank": 0,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        },
+        {
+          "rank_id": 3,
+          "tp_rank": 3,
+          "dp_rank": 0,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        },
+        {
+          "rank_id": 4,
+          "tp_rank": 0,
+          "dp_rank": 1,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        },
+        {
+          "rank_id": 5,
+          "tp_rank": 1,
+          "dp_rank": 1,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        },
+        {
+          "rank_id": 6,
+          "tp_rank": 2,
+          "dp_rank": 1,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        },
+        {
+          "rank_id": 7,
+          "tp_rank": 3,
+          "dp_rank": 1,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        }
+      ]
+    },
+    "A3": {
+      "mode": "h3_hbm_hbf",
+      "ledger_sha256": "efbe0d2f9fcc548a0708b4b92df386eee89d392d6536d786c9251a7be370e2aa",
+      "cluster_sha256": "548a116db46219b10da2593d1cab874f21dc6f7f3566fd031b9d1646f89b59dd",
+      "memory_profile_sha256": "2f64e688022f35514064382f325b362c216d77309ba6a0fa91eecee9db3f4333",
+      "ranks": [
+        {
+          "rank_id": 0,
+          "tp_rank": 0,
+          "dp_rank": 0,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        },
+        {
+          "rank_id": 1,
+          "tp_rank": 1,
+          "dp_rank": 0,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        },
+        {
+          "rank_id": 2,
+          "tp_rank": 2,
+          "dp_rank": 0,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        },
+        {
+          "rank_id": 3,
+          "tp_rank": 3,
+          "dp_rank": 0,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        },
+        {
+          "rank_id": 4,
+          "tp_rank": 0,
+          "dp_rank": 1,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        },
+        {
+          "rank_id": 5,
+          "tp_rank": 1,
+          "dp_rank": 1,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        },
+        {
+          "rank_id": 6,
+          "tp_rank": 2,
+          "dp_rank": 1,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        },
+        {
+          "rank_id": 7,
+          "tp_rank": 3,
+          "dp_rank": 1,
+          "stored_weight_bytes": 40662817564,
+          "fixed_state_bytes_per_request": 12206080,
+          "window_bytes_per_request_max": 5636096,
+          "score_workspace_reserved_bytes_per_stack": 2097152
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "case_id": "b200-off-p1-m5-a2-tracea-q4",
+      "model": "M5",
+      "architecture": "A2",
+      "trace": "traceA",
+      "configuration_sha256": "09f530f3b6db756c9f25dc61d4ece176169aeb92e144fc0a53ae7adc76836ade",
+      "plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "source_sha256": "07cedc9ed8aff301994ac68ed4aede8123b7603673575eeba9dd677de663db17",
+      "request_count": 43058,
+      "input_tokens": 100382715,
+      "output_tokens": 18535289
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-tracea-q4",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "traceA",
+      "configuration_sha256": "b6ab0d1d02f93c14903f27046a6947c9add9e9e04a94889c16a9bf6c71f6d4eb",
+      "plan_sha256": "7dd1811fec5a0f8672ff7eb1a91e8ec92dc675fd2d79e9f520182a9e6cd310a3",
+      "source_sha256": "07cedc9ed8aff301994ac68ed4aede8123b7603673575eeba9dd677de663db17",
+      "request_count": 43058,
+      "input_tokens": 100382715,
+      "output_tokens": 18535289
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-thinking-q4",
+      "model": "M5",
+      "architecture": "A2",
+      "trace": "thinking",
+      "configuration_sha256": "911ded34e2a329e56dbceee906318245262b3d1afa3e5046a4f3954358a0bb27",
+      "plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "source_sha256": "41ac36d9d1b54d084eeb6b05e9d142ba9d02f8bf79cfc9fff418d8ab7cdee906",
+      "request_count": 10812,
+      "input_tokens": 51496311,
+      "output_tokens": 39472157
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-thinking-q4",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "thinking",
+      "configuration_sha256": "458b175d2e7ae667151f61a6ea14c4ae9b68331c9fb111be5a4fea7b5dd1aa2a",
+      "plan_sha256": "fa457b81015f4da5baef0f543516a13e7109a2320574cdcfc8080ef7f5608593",
+      "source_sha256": "41ac36d9d1b54d084eeb6b05e9d142ba9d02f8bf79cfc9fff418d8ab7cdee906",
+      "request_count": 10812,
+      "input_tokens": 51496311,
+      "output_tokens": 39472157
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-coder-q4",
+      "model": "M5",
+      "architecture": "A2",
+      "trace": "coder",
+      "configuration_sha256": "d5b558e93f7f450d7389b99c24a7b096c9d7060e4e75bfa5bee2c7ee11b97f1d",
+      "plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "source_sha256": "3d74974cebb7bccb69b1ca6ea210a44d9a3033443c0271ed015327284dea1aff",
+      "request_count": 43011,
+      "input_tokens": 247212429,
+      "output_tokens": 34763950
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-coder-q4",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "coder",
+      "configuration_sha256": "199a3922dda55e809bb5b5e496e11bb6a6fcc1b093bab3b0b43a486dd8225bd5",
+      "plan_sha256": "5d139b9aea151bc09549fd9e758d69eb43a5bf16bdede38770c13a8123a6522b",
+      "source_sha256": "3d74974cebb7bccb69b1ca6ea210a44d9a3033443c0271ed015327284dea1aff",
+      "request_count": 43011,
+      "input_tokens": 247212429,
+      "output_tokens": 34763950
+    },
+    {
+      "case_id": "b200-off-p1-m5-a2-traceb-q4",
+      "model": "M5",
+      "architecture": "A2",
+      "trace": "traceB",
+      "configuration_sha256": "e5f0783dadbb97257ec8151efc28c1da4cfc589451a7f06d83e85af9b4e6c0c8",
+      "plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "source_sha256": "68e3f98e2d601d60d0abf4b89bc8a3654372abab7b1cde6373a13d0054379d59",
+      "request_count": 172800,
+      "input_tokens": 158029113,
+      "output_tokens": 15833228
+    },
+    {
+      "case_id": "b200-off-p1-m5-a3-traceb-q4",
+      "model": "M5",
+      "architecture": "A3",
+      "trace": "traceB",
+      "configuration_sha256": "9f346451acd11c5abe6f5389b3c815fb96a2234908ec825bde11673f2aba29bd",
+      "plan_sha256": "e9fe12f4664cbeace51308783c2bb890ff54e028604afcd07e7e9cd87d14105c",
+      "source_sha256": "68e3f98e2d601d60d0abf4b89bc8a3654372abab7b1cde6373a13d0054379d59",
+      "request_count": 172800,
+      "input_tokens": 158029113,
+      "output_tokens": 15833228
+    }
+  ],
+  "source_row_audit_reused": true,
+  "limitations": [
+    "B200/HBF analytical prediction, not measured hardware calibration",
+    "synthetic hash routes and selected-page occupancy",
+    "A0/A1 and prefix-on unsupported"
+  ],
+  "errors": []
+}

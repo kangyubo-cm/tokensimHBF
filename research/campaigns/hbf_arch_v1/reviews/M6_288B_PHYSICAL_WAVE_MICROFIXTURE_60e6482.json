@@ -1,0 +1,52 @@
+{
+  "status": "microfixture_passed_old_rejected_new_bounded",
+  "fixture_file": "/home/kyb/HBFidea/session2/tmp/m6_288b_physical_wave_fixture.py",
+  "fixture_sha256": "2453b11e74ce8457382d4aecea9f03b9cae3007be92bfd30897a9733dd22265e",
+  "selected_model_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+  "model_profile_sha256": "23cc0eac60e99534dd7d7e20e7fcfbbb3b9776853201bda1d66d5c434bef9a41",
+  "memory_profile_sha256": "a0aa111d76020b5422a69ce0998c5c8483c09b7a577b71709073fe72fbdec7da",
+  "model_id": "M6",
+  "tp": 8,
+  "rank": 0,
+  "layer": 2,
+  "compressed_entry_bytes": 288,
+  "context_tokens": 88000,
+  "query_tokens": 2,
+  "available_groups": 44000,
+  "indexer_topk": 512,
+  "selected_positions": 1024,
+  "staging_slot_bytes": 2097152,
+  "pipeline_chunk_bytes": 1048576,
+  "old": {
+    "code_commit": "792e72ae69694bd62028df2f66d83919b56e4103",
+    "status": "ConfigurationError",
+    "error": "physical chunk 3559424 B exceeds finite staging slot 2097152 B",
+    "attempted_wave_logical_bytes": 293472,
+    "attempted_wave_physical_bytes": 3559424,
+    "slot": 2
+  },
+  "new": {
+    "code_commit": "60e648234c9ab90ae925ec58e22775108e5ce158",
+    "status": "completed",
+    "logical_compressed_read_bytes": 294912,
+    "h2f_read_bytes": 293472,
+    "physical_page_read_bytes": 3563520,
+    "waves": [
+      {
+        "logical_bytes": 172908,
+        "physical_bytes": 2097152,
+        "slot": 2
+      },
+      {
+        "logical_bytes": 120564,
+        "physical_bytes": 1466368,
+        "slot": 2
+      }
+    ],
+    "max_physical_wave_within_slot": true,
+    "logical_and_physical_wave_sums_match_counters": true,
+    "all_physical_waves_page_aligned": true
+  },
+  "physical_padding_extra_bytes_vs_old_attempt": 4096,
+  "scope": "one direct M6 CED selected-compressed read boundary, not a full-trace accuracy run"
+}

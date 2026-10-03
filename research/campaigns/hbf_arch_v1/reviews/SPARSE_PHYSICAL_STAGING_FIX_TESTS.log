@@ -1,0 +1,22 @@
+/home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+test_88000_context_eight_queries_split_only_oversized_physical_wave (tests.test_sparse_physical_staging.SparsePhysicalStagingTest.test_88000_context_eight_queries_split_only_oversized_physical_wave) ... ok
+test_already_fitting_single_page_keeps_exact_old_wave (tests.test_sparse_physical_staging.SparsePhysicalStagingTest.test_already_fitting_single_page_keeps_exact_old_wave) ... ok
+test_one_mib_slot_random_single_query_stays_physically_bounded (tests.test_sparse_physical_staging.SparsePhysicalStagingTest.test_one_mib_slot_random_single_query_stays_physically_bounded) ... ok
+test_129_token_prefill_scores_new_index_keys_and_causally_reads_new_kv (tests.test_sparse_moe_memory_path.SparseMoeMemoryPathTest.test_129_token_prefill_scores_new_index_keys_and_causally_reads_new_kv) ... ok
+test_a2_prefill_over_workspace_tile_remains_bounded (tests.test_sparse_moe_memory_path.SparseMoeMemoryPathTest.test_a2_prefill_over_workspace_tile_remains_bounded) ... ok
+test_a2_short_prefill_then_decode_preserves_sparse_states (tests.test_sparse_moe_memory_path.SparseMoeMemoryPathTest.test_a2_short_prefill_then_decode_preserves_sparse_states) ... ok
+test_indexer_score_waits_for_history_then_reduces_before_topk (tests.test_sparse_moe_memory_path.SparseMoeMemoryPathTest.test_indexer_score_waits_for_history_then_reduces_before_topk) ... ok
+test_long_context_score_executes_bounded_query_subtiles (tests.test_sparse_moe_memory_path.SparseMoeMemoryPathTest.test_long_context_score_executes_bounded_query_subtiles) ... ok
+test_long_context_sparse_selection_uses_bounded_dma_waves (tests.test_sparse_moe_memory_path.SparseMoeMemoryPathTest.test_long_context_sparse_selection_uses_bounded_dma_waves) ... ok
+test_one_cold_compressed_group_reads_one_page_from_owner_stack (tests.test_sparse_moe_memory_path.SparseMoeMemoryPathTest.test_one_cold_compressed_group_reads_one_page_from_owner_stack) ... ok
+test_partial_compressor_updates_only_live_rows_and_pools_on_boundary (tests.test_sparse_moe_memory_path.SparseMoeMemoryPathTest.test_partial_compressor_updates_only_live_rows_and_pools_on_boundary) ... ok
+test_ratio_four_indexer_and_ratio_128_compression_cross_boundaries (tests.test_sparse_moe_memory_path.SparseMoeMemoryPathTest.test_ratio_four_indexer_and_ratio_128_compression_cross_boundaries) ... ok
+test_causal_cohorts_match_enumerated_subset_unions (tests.test_sparse_selection_coverage.SparseSelectionCoverageTest.test_causal_cohorts_match_enumerated_subset_unions) ... ok
+test_cold_full_attention_transfers_all_100_groups (tests.test_sparse_selection_coverage.SparseSelectionCoverageTest.test_cold_full_attention_transfers_all_100_groups) ... ok
+test_single_query_uses_distinct_groups_and_full_attention_reads_all (tests.test_sparse_selection_coverage.SparseSelectionCoverageTest.test_single_query_uses_distinct_groups_and_full_attention_reads_all) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 4.680s
+
+OK

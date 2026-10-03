@@ -1,0 +1,81 @@
+{
+  "reviewed_utc": "2026-09-25T00:45:41.078832+00:00",
+  "status": "accepted_for_eight_M6_formal_cases",
+  "code_commit": "792e72ae69694bd62028df2f66d83919b56e4103",
+  "manifest_file_sha256": "4e3f61e56e811e19bbcb60162961897d4967bd1623f1a7b51b3e3b3c5dbb9681",
+  "checked_unique_release_assets": 14,
+  "remote_release_verification": {
+    "head": "792e72ae69694bd62028df2f66d83919b56e4103",
+    "dirty": false,
+    "assets_checked": 14,
+    "errors": []
+  },
+  "cases": [
+    {
+      "case_id": "b200-off-p1-m6-a2-tracea-q4",
+      "configuration_sha256": "883f0d64b2eb85879260de55438bb3de2151619fca1ebc37b5b45a74772a12ed",
+      "trace_and_serving_match_prior_approval": true,
+      "commit_profile_and_ledger_bound": true
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-tracea-q4",
+      "configuration_sha256": "a54084591c0bcd7341d0d5a6326676f2b348b8144d8039e651c3a2fb8a9afe36",
+      "trace_and_serving_match_prior_approval": true,
+      "commit_profile_and_ledger_bound": true
+    },
+    {
+      "case_id": "b200-off-p1-m6-a2-thinking-q4",
+      "configuration_sha256": "548efb3df6ee425d159ce5991e11fcc4c7d4218e65d1b664a4f43e8245fc11fd",
+      "trace_and_serving_match_prior_approval": true,
+      "commit_profile_and_ledger_bound": true
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-thinking-q4",
+      "configuration_sha256": "6ea3ba815c2e16da6bddc89179d0ee1cddeb1a7ca2abc7d4594a8c61bc440525",
+      "trace_and_serving_match_prior_approval": true,
+      "commit_profile_and_ledger_bound": true
+    },
+    {
+      "case_id": "b200-off-p1-m6-a2-coder-q4",
+      "configuration_sha256": "0934a37d0ad5b31f84dc5e02734b69b0993b7309e15ae933fe0b01151408d4fd",
+      "trace_and_serving_match_prior_approval": true,
+      "commit_profile_and_ledger_bound": true
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-coder-q4",
+      "configuration_sha256": "15b58246c8ae834f5225823417a14c1e97d29244a70f1aec079fe4f4e6696e0d",
+      "trace_and_serving_match_prior_approval": true,
+      "commit_profile_and_ledger_bound": true
+    },
+    {
+      "case_id": "b200-off-p1-m6-a2-traceb-q4",
+      "configuration_sha256": "c10949a256caa775476107ed6f56e62ffda695e5bf2d916a1ab183a0a737100d",
+      "trace_and_serving_match_prior_approval": true,
+      "commit_profile_and_ledger_bound": true
+    },
+    {
+      "case_id": "b200-off-p1-m6-a3-traceb-q4",
+      "configuration_sha256": "c28290fbbeee44ff22cf77a3c4a5922cce16c984a1bc5ae1361fd3a4e01fadf7",
+      "trace_and_serving_match_prior_approval": true,
+      "commit_profile_and_ledger_bound": true
+    }
+  ],
+  "pilot_evidence_reused": "reviews/M6_PILOT_TIME_ORIGIN_REVIEW.json",
+  "raw_pilot_failed_status_preserved": true,
+  "pilot_exception_scope": "single extracted raw row rebased by loader; full formal plans start0; no validator relaxation and no performance conclusion",
+  "A2_frozen_observability_independent_check": {
+    "required_capabilities_present": true,
+    "resource_kinds_present": true,
+    "tensor_classes_present": true,
+    "counters_present": true,
+    "operator_phases_present": true
+  },
+  "A3_evidence_reused": "Same accepted core tiny eight-TP A3 engine; no repeated long pilot",
+  "core_review": "reviews/M6_CORE_ACCEPTANCE.json",
+  "limitations": [
+    "Analytical target B200/HBF, no new measured accuracy claim",
+    "Synthetic Engram ngrams and candidate scores with fixed source bucket geometry",
+    "Candidate-aware page occupancy analytical; selected KV stream-bypasses near cache",
+    "GC/endurance/energy not modeled; prefix-on128 still mandatory"
+  ]
+}

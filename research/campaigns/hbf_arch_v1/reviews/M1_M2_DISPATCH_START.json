@@ -1,0 +1,23 @@
+{
+  "reviewer": "manager",
+  "observed_utc": "2026-09-24T20:09:50.331710+00:00",
+  "source": "Direct remote dispatcher_status.json and read-only tasks_v2 query",
+  "dispatcher_pid": 3475616,
+  "dispatcher_unchanged": true,
+  "controller_commit": "b2c2a22e71871c96cd1bd542ca1a23265b95ebbd",
+  "registered_batches": 2,
+  "logical_approved_cases": 24,
+  "running_total": 20,
+  "previous_M4_running": 8,
+  "new_M1_M2_running": 12,
+  "new_M1_M2_pending": 4,
+  "new_scientific_commit": "b5f74c718f784fe68b795dbc0d19d5a28a9e239f",
+  "pending_trace": "traceB, all four M1/M2 A2/A3 combinations",
+  "old_M4_pid_and_attempt_preserved": true,
+  "new_attempt_numbers": 1,
+  "free_disk_bytes": 122981322752,
+  "memory_available_bytes": 206971736064,
+  "ram_budget_bytes": 192000000000,
+  "raw_blocked_count_232_note": "Two immutable manifests include unapproved cells. This is not232 distinct research cases; logical full matrix remains128.",
+  "not_a_result_review": true
+}

@@ -1,0 +1,28 @@
+/home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+{
+  "source_revision": "cb4739810a51170037906b5daa2bb78ed13cd43c",
+  "global_stored_bytes": 487229259776,
+  "tp8_rank_stored_bytes_research": 60918022144,
+  "dtype_parameters": {
+    "BF16": 81314922496,
+    "F32": 15237120,
+    "F8_E4M3": 324538466304
+  },
+  "kv_bytes_per_token_per_rank": 64512,
+  "components": 14
+}
+/home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+test_a2_a3_one_request_engine_resource_events (tests.test_llama405_fp8_runtime.Llama405FP8RuntimeTest.test_a2_a3_one_request_engine_resource_events) ... ok
+test_a2_a3_residency_ledgers_preserve_scales_and_one_kv_head (tests.test_llama405_fp8_runtime.Llama405FP8RuntimeTest.test_a2_a3_residency_ledgers_preserve_scales_and_one_kv_head) ... ok
+test_analytical_layer_precision_and_scale_cost (tests.test_llama405_fp8_runtime.Llama405FP8RuntimeTest.test_analytical_layer_precision_and_scale_cost) ... ok
+test_fp8_scale_buffer_precedes_weight_compute_under_cache_pressure (tests.test_llama405_fp8_runtime.Llama405FP8RuntimeTest.test_fp8_scale_buffer_precedes_weight_compute_under_cache_pressure) ... ok
+test_public_dtype_totals_module_exceptions_and_rank_capacity (tests.test_llama405_fp8_runtime.Llama405FP8RuntimeTest.test_public_dtype_totals_module_exceptions_and_rank_capacity) ... ok
+test_tp8_workspace_matches_local_dense_ffn_geometry (tests.test_llama405_fp8_runtime.Llama405FP8RuntimeTest.test_tp8_workspace_matches_local_dense_ffn_geometry) ... ok
+test_tp8_gqa_kv_and_dense_ffn_cross_prefill_decode (tests.test_dense_attention_memory_path.DenseAttentionMemoryPathTest.test_tp8_gqa_kv_and_dense_ffn_cross_prefill_decode) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 7.333s
+
+OK

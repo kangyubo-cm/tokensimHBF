@@ -1,0 +1,38 @@
+{
+  "reviewed_utc": "2026-09-25T01:31:58.126098+00:00",
+  "status": "accepted_40_workers_running",
+  "operation_approval": "approvals/dispatcher_24to40_20260925.json",
+  "controller_commit": "405232199a4a285997300e15205285e7932792df",
+  "old_dispatcher_pid": 3782894,
+  "new_dispatcher_pid": 4051001,
+  "original24_identity_fields_compared": [
+    "case_id",
+    "pid",
+    "start_ticks",
+    "uid",
+    "attempt",
+    "output_dir",
+    "lease_id"
+  ],
+  "original24_identity_preserved": true,
+  "original24_leases_renewed": true,
+  "original_case_restarts": 0,
+  "new_preapproved_started": 16,
+  "new_models": [
+    "M3",
+    "M5"
+  ],
+  "running": 40,
+  "P1_pending": 8,
+  "manager_live_observation": {
+    "pid": 4051001,
+    "max_workers": 40,
+    "registry_error": null,
+    "memory_available_bytes": 145507917824
+  },
+  "initial_reservation_bytes": 4000000000,
+  "ram_budget_bytes": 192000000000,
+  "host_free_floor_bytes": 48000000000,
+  "minimum_home_free_bytes": 21474836480,
+  "CPU_scaling_caveat": "52logical/26physical; benefit assessed by aggregate progress, not utilization display alone"
+}

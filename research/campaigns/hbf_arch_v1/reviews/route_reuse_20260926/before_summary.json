@@ -1,0 +1,110 @@
+{
+  "commit": "50131c7cfad600eb000d4a1e29a5240ea6037d0e",
+  "cases": [
+    {
+      "model": "M1",
+      "architecture": "a2",
+      "batch": 8,
+      "input_tokens_per_request": 128,
+      "times": [
+        {
+          "phase": "prefill",
+          "cpu_s": 1.3483544529999998,
+          "wall_s": 1.3767848129937192
+        },
+        {
+          "phase": "decode",
+          "cpu_s": 1.1182413149999997,
+          "wall_s": 1.1418444349983474
+        },
+        {
+          "phase": "decode",
+          "cpu_s": 0.9846111959999999,
+          "wall_s": 1.0053934940006002
+        },
+        {
+          "phase": "decode",
+          "cpu_s": 1.0421240200000002,
+          "wall_s": 1.0641270150008495
+        }
+      ],
+      "science_sha256": "3598fdb423f80191e20041879bce82a792ffaaf64909e69c575888ec9d22cebc",
+      "simulated_latencies_s": [
+        0.035465453684568125,
+        0.047596403581772743,
+        0.04687194580137406,
+        0.046252052371654806
+      ]
+    },
+    {
+      "model": "M2",
+      "architecture": "a2",
+      "batch": 8,
+      "input_tokens_per_request": 128,
+      "times": [
+        {
+          "phase": "prefill",
+          "cpu_s": 20.961228032,
+          "wall_s": 21.4036195850058
+        },
+        {
+          "phase": "decode",
+          "cpu_s": 6.253969178000002,
+          "wall_s": 6.3860049420036376
+        },
+        {
+          "phase": "decode",
+          "cpu_s": 6.689262583999998,
+          "wall_s": 6.830345098998805
+        },
+        {
+          "phase": "decode",
+          "cpu_s": 6.573813645000001,
+          "wall_s": 6.712604414999078
+        }
+      ],
+      "science_sha256": "8d4cc2655e162685ce2951f9d3e81341d49353f4a9ccad9c7e443bf09ee5ef74",
+      "simulated_latencies_s": [
+        0.12456306169095593,
+        0.06314457733825446,
+        0.06249823771359542,
+        0.06265439988559973
+      ]
+    },
+    {
+      "model": "M2",
+      "architecture": "a3",
+      "batch": 32,
+      "input_tokens_per_request": 128,
+      "times": [
+        {
+          "phase": "prefill",
+          "cpu_s": 21.018212968999997,
+          "wall_s": 21.48930215499422
+        },
+        {
+          "phase": "decode",
+          "cpu_s": 5.89066707500001,
+          "wall_s": 6.015166304998274
+        },
+        {
+          "phase": "decode",
+          "cpu_s": 6.058018771999997,
+          "wall_s": 6.189744716997666
+        },
+        {
+          "phase": "decode",
+          "cpu_s": 5.916986315000003,
+          "wall_s": 6.044082347994845
+        }
+      ],
+      "science_sha256": "6c0848d7bac5e3134e7851cc62bfa1e6c6e8273742ccbee5a896a70ff3d7a844",
+      "simulated_latencies_s": [
+        0.08767558700413018,
+        0.009172992931217663,
+        0.009158266661549702,
+        0.009143995299218624
+      ]
+    }
+  ]
+}

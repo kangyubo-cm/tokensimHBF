@@ -1,0 +1,4 @@
+exit 0: outputs/smoke/quickstart.log
+exit 0: outputs/smoke/model-swap.log
+exit 0: outputs/smoke/hbf.log
+exit 0: outputs/smoke/ssd.log

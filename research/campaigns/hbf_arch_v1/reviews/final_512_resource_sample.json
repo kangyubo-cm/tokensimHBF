@@ -1,0 +1,15 @@
+{
+  "captured_epoch_s": 1790326507.4588208,
+  "registry_sha256": "b02e0e884b57893ba0d9748b7da477afbd72410ccee7129e1295975892346fae",
+  "controller_pid": 520164,
+  "running_count": 50,
+  "max_workers": 50,
+  "cpu_busy_percent_2s": 96.7274472168906,
+  "cpu_iowait_percent_2s": 0.028790786948176585,
+  "rss_bytes_sum": 144593063936,
+  "committed_bytes_total": 185031162880,
+  "ram_budget_bytes": 192000000000,
+  "mem_available_bytes": 100068958208,
+  "host_free_floor_bytes": 48000000000,
+  "home_disk_free_bytes": 97882501120
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "hbf-pending-migration-operation-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "approved_utc": "2026-09-25T14:06:38.048473+00:00",
+  "operation_id": "cpu-backport-off-204-paused-1bd-20260925-01",
+  "plan_sha256": "019970ef15930da6ac4e8d0dd08e417f1349ada4d7dc60ed3df8732cad028a1a",
+  "worker_signals_allowed": false,
+  "required_script_commit": "f1f439d1cfd8433a5cdea6a8954934eb4ac07560",
+  "approved_actions": [
+    "preflight",
+    "hold",
+    "append",
+    "retire",
+    "capture-off",
+    "release"
+  ],
+  "scope": "Replace onlyexact204neverstartedoffcases withsamefulltrace/science plusacceptedCPU-onlypatches; preserve52startedidentities andallrawoutputs. Hold256oldon and204new off duringretirement; globalpause staysfalse throughout andafter. Do notresume orstartsupervisor yet.",
+  "independent_review": "Checkedexactscript1bd+f1fpausedguarddelta, sourceold/companion/started partition512, all5scienceapproval+manifestSHAs andnewrunkeyformulas. Priorcode/configproofreused.",
+  "recovery": "Onanyguardfailure preserveholds/registry/outputs andreport; noblindretry orworkercontrol.",
+  "next": "Returnactualoffinventories+registry/holdreceipts foron256 identitysigning."
+}

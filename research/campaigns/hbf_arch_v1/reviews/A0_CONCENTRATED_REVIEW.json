@@ -1,0 +1,22 @@
+{
+  "reviewed_utc": "2026-09-25T01:50:55.915195+00:00",
+  "source_commit": "db09898308222f66185b28f97b63ff444ef61e80",
+  "status": "changes_requested_lifecycle_and_truthful_traffic_contract",
+  "pilot_or_formal_authorized": false,
+  "accepted_approximation": "Shared HBM array total-service lower bound exposes only excess over already-memory-priced analytical baseline; per-kernel bus arbitration remains gradeD not modeled.",
+  "findings": [
+    {
+      "id": "A0-preemption-lifecycle",
+      "code": "hbm_resident.request_tokens max(old,through); scheduler._preempt releases blocks and prepares recompute but memory is released only on completion",
+      "impact": "Preempted state can remain counted in finite HBM and stale extent survives recomputation; risk false OOM or causal state jump",
+      "required": "Connect actual allocator/scheduler lifecycle and causal extent; short pressure→preempt→recompute→completion engine fixture."
+    },
+    {
+      "id": "A0-direction-and-capacity-contract",
+      "code": "kv_write uses size_per_token regardless sparse/window geometry; state_total split half; activation all classified read",
+      "impact": "Mislabels inferred total traffic as modeled read/write and risks treating compatibility dummy token bytes as real memory",
+      "required": "Correct known persistent KV/state bytes and group-boundary growth; GDN2 KV0; explicit total-only/null direction where unavailable rather than invented halves. Preserve accurate capacity."
+    }
+  ],
+  "scope_limit": "No new global audit/header download or exact per-kernel HBM simulator required. Reuse existing formulas and unchanged evidence."
+}

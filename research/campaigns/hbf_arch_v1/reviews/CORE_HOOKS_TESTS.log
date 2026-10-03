@@ -1,0 +1,37 @@
+/home/kyb/HBFidea/.venv/lib/python3.12/site-packages/simpy/__init__.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+test_events_stream_without_retaining_steps (tests.test_campaign_core_hooks.CampaignCoreHooksTest.test_events_stream_without_retaining_steps) ... ok
+test_explicit_prefix_on_rejects_linear_state_without_snapshots (tests.test_campaign_core_hooks.CampaignCoreHooksTest.test_explicit_prefix_on_rejects_linear_state_without_snapshots) ... ok
+test_stable_dp_affinity_uses_session_root (tests.test_campaign_core_hooks.CampaignCoreHooksTest.test_stable_dp_affinity_uses_session_root) ... ok
+test_missing_qwen_jsonl_dataset_path_raises_workload_error (tests.test_workload_validation.WorkloadValidationTest.test_missing_qwen_jsonl_dataset_path_raises_workload_error) ... ok
+test_qwen_jsonl_repeated_rows_get_unique_request_ids (tests.test_workload_validation.WorkloadValidationTest.test_qwen_jsonl_repeated_rows_get_unique_request_ids) ... ok
+test_dp_pool_spreads_prefill_and_keeps_decode_in_group (tests.test_parallel_simulation.DataParallelPlacementTest.test_dp_pool_spreads_prefill_and_keeps_decode_in_group) ... ok
+test_cli_overrides_cluster_and_model_parallel_config (tests.test_parallel_simulation.ParallelConfigTest.test_cli_overrides_cluster_and_model_parallel_config) ... ok
+test_worker_rank_mapping_and_count_validation (tests.test_parallel_simulation.ParallelConfigTest.test_worker_rank_mapping_and_count_validation) ... ok
+test_parallel_engine_runs_and_exports_metrics (tests.test_parallel_simulation.ParallelIntegrationTest.test_parallel_engine_runs_and_exports_metrics) ... ok
+test_backend_records_tp_and_pp_sync_events_across_topology_levels (tests.test_parallel_simulation.ParallelLatencyTest.test_backend_records_tp_and_pp_sync_events_across_topology_levels) ... ok
+test_collective_cost_grows_with_group_size_and_topology_span (tests.test_parallel_simulation.ParallelLatencyTest.test_collective_cost_grows_with_group_size_and_topology_span) ... ok
+test_ep_all2all_uses_moe_shape_and_records_event (tests.test_parallel_simulation.ParallelLatencyTest.test_ep_all2all_uses_moe_shape_and_records_event) ... ok
+test_expert_parallel_group_follows_scope_and_stays_on_its_node (tests.test_parallel_simulation.ParallelLatencyTest.test_expert_parallel_group_follows_scope_and_stays_on_its_node) ... ok
+test_tensor_parallel_shards_compute (tests.test_parallel_simulation.ParallelLatencyTest.test_tensor_parallel_shards_compute) ... ok
+test_cache_config_shards_weight_layers_and_kv_heads (tests.test_parallel_simulation.ParallelMemoryTest.test_cache_config_shards_weight_layers_and_kv_heads) ... ok
+test_kv_heads_replicate_when_fewer_than_tp (tests.test_parallel_simulation.ParallelMemoryTest.test_kv_heads_replicate_when_fewer_than_tp) ... ok
+test_reserved_memory_reduces_kv_blocks (tests.test_parallel_simulation.ParallelMemoryTest.test_reserved_memory_reduces_kv_blocks) ... ok
+test_unsupported_kv_head_divisibility_fails (tests.test_parallel_simulation.ParallelMemoryTest.test_unsupported_kv_head_divisibility_fails) ... ok
+test_layer_structures (tests.test_hybrid_models.HybridCatalogTest.test_layer_structures) ... ok
+test_linear_state_is_per_request_and_sharded_by_value_heads (tests.test_hybrid_models.HybridCatalogTest.test_linear_state_is_per_request_and_sharded_by_value_heads) ... ok
+test_parameter_counts_match_published_sizes (tests.test_hybrid_models.HybridCatalogTest.test_parameter_counts_match_published_sizes) ... ok
+test_sliding_layers_cap_their_kv (tests.test_hybrid_models.HybridCatalogTest.test_sliding_layers_cap_their_kv) ... ok
+test_state_blocks_limit_concurrency (tests.test_hybrid_models.HybridCatalogTest.test_state_blocks_limit_concurrency) ... ok
+test_every_hybrid_model_runs_a_step (tests.test_hybrid_models.HybridLatencyTest.test_every_hybrid_model_runs_a_step) ... ok
+test_invalid_structures_are_rejected (tests.test_hybrid_models.HybridLatencyTest.test_invalid_structures_are_rejected) ... ok
+test_linear_decode_cost_is_context_independent (tests.test_hybrid_models.HybridLatencyTest.test_linear_decode_cost_is_context_independent) ... ok
+test_linear_prefill_scales_linearly (tests.test_hybrid_models.HybridLatencyTest.test_linear_prefill_scales_linearly) ... ok
+test_sliding_decode_saturates_at_the_window (tests.test_hybrid_models.HybridLatencyTest.test_sliding_decode_saturates_at_the_window) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.486s
+
+OK
+[workload] Read 2 reqs from dataset "/tmp/tmp3367d5nm/two_turns.jsonl", prefill average 32.0, decode average 2.0
+[workload] Read 4 reqs from dataset "/tmp/tmpcj6xz4bb/trace.jsonl", prefill average 32.0, decode average 4.0

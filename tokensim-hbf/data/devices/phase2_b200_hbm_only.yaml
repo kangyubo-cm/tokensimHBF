@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "device_id": "phase2_b200_hbm_only",
+  "base_device": "b200_sxm",
+  "display_name": "Phase2 B200 compute hbm_only",
+  "sources": {
+    "phase2-assumption": {
+      "grade": "D",
+      "reference": "research/hbf_micro_v2",
+      "notes": "Hypothetical storage arrangement, not manufactured hardware"
+    }
+  },
+  "memory": {
+    "kind": "hbm3e",
+    "capacity_bytes": 193273528320,
+    "bandwidth_bytes_per_s": 7700000000000.0,
+    "reserved_bytes": 4169138176
+  },
+  "interconnect": {
+    "scale_up_link": "common_fabric_v1",
+    "scale_up_ports": 1
+  }
+}

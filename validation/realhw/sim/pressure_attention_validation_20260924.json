@@ -1,0 +1,137 @@
+{
+  "vllm_runtime_v3": {
+    "mape": 0.05335854480222872,
+    "cases": [
+      {
+        "label": "step12529_B22",
+        "real_us": 1347.9904174804688,
+        "predicted_us": 1527.9466808275765,
+        "rel_err": 0.13349966069006958,
+        "factor": 1.1780460148022172,
+        "coverage": "measured_interpolation"
+      },
+      {
+        "label": "step12663_B21",
+        "real_us": 1246.0031986236572,
+        "predicted_us": 1257.1928397480447,
+        "rel_err": 0.008980427286822135,
+        "factor": 1.207506441311651,
+        "coverage": "measured_interpolation"
+      },
+      {
+        "label": "step12685_B24",
+        "real_us": 1388.646411895752,
+        "predicted_us": 1396.7534379386645,
+        "rel_err": 0.005838077982605494,
+        "factor": 1.1448939067161759,
+        "coverage": "measured_interpolation"
+      },
+      {
+        "label": "step12699_B23",
+        "real_us": 1350.4511833190918,
+        "predicted_us": 1422.363369103585,
+        "rel_err": 0.05325048892752271,
+        "factor": 1.1329624264138785,
+        "coverage": "measured_interpolation"
+      },
+      {
+        "label": "step13687_B25",
+        "real_us": 1392.0063972473145,
+        "predicted_us": 1482.7987187225956,
+        "rel_err": 0.06522406912412371,
+        "factor": 1.2357238759158322,
+        "coverage": "measured_interpolation"
+      }
+    ]
+  },
+  "vllm_runtime_v5": {
+    "mape": 0.0582225594634088,
+    "cases": [
+      {
+        "label": "step12529_B22",
+        "real_us": 1347.9904174804688,
+        "predicted_us": 1474.8979671846287,
+        "rel_err": 0.09414573579934116,
+        "factor": 1.1371454870013318,
+        "coverage": "measured_refined_interpolation"
+      },
+      {
+        "label": "step12663_B21",
+        "real_us": 1246.0031986236572,
+        "predicted_us": 1336.5308451702012,
+        "rel_err": 0.07265442548345091,
+        "factor": 1.2837088738734468,
+        "coverage": "measured_refined_interpolation"
+      },
+      {
+        "label": "step12685_B24",
+        "real_us": 1388.646411895752,
+        "predicted_us": 1396.7534379386645,
+        "rel_err": 0.005838077982605494,
+        "factor": 1.1448939067161759,
+        "coverage": "measured_refined_interpolation"
+      },
+      {
+        "label": "step12699_B23",
+        "real_us": 1350.4511833190918,
+        "predicted_us": 1422.363369103585,
+        "rel_err": 0.05325048892752271,
+        "factor": 1.1329624264138785,
+        "coverage": "measured_refined_interpolation"
+      },
+      {
+        "label": "step13687_B25",
+        "real_us": 1392.0063972473145,
+        "predicted_us": 1482.7987187225956,
+        "rel_err": 0.06522406912412371,
+        "factor": 1.2357238759158322,
+        "coverage": "measured_refined_interpolation"
+      }
+    ]
+  },
+  "vllm_runtime_v6": {
+    "mape": 0.03360802579177755,
+    "cases": [
+      {
+        "label": "step12529_B22",
+        "real_us": 1347.9904174804688,
+        "predicted_us": 1348.9117590033177,
+        "rel_err": 0.0006834926353340709,
+        "factor": 1.0400101927333087,
+        "coverage": "measured_refined_interpolation"
+      },
+      {
+        "label": "step12663_B21",
+        "real_us": 1246.0031986236572,
+        "predicted_us": 1220.5076462841398,
+        "rel_err": -0.02046186748772394,
+        "factor": 1.1722711090635713,
+        "coverage": "measured_refined_interpolation"
+      },
+      {
+        "label": "step12685_B24",
+        "real_us": 1388.646411895752,
+        "predicted_us": 1335.394221827279,
+        "rel_err": -0.03834827182232392,
+        "factor": 1.0945988505246684,
+        "coverage": "measured_refined_interpolation"
+      },
+      {
+        "label": "step12699_B23",
+        "real_us": 1350.4511833190918,
+        "predicted_us": 1291.9463593116197,
+        "rel_err": -0.04332242788938212,
+        "factor": 1.0290806933285637,
+        "coverage": "measured_refined_interpolation"
+      },
+      {
+        "label": "step13687_B25",
+        "real_us": 1392.0063972473145,
+        "predicted_us": 1482.7987187225956,
+        "rel_err": 0.06522406912412371,
+        "factor": 1.2357238759158322,
+        "coverage": "measured_refined_interpolation"
+      }
+    ]
+  }
+}

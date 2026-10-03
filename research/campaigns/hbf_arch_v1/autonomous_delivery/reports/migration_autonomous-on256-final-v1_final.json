@@ -1,0 +1,16 @@
+{
+  "operation_id": "autonomous-on256-final-v1",
+  "stage": "on",
+  "action": "final",
+  "captured_epoch_s": 1790346976.9632115,
+  "inventory_file": "/home/kyb/HBFidea/campaigns/hbf_arch_v1/reports/approved_512_inventory_b684a4eadf8dd04847ffa50f710f460f3e1889493df8e511ed5809f583a2aa6b.json",
+  "inventory_sha256": "4779e07bb8110750f9baad297dba02cee6b5cf50aa50a44ec3a11d225932279b",
+  "case_count": 512,
+  "phase_case_counts": {
+    "h100_prefix_off_v1": 128,
+    "h100_prefix_on_v1": 128,
+    "b200_prefix_off_v1": 128,
+    "b200_prefix_on_v1": 128
+  },
+  "worker_signal_sent": false
+}

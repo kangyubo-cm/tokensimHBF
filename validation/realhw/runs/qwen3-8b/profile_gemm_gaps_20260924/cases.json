@@ -1,0 +1,98 @@
+[
+ {
+  "case": "decode_B4_L256",
+  "kind": "decode",
+  "B": 4,
+  "L": 256,
+  "steps": 8
+ },
+ {
+  "case": "decode_B32_L256",
+  "kind": "decode",
+  "B": 32,
+  "L": 256,
+  "steps": 8
+ },
+ {
+  "case": "decode_B40_L256",
+  "kind": "decode",
+  "B": 40,
+  "L": 256,
+  "steps": 8
+ },
+ {
+  "case": "decode_B48_L256",
+  "kind": "decode",
+  "B": 48,
+  "L": 256,
+  "steps": 8
+ },
+ {
+  "case": "decode_B56_L256",
+  "kind": "decode",
+  "B": 56,
+  "L": 256,
+  "steps": 8
+ },
+ {
+  "case": "decode_B80_L256",
+  "kind": "decode",
+  "B": 80,
+  "L": 256,
+  "steps": 8
+ },
+ {
+  "case": "decode_B96_L256",
+  "kind": "decode",
+  "B": 96,
+  "L": 256,
+  "steps": 8
+ },
+ {
+  "case": "decode_B112_L256",
+  "kind": "decode",
+  "B": 112,
+  "L": 256,
+  "steps": 8
+ },
+ {
+  "case": "decode_B144_L256",
+  "kind": "decode",
+  "B": 144,
+  "L": 256,
+  "steps": 8
+ },
+ {
+  "case": "decode_B160_L256",
+  "kind": "decode",
+  "B": 160,
+  "L": 256,
+  "steps": 8
+ },
+ {
+  "case": "decode_B192_L256",
+  "kind": "decode",
+  "B": 192,
+  "L": 256,
+  "steps": 8
+ },
+ {
+  "case": "decode_B224_L256",
+  "kind": "decode",
+  "B": 224,
+  "L": 256,
+  "steps": 8
+ },
+ {
+  "case": "decode_B256_L256",
+  "kind": "decode",
+  "B": 256,
+  "L": 256,
+  "steps": 8
+ },
+ {
+  "case": "packed_S8192",
+  "kind": "packed",
+  "S": 8192
+ }
+]

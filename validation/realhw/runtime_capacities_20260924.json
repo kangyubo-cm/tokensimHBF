@@ -1,0 +1,82 @@
+[
+  {
+    "plan": "azure_code_s600_n300_x4",
+    "kv_tokens": 193376,
+    "block_size": 16,
+    "kv_blocks": 12086,
+    "source": "vllm_server.log",
+    "source_line": "(EngineCore pid=438733) INFO 09-23 15:36:56 [kv_cache_utils.py:2146] GPU KV cache size: 193,376 tokens"
+  },
+  {
+    "plan": "azure_conv_s600_n400_x1",
+    "kv_tokens": 193376,
+    "block_size": 16,
+    "kv_blocks": 12086,
+    "source": "vllm_server.log",
+    "source_line": "(EngineCore pid=534812) INFO 09-23 16:43:29 [kv_cache_utils.py:2146] GPU KV cache size: 193,376 tokens"
+  },
+  {
+    "plan": "azure_conv_s600_n400_x2",
+    "kv_tokens": 193376,
+    "block_size": 16,
+    "kv_blocks": 12086,
+    "source": "vllm_server.log",
+    "source_line": "(EngineCore pid=433507) INFO 09-23 15:33:16 [kv_cache_utils.py:2146] GPU KV cache size: 193,376 tokens"
+  },
+  {
+    "plan": "coder_s600_n300_x12",
+    "kv_tokens": 193376,
+    "block_size": 16,
+    "kv_blocks": 12086,
+    "source": "vllm_server.log",
+    "source_line": "(EngineCore pid=486809) INFO 09-23 16:07:35 [kv_cache_utils.py:2146] GPU KV cache size: 193,376 tokens"
+  },
+  {
+    "plan": "sharegpt_n300_r10",
+    "kv_tokens": 193376,
+    "block_size": 16,
+    "kv_blocks": 12086,
+    "source": "vllm_server.log",
+    "source_line": "(EngineCore pid=431049) INFO 09-23 15:31:49 [kv_cache_utils.py:2146] GPU KV cache size: 193,376 tokens"
+  },
+  {
+    "plan": "sharegpt_n300_r4",
+    "kv_tokens": 193376,
+    "block_size": 16,
+    "kv_blocks": 12086,
+    "source": "vllm_server.log",
+    "source_line": "(EngineCore pid=427287) INFO 09-23 15:29:36 [kv_cache_utils.py:2146] GPU KV cache size: 193,376 tokens"
+  },
+  {
+    "plan": "thinking_s600_n150_x4",
+    "kv_tokens": 193376,
+    "block_size": 16,
+    "kv_blocks": 12086,
+    "source": "vllm_server.log",
+    "source_line": "(EngineCore pid=508211) INFO 09-23 16:23:32 [kv_cache_utils.py:2146] GPU KV cache size: 193,376 tokens"
+  },
+  {
+    "plan": "traceA_s600_n400_x4",
+    "kv_tokens": 193376,
+    "block_size": 16,
+    "kv_blocks": 12086,
+    "source": "vllm_server.log",
+    "source_line": "(EngineCore pid=464984) INFO 09-23 15:53:50 [kv_cache_utils.py:2146] GPU KV cache size: 193,376 tokens"
+  },
+  {
+    "plan": "traceA_s600_n400_x8",
+    "kv_tokens": 193376,
+    "block_size": 16,
+    "kv_blocks": 12086,
+    "source": "vllm_server.log",
+    "source_line": "(EngineCore pid=443200) INFO 09-23 15:39:54 [kv_cache_utils.py:2146] GPU KV cache size: 193,376 tokens"
+  },
+  {
+    "plan": "traceB_s600_n800_x8",
+    "kv_tokens": 193376,
+    "block_size": 16,
+    "kv_blocks": 12086,
+    "source": "vllm_server.log",
+    "source_line": "(EngineCore pid=477950) INFO 09-23 16:01:48 [kv_cache_utils.py:2146] GPU KV cache size: 193,376 tokens"
+  }
+]

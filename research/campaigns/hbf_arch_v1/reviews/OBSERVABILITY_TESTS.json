@@ -1,0 +1,16 @@
+{
+  "source_commit": "7022475340c412e18f4e96bdbd2626fd2462e907",
+  "integrated_commit": "7ed8bec0f2fc5c8196ae8322a5cb91758e8fed42",
+  "command": [
+    "/home/kyb/HBFidea/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "research/hbf_campaign/tests",
+    "-v"
+  ],
+  "exit_code": 0,
+  "scope": "operator metadata, required observability, TPOT consistency; formal hardware adapter still pending",
+  "at": "2026-09-24T16:50:07.469994+00:00"
+}

@@ -1,0 +1,18 @@
+test_exact_original_request_and_rank_block_error_is_capacity_limited (research.hbf_campaign.tests.test_capacity_outcome.CapacityOutcomeTests.test_exact_original_request_and_rank_block_error_is_capacity_limited) ... ok
+test_other_capacity_or_progress_cannot_be_reclassified (research.hbf_campaign.tests.test_capacity_outcome.CapacityOutcomeTests.test_other_capacity_or_progress_cannot_be_reclassified) ... ok
+test_a0_uses_analytical_resident_profile_and_requires_its_hash (research.hbf_campaign.tests.test_contracts.ContractTests.test_a0_uses_analytical_resident_profile_and_requires_its_hash) ... ok
+test_a1_selected_curve_uses_finite_analytical_ssd_path (research.hbf_campaign.tests.test_contracts.ContractTests.test_a1_selected_curve_uses_finite_analytical_ssd_path) ... ok
+test_aggregate_keeps_all_128_unrun_cells_visible (research.hbf_campaign.tests.test_contracts.ContractTests.test_aggregate_keeps_all_128_unrun_cells_visible) ... ok
+test_approved_128_cells_and_controls (research.hbf_campaign.tests.test_contracts.ContractTests.test_approved_128_cells_and_controls) ... ok
+test_full_length_and_parent_root_survive_plan (research.hbf_campaign.tests.test_contracts.ContractTests.test_full_length_and_parent_root_survive_plan) ... ok
+test_git_sha1_commit_is_distinct_from_sha256_content (research.hbf_campaign.tests.test_contracts.ContractTests.test_git_sha1_commit_is_distinct_from_sha256_content) ... ok
+test_h100_matrix_requires_platform_catalog_and_3350_shared_a3_bus (research.hbf_campaign.tests.test_contracts.ContractTests.test_h100_matrix_requires_platform_catalog_and_3350_shared_a3_bus) ... ok
+test_hbf_case_uses_finite_memory_profile_and_analytical_path (research.hbf_campaign.tests.test_contracts.ContractTests.test_hbf_case_uses_finite_memory_profile_and_analytical_path) ... ok
+test_external_reviews_bind_exact_off_and_on_case_bytes (research.hbf_campaign.tests.test_prefix_formal.PrefixFormalTests.test_external_reviews_bind_exact_off_and_on_case_bytes) ... ok
+test_full_on_matrix_and_prefix_runner_keep_off_gate (research.hbf_campaign.tests.test_prefix_formal.PrefixFormalTests.test_full_on_matrix_and_prefix_runner_keep_off_gate) ... ok
+test_two_real_approved_versions_select_each_off_case_exactly_once (research.hbf_campaign.tests.test_prefix_actual.PrefixActualTests.test_two_real_approved_versions_select_each_off_case_exactly_once) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.015s
+
+OK

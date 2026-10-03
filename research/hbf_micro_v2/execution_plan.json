@@ -1,0 +1,12 @@
+{
+  "formal_execution_authorized": false,
+  "recommended_workers": 32,
+  "worker_threads": 1,
+  "ram_budget_GiB": 192,
+  "min_host_available_GiB": 48,
+  "initial_worker_reserve_GiB": 3,
+  "observed_full_traceA_peak_GiB": 1.7190742492675781,
+  "min_home_free_GiB": 20,
+  "dispatcher": "not started for phase2 formal matrix",
+  "automatic_scope": "only explicitly launched diagnostics; no ongoing GPT heartbeat"
+}

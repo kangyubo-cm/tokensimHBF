@@ -1,0 +1,49 @@
+{
+  "schema_version": "hbf-approval-v1",
+  "status": "approved",
+  "reviewer": "manager",
+  "campaign_id": "hbf_arch_v1",
+  "phase": "b200_prefix_off_v1",
+  "configuration_schema_version": "hbf-campaign-v1",
+  "manifest_file_sha256": "a9d5a46fbb465b259463873e422541986189cb5218f8545196e52eecd8cc3cc4",
+  "code_commit": "a4664f2d018cc17c26f5fb647f36d27ee8770427",
+  "allowed_case_ids": [
+    "b200-off-p1-m4-a2-tracea-q4",
+    "b200-off-p1-m4-a3-tracea-q4",
+    "b200-off-p1-m4-a2-thinking-q4",
+    "b200-off-p1-m4-a3-thinking-q4",
+    "b200-off-p1-m4-a2-coder-q4",
+    "b200-off-p1-m4-a3-coder-q4",
+    "b200-off-p1-m4-a2-traceb-q4",
+    "b200-off-p1-m4-a3-traceb-q4"
+  ],
+  "approval_id": "m4-prefix-off-a4664f2-20260925-02",
+  "approved_utc": "2026-09-24T18:44:34.341541+00:00",
+  "review_evidence": [
+    "reviews/M4_CONSOLIDATED_FINAL_TESTS.json",
+    "reviews/M4_FINAL_SERVER_BINDING_REVIEW.json",
+    "reviews/G1_MANIFEST_INDEPENDENT.json",
+    "sources/GDN2_SOURCE_LOCK.json",
+    "reviews/M4_RESTART_MANIFEST_DELTA.json",
+    "reviews/PAGE_AND_FAILFAST_TESTS.json",
+    "reviews/REAL_REQUEST22_PAGE_REPLAY.json",
+    "reviews/M4_RESTART_PREFIX_RECEIPT.json"
+  ],
+  "scope": "Eight complete M4 B200 TP1 DP8 prefix-off cases, A2/A3 and four unchanged full traces; other 120 cells not approved",
+  "assumptions": [
+    "analytical prediction, not new-hardware empirical calibration",
+    "synthetic embedding addresses; no next-layer prefetch",
+    "finite per-stack near memory and token-tile-through-all-layers schedule",
+    "GC/endurance and HBF component energy not modeled"
+  ],
+  "operational_limits": {
+    "single_dispatcher": true,
+    "max_workers": 20,
+    "ram_budget_bytes": 192000000000,
+    "minimum_free_disk_bytes": 21474836480,
+    "archive_completed_results_to_local_before_freeing_server_copies": true,
+    "all_server_task_files_under": "/home/kyb/HBFidea"
+  },
+  "review_note": "Same eight scientific configurations and full traces. Only page-conserving chunk partition and immediate first-error propagation changed. Manager checked real production-prefix receipt at repaired exact commit; all 23 requests completed with token conservation. Earlier failed attempts remain immutable. New run keys and one dispatcher required.",
+  "supersedes_revoked_approval_id": "m4-prefix-off-a109fb5-20260925-01"
+}
