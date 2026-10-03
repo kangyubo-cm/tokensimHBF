@@ -1,0 +1,16 @@
+{
+  "lab_archive": {
+    "archive": "/mnt/n0n1/kyb/tokensimHBF_hbm_first_repair_20261002/completed/process_cleanup_20261003/lab_obsolete_and_duplicate_all_files.tar.gz",
+    "sha256": "4450d5cfa323c08d883e6ee4b01b75d38968a9f91ce480e17cf9143490ea64f3",
+    "bytes": 286708058,
+    "entries_verified": 335,
+    "retirement_manifest": "/home/kyb/HBFidea/diagnostics/process_cleanup_20261003/LAB_RETIREMENT_MANIFEST.json"
+  },
+  "local_lab_archive": "/home/kyb/HBFidea/manager/cleanup_20261003/lab_obsolete_and_duplicate_all_files.tar.gz",
+  "hpc_duplicate_local": "/home/kyb/HBFidea/manager/cleanup_20261003/hpc_duplicate_all_files.tar.gz",
+  "hpc_duplicate_lab": "/mnt/n0n1/kyb/tokensimHBF_hbm_first_repair_20261002/completed/process_cleanup_20261003/hpc_duplicate_all_files.tar.gz",
+  "hpc_duplicate_sha256": "1c27695fb63130be196907aee787cc3056bebfb48bcdf002534c039136c1f527",
+  "hpc_duplicate_bytes": 32833436,
+  "complete_existing_disk_outputs_two_copies_verified": true,
+  "only_confirmed_duplicates_or_retired_invalid_science": true
+}
