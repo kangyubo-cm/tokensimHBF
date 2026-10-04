@@ -145,7 +145,7 @@
   端到端（HBF 场景）：TPOT p50 在逐桶模式下为 32.4 ms，单 kernel 模式下为 11.96 ms（hbf 原版为 9.06 ms）。
 - **影响**：高估的正好是 HBF 研究最关心的、对 KV 带宽敏感的解码注意力。
 - **修改**：新增 `--decode_attention_grouping {bucketed,ragged}`，`ragged` 按整批一次查表、上下文取平均（总 KV 流量不变，固定开销只付一次）；默认 `bucketed`，保持与 main 一致。
-- **验证**：`tests/test_decode_attention_grouping.py`；是否改默认，由真机校准（V5）决定。
+- **验证**：`tests/test_decode_attention_grouping.py`。真机校准已完成并给出结论：冻结的v6正式配置统一使用`ragged`（见`tokensim-hbf/docs/release/validation.md`与`docs/release/user-guide.md`）；CLI默认值仍保持`bucketed`以与上游main一致，需要时显式指定`--decode_attention_grouping ragged`。原“由真机校准（V5）决定”的开放问题已关闭。
 
 ### M2 vLLM 的 `fp8_block` GEMM 实测表异常【记录】
 
@@ -232,7 +232,7 @@
 
 旧日志中原10组的9个结束快照均86–87°C（traceB缺收尾）；6组有连续频率/功率，4组只有快照，但均缺连续限频原因和功率上限。之前由两次thinking回放接近直接排除测量系统偏差，说得过强：两次可以同时处在类似功率/散热条件下。高温/变频不能单独证明确切热限频，也不能给15.88%残差扣除一个臆测的硬件份额。
 
-已增加只读measurement_health采集/解释，保留unknown和失败，不把空闲低频判成热限制，结果单列环境资格；run_real监控清理覆盖本次启动的进程。22项工具测试、替代CLI成功/失败路径、shell语法检查通过；新路径尚未真机运行（SSH两次拒绝握手）。本轮未修改运行时核心或设备驱动/频率/功率。
+已增加只读measurement_health采集/解释，保留unknown和失败，不把空闲低频判成热限制，结果单列环境资格；run_real监控清理覆盖本次启动的进程。22项工具测试、替代CLI成功/失败路径、shell语法检查通过；新路径尚未真机运行（SSH两次拒绝握手；**该状态已被下一节更新**：新监控随后实际上机运行并记录到热/功率限制）。本轮未修改运行时核心或设备驱动/频率/功率。
 
 用户最新接受剩余约15%的P90作为已知限制；按该范围完成本轮精度收尾，不继续无依据特化，不把严格未过5%写成通过。完整证据见validation/realhw/MEASUREMENT_REVIEW.md。
 
