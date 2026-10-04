@@ -67,6 +67,7 @@ results --strict对冻结主实验应返回 **2**，因为仍有指标超过5%�
 - [对原TokenSim的代码评议与修正](tokensim-hbf/docs/release/design-review.md)
 - [真机验证方法和完整误差表](tokensim-hbf/docs/release/validation.md)
 - [当前每个残差的原因与处理状态](validation/realhw/CURRENT_ACCEPTANCE.md)
+- [24 个正式实验的内部一致性检查（Little 定律 + 几何比值，附只读复现脚本）](validation/sanity_checks/README.md)
 - [本次交付检查与新traceB复测](validation/realhw/DELIVERY_VERIFICATION.md)
 - [TokenSim、tokensimHBF、LLMServingSim等的选型](tokensim-hbf/docs/release/choosing-a-simulator.md)
 - [完整包目录与运行说明](BUNDLE_README.md)

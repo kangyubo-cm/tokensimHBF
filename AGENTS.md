@@ -15,3 +15,5 @@
 
 - 本仓库main是2026-09-24冻结的**已验证快照**：文档与数值以main正文为准，不要把其他分支的实验版本数字混入。
 - 后续HBF campaign扩展（逐tile HBM/HBF/SSD细粒度存储模拟、原生宿主加速波次、case运行器与超算/服务器调度）位于`research/*`等分支，属于独立实验范围，不自动并入main，也不据此改写main的验证结论；需要引用时注明分支与commit。
+
+- 内部一致性 sanity checks（Little 定律闭包、M3/M1 与 M4/M1 的 KV/state 几何比值、traffic=steps×per-step 分解）见 `validation/sanity_checks/`；脚本只读 24 个已完成实验包，可随时复跑。这是记账一致性证据，不等于真机精度声明。
