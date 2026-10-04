@@ -1,6 +1,6 @@
 # 上一轮误差修复记录（2026-09-24历史快照）
 
-本文件数值对应此前187.5us/step配置；正文章节标题与列名中的“当前”均指**该轮（vllm_runtime_v3）口径**，不是最新v6数值；最新归因、独立校准修复与当前数值见[剩余偏差分析](RESIDUAL_CAUSES.md)、[当前验收](CURRENT_ACCEPTANCE.md)与[验证报告](VALIDATION_REPORT.md)。
+本文件数值对应此前187.5us/step配置；正文章节标题与列名中的“当前”均指**该轮（vllm_runtime_v3）口径**，不是最新v6数值；最新归因、独立校准修复与当前数值见[剩余偏差分析](RESIDUAL_CAUSES.md)、[当前验收](../CURRENT_ACCEPTANCE.md)与[验证报告](../VALIDATION_REPORT.md)。
 
 **结论：上一轮没有完成逐项解释和修复。这轮已修复明确的输入、内存和算子建模问题，大偏差显著缩小，但完整5%验收仍未通过。** 不将剩余误差全部归因于真机波动，也不选择各trace历史最优参数拼接结果。
 
@@ -211,10 +211,10 @@
 
 ## 证据与下一处尚未完成的工作
 
-- 完整当前结果：[summary](sim/corrected_protocol_20260924/summary.json)；历史对照：[旧summary](sim/final_20260924/summary.json)。每场景目录保存原始请求和run_manifest。
-- thinking完整真机复测：[原始请求](runs/rechecks_20260924/thinking_s600_n150_x4/real.jsonl)；[复测比较](sim/corrected_protocol_recheck_20260924/summary.json)。最新误差TTFT +8.9%、TPOT +2.1%、E2E +2.2%，没有利用新真机数值重新拟合服务常数。
-- 运行资源：[KV容量证据](runtime_capacities_20260924.json)；分解字段queue_before_first_step、initial_context_service_time、initial_context_wait_time已加入导出。
-- 测量：[attention](collected/rtx_a6000/serving_attention_combined_20260924.json)、[矩形attention](collected/rtx_a6000/prefix_attention_20260924.json)、[真实稳定step比较](sim/thinking_actual_steps_runtime_v3_full.json)。
+- 完整当前结果：[summary](../sim/corrected_protocol_20260924/summary.json)；历史对照：[旧summary](../sim/final_20260924/summary.json)。每场景目录保存原始请求和run_manifest。
+- thinking完整真机复测：[原始请求](../runs/rechecks_20260924/thinking_s600_n150_x4/real.jsonl)；[复测比较](../sim/corrected_protocol_recheck_20260924/summary.json)。最新误差TTFT +8.9%、TPOT +2.1%、E2E +2.2%，没有利用新真机数值重新拟合服务常数。
+- 运行资源：[KV容量证据](../runtime_capacities_20260924.json)；分解字段queue_before_first_step、initial_context_service_time、initial_context_wait_time已加入导出。
+- 测量：[attention](../collected/rtx_a6000/serving_attention_combined_20260924.json)、[矩形attention](../collected/rtx_a6000/prefix_attention_20260924.json)、[真实稳定step比较](../sim/thinking_actual_steps_runtime_v3_full.json)。
 - 仍未完成的是严格复现vLLM异步在途步骤、结束/释放与下一步准入的时序，并进一步分离高压排队和混合batch残差；当前admission_lag_steps=1只是近似。没有证据支持再给每个trace单独加系数。
 - 验证：271项全量模拟器测试通过，之后新增2项数据导入专项通过；13项验证工具测试通过；8/8 main已有字段完全一致。测试通过不替代准确性通过。
 - 新代码为通用可选机制，测量数据保留在具名设备/运行栈包；没有宣称A100/H100/B200、MLA、线性attention等已继承本次5%实测精度。

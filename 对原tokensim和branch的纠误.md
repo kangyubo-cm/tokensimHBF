@@ -214,7 +214,7 @@
 - **抢占恢复/块回收错误**：`kv_cache_manager.py`、`block_manager.py`、`free_queue.py`、`llm_scheduler.py`在scheduled下保留计算context、请求私有生成key、tail-first释放、unhashed队首、重复物理副本和null块。真实调度trace的抢占恢复有384 token命中，旧实现遗漏。测试 `test_preemption_cache` 覆盖恢复与不误共享。
 - **单query逻辑phase误判**：`operator_table.py::_attention_core`按数据包声明将q1 context合并到single-query内核路径；MLA不继承。曾把q1/KV3910虚增为2.9秒attention。`test_attention_dispatch`覆盖。
 - **矩形attention放大固定开销**：`_attention_prefill`原按FLOPs比例放大整个square表延迟；q10/KV2458等会误计约0.2秒。新增可选prefix_attention表、108个独立实测点与真实矩形工作量。`test_prefix_attention`覆盖读写/窗口/固定成本；没有测量表的旧模式仍是近似，不冒称已全部实测。
-- **逐项解释而非只报均值**：新增 `validation/realhw/ERROR_ANALYSIS.md`，列出原来每一项失败的旧/新值、当前新增失败，以及原因的证实程度。当前整体仍未过5%，特别是thinking TTFT P90仍+20.7%；不以TPOT/E2E均值全部小于5%代替完整验收。
+- **逐项解释而非只报均值**：新增 `validation/realhw/history/ERROR_ANALYSIS.md`，列出原来每一项失败的旧/新值、当前新增失败，以及原因的证实程度。当前整体仍未过5%，特别是thinking TTFT P90仍+20.7%；不以TPOT/E2E均值全部小于5%代替完整验收。
 - **未推给真机噪声**：thinking完整真机复测150成功，TTFT均值仅变化0.349%；未修改系统驱动/安装的vLLM，诊断hook仅进程级启用。271项全量+2专项+13工具测试通过；8项main既有字段一致；源码不提交、不推送。
 
 
@@ -224,7 +224,7 @@
 - thinking真机P90复测仅+0.723%，不能解释模拟+20.66%。±1%统一步时诊断使该P90误差分别+6.24%/+30.25%，说明内存压力队列可放大微小成本残差；没有把0.99写入正式预测。
 - `calibrate.py`此前默认把整机TPOT残差拟合成固定step overhead=187.5us，受控23个decode形状真实−模拟中位数却为-162.99us。改为默认保留配置，独立模式用受控step报告和模型/后端来源；legacy端到端拟合需显式选择。附加开销按非负约束取0，输出延迟仍只用ShareGPT校准。
 - 修复后的统一10组：thinking平均TTFT+5.85%、P90+15.88%，coder平均+3.50%。近阈值的个别组退化也记录，没有按通过率择优。工具16项测试通过，本轮未改运行时核心。
-- 不能把所有剩余尾部都称为随机噪声，也不能把尚未验证的异步管线近似称为已证实主因；逐项分类/绝对差/证据在 `validation/realhw/RESIDUAL_CAUSES.md`。
+- 不能把所有剩余尾部都称为随机噪声，也不能把尚未验证的异步管线近似称为已证实主因；逐项分类/绝对差/证据在 `validation/realhw/history/RESIDUAL_CAUSES.md`。
 - HBF v4论文§4.1仅将真机验证归于原TokenSim，HBF扩展公开的是守恒、顺序、确定性和计数器回归；未找到扩展后的逐请求真机误差矩阵。另一个远端分支为agentx-support，属于闭环AgentX实验扩展，作者研究计划仍记录显著差距，未整支合并。
 
 
@@ -234,7 +234,7 @@
 
 已增加只读measurement_health采集/解释，保留unknown和失败，不把空闲低频判成热限制，结果单列环境资格；run_real监控清理覆盖本次启动的进程。22项工具测试、替代CLI成功/失败路径、shell语法检查通过；新路径尚未真机运行（SSH两次拒绝握手；**该状态已被下一节更新**：新监控随后实际上机运行并记录到热/功率限制）。本轮未修改运行时核心或设备驱动/频率/功率。
 
-用户最新接受剩余约15%的P90作为已知限制；按该范围完成本轮精度收尾，不继续无依据特化，不把严格未过5%写成通过。完整证据见validation/realhw/MEASUREMENT_REVIEW.md。
+用户最新接受剩余约15%的P90作为已知限制；按该范围完成本轮精度收尾，不继续无依据特化，不把严格未过5%写成通过。完整证据见validation/realhw/history/MEASUREMENT_REVIEW.md。
 
 
 ## 八、P90进一步归因与通用profile修复（2026-09-24）

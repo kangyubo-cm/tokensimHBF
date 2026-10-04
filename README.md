@@ -54,7 +54,7 @@ results --strict对冻结主实验应返回 **2**，因为仍有指标超过5%�
 | 请求计划与原始真机结果 | [plans](validation/realhw/plans)、[runs](validation/realhw/runs) |
 | 当前正式v6主结果 | [diverse_ragged_20260924](validation/realhw/sim/diverse_ragged_20260924) |
 | 算子原始测量 | [collected](validation/realhw/collected) |
-| 所有实验、历史候选与诊断索引 | [EXPERIMENTS.csv](EXPERIMENTS.csv) / [JSON](EXPERIMENTS.json) |
+| 所有实验、历史候选与诊断索引 | [EXPERIMENTS.csv](EXPERIMENTS.csv)（全量逐条：path/group/classification/bytes）与 [JSON](EXPERIMENTS.json)（分组汇总+当前有效条目） |
 | 配套算子数据库、原始数据与参考工具 | [恢复清单](artifacts/large-files.json)，完整包内保留原目录 |
 | 上游基线与参考采集工具 | [tokensim-main](tokensim-main)、[AIConfigurator](tools/aiconfigurator) |
 | 已执行的交付验证 | [verification](verification)、[DELIVERY_CHECKS.json](DELIVERY_CHECKS.json) |

@@ -52,9 +52,26 @@ def build(dest):
             elif p.name == 'wave_partition_20260924': status = 'REJECTED_v4_coverage_regression'
             files = [q for q in p.rglob('*') if q.is_file()] if p.is_dir() else [p]
             inventory.append(dict(path=str(p.relative_to(dest)), classification=status, files=len(files), bytes=sum(q.stat().st_size for q in files)))
-    dump(dest/'EXPERIMENTS.json', inventory)
+    order={'current':0,'candidate':1,'delivery':2,'operator_measurement':3,'real_hardware':4,'historical':5}
+    def group(cls):
+        c=cls.lower()
+        if c.startswith('current'): return 'current'
+        if c.startswith('new') or 'rejected' in c or c.startswith('regression'): return 'candidate'
+        if c.startswith('delivery'): return 'delivery'
+        if c.startswith('real_hardware'): return 'real_hardware'
+        if c.startswith('operator'): return 'operator_measurement'
+        return 'historical'
+    rows=[dict(path=r['path'],group=group(r['classification']),classification=r['classification'],bytes=r['bytes']) for r in inventory]
+    rows.sort(key=lambda r:(order[r['group']],r['path']))
     with (dest/'EXPERIMENTS.csv').open('w', newline='') as f:
-        writer=csv.DictWriter(f,fieldnames=['path','classification','files','bytes']);writer.writeheader();writer.writerows(inventory)
+        writer=csv.DictWriter(f,fieldnames=['path','group','classification','bytes']);writer.writeheader();writer.writerows(rows)
+    import collections
+    counts=collections.Counter(r['group'] for r in rows)
+    dump(dest/'EXPERIMENTS.json',dict(schema='hbf-experiments-summary-v2',
+        note='全量逐条清单见 EXPERIMENTS.csv（path,group,classification,bytes）；本文件只给分组汇总与当前有效条目。',
+        counts_by_group=dict(counts),total_entries=len(rows),total_bytes=sum(r['bytes'] for r in rows),
+        current_and_candidate=[{k:r[k] for k in ('path','classification','bytes')} for r in rows if r['group'] in ('current','candidate')],
+        historical=dict(count=counts['historical'],bytes=sum(r['bytes'] for r in rows if r['group']=='historical'))))
     git = subprocess.run(['git','status','--porcelain=v1'],cwd=ROOT/'tokensim-hbf',capture_output=True,text=True,check=True)
     dump(dest/'PROVENANCE.json',dict(created_utc=datetime.now(timezone.utc).isoformat(),
           project='tokensimHBF', source='working-tree snapshot; includes uncommitted changes',

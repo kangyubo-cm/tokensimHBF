@@ -110,7 +110,7 @@ sensitivity analysis, never a fitted multiplier or a statistical confidence
 interval. Repeated real thinking runs changed P90 by only 0.72%.
 
 See the [current report](../../validation/realhw/VALIDATION_REPORT.md),
-[residual classification and upstream evidence](../../validation/realhw/RESIDUAL_CAUSES.md),
+[residual classification and upstream evidence](../../validation/realhw/history/RESIDUAL_CAUSES.md),
 and [current raw comparison](../../validation/realhw/sim/independent_calibration_20260924/summary.json).
 The earlier error-fix report is a historical snapshot. Small case-specific
 residuals may be tolerated per the user's scope; no failed check is relabeled
@@ -139,7 +139,7 @@ load/environment; the evaluator exposes this qualification separately from
 numerical accuracy. The collector only reads settings. Historical samples are
 never removed to improve an error figure. Local parser/collector tests passed;
 the new collector has not yet run on the remote GPU because SSH was unavailable.
-See [measurement evidence](../../validation/realhw/MEASUREMENT_REVIEW.md).
+See [measurement evidence](../../validation/realhw/history/MEASUREMENT_REVIEW.md).
 
 The user accepts the residual thinking P90 error (about 15.9%) if no supported
 generic fix remains. It is retained as a limitation, rather than forcing another

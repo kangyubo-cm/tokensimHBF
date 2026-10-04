@@ -1,644 +1,101 @@
-[
+{
+ "schema": "hbf-experiments-summary-v2",
+ "note": "全量逐条清单见 EXPERIMENTS.csv（path,group,classification,bytes）；本文件只给分组汇总与当前有效条目。",
+ "generated_from": "delivery/build_bundle.py inventory (2026-09-24 build) + 2026-10-04 整理",
+ "counts_by_group": {
+  "current": 2,
+  "candidate": 14,
+  "delivery": 1,
+  "operator_measurement": 1,
+  "real_hardware": 3,
+  "historical": 86
+ },
+ "total_entries": 107,
+ "total_bytes": 617341561,
+ "current_and_candidate": [
   {
-    "path": "validation/realhw/sim/analytical",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 9,
-    "bytes": 199385
+   "path": "validation/realhw/sim/diverse_ragged_20260924",
+   "classification": "CURRENT_v6_main_campaign",
+   "bytes": 9056326
   },
   {
-    "path": "validation/realhw/sim/analytical-lag1",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 21,
-    "bytes": 565047
+   "path": "validation/realhw/sim/diverse_ragged_recheck_20260924",
+   "classification": "CURRENT_v6_thinking_repeat",
+   "bytes": 63430003
   },
   {
-    "path": "validation/realhw/sim/analytical-lag1-out10",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 9,
-    "bytes": 199331
+   "path": "validation/realhw/runs/rechecks_delivery_20260924",
+   "classification": "NEW_800_request_complete_real_repeat",
+   "bytes": 994311
   },
   {
-    "path": "validation/realhw/sim/analytical-lag1-pw",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 33,
-    "bytes": 1033783
+   "path": "validation/realhw/sim/delivery_traceB_recheck_20260924",
+   "classification": "NEW_v6_traceB_repeat_not_replacement",
+   "bytes": 958570
   },
   {
-    "path": "validation/realhw/sim/analytical-lag2",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 9,
-    "bytes": 199221
+   "path": "validation/realhw/sim/wave_partition_20260924",
+   "classification": "REJECTED_v4_coverage_regression",
+   "bytes": 9056682
   },
   {
-    "path": "validation/realhw/sim/analytical-ragged",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 5,
-    "bytes": 99783
+   "path": "validation/runs/error_fixes_20260924",
+   "classification": "regression_or_capability_test",
+   "bytes": 229843
   },
   {
-    "path": "validation/realhw/sim/bimodal_collection_20260924.log",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 287
+   "path": "validation/runs/final_20260924",
+   "classification": "regression_or_capability_test",
+   "bytes": 225941
   },
   {
-    "path": "validation/realhw/sim/bimodal_holdout_validation_20260924.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 732
+   "path": "validation/runs/generic_hbf",
+   "classification": "regression_or_capability_test",
+   "bytes": 95857
   },
   {
-    "path": "validation/realhw/sim/calibration",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 6,
-    "bytes": 4425
+   "path": "validation/runs/generic_hbf_ragged",
+   "classification": "regression_or_capability_test",
+   "bytes": 94400
   },
   {
-    "path": "validation/realhw/sim/capacity_aligned_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 52,
-    "bytes": 2383924
+   "path": "validation/runs/generic_hbf_ragged_nochunk",
+   "classification": "regression_or_capability_test",
+   "bytes": 47271
   },
   {
-    "path": "validation/realhw/sim/capacity_scheduled_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 12,
-    "bytes": 327515
+   "path": "validation/runs/generic_main",
+   "classification": "regression_or_capability_test",
+   "bytes": 175677
   },
   {
-    "path": "validation/realhw/sim/corrected_protocol_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 62,
-    "bytes": 9038011
+   "path": "validation/runs/matrix",
+   "classification": "regression_or_capability_test",
+   "bytes": 980907
   },
   {
-    "path": "validation/realhw/sim/corrected_protocol_recheck_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 8,
-    "bytes": 581362
+   "path": "validation/runs/matrix.log",
+   "classification": "regression_or_capability_test",
+   "bytes": 1585
   },
   {
-    "path": "validation/realhw/sim/decode_attention_calibration_20260923.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 856
+   "path": "validation/runs/matrix_trtllm.log",
+   "classification": "regression_or_capability_test",
+   "bytes": 1576
   },
   {
-    "path": "validation/realhw/sim/diag",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 5,
-    "bytes": 13494860
+   "path": "validation/runs/release_docs_20260924",
+   "classification": "regression_or_capability_test",
+   "bytes": 18196
   },
   {
-    "path": "validation/realhw/sim/diagnosis_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 52,
-    "bytes": 2380924
-  },
-  {
-    "path": "validation/realhw/sim/diagnostic-eager-think",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 5,
-    "bytes": 15653741
-  },
-  {
-    "path": "validation/realhw/sim/diagnostic-scheduled-think",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 5,
-    "bytes": 15556861
-  },
-  {
-    "path": "validation/realhw/sim/diverse_ragged_20260924",
-    "classification": "CURRENT_v6_main_campaign",
-    "files": 62,
-    "bytes": 9056326
-  },
-  {
-    "path": "validation/realhw/sim/diverse_ragged_recheck_20260924",
-    "classification": "CURRENT_v6_thinking_repeat",
-    "files": 9,
-    "bytes": 63430003
-  },
-  {
-    "path": "validation/realhw/sim/execution_failure_contract",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 5,
-    "bytes": 7263
-  },
-  {
-    "path": "validation/realhw/sim/final_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 52,
-    "bytes": 1688714
-  },
-  {
-    "path": "validation/realhw/sim/hierarchical_wave_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 62,
-    "bytes": 9056444
-  },
-  {
-    "path": "validation/realhw/sim/independent_calibration_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 62,
-    "bytes": 9041223
-  },
-  {
-    "path": "validation/realhw/sim/kernel_breakdown_ctx4096_20260923.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 2555
-  },
-  {
-    "path": "validation/realhw/sim/kernel_breakdown_original_20260923.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 5572
-  },
-  {
-    "path": "validation/realhw/sim/kv_recovery_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 62,
-    "bytes": 9035086
-  },
-  {
-    "path": "validation/realhw/sim/measured_attention_observed_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 62,
-    "bytes": 9032183
-  },
-  {
-    "path": "validation/realhw/sim/measured_scoped_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 53,
-    "bytes": 2391374
-  },
-  {
-    "path": "validation/realhw/sim/no_fitted_step_overhead_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 14,
-    "bytes": 1564338
-  },
-  {
-    "path": "validation/realhw/sim/observed_capacity_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 62,
-    "bytes": 9026369
-  },
-  {
-    "path": "validation/realhw/sim/pressure_attention_cases_20260924.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 1338
-  },
-  {
-    "path": "validation/realhw/sim/pressure_attention_validation_20260924.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 4181
-  },
-  {
-    "path": "validation/realhw/sim/pressure_driver_diagnosis_20260924.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 4496
-  },
-  {
-    "path": "validation/realhw/sim/pressure_shapes_20260924.log",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 701
-  },
-  {
-    "path": "validation/realhw/sim/probe_linear_interpolation_long_context.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 3725
-  },
-  {
-    "path": "validation/realhw/sim/probe_linear_interpolation_original.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 18288
-  },
-  {
-    "path": "validation/realhw/sim/profile_gemm_gaps_20260924.log",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 11505
-  },
-  {
-    "path": "validation/realhw/sim/profile_gemm_gaps_20260924_retry.log",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 269361
-  },
-  {
-    "path": "validation/realhw/sim/query_dispatch_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 62,
-    "bytes": 9036548
-  },
-  {
-    "path": "validation/realhw/sim/query_shape_diagnosis",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 21,
-    "bytes": 43652179
-  },
-  {
-    "path": "validation/realhw/sim/ragged_factorial_diagnosis_20260924.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 2991
-  },
-  {
-    "path": "validation/realhw/sim/ragged_inengine_report_20260924.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 992
-  },
-  {
-    "path": "validation/realhw/sim/rectangular_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 62,
-    "bytes": 9036977
-  },
-  {
-    "path": "validation/realhw/sim/repaired_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 62,
-    "bytes": 9037907
-  },
-  {
-    "path": "validation/realhw/sim/repaired_recheck_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 8,
-    "bytes": 581476
-  },
-  {
-    "path": "validation/realhw/sim/runtime_profile_eager_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 62,
-    "bytes": 9028942
-  },
-  {
-    "path": "validation/realhw/sim/runtime_profile_scheduled_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 62,
-    "bytes": 9029621
-  },
-  {
-    "path": "validation/realhw/sim/runtime_v3_independent_step_report.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 18274
-  },
-  {
-    "path": "validation/realhw/sim/runtime_v3_independent_step_report.provenance.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 323
-  },
-  {
-    "path": "validation/realhw/sim/scheduler_alignment_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 7,
-    "bytes": 63112396
-  },
-  {
-    "path": "validation/realhw/sim/sensitivity_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 25,
-    "bytes": 894922
-  },
-  {
-    "path": "validation/realhw/sim/serving_attention_dense_20260924.log",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 473
-  },
-  {
-    "path": "validation/realhw/sim/serving_graph_20260924",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 63,
-    "bytes": 9032267
-  },
-  {
-    "path": "validation/realhw/sim/shape-diagnostics-20260923",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 26,
-    "bytes": 54910336
-  },
-  {
-    "path": "validation/realhw/sim/shape-diagnostics-fullctx-traceA4",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 5,
-    "bytes": 6203911
-  },
-  {
-    "path": "validation/realhw/sim/step_bench_long_context_20260923.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 3722
-  },
-  {
-    "path": "validation/realhw/sim/step_bench_long_context_calibrated_20260923.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 3736
-  },
-  {
-    "path": "validation/realhw/sim/step_bench_report.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 18283
-  },
-  {
-    "path": "validation/realhw/sim/step_bench_serving_long.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 3734
-  },
-  {
-    "path": "validation/realhw/sim/step_bench_serving_original.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 18288
-  },
-  {
-    "path": "validation/realhw/sim/steps-analytical-lag1",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 5,
-    "bytes": 1695830
-  },
-  {
-    "path": "validation/realhw/sim/t10-serving-calibrated",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 41,
-    "bytes": 1350592
-  },
-  {
-    "path": "validation/realhw/sim/t11-inengine-ragged-serving",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 42,
-    "bytes": 1354863
-  },
-  {
-    "path": "validation/realhw/sim/t12-generic-scheduled-fifo",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 12,
-    "bytes": 244312
-  },
-  {
-    "path": "validation/realhw/sim/t2-mixed",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 41,
-    "bytes": 1340625
-  },
-  {
-    "path": "validation/realhw/sim/t2-mixed.log",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 1323
-  },
-  {
-    "path": "validation/realhw/sim/t3-tables",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 41,
-    "bytes": 1340780
-  },
-  {
-    "path": "validation/realhw/sim/t4-scheduled-kv",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 17,
-    "bytes": 450199
-  },
-  {
-    "path": "validation/realhw/sim/t5-scheduled-kv",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 9,
-    "bytes": 173770
-  },
-  {
-    "path": "validation/realhw/sim/t6-scheduled-kv-full-gate",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 17,
-    "bytes": 450414
-  },
-  {
-    "path": "validation/realhw/sim/t7-scheduled-kv-incremental-cache",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 9,
-    "bytes": 173866
-  },
-  {
-    "path": "validation/realhw/sim/t8-inengine-attn",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 41,
-    "bytes": 1341161
-  },
-  {
-    "path": "validation/realhw/sim/t9-attn-scheduled-kv",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 9,
-    "bytes": 174012
-  },
-  {
-    "path": "validation/realhw/sim/tables-bucketed",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 41,
-    "bytes": 1337853
-  },
-  {
-    "path": "validation/realhw/sim/tables-ragged",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 41,
-    "bytes": 1338160
-  },
-  {
-    "path": "validation/realhw/sim/thinking_actual_prefill_runtime.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 76963
-  },
-  {
-    "path": "validation/realhw/sim/thinking_actual_steps_measured_early.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 2416324
-  },
-  {
-    "path": "validation/realhw/sim/thinking_actual_steps_measured_full.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 12284445
-  },
-  {
-    "path": "validation/realhw/sim/thinking_actual_steps_original_early.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 2412685
-  },
-  {
-    "path": "validation/realhw/sim/thinking_actual_steps_original_full.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 12264696
-  },
-  {
-    "path": "validation/realhw/sim/thinking_actual_steps_runtime_full.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 12161711
-  },
-  {
-    "path": "validation/realhw/sim/thinking_actual_steps_runtime_v3_full.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 12158012
-  },
-  {
-    "path": "validation/realhw/sim/thinking_actual_steps_runtime_v5_full.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 12158143
-  },
-  {
-    "path": "validation/realhw/sim/thinking_actual_steps_runtime_v6_full.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 12159083
-  },
-  {
-    "path": "validation/realhw/sim/thinking_actual_steps_serving_full.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 12276993
-  },
-  {
-    "path": "validation/realhw/sim/traceB_rect_diagnosis",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 7,
-    "bytes": 8375610
-  },
-  {
-    "path": "validation/realhw/sim/wave_partition_20260924",
-    "classification": "REJECTED_v4_coverage_regression",
-    "files": 62,
-    "bytes": 9056682
-  },
-  {
-    "path": "validation/realhw/sim/wave_partition_cross_validation_20260924.json",
-    "classification": "historical_simulation_or_diagnostic",
-    "files": 1,
-    "bytes": 2065
-  },
-  {
-    "path": "validation/realhw/runs/clocks_during_collection.csv",
-    "classification": "real_hardware_artifact",
-    "files": 1,
-    "bytes": 793032
-  },
-  {
-    "path": "validation/realhw/runs/qwen3-8b",
-    "classification": "real_hardware_artifact",
-    "files": 135,
-    "bytes": 8858807
-  },
-  {
-    "path": "validation/realhw/runs/rechecks_20260924",
-    "classification": "real_hardware_artifact",
-    "files": 14,
-    "bytes": 62133947
-  },
-  {
-    "path": "validation/runs/error_fixes_20260924",
-    "classification": "regression_or_capability_test",
-    "files": 28,
-    "bytes": 229843
-  },
-  {
-    "path": "validation/runs/final_20260924",
-    "classification": "regression_or_capability_test",
-    "files": 29,
-    "bytes": 225941
-  },
-  {
-    "path": "validation/runs/generic_hbf",
-    "classification": "regression_or_capability_test",
-    "files": 10,
-    "bytes": 95857
-  },
-  {
-    "path": "validation/runs/generic_hbf_ragged",
-    "classification": "regression_or_capability_test",
-    "files": 6,
-    "bytes": 94400
-  },
-  {
-    "path": "validation/runs/generic_hbf_ragged_nochunk",
-    "classification": "regression_or_capability_test",
-    "files": 3,
-    "bytes": 47271
-  },
-  {
-    "path": "validation/runs/generic_main",
-    "classification": "regression_or_capability_test",
-    "files": 27,
-    "bytes": 175677
-  },
-  {
-    "path": "validation/runs/matrix",
-    "classification": "regression_or_capability_test",
-    "files": 58,
-    "bytes": 980907
-  },
-  {
-    "path": "validation/runs/matrix.log",
-    "classification": "regression_or_capability_test",
-    "files": 1,
-    "bytes": 1585
-  },
-  {
-    "path": "validation/runs/matrix_trtllm.log",
-    "classification": "regression_or_capability_test",
-    "files": 1,
-    "bytes": 1576
-  },
-  {
-    "path": "validation/runs/release_docs_20260924",
-    "classification": "regression_or_capability_test",
-    "files": 6,
-    "bytes": 18196
-  },
-  {
-    "path": "validation/runs/wave_fix_20260924",
-    "classification": "regression_or_capability_test",
-    "files": 28,
-    "bytes": 230801
-  },
-  {
-    "path": "validation/realhw/collected/rtx_a6000",
-    "classification": "operator_measurement",
-    "files": 43,
-    "bytes": 2446022
-  },
-  {
-    "path": "validation/realhw/sim/delivery_traceB_recheck_20260924",
-    "classification": "NEW_v6_traceB_repeat_not_replacement",
-    "files": 9,
-    "bytes": 958570
-  },
-  {
-    "path": "validation/realhw/runs/rechecks_delivery_20260924",
-    "classification": "NEW_800_request_complete_real_repeat",
-    "files": 17,
-    "bytes": 994311
-  },
-  {
-    "path": "verification",
-    "classification": "DELIVERY_executed_tests_and_fresh_simulations",
-    "files": 112,
-    "bytes": 9484255
+   "path": "validation/runs/wave_fix_20260924",
+   "classification": "regression_or_capability_test",
+   "bytes": 230801
   }
-]
+ ],
+ "historical": {
+  "count": 86,
+  "bytes": 448027552
+ }
+}

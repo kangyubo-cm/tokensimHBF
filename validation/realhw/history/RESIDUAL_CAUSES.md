@@ -1,8 +1,8 @@
 # 剩余偏差归因、共性修复与上游分支核对
 
-**后续已更新**：本文件保留前轮调查。进一步修正注意力波次插值和分布覆盖后，thinking P90由15.88%降至+0.28%，对另一轮真机为-0.43%；服务器连接恢复，新监控已经实际运行并记录到功率/热限制。当前结论见[综合报告](../SIMULATOR_REVIEW.md)与[当前验证结果](VALIDATION_REPORT.md)。
+**后续已更新**：本文件保留前轮调查。进一步修正注意力波次插值和分布覆盖后，thinking P90由15.88%降至+0.28%，对另一轮真机为-0.43%；服务器连接恢复，新监控已经实际运行并记录到功率/热限制。当前结论见[综合报告](../../SIMULATOR_REVIEW.md)与[当前验证结果](../VALIDATION_REPORT.md)。
 
-**历史环境资格补充**：多组结束快照86–87°C，旧数据缺少连续限频原因、温度和功率上限，无法排除稳定的热/功率偏差。重复性较好不等于无系统误差；见[真机环境核查](MEASUREMENT_REVIEW.md)。该段描述修复前状态；15.9%的P90随后已经修正。当前逐项结论见[CURRENT_ACCEPTANCE.md](CURRENT_ACCEPTANCE.md)。
+**历史环境资格补充**：多组结束快照86–87°C，旧数据缺少连续限频原因、温度和功率上限，无法排除稳定的热/功率偏差。重复性较好不等于无系统误差；见[真机环境核查](MEASUREMENT_REVIEW.md)。该段描述修复前状态；15.9%的P90随后已经修正。当前逐项结论见[CURRENT_ACCEPTANCE.md](../CURRENT_ACCEPTANCE.md)。
 
 2026-09-24。本轮遵循最新要求：修复有证据的共性问题；小幅、特异性偏差可以保留，重点处理thinking P90，不为逐项小于5%做硬件/trace特调。
 
@@ -88,8 +88,8 @@
 
 ## 证据入口
 
-- [当前全组结果](sim/independent_calibration_20260924/summary.json)
-- [±1%步时敏感性](sim/sensitivity_20260924/summary.json)
-- [独立单步比较](sim/runtime_v3_independent_step_report.json)
-- [去除额外step开销的单因素对照](sim/no_fitted_step_overhead_20260924/summary.json)
+- [当前全组结果](../sim/independent_calibration_20260924/summary.json)
+- [±1%步时敏感性](../sim/sensitivity_20260924/summary.json)
+- [独立单步比较](../sim/runtime_v3_independent_step_report.json)
+- [去除额外step开销的单因素对照](../sim/no_fitted_step_overhead_20260924/summary.json)
 - [上一轮逐项修复历史](ERROR_ANALYSIS.md)

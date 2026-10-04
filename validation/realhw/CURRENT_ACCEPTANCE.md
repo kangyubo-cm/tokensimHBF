@@ -10,7 +10,7 @@
 
 | 问题 | 已采取修正 | 证据 |
 | --- | --- | --- |
-| KV容量、实际到达、缓存恢复与回收顺序 | 使用服务日志容量、观测send_offset；修复私有恢复、尾部回收与重复块语义 | ERROR_ANALYSIS.md；单元与调度对照 |
+| KV容量、实际到达、缓存恢复与回收顺序 | 使用服务日志容量、观测send_offset；修复私有恢复、尾部回收与重复块语义 | history/ERROR_ANALYSIS.md；单元与调度对照 |
 | q1和矩形prefix attention计价；校准将排队混入每步固定开销 | 正确dispatch与矩形测量；独立单步残差校准 | 独立step报告、prefix测量与回归测试 |
 | thinking P90旧+15.88% | 通用FA2 active-wave分组、refined/coarse测量回退、补独立双峰ragged分布 | 同实batch成本定位，关键B22算子+13.35%→+0.07%；P90+0.28%，另一轮−0.43% |
 | 真机回放失败仍可能返回成功 | run_real/run_all保留失败状态，逐请求对照plan；短输出也失败，禁止覆盖原结果 | check_replay.py、test_replay_contract.py；本次完整traceB复测独立保存 |

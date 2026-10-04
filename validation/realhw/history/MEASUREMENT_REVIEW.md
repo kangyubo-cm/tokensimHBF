@@ -1,6 +1,6 @@
 # 真机基准的环境核查与本轮精度工作收尾
 
-**后续已更新**：本文件保留前轮调查。进一步修正注意力波次插值和分布覆盖后，thinking P90由15.88%降至+0.28%，对另一轮真机为-0.43%；服务器连接恢复，新监控已经实际运行并记录到功率/热限制。当前结论见[综合报告](../SIMULATOR_REVIEW.md)与[当前验证结果](VALIDATION_REPORT.md)。
+**后续已更新**：本文件保留前轮调查。进一步修正注意力波次插值和分布覆盖后，thinking P90由15.88%降至+0.28%，对另一轮真机为-0.43%；服务器连接恢复，新监控已经实际运行并记录到功率/热限制。当前结论见[综合报告](../../SIMULATOR_REVIEW.md)与[当前验证结果](../VALIDATION_REPORT.md)。
 
 2026-09-24。最新用户允许：若剩余约15%的P90没有可靠通用修正依据，可保留；已经确认的模拟器问题仍应修正。此处按这个边界结束额外拟合，不将保留项标成已通过。
 
@@ -44,6 +44,6 @@
 
 这轮精度工作按用户允许的范围收尾：当前栈多数指标接近真机；thinking TTFT均值+5.85%、P90 +15.88%保留为已知误差，不再为此开展无依据的专用调参。精度结论限定在现有硬件/软件/负载范围，新GPU或结构仍要匹配自己的测量数据。严格5%检查依然如实失败，用户接受容差与数值验收不是同一件事。
 
-完整环境机器可读记录：[measurement_health_review_20260924.json](measurement_health_review_20260924.json)。当前性能结果和逐项残差见[VALIDATION_REPORT](VALIDATION_REPORT.md)、[RESIDUAL_CAUSES](RESIDUAL_CAUSES.md)。
+完整环境机器可读记录：[measurement_health_review_20260924.json](../measurement_health_review_20260924.json)。当前性能结果和逐项残差见[VALIDATION_REPORT](../VALIDATION_REPORT.md)、[RESIDUAL_CAUSES](RESIDUAL_CAUSES.md)。
 
 判读依据：[NVIDIA NVML时钟事件说明](https://docs.nvidia.com/deploy/nvml-api/api/group__nvmlClocksEventReasons.html)区分空闲、功率上限、软件/硬件热限制等原因。低频本身不能替代原因位证据。
