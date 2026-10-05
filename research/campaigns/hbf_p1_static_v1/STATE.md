@@ -1,3 +1,409 @@
+### 2026-10-05 22:15 — 用户睡前指示：四实验完成后按 M4 修复版模式发布到私有 GitHub；继续盯四案
+
+- 用户（睡前原话）："你继续盯着这四个实验，一旦实验完成，把全部实验和结果，像原来修复实验那样放到我们GitHub那个项目上，还是private，这样方便我们保存。"
+- 发布目标与模式：照 results-m4-corrected-2026-10-03-241ae4 的既有模式（完整 request/output + 全部细粒度窗口流 + 索引/SHA/说明/验证），发布到私有 GitHub；repo 保持 private；不裁剪细粒度数据；上传前后做大小/SHA 核验。**打包前先复查 M4 发布所在的仓库/目录实际结构与清单，照其布局执行**（勿凭记忆）。
+- 时机：④⑥ 约 10-06 06:15/06:30 完成（先核查完整性与连续归档，不打扰用户）；⑩⑫ 约 10-09 晚前后完成；四案齐后正式打包上传。
+- 侦察（22:20）：node04 有 gh + git；连续归档库 `HBFidea_scope74_archive` → git@github-scope74:kangyubo-cm/tokensimHBF-scope74-artifact.git（每 ~5-10 分钟 checkpoint/push，内含 releases/repair24_20261004、canonical_results/、artifacts/node04_runs/extreme6_node04 等目录）；另有 tokensimHBF-ab5-artifact 库。extreme6_results_v9 当前 11G（④⑥ 各 ~59M；⑩⑫ 各 5.0G@约23%——全完成后预计数十 GB 量级，打包需按 GitHub 单附件 2GiB 上限分卷并在说明中列 SHA）。
+- M4 发布坐标（22:20 查证，extreme6 照此结构执行）：目标 = **main 私有仓 kangyubo-cm/tokensimHBF 的 GitHub Release `results-m4-corrected-2026-10-03-241ae4`**（13 资产＝9 个压缩包共 384,716,565B，原始 2.37GB；＋索引/SHA256/readme/本地验证；＋源码与执行证据包 111,939,781B，含精确执行 plans、绑定 models/hardware/cluster/fabric、producers）；release 目标分支 research/corrected-m4-20261002、标 latest=false；默认 main 分支放 `CURRENT_M4.md` 单一入口指针；上传曾走 **Windows gh CLI（HTTP，无凭据外泄）**；本地完整副本 D:/HBFidea/正式实验/m4_formal_release_241ae4 含逐资产 SHA 与校验；发布时排除旧污染/A2/discovery 结果。
+- 发布通道（22:30 实测）：node04 上 `gh` 的 token 已失效（不用修）；改用 **Windows gh CLI**：`/mnt/c/Program Files/GitHub CLI/gh.exe`（WSL interop 可直接调用，已实测登录 kangyubo-cm，keyring，repo scope）→ 发布时可从 WSL 直接调 Windows gh 上传（先 scp/复制文件到 /mnt/d）。任何凭据不得写入文档/输出。
+- 监视：watch v3 已武装（完成/首触唤醒，ACTION 含本发布指示）；小时巡检已同步。⑦/H3 保持冻结、不接力；① 暂停。
+
+### 2026-10-05 21:25 — 用户取消 ⑦/H3：接力取消，只完成四个极限实验（④⑥⑩⑫）
+
+- 用户指示："⑦/H3不要再做了，我们有更重要的内容，你就忙完你这四个极限实验就行了"。**接力方案取消**：不再恢复 ⑦（K3-1M）、H3（K3-A3），不再运行接力脚本（已改名退役为 `manager/tmp/extreme6_relay_once.py.retired-20261005`，勿复活）。
+- ⑦/H3 进程保持 SIGSTOP 冻结（不占 CPU；进度保留：127 / 221 请求），未终止、未删数据；其 partial 输出只作冻结存档，不再续跑。若之后确认永久不要、需释放内存，再按用户指示终止并归档。
+- 活跃范围 = ④⑥⑩⑫ 四格。SSD 首触告知与 ④⑥ 完成汇报继续；监视任务已重启（ACTION 文本明确"不接力"）；小时巡检已同步同口径。
+- 进度（21:03 实测）：④ 30.42M/39.47M（77.1%，8155/10812 请求，~283 tok/s，ETA ~8.9h→明晨 ~05:55）；⑥ 30.29M（76.7%，8100，~296 tok/s，~8.6h→~05:40）；⑩ 9.02M（22.9%，2381，~98 tok/s）；⑫ 8.99M（22.8%，2371）。0 failed；归档推送/抢救 22G/磁盘均正常。
+
+### 2026-10-05 20:10 — 巡检：④⑥ 约 72%（明晨 05-06 点完成）；SSD 仍未触；接力守护改会话侧值守（服务器端常驻机制被权限层拒绝，未重试）
+
+- 进度（19:10 实测）：④ 28.50M/39.47M 输出（72.2%，7532/10812 请求），308.6 tok/s，ETA ~10.0h（预计 10-06 ~05:10 完成）；⑥ 28.38M（71.9%，7490），293.8 tok/s，~10.6h（~05:45）；⑩ 8.43M（21.4%，2193），95.9 tok/s，~90h；⑫ 8.41M（21.3%，2167），91.5 tok/s，~94h。⑦/H3 保持 SIGSTOP（进度保留：127 / 221 请求）；① 保持暂停。0 failed。
+- **接力机制变更（重要）**：服务器端 slot_supervisor 已不在运行；本会话重建"常驻+自愈"守护的尝试被权限层判定为"未授权常驻后台机制"并拒绝——不重试、不在 node04 再装任何常驻机制（残留文件 supervisor_keepalive.sh 已清理，无残留进程）。
+  改为**会话侧值守**：本会话后台监视每 5 分钟全 rank 扫描 `ssd_first_touch.py --once`（v2，含 CASE_END 检测）；SSD 首触或 ④/⑥ 进程结束即退出并唤醒主会话；主会话用一次性脚本 `manager/tmp/extreme6_relay_once.py`（经 ssh stdin 执行；仅当活跃<4 时按 ⑦→H3 顺序 SIGCONT；`--check` 只读）执行接力，随后重新武装监视。小时巡检 cron 已更新加入接力兜底。
+- SSD/HBM：④⑥ 仍未触 SSD（全 rank+全窗口扫描复核，全 0；14 个 rank-窗口字段确认 counters 为 cumulative_snapshot）；hbm_cache 驻留 ④ 132.9GiB（73.8%）、⑥ 133.2GiB（74.0%）/180GiB。⑩⑫ 100% 驻留、持续冲刷（结构性）。
+- 归档/抢救：归档循环正常（~10 分钟一次 push，HEAD==origin）；抢救目录 22G；/mnt/n0n1 余 1.2T。清理：停掉两个过期等门任务（switch_v7 gate、hpc_stage START_DONE）。
+
+### 2026-10-04 22:05 — v10（Wave J）门禁通过但**不部署**；⑩⑫ 加速的诚实结论
+
+- v10：改造 `_wave_executor.cpp`——当连续 unit 的 run-signature 完全相同（`repeated`）且上一次已编译 plan 时，直接复用该 plan，
+  跳过逐 unit 的 5 元组 key 构造与缓存查找；capsule 用自有引用保活，避免 plan 缓存清空后悬垂。其余计数（hits/periods/calls）与重放语义不变。
+- 验证：语法/构建通过；门禁 base=v9/opt=v10 **6/6 等价通过**；生产 A/B（⑩ K3-q64，同 240s 窗口）：v9 7877 → v10 7965 输出 = **+1.12%**。
+- **决定：不部署**——⑩ 当前进度仅 2.7%，重启损失 > 1.12% 收益；树保留为已验证候选（`repo/hostopt_v10_dev`，收据 `V10_AB_AND_DECISION.json`）。
+- 设计上限说明：plan 缓存的 key 是"具体 item 身份"，KV 流的每个 tile key 各不相同 → `repeated` 极少触发；按"形状"复用需要重做 plan 表示（deltas 按捕获槽位索引），属重架构而非微调。
+- ⑩⑫ 现状：⑩ 98.0 tok/s（ETA 108.1h）、⑫ 76.7（ETA 138.1h）。24h 内完成需要 ~4.6×，而实测可用杠杆为：暂停其余案 +22~38%（已做）、
+  宿主微调 +1~8%（v8/v9/v10 已到边际）。**在不改模型/不缩 trace 的约束下 24h 不可达**——已如实告知用户。
+- 接力：supervisor 的恢复顺序已按用户要求改为 **⑦→H3**（① 保持暂停）；④⑥ 完成即自动顶上。
+
+### 2026-10-04 21:30 — 24 实验不变量独立复核并写入 tokensimHBF main（已推送 4cf7d7619）
+
+用户发现三个"精确不变量"+Little 定律闭包，要求写进项目。本轮独立复核（直接读 repair24 的 24 个 Release 包）：
+- **Little 定律**：24/24 通过，**最大相对误差 0.123%**（中位 0.046%；全部为负号 = 窗口边界离散化），与用户数字一致；
+  且 24 例全部按计划跑满（requests == completed），无截断。
+- **几何比值（精确配对）**：M3/M1 KV = 8064/10240 = **0.787500**（A1/A3 × coder/traceB，共 4 对）；
+  M3/M1 state+conv = 21.7088/32.19456 = **0.674300/0.674301**（同 4 对）；M4/M1 state+conv = 19.53792/(2×32.19456)
+  = **0.303434/0.303435**（A1-coder、A3-thinking）——×2 正是 M1 TP2 的 state rank 复制。
+- **更正（重要）**：并非"四个 trace 全都等于几何常数"——thinking/traceA 的 M3 与多数 M4 组合的总量比等于
+  "几何常数 × 流式体积比"；成立的恒等式是 **流量比 = 步数比 × 每步字节比**（24 例逐例验证，相对误差 ≤2.2e-16）。
+  项目文档已按精确表述写入，不写"四 trace 普遍成立"。
+- 落地：`validation/sanity_checks/README.md` + `check_invariants.py`（只读复现脚本，实跑 PASS），
+  README/AGENTS 已链接；提交 cf000684d → 2c589f27e → 4cf7d7619。
+- 性质：**内部记账一致性**证据（请求时延/动态批/张量尺寸/TP 记账互相闭合），不是真机精度声明。
+
+### 2026-10-04 20:45 — 暂停 ⑦/H3 给四个优先案例让核（用户指令，实测收益）
+
+用户明确：四个优先案例（④⑥⑩⑫）最高优先；暂停 ⑦(K3-1M) 与 H3(K3-A3)，在不改科学语义、不缩 trace 的前提下尽快。
+- 执行：⑦ 与 H3 共 18 个进程 SIGSTOP（收据 `PAUSE_7_H3_20261004.json`；进度全部保留，SIGCONT 即恢复；① 此前已暂停）。
+- 监督：slot_supervisor 列表扩展为 1→7→H3（仅当某个优先案结束、活跃<4 时才恢复），已重启为单实例（PID 459056，nohup/setsid，非持久服务）。
+- 实测（120s 窗口，前后同机对比）：④ 281→**353.7 tok/s(+26%)**、⑥ 279→**340.9(+22%)**、⑩ 76.7→74.6~96(平均≈+15~25%)、⑫ 72.4→**95.8~100.2(+33~38%)**。
+- 暂停后 ETA：④ 27.9h、⑥ 29.0h、⑩ ~111–143h、⑫ ~107h（随相位波动）。
+- 诚实结论：**"全部实验 24h 内完成"仍不可能**（K3 两案需 ~4.5–6 天）；④⑥ 已进入 ~28–29h 区间，接近但尚未进 24h。v10 仍按用户规则不做（无法把 K3 拉进 24h）。
+
+### 2026-10-04 21:00 — tokensimHBF main 三项整理（已推送 1ba9bb068）
+
+用户批准的三项清理，全部在 **tokensimHBF main**（非实验树）完成并推送：
+
+1. **历史文档归档**：把 P90 修复前（15.9% 时代）的三份文档 `ERROR_ANALYSIS.md`、`RESIDUAL_CAUSES.md`、`MEASUREMENT_REVIEW.md`
+   用 `git mv` 移入 `validation/realhw/history/`，新增 `history/README.md` 说明其“当前”均为当年口径；
+   同步修正所有引用：同文件内相对链接、`CURRENT_ACCEPTANCE.md`、`纠误.md`（三处）、`tokensim-hbf/docs/validation.md`（两处）、
+   `SIMULATOR_REVIEW.md` 相对层级。链接检查：191 条本地链接，除指向 Release 恢复件与模板相对路径的既有项外无缺失。
+2. **.gitignore 瘦身**：606 KB / 6506 行（其中 6495 行为逐个配套大文件精确路径）→ **90 KB / 约1110 行**：
+   整目录通配（`tools/aiconfigurator/**`、`tokensim-main/**`、`validation/remote_snapshot_20260924/**`、`validation/references/**`、
+   `verification/parity/**`）、按扩展名限定（`/tokensim-hbf/data/**/*.parquet` 等 8 条）、`validation/realhw/sim` 下 123 个
+   “不含入库文件”的纯产物目录各一条通配，其余混合目录保留精确路径（970 条）。
+   **验证**：用 `git check-ignore --no-index --stdin` 对原 6495 条路径逐条复检 —— 6495/6495 仍被忽略；`git status` 无新增未跟踪文件；
+   已入库文件不受影响（gitignore 只作用于未跟踪路径）。生成器已注明“精确逐一清单的历史版本在 git 历史中”。
+3. **EXPERIMENTS 索引精简**：CSV 从 `path,classification,files,bytes` 改为 `path,group,classification,bytes`（107 条全保留，current 优先排序，
+   分组：current 2 / candidate 14 / delivery 1 / operator 1 / real_hardware 3 / historical 86）；JSON 从 18 KB 的逐条复制
+   改为 2.7 KB 分组汇总（含当前有效条目明细，全量逐条见 CSV）；`delivery/build_bundle.py` 生成器同步更新为相同格式并通过语法检查。
+
+CI 之外的验证均为本地：解析检查、链接检查、check-ignore 全量复检；未改任何模拟器代码，未触碰 `CURRENT_VALIDATED_RESULTS.md`（另一条工作流在维护）。
+
+### 2026-10-04 20:10 — tokensimHBF main 微调（已推送 a5d0047f4）与调度实测
+
+**main 对比结论（分支 main；repo kangyubo-cm/tokensimHBF）**
+- 实验树（node04 hostopt_v9 + campaign）与 main 的 TokenSim 包逐文件哈希对比：实验树多 29 个文件（逐 tile HBM/HBF/SSD 存储模拟子系统、原生加速内核、engram/sparse 新特性）；共享的 23 个文件差异**全部是增量且默认关闭的钩子**（snapshot_available/snapshot_evicted、prefer_recycled、session_root_id/source_timestamp、on_preempt、MLA/sparse 条件分支）或已过门禁的宿主提速重写。**未发现 main 核心语义缺陷**：campaign 是 main 的超集，不是 main 的修正版。
+- 因此按用户要求**不做大改动**，只做文档微调并已推送 commit `a5d0047f4`：
+  1. 纠误.md M1 条目“是否改默认，由真机校准（V5）决定”→ 关闭：冻结 v6 正式配置统一 `ragged`，CLI 默认仍 `bucketed`（与上游 main 一致）；
+  2. 纠误.md §七 增加前向指引：其“新监控尚未真机运行”已被同文件 §八 更新（监控已上机、记录到热/功率限制）；
+  3. ERROR_ANALYSIS.md 顶部明确“正文中的‘当前’= 该轮 vllm_runtime_v3 口径，不是最新 v6”，并指向 CURRENT_ACCEPTANCE / VALIDATION_REPORT；
+  4. AGENTS.md 注明 main 是 2026-09-24 冻结快照，`research/*` 分支的 campaign 扩展不属于其验证范围。
+- main 上同时有另一条工作流在持续更新 `CURRENT_VALIDATED_RESULTS.md`（已复核结果索引，当前 20 项）；本次先 fetch+rebase 到其最新提交再推送，未触碰该文件。
+- **明确不做**：把 campaign 子系统并入 main（会改变 main 的模拟对象、使现有验证失效）；未获用户确认前也不做更大的历史归档/瘦身（历史 15.9% 期文档、606KB .gitignore、EXPERIMENTS 索引）。
+
+**调度提速实测（7 实验，90s 同机窗口）**
+- 方案A：top-4 各钉 5 物理核+兄弟、⑦/H3 分余核 → **负收益**（top-4 合计约 −3.6%，④ 出现 −33% 瞬态，回退后复原）。
+- 方案B：只钉 ⑦/H3（8/4 线程）、top-4 自由 → top-4 约 +3.6%（噪声内），H3 −62%。
+- 方案C：只对 ⑦/H3 nice+10、不做亲和 → 双方均在噪声内（±4%）。
+- 结论：node04 已饱和（54 进程/52 线程），**调度层面无免费午餐**；nice=+10 因 CAP_SYS_NICE 不能在不重启 case 的情况下还原，保留（实测中性、繁忙时有利四优先案例）。收据 `SCHEDULING_EXPERIMENTS_RECEIPT.json`。
+- 剩余唯一实质杠杆 = 宿主代码（v10 候选：wave executor 打包数组边界、`_consume_phase`/`_run_fixed_stage` 原生批处理），估计 **+10~25%**，需门禁+同窗口 A/B 后切换（一次重启约 45 min/案）。
+
+### 2026-10-04 19:15 — ⑦K3-1M 复活 + 新增 A3(H3/HBF) K3 对照（6+1）
+
+- 用户指令：复活 ⑦K3-1M-q4（重要）；把 K3 换到 H3/HBF 再跑一个（新增，共 7 个：①④⑥⑦⑩⑫ + H3 对照）。
+- ⑦：9 个进程 SIGCONT（此前暂停让核），收据 `RESUME_7_RECEIPT.json`；① 保持暂停。
+- 新案例 `formal-extra-m6_kimi_k3-input262144-q64-original-h3-full-v1`：与在跑的 A1 版 **单变量**
+  （模型/trace/serving/runtime/代码全同，只换内存架构 A1→A3）：
+  - architecture A3 / `b200_h3_hbm_hbf_v1.yaml`（release c7f7de9，sha 校验通过）+ inline H3 spec；
+  - cluster `m6_a3_b200_tp8.json`（与 m2_a3 字节相同，通用 A3 TP8 common-fabric）+ `a3_b200_h3_hbm_hbf_v1.json`；
+  - plan 与 ⑩ 相同（full-thinking-m6_kimi_k3-input262144-q64-original.jsonl，q64/262144，prefix-off）；
+  - code = v9（commit 077a2777 / bin 0a86436b）；输出 /mnt/n0n1/kyb/extreme6_results_v9/…；
+  - 收据 `H3_CREATE_RECEIPT.json`（全部 sha 与 config sha `a851fbe86520c8b4`）。
+- **容量语义（用户强调）**：保持 serving.initial_state "HBM-first preloaded static weights; remote only actual
+  overflow; empty request KV/state"。是否超出 HBM/落 HBF 由模拟器按 A3 档案容量记账自行决定，**没有任何预设或强制溢出**。
+  A3 = HBM cache 25.77 GB/stack（共 206 GB）+ H3/HBF media 549.8 GB/stack（共 4.40 TB）。
+- 资源：node04 现 6 个活跃 case（④⑥⑦⑩⑫+H3）共享 26 物理核（① 仍暂停）；各 case 墙钟速率预计较 4 case 时下降
+  20–30%（用户已接受 7 实验并行的代价）。`run_extreme6.py` 仍只跟踪原 6 个；H3 由 `start_case.sh` 启动，小时巡检查其 progress。
+- 早期观察：H3（window 6）misses 91%、脏写回 34.7 万、h2f 读 686 GB、stall 38.5 s；A1 回照（⑩ window 6995）
+  命中 4.5%、physical 读 258.6 TB、写回 9011 万、stall 69.3 ks。正式 A1↔A3 对照待相位对齐后再给出。
+
+# 追加 — 2026-10-04 17:10 北京时间：node04 六极端 v6/v7/v8 主机提速波次、门禁与生产 A/B
+
+## 部署与优先级（HPC 欠费后迁移段）
+- 12 极端迁 node04，取 6 项（用户优先级 1,4,6,7,10,12；最高优先 4,6,10,12）：①M2-256k-q4-original、④M2-256k-q64-original、⑥M2-256k-q4-bursty、⑦K3-1M-q4、⑩K3-256k-q64-original、⑫K3-256k-q4-bursty。全部为完整 10812 请求 thinking 全 trace、原 39,472,157 输出，未缩窗口。
+- M5 node04 旧六案 SIGSTOP 让核（PACK_TOP4_PAUSE.json，20 procs，可逆 resume_m5.sh）；①⑦ 暂停让出物理核；slot_supervisor.py（PID 62754）在 top4 空位时按 1→7 恢复。
+- 根：/home/kyb/HBFidea/extreme6_node04（cases/results/repo/hostopt_v5..v8_dev/logs/receipts/ab_v8_20261004）。每个 case 绑定各自 repo+commit+binary_sha256+source_sha256；run.py 启动前逐项校验（含 wave_executor 源码/二进制）。
+
+## 波次（均为宿主执行等价变换；物理模型、细粒度 KV/page/state/expert/链路与全部窗口不变）
+- v5 = Wave E：memory_fabric dataclass(init=False) + CacheEntry slots（09:00 已部署）。
+- v6 = Wave G（commit f39d1608）：operator_table._moe_layers_stratified 用一次分块 numpy scatter+bincount 精确重算逐层专家并集/计数（同 id、同序）。门禁 6/6 等价通过；15:48 切换。
+- v7 = Wave H（commit 970ccdda）：campaign_memory 按块提升 embedding 行生成器（470k 位置随机化等价，0 mismatch）+ _consume_phase 零字节快速返回。门禁 6/6 通过（gate_v7/REPORT_V6.json）；16:01 切换。
+- v8 = Wave F（commit 9c85ff88）：_cpu_kernels.c 新增 kv_stream_units——把 _touch_attention_kv 流式读路径的逐 tile Python 循环（key/unit 元组、valid 校验与完全相同的 ConfigurationError 文本、keyset/restore 变更、整数/浮点累加顺序）整段移入 C，金额与预算份额仍由 Python 以相同表达式预计算。等价性：本机与 node04 各 4000 随机试验 0 mismatch（含错误路径/类型/键集/restore 状态）；43 项仓库测试与 v7 同型（2 项为环境性既存失败，v7=v8）；完整请求门禁 6/6 等价通过（science_equivalence passed）。
+
+## 速率（相位相关；权威=同窗口对照，不用跨龄数字）
+- v5（45 min 龄）：④ 643.5ms/step 397.6 tok/s；⑥ 1217.4ms 210.1；⑩ 4092.1ms 62.6；⑫ 4094.8ms 62.5。
+- v7（25 min 龄）：④ 1251.3ms 203.5；⑥ 378.5ms 410.5；⑩ 1407.7ms 87.4；⑫ 3003.0ms 45.4。
+- 进度（v7，~41 min）：④ 346/10812 请求；⑥ 322；⑩ 137；⑫ 136；①⑦ 保持暂停（0）。
+- v8 已切换（17:00）；切换后 40 个进程全部绑定 hostopt_v8_dev，旧 v7 输出整目录归档。
+
+## v8 生产 A/B（v7 vs v8，K3-256k-q64 与 M2-256k-q64 同案 240s 顺序窗口）
+- **v8 相对 v7（同案、同 240s 顺序窗口，v7 先/v8 后，受同一批生产案竞争）**：
+  - K3-256k-q64：输出 7272→7445（**+2.38%**），步 152→154（+1.32%），模拟时间 1091.1→1115.7s（+2.26%）。
+  - M2-256k-q64：输出 31875→32946（**+3.36%**），步 393→401（+2.04%），模拟时间 35.04→35.76s（+2.03%）。
+  - 结论：早期相位（权重流为主）下已有 2.4–3.4% 正收益；深相位上下文增大后 KV 份额上升，预期收益不低于此。据此 17:00 全量切换到 v8（六个 case 重绑 commit 9c85ff88 + 新二进制/source 哈希；旧 v7 结果整目录归档 results_v7_phase3_20261004，不拼接）。①⑦ 保持暂停让核，slot_supervisor(PID 62754) 负责 top4 空位时按 1→7 恢复。切换收据 SWITCH_V8_RECEIPT.json。
+
+## 24h 可行性（诚实口径）
+- 以 v7 实测输出吞吐与每案 39,472,157 输出估算：④ ≈54h、⑥ ≈27h、⑩ ≈125h、⑫ ≈241h；四案 24h 完成不可达。④⑥ 在进一步提速后可望落在 24–40h 量级；⑩⑫ 现实为天级。未为凑期限缩短 trace/输出、未改 QPS/prefix/B200/存储语义。
+
+### v9 生产 A/B 与部署（2026-10-04 ~17:35）
+- 门禁（base=v8 / opt=v9 修复后二进制）：6/6 等价通过（先跑的未修复版门禁另存 REPORT_v9_unfixed.json；修复仅为 fallback/error 路径的引用释放，快速路径不变）。
+- 生产 A/B（同案同 240s 顺序窗口，受同一批生产案竞争）：
+  - K3-256k-q64：输出 7789→8141（**+4.52%**），步 158→162（+2.53%），模拟时间 1165.5→1216.2s（+4.35%）。
+  - M2-256k-q64：输出 32946→34060（**+3.38%**），步 401→409（+2.00%），模拟时间 35.76→36.47s（+1.99%）。
+- 据此全量切换 v9（commit 077a2777，binary 0a86436b…，source 75eea26f…）；v8 部分输出整目录归档
+  `/mnt/n0n1/kyb/extreme6_archive_phases_20261004/results_v8_phase4_20261004`（旧 v5/v6/v7 归档同目录，不拼接）。
+- **结果根迁移**：六个 case 的新输出改写到 `/mnt/n0n1/kyb/extreme6_results_v9`（1.2T 空闲；/home 仅剩 ~54G，
+  逐 10 模拟秒的 memory_link 窗口单案每天约 4GB，长跑必须放大盘）。同步更新 run_extreme6.py / start_case.sh /
+  归档脚本 archive_local_completed.sh 的 extreme6 行（其余四个历史 archive_root 未动）。
+- 切换后核验：50 个计算进程全部绑定 hostopt_v9_dev；①⑦ 18 进程保持 SIGSTOP；slot_supervisor 与 runner 正常；
+  收据 SWITCH_V9_RECEIPT.json。
+- 这是本轮最后一波计划内的宿主优化切换；后续四个实验连续运行不再打断。剩余热点（C++ wave executor 重放 ~32%、
+  逐 tile 物理/计数）属结构性，不在本轮继续动。
+
+# 晨间巡检报告 — 2026-10-04 08:58 北京时间（自动巡检 cron + 夜间工作延续）
+
+## 1) 作业状态（当前实际作业号——夜间两轮换码后 v2 号已作废）
+- **12 极端全部 RUNNING（v5）**：K3 六单案 123614712(1M)/719(q0.5)/723(32k)/725(q64)/726(smooth)/728(bursty)；K3 ctx 123614729(-c16)/123614731(-c8)；M2 Agent0 组 123614733（6 极端 repin 0-31、6 context SIGSTOP）。
+- 修复作业 repairA 123549977 RUNNING（18h53m）；M2 主矩阵 pack 123578588 PENDING（等 repairA 的 afterany，从未启动，用例已重绑 v5）。
+- 4 个 A/B 作业与 2 个门禁作业全部 COMPLETED（无滞留）。
+
+## 2) 12 极端当前速率（v5，重启后 ~12 分钟龄、早期相位；45s 快照）
+| 案例 | 速率 | 表观 ETA | 对照换码前 v2 基线(35-40min龄) |
+| K3-1M-q4 | 70.6k/h | 23.3d | 84k/h |
+| K3-32k-q4 | 162.1k/h | 10.1d | 221k/h |
+| K3-256k-q0.5 | 104.6k/h | 15.7d | 185k/h |
+| K3-256k-q64 | 98.9k/h | 16.6d | 159k/h |
+| K3-256k-smooth | 109.8k/h | 15.0d | 198k/h |
+| K3-256k-bursty | 112.6k/h | 14.6d | 171k/h |
+| M2-256k-q4 | 387.1k/h | 4.2d | 613k/h |
+| M2-32k-q4 | 942.6k/h | 1.7d | 682k/h |
+| M2-256k-q0.5 | 578.5k/h | 2.8d | 433k/h |
+| M2-256k-q64 | 763.4k/h | 2.1d | 605k/h |
+| M2-256k-smooth | 381.2k/h | 4.3d | 628k/h |
+| M2-256k-bursty | 383.3k/h | 4.3d | 629k/h |
+**150s 复测（01:01-01:04Z，v5，早期相位，权威=受控 A/B）**：
+- K3：1M 103.7k/h(15.8d)、256k-q0.5 174.1k/h(9.4d)、32k 196.4k/h(8.4d)、256k-q64 166.3k/h(9.9d)、smooth 173.4k/h(9.5d)、bursty 179.8k/h(9.1d)。
+- M2：q4 481.7k/h(3.4d)、32k 737.1k/h(2.2d)、q0.5 403.1k/h(4.1d)、q64 625.5k/h(2.6d)、smooth 556.9k/h(2.9d)、bursty 578.9k/h(2.8d)。
+**注意**：瞬态速率与相位强相关（大 prefill 阶段出 token 慢），v5 数来自重启后 15-19 分钟龄，v2 基线来自 35-40 分钟龄，直接对比被相位混淆（同一现象在夜间 v2/v3 换码时已量化：换码后早期数普遍比换码前基线低 5-25%，而受控 A/B 同窗口全为正）。权威对比是受控 A/B（v5 累计比 v2：M2 +11~16%、K3 重案例 +6~9%；见 08:50 节表）。
+- 换码前 K3 基线区间 68–215k tok/h：当前早期快照落于该区间下端属相位效应，非回退（同一 job 内 v5 对 v2/v3/v4 的成对窗口全部为正）。
+
+## 3) 完成与归档
+- **修复 24 项：23 项 completed 且已归档**（node04 RESULT_INDEX: repair24 completed 23/running 1）；最后一项 m3-a3-coder **88.2%**（30.68M/34.76M 输出，~4.9%/h → 预计 ~2.4h 后完成）；m1-a3-tracea 四分片已合并完成。
+- RESULT_INDEX 总览：74 格 = completed 23 / running 8 / pending 17 / stale 26（stale=context26 尚未产出权威结果，其中 12 极端正在 HPC 运行）。
+- **GitHub 私有库**：HEAD `a901b4f`（Wave C 13 文件 + Wave D+E 16 文件两个 provenance 包均已推送）；自动推送已接入维护循环（每 5 分钟 checkpoint+push，实测 08:53 push 完成）；归档脚本已加入 v5 结果根（results_hostoptv5 优先）。
+
+## 4) 待用户决策
+1. 是否继续 **Wave F**（KV 流路径原生整段重写，预计 1-2 天开发 + 全面门禁；是当前唯一还有数量级潜力的主机侧方向）。
+2. K3 极端（尤其 1M）为多天量级，24h 内完成不可行——是否接受按当前队列连续跑完，或调整范围/优先级。
+3. 其余无阻塞项；程序自动推进不需要 GPT 唤醒。
+
+--- Previous checkpoint ---
+# 晨间摘要 — 2026-10-04 09:00（北京时间）：夜间三波主机优化全部落地、受控 A/B 验证、私有 GitHub 归档
+
+1. **三波优化完成并部署**（每波：实现→定向单测→完整请求科学门禁 M2+K3 双对→受控生产 A/B→部署→打包推送）：
+   - Wave C（v3，22:59Z 部署）：原生 `union_picks` 内核（与 numpy 掩码散射逐位等价；微基准 7.1×）、每 bin segments 复用、prefix 清理短路、环境记忆化。
+   - Wave D（v4，00:44Z 随 v5 一起部署）：KV 流 units 整 tile 常量化；`cache_phases` 每次 insert 的 `_record_near_occupancy` 原生内联（完整 Python 回退）。
+   - Wave E（v5，00:44Z 部署）：`Reservation`/`AggregateReservation`/`_FabricEffect` 单次 `__dict__` 构造（frozen/eq/repr/pickle 不变）；`CacheEntry` 纯 `__slots__` 类（字段/默认值不变）。
+2. **科学等价**：4 道门禁（v4×M2/K3、v5×M2/K3）全部 passed——每请求全字段 + 全部 node_counter_sum（含 workspace 峰值）+ 三条 IPC 变体逐项一致；K3 同案例两次独立运行逐字节一致（确定性交叉验证）。
+3. **受控生产 A/B**（同一案例、同一负载函数、固定墙钟窗口、同 job 内成对；量纲=推进的模拟秒）：v3 对 v2：M2-q4 +7.0%/+11.6%、K3-32k +2.1%；v4 对 v3：K3-1M +5.2%、M2-q4 +3.6%；v5 对 v4：K3-1M +1.1%、M2-q4 +0.3%。**累计 v5 相对 v2：M2 ≈ +11~16%，K3 重案例 ≈ +6~9%。**
+4. **当前运行**：12 个极端全部在 v5（K3 六单案 + 两 ctx 作业 + M2 Agent0 组；M2 6 context SIGSTOP、6 极端 0-31 repin）；26 案例均在 results_hostoptv5 正常推进。repairA 仍在跑（m3-a3-coder ~81%），其完成触发 M2 主矩阵 pack（已重绑 v5）。
+5. **GitHub 私有归档**：node04 provenance 两个包（Wave C 13 文件；Wave D+E 16 文件：diff/源文件/4 门禁报告/4 A/B 报告/收据/SHA 清单）已推送 `tokensimHBF-scope74-artifact`（HEAD a901b4f）；自动推送已接入维护循环（每 5 分钟），归档脚本已含 v5 结果根。
+6. **诚实 ETA 提醒**：受控 A/B 是单窗口证据；K3 极端仍为多天量级（1M 最慢），24 小时内全部完成不可行；进一步数量级提速需要 KV 流路径原生整段执行（Wave F 候选，约 1-2 天开发 + 全面门禁）。
+7. 教训沉淀：HPC 登录节点后台进程会随会话回收被杀（长任务走 SLURM 作业）；/tmp 不跨登录节点（用 /public）；给 slurm 传参不要多值塞一个变量；小作业的输出目录必须先建。
+
+--- Previous checkpoint ---
+# 追加 — 2026-10-04 09:05 待启动 M2 pack 重绑 v5；node04 归档脚本纳入 v5 结果根
+
+- **M2 主矩阵 pack（123578588，等 repairA 的 afterany 依赖，从未启动、无部分结果）**：其 4 个用例（m2 a1/a3 × tracea/traceb）原绑 hostopt_v2_dev(ff22d4e6)+e71de455。已零损失重绑 v5：`formal48_20261003/cases_v5/`（code.root/commit + cpu_accel 二进制/源哈希），configuration_sha256 重算；收据 `m2_main_hpc_20261004/M2_PACK_REBIND_V5_20261004.json`（记录每例旧/新配置哈希）；runner `run_m2_pack.py` 指向 cases_v5（.bak-20261004 留档，py_compile 通过）。repairA 完成后 pack 将以 v5 跑 4 个完整 M2 主矩阵（预期较 v2 快 ~11-16%）。
+- **node04 归档脚本**：archive_priority_completed.sh 增加 results_hostoptv5 优先源（v5→v3→v2→v1 回退链），语法检查通过、备份 .bak-20261004d。完成件将自动进私有 GitHub 库。
+- repairA 进展（外部修复者负责，仅记录）：m3-a3-coder 34.5M 输出中约 27.9M（81%）；m1-a3-tracea 运行中。完成后其依赖的 M2 pack 自动开跑。
+
+--- Previous checkpoint ---
+# 追加 — 2026-10-04 09:00 v5 已部署（Wave D+E 累计），受控 A/B 全表完成；打包推送私有 GitHub
+
+- **v5 部署完成**（2026-10-04T00:44:09Z；收据 RESTART_V5_20261004T004409Z.json）：旧 9 个 v3 作业取消，新 9 个 v5 作业 RUNNING：K3 单案 123614712(1M)/719(q0.5)/723(32k)/725(q64)/726(smooth)/728(bursty) + ctx 123614729/731 + M2 Agent0 123614733。进程核实：v5 .so（a0218ed7）+ cases_hostoptv5 + results_hostoptv5；M2 6 个 context SIGSTOP（Ts）；6 极端 repin 0-31。**注**：phase2 自动收据解析失败一次（J_M2=2），已用独立作业 pause_repin_v5_now（123614870）修正执行，教训：给 slurm 传参时不要把多个值塞进单个变量。
+- **受控 A/B 全表**（同案例同负载函数、固定墙钟窗口、job 内成对；量纲=推进的模拟秒）：
+  | 对 | 案例 | 提速 |
+  | v2→v3 | M2-262144-q4 | +7.0% / +11.6%（两次独立） |
+  | v2→v3 | K3-32768-q4 | +2.1% |
+  | v3→v4 | M2-262144-q4 | +3.6% |
+  | v3→v4 | K3-1048576-q4 | +5.2% |
+  | v4→v5 | M2-262144-q4 | +0.3%（噪声内，job 内漂移估计 ≈±0.3-1%） |
+  | v4→v5 | K3-1048576-q4 | +1.1% |
+  累计 v5 相对 v2：M2 ≈ +11~16%，K3 重案例 ≈ +6% 左右（v3 的 1M 项未直接测，按 32k 与 1M 剖析结构推断）。
+- **门禁**：v4/v5 各自 M2+K3 对全部 passed（科学等价：请求全字段+全计数器，含 workspace 峰值；三 IPC 变体）。
+- **打包**：node04 provenance/deepseek_hostopt_v4v5_20261004（16 文件：v3→v4/v4→v5 diff、v4/v5 源文件、4 份门禁报告、4 份 A/B 报告、README、receipts.json 哈希清单、重启收据），维护循环自动推送私有 GitHub（3f573c7）。
+- 后续：v5 重启后速率复测（~40 分钟龄）写入下一条；repairA 完成（~m3-a3-coder 80%+）后 M2 pack 123578588 自动开跑；后续 Wave F（如有）候选=CacheEntry 之外剩余的 `<string>` __init__/transfer 路径细分，需先剖析确认。
+
+--- Previous checkpoint ---
+# 追加 — 2026-10-04 08:50 受控 A/B 结果（同窗口、同负载函数）：v3 相对 v2 生产提速显著，v4 重案例 +5.2%
+
+受控方法：同一生产案例，在指定版本树上各跑固定墙钟窗口（480/423s），比较推进的模拟时间（sim_time_s）——相同负载函数下这是无相位混淆的速率度量。所有对在各自 job 内成对比较。
+
+| 对 | 案例 | 窗口 | 推进 sim-s (a→b) | 提速 |
+| v2→v3 | M2-262144-q4 | 483s | 32.55 → 34.82 | **+7.0%** |
+| v2→v3 | M2-262144-q4（独立复测 ab_prod2） | 423s | 28.14 → 31.40 | **+11.6%** |
+| v2→v3 | K3-32768-q4 | 483s | 754.59 → 770.23 | **+2.1%** |
+| v3→v4 | M2-262144-q4 | 423s | 32.04 → 33.20 | **+3.6%** |
+| v3→v4 | **K3-1048576-q4** | 423s | 1126.95 → 1185.23 | **+5.2%** |
+
+- 结论：Wave C（v3，目前已部署）在 M2 生产窗口 +7~12%、K3-32k +2.1%；Wave D（v4）在最重的 K3-1M +5.2%、M2 +3.6%。单请求 smoke 门禁对这两波明显低估（gate 上 v4≈v3），大 batch/大上下文的 KV 流与 insert 路径才是收益来源。
+- v5（Wave E：Reservation/AggregateReservation/_FabricEffect/CacheEntry 构造优化）门禁 M2 已通过（科学全等）；K3 对进行中；v4→v5 生产窗口 A/B（ab_prod4，123612081）进行中。若 v5 窗口 ≥ v4 且 v5 K3 门禁通过 → 一次重启 12 极端到 v5（脚本/case/runner/slurm/pause/repin 全部已备：cases_hostoptv5 26 个、run_scope74_hostoptv5.py、scope74v5_*.slurm、restart_v5_phase1.sh、restart_v5_phase2.slurm）。
+- 12 极端当前仍在 v3 正常推进；重启损失 ~1.5h 进度，换 K3-1M 等 +5% 以上（数天尺度 ~+10h/项）。
+
+--- Previous checkpoint ---
+# 追加 — 2026-10-04 08:05 Wave E 实现完成（v5）；三个受控 A/B 与两道门禁并行在飞
+
+- **v4 门禁进展**：M2 对已通过（3 变体全等；墙钟 base(v3) 54.51s → opt(v4) 55.59/53.53/53.80s——单请求 smoke 上 v4 无明显增减，属预期：v4 两项针对大 KV 流/大量 insert 场景）；K3 对运行中。
+- **Wave E（hostopt_v5_dev，commit 51689936）**：`memory_fabric.py` 三处构造热路径——Reservation/AggregateReservation/_FabricEffect 改为 `@dataclass(frozen=True, init=False)`+一次性 `__dict__` 写入（frozen/eq/hash/repr/pickle 与字段不变，R5 模式）；CacheEntry 改纯 `__slots__` 类、字段与默认值不变（已核实无值相等/可变依赖；内存占用不变）。v5 定向测试（37 项）与 v4 逐条一致（同样 2 个既有失败）。
+- **门禁 v5**（base=v4 vs opt=v5，M2+K3 双对）以 SLURM 123610996 运行中。
+- **三个受控生产 A/B 并行**（同一案例/同一负载函数、固定墙钟窗口，比较推进的模拟时间；方法论：单侧速率受相位混淆不可比）：
+  1. 123610313（ab_prod，480s 窗）：v2_m2/v3_m2/v2_k3(32k)/v3_k3。
+  2. 123610608（ab_prod2，420s，带 WINDOW_DONE 标记可续跑）：同上四格，互为备份。
+  3. 123610627（ab_prod3，420s）：v3 vs v4 于 **K3-1M 与 M2-q4**（决定 v4 是否值得再重启）。
+- 决策规则：A/B3 显示 v4 在重案例上有明确增益 → 与 v5 门禁合并后一次重启到 v4/v5（取累积门禁证据更强者）；若无增益 → 不再重启，v3 保持，如实汇报。
+- 注意：本分区作业有 TimeMin=18min 的抢占计划（EndTime=start+18min），小作业实际可长期运行（K3 单案已跑数小时）；A/B 作业已按可续跑设计。
+
+--- Previous checkpoint ---
+# 追加 — 2026-10-04 07:55 Wave D 实现完成并进入门禁（v4 树）；生产速率对比待受控 A/B
+
+- **重启后首测速率不能直接与重启前对比**：速率强烈依赖相位（早期大 prefill 出 token 慢、batch 增长中）；v2 基线快照与 v3 快照龄期/相位不同。已改用**受控 A/B**（SLURM 123610313，ab_prod.py）：同一生产案例（M2-262144-q4 与 K3-32768-q4）在 v2 树与 v3 树上各跑固定 480s 墙钟，比较推进的模拟时间/输出 token（同相位、同负载函数），报告写 ab_prod_20261004/AB_REPORT.json。首次提交因输出目录不存在秒败（exit 53），已建目录重提交。
+- **Wave D（hostopt_v4_dev，commit bde79f15）两项实现**（v3 基础上，全部主机执行优化）：
+  1. `_touch_attention_kv` KV 流 units 循环：整 tile 的 valid/amount/budget 份额按同表达式预计算常量，仅末个部分 tile 保留原 min()/int() 逐项形式（语义逐条对齐，含错误消息与顺序）。
+  2. `_cpu_kernels.cache_phases`：把每次 insert 的 `_record_near_occupancy` Python 回调改为原生内联（有符号 64 位比较；任一 per-stack 结构缺失或非列表时完整回退 Python 调用；异常类型/消息与 limit/peak 语义逐字对齐）。此路径在 K3-1M 剖析中占 5.4% 叶时间。
+- v4 全量定向测试与 v3 逐条一致（30 项，唯一失败为两树共有的既有环境性）；新 .so a0218ed7、源 6fd67851。门禁 technical_equivalence_v4（base=v3 vs opt=v4，M2+K3 双对）以 SLURM 123610347 运行中，脚本内置"部分目录自愈删除"，不再受残留目录干扰。
+- 门禁通过后：v4 部署（cases_hostoptv4 + runner/slurm v4 + 再次重启 12 极端），预期再省：K3-1M ~4-6%（KV 循环+近邻占用内联）、M2 ~3-6%。两次重启合计损失 <2h 进度，换剩余数天约 +10-15% 累计。
+
+--- Previous checkpoint ---
+# 追加 — 2026-10-04 07:25 Wave C 全部门禁通过并完成部署重启：12 极端现跑 v3 快代码
+
+- **K3 门禁通过**（最终一次性脚本 jobs/te_v3_k3_final.py，SLURM 123608971）：3 变体与 base 全部请求字段+全部 node_counter_sum 一致；墙钟 base 269.29s → opt 253.94 / opt_tiny 254.57s（1.06×，单请求 smoke；大 batch 生产占比更高）。opt_fallback 墙钟 665.9s 为登录节点残留进程与门禁争抢时的异常值，科学输出一致，墙钟不作比较。**确定性交叉检查**：同一 case 两次独立 v3 运行（作业运行 vs 登录节点残留运行）请求记录与总量逐字节一致。
+- **部署重启完成**（22:59Z；收据 scope74_ops_20261004/RESTART_V3_20261003T225844Z.json）：旧 9 作业（123603811/830/837/857/858/861/863/865/123599104）已取消，新 9 个 v3 作业全部 RUNNING：K3 六单案 123609157(1M)/158(q0.5)/159(32k)/160(q64)/162(smooth)/163(bursty)（各 -c12/41G）+ K3 ctx 123609164(-c16)/166(-c8) + M2 Agent0 123609167(-c32)。进程已核实绑定 hostopt_v3_dev、cases_hostoptv3、results_hostoptv3。
+- M2 组成配置复刻 v2：6 个 context（98304-q4/q1/q2/q8/q16/q32）SIGSTOP 暂停（cmdline 校验通过，pgid 17778/17785/17803/17811/17814/17832，收据 pause_v3_now-123609628.log）；6 极端 repin 到作业全核 0-31（各 9 进程，repin_v3_m2.log；repin 脚本因 runner 改名新增 repin_v3.py/pause_p2v3.py）。
+- 26 个案均在 results_hostoptv3 推进（截至 23:22Z：M2 极端 80k/115k outtok，K3-1M 24.8k，其余正常梯度）。
+- 打包已上传 node04 provenance/deepseek_hostopt_v3_20261004（4 源文件+diff+双门禁报告+重启/暂停/repin 收据+receipts.json 哈希清单），随归档循环自动推送私有 GitHub。
+- 教训补充：restart 脚本内的工具也要同步旧 runner 名（pause/repin 各需 v3 版本）；SLURM 计算节点无 python3（用绝对路径 envs/cpu310/bin/python）。**重启前基线速率**（v2，40 分钟龄）：K3 84k–221k/h、M2 433k–682k/h；重启后同口径速率将在约 23:40Z 测并对比。
+
+--- Previous checkpoint ---
+# 追加 — 2026-10-04 06:45 Wave C：M2 完整请求门禁通过（1.25-1.37×）、K3 门禁重跑中；登录节点长进程被杀教训
+
+- **M2 门禁通过**（SLURM 作业 123606981，technical_equivalence_v3，base=v2 vs opt=v3）：science_equivalence=passed；3 个变体（正常/`TOKENSIM_RANK_SHARED_RESULT_BYTES=0`/64KiB）与 base 的 1 请求全部字段+全部 node_counter_sum 一致。墙钟 base 67.92s → opt 54.5 / fallback 50.04 / tiny 49.72s（**1.25–1.37×**，计算节点）。
+- K3 门禁单独重跑：SLURM 作业 **123607277**（上一次 123606981 因残留 k3_base_out 目录 FileExistsError，已移出为 k3_base_out_stale_*）。
+- **教训**：HPC 登录节点上 nohup/setsid 后台进程在 ssh 会话被回收时也会被连带杀掉（两轮门禁运行中途静默死亡、status 仍写 running）。长时间/多步验证必须走 SLURM 小作业或 srun 进分配内，不能用登录节点后台。
+- 重启前基线速率（150s 采样，v2）：K3 六极端 84k–221k tok/h（ETA 7.4–19.5 天/项，1M 最慢）；M2 六极端 433k–682k tok/h（ETA 2.3–3.7 天/项）。门禁全过后按 restart_v3.sh 重启 12 极端（脚本已备并语法检查），重启损失 ≈40 分钟进度 → 换 +~10%×剩余天数的净收益。
+- 归档脚本（node04）已加 results_hostoptv3 优先源；v3 runner 结果根 results_hostoptv3；cases_hostoptv3 26 个已重绑 commit 4c98fb67fadb + .so f88440ac + .c 8f4dccc7，configuration_sha256 已重算。
+
+--- Previous checkpoint ---
+# 追加 — 2026-10-04 06:20 Wave C 主机会话优化：原生 union 内核（7.1×）已实现并过单元/内核级等价，完整请求门禁进行中
+
+- 按 v2 运行中 12 极端再剖析（py-spy，K3-1M/32k/M2-q4 三例）定位剩余 Python 热点：`synthetic_union`→`StepRouteTable.union` 的 numpy 布尔散射（`mask[picks]=True`）占 K3-1M 10.2%、M2-262k 8.8%、K3-32k 3.9%（含 int16→int64 强制转换与 mapiter 开销）。
+- **实现**（新树 hostopt_v3_dev，commit `4c98fb67fadb49fa97843c858564a428534a203e`）：
+  1. `_cpu_kernels.c` 新增 `union_picks`：一次原生扫描代替逐段 numpy 花式赋值；值与顺序与 `flatnonzero(mask)` 完全一致（int16/int32/int64、边界/越界/空段语义逐条对齐，含 layer 不在表中返回 None、空段返回 []）。`routing.py` 原 numpy 路径完整保留为回退（无内核/旧 .so 时行为不变）。
+  2. `hybrid_moe_memory.process_step`：segments 提升到 bin 级构建（每 bin 一次，替代每 MoE 层 93 次列表推导），MoE 层标志位预计算。
+  3. `_fetch` 命中路径：前缀恢复簿记为空时跳过两次容器调用（prefix-off 全场景）；非空时同样两次操作照旧。
+  4. `_run_wave_units`：TOKENSIM_HBM_PINNED_HOST_FAST 采用进程级记忆化（与 _run_fixed_stage 同一理由与同一属性）。
+- **验证进行中**：内核级随机等价 40/40（含 int64、越界报错）；StepRouteTable 级 120/120（含未知层/越界/空段）；微基准 50.4µs vs 358.4µs（7.1×）/调用。定位单测 10 项通过；hybrid/compiled/sparse 对照与 v2 基线逐条一致（唯一失败为两树共有的既有环境性失败）。新 .so sha256 `f88440ac…`，源 sha `8f4dccc7…`。
+- **完整请求门禁**（technical_equivalence_v3，base=v2 vs opt=v3，M2+K3 双对）运行中；M2 首轮观测 base 157.4s→opt 126.6s。门禁通过后按既定授权重启 12 极端到 v3（cases_hostoptv3 26 个已重绑 commit/内核哈希；runner/slurm v3 已备；node04 归档脚本已加 results_hostoptv3 源）。
+
+--- Previous checkpoint ---
+# 追加 — 2026-10-04 05:52 里程碑：12 极端全部恢复运行（v2 快代码）
+
+- **K3 六单案例全部 RUNNING**：123603811(1M)/830(q0.5)/837(32k)/857(q64)/858(smooth)/861(bursty)，各 -c12/41G 独占；**K3 context 两作业 RUNNING**：123603863(-c16/52G)、123603865(-c8/27G)。+ **M2 组 Agent0 123599104 RUNNING**（472–690k tok/h）。K3 案例 8 进程封顶、独占 12 核即满配，无需 repin/pause。
+- 总占用约 148 核（两分区合计）；1M 案刚启动，瞬态速率无意义，晨检（~06:53）复测各案例稳态速率并写晨间报告。
+- repairA 最后一项 m3-a3-coder 71.8%（outtok 24,960,184/34,763,950）；完成后 M2 主矩阵 pack 123578588 自动开跑。
+- 归档链路（hostoptv2 源）已就绪，完成件自动进 GitHub 私有库。
+
+--- Previous checkpoint ---
+# 追加 — 2026-10-04 05:45 夜间检查点：M2@Agent0 稳态、K3 单案例作业策略破解限流
+
+- **M2 组（v2，Agent0，job 123599104）稳态速率**：472–690k tok/h（典型 ~590k），ETA 2.3–3.4 天/项——与换码前峰值（580–670k）相当或略好；配置=6 极端全 32 核 + 6 context 暂停。
+- **kshctest02 限流进一步定性**：大作业（-c28/-c32）排队 2.5h+ 未进；**单案例小作业（-c12/41G）约 1 分钟即运行**（1M 极端 123603811 已跑）。据此重构 K3 组为小作业：6 个单案例作业（每个 K3 极端独占 -c12/41G；123603811/830/837/857/858/861）+ 2 个 context 作业（5 案例 -c16/52G + 3 案例 -c8/27G：123603863/865）。K3 单案例 8 进程封顶，独占作业即满配；无需 repin/pause。旧的 k3a/k3b 大作业（123598024/30）已取消（从未启动，无重复）。
+- 内存配额规则确认：DefMemPerCPU=3569MB（-c12→41G、-c16→52G、-c28→84G 为合规上限）。
+- 归档脚本结果根已从 hostoptv1 改为 **hostoptv2**（node04，语法检查过）→ K3 singles 与 M2 的完成件都会自动归档进 GitHub 私有库。
+- 待命 M2 主矩阵 pack 123578588（依赖 repairA 123549977；repairA 已跑 15.5h/52h 上限，最后一项 m3-a3-coder 推进中）。
+- 全部收据/脚本/STATE 均同步；下一次自动巡检 ~06:53。
+
+--- Previous checkpoint ---
+# 追加 — 2026-10-04 04:30 v2 落地与验证全通过；发现 kshctest02 限流，M2 组已迁 Agent0 立刻运行
+
+- **v2 补丁完成并全量验证**（树 hostopt_v2_dev）：shrink 记忆化（前置条件=与缓存当前容量逐栈比对；taint 覆盖前缀重命名插入）、专家钉住位图（前缀判定先于 pin_all，修复了我第一版的顺序错误——被单测捕获）。提交 c26fdaff + 修复 ff22d4e6（最终）。**验证：**
+  - 定向单测：回归清零（与基线相同的 2 个环境性预存失败）
+  - 全量 482 项套件：v1 与 v2 失败集合逐条相同（21 失败+39 错误，全部生产树已存在）→ **v2 零新增回归**
+  - 完整请求门禁：M2 passed（v1 26.9s→v2 23.6s）、K3 passed（221.7→210.1s）
+- **GitHub 已上传**：私有 Release `hostopt-waves-20261004`（补丁系列+最终文件+门禁报告+收据+README；sha256 d7b4ee72…，69,584B，验证 uploaded、repo private=true）。
+- **调度重大发现**：kshctest02 对本账户**限流**——连 1-4 核小任务也排队 20-60 分钟才滴入（关联 RunMins 配额节流；分区 976 核空闲、无其他用户排队）；**Agent0 分区（224 核空闲，时限 24h）立即放行**。
+  - 决策：**M2 组（6 极端+6 context）已迁 Agent0 立即运行：job 123599104**（node i03r4n14），配置已应用（6 context SIGSTOP + 6 极端重绑 0-31 全核；receipt EXTREME_REPIN_20261004_m2.json）。
+  - **K3 组留在 kshctest02 排队**（123598024/30）——K3 需数天，24h 时限的 Agent0 对其是"24h 后杀而白跑"的陷阱。
+  - 待命 M2 主矩阵 pack 123578588（依赖 repairA）保留 kshctest02（用例已重绑 v2）。
+- 12 极端换 v2 重跑已完成全部准备（cases_hostoptv2、runner、results_hostoptv2、归档链路/测速/配置脚本齐备）；v1 任务因从未启动而直接撤换，无重复风险。
+- repairA 最后一项进行中（m3-a3-coder 61%→继续）；repairB 已完成退出。
+
+--- Previous checkpoint ---
+# 追加 — 2026-10-04 03:35 Wave A 重启执行中 + 构建溯源发现
+
+- 用户已授权停 scope74 三任务换快代码（verbatim）。已执行：部分结果 5.2GB 打包 `scope74_ops_20261004/partials_before_fastcode_20261004.tar.gz`（119.6MB, sha c52fee70398b32b66957…）；scancel 123566337/590/591；新用例集 `cases_hostoptv1/`（26个，仅改 code.root/commit=7dce2d6 + rank sha=0b829d5c…，科学字段不变）；新 runner `run_scope74_hostoptv1.py`（结果写 `results_hostoptv1/`，STATUS 沿用同名文件保持监控连续）；提交 **123592800(m2,32c)/123592807(k3a,28c)/123592813(k3b,28c)**；预计 03:49 前回填启动（集群其他分区占用，Priority 等待）。
+- 归档链路已扩展：archive_priority_completed.sh 增加 results_hostoptv1 源（extreme12 与 formal-extra-m2-* 双源取首成）。
+- **构建溯源发现（重要）**：`build_cpu_kernels.py` 原地重编同源 .c 得到不同字节（b247f61a…≠e71de455…）——该工具链不可字节复现；已从源树恢复原 .so（e71de455 验证）并备份 `scope74_ops_20261004/so_backup/`（cpu_kernels e71de455…, wave_executor ebb586c3…）。Wave B 内核改动将产生新 .so 新哈希 → 新用例绑定（符合既有门禁流程）。构建命令已记录（gcc -O3 -shared -fPIC -fno-fast-math -ffp-contract=off，envs/cpu310/compiler_compat）。
+- 第二轮结构结论要点：naive 并行/切分全被否（串行游标+共享LRU/fabric 使任何重排非精确）；精确候选=原生 KV 流内核(item2, K3 1.15-1.30x, 天级)、原生 consume_many(item3)、专家/KV memo pair(item4, K3 1.03-1.07x+1.01-1.035x)、IPC 残项(item5)；两项合并后 M2 1.6-2.4x→23-52h(中心30-40h)；K3 3.2-9.5 天；K3-24h 仅长期"紧凑原生步骤程序"(item7, 天级工程) 有机会。
+- 等待期间已读 _cpu_kernels.c 的 cache_phases/kv_reads 与构建脚本，为 item2 内核设计做准备。
+
+--- Previous checkpoint ---
+# 追加 — 2026-10-04 03:15 优化v1落地+门禁通过；K3门禁在跑；结构级v2在验证
+
+- 第一轮（微优化）工作流完成：24 agents，17 候选→15 安全；合计预估 M2 -15~30%、K3 -20~35% host wall。
+- 已在隔离树 hostopt_k3m2_20261004 落地 11 项（R1 共享结果缓冲 RPC、R2 union 布尔掩码替代 np.unique、R3 int16 picks+memoryview、R4 run-signature 循环、R5 Transfer 手写 __init__、R7 pinned 快路径两段、R8 near-occupancy 提升、R9 state fetch specs、R10 KV touch 提升、R11/R12 微项；R6 需专用 harness 暂缓）。git commit = **7dce2d624a32f2b9806c933d8aedc1cfd5ba6903**；rank_processes.py sha=0b829d5c…；.so 从运行树按字节复制。
+- 门禁（M2 smoke 完整请求 843 输出，base 6e8 vs opt）：**science_equivalence = passed**（opt / opt_fallback(RESULT_BYTES=0 走管道回退) / opt_tiny 三个变体逐请求字段+总量+node_counter_sum 全一致）。粗墙钟（非受控）62.9s→37-44s。
+- K3 门禁（第一个请求 318in/1494out，base vs opt）后台运行中（k3a 备用核，srun -c12）。
+- 第二轮（结构级）工作流：worker 按层/按请求切分与加线程的设计被对抗验证 REJECT（D4/D5/D6），出现 D7“cross-case packing”、D8“~24h/K3 的路线”候选，待综合。
+- 部署计划（一次重启，等 v2 折叠后）：停+重提 scope74 三任务，12 极端换快代码重跑（旧 partial 归档）；需用户对 scancel/重提的最终"可以"（已在报告中请求）。
+- k3a/k3b：2+2 个低优先级案例保持暂停以优先极端（4 个已恢复填充闲置核）。
+
+--- Previous checkpoint ---
+# 追加 — 2026-10-04 01:15 K3 暂停+扩核完成、node04 第3槽、pack 缩为4项
+
+- 用户点名授权后：k3a 5 个 + k3b 3 个低优先级 context 已 SIGSTOP（全进程组 T 态核实，PAUSED_FOR_EXTREME_PRIORITY.json 标记）；6 个 K3 极端项重绑到各自任务全核集（0-6,8-14,16-22,24-30；原掩码存 EXTREME_REPIN_20261004_k3a/k3b.json 可回滚）。实测提速 1.3-1.65x：1M 83k->108k tok/h、32768 123k->202k、q64 166k、q0.5 215k、smooth 184k、bursty 190k tok/h；K3 极端 ETA 仍 7.5-15 天。
+- M2 组极端（此前已做）600k tok/h 级，ETA 2.3-3.5 天。
+- node04：第3个 M2 附加槽启动（42-45，m2-a3-coder，pid 3323412，launcher 已含 3 槽）；同时把 m2-a3-coder 从 HPC pack 移除（pack 现 4 项：a1/a3-tracea、a1/a3-traceb；脚本备份 .bak-a3coder-to-node04）以实现“优先用免费 node04”。
+- 修复任务时限确认已延长（repairA 2-04:00:00、repairB 3-00:00:00），不会再被 04:00 砍；修复剩 6 项 53-83% 正常推进；archive 显示 stale=6（即已暂停的 m2 context 冻结进度所致，非故障）。
+- 优化工作流（ultracode，6 路热点深读 + 对抗性语义验证 + 合成计划）运行中；门禁工具链已确认（技术等价 gate：完整请求比对，整数精确/浮点1e-9；将建 K3 版 gate case）。
+- 超算当前：scope74 三任务 + repairA/B 在跑（124/128 核占用口径内），M2 pack(32核) PENDING 依赖 repair 结束。
+
+--- Previous checkpoint ---
+# 追加 — 2026-10-04 00:55 host 优化已启动（用户批准）+ 实时画像证据
+
+用户批准启动 K3/M2 host 代码优化（独立分支、保语义、科学对照）。已执行：
+- 独立树：HPC /public/home/scnpaqqpka/HBFidea/hostopt_k3m2_20261004（clone 自运行版 hostopt_fixedweights_20261003，HEAD=6e8b6de；CentOS git1.8 无 worktree 用 --shared clone）。
+- 对两个运行中极端项做只读 py-spy（含子进程，40s/60Hz，0 errors）：profile_m2_q4.raw（19762 样本）、profile_k3_1m.raw（19452 样本），存 scope74_ops_20261004/。
+- 加权 self-time 结论（含子进程）：
+  * M2 262144-q4：multiprocessing._recv **30.3%**（rank RPC 反序列化/收包）| _run_wave_units 15.6% | _consume_phase 13.8% | _touch_attention_kv 10.4% | process_step 5.9% | _touch_linear_state 4.9% | memory_fabric.touch 3.5% | moe routing 合计 ~5%。
+  * K3 1M：_run_wave_units 19.7% | **numpy _unique1d 12.2%（来自 moe/routing.py:186 union ← synthetic_union:352）** | _recv 12.0% | _touch_attention_kv 7.7% | _record_near_occupancy 5.0% | transfer_many 4.9% | _consume_phase 4.9% | dataclass `__init__ (<string>)` 4.7% | _record_reservations 4.2%（其中已走 native .so）| _apply_effect 3.2%。
+- 首批优化目标（均需过既有 technical equivalence gate：整数 bytes/counts 精确、浮点 1e-9rel/1e-12abs、9 不变量）：① np.unique→O(n) 掩码/归并（保排序输出）；② 热 dataclass→__slots__/手工 __init__；③ rank RPC 载荷瘦身/静态描述符复用（对齐 compactRPC052 思路）；④ wave/consume 逐 tile 计数批量化/数组化。预计首轮 1.3-1.6x（M2）/1.3-1.8x（K3），待实测，绝不虚报。
+- 注意：_recv/_unique1d 的调用点在 tokensim-hbf/TokenSim/ 下（campaign_memory.py、hybrid_moe_memory.py、memory_fabric.py、moe/routing.py），不是 research/ 层。
+
+--- Previous checkpoint ---
+# 最新检查点 — 2026-10-04 00:20 北京（scope74=M2×12+修复24+极端12 加速轮）
+
+用户最新指令（7 点）：24h 完成 44 的愿望；完成即全量归档 GitHub 私有；node04 26物理/52逻辑 SMT 收益有限注意排布；不偷工减料全力加速 44；存储放 node04 的 kyb 分区；超算不存重要数据；资源充足时优先 12 极端但不耽误在途任务。
+
+## 本轮已执行
+1. **44 项盘点**：12 极端全部在跑（HPC）；修复 24=17 完成+7 在跑；M2 主矩阵 1 跑 + 7 未启动（已补救）。
+2. **5 个重复计算清理**（经逐字段比对）：m3-a1-thinking/m3-a1-tracea/m3-a3-thinking 与已完成并发布的结果 case.json 0/205 字段差异=完全重复，恢复重跑已停止（-15）；m1-a1-tracea/traceb 的超算恢复副本与 node04 在跑副本重叠（科学等价：241ae4=6b764a+M4允许名单提交），且该两副本已于 18:25 自行死亡（-15，非本会话操作）；保留 node04 快副本（66%/60%）。全部目录保留 + STOPPED_DUPLICATE_20261004.json 标记 + HPC manifests/STOPPED_DUPLICATES_20261004.json 收据。
+3. **M2 未启动 7 项安排**：node04 附加两槽已启动 —— m2-a1-thinking(CPU 26-29,pid 3249681)、m2-a3-thinking(31-33,pid 3249701)，各 8 rank 进程、细粒度流正常（启动器 formal48_node04_20261003/launch_extra_m2_slots.py + EXTRA_SLOTS_20261004_STATUS.json；注意此两槽为 SMT 兄弟核）。超算 pack **job 123578588**（5 项：a3-coder、a1/a3-tracea、a1/a3-traceb；4并发×8核+补位；32核/96G；`--dependency=afterany:123549977:123549978` 待 repairA/B 结束自动启动；启动时守卫 other_own_cpus+32<=128 否则 exit3；目录 m2_main_hpc_20261004，runner/GUARD/STATUS 齐备）。
+4. **12 极端加速（m2 组）**：暂停 scope74-m2 内 6 个 P2 context（SIGSTOP 可恢复，PAUSED_FOR_EXTREME_PRIORITY.json 标记 + pause_p2.py）；将 6 个极端项 54 进程重绑到任务全核集 0-31（原始掩码存 EXTREME_REPIN_20261004_v2.json，v1 为单核失误已在 1-2 分钟内恢复 54/54）。实测极端速率 **30-45万 → 58-67万 tok/h（1.4-2.2x）**，ETA 3.6-5.3天 → **2.3-3.5 天**。k3a/k3b 的同类操作（8 个 P2 暂停 + 6 极端重绑）被权限系统两次拒绝（引用用户"不要耽误在途任务"），待用户点名授权。
+5. **归档链路修补**：archive_priority_completed.sh 增加 main-m2-* 从 m2_main_hpc_20261004/results 拉取（tier m2_main_hpc）；sync_from_hpc.sh 增加 pack STATUS/GUARD 同步；备份 .bak-20261004，bash -n 通过。maintain 循环将自动归档 pack 完成结果 → GitHub 私有库。
+6. 本会话未重启 node04 M2 控制器（用户指示）；其内存中队列仍为旧交错顺序（m2-a1-coder 完成后会先起 k3-a1-coder，届时如需要再与用户确认处置）；patched 文件 manage_m2_k3.py（双槽+M2优先）保留未激活，备份 .bak-20261003-2335。
+
+## 24h 可达性（诚实评估）
+- 修复 24：预计 ~24h 内基本全部完成（node04 m1-a3-coder 98.8% 约1h；m3-a1-traceb 69.5%、m3-a3-tracea 73.2%、m1-a3-tracea 53.5%、m3-a3-coder 46.1%、node04 m1-a1 两件约 12-17h）。
+- M2 主矩阵 8：预计 2-4 天（node04 3 条 + HPC pack 5 条）。
+- 12 极端：m2 6 项 2.3-3.5 天；K3 6 项即使全部加速到位也要 ~5-12 天（32K ~7d、1M ~10d）——**24h 物理上不可能**；唯一大幅压缩路径=host 代码优化（待用户确认启动）。
+- 结论：全部 44 预计 ~1-2 周；修复组 24h 内可交付。绝不虚报完成。
+
+## 待办/风险
+- k3a/k3b 8 个 P2 暂停待用户点名授权；超算 pack 若因 repair 重提或时限守卫 exit3 需人工重提；paused P2 需要恢复时跑 scope74_ops_20261004 内 resume 脚本（SIGCONT）；M2 pack 结果归档通道已接但尚未有完成件检验。
+- node04 /home/kyb 系统盘 93%（61G 空闲）；未定位 /data 盘的 kyb 目录（用户说两块盘都有 kyb 命名目录）。
+- 超算只作计算/暂存，重要数据全回 node04（新增 pack 通道后完整）。
+
+--- Previous checkpoint ---
 # 最新权威纠正 — 2026-10-03T13:44:52.540369+08:00
 
 用户最新澄清：国家超算是欠费，不是禁止使用；已经完成续费，最后3任务123539097/123539347/123498627仍在跑。继续超算+实验室并行，必须保留三个既有进度，不能因先前误解迁回lab从零重跑。旧"HPC禁止/仅lab"解释作废。一次SSH停止/导出请求被认证拒绝，远端脚本根本没执行，因此没有成功发任何STOP/scancel；三个任务未被我们干涉。本机旧collector90716停止，新只读access recovery每120秒试恢复，最多3h；成功只重启结果网络collector，不分配新付费作业。续费后SSH刚再试仍Permission denied，不能宣称恢复访问；用户明确确认三个任务活跃。续费新增/当前核时余额已异步询问，未答，不自动拿旧1901/2000停机，也不假设无限余额。

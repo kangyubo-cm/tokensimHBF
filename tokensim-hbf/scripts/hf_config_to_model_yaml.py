@@ -207,6 +207,29 @@ def _layer_structure(text: dict[str, Any], layers: int, notes: list[str]) -> tup
             "state_dtype": "fp32",
             "chunk_size": 256,
         }
+    elif str(text.get("model_type", "")) == "bailing_moe_v3" or (
+        text.get("layer_group_size") and text.get("kda_safe_gate") is not None
+    ):  # Ling / Bailing-MoE-V3: KDA groups with one MLA layer per group
+        group = int(text["layer_group_size"])
+        layer_types = [
+            "full_attention" if (i + 1) % group == 0 else "linear_attention" for i in range(layers)
+        ]
+        heads = int(text["num_attention_heads"])
+        dim = int(text.get("head_dim") or text["hidden_size"] // heads)
+        linear = {
+            "kind": "kda",
+            "num_k_heads": heads,
+            "head_k_dim": dim,
+            "num_v_heads": heads,
+            "head_v_dim": dim,
+            "conv_kernel": int(text.get("short_conv_kernel_size", 4)),
+            "state_dtype": "fp32",
+            "chunk_size": 64,
+        }
+        notes.append(
+            f"bailing layer pattern: every layer_group_size={group} layers the last layer is full attention (MLA); "
+            "the rest is KDA linear attention"
+        )
     elif isinstance(text.get("hybrid_override_pattern"), str):  # Nemotron-H: one block per layer
         mapping = {"M": ("linear_attention", "none"), "*": ("full_attention", "none"),
                    "-": ("none", "dense"), "E": ("none", "moe")}
